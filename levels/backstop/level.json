@@ -1,0 +1,291 @@
+{
+  "id": "backstop",
+  "name": "Backstop",
+  "order": 159,
+  "description": "The belt only runs while its plate is pressed, and it carries off whoever presses it.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "Whatever stands on the plate is carried into the little door, and stays pressed against it.",
+    "Opening the little door lets whatever is pressed against it through.",
+    "A crate leaning on a shut door holds the plate as well as you do."
+  ],
+  "tiles": [
+    "########################################",
+    "#..#####################################",
+    "#.............##########################",
+    "#.............##########################",
+    "#.............##########################",
+    "#..#####################################",
+    "#..#####################################",
+    "#..############................#########",
+    "#..############................#########",
+    "#..############................#########",
+    "#..#############.#####..#####..#########",
+    "#..#############.#####..#####..#########",
+    "#..#############.#####..#####..#########",
+    "#..#############.#####..#####..#########",
+    "#..............#.#####..#####..#########",
+    "#..............#.###...........#########",
+    "#..............#.###...........#########",
+    "#................###...........#########",
+    "#..############................#########",
+    "###############..#..##==################",
+    "######################..################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      10,
+      17
+    ],
+    "water": [
+      7,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "belt",
+      "type": "belt",
+      "x": 18,
+      "y": 19,
+      "w": 2,
+      "speed": 3.3
+    },
+    {
+      "id": "plate",
+      "type": "plate",
+      "x": 18,
+      "y": 18,
+      "targets": [
+        "belt",
+        "gate"
+      ]
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 19,
+      "y": 18,
+      "h": 1
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 12,
+      "y": 4,
+      "targets": [
+        "door"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 4,
+      "y": 14,
+      "h": 4
+    },
+    {
+      "id": "feeder",
+      "type": "belt",
+      "x": 15,
+      "y": 19,
+      "w": 2,
+      "speed": 2
+    },
+    {
+      "id": "loftlift",
+      "type": "elevator",
+      "x": 1,
+      "y": 18,
+      "w": 2,
+      "mode": "loop",
+      "path": [
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "speed": 2.5,
+      "pause": 60
+    },
+    {
+      "id": "roomlift",
+      "type": "elevator",
+      "x": 22,
+      "y": 20,
+      "w": 2,
+      "path": [
+        [
+          22,
+          20
+        ],
+        [
+          22,
+          10
+        ]
+      ],
+      "speed": 2.5
+    },
+    {
+      "id": "ride0",
+      "type": "plate",
+      "x": 22,
+      "y": 9,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "ride1",
+      "type": "plate",
+      "x": 22,
+      "y": 10,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "ride2",
+      "type": "plate",
+      "x": 22,
+      "y": 11,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "ride3",
+      "type": "plate",
+      "x": 22,
+      "y": 12,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "ride4",
+      "type": "plate",
+      "x": 22,
+      "y": 13,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "ride5",
+      "type": "plate",
+      "x": 22,
+      "y": 14,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "ride6",
+      "type": "plate",
+      "x": 22,
+      "y": 15,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "ride7",
+      "type": "plate",
+      "x": 22,
+      "y": 16,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "ride8",
+      "type": "plate",
+      "x": 22,
+      "y": 17,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "ride9",
+      "type": "plate",
+      "x": 22,
+      "y": 18,
+      "w": 2,
+      "targets": [
+        "roomlift"
+      ]
+    },
+    {
+      "id": "updraft",
+      "type": "fan",
+      "x": 29,
+      "y": 7,
+      "w": 2,
+      "h": 12,
+      "strength": 2
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 26,
+      "y": 9
+    },
+    {
+      "id": "flames",
+      "type": "firewall",
+      "x": 9,
+      "y": 2,
+      "h": 3
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 6,
+      "y": 3
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 27,
+      "y": 18
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 11,
+      "y": 4
+    }
+  ]
+}

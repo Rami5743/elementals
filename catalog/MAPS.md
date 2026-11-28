@@ -3210,6 +3210,65 @@ Entities:
   !  checkpoint_10 checkpoint at (11,11)
 ```
 
+## Backstop (`backstop`) — 2p, core `a-crate-jammed-on-the-shut-door-holds-the-belts-own-plate`
+
+```
+Backstop (backstop) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #..#####################################
+ 2  #........F....##########################
+ 3  #...X.X..F....##########################
+ 4  #...X.X..F.*l.##########################
+ 5  #..#####################################
+ 6  #..#####################################
+ 7  #..############..............^^#########
+ 8  #..############..............^^#########
+ 9  #..############.......pp..x..^^#########
+10  #..#############.#####pp#####^^#########
+11  #..#############.#####pp#####^^#########
+12  #..#############.#####pp#####^^#########
+13  #..#############.#####pp#####^^#########
+14  #...D..........#.#####pp#####^^#########
+15  #...D..........#.###..pp.....^^#########
+16  #...D..........#.###..pp.....^^#########
+17  #...D..@..@......###..pp.....^^#########
+18  #EE############...pD..pp...*.^^#########
+19  ###############>>#>>##==################
+20  ######################EE################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (10,17)  water (7,17)
+Entities:
+  >  belt         belt       at (18,19)  2x1  <- plate  speed 3.3
+  p  plate        plate      at (18,18)  -> belt, gate
+  D  door         door       at (19,18)  <- lever
+  l  lever        lever      at (12,4)  -> door
+  D  gate         door       at (4,14)  1x4  <- plate
+  >  feeder       belt       at (15,19)  2x1  speed 2
+  E  loftlift     elevator   at (1,18)  2x1  mode loop  speed 2.5  pause 60  path (1,18)-(1,5)
+  E  roomlift     elevator   at (22,20)  2x1  <- ride0, ride1, ride2, ride3, ride4, ride5, ride6, ride7, ride8, ride9  speed 2.5  path (22,20)-(22,10)
+  p  ride0        plate      at (22,9)  2x1  -> roomlift
+  p  ride1        plate      at (22,10)  2x1  -> roomlift
+  p  ride2        plate      at (22,11)  2x1  -> roomlift
+  p  ride3        plate      at (22,12)  2x1  -> roomlift
+  p  ride4        plate      at (22,13)  2x1  -> roomlift
+  p  ride5        plate      at (22,14)  2x1  -> roomlift
+  p  ride6        plate      at (22,15)  2x1  -> roomlift
+  p  ride7        plate      at (22,16)  2x1  -> roomlift
+  p  ride8        plate      at (22,17)  2x1  -> roomlift
+  p  ride9        plate      at (22,18)  2x1  -> roomlift
+  ^  updraft      fan        at (29,7)  2x12  strength 2
+  x  crate        box        at (26,9)
+  F  flames       firewall   at (9,2)  1x3
+  X  exit_fire    exit       at (4,3)  fire
+  X  exit_water   exit       at (6,3)  water
+  *  gem_fire     gem        at (27,18)  fire
+  *  gem_water    gem        at (11,4)  water
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

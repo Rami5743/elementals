@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 181 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 182 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (59)
+## 2 players — this repo (60)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -263,6 +263,10 @@ Totals: 79 campaign levels, 181 in this repo, of which 11 now ship in the campai
   - idea: the boost as the only ladder. Every way up in this level is a one-wide shaft whose lip is exactly four tiles above its foot. Nobody jumps four tiles, and a jump off a partner who is standing still tops out at 3.63, so the only way up is a *boost*: the one underneath jumps, and the rider jumps off their head a moment later (anything from 1 to 24 ticks after the springboard leaves the ground, measured in this shaft; together or earlier is a plain head-jump and falls short). The springboard always stays behind. And the foot of each shaft is a liquid, so only that liquid's element can stand there and be the springboard: **the shaft decides who goes up**.
   - ideas: boost-strands-the-springboard, freeze-bridge, twist-stranding, twist-backwards
   - features: ent:button ent:fan ent:freezepad ent:lever ent:pool opt:button-timed opt:button:timed opt:fan:lifts-all opt:pool-timed tile:lava tile:one-way tile:sludge tile:water
+- **Backstop** `backstop` (2p: fire+water) core=`a-crate-jammed-on-the-shut-door-holds-the-belts-own-plate` challenge=mind par=7200
+  - idea: a belt that runs only while a plate on its own surface is pressed, so it carries off whatever presses it. The plate holds only against something jammed on the shut little door at the belt's end, and opening that door is what lets the jam through.
+  - ideas: belt-plate-held-only-by-a-jam, twist-undo, machine-strands-operator
+  - features: ent:belt ent:box ent:door ent:elevator ent:fan ent:firewall ent:lever ent:plate opt:belt:blocks-fire-water opt:belt:walkable opt:elevator:loop opt:fan:lifts-fire-water tile:one-way
 
 ## 2 players — campaign (34)
 

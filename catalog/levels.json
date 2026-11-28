@@ -3006,6 +3006,43 @@
   ]
  },
  {
+  "id": "backstop",
+  "name": "Backstop",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-crate-jammed-on-the-shut-door-holds-the-belts-own-plate",
+  "ideas": [
+   "belt-plate-held-only-by-a-jam",
+   "twist-undo",
+   "machine-strands-operator"
+  ],
+  "order": 159,
+  "line": "a belt that runs only while a plate on its own surface is pressed, so it carries off whatever presses it. The plate holds only against something jammed on the shut little door at the belt's end, and opening that door is what lets the jam through.",
+  "tokens": [
+   "ent:belt",
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:firewall",
+   "ent:lever",
+   "ent:plate",
+   "opt:belt:blocks-fire-water",
+   "opt:belt:walkable",
+   "opt:elevator:loop",
+   "opt:fan:lifts-fire-water",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "ballast",
   "name": "Ballast",
   "source": "mine",
