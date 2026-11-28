@@ -5606,6 +5606,40 @@
   ]
  },
  {
+  "id": "holdfast",
+  "name": "Holdfast",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "whatever-a-lift-carries-up-holds-it-there",
+  "ideas": [
+   "cargo-seals-its-own-lift",
+   "head-stack",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 360,
+  "line": "lifts that hold themselves up. Each lift has a plate hung at its own top stop, so whatever it carries up holds it there: nothing below can call a loaded lift back, and only taking the load off at the top sends it down. (Idea key `cargo-seals-its-own-lift`, new.)",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "ent:turbine",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "home_current",
   "name": "Home Current",
   "source": "mine",
