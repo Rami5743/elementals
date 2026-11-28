@@ -234,3 +234,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'lift-lands-on-its-caller': { kind: 'spine', note: "A lift that comes down only while something heavy is held at shoulder height in its shaft (a heavy plate hangs there), and that never crushes, so it settles on whatever called it: the caller is always underneath and can never ride, and the lift stops exactly one load above the floor and nowhere else, so it is never passing a ledge while uncalled. Earth on somebody's shoulders calls it, Earth standing on the stone calls it, and so does the stone riding on somebody's head, which is the only way the one heavy player can be somewhere else while it comes down." },
 });
+
+// Coined while building Air Freight (2026-11-28).
+Object.assign(IDEAS, {
+  'ferryman-is-a-key': { kind: 'spine', note: "The only vehicle between two banks is a player, and the lock that frees the last passenger counts bodies on the far bank: more bodies than there are passengers to put there before that last one goes. So the ferryman has to be one of the keys. It delivers the others, then parks on the far bank as the last key and strands itself there, and only someone left on the near bank can call it home again: the very passenger the lock was for, who therefore has to stay behind and do the calling before anything can carry them." },
+});

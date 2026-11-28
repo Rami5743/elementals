@@ -31,23 +31,24 @@ together. `twist-undo`×34, `quorum`×28, `twist-order`×11, `timed-window`×8, 
 - `stone-ferry` — A rolling boulder is a boat: liquids are floors to it and its rider goes with it, so it is the one thing that carries anybody over sludge nobody can cross. It seats one (a low roof scrapes a second rider off), it only ever travels downhill, and it stops where its run-out puts it, so every crossing spends it and somebody has to haul it back up before the next.
 - `turbine-self-timer` — A turbine stays on for its duration after Air leaves, so a machine thatneeds a hand on it can be launched by somebody who is no longer there: wired backwards, spinning it HOLDS the load and letting go releases it a few seconds later. That run-down is the only way the last operator can also be the passenger: wind it, run, be aboard before it stops.
 - `first-grating-catches-the-counterweight` — A pulley platform sinking through a one-way grating leaves whatever it carries on top, so a counterweight running in a shaft of gratings sheds its load on the FIRST grating it meets going down — and a crate left on a grating stops the rising counterweight from below, so the lift opposite stops at the matching floor. The crate can only ever be put down one way and never pushed: to move it up a grating, enough riders on the lift must outweigh counterweight and crate together (the counterweight then picks it up as it rises), and then one of them must get off so that it comes back down and the higher grating catches it. Nobody can carry it down again.
+- `ferryman-is-a-key` — The only vehicle between two banks is a player, and the lock that frees the last passenger counts bodies on the far bank: more bodies than there are passengers to put there before that last one goes. So the ferryman has to be one of the keys. It delivers the others, then parks on the far bank as the last key and strands itself there, and only someone left on the near bank can call it home again: the very passenger the lock was for, who therefore has to stay behind and do the calling before anything can carry them.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
+- ferryman-is-a-key + object-as-permanent-switch
 - low-roof-no-jump + timed-window
 - liquid-lane + twist-two-clocks
 - glide-passenger + twist-self-block
+- ferryman-is-a-key + freeze-bridge
 - first-grating-catches-the-counterweight + invert-door
 - airlock-with-no-room + fan-passenger
 - timed-window + turbine-self-timer
-- one-way-drop + turbine-self-timer
 - freeze-bridge + glide-passenger
 - glide-passenger + hold-switch
 - door-pushes-you-through + torch-bridge
 - climb-then-steer + lock-per-element
-- lock-per-element + object-as-permanent-switch
 
 ## This repo's 3-player levels
 

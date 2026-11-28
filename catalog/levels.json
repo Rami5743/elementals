@@ -2761,6 +2761,40 @@
   ]
  },
  {
+  "id": "air_freight",
+  "name": "Air Freight",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-ferryman-parks-as-the-third-key",
+  "ideas": [
+   "ferryman-is-a-key",
+   "glide-passenger",
+   "object-as-permanent-switch"
+  ],
+  "order": 357,
+  "line": "the ferryman is a key: Air is the only way down, and the lock that frees the last passenger needs three bodies on the lower floor before that passenger can go, so Air has to park itself down there as the third key, and the passenger it was freeing has to call it home again.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:1",
+   "opt:required:3",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "airborne_escrow",
   "name": "Airborne Escrow",
   "source": "mine",

@@ -11,7 +11,11 @@
       "air"
     ]
   ],
-  "parTicks": 9000,
+  "parTicks": 7200,
+  "hints": [
+    "Air can only carry one passenger through the launch tunnel, and only Air ever comes back up.",
+    "Who can possibly be downstairs before Earth flies? Count them against the three keys."
+  ],
   "tiles": [
     "########################################",
     "##########............................##",
