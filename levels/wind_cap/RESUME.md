@@ -25,6 +25,8 @@ Air down.
   to rescue an Air stranded up top; does NOT open GT).
 
 ## Status
-- level.json validates; solution passes `check` (29.1 s, 4/4 gems, no problems).
-- Next: shortcut scripts (Air holds cap and runs; Earth brakes from below; Air carries Earth up the
-  weak draught), NOTES.md, meta.json, novelty, build + catalog.
+- DONE: `check` No problems (35.8 s, 4/4 gems, four shortcut proofs fail for the right reason);
+  novelty PASS (invented) on `cap-plate-stills-its-own-draught`; NOTES.md, meta.json written;
+  the stranded-Air recovery via the brake was verified with a temporary script (42.7 s).
+- Note for edits: the Earth jump off Air's head steers left onto the hall floor; jumping straight up
+  can bounce on Air's head (Air pokes up through the shelf once Earth leaves the plate).
