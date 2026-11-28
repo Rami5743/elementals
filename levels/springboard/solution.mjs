@@ -9,9 +9,9 @@ const TOP = 9 * TILE;    // top floor (feet)
 
 /** Up the two steps to the raised corridor in front of the lava shaft. */
 function* upSteps(c, x) {
-  yield* go(c, 19);
-  yield* jump(c, 1, { hold: 20, steerUntil: 20.3 });
-  yield* jump(c, 1, { hold: 14, steerUntil: 21.5 });
+  yield* go(c, 27);
+  yield* jump(c, 1, { hold: 20, steerUntil: 28.3 });
+  yield* jump(c, 1, { hold: 14, steerUntil: 29.5 });
   yield* go(c, x);
 }
 
@@ -57,10 +57,10 @@ function* expectFloor(c, floor, where) {
 // ---- phase 1: Fire throws Water up the lava shaft, Water starts the gale for Fire ----------------
 
 function* fireOpening(c) {
-  yield* upSteps(c, 25);                 // the lava foot: only Fire can stand here
+  yield* upSteps(c, 33);                 // the lava foot: only Fire can stand here
   c.flag('fireInLava');
   yield* springboard(c, 'mounted1');
-  yield* go(c, 21);
+  yield* go(c, 29);
   yield* go(c, 4);
   c.flag('fireAtGale');
   yield* until(c, () => c.ent('fan1').s.on === 1, 0, 1200, 'the gale to start');
@@ -70,7 +70,7 @@ function* fireOpening(c) {
 
 function* waterOpening(c) {
   yield* waitFlag(c, 'fireInLava');
-  yield* upSteps(c, 24);
+  yield* upSteps(c, 32);
   yield* climbAboard(c, 'fire');
   c.flag('mounted1');
   yield* ride(c, 'fire');
@@ -93,39 +93,39 @@ const fire = function* (c) {
   yield* until(c, () => c.ent('pool').s.on === 1, 0, 300, 'the pool to freeze');
   yield* interact(c);
   c.flag('galeForWater');
-  yield* go(c, 27);
-  yield* go(c, 28);                      // standing on the frozen pool: Fire is the springboard now
+  yield* go(c, 35);
+  yield* go(c, 36);                      // standing on the frozen pool: Fire is the springboard now
   c.flag('fireOnIce');
   yield* springboard(c, 'mounted2');
-  yield* go(c, 26);                      // off the ice before it thaws
+  yield* go(c, 34);                      // off the ice before it thaws
   yield* go(c, 6);
   yield* leap(c, 4);                     // over the gale hole
   yield* go(c, 3);
   yield* until(c, () => c.ent('fan2').s.on === 1, 0, 1500, 'the second gale');
   yield* galeUp(c, 2, 4, TOP);
-  yield* go(c, 7);
+  yield* go(c, 8);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* waterOpening(c);
   // Give up the middle floor: down to the freeze pad.
-  yield* go(c, 16);
+  yield* go(c, 24);
   yield* drop(c);
   yield* go(c, 10);
   c.flag('waterOnPad');
   yield* waitFlag(c, 'galeForWater');
   yield* go(c, 6);
   yield* galeUp(c, 5, 6, MID);
-  yield* go(c, 27);
+  yield* go(c, 35);
   yield* waitFlag(c, 'fireOnIce');
   yield* climbAboard(c, 'fire');
   c.flag('mounted2');
   yield* ride(c, 'fire');
   yield* expectFloor(c, TOP, 'the top floor');
-  yield* go(c, 19);                      // wade the strip
+  yield* go(c, 27);                      // wade the strip
   yield* interact(c);                    // the second gale, for Fire
-  yield* go(c, 13);
+  yield* go(c, 19);
 };
 
 // ---- shortcuts that must fail ----------------------------------------------------------------------
@@ -133,23 +133,23 @@ const water = function* (c) {
 /** The obvious plan at the water shaft: Water stands in its own pool and throws Fire up. */
 const fireThrownUpWaterShaft = function* (c) {
   yield* fireOpening(c);
-  yield* go(c, 27);
+  yield* go(c, 35);
   yield* waitFlag(c, 'waterInPool');
   yield* climbAboard(c, 'water');
   c.flag('mountedW');
   yield* ride(c, 'water');
   yield* expectFloor(c, TOP, 'the top floor');
-  yield* go(c, 29);
+  yield* go(c, 37);
   // a full running jump over the strip, for the lever and the doors
-  for (let t = 0; t < 60 && c.me.grounded; t++) yield IN_LEFT | (c.cx < 27.6 * TILE ? IN_JUMP : 0);
-  yield* jump(c, -1, { hold: 30, steerUntil: 19 });
-  yield* go(c, 19);
+  for (let t = 0; t < 60 && c.me.grounded; t++) yield IN_LEFT | (c.cx < 35.6 * TILE ? IN_JUMP : 0);
+  yield* jump(c, -1, { hold: 30, steerUntil: 27 });
+  yield* go(c, 27);
   yield* interact(c);
-  yield* go(c, 7);
+  yield* go(c, 8);
 };
 const waterSpringboardsInPool = function* (c) {
   yield* waterOpening(c);
-  yield* go(c, 28);
+  yield* go(c, 36);
   c.flag('waterInPool');
   yield* springboard(c, 'mountedW');
   yield* wait(c, 600);
@@ -157,13 +157,13 @@ const waterSpringboardsInPool = function* (c) {
 
 /** No timing: Water stands on Fire in the lava and simply jumps off its head. */
 const fireStandsStill = function* (c) {
-  yield* upSteps(c, 25);
+  yield* upSteps(c, 33);
   c.flag('fireInLava');
   yield* wait(c, 3000);
 };
 const waterHeadJumps = function* (c) {
   yield* waitFlag(c, 'fireInLava');
-  yield* upSteps(c, 24);
+  yield* upSteps(c, 32);
   for (let i = 0; i < 3; i++) {
     yield* climbAboard(c, 'fire');
     yield* headJump(c);
@@ -174,7 +174,7 @@ const waterHeadJumps = function* (c) {
 
 /** Water is the springboard on the corridor floor beside the lava and throws Fire in sideways. */
 const waterBesideLava = function* (c) {
-  yield* upSteps(c, 24);
+  yield* upSteps(c, 32);
   c.flag('waterReady');
   yield* waitFlag(c, 'mountedS');
   yield* wait(c, 4);
@@ -183,7 +183,7 @@ const waterBesideLava = function* (c) {
 };
 const fireThrownSideways = function* (c) {
   yield* waitFlag(c, 'waterReady');
-  yield* upSteps(c, 23);
+  yield* upSteps(c, 31);
   yield* climbAboard(c, 'water');
   c.flag('mountedS');
   yield* until(c, () => c.player('water').grounded === 0, 0, 600, 'water to jump');
@@ -194,14 +194,14 @@ const fireThrownSideways = function* (c) {
 
 /** A boost on the ground floor, under the drop ledge in the middle floor (seven tiles up). */
 const fireUnderTheDrop = function* (c) {
-  yield* go(c, 16);
+  yield* go(c, 24);
   c.flag('fireReady');
   yield* springboard(c, 'mountedD');
   yield* wait(c, 3000);
 };
 const waterBoostsAtTheDrop = function* (c) {
   yield* waitFlag(c, 'fireReady');
-  yield* go(c, 15);
+  yield* go(c, 23);
   yield* climbAboard(c, 'fire');
   c.flag('mountedD');
   yield* ride(c, 'fire', 14);
@@ -237,7 +237,7 @@ const waterIntoGaleTwoHole = function* (c) {
 /** Skip the freeze: Fire stands on the floor beside the liquid pool and throws Water in sideways. */
 const fireBesidePool = function* (c) {
   yield* fireOpening(c);
-  yield* go(c, 27);
+  yield* go(c, 35);
   c.flag('fireAt27');
   yield* springboard(c, 'mountedP');
   yield* wait(c, 3000);
@@ -245,7 +245,7 @@ const fireBesidePool = function* (c) {
 const waterIntoPoolShaft = function* (c) {
   yield* waterOpening(c);
   yield* waitFlag(c, 'fireAt27');
-  yield* go(c, 26);
+  yield* go(c, 34);
   yield* climbAboard(c, 'fire');
   c.flag('mountedP');
   yield* until(c, () => c.player('fire').grounded === 0, 0, 600, 'fire to jump');
