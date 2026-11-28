@@ -16,7 +16,8 @@ melt ticks per one-tile block — but any level built on it can be lost for good
 the ice, so it was dropped.)
 
 ## Status
-- Design settled; building the map with a generator in the scratchpad.
+- level.json validates; solution passes `check` with no problems, but solves in only 16.6 s (< 20).
 
 ## Next
-- Generator -> level.json, `kit.mjs show`, then solution scripts.
+- Add a further phase so the puzzle (not the walk) is longer: a real shunt at the start
+  (Water from the back of the queue to the front) and/or a second crossing.
