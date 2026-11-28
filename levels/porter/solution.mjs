@@ -70,6 +70,8 @@ const air = function* (c) {
   yield* until(c, () => !onHead(c), IN_RIGHT, 120, 'the low roof to take the stone');
   yield* go(c, 37.5);
   yield* until(c, () => c.me.grounded === 1 && c.me.y > 16 * TILE, 0, 300, 'down the chute');
+  yield* go(c, 34.5);
+  yield* until(c, () => c.ent('gem_fire').s.gone === 1, 0, 1200, 'Fire to pass with the gem');
   yield* go(c, 33);
 };
 
@@ -90,7 +92,6 @@ const fire = function* (c) {
   yield* hop(c, 1, 15.2, 16);
   yield* go(c, 17.5);
   yield* until(c, () => c.me.y > 16 * TILE && c.me.grounded === 1, 0, 200, 'drop into the exit hall');
-  yield* until(c, () => c.player('air').inDoor === 1, 0, 2400, 'Air to get home');
   yield* go(c, 38);
   yield* go(c, 30);
 };
