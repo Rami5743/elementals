@@ -100,13 +100,64 @@ const earth = function* (c) {
   yield* enterHome(c, 3);
 };
 
+// ---- shortcuts that must fail -------------------------------------------------------------
+
+/** Fire catches the stone instead of Air and tries to carry it over: Fire cannot glide. */
+const fireCatches = function* (c) {
+  yield* wait(c, 20);
+  yield* rideGale(c, 11);
+  c.flag('fireUp');
+  yield* until(c, () => c.tx >= 15.2, IN_RIGHT | IN_JUMP, 300, 'fire to cross the shaft');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'fire to land on the launch ledge');
+  yield* go(c, 15.45, { tol: 3 });
+  c.flag('airReady');
+  yield* waitFlag(c, 'tipped');
+  yield* wait(c, 20);
+  yield* until(c, () => c.tx >= 19.3, IN_RIGHT, 300, 'fire to reach the lip');
+  for (let t = 0; t < 30; t++) yield IN_RIGHT | IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 600, 'fire to land');
+  yield* until(c, () => c.ent('drop').s.on === 1, IN_RIGHT, 3000, 'the stone to reach the chute');
+};
+/** Air holds the lift's call plate for Earth instead. */
+const airHoldsTheLift = function* (c) {
+  yield* rideGale(c, 10.6);
+  c.flag('airUp');
+  yield* waitFlag(c, 'loaded');
+  yield* go(c, 12);
+  yield* waitFlag(c, 'tipped');
+  yield* go(c, 11);
+  yield* until(c, () => c.ent('drop').s.on === 1, 0, 4000, 'the stone to reach the chute');
+};
+/** Earth tries to ride the gale up on Fire's head and skip the lift. */
+const fireCarriesEarth = function* (c) {
+  yield* go(c, 6, { noHop: true });
+  yield* until(c, () => c.has('earthOn'), 0, 900, 'earth to climb on');
+  yield* go(c, 8.6, { noHop: true }); // into the gale with Earth on its head
+  yield* until(c, () => c.bottom <= 7 * TILE, 0, 600, 'the gale to lift fire with earth aboard (fire at 8.6 in the gale)');
+};
+const earthRidesFire = function* (c) {
+  yield* until(c, () => c.player('fire').x <= 7 * TILE && c.player('fire').grounded === 1 && c.state.tick > 200, 0, 600, 'fire to wait by the gale');
+  yield* go(c, 7.3, { noHop: true });
+  for (let t = 0; t < 14; t++) yield IN_JUMP | (t > 5 ? IN_LEFT : 0);
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 120, 'earth to land');
+  yield* until(c, () => Math.abs(c.bottom - c.player('fire').y) <= 2, 0, 5, 'earth to be standing on fire');
+  c.flag('earthOn');
+  yield* until(c, () => c.bottom <= 7 * TILE, 0, 900, 'earth to be carried up to the deck');
+};
+const airWaits = function* (c) {
+  yield* rideGale(c, 10.6);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'earth', 'air'],
       scripts: { fire, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire catches the stone while Air holds the lift', scripts: { fire: fireCatches, earth, air: airHoldsTheLift }, maxTicks: 4000 },
+        { name: 'Earth rides the gale on Fire\'s head instead of the lift', scripts: { fire: fireCarriesEarth, earth: earthRidesFire, air: airWaits }, maxTicks: 2000 },
+      ],
     },
   ],
   roles: {
