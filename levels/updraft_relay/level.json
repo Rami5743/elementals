@@ -1,0 +1,167 @@
+{
+  "id": "updraft_relay",
+  "name": "Updraft Relay",
+  "order": 358,
+  "description": "Nothing lifts Earth from below. Somebody has to carry it, twice, before anybody else can fly.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Only Fire can stand in the lava, only Air in the mist: whoever stands at the foot of a shaft carries whoever rides on their head.",
+    "A gale lifts Fire with a passenger; a thermal lifts Air with one. Nothing lifts Earth on its own.",
+    "The plate at the top is heavy."
+  ],
+  "tiles": [
+    "########################################",
+    "##################....................##",
+    "##################....................##",
+    "##################....................##",
+    "##################..#..............#..##",
+    "##################..########=#######..##",
+    "##################..########.#######..##",
+    "##################..########.#######..##",
+    "##............####..########.#######..##",
+    "##............####..########.#######..##",
+    "##..................########.#######..##",
+    "##..#...............########.#######..##",
+    "##..#########=#VVVVV########.#######..##",
+    "##..#########.##############.#######..##",
+    "##..#########.##############.#######..##",
+    "##..#########.##############.#######..##",
+    "##..#####...#.#............#.#...###..##",
+    "##..........#.#............#.#........##",
+    "##....................................##",
+    "##LLLLL#################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      18,
+      18
+    ],
+    "water": [
+      20,
+      18
+    ],
+    "earth": [
+      22,
+      18
+    ],
+    "air": [
+      24,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "lava_gale",
+      "type": "fan",
+      "x": 2,
+      "y": 8,
+      "w": 2,
+      "h": 11,
+      "strength": 2.7
+    },
+    {
+      "id": "mist_thermal",
+      "type": "fan",
+      "x": 18,
+      "y": 1,
+      "w": 2,
+      "h": 11,
+      "strength": 1.54
+    },
+    {
+      "id": "express",
+      "type": "fan",
+      "x": 36,
+      "y": 1,
+      "w": 2,
+      "h": 18,
+      "strength": 1.54
+    },
+    {
+      "id": "hall_plate",
+      "type": "plate",
+      "x": 16,
+      "y": 18,
+      "targets": [
+        "lava_gale"
+      ]
+    },
+    {
+      "id": "loft_plate",
+      "type": "plate",
+      "x": 7,
+      "y": 11,
+      "targets": [
+        "mist_thermal"
+      ]
+    },
+    {
+      "id": "top_plate",
+      "type": "plate",
+      "x": 24,
+      "y": 4,
+      "weight": "heavy",
+      "targets": [
+        "express"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 2,
+      "y": 14
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 19,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 37,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 25,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 30,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 31,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 3
+    }
+  ]
+}

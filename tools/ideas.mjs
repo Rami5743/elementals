@@ -264,3 +264,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'brake-lets-the-loader-ride': { kind: 'spine', note: "A rope moves the instant it is out of balance, so whoever puts the counterweight on can never be the one it lifts: the pan leaves before they reach it. A brake breaks that: a door across the counterweight pan's own row (platforms pass through doors, but whatever rides on them cannot), so with the brake shut everything loaded on the pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across and board, and somebody already at the top lets go. The brake has to be set before the stone goes on, by the player whose instinct is to load first, and the release can only come from a partner who is already upstairs; a braked rope still shudders by a pixel, so the riders' pan has to sit a step down where the shudder is never a lip." },
 });
+
+// Coined while building Updraft Relay (2026-11-28).
+Object.assign(IDEAS, {
+  'moat-picks-the-carrier': { kind: 'spine', note: "An updraft shaft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool, so the moat decides who carries and the wind strength decides who may ride: a thermal (1.54) lifts Air with any one passenger, a gale (2.7) lifts Fire or Water with any one, and nothing lifts Earth from below. Earth can only ever go up as a passenger, carried by a different partner in each shaft, so the one body no wind lifts has to be ferried first whenever it is also the only one heavy enough to hold the plate that powers the next shaft." },
+});
