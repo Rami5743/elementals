@@ -150,13 +150,111 @@ const earth = function* (c) {
   yield* go(c, 2, { noHop: true });
 };
 
+// ---------------------------------------------------------------------------------------------
+// Shortcuts that must fail
+// ---------------------------------------------------------------------------------------------
+
+/** Earth: carried over the pool to the island, then straight to the bank plate; later fetches Water home. */
+function* earthWaitsOnBankPlate(c) {
+  yield* mount(c, 'water');
+  c.flag('e-up');
+  yield* ride(c, 'water', () => c.has('w-at-b'), 3000, 'Water to reach the island');
+  yield* dismount(c, 15);
+  c.flag('e-off-b');
+  yield* go(c, 8, { noHop: true });
+  yield* until(c, () => c.ent('gate_home').s.open >= 60, 0, 3000, 'the door home');
+  yield* until(c, () => c.has('w-at-b2'), 0, 1800, 'Water to come back to the island');
+  yield* go(c, 16, { noHop: true });
+  c.flag('e-at-b3');
+  yield* until(c, () => c.has('w-up3'), 0, 600, 'Water to climb on');
+  yield* go(c, 6, { noHop: true });
+  c.flag('e-at-a');
+  yield* until(c, () => c.has('w-in'), 0, 600, 'Water to go in');
+  yield* go(c, 2, { noHop: true });
+}
+/** Water, the shelf plate held, comes back to the island, rides Earth over the mud and goes home. */
+function* waterGoesHome(c) {
+  yield* until(c, () => c.ent('gate_home').s.open >= 60, 0, 1800, 'the door home');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 17 * TILE - 1, IN_DOWN, 120, 'dropping off the shelf');
+  yield* go(c, 17);
+  c.flag('w-at-b2');
+  yield* until(c, () => c.has('e-at-b3'), 0, 1800, 'Earth to come back over the mud');
+  yield* mount(c, 'earth');
+  c.flag('w-up3');
+  yield* ride(c, 'earth', () => c.has('e-at-a'), 3000, 'Earth to reach the west bank');
+  yield* dismount(c, 5);
+  yield* go(c, 1);
+  c.flag('w-in');
+}
+/** Water jumps for the pool shelf from the water itself, as high as it can, again and again. */
+function* waterJumpsFromThePool(c) {
+  yield* until(c, () => c.has('e-up'), 0, 600, 'Earth to climb on');
+  yield* go(c, 16);
+  c.flag('w-at-b');
+  yield* until(c, () => c.has('e-off-b'), 0, 600, 'Earth to step off');
+  yield* go(c, 25);
+  for (let i = 0; i < 8 && c.ent('plate_shelf').s.on !== 1; i++) {
+    for (let t = 0; t < 70; t++) yield t < 30 ? IN_JUMP : 0;
+  }
+  if (c.ent('plate_shelf').s.on !== 1) throw new Error('water could not jump onto the pool shelf from the water');
+  yield* waterGoesHome(c);
+}
+
+/** On Earth's head at the very edge of the island, Water leaps for the pool shelf. */
+function* waterLeapsFromIsland(c) {
+  yield* until(c, () => c.has('e-up'), 0, 600, 'Earth to climb on');
+  yield* go(c, 16);
+  c.flag('w-at-b');
+  yield* until(c, () => c.has('e-off-b'), 0, 600, 'Earth to step off');
+  yield* go(c, 14);
+  c.flag('w-ready');
+  yield* until(c, () => c.has('e-at-edge'), 0, 600, 'Earth to stand at the edge');
+  yield* mount(c, 'earth');
+  for (let t = 0; t < 120; t++) yield IN_RIGHT | (t < 30 ? IN_JUMP : 0);
+  if (c.ent('plate_shelf').s.on !== 1) throw new Error('water could not leap onto the pool shelf from the island');
+  yield* waterGoesHome(c);
+}
+function* earthStandsAtIslandEdge(c) {
+  yield* mount(c, 'water');
+  c.flag('e-up');
+  yield* ride(c, 'water', () => c.has('w-at-b'), 3000, 'Water to reach the island');
+  yield* dismount(c, 15);
+  c.flag('e-off-b');
+  yield* until(c, () => c.has('w-ready'), 0, 600, 'Water to stand aside');
+  yield* go(c, 17, { noHop: true });
+  yield* until(c, () => c.cx >= 17.55 * TILE, IN_RIGHT, 120, 'the edge');
+  c.flag('e-at-edge');
+  yield* until(c, () => c.ent('plate_shelf').s.on === 1, 0, 400, 'Water on the shelf');
+  yield* go(c, 8, { noHop: true });
+  yield* until(c, () => c.ent('gate_home').s.open >= 60, 0, 3000, 'the door home');
+  yield* until(c, () => c.has('w-at-b2'), 0, 1800, 'Water to come back to the island');
+  yield* go(c, 16, { noHop: true });
+  c.flag('e-at-b3');
+  yield* until(c, () => c.has('w-up3'), 0, 600, 'Water to climb on');
+  yield* go(c, 6, { noHop: true });
+  c.flag('e-at-a');
+  yield* until(c, () => c.has('w-in'), 0, 600, 'Water to go in');
+  yield* go(c, 2, { noHop: true });
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['water', 'earth'],
       scripts: { water, earth },
-      shortcuts: [],
+      shortcuts: [
+        {
+          name: 'Water jumps from the pool onto the shelf (no ice)',
+          scripts: { water: waterJumpsFromThePool, earth: earthWaitsOnBankPlate },
+          maxTicks: 6000,
+        },
+        {
+          name: 'Water leaps for the pool shelf from Earth\'s head at the island edge (no ice)',
+          scripts: { water: waterLeapsFromIsland, earth: earthStandsAtIslandEdge },
+          maxTicks: 6000,
+        },
+      ],
     },
   ],
   roles: {
