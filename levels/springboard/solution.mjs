@@ -254,6 +254,33 @@ const waterIntoPoolShaft = function* (c) {
   yield* expectFloor(c, TOP, 'the top floor');
 };
 
+/** From the top of the step (the highest place on the ground floor), lean for the drop ledge. */
+const fireOnTheStep = function* (c) {
+  yield* go(c, 12);
+  c.flag('fireAside');
+  yield* waitFlag(c, 'waterInCorridor');
+  yield* go(c, 27);
+  yield* jump(c, 1, { hold: 20, steerUntil: 28.3 });
+  yield* go(c, 28.2);
+  c.flag('fireReady');
+  yield* springboard(c, 'mountedD');
+  yield* wait(c, 3000);
+};
+const waterLeansForTheDrop = function* (c) {
+  yield* waitFlag(c, 'fireAside');
+  yield* upSteps(c, 31);
+  c.flag('waterInCorridor');
+  yield* waitFlag(c, 'fireReady');
+  // Fire's head is level with the corridor floor: walk straight onto it
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === c.player('fire').y && c.cx < c.player('fire').x + 15,
+    IN_LEFT, 300, 'water to step onto fire');
+  c.flag('mountedD');
+  yield* until(c, () => c.player('fire').grounded === 0, 0, 600, 'fire to jump');
+  yield* wait(c, 10);
+  yield* jump(c, -1, { hold: 30, steerUntil: 24 });
+  yield* expectFloor(c, MID, 'the middle floor');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -265,6 +292,7 @@ export const solutions = {
         { name: 'Water jumps off Fire\'s head without a boost', scripts: { fire: fireStandsStill, water: waterHeadJumps }, maxTicks: 2000 },
         { name: 'Water throws Fire sideways into the lava shaft', scripts: { fire: fireThrownSideways, water: waterBesideLava }, maxTicks: 2000 },
         { name: 'a boost on the ground floor reaches the middle floor', scripts: { fire: fireUnderTheDrop, water: waterBoostsAtTheDrop }, maxTicks: 2000 },
+        { name: 'a boost from the top of the step leans for the drop ledge', scripts: { fire: fireOnTheStep, water: waterLeansForTheDrop }, maxTicks: 2000 },
         { name: 'Fire throws Water sideways into the unfrozen water shaft', scripts: { fire: fireBesidePool, water: waterIntoPoolShaft }, maxTicks: 4000 },
         { name: 'Fire throws Water into the idle second gale\'s hole', scripts: { fire: fireBesideGaleTwo, water: waterIntoGaleTwoHole }, maxTicks: 4000 },
       ],
