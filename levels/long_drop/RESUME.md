@@ -20,6 +20,6 @@ with Water braking, because Fire is locked in and Air is the one carrying.
 - Stepping off the lip forward into the wind (instead of hopping back) lets it fly far.
 
 ## Status
-- `node kit.mjs check long_drop`: No problems, solved in 47.5 s.
+- `node kit.mjs check long_drop`: No problems, solved in 47.7 s, par 7200; exit is now a floor hatch (no doorstop); 4 shortcuts fail for the right reasons.
 - Next: shortcuts in solution.mjs, par ~7200, NOTES.md, meta.json, ideas.mjs key, novelty, build,
   catalog.

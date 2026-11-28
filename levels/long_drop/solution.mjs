@@ -95,6 +95,13 @@ function* toTheLip(c) {
   if (c.me.x > 9.06 * TILE || c.me.x < 8.8 * TILE) throw new Error(`water is not standing on the lip (x=${(c.me.x / TILE).toFixed(2)})`);
 }
 
+// Through the inner gate (Fire's key plate) and down the hatch (the near plate) to the exits.
+function* goHome(c, x) {
+  yield* until(c, () => open(c, 'innergate', 100) && c.ent('hatch').s.open >= 60, 0, 900, 'the inner gate and the hatch');
+  yield* until(c, () => c.me.y > 17.5 * TILE, IN_RIGHT, 300, 'drop through the hatch');
+  yield* go(c, x);
+}
+
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   // 1. Take the stone from its berth against the stop door.
@@ -115,8 +122,7 @@ const air = function* (c) {
   yield* letGo(c);
   yield* outOfTheVault(c);
   yield* until(c, () => on(c, 'near') && stoneStill(c), 0, 900, 'the stone on the near plate');
-  yield* until(c, () => open(c, 'exitgate', 100) && open(c, 'innergate', 100), 0, 900, 'both gates');
-  yield* go(c, 38);
+  yield* goHome(c, 38);
   c.flag('air-home');
 };
 
@@ -135,7 +141,7 @@ const water = function* (c) {
   yield* outOfTheVault(c);
   yield* go(c, 32);
   yield* waitFlag(c, 'air-home');
-  yield* go(c, 37);
+  yield* goHome(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -150,13 +156,111 @@ const fire = function* (c) {
   yield* go(c, 37);
 };
 
+// --- Shortcuts that must fail ------------------------------------------------------------------
+
+// Air brakes its own throw: after the lintel takes the stone, Air runs on down to the lip, stands in
+// the stone's way there and hops back over it. Water stays in the hall. The stone lands on Air's
+// shoulder as it catches up (Air is short), so Air can only carry it off again, never drop it short.
+/** @type {import('../../kit.mjs').Script} */
+const airSelfBrake = function* (c) {
+  yield* intoPocket(c);
+  yield* jumpOut(c);
+  yield* carryToTheTop(c);
+  yield* letGo(c);
+  yield* outOfTheVault(c);
+  yield* waitFlag(c, 'fire-in');
+  yield* intoPocket(c);
+  yield* jumpOut(c);
+  yield* carryToTheTop(c);
+  yield* until(c, () => stone(c).x < c.me.x - 6, IN_RIGHT, 120, 'the lintel to take the stone');
+  yield* until(c, () => c.me.x > 8.85 * TILE, IN_RIGHT, 200, 'run down to the lip ahead of the stone');
+  yield* wait(c, 60);
+  yield* hop(c, -1, 7, 18);
+  yield* wait(c, 120);
+  yield* until(c, () => c.me.y < 9 * TILE, IN_RIGHT, 300, 'step off into the wind');
+  yield* outOfTheVault(c);
+  yield* goHome(c, 38);
+  c.flag('air-home');
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterWaits = function* (c) {
+  yield* waitFlag(c, 'air-home');
+  yield* goHome(c, 37);
+};
+
+// The same, but Air steps forward off the lip into the wind instead of hopping back.
+/** @type {import('../../kit.mjs').Script} */
+const airSelfBrakeForward = function* (c) {
+  yield* intoPocket(c);
+  yield* jumpOut(c);
+  yield* carryToTheTop(c);
+  yield* letGo(c);
+  yield* outOfTheVault(c);
+  yield* waitFlag(c, 'fire-in');
+  yield* intoPocket(c);
+  yield* jumpOut(c);
+  yield* carryToTheTop(c);
+  yield* until(c, () => stone(c).x < c.me.x - 6, IN_RIGHT, 120, 'the lintel to take the stone');
+  yield* until(c, () => c.me.x > 8.85 * TILE, IN_RIGHT, 200, 'run down to the lip ahead of the stone');
+  yield* wait(c, 60);
+  yield* until(c, () => c.me.y < 9 * TILE, IN_RIGHT, 300, 'step off into the wind');
+  yield* outOfTheVault(c);
+  yield* goHome(c, 38);
+  c.flag('air-home');
+};
+
+// Fire is the brake for the last throw. It went into its room on the far throw and tries to come
+// back out once the stone is on its way back: the lava gate shut when the stone left the far plate.
+/** @type {import('../../kit.mjs').Script} */
+const fireComesOut = function* (c) {
+  yield* until(c, () => open(c, 'lavagate', 90), 0, 6000, 'the lava gate');
+  yield* upTheGale(c, 1);
+  yield* go(c, 36);
+  c.flag('fire-in');
+  yield* waitFlag(c, 'stone-back');
+  yield* go(c, 31.5);
+  yield* toTheLip(c);
+  c.flag('braking');
+  yield* until(c, () => stone(c).x > 7.5 * TILE && stone(c).x < 9 * TILE && stone(c).y > 9.5 * TILE && stoneStill(c), 0, 3000, 'the stone to stop against fire');
+  yield* hop(c, -1, 7, 18);
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterHome = function* (c) {
+  yield* waitFlag(c, 'air-home');
+  yield* goHome(c, 37);
+};
+
+// Only the far throw: Fire gets into its room and onto the key plate, but the hatch stays shut.
+/** @type {import('../../kit.mjs').Script} */
+const airOneThrow = function* (c) {
+  yield* intoPocket(c);
+  yield* jumpOut(c);
+  yield* carryToTheTop(c);
+  yield* letGo(c);
+  yield* outOfTheVault(c);
+  yield* goHome(c, 38);
+  c.flag('air-home');
+};
+/** @type {import('../../kit.mjs').Script} */
+const fireOnKey = function* (c) {
+  yield* until(c, () => open(c, 'lavagate', 90), 0, 6000, 'the lava gate');
+  yield* upTheGale(c, 1);
+  yield* go(c, 35);
+  yield* wait(c, 3000);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'air'],
       scripts: { fire, water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air brakes its own throw on the lip', scripts: { fire, water: waterWaits, air: airSelfBrake } },
+        { name: 'Air brakes its own throw and steps off forward', scripts: { fire, water: waterWaits, air: airSelfBrakeForward } },
+        { name: 'Fire leaves its room to brake the last throw', scripts: { fire: fireComesOut, water: waterHome, air } },
+        { name: 'Only the far throw', scripts: { fire: fireOnKey, water: waterHome, air: airOneThrow } },
+      ],
     },
   ],
   roles: {

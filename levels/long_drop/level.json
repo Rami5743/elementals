@@ -10,12 +10,12 @@
       "air"
     ]
   ],
-  "parTicks": 12000,
+  "parTicks": 7200,
   "hints": [
     "Nobody can push the stone. It rolls downhill, and only Air can carry it, by catching it in the pocket.",
     "Let go from the top, the stone flies far. Stopped by someone standing on the lip, and let go there, it drops short.",
     "To let it go from the lip, hop back up the slope over it. Stepping off into the wind lets it fly far.",
-    "The far plate lets Fire into its room; the near plate opens the way home. Both are needed, one at a time.",
+    "The far plate lets Fire into its room; the near plate opens the hatch home. Both are needed, one at a time.",
     "Once Fire is in its room, who is left to stand on the lip?"
   ],
   "tiles": [
@@ -36,10 +36,10 @@
     "##########.............#...............#",
     "##########.............................#",
     "##########.............\\...............#",
-    "########################\\...############",
-    "#########################\\.=############",
-    "##########################\\.############",
-    "###########################\\############",
+    "########################\\...######...###",
+    "#########################\\.=######.....#",
+    "##########################\\.######.....#",
+    "###########################\\######.....#",
     "########################################"
   ],
   "spawns": {
@@ -133,7 +133,7 @@
       "w": 2,
       "weight": "heavy",
       "targets": [
-        "exitgate"
+        "hatch"
       ]
     },
     {
@@ -164,18 +164,28 @@
       ]
     },
     {
-      "id": "exitgate",
+      "id": "innergate",
       "type": "door",
       "x": 33,
       "y": 13,
       "h": 4
     },
     {
-      "id": "innergate",
+      "id": "hatch",
       "type": "door",
-      "x": 36,
-      "y": 13,
-      "h": 4
+      "x": 35,
+      "y": 17,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "bubbler",
+      "type": "fan",
+      "x": 34,
+      "y": 16,
+      "w": 1,
+      "h": 5,
+      "strength": 2.7
     },
     {
       "id": "gem_water",
@@ -210,14 +220,14 @@
       "type": "exit",
       "element": "water",
       "x": 37,
-      "y": 15
+      "y": 19
     },
     {
       "id": "exit_air",
       "type": "exit",
       "element": "air",
       "x": 38,
-      "y": 15
+      "y": 19
     }
   ]
 }
