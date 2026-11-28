@@ -23,6 +23,8 @@ Ideas: `fan-passenger` (new at 4p) + coined `moat-picks-the-carrier`. Order 358.
 Abandoned first: a Lewis-Carroll pulley tower (Air = 1/2 on the rope). It had ~60% dead states
 and Fire/Water were always mere passengers.
 
-Status (milestone 2): level.json validates (generator: scratchpad gen.mjs, layout pasted in
-NOTES later). First solution script written; fails at "fire+earth up the lava: reach the foot"
-because the script compared tile index with centre (fixing: centres are x+0.5).
+Status (milestone 4): `node kit.mjs check updraft_relay` reports No problems, solved in 40.2 s
+(par 150 s). Shafts widened to two tiles (a rider landing off-centre was scraped into the lava in a
+one-wide shaft). Still to do: shortcut scripts (Air gliding over the lava moat, Water jumping the
+mist moat, Air+Earth up the express before the top plate is held), gems, par, NOTES.md, novelty
+(add `moat-picks-the-carrier` to tools/ideas.mjs), build + catalog.

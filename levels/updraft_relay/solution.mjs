@@ -6,12 +6,18 @@ const onHead = (c, el) => {
   return Math.abs((o.y + 0) - (c.me.y + (c.me.element === 'air' ? 28 : 30))) < 3 && Math.abs(o.x - c.me.x) < 26;
 };
 const row = (c) => c.bottom / TILE;
+const centre = (p) => (p.x + ({ fire: 22, water: 22, earth: 26, air: 20 })[p.element] / 2) / TILE;
+
+// Rider: stand on the carrier's head, keeping centred on it, until pred().
+function* ride(c, el, pred, what) {
+  yield* until(c, pred, 0, 3000, what);
+}
 
 // Carrier: walk to the foot of a shaft, ride the wind up until above `topRow`, then steer out
 // towards `outX` and land.
 function* rideShaft(c, footX, topRow, outX, what) {
   const dir = footX < c.tx ? IN_LEFT : IN_RIGHT;
-  yield* until(c, () => Math.abs(c.tx - footX) < 0.2, dir, 900, `${what}: reach the foot`);
+  yield* until(c, () => Math.abs(c.tx - footX) < 0.15, dir, 900, `${what}: reach the foot`);
   yield* until(c, () => row(c) < topRow, 0, 900, `${what}: rise`);
   const out = outX > c.tx ? IN_RIGHT : IN_LEFT;
   yield* until(c, () => (out === IN_RIGHT ? c.tx >= outX : c.tx <= outX), out, 300, `${what}: steer out`);
@@ -25,7 +31,7 @@ const fire = function* (c) {
   c.flag('fireReady1');
   yield* waitFlag(c, 'earthOn');
   yield* waitFlag(c, 'galeOn');
-  yield* rideShaft(c, 2, 10, 4.6, 'fire+earth up the lava');
+  yield* rideShaft(c, 3, 10, 5.6, 'fire+earth up the lava');
   c.flag('fireAtM1');
   yield* waitFlag(c, 'earthOff');
   // 2. back down the chute and fetch Air the same way
@@ -34,7 +40,7 @@ const fire = function* (c) {
   yield* go(c, 10);
   c.flag('fireReady2');
   yield* waitFlag(c, 'airOn');
-  yield* rideShaft(c, 2, 10, 4.6, 'fire+air up the lava');
+  yield* rideShaft(c, 3, 10, 5.6, 'fire+air up the lava');
   c.flag('fireAtM2');
   yield* waitFlag(c, 'airOff');
   // 3. hold the loft plate while Air carries Earth up the mist
@@ -50,7 +56,7 @@ const fire = function* (c) {
   yield* leap(c, 31);
   c.flag('fireOnAir');
   yield* waitFlag(c, 'expressFireDone');
-  yield* go(c, 31);
+  yield* go(c, 30);
   c.flag('fireHome');
 };
 
@@ -69,7 +75,7 @@ const water = function* (c) {
   yield* leap(c, 31);
   c.flag('waterOnAir');
   yield* waitFlag(c, 'expressWaterDone');
-  yield* go(c, 32);
+  yield* go(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -98,6 +104,10 @@ const air = function* (c) {
   yield* go(c, 11);
   yield* leap(c, 10);
   c.flag('airOn');
+  // in the gale Air lifts off Fire's head and rises beside it: get out first
+  yield* until(c, () => row(c) < 10, 0, 1500, 'Air to rise up the lava gale');
+  yield* until(c, () => c.tx >= 6.5, IN_RIGHT, 300, 'Air to steer out of the lava shaft');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'Air to land in the loft');
   yield* waitFlag(c, 'fireAtM2');
   yield* go(c, 11);
   c.flag('airOff');
@@ -115,7 +125,7 @@ const air = function* (c) {
   yield* waitFlag(c, 'fireReady3');
   c.flag('airReady3');
   yield* waitFlag(c, 'fireOnAir');
-  yield* rideShaft(c, 37, 4, 35, 'air+fire up the express');
+  yield* rideShaft(c, 37, 4, 34.4, 'air+fire up the express');
   c.flag('expressFireDone');
   yield* waitFlag(c, 'fireHome');
   // and once more for Water
@@ -125,10 +135,10 @@ const air = function* (c) {
   yield* waitFlag(c, 'waterReady');
   c.flag('airReady4');
   yield* waitFlag(c, 'waterOnAir');
-  yield* rideShaft(c, 37, 4, 35, 'air+water up the express');
+  yield* rideShaft(c, 37, 4, 34.4, 'air+water up the express');
   c.flag('expressWaterDone');
   yield* wait(c, 30);
-  yield* go(c, 33);
+  yield* go(c, 32);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
