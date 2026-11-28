@@ -62,3 +62,26 @@ level pan tips it).
 3. Only once a forced solution of 10+ moves exists: lay out the map (range 8 so nobody jumps
    between storeys; 2-tile launch tunnel with a roof overhang so nobody jumps out of it; check head
    boosts from the pans), then write the scripts.
+
+## Verdict (2026-11-28, resume session): dead for now
+
+About 15 minutes more solver work (`probes/sweep4.mjs`, every start including starts *on* the pans,
+draughts `C0->L8`, `C0->C8`, `L0->L8` or none, every return pocket):
+
+- **No draught: still no solution in any layout.** The energy argument holds: passengers rise only
+  as counterweight falls, and the only body that ever comes back up is Air, which is too light to
+  re-lift a fallen counterweight.
+- **With the boulder starting on the counter pan and a draught `C0 -> L8`: 720 solvable layouts,
+  but every one is degenerate.** The boulder (3) alone keeps the launch pan up against Air + Fire
+  or Air + Water (2), and the draught is a free ladder from the bottom to the launch pocket, so the
+  seesaw never moves after the first step. The single decision is "Earth's flight (Air + Earth = 3)
+  needs one more body on the counter pan"; the rest is ferrying. Longest BFS path is 24 moves, of
+  which about 4 are meaningful — far short of a forced 10.
+- A pulley does not escape the same argument: balanced pans keep their height, but raising the
+  launch pan still costs falling counterweight, and only Air (weighing 1/2 on a rope) returns to
+  pay it back.
+
+The weight-blind glide is real and measured; it needs a puzzle where weight on the *far* side, or
+a second lifting device that people (not only Air) can operate from below, feeds back into the
+near side. Nothing was deleted; the scaffold level.json / solution.mjs are untouched and this level
+must not be published.
