@@ -42,11 +42,11 @@
  ],
  "spawns": {
   "water": [
-   7,
+   31,
    16
   ],
   "earth": [
-   6,
+   32,
    16
   ]
  },
@@ -124,7 +124,7 @@
   {
    "id": "plate_bank",
    "type": "plate",
-   "x": 31,
+   "x": 8,
    "y": 16,
    "weight": "heavy",
    "targets": [
