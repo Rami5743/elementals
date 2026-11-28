@@ -12,13 +12,14 @@ Core idea key (coined): `boost-strands-the-springboard`.
 
 ## Status
 - [x] design written (this file)
-- [ ] level.json validates
-- [ ] solution runs
-- [ ] check passes
+- [x] level.json validates (generator: scratchpad gen.mjs; map is reproduced by the layout below)
+- [x] solution runs: check passes, 35.6 s, par 80 s, no shortcuts scripted yet
+- [ ] shortcut scripts, timing tune of the pool (D=600), NOTES.md, meta.json, novelty, build
 
 ## Measured
 - probe: Water on Fire's head, both on flat floor; rider jump offset d (ticks after carrier):
   d<=0: 3.63 tiles (plain head-stand); d=2: 4.47; d=6..26: 5.3–6.3; d=30: 4.78.
 
 ## Next
-Lay out the map with a generator in the scratchpad; probe a boost inside a one-wide shaft.
+Write shortcut scripts: Water throws Fire up the water shaft (Fire stranded behind the strip);
+boost from beside a shaft/gale column; head-stand without timing; Fire alone. Then NOTES/meta.
