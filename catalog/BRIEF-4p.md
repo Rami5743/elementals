@@ -33,23 +33,24 @@ together. `twist-undo`×35, `quorum`×33, `timed-window`×8, `twist-order`×8, `
 - `seam-is-two-keys` — A plate senses whatever overlaps it, and its sensor stops 2 px short of each edge of its tile, so anybody (or any crate or boulder) standing over the join of two adjacent plates presses both. A lock that counts presses therefore counts feet, not people: four keys can be held by two bodies, and a lock that looks as if it needs everybody on it lets someone through. A heavy plate beside a light one is two keys only for Earth or a stone and one for anyone else, so the same seam deals out keys by weight.
 - `first-grating-catches-the-counterweight` — A pulley platform sinking through a one-way grating leaves whatever it carries on top, so a counterweight running in a shaft of gratings sheds its load on the FIRST grating it meets going down — and a crate left on a grating stops the rising counterweight from below, so the lift opposite stops at the matching floor. The crate can only ever be put down one way and never pushed: to move it up a grating, enough riders on the lift must outweigh counterweight and crate together (the counterweight then picks it up as it rises), and then one of them must get off so that it comes back down and the higher grating catches it. Nobody can carry it down again.
 - `lift-lands-on-its-caller` — A lift that comes down only while something heavy is held at shoulder height in its shaft (a heavy plate hangs there), and that never crushes, so it settles on whatever called it: the caller is always underneath and can never ride, and the lift stops exactly one load above the floor and nowhere else, so it is never passing a ledge while uncalled. Earth on somebody's shoulders calls it, Earth standing on the stone calls it, and so does the stone riding on somebody's head, which is the only way the one heavy player can be somewhere else while it comes down.
+- `boost-strands-the-springboard` — A boost (the rider jumps a moment after the partner underneath leaves the ground) is the only thing that climbs four tiles: alone, or from a standing head, a player tops out at 3.6. Its window is a few tenths of a second, so it is a skill rather than a trick. Every boost leaves the springboard behind, so each one has to be paid back by a machine the rider works from above; and where the foot of the shaft is a liquid, only that liquid's element can be the springboard, so the shaft decides who goes up, not the players. Your own liquid is the one place you can never be thrown from, until it is frozen, and then only for as long as the ice lasts.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - door-pushes-you-through + twist-undo
+- boost-strands-the-springboard + boulder-float
 - fan-passenger + two-in-the-air-at-once
 - boulder-carry + drawbridge-eaten-back-to-the-mark
 - pound-chain + tower-presses-a-column
 - door-pushes-you-through + lock-per-element
+- belt-cargo + boost-strands-the-springboard
 - boulder-float + single-file-stone
 - dark + head-stack
 - first-grating-catches-the-counterweight + low-roof-no-jump
 - belt-reverse + stone-held-from-below
 - causeway-as-veto + fan-passenger
-- fan-passenger + three-load-rope-control
-- stand-aside-is-the-switch + timed-window
 
 ## This repo's 4-player levels
 

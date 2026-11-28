@@ -7578,6 +7578,44 @@
   ]
  },
  {
+  "id": "springboard",
+  "name": "Springboard",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-liquid-at-the-foot-of-the-shaft-picks-who-is-thrown",
+  "ideas": [
+   "boost-strands-the-springboard",
+   "freeze-bridge",
+   "twist-stranding",
+   "twist-backwards"
+  ],
+  "order": 158,
+  "line": "the boost as the only ladder. Every way up in this level is a one-wide shaft whose lip is exactly four tiles above its foot. Nobody jumps four tiles, and a jump off a partner who is standing still tops out at 3.63, so the only way up is a *boost*: the one underneath jumps, and the rider jumps off their head a moment later (anything from 1 to 24 ticks after the springboard leaves the ground, measured in this shaft; together or earlier is a plain head-jump and falls short). The springboard always stays behind. And the foot of each shaft is a liquid, so only that liquid's element can stand there and be the springboard: **the shaft decides who goes up**.",
+  "tokens": [
+   "ent:button",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:pool",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-all",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "steelyard",
   "name": "Steelyard",
   "source": "mine",
