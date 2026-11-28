@@ -176,6 +176,11 @@ landed, say in NOTES.md what you tried to invent first and why it did not work.
    Order numbering: 1xx for two players, 2xx for three, 3xx for four; take the next free number.
 3. Regenerate and commit:
 
+**Every player needs a gem.** Three stars are finish, finish within par, and take every gem, so a
+player with no gem of their own can never earn the third however well they play. `kit.mjs check`
+does not catch this — it only insists that the solution takes the gems that exist — but
+`node tools/audit.mjs --fast` does, and three levels reached `main` without one before it did.
+
 Before publishing, read the solve time `check` prints. **Under 20 seconds, go back to step 4** —
 the level is too small, and the fix is another phase of the puzzle, not a longer walk. Thirty
 seconds or more is the mark to aim at.

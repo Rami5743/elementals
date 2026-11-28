@@ -141,3 +141,9 @@ avoided, because the only way to keep the ice is to keep the far door shut. What
 first was Fire's ice as a one-pass ticket. That fact is real: a running pass costs a one-tile block
 17 of the 20 ticks that melt it. But any level built on it could be lost for good by a single
 hesitation on the ice, so it was dropped.
+
+## Gems
+
+The gems sit on the path each player already walks, added after the level was built: the level was
+first published without them, which left the third star — take every gem — out of reach. A later
+level in this shape should earn them with a small detour instead.

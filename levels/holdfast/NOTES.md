@@ -130,3 +130,9 @@ and rises only because the other lift arrived holding itself; and the one stone 
 that holds the hoist and then the key that opens the door. Ideas tried first and dropped: two lifts
 each held up by the other's top plate (an "arch" that collapses when either rider steps off), which
 read as too opaque to work out.
+
+## Gems
+
+The gems sit on the path each player already walks, added after the level was built: the level was
+first published without them, which left the third star — take every gem — out of reach. A later
+level in this shape should earn them with a small detour instead.

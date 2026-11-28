@@ -30,7 +30,12 @@ for (const id of fs.readdirSync(path.join(ROOT, 'levels')).sort()) {
     secs = m ? Number(m[1]) : null;
   }
   const players = level.supports[0].length;
+  // Three stars are finish, finish within par, and take every gem — so a level with no gem for
+  // some player denies that player the third star however well it plays.
+  const gems = new Set(level.entities.filter((e) => e.type === 'gem').map((e) => e.element));
+  const gemless = level.supports[0].filter((e) => !gems.has(e));
   const fails = [];
+  if (gemless.length) fails.push(`no gem for ${gemless.join(', ')}`);
   if (secs !== null && secs < 20) fails.push(`${secs}s`);
   if (barriers > 1) fails.push(`${barriers} barriers`);
   if (!interlock) fails.push('no interlock');
@@ -44,4 +49,4 @@ for (const r of rows) {
   console.log(`${mark} ${r.id.padEnd(15)} ${r.players}p ${String(r.secs ?? '?').padStart(5)}s  ${String(r.barriers).padStart(2)} barrier(s)  ${r.interlock ? 'interlock' : '         '}  ${r.fails.join(', ')}`);
 }
 console.log(`\n${rows.filter((r) => r.fails.length >= 3).length} to rebuild, ${rows.filter((r) => r.fails.length === 2).length} weak, ${rows.filter((r) => r.fails.length === 1).length} thin, ${rows.filter((r) => !r.fails.length).length} clear.`);
-console.log('A level fails on: a solution under 20 s, more than one element barrier, no interlock recorded, or a single idea.');
+console.log('A level fails on: no gem for one of its players, a solution under 20 s, more than one element\nbarrier, no interlock recorded, or a single idea.');

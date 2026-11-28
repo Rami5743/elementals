@@ -109,3 +109,9 @@ puzzle; nothing there has a grating in the counterweight's path.
 
 The idea is new to the vocabulary: `first-grating-catches-the-counterweight`
 (`node tools/novelty.mjs sash_weights`: PASS, invented).
+
+## Gems
+
+The gems sit on the path each player already walks, added after the level was built: the level was
+first published without them, which left the third star — take every gem — out of reach. A later
+level in this shape should earn them with a small detour instead.
