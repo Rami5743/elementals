@@ -22,5 +22,9 @@ Order 161.
 A missed catch rolls the stone onto a return lift that sends it back to the top of a slope.
 
 ## Status
-- passes: nothing yet (design only)
-- next: probe carry over a 3-tile ledge and the lintel scrape-off, then write the generator.
+- level.json validates (map built by a generator kept in the session scratchpad).
+- solution: Air drops into the pocket (a slope tile, turbine at (13,15) opens the stop door),
+  catches the stone and jumps out onto the hall. Pickup only works on a slope tile: on flat ground
+  the stone only touches Air's side and stays behind (measured).
+- next: full scripts (Air up the slope to the lintel, Fire brakes on the plate, fan, timed button,
+  catch again, stairs, scale), then shortcuts.
