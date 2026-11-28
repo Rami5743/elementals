@@ -1,26 +1,23 @@
 # RESUME — springboard (2p, Fire + Water, motor ON, order 158)
 
-**Design in two sentences.** Every way up in this level is a shaft whose foot is a pool of one
-element's liquid and whose lip is exactly four tiles up, which nobody reaches alone or from a
-partner's head (3.63 tiles) but a *boost* does (the rider jumps 2–30 ticks after the carrier,
-reaching 4–6.3 tiles) — so the liquid at the foot decides who is the springboard, and the
-springboard is always left behind. The two shafts (lava: Fire throws Water; water: Water throws
-Fire) feed one upper gallery whose machines must bring the stranded springboard up, and the order
-of throws, plus a lever that has to be thrown back, is the puzzle.
+**Design in two sentences.** Every way up is a one-wide shaft whose lip is four tiles above a
+liquid foot, reachable only by a timed boost (the rider jumps 1–24 ticks after the springboard;
+a plain head-jump reaches 3.63), so the liquid decides who is the springboard, and the springboard
+always stays behind. Water must be first up the water shaft, so Fire has to stand on Water's pool,
+frozen from a pad on the ground floor, and the two race the thaw (840 ticks) to boost Water up.
 
 Core idea key (coined): `boost-strands-the-springboard`.
 
-## Status
-- [x] design written (this file)
-- [x] level.json validates (generator: scratchpad gen.mjs; map is reproduced by the layout below)
-- [x] solution runs: check passes, 35.8 s, par 80 s; six shortcut scripts all fail for the right reason
-- pool duration 720 (script needs ~500 from leaving the pad to Fire off the ice); in-shaft boost works for rider delay 1..24 ticks
-- [ ] shortcut scripts, timing tune of the pool (D=600), NOTES.md, meta.json, novelty, build
+## Status: finished
+- `node kit.mjs check springboard`: No problems. Solved in 45.3 s, par 90 s, 2/2 gems; seven
+  shortcut scripts all fail for the intended reason.
+- `node tools/novelty.mjs springboard`: PASS (invented).
+- NOTES.md, meta.json written; build.mjs and catalog.mjs run.
 
 ## Measured
-- probe: Water on Fire's head, both on flat floor; rider jump offset d (ticks after carrier):
-  d<=0: 3.63 tiles (plain head-stand); d=2: 4.47; d=6..26: 5.3–6.3; d=30: 4.78.
+- probe: Water on Fire's head on flat floor; rider jump offset d: d<=0 3.63 tiles; d=2 4.47;
+  d=6..26 5.3–6.3; d=30 4.78. In the lava shaft the rider lands on the lip for d=1..24.
+- the scripted race needs ~600 ticks from Water leaving the pad to Fire stepping off the ice.
 
 ## Next
-Widen the map to the full 40 columns (+8 to everything right of x=13), retune pool duration,
-then NOTES.md, meta.json, novelty, build, catalog.
+Nothing. (The map generator lived in the scratchpad; level.json is the source of truth now.)
