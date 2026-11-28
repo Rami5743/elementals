@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 7200,
+  "parTicks": 4800,
   "hints": [
     "Each lift has a plate at its own top stop: once its load gets there, the load holds it up.",
     "The hoist only stays up for Earth riding the stone. The cage only rises when the hoist arrives held.",

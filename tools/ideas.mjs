@@ -284,3 +284,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'ice-while-the-way-off-is-shut': { kind: 'spine', note: "A pool's freeze pad and the door off its far shore stand in the same nook above a one-file corridor, wired inverted, so the pool is ice only while the way off it is shut: nobody can be held a crossing. The party walks out onto the ice and queues at the shut door, the pad-holder steps aside off the pad, and the door opens on a countdown that thaws the ice under the queue. Whoever holds the pad drops back into the line behind everyone, so Water ends every crossing last. The door has to be wide: a one-tile door comes to rest on whoever stands in it and holds itself open (measured), a wide one shoves them out of its far end and shuts." },
 });
+
+// Coined while building Holdfast (2026-11-28).
+Object.assign(IDEAS, {
+  'cargo-seals-its-own-lift': { kind: 'spine', note: "A powered lift wired to a plate hung at its OWN top stop (plates sense in mid-air), so the starter only has to run until the load arrives: from then on whatever the lift carried up holds it up, nobody below can call it back while it is loaded, and the only way to send it down is to take the load off at the top, which leaves the unloader up there, so a sealed lift never carries anyone down. Hang the plate at rider height over the stone instead of at the stone and only somebody riding the stone seals it (the stone alone, or the rider alone, comes straight back down). Wire the same plate to a second lift and that lift rises only when the first arrives held, carrying whoever stands on it, the one working the starter included. And the load on one lift can be the seal of the other, so the last one off a lift is holding up everything wired to it." },
+});

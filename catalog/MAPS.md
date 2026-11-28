@@ -11182,3 +11182,49 @@ Entities:
   X  exit_14      exit       at (33,17)  water
   X  exit_15      exit       at (38,17)  fire
 ```
+
+## Holdfast (`holdfast`) — 4p, core `whatever-a-lift-carries-up-holds-it-there`
+
+```
+Holdfast (holdfast) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #####.........D........#################
+ 3  #####...p.....DXXXX....#################
+ 4  #####.....O...DXXXX.p..#################
+ 5  #######..=###.######.=##################
+ 6  #######...###.######..##################
+ 7  #######...###.######..##################
+ 8  #######...###.######..##################
+ 9  #######...###.######..##################
+10  #######...###.######..##################
+11  #######...###.######..##################
+12  #######...###.######..##################
+13  #######...###.######..##################
+14  #......................................#
+15  #...................T..................#
+16  #......................................#
+17  #......................................#
+18  #......p...@......##=##...@.@.@........#
+19  ########=###########E###################
+20  ########E###############################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (11,18)  fire (26,18)  water (28,18)  air (30,18)
+Entities:
+  O  stone        boulder    at (10,4)
+  E  hoist        elevator   at (8,20)  <- turbine, seat, crown  mode powered  path (8,20)-(8,5)
+  E  cage         elevator   at (20,19)  <- seat, crown  mode powered  path (20,19)-(20,5)
+  T  turbine      turbine    at (20,15)  -> hoist
+  p  seat         plate      at (8,3)  -> hoist, cage  weight heavy
+  p  crown        plate      at (20,4)  -> hoist, cage, vault
+  p  key          plate      at (7,18)  -> vault  weight heavy
+  D  vault        door       at (14,2)  1x3  <- crown, key (needs 2)
+  X  exit_8       exit       at (15,3)  earth
+  X  exit_9       exit       at (16,3)  air
+  X  exit_10      exit       at (17,3)  water
+  X  exit_11      exit       at (18,3)  fire
+```
