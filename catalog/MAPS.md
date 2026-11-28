@@ -3165,6 +3165,51 @@ Entities:
   "  sign_5       sign       at (5,16)  "Two weigh more than the crate. One does not."
 ```
 
+## Springboard (`springboard`) — 2p, core `the-liquid-at-the-foot-of-the-shaft-picks-who-is-thrown`
+
+```
+Springboard (springboard) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ##....................................##
+ 6  ##....................................##
+ 7  ##......X..........X..................##
+ 8  ##......X..........X.......l....*.....##
+ 9  ##^###########################WWWWW#=###
+10  ##^..................................###
+11  ##^........!.........................###
+12  ##^.....b..!.........................###
+13  ##S##^##################=########=##W###
+14  #....^............................######
+15  #....^............................######
+16  #....^.........................*..######
+17  #....^.......................####L######
+18  #....^......................############
+19  #@.@.^....f.................############
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (3,19)  water (1,19)
+Entities:
+  ^  fan1         fan        at (5,13)  1x7  <- fanbutton  strength 2.7
+  b  fanbutton    button     at (8,12)  -> fan1  mode timed  duration 300
+  f  pad          freezepad  at (10,19)  -> pool
+  W  pool         pool       at (36,13)  <- pad  duration 840
+  ^  fan2         fan        at (2,9)  1x4  <- lever  strength 2.7
+  l  lever        lever      at (27,8)  -> fan2
+  X  exit_6       exit       at (8,7)  fire
+  X  exit_7       exit       at (19,7)  water
+  *  gem_8        gem        at (31,16)  fire
+  *  gem_9        gem        at (32,8)  water
+  !  checkpoint_10 checkpoint at (11,11)
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

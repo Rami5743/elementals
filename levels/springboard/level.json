@@ -1,0 +1,139 @@
+{
+  "id": "springboard",
+  "name": "Springboard",
+  "order": 158,
+  "description": "Every way up is four tiles: one of you jumps, the other jumps off them, and the one underneath stays behind.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Nobody climbs four tiles alone, or from a head. Jump together: the one on top jumps a moment after the one below.",
+    "Whoever stands in the liquid at the foot of a shaft is the springboard. Only Fire can stand in lava.",
+    "Fire cannot cross the water upstairs. Water has to be the one who goes up the water shaft.",
+    "Freeze the pool from the pad downstairs, then race up: Fire stands on the ice and throws Water."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##....................................##",
+    "##....................................##",
+    "##....................................##",
+    "##....................................##",
+    "##.###########################WWWWW#=###",
+    "##...................................###",
+    "##...................................###",
+    "##...................................###",
+    "##S##.##################=########=##W###",
+    "#.................................######",
+    "#.................................######",
+    "#.................................######",
+    "#............................####L######",
+    "#...........................############",
+    "#...........................############",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      3,
+      19
+    ],
+    "water": [
+      1,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "fan1",
+      "type": "fan",
+      "x": 5,
+      "y": 13,
+      "w": 1,
+      "h": 7,
+      "strength": 2.7
+    },
+    {
+      "id": "fanbutton",
+      "type": "button",
+      "x": 8,
+      "y": 12,
+      "mode": "timed",
+      "duration": 300,
+      "targets": [
+        "fan1"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 10,
+      "y": 19,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 36,
+      "y": 13,
+      "w": 1,
+      "duration": 840
+    },
+    {
+      "id": "fan2",
+      "type": "fan",
+      "x": 2,
+      "y": 9,
+      "w": 1,
+      "h": 4,
+      "strength": 2.7
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 27,
+      "y": 8,
+      "targets": [
+        "fan2"
+      ]
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 8,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 19,
+      "y": 7
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 31,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 32,
+      "y": 8
+    },
+    {
+      "type": "checkpoint",
+      "x": 11,
+      "y": 11
+    }
+  ]
+}

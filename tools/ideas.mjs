@@ -234,3 +234,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'lift-lands-on-its-caller': { kind: 'spine', note: "A lift that comes down only while something heavy is held at shoulder height in its shaft (a heavy plate hangs there), and that never crushes, so it settles on whatever called it: the caller is always underneath and can never ride, and the lift stops exactly one load above the floor and nowhere else, so it is never passing a ledge while uncalled. Earth on somebody's shoulders calls it, Earth standing on the stone calls it, and so does the stone riding on somebody's head, which is the only way the one heavy player can be somewhere else while it comes down." },
 });
+
+// Coined while building Springboard (2026-11-28).
+Object.assign(IDEAS, {
+  'boost-strands-the-springboard': { kind: 'spine', note: "A boost (the rider jumps a moment after the partner underneath leaves the ground) is the only thing that climbs four tiles: alone, or from a standing head, a player tops out at 3.6. Its window is a few tenths of a second, so it is a skill rather than a trick. Every boost leaves the springboard behind, so each one has to be paid back by a machine the rider works from above; and where the foot of the shaft is a liquid, only that liquid's element can be the springboard, so the shaft decides who goes up, not the players. Your own liquid is the one place you can never be thrown from, until it is frozen, and then only for as long as the ice lasts." },
+});
