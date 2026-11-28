@@ -3269,6 +3269,54 @@ Entities:
   *  gem_water    gem        at (11,4)  water
 ```
 
+## Wind Cap (`wind_cap`) — 2p, core `whoever-stands-in-the-cap-decides-whether-air-goes-up-or-down`
+
+```
+Wind Cap (wind_cap) for earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ###..D..^..................D.........###
+ 6  ###X.D..^..................D.........###
+ 7  ###X.D..^...*......pp......D...*...T.###
+ 8  ########=##########==###################
+ 9  ########^##########^^###################
+10  ########^##########^^###################
+11  ########^##########^^###################
+12  ########^##########^^###################
+13  ########^##########^^###################
+14  ########^##########^^###################
+15  ########^##########^^###################
+16  ########^##########^^###################
+17  #.......^..........^^..................#
+18  #.......^..........^^................X.#
+19  #.......^......@.@.^^...p.....*....*.X.#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (15,19)  earth (17,19)
+Entities:
+  ^  shaft        fan        at (19,9)  2x11  <- cap, brake  strength 1.54  invert
+  ^  draught      fan        at (8,9)  1x11  <- cap, brake  strength 0.9  invert
+  ^  draught_top  fan        at (8,5)  1x3  <- cap, brake  strength 0.9  invert
+  p  cap          plate      at (19,7)  2x1  -> shaft, draught, draught_top, gate
+  p  brake        plate      at (24,19)  -> shaft, draught, draught_top  weight heavy
+  D  gate         door       at (27,5)  1x3  <- cap
+  T  turbine      turbine    at (35,7)  -> home
+  D  home         door       at (5,5)  1x3  <- turbine  latch
+  *  gem_8        gem        at (31,7)  air
+  *  gem_9        gem        at (30,19)  air
+  *  gem_10       gem        at (12,7)  earth
+  *  gem_11       gem        at (35,19)  earth
+  X  exit_12      exit       at (3,6)  earth
+  X  exit_13      exit       at (37,18)  air
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

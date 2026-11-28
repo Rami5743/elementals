@@ -1,0 +1,169 @@
+{
+  "id": "wind_cap",
+  "name": "Wind Cap",
+  "order": 160,
+  "description": "The wind stops where its plate is. Standing in the plate stops it everywhere.",
+  "supports": [
+    [
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Nobody rides the wind out of the shaft. At the top of the ride, Earth can jump off Air's head into the hall.",
+    "While anybody stands on the shelf, no wind blows anywhere, and the gate to the turbine is open.",
+    "Air cannot fly up while Earth holds the cap, and cannot come down unless somebody does."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "###..................................###",
+    "###..................................###",
+    "###..................................###",
+    "########=##########==###################",
+    "########.##########..###################",
+    "########.##########..###################",
+    "########.##########..###################",
+    "########.##########..###################",
+    "########.##########..###################",
+    "########.##########..###################",
+    "########.##########..###################",
+    "########.##########..###################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      15,
+      19
+    ],
+    "earth": [
+      17,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "shaft",
+      "type": "fan",
+      "x": 19,
+      "y": 9,
+      "w": 2,
+      "h": 11,
+      "strength": 1.54,
+      "invert": true
+    },
+    {
+      "id": "draught",
+      "type": "fan",
+      "x": 8,
+      "y": 9,
+      "w": 1,
+      "h": 11,
+      "strength": 0.9,
+      "invert": true
+    },
+    {
+      "id": "draught_top",
+      "type": "fan",
+      "x": 8,
+      "y": 5,
+      "w": 1,
+      "h": 3,
+      "strength": 0.9,
+      "invert": true
+    },
+    {
+      "id": "cap",
+      "type": "plate",
+      "x": 19,
+      "y": 7,
+      "w": 2,
+      "targets": [
+        "shaft",
+        "draught",
+        "draught_top",
+        "gate"
+      ]
+    },
+    {
+      "id": "brake",
+      "type": "plate",
+      "x": 24,
+      "y": 19,
+      "weight": "heavy",
+      "targets": [
+        "shaft",
+        "draught",
+        "draught_top"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 27,
+      "y": 5,
+      "h": 3
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 35,
+      "y": 7,
+      "targets": [
+        "home"
+      ]
+    },
+    {
+      "id": "home",
+      "type": "door",
+      "x": 5,
+      "y": 5,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 31,
+      "y": 7
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 30,
+      "y": 19
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 12,
+      "y": 7
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 35,
+      "y": 19
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 3,
+      "y": 6
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 37,
+      "y": 18
+    }
+  ]
+}

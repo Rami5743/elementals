@@ -8835,6 +8835,41 @@
   ]
  },
  {
+  "id": "wind_cap",
+  "name": "Wind Cap",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "whoever-stands-in-the-cap-decides-whether-air-goes-up-or-down",
+  "ideas": [
+   "cap-plate-stills-its-own-draught",
+   "wind-off-enables-descent",
+   "twist-undo",
+   "machine-strands-operator"
+  ],
+  "order": 160,
+  "line": "a plate hung in an updraft's own column and wired to it inverted. A rider is lifted only until its head reaches the plate, so nobody ever rides out of the shaft. And whoever *stands* in the plate stills every draught in the level for as long as they stay. That one spot decides whether Air may go up or down, never both at once, and the player standing in it has to give it up and take it back in turn.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:invert:fan",
+   "opt:latch",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "windfall_quartet",
   "name": "Windfall Quartet",
   "source": "mine",

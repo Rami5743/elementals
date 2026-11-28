@@ -35,6 +35,7 @@ together. `twist-undo`×35, `quorum`×33, `timed-window`×8, `twist-order`×8, `
 - `boost-strands-the-springboard` — A boost (the rider jumps a moment after the partner underneath leaves the ground) is the only thing that climbs four tiles: alone, or from a standing head, a player tops out at 3.6. Its window is a few tenths of a second, so it is a skill rather than a trick. Every boost leaves the springboard behind, so each one has to be paid back by a machine the rider works from above; and where the foot of the shaft is a liquid, only that liquid's element can be the springboard, so the shaft decides who goes up, not the players. Your own liquid is the one place you can never be thrown from, until it is frozen, and then only for as long as the ice lasts.
 - `lintel-unloads-the-glider` — A boulder that falls on Air's head rides there through a whole glide (measured: the glide is unchanged, though no fan will lift Air while it carries one), so the one object only Earth can push can travel by air to a place Earth never reaches. What puts it down is a roof hung across the flight path: met in the right height band, the stone strikes the lintel and drops straight down while Air passes underneath and flies on. A second, higher lintel a little earlier strips the stone off into the pit if Air comes in too high, so the delivery is a flight through a window about a tile tall, not just a long enough glide.
 - `belt-plate-held-only-by-a-jam` — A belt that runs only while a plate lying on its own surface is pressed carries off whatever presses it, so the plate cannot be held by standing on it: only something jammed against a shut door at the belt's end holds it, and only for as long as the door stays shut. Faster than anyone walks and under a one-tile roof, the belt pins a player who holds it there until the door opens; opening the door is the only release, and in the same instant it carries the jam forward through the doorway and switches off everything the plate was holding open. A crate does the same job without being trapped, but only against a shut door, so the door that let the first holder out has to be shut again before the crate can take their place.
+- `cap-plate-stills-its-own-draught` — A plate hung in an updraft's own column, wired to it inverted: a rider is lifted only until its head reaches the plate and then bobs just under it, so the plate is a stop, and nobody ever rides out onto the shelf beneath it (only a passenger jumping off the rider's head gets up). Whoever STANDS in the plate stills that draught, and every other draught wired to it, for as long as they stay: Air can then come down a shaft it could never descend, but cannot fly up any draught either. So whoever stands in the cap decides whether Air may go up or down, and has to give the cap up and take it back in turn.
 
 ## Pairings not yet seen at this count
 
@@ -43,7 +44,6 @@ target.
 - drawbridge-eaten-back-to-the-mark + invert-door
 - lock-per-element + seam-is-two-keys
 - single-file-stone + twist-order
-- seam-is-two-keys + send-one-through
 - mass-adds-on-the-beam + reversible-switch-maze
 - first-grating-catches-the-counterweight + invert-door
 - lintel-unloads-the-glider + twist-undo
@@ -52,6 +52,7 @@ target.
 - glide-dismount + send-one-through
 - belt-reverse + partner-builds-your-landing
 - fan-passenger + lift-press
+- fan-passenger + freeze-bridge
 
 ## This repo's 4-player levels
 

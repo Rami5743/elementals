@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 182 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 183 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (60)
+## 2 players — this repo (61)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -267,6 +267,10 @@ Totals: 79 campaign levels, 182 in this repo, of which 11 now ship in the campai
   - idea: a belt that runs only while a plate on its own surface is pressed, so it carries off whatever presses it. The plate holds only against something jammed on the shut little door at the belt's end, and opening that door is what lets the jam through.
   - ideas: belt-plate-held-only-by-a-jam, twist-undo, machine-strands-operator
   - features: ent:belt ent:box ent:door ent:elevator ent:fan ent:firewall ent:lever ent:plate opt:belt:blocks-fire-water opt:belt:walkable opt:elevator:loop opt:fan:lifts-fire-water tile:one-way
+- **Wind Cap** `wind_cap` (2p: earth+air) core=`whoever-stands-in-the-cap-decides-whether-air-goes-up-or-down` challenge=mind par=6000
+  - idea: a plate hung in an updraft's own column and wired to it inverted. A rider is lifted only until its head reaches the plate, so nobody ever rides out of the shaft. And whoever *stands* in the plate stills every draught in the level for as long as they stay. That one spot decides whether Air may go up or down, never both at once, and the player standing in it has to give it up and take it back in turn.
+  - ideas: cap-plate-stills-its-own-draught, wind-off-enables-descent, twist-undo, machine-strands-operator
+  - features: ent:door ent:fan ent:plate ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:heavy-plate opt:invert:fan opt:latch tile:one-way
 
 ## 2 players — campaign (34)
 

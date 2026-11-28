@@ -254,3 +254,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'belt-plate-held-only-by-a-jam': { kind: 'spine', note: "A belt that runs only while a plate lying on its own surface is pressed carries off whatever presses it, so the plate cannot be held by standing on it: only something jammed against a shut door at the belt's end holds it, and only for as long as the door stays shut. Faster than anyone walks and under a one-tile roof, the belt pins a player who holds it there until the door opens; opening the door is the only release, and in the same instant it carries the jam forward through the doorway and switches off everything the plate was holding open. A crate does the same job without being trapped, but only against a shut door, so the door that let the first holder out has to be shut again before the crate can take their place." },
 });
+
+// Coined while building Wind Cap (2026-11-28).
+Object.assign(IDEAS, {
+  'cap-plate-stills-its-own-draught': { kind: 'spine', note: "A plate hung in an updraft's own column, wired to it inverted: a rider is lifted only until its head reaches the plate and then bobs just under it, so the plate is a stop, and nobody ever rides out onto the shelf beneath it (only a passenger jumping off the rider's head gets up). Whoever STANDS in the plate stills that draught, and every other draught wired to it, for as long as they stay: Air can then come down a shaft it could never descend, but cannot fly up any draught either. So whoever stands in the cap decides whether Air may go up or down, and has to give the cap up and take it back in turn." },
+});
