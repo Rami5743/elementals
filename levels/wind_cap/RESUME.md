@@ -25,5 +25,6 @@ Air down.
   to rescue an Air stranded up top; does NOT open GT).
 
 ## Status
-- Design written. Nothing built yet. Next: generator script in scratchpad, then probe Earth riding
-  Air's head into the fan and jumping onto the shelf.
+- level.json validates; solution passes `check` (29.1 s, 4/4 gems, no problems).
+- Next: shortcut scripts (Air holds cap and runs; Earth brakes from below; Air carries Earth up the
+  weak draught), NOTES.md, meta.json, novelty, build + catalog.
