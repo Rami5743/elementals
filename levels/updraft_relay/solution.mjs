@@ -1,17 +1,7 @@
 // Updraft Relay: solution scripts. See NOTES.md for the plan.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, leap, until, wait, drop, waitFlag, runJump } from '../../kit.mjs';
 
-const onHead = (c, el) => {
-  const o = c.player(el);
-  return Math.abs((o.y + 0) - (c.me.y + (c.me.element === 'air' ? 28 : 30))) < 3 && Math.abs(o.x - c.me.x) < 26;
-};
 const row = (c) => c.bottom / TILE;
-const centre = (p) => (p.x + ({ fire: 22, water: 22, earth: 26, air: 20 })[p.element] / 2) / TILE;
-
-// Rider: stand on the carrier's head, keeping centred on it, until pred().
-function* ride(c, el, pred, what) {
-  yield* until(c, pred, 0, 3000, what);
-}
 
 // Carrier: walk to the foot of a shaft, ride the wind up until above `topRow`, then steer out
 // towards `outX` and land.

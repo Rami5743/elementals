@@ -8623,6 +8623,39 @@
   }
  },
  {
+  "id": "updraft_relay",
+  "name": "Updraft Relay",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-one-no-wind-lifts-has-to-go-up-first",
+  "ideas": [
+   "fan-passenger",
+   "moat-picks-the-carrier",
+   "hold-switch",
+   "twist-order"
+  ],
+  "order": 358,
+  "line": "the moat picks the carrier. An updraft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool; the wind decides who may ride along. Nothing lifts Earth from below, so Earth only ever goes up as a passenger, and here it has to go first, because it is the only weight that can hold the plate that switches on the shaft everybody else needs.",
+  "tokens": [
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "upstream",
   "name": "Upstream",
   "source": "mine",

@@ -29,6 +29,7 @@ together. `twist-undo`×36, `twist-order`×9, `invert-door`×8, `timed-window`×
 - `lift-lands-on-its-caller` — A lift that comes down only while something heavy is held at shoulder height in its shaft (a heavy plate hangs there), and that never crushes, so it settles on whatever called it: the caller is always underneath and can never ride, and the lift stops exactly one load above the floor and nowhere else, so it is never passing a ledge while uncalled. Earth on somebody's shoulders calls it, Earth standing on the stone calls it, and so does the stone riding on somebody's head, which is the only way the one heavy player can be somewhere else while it comes down.
 - `lintel-unloads-the-glider` — A boulder that falls on Air's head rides there through a whole glide (measured: the glide is unchanged, though no fan will lift Air while it carries one), so the one object only Earth can push can travel by air to a place Earth never reaches. What puts it down is a roof hung across the flight path: met in the right height band, the stone strikes the lintel and drops straight down while Air passes underneath and flies on. A second, higher lintel a little earlier strips the stone off into the pit if Air comes in too high, so the delivery is a flight through a window about a tile tall, not just a long enough glide.
 - `ferryman-is-a-key` — The only vehicle between two banks is a player, and the lock that frees the last passenger counts bodies on the far bank: more bodies than there are passengers to put there before that last one goes. So the ferryman has to be one of the keys. It delivers the others, then parks on the far bank as the last key and strands itself there, and only someone left on the near bank can call it home again: the very passenger the lock was for, who therefore has to stay behind and do the calling before anything can carry them.
+- `moat-picks-the-carrier` — An updraft shaft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool, so the moat decides who carries and the wind strength decides who may ride: a thermal (1.54) lifts Air with any one passenger, a gale (2.7) lifts Fire or Water with any one, and nothing lifts Earth from below. Earth can only ever go up as a passenger, carried by a different partner in each shaft, so the one body no wind lifts has to be ferried first whenever it is also the only one heavy enough to hold the plate that powers the next shaft.
 
 ## Pairings not yet seen at this count
 
@@ -38,14 +39,14 @@ target.
 - door-pushes-you-through + twist-self-block
 - glide-dismount + plank-sums-plate-maxes
 - lock-per-element + one-way-drop
-- counterweight-you-must-remove + lintel-unloads-the-glider
-- counterweight-you-must-remove + two-is-not-heavy
-- drawbridge-eaten-back-to-the-mark + one-way-press
 - plank-sums-plate-maxes + twist-undo
-- counterweight-you-must-remove + stone-ferry
 - glide-dismount + lintel-unloads-the-glider
 - hop-beats-belt + two-is-not-heavy
 - plank-sums-plate-maxes + stock-before-it-seals
+- door-pushes-you-through + glide-passenger
+- glide-dismount + lift-lands-on-its-caller
+- lock-per-element + send-one-through
+- lock-per-element + twist-sacrifice
 
 ## This repo's 2-player levels
 

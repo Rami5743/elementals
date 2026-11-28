@@ -10829,3 +10829,51 @@ Entities:
   *  gem_water    gem        at (14,12)  water
   *  gem_earth    gem        at (36,19)  earth
 ```
+
+## Updraft Relay (`updraft_relay`) — 4p, core `the-one-no-wind-lifts-has-to-go-up-first`
+
+```
+Updraft Relay (updraft_relay) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##################^^................^^##
+ 2  ##################^^................^^##
+ 3  ##################^^.....X....XXX...^^##
+ 4  ##################^^#...pX....XXX..#^^##
+ 5  ##################^^########=#######^^##
+ 6  ##################^*########.#######^^##
+ 7  ##################^^########.#######^^##
+ 8  ##^^..........####^^########.#######^^##
+ 9  ##^^..........####^^########.#######^^##
+10  ##^^..............^^########.#######^*##
+11  ##^^#..p..........^^########.#######^^##
+12  ##*^#########=#VVVVV########.#######^^##
+13  ##^^#########.##############.#######^^##
+14  ##*^#########.##############.#######^^##
+15  ##^^#########.##############.#######^^##
+16  ##^^#####...#.#............#.#...###^^##
+17  ##^^........#.#............#.#......^^##
+18  ##^^............p.@.@.@.@...........^^##
+19  ##LLLLL#################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (18,18)  water (20,18)  earth (22,18)  air (24,18)
+Entities:
+  ^  lava_gale    fan        at (2,8)  2x11  <- hall_plate  strength 2.7
+  ^  mist_thermal fan        at (18,1)  2x11  <- loft_plate  strength 1.54
+  ^  express      fan        at (36,1)  2x18  <- top_plate  strength 1.54
+  p  hall_plate   plate      at (16,18)  -> lava_gale
+  p  loft_plate   plate      at (7,11)  -> mist_thermal
+  p  top_plate    plate      at (24,4)  -> express  weight heavy
+  *  gem_6        gem        at (2,14)  fire
+  *  gem_7        gem        at (2,12)  earth
+  *  gem_8        gem        at (19,6)  air
+  *  gem_9        gem        at (37,10)  water
+  X  exit_10      exit       at (25,3)  earth
+  X  exit_11      exit       at (30,3)  fire
+  X  exit_12      exit       at (31,3)  water
+  X  exit_13      exit       at (32,3)  air
+```

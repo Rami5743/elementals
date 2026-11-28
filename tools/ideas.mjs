@@ -249,3 +249,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'ferryman-is-a-key': { kind: 'spine', note: "The only vehicle between two banks is a player, and the lock that frees the last passenger counts bodies on the far bank: more bodies than there are passengers to put there before that last one goes. So the ferryman has to be one of the keys. It delivers the others, then parks on the far bank as the last key and strands itself there, and only someone left on the near bank can call it home again: the very passenger the lock was for, who therefore has to stay behind and do the calling before anything can carry them." },
 });
+
+// Coined while building Updraft Relay (2026-11-28).
+Object.assign(IDEAS, {
+  'moat-picks-the-carrier': { kind: 'spine', note: "An updraft shaft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool, so the moat decides who carries and the wind strength decides who may ride: a thermal (1.54) lifts Air with any one passenger, a gale (2.7) lifts Fire or Water with any one, and nothing lifts Earth from below. Earth can only ever go up as a passenger, carried by a different partner in each shaft, so the one body no wind lifts has to be ferried first whenever it is also the only one heavy enough to hold the plate that powers the next shaft." },
+});
