@@ -1,0 +1,169 @@
+{
+  "id": "porter",
+  "name": "Porter",
+  "order": 161,
+  "description": "Nobody here can push the stone. It only goes downhill, unless Air is in its way.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Without Earth the stone only rolls downhill. Air can carry it: stand on the slope in its way, then jump.",
+    "Fire stops the stone too, and keeps it where it stopped. Where Fire stands decides what the stone holds down.",
+    "The fan only runs while the stone sits on its plate. Press the button up there before you take the stone away."
+  ],
+  "tiles": [
+    "########################################",
+    "#####........#........#...........###..#",
+    "#####........#........#...........###..#",
+    "#####........#.####..##................#",
+    "#####.................#.........#####..#",
+    "#####.................#.........#####..#",
+    "#####.................#.........#####..#",
+    "#####.................#......########..#",
+    "#####\\..#.............#......########..#",
+    "######\\...............#......########..#",
+    "#######\\..................###########..#",
+    "########\\.................###########..#",
+    "#########\\................###########..#",
+    "##########\\...###..##################..#",
+    "###########\\.=###..##################..#",
+    "############\\.#........................#",
+    "#############\\#........................#",
+    "###############........................#",
+    "###############........................#",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      16,
+      12
+    ],
+    "air": [
+      17,
+      12
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 10,
+      "y": 12,
+      "rolls": true
+    },
+    {
+      "id": "stop",
+      "type": "door",
+      "x": 11,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "pocket",
+      "type": "turbine",
+      "x": 13,
+      "y": 15,
+      "targets": [
+        "stop"
+      ]
+    },
+    {
+      "id": "brake",
+      "type": "plate",
+      "x": 9,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "fan"
+      ]
+    },
+    {
+      "id": "fan",
+      "type": "fan",
+      "x": 19,
+      "y": 1,
+      "w": 2,
+      "h": 12,
+      "strength": 0.9
+    },
+    {
+      "id": "call",
+      "type": "button",
+      "x": 16,
+      "y": 2,
+      "mode": "timed",
+      "duration": 480,
+      "targets": [
+        "stairgate"
+      ]
+    },
+    {
+      "id": "stairgate",
+      "type": "door",
+      "x": 22,
+      "y": 10,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 33,
+      "y": 3,
+      "weight": "heavy",
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 17,
+      "y": 13,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 38,
+      "y": 18
+    },
+    {
+      "id": "gem_air_loft",
+      "type": "gem",
+      "element": "air",
+      "x": 17,
+      "y": 2
+    },
+    {
+      "id": "gem_air_stairs",
+      "type": "gem",
+      "element": "air",
+      "x": 30,
+      "y": 6
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 30,
+      "y": 17
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 33,
+      "y": 17
+    }
+  ]
+}
