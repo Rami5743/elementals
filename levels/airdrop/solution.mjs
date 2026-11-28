@@ -18,9 +18,20 @@ function* rideGale(c, deckX) {
 
 /** Walk off the deck into the fan hole (the gale is off by now) and drop to the hall. */
 function* dropHome(c, exitX) {
-  yield* until(c, () => c.tx <= 9.3 && c.bottom > 9 * TILE, IN_LEFT, 600, c.me.element + ' to drop into the hall');
-  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 600, c.me.element + ' to land in the hall');
+  yield* until(c, () => c.tx <= 9.2, IN_LEFT, 600, c.me.element + ' to reach the fan hole');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 600, c.me.element + ' to land in the hall');
+  yield* enterHome(c, exitX);
+}
+
+/** Hop the sludge under the home door and walk to the exit. */
+function* enterHome(c, exitX) {
   yield* until(c, () => c.ent('home').s.open >= 90, 0, 3000, 'the home door');
+  yield* go(c, 8.5, { noHop: true });
+  yield* until(c, () => c.ent('home').s.open >= 96, 0, 600, 'the home door to open fully');
+  yield* until(c, () => c.tx <= 6.4, IN_LEFT, 120, c.me.element + ' to run at the door');
+  const hop = { air: 3, fire: 4, earth: 5 }[c.me.element];
+  for (let t = 0; t < hop; t++) yield IN_LEFT | IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 120, c.me.element + ' to land in the closet');
   yield* go(c, exitX);
 }
 
@@ -36,7 +47,7 @@ const fire = function* (c) {
   yield* until(c, () => c.has('dropped'), 0, 3000, 'the stone to reach the chute');
   yield* wait(c, 30);
   yield* go(c, 10.4);
-  yield* dropHome(c, 3);
+  yield* dropHome(c, 1);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -52,7 +63,7 @@ const air = function* (c) {
   yield* until(c, () => stone(c).y + 30 >= c.me.y - 2 && stone(c).y < c.me.y && Math.abs(stone(c).x + 15 - c.cx) < 16 && stone(c).vy === 0 || (stone(c).y > c.me.y - 34 && stone(c).y < c.me.y - 20 && Math.abs(stone(c).x + 15 - c.cx) < 16), 0, 900, 'the stone to land on Air');
   yield* wait(c, 10);
   // run for the lip, jump, glide
-  const hold = +(process.env.AIRHOLD ?? 6);
+  const hold = +(process.env.AIRHOLD ?? 13);
   yield* until(c, () => c.tx >= 19.3, IN_RIGHT, 300, 'air to reach the lip');
   for (let t = 0; t < hold; t++) yield IN_RIGHT | IN_JUMP;
   yield IN_RIGHT;
@@ -65,8 +76,7 @@ const air = function* (c) {
   yield* until(c, () => c.tx <= 26, IN_LEFT, 300, 'air to leave the island');
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, IN_LEFT | IN_JUMP, 600, 'air to glide into the pit');
   yield* go(c, 11.5);
-  yield* until(c, () => c.ent('home').s.open >= 90, 0, 3000, 'the home door');
-  yield* go(c, 1);
+  yield* enterHome(c, 2);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -84,8 +94,7 @@ const earth = function* (c) {
   c.flag('dropped');
   yield* go(c, 13.4);
   yield* until(c, () => lift(c).y >= 20 * TILE - 1, 0, 900, 'the lift to come down');
-  yield* until(c, () => c.ent('home').s.open >= 90, 0, 3000, 'the home door');
-  yield* go(c, 2);
+  yield* enterHome(c, 3);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */

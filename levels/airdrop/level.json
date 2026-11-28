@@ -126,19 +126,19 @@
     {
       "type": "exit",
       "element": "fire",
-      "x": 3,
+      "x": 1,
       "y": 18
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 2,
+      "x": 3,
       "y": 18
     },
     {
       "type": "exit",
       "element": "air",
-      "x": 1,
+      "x": 2,
       "y": 18
     },
     {
