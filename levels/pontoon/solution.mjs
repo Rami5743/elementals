@@ -41,6 +41,8 @@ const fire = function* (c) {
   yield* climbOut(c, 2);
   yield* go(c, 8);
   // 2. Wait for the ice (Water on the pad), then shove the same crate back into the lava.
+  yield* waitFlag(c, 'onPad');
+  yield* waitFlag(c, 'earthReady');
   yield* until(c, () => iced(c), 0, 3000, 'the ice');
   yield* go(c, 9);
   yield* dropIn(c);
@@ -77,6 +79,7 @@ const earth = function* (c) {
   yield* until(c, () => c.ent('gate').s.open >= 100 && c.player('water').x > 20 * TILE, 0, 900, 'the gate and Water ahead');
   yield* hopSludge(c, 18);
   yield* go(c, 22);
+  c.flag('earthReady');
   yield* waitFlag(c, 'cleared');
   yield* until(c, () => iced(c), 0, 600, 'the ice');
   yield* dropIn(c);
