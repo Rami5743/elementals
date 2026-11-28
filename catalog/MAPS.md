@@ -3317,6 +3317,54 @@ Entities:
   X  exit_13      exit       at (37,18)  air
 ```
 
+## Porter (`porter`) — 2p, core `fire-parks-the-stone-air-picks-it-up`
+
+```
+Porter (porter) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #####........#.....^^.#...........###..#
+ 2  #####........#..b*.^^.#...........###..#
+ 3  #####........#.####^^##..........p.....#
+ 4  #####..............^^.#.........#####..#
+ 5  #####..............^^.#.........#####..#
+ 6  #####..............^^.#.......*.#####..#
+ 7  #####..............^^.#......########..#
+ 8  #####\..#..........^^.#......########..#
+ 9  ######\............^^.#......########..#
+10  #######\...........^^.D...###########..#
+11  ########\p.........^^.D...###########..#
+12  #########\O.....@@.^^.D...###########..#
+13  ##########\D..###DD##################..#
+14  ###########\.=###..##################..#
+15  ############\T#........................#
+16  #############\#........................#
+17  ###############...............X..X.....#
+18  ###############...............X..X....*#
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (16,12)  air (17,12)
+Entities:
+  O  stone        boulder    at (10,12)
+  D  stop         door       at (11,13)  <- pocket
+  T  pocket       turbine    at (13,15)  -> stop
+  p  brake        plate      at (9,11)  -> fan  weight heavy
+  ^  fan          fan        at (19,1)  2x12  <- brake  strength 0.9
+  b  call         button     at (16,2)  -> stairgate  mode timed  duration 480
+  D  stairgate    door       at (22,10)  1x3  <- call
+  p  scale        plate      at (33,3)  -> hatch  weight heavy
+  D  hatch        door       at (17,13)  2x1  <- scale
+  *  gem_fire     gem        at (38,18)  fire
+  *  gem_air_loft gem        at (17,2)  air
+  *  gem_air_stairs gem        at (30,6)  air
+  X  exit_fire    exit       at (30,17)  fire
+  X  exit_air     exit       at (33,17)  air
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

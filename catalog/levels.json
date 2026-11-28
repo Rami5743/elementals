@@ -6487,6 +6487,45 @@
   ]
  },
  {
+  "id": "porter",
+  "name": "Porter",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "fire-parks-the-stone-air-picks-it-up",
+  "ideas": [
+   "brake-is-the-pickup",
+   "stone-held-from-below",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 161,
+  "line": "without Earth, the stone only goes uphill on Air's head, and Air can only take it by being the brake: a rolling stone stops over Air's shoulder and leaves with Air's next jump, while the same stone stopped by Fire stays exactly where it stopped.",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:rolling-boulder",
+   "opt:wide-door",
+   "tile:one-way",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "pulse_exchange",
   "name": "Pulse Exchange",
   "source": "mine",

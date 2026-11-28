@@ -96,10 +96,77 @@ const fire = function* (c) {
   yield* go(c, 30);
 };
 
+// --- Shortcuts that must fail ------------------------------------------------------------------
+
+// Air takes the stone from the pocket and walks straight to the stairs: the gate is shut.
+/** @type {import('../../kit.mjs').Script} */
+const airStraightUp = function* (c) {
+  yield* intoPocket(c);
+  yield* jumpOut(c);
+  yield* go(c, 25);
+};
+/** @type {import('../../kit.mjs').Script} */
+const fireIdle = function* (c) { yield* wait(c, 10); };
+
+// Beat the clock with a doorstop: Air presses the button and waits; Fire lets the stone down to the
+// stop door and runs to stand under the stair gate before it shuts. A closing gate rests on Fire's
+// head, 30 px up, and Air with the stone on its head is 60 px tall.
+/** @type {import('../../kit.mjs').Script} */
+const airLate = function* (c) {
+  yield* intoPocket(c);
+  yield* jumpOut(c);
+  yield* hop(c, -1, 11);
+  yield* until(c, () => c.tx < 5.5, IN_LEFT, 200, 'walk up to the wall');
+  yield* wait(c, 15, IN_LEFT);
+  c.flag('air-above');
+  yield* waitFlag(c, 'braking');
+  yield* until(c, () => stone(c).x < c.me.x - 6, IN_RIGHT, 120, 'the lintel to take the stone');
+  for (let t = 0; t < 22; t++) yield IN_JUMP | IN_RIGHT;
+  yield* steerTo(c, 15.5, true);
+  yield* until(c, () => c.ent('brake').s.on === 1 && stoneStill(c), 0, 300, 'the stone to stop on the plate');
+  yield* go(c, 19.6);
+  yield* until(c, () => c.me.y < 1.5 * TILE, 0, 400, 'the fan to lift Air');
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 200, 'step off onto the loft');
+  yield* go(c, 16.4);
+  yield* interact(c);
+  c.flag('pressed');
+  yield* waitFlag(c, 'propped');
+  yield* until(c, () => c.ent('call').s.on === 0, 0, 900, 'the button to run out');
+  yield* until(c, () => c.me.grounded === 0, IN_LEFT, 120, 'step into the hole');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'fall to the hall');
+  yield* intoPocket(c);
+  yield* jumpOut(c);
+  yield* go(c, 25);
+};
+/** @type {import('../../kit.mjs').Script} */
+const fireProps = function* (c) {
+  yield* waitFlag(c, 'air-above');
+  yield* go(c, 14.4);
+  yield* hop(c, -1, 11, 16);
+  yield* go(c, 10.5);
+  c.flag('braking');
+  yield* waitFlag(c, 'pressed');
+  yield* hop(c, -1, 7.5, 18);
+  yield* until(c, () => stoneStill(c) && stone(c).x > 9.8 * TILE, 0, 300, 'the stone to settle at the stop door');
+  yield* go(c, 9.0, { tol: 6 });
+  yield* hop(c, 1, 11.6, 18);
+  yield* hop(c, 1, 15.2, 16);
+  yield* go(c, 22);
+  c.flag('propped');
+  yield* wait(c, 3000);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
-    { elements: ['fire', 'air'], scripts: { fire, air }, shortcuts: [] },
+    {
+      elements: ['fire', 'air'],
+      scripts: { fire, air },
+      shortcuts: [
+        { name: 'Air carries the stone straight to the stairs', scripts: { fire: fireIdle, air: airStraightUp }, maxTicks: 2400 },
+        { name: 'Fire props the stair gate open so the clock does not matter', scripts: { fire: fireProps, air: airLate }, maxTicks: 6000 },
+      ],
+    },
   ],
   roles: {
     'fire,air': {

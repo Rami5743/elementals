@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 183 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 184 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (61)
+## 2 players — this repo (62)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -271,6 +271,10 @@ Totals: 79 campaign levels, 183 in this repo, of which 11 now ship in the campai
   - idea: a plate hung in an updraft's own column and wired to it inverted. A rider is lifted only until its head reaches the plate, so nobody ever rides out of the shaft. And whoever *stands* in the plate stills every draught in the level for as long as they stay. That one spot decides whether Air may go up or down, never both at once, and the player standing in it has to give it up and take it back in turn.
   - ideas: cap-plate-stills-its-own-draught, wind-off-enables-descent, twist-undo, machine-strands-operator
   - features: ent:door ent:fan ent:plate ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:heavy-plate opt:invert:fan opt:latch tile:one-way
+- **Porter** `porter` (2p: fire+air) core=`fire-parks-the-stone-air-picks-it-up` challenge=motor par=6000
+  - idea: without Earth, the stone only goes uphill on Air's head, and Air can only take it by being the brake: a rolling stone stops over Air's shoulder and leaves with Air's next jump, while the same stone stopped by Fire stays exactly where it stopped.
+  - ideas: brake-is-the-pickup, stone-held-from-below, timed-window, twist-order
+  - features: ent:boulder ent:button ent:door ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:heavy-plate opt:rolling-boulder opt:wide-door tile:one-way tile:slope
 
 ## 2 players — campaign (34)
 
