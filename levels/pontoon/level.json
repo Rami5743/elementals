@@ -78,7 +78,7 @@
     {
       "id": "pad",
       "type": "freezepad",
-      "x": 31,
+      "x": 29,
       "y": 16,
       "targets": [
         "pool"
