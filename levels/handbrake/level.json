@@ -13,7 +13,7 @@
   "parTicks": 7200,
   "hints": [
     "On the rope Air weighs half, Fire one, Earth two and the stone three. The pan below the loft weighs a half of its own, so an empty rope comes home.",
-    "The goods lift runs on the torch in the cellar. An empty rope is heavy enough to take Fire down, but not Air.",
+    "The goods lift only runs once the cellar torch is lit. The chute beside it is a way down.",
     "The stone is the only thing heavier than Earth on the rope, and only Earth can push it.",
     "The lever by the goods lift is a brake on the rope. With it on you can load the rope and nothing moves until somebody lets go: the turbine upstairs lets go too.",
     "Whoever lets the brake go for Earth has to be upstairs already."
@@ -24,10 +24,10 @@
     "##################.....................#",
     "##################.....................#",
     "##################.....................#",
-    "##########################..############",
-    "##########################..############",
-    "##########################..############",
-    "##########################..############",
+    "##################.#######..############",
+    "##################.#######..############",
+    "##################.#######..############",
+    "##################.#######..############",
     "#...............................########",
     "#...............................########",
     "#...............................########",
@@ -167,7 +167,7 @@
     {
       "type": "gem",
       "element": "air",
-      "x": 19,
+      "x": 21,
       "y": 4
     },
     {

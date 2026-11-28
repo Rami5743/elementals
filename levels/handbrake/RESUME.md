@@ -14,5 +14,7 @@ a platform leaves a blocked rider behind, so a braked loaded rope shudders 1 px 
 one tile below the hall floor). A descending lift pushes bodies through a one-way grating and jams
 on them, so the cellar bottom stops are floored with never-opening doors instead.
 
-Status: `check` passes (54.2 s, no problems), three shortcuts proved closed, novelty PASS (invented).
-Next: NOTES.md, build.mjs, catalog.mjs, final commit.
+Status: finished. `check`: No problems (54.2 s, par 120 s, 3/3 gems, every player needed, three
+shortcuts proved closed). Novelty: PASS (invented), key `brake-lets-the-loader-ride` coined in
+tools/ideas.mjs. NOTES.md written; build.mjs and catalog.mjs run.
+Nothing failing. Next: nothing (play-test feedback, if any).

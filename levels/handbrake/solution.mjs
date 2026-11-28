@@ -33,7 +33,7 @@ const air = function* (c) {
   yield* go(c, 26);                                   // left half of pan B
   c.flag('airOn');
   yield* until(c, () => atLoft(c), 0, 1200, 'the pan to reach the loft');
-  yield* go(c, 19);                                   // the gem
+  yield* go(c, 21);                                   // the gem (short of the drop at the loft's west end)
   yield* go(c, 31);                                   // wait beside the turbine, not on it
   yield* waitFlag(c, 'earthAboard');
   yield* go(c, 29);                                   // spin the turbine: the brake lets go

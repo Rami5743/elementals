@@ -14,6 +14,7 @@ open(9, 19, CELLAR - 3, CELLAR - 1);       // the cellar (its east wall parks th
 // wrong way off the lift back west, over the cellar's east wall, into the cellar.
 open(HOLE, HOLE, HALL, HALL + 2);
 for (const [x, y] of [[HOLE, HALL + 3], [HOLE - 1, HALL + 4], [HOLE - 2, HALL + 5]]) { g[y][x] = '/'; g[y - 1][x] = '.'; g[y - 2][x] = x === HOLE ? '.' : g[y - 2][x] === '#' && y - 2 > HALL ? '.' : g[y - 2][x]; }
+open(LIFT, LIFT, LOFT, HALL - 4);          // a drop from the loft's west end down the goods shaft: the way back, never the way up
 open(B, B + 1, LOFT, BHOME);               // B's shaft, from its alcove below the hall to the loft
 open(A, A + 1, HALL, CELLAR);              // A's pit, hall to cellar
 open(LIFT, LIFT + 1, HALL, CELLAR);        // the goods lift's shaft
@@ -32,7 +33,7 @@ const level = {
   parTicks: 7200,
   hints: [
     'On the rope Air weighs half, Fire one, Earth two and the stone three. The pan below the loft weighs a half of its own, so an empty rope comes home.',
-    'The goods lift runs on the torch in the cellar. An empty rope is heavy enough to take Fire down, but not Air.',
+    'The goods lift only runs once the cellar torch is lit. The chute beside it is a way down.',
     'The stone is the only thing heavier than Earth on the rope, and only Earth can push it.',
     'The lever by the goods lift is a brake on the rope. With it on you can load the rope and nothing moves until somebody lets go: the turbine upstairs lets go too.',
     'Whoever lets the brake go for Earth has to be upstairs already.',
@@ -51,7 +52,7 @@ const level = {
     { id: 'goods', type: 'elevator', x: LIFT, y: HALL, w: 2, path: [[LIFT, HALL], [LIFT, CELLAR]], mode: 'loop', pause: 180 },
     { type: 'gem', element: 'fire', x: 25, y: HALL - 1 },
     { type: 'gem', element: 'earth', x: 10, y: CELLAR - 1 },
-    { type: 'gem', element: 'air', x: 19, y: LOFT - 1 },
+    { type: 'gem', element: 'air', x: 21, y: LOFT - 1 },
     { type: 'exit', element: 'fire', x: 33, y: LOFT - 2 },
     { type: 'exit', element: 'earth', x: 35, y: LOFT - 2 },
     { type: 'exit', element: 'air', x: 37, y: LOFT - 2 },
