@@ -115,7 +115,7 @@
     {
       "id": "turbine",
       "type": "turbine",
-      "x": 34,
+      "x": 35,
       "y": 7,
       "targets": [
         "home"
@@ -150,7 +150,7 @@
     {
       "type": "gem",
       "element": "earth",
-      "x": 3,
+      "x": 35,
       "y": 19
     },
     {
