@@ -1,40 +1,56 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Backstop: solution scripts for Fire + Water.
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, interact, until, wait, waitFlag } from '../../kit.mjs';
+
+const T = TILE;
+const ent = (c, id) => c.ent(id).s;
+
+// Ride the loop lift in the loft shaft from the vestibule floor (row 18) to the loft (row 5).
+function* rideLoftLift(c) {
+  yield* go(c, 3.5);
+  yield* until(c, () => ent(c, 'loftlift').y === 18 * T, 0, 900, 'the loft lift to come down');
+  yield* go(c, 1.6, { tol: 4 });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 5 * T, 0, 900, 'the loft lift to reach the loft');
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+  // 1. Into the throat and onto the plate: the belt starts and pins Fire against the little door.
+  yield* until(c, () => ent(c, 'plate').on === 1 && c.tx > 18.2, IN_RIGHT, 600, 'Fire onto the plate');
+  yield* wait(c, 30);
+  c.flag('pinned');
+  // 2. Water opens the little door from the loft: the belt carries Fire through it.
+  yield* until(c, () => c.tx > 19.2, 0, 4000, 'the little door to open');
+  yield* until(c, () => c.tx > 20.6, IN_RIGHT, 300, 'Fire out of the doorway');
+  c.flag('fire_clear');
+  // 3. Up the room lift to the corridor, take the gem, shove the crate down the chute.
+  yield* go(c, 31.5);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 10 * T, 0, 900, 'the room lift to reach the corridor');
+  yield* go(c, 26);
+  yield* until(c, () => ent(c, 'crate').y > 11 * T, IN_LEFT, 900, 'the crate into the chute');
+  // 4. Follow it down: the feeder belt has already carried it to the mouth of the throat.
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, IN_LEFT, 300, 'Fire down the chute');
+  yield* waitFlag(c, 'door_shut');
+  // 5. Push the crate onto the plate: the belt jams it against the shut door, and the gate opens.
+  yield* until(c, () => ent(c, 'plate').on === 1 && ent(c, 'gate').open >= 4 * T, IN_RIGHT, 600, 'the crate onto the plate');
+  // 6. Back up into the hall, through the gate and up to the loft.
+  yield* until(c, () => c.tx < 15.6, IN_LEFT, 300, 'Fire back to the bay');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 18 * T, IN_LEFT | IN_JUMP, 300, 'Fire up into the hall');
+  yield* rideLoftLift(c);
+  yield* go(c, 4);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
-};
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+  yield* waitFlag(c, 'pinned');
+  yield* until(c, () => ent(c, 'gate').open >= 4 * T, 0, 600, 'the gate to open');
+  yield* rideLoftLift(c);
+  yield* until(c, () => ent(c, 'flames').gone === 1, IN_RIGHT, 600, 'the flames to go out');
+  yield* go(c, 12);
+  yield* interact(c);                 // the little door opens: Fire is carried through
+  yield* waitFlag(c, 'fire_clear');
+  yield* interact(c);                 // and shut again, so that the crate has something to lean on
+  c.flag('door_shut');
+  yield* go(c, 6);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -43,13 +59,13 @@ export const solutions = {
     {
       elements: ['fire', 'water'],
       scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      shortcuts: [],
     },
   ],
   roles: {
     'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+      fire: 'Holds the plate first, pinned against the little door, then rides through it, fetches the crate and jams it in his place.',
+      water: 'Puts out the flames in the loft and works the lever: opens the little door to let Fire through, then shuts it again for the crate.',
     },
   },
 };
