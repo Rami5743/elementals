@@ -1,0 +1,178 @@
+{
+  "id": "holdfast",
+  "name": "Holdfast",
+  "order": 360,
+  "description": "Whatever a lift carries to the top holds it there. Nothing calls it back but taking the load off.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "Each lift has a plate at its own top stop: once its load gets there, the load holds it up.",
+    "The hoist only stays up for Earth riding the stone. The cage only rises when the hoist arrives held.",
+    "The turbine is out of Air's reach unless two of you stand on the cage under it.",
+    "The vault door wants the stone on the plate below the chute, and somebody still on the cage."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#####..................#################",
+    "#####..................#################",
+    "#####..................#################",
+    "#####.##.###########.###################",
+    "#####.##.###########.###################",
+    "#####.##.###########.###################",
+    "#####.##.###########.###################",
+    "#####.##.###########.###################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#.................##=##................#",
+    "#.................##.##................#",
+    "########=###############################",
+    "########.###############################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      14,
+      18
+    ],
+    "fire": [
+      26,
+      18
+    ],
+    "water": [
+      28,
+      18
+    ],
+    "air": [
+      30,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 11,
+      "y": 18
+    },
+    {
+      "id": "hoist",
+      "type": "elevator",
+      "x": 8,
+      "y": 20,
+      "path": [
+        [
+          8,
+          20
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "mode": "powered"
+    },
+    {
+      "id": "cage",
+      "type": "elevator",
+      "x": 20,
+      "y": 18,
+      "path": [
+        [
+          20,
+          18
+        ],
+        [
+          20,
+          9
+        ]
+      ],
+      "mode": "powered"
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 20,
+      "y": 14,
+      "targets": [
+        "hoist"
+      ]
+    },
+    {
+      "id": "seat",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 8,
+      "y": 7,
+      "targets": [
+        "hoist",
+        "cage"
+      ]
+    },
+    {
+      "id": "crown",
+      "type": "plate",
+      "x": 20,
+      "y": 8,
+      "targets": [
+        "hoist",
+        "cage",
+        "vault"
+      ]
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 5,
+      "y": 18,
+      "targets": [
+        "vault"
+      ]
+    },
+    {
+      "id": "vault",
+      "type": "door",
+      "x": 14,
+      "y": 6,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 15,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 16,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 17,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 18,
+      "y": 7
+    }
+  ]
+}
