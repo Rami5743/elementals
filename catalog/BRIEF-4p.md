@@ -36,6 +36,7 @@ together. `twist-undo`×35, `quorum`×33, `timed-window`×8, `twist-order`×8, `
 - `lintel-unloads-the-glider` — A boulder that falls on Air's head rides there through a whole glide (measured: the glide is unchanged, though no fan will lift Air while it carries one), so the one object only Earth can push can travel by air to a place Earth never reaches. What puts it down is a roof hung across the flight path: met in the right height band, the stone strikes the lintel and drops straight down while Air passes underneath and flies on. A second, higher lintel a little earlier strips the stone off into the pit if Air comes in too high, so the delivery is a flight through a window about a tile tall, not just a long enough glide.
 - `belt-plate-held-only-by-a-jam` — A belt that runs only while a plate lying on its own surface is pressed carries off whatever presses it, so the plate cannot be held by standing on it: only something jammed against a shut door at the belt's end holds it, and only for as long as the door stays shut. Faster than anyone walks and under a one-tile roof, the belt pins a player who holds it there until the door opens; opening the door is the only release, and in the same instant it carries the jam forward through the doorway and switches off everything the plate was holding open. A crate does the same job without being trapped, but only against a shut door, so the door that let the first holder out has to be shut again before the crate can take their place.
 - `cap-plate-stills-its-own-draught` — A plate hung in an updraft's own column, wired to it inverted: a rider is lifted only until its head reaches the plate and then bobs just under it, so the plate is a stop, and nobody ever rides out onto the shelf beneath it (only a passenger jumping off the rider's head gets up). Whoever STANDS in the plate stills that draught, and every other draught wired to it, for as long as they stay: Air can then come down a shaft it could never descend, but cannot fly up any draught either. So whoever stands in the cap decides whether Air may go up or down, and has to give the cap up and take it back in turn.
+- `brake-lets-the-loader-ride` — A rope moves the instant it is out of balance, so whoever puts the counterweight on can never be the one it lifts: the pan leaves before they reach it. A brake breaks that: a door across the counterweight pan's own row (platforms pass through doors, but whatever rides on them cannot), so with the brake shut everything loaded on the pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across and board, and somebody already at the top lets go. The brake has to be set before the stone goes on, by the player whose instinct is to load first, and the release can only come from a partner who is already upstairs; a braked rope still shudders by a pixel, so the riders' pan has to sit a step down where the shudder is never a lip.
 
 ## Pairings not yet seen at this count
 
@@ -49,10 +50,10 @@ target.
 - lintel-unloads-the-glider + twist-undo
 - boulder-carry + door-pushes-you-through
 - low-roof-no-jump + unload-the-pan-you-ride
-- glide-dismount + send-one-through
 - belt-reverse + partner-builds-your-landing
 - fan-passenger + lift-press
 - fan-passenger + freeze-bridge
+- belt-plate-held-only-by-a-jam + pound-chain
 
 ## This repo's 4-player levels
 

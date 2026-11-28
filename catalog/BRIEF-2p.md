@@ -29,6 +29,7 @@ together. `twist-undo`×38, `twist-order`×9, `machine-strands-operator`×9, `in
 - `lift-lands-on-its-caller` — A lift that comes down only while something heavy is held at shoulder height in its shaft (a heavy plate hangs there), and that never crushes, so it settles on whatever called it: the caller is always underneath and can never ride, and the lift stops exactly one load above the floor and nowhere else, so it is never passing a ledge while uncalled. Earth on somebody's shoulders calls it, Earth standing on the stone calls it, and so does the stone riding on somebody's head, which is the only way the one heavy player can be somewhere else while it comes down.
 - `lintel-unloads-the-glider` — A boulder that falls on Air's head rides there through a whole glide (measured: the glide is unchanged, though no fan will lift Air while it carries one), so the one object only Earth can push can travel by air to a place Earth never reaches. What puts it down is a roof hung across the flight path: met in the right height band, the stone strikes the lintel and drops straight down while Air passes underneath and flies on. A second, higher lintel a little earlier strips the stone off into the pit if Air comes in too high, so the delivery is a flight through a window about a tile tall, not just a long enough glide.
 - `ferryman-is-a-key` — The only vehicle between two banks is a player, and the lock that frees the last passenger counts bodies on the far bank: more bodies than there are passengers to put there before that last one goes. So the ferryman has to be one of the keys. It delivers the others, then parks on the far bank as the last key and strands itself there, and only someone left on the near bank can call it home again: the very passenger the lock was for, who therefore has to stay behind and do the calling before anything can carry them.
+- `brake-lets-the-loader-ride` — A rope moves the instant it is out of balance, so whoever puts the counterweight on can never be the one it lifts: the pan leaves before they reach it. A brake breaks that: a door across the counterweight pan's own row (platforms pass through doors, but whatever rides on them cannot), so with the brake shut everything loaded on the pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across and board, and somebody already at the top lets go. The brake has to be set before the stone goes on, by the player whose instinct is to load first, and the release can only come from a partner who is already upstairs; a braked rope still shudders by a pixel, so the riders' pan has to sit a step down where the shudder is never a lip.
 
 ## Pairings not yet seen at this count
 
@@ -39,13 +40,13 @@ target.
 - dark + lintel-unloads-the-glider
 - lift-sorts-by-weight + shared-switch-two-gates
 - glide-dismount + two-is-not-heavy
+- brake-lets-the-loader-ride + low-roof-no-jump
 - door-pushes-you-through + twist-undo
 - lintel-unloads-the-glider + stock-before-it-seals
 - fan-passenger + tower-presses-a-column
 - invert-door + lock-per-element
 - lock-per-element + two-stops-no-middle
-- lift-lands-on-its-caller + pound-to-move
-- ferryman-is-a-key + stock-before-it-seals
+- brake-lets-the-loader-ride + trigger-from-above
 
 ## This repo's 2-player levels
 

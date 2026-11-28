@@ -5428,6 +5428,43 @@
   ]
  },
  {
+  "id": "handbrake",
+  "name": "Handbrake",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "brake-the-rope-so-the-one-who-loads-the-counterweight-can-ride-it",
+  "ideas": [
+   "brake-lets-the-loader-ride",
+   "twist-undo",
+   "twist-order"
+  ],
+  "order": 261,
+  "line": "a brake on a rope. A door is laid across the counterweight pan's own row. Platforms pass through doors, but whatever rides on them cannot. So with the brake shut, anything loaded on that pan is really standing on the door, and the rope waits however unequal the loads are. That breaks the rule every rope in the game obeys: the player who loads the counterweight is never the one it lifts, because the pan leaves before they can reach it. Here the one heavy player can load the one heavy stone, walk across, board, and have somebody upstairs let go.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:pulley",
+   "ent:torch",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:rolling-boulder",
+   "opt:seesaw-range",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "headlong",
   "name": "Headlong",
   "source": "mine",

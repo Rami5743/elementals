@@ -259,3 +259,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'cap-plate-stills-its-own-draught': { kind: 'spine', note: "A plate hung in an updraft's own column, wired to it inverted: a rider is lifted only until its head reaches the plate and then bobs just under it, so the plate is a stop, and nobody ever rides out onto the shelf beneath it (only a passenger jumping off the rider's head gets up). Whoever STANDS in the plate stills that draught, and every other draught wired to it, for as long as they stay: Air can then come down a shaft it could never descend, but cannot fly up any draught either. So whoever stands in the cap decides whether Air may go up or down, and has to give the cap up and take it back in turn." },
 });
+
+// Coined while building Handbrake (2026-11-28).
+Object.assign(IDEAS, {
+  'brake-lets-the-loader-ride': { kind: 'spine', note: "A rope moves the instant it is out of balance, so whoever puts the counterweight on can never be the one it lifts: the pan leaves before they reach it. A brake breaks that: a door across the counterweight pan's own row (platforms pass through doors, but whatever rides on them cannot), so with the brake shut everything loaded on the pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across and board, and somebody already at the top lets go. The brake has to be set before the stone goes on, by the player whose instinct is to load first, and the release can only come from a partner who is already upstairs; a braked rope still shudders by a pixel, so the riders' pan has to sit a step down where the shudder is never a lip." },
+});

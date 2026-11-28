@@ -7017,6 +7017,56 @@ Entities:
   *  gem_13       gem        at (23,8)  air
 ```
 
+## Handbrake (`handbrake`) — 3p, core `brake-the-rope-so-the-one-who-loads-the-counterweight-can-ride-it`
+
+```
+Handbrake (handbrake) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ##################.....................#
+ 3  ##################...............X.X.X.#
+ 4  ##################...*.......T...X.X.X.#
+ 5  ##################.#######..############
+ 6  ##################.#######..############
+ 7  ##################.#######..############
+ 8  ##################.#######..############
+ 9  #...............................########
+10  #...............................########
+11  #....@...O.......l.....@@*......########
+12  ############DD####EE##.###..############
+13  ############..####..##.###uu############
+14  ############..####..#..#################
+15  ############..####..../#################
+16  ############..####.../##################
+17  #########.........../###################
+18  #########...........####################
+19  #########.*....t....####################
+20  ############DD####DD####################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (5,11)  fire (24,11)  air (23,11)
+Entities:
+  u  rope         pulley     at (12,12)  2x1  range 8  second platform at (26,13)  platforms weigh 0 and 0.5
+  D  brake        door       at (12,12)  2x1  <- brake_hall, brake_loft
+  l  brake_hall   lever      at (17,11)  -> brake  on
+  T  brake_loft   turbine    at (29,4)  -> brake  duration 240
+  t  torch        torch      at (15,19)  -> goods
+  D  sill_a       door       at (12,20)  2x1
+  D  sill_goods   door       at (18,20)  2x1
+  O  stone        boulder    at (9,11)
+  E  goods        elevator   at (18,12)  2x1  <- torch  mode loop  pause 180  path (18,12)-(18,20)
+  *  gem_9        gem        at (25,11)  fire
+  *  gem_10       gem        at (10,19)  earth
+  *  gem_11       gem        at (21,4)  air
+  X  exit_12      exit       at (33,3)  fire
+  X  exit_13      exit       at (35,3)  earth
+  X  exit_14      exit       at (37,3)  air
+  "  sign_15      sign       at (16,9)  "brake"
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
