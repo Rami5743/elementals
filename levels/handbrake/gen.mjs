@@ -6,10 +6,14 @@ for (let y = 0; y < 22; y++) g.push('#'.repeat(40).split(''));
 const open = (x0, x1, y0, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y][x] = '.'; };
 
 const LOFT = 5, HALL = 12, CELLAR = 20, BHOME = HALL + 1;
-const A = 12, LIFT = 18, B = 24;
+const A = 12, LIFT = 18, B = 26, HOLE = 22;
 open(18, 38, LOFT - 3, LOFT - 1);          // the loft
-open(1, 30, HALL - 3, HALL - 1);           // the hall
-open(9, 19, CELLAR - 3, CELLAR - 1);       // the cellar
+open(1, 31, HALL - 3, HALL - 1);           // the hall
+open(9, 19, CELLAR - 3, CELLAR - 1);       // the cellar (its east wall parks the stone squarely on the goods lift)
+// A chute in the hall floor just east of the goods lift, onto a slope that rolls a stone pushed the
+// wrong way off the lift back west, over the cellar's east wall, into the cellar.
+open(HOLE, HOLE, HALL, HALL + 2);
+for (const [x, y] of [[HOLE, HALL + 3], [HOLE - 1, HALL + 4], [HOLE - 2, HALL + 5]]) { g[y][x] = '/'; g[y - 1][x] = '.'; g[y - 2][x] = x === HOLE ? '.' : g[y - 2][x] === '#' && y - 2 > HALL ? '.' : g[y - 2][x]; }
 open(B, B + 1, LOFT, BHOME);               // B's shaft, from its alcove below the hall to the loft
 open(A, A + 1, HALL, CELLAR);              // A's pit, hall to cellar
 open(LIFT, LIFT + 1, HALL, CELLAR);        // the goods lift's shaft
@@ -34,23 +38,23 @@ const level = {
     'Whoever lets the brake go for Earth has to be upstairs already.',
   ],
   tiles,
-  spawns: { earth: [5, HALL - 1], fire: [22, HALL - 1], air: [20, HALL - 1] },
+  spawns: { earth: [5, HALL - 1], fire: [24, HALL - 1], air: [23, HALL - 1] },
   entities: [
     { id: 'rope', type: 'pulley', x: A, y: HALL, w: 2, to: [B, BHOME], range: BHOME - LOFT, weights: [0, 0.5] },
     { id: 'brake', type: 'door', x: A, y: HALL, w: 2, h: 1 },
     { id: 'brake_hall', type: 'lever', x: 17, y: HALL - 1, on: true, targets: ['brake'] },
-    { id: 'brake_loft', type: 'turbine', x: 27, y: LOFT - 1, duration: 240, targets: ['brake'] },
+    { id: 'brake_loft', type: 'turbine', x: 29, y: LOFT - 1, duration: 240, targets: ['brake'] },
     { id: 'torch', type: 'torch', x: 15, y: CELLAR - 1, targets: ['goods'] },
     { id: 'sill_a', type: 'door', x: A, y: CELLAR, w: 2, h: 1 },
     { id: 'sill_goods', type: 'door', x: LIFT, y: CELLAR, w: 2, h: 1 },
-    { id: 'stone', type: 'boulder', x: 9, y: HALL - 1 },
+    { id: 'stone', type: 'boulder', x: 9, y: HALL - 1, rolls: true },
     { id: 'goods', type: 'elevator', x: LIFT, y: HALL, w: 2, path: [[LIFT, HALL], [LIFT, CELLAR]], mode: 'loop', pause: 180 },
-    { type: 'gem', element: 'fire', x: 21, y: HALL - 1 },
+    { type: 'gem', element: 'fire', x: 25, y: HALL - 1 },
     { type: 'gem', element: 'earth', x: 10, y: CELLAR - 1 },
     { type: 'gem', element: 'air', x: 19, y: LOFT - 1 },
-    { type: 'exit', element: 'fire', x: 30, y: LOFT - 2 },
-    { type: 'exit', element: 'earth', x: 33, y: LOFT - 2 },
-    { type: 'exit', element: 'air', x: 36, y: LOFT - 2 },
+    { type: 'exit', element: 'fire', x: 33, y: LOFT - 2 },
+    { type: 'exit', element: 'earth', x: 35, y: LOFT - 2 },
+    { type: 'exit', element: 'air', x: 37, y: LOFT - 2 },
     { type: 'sign', x: 16, y: HALL - 3, text: 'brake' },
   ],
 };
