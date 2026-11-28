@@ -68,7 +68,8 @@
       "x": 11,
       "y": 19,
       "targets": [
-        "gale"
+        "gale",
+        "cap"
       ]
     },
     {
@@ -124,6 +125,14 @@
       "h": 3
     },
     {
+      "id": "cap",
+      "type": "door",
+      "x": 28,
+      "y": 12,
+      "w": 1,
+      "h": 1
+    },
+    {
       "type": "exit",
       "element": "fire",
       "x": 1,
@@ -150,14 +159,14 @@
     {
       "type": "gem",
       "element": "earth",
-      "x": 17,
+      "x": 12,
       "y": 19
     },
     {
       "type": "gem",
       "element": "air",
-      "x": 34,
-      "y": 11
+      "x": 23,
+      "y": 8
     }
   ]
 }

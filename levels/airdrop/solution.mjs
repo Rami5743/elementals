@@ -44,8 +44,9 @@ const fire = function* (c) {
   c.flag('fireUp');
   yield* waitFlag(c, 'loaded');
   yield* go(c, 12); // the lift's call plate
-  yield* until(c, () => c.has('dropped'), 0, 3000, 'the stone to reach the chute');
-  yield* wait(c, 30);
+  yield* waitFlag(c, 'tipped');
+  yield* go(c, 11); // let the lift take Earth back down
+  yield* until(c, () => c.has('dropped') && c.ent('gale').s.on === 0, 0, 3000, 'the stone to reach the chute and the gale to stop');
   yield* go(c, 10.4);
   yield* dropHome(c, 1);
 };
@@ -68,7 +69,7 @@ const air = function* (c) {
   for (let t = 0; t < hold; t++) yield IN_RIGHT | IN_JUMP;
   yield IN_RIGHT;
   yield* until(c, () => c.me.grounded === 1, IN_RIGHT | IN_JUMP, 600, 'air to land after the flight');
-  yield* until(c, () => c.has('dropped'), 0, 300, 'the stone to reach the chute');
+  yield* until(c, () => c.has('dropped'), 0, 1500, 'the stone to reach the chute');
   // home: back west along the shelf, hop the chute, glide down into the pit
   yield* until(c, () => c.tx <= 29.6, IN_LEFT, 600, 'air to walk back to the lintel');
   for (let t = 0; t < 12; t++) yield IN_LEFT | IN_JUMP;
@@ -90,10 +91,12 @@ const earth = function* (c) {
   // tip it off the right-hand edge of the lift onto Air
   yield* until(c, () => stone(c).x >= 15 * TILE + 2, IN_RIGHT, 300, 'earth to tip the stone off the lift');
   yield* wait(c, 2);
-  yield* until(c, () => c.ent('drop').s.on === 1, 0, 1500, 'the stone to reach the chute');
-  c.flag('dropped');
-  yield* go(c, 13.4);
+  c.flag('tipped');
+  // back down, and stand where the stone used to sit: only something heavy there opens the chute
   yield* until(c, () => lift(c).y >= 20 * TILE - 1, 0, 900, 'the lift to come down');
+  yield* go(c, 11.5);
+  yield* until(c, () => c.ent('drop').s.on === 1, 0, 1500, 'the stone to drop down the chute');
+  c.flag('dropped');
   yield* enterHome(c, 3);
 };
 
