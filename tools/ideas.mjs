@@ -239,3 +239,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'boost-strands-the-springboard': { kind: 'spine', note: "A boost (the rider jumps a moment after the partner underneath leaves the ground) is the only thing that climbs four tiles: alone, or from a standing head, a player tops out at 3.6. Its window is a few tenths of a second, so it is a skill rather than a trick. Every boost leaves the springboard behind, so each one has to be paid back by a machine the rider works from above; and where the foot of the shaft is a liquid, only that liquid's element can be the springboard, so the shaft decides who goes up, not the players. Your own liquid is the one place you can never be thrown from, until it is frozen, and then only for as long as the ice lasts." },
 });
+
+// Coined while building Backstop (2026-11-28).
+Object.assign(IDEAS, {
+  'belt-plate-held-only-by-a-jam': { kind: 'spine', note: "A belt that runs only while a plate lying on its own surface is pressed carries off whatever presses it, so the plate cannot be held by standing on it: only something jammed against a shut door at the belt's end holds it, and only for as long as the door stays shut. Faster than anyone walks and under a one-tile roof, the belt pins a player who holds it there until the door opens; opening the door is the only release, and in the same instant it carries the jam forward through the doorway and switches off everything the plate was holding open. A crate does the same job without being trapped, but only against a shut door, so the door that let the first holder out has to be shut again before the crate can take their place." },
+});
