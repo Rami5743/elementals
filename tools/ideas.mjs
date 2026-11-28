@@ -244,3 +244,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'lintel-unloads-the-glider': { kind: 'spine', note: "A boulder that falls on Air's head rides there through a whole glide (measured: the glide is unchanged, though no fan will lift Air while it carries one), so the one object only Earth can push can travel by air to a place Earth never reaches. What puts it down is a roof hung across the flight path: met in the right height band, the stone strikes the lintel and drops straight down while Air passes underneath and flies on. A second, higher lintel a little earlier strips the stone off into the pit if Air comes in too high, so the delivery is a flight through a window about a tile tall, not just a long enough glide." },
 });
+
+// Coined while building Air Freight (2026-11-28).
+Object.assign(IDEAS, {
+  'ferryman-is-a-key': { kind: 'spine', note: "The only vehicle between two banks is a player, and the lock that frees the last passenger counts bodies on the far bank: more bodies than there are passengers to put there before that last one goes. So the ferryman has to be one of the keys. It delivers the others, then parks on the far bank as the last key and strands itself there, and only someone left on the near bank can call it home again: the very passenger the lock was for, who therefore has to stay behind and do the calling before anything can carry them." },
+});

@@ -1,0 +1,207 @@
+{
+  "id": "air_freight",
+  "name": "Air Freight",
+  "order": 357,
+  "description": "Air flies anyone down. Only Air ever comes back up.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "Air can only carry one passenger through the launch tunnel, and only Air ever comes back up.",
+    "Who can possibly be downstairs before Earth flies? Count them against the three keys."
+  ],
+  "tiles": [
+    "########################################",
+    "##########............................##",
+    "##########.#########################..##",
+    "##########.######.....................##",
+    "##########.######.....................##",
+    "##########.######.....................##",
+    "##########.######.....................##",
+    "##########.######.....................##",
+    "##########.######.....................##",
+    "##########.######.....................##",
+    "#####....#.#...##.....................##",
+    "#...#....#.#..........................##",
+    "#.....................................##",
+    "#################.....................##",
+    "#################.....................##",
+    "#################.....................##",
+    "#################.....................##",
+    "#################.....................##",
+    "#################.....................##",
+    "#################.....................##",
+    "#################SSSSSSSSSSSS###########",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      12
+    ],
+    "water": [
+      8,
+      12
+    ],
+    "earth": [
+      5,
+      12
+    ],
+    "air": [
+      13,
+      12
+    ]
+  },
+  "entities": [
+    {
+      "id": "launch",
+      "type": "door",
+      "x": 15,
+      "y": 11,
+      "h": 2,
+      "required": 1
+    },
+    {
+      "id": "alcove",
+      "type": "door",
+      "x": 3,
+      "y": 11,
+      "h": 2,
+      "required": 3,
+      "latch": true
+    },
+    {
+      "id": "draught",
+      "type": "fan",
+      "x": 36,
+      "y": 1,
+      "w": 2,
+      "h": 19,
+      "strength": 0.9
+    },
+    {
+      "id": "boulder",
+      "type": "boulder",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "id": "berth",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 1,
+      "y": 12,
+      "targets": [
+        "launch"
+      ]
+    },
+    {
+      "id": "helm",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 4,
+      "y": 12,
+      "targets": [
+        "launch"
+      ]
+    },
+    {
+      "id": "call",
+      "type": "plate",
+      "x": 7,
+      "y": 12,
+      "targets": [
+        "draught"
+      ]
+    },
+    {
+      "id": "key1",
+      "type": "plate",
+      "x": 30,
+      "y": 19,
+      "targets": [
+        "alcove"
+      ]
+    },
+    {
+      "id": "key2",
+      "type": "plate",
+      "x": 32,
+      "y": 19,
+      "targets": [
+        "alcove"
+      ]
+    },
+    {
+      "id": "key3",
+      "type": "plate",
+      "x": 34,
+      "y": 19,
+      "targets": [
+        "alcove"
+      ]
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 31,
+      "y": 18
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 29,
+      "y": 18
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 33,
+      "y": 18
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 35,
+      "y": 18
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 24,
+      "y": 1
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 12,
+      "y": 12
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 14,
+      "y": 12
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 36,
+      "y": 19
+    }
+  ]
+}

@@ -10777,3 +10777,55 @@ Entities:
   *  gem_18       gem        at (24,14)  fire
   *  gem_19       gem        at (30,14)  water
 ```
+
+## Air Freight (`air_freight`) — 4p, core `the-ferryman-parks-as-the-third-key`
+
+```
+Air Freight (air_freight) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##########..............*...........^^##
+ 2  ##########.#########################^^##
+ 3  ##########.######...................^^##
+ 4  ##########.######...................^^##
+ 5  ##########.######...................^^##
+ 6  ##########.######...................^^##
+ 7  ##########.######...................^^##
+ 8  ##########.######...................^^##
+ 9  ##########.######...................^^##
+10  #####....#.#...##...................^^##
+11  #..D#....#.#...D....................^^##
+12  #pODp@@p@...*@*D....................^^##
+13  #################...................^^##
+14  #################...................^^##
+15  #################...................^^##
+16  #################...................^^##
+17  #################...................^^##
+18  #################............X.X.X.X^^##
+19  #################............XpXpXpX*^##
+20  #################SSSSSSSSSSSS###########
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,12)  water (8,12)  earth (5,12)  air (13,12)
+Entities:
+  D  launch       door       at (15,11)  1x2  <- berth, helm
+  D  alcove       door       at (3,11)  1x2  <- key1, key2, key3 (needs 3)  latch
+  ^  draught      fan        at (36,1)  2x19  <- call  strength 0.9
+  O  boulder      boulder    at (2,12)
+  p  berth        plate      at (1,12)  -> launch  weight heavy
+  p  helm         plate      at (4,12)  -> launch  weight heavy
+  p  call         plate      at (7,12)  -> draught
+  p  key1         plate      at (30,19)  -> alcove
+  p  key2         plate      at (32,19)  -> alcove
+  p  key3         plate      at (34,19)  -> alcove
+  X  exit_fire    exit       at (31,18)  fire
+  X  exit_water   exit       at (29,18)  water
+  X  exit_earth   exit       at (33,18)  earth
+  X  exit_air     exit       at (35,18)  air
+  *  gem_air      gem        at (24,1)  air
+  *  gem_fire     gem        at (12,12)  fire
+  *  gem_water    gem        at (14,12)  water
+  *  gem_earth    gem        at (36,19)  earth
+```
