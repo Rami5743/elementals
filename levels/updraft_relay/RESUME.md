@@ -23,4 +23,6 @@ Ideas: `fan-passenger` (new at 4p) + coined `moat-picks-the-carrier`. Order 358.
 Abandoned first: a Lewis-Carroll pulley tower (Air = 1/2 on the rope). It had ~60% dead states
 and Fire/Water were always mere passengers.
 
-Status: design only. Next: generator script, first level.json that validates.
+Status (milestone 2): level.json validates (generator: scratchpad gen.mjs, layout pasted in
+NOTES later). First solution script written; fails at "fire+earth up the lava: reach the foot"
+because the script compared tile index with centre (fixing: centres are x+0.5).
