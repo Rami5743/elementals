@@ -2,19 +2,19 @@
  "id": "ford",
  "name": "Ford",
  "order": 162,
- "description": "Over mud, Earth carries. Over water, Water carries. Under the low roof, nobody can change places.",
+ "description": "Whoever stands in their own liquid is the one underneath. To be lifted out of your own pool, freeze it.",
  "supports": [
   [
    "water",
    "earth"
   ]
  ],
- "parTicks": 6000,
+ "parTicks": 7200,
  "hints": [
-  "Whoever stands in their own liquid can carry the other across it.",
-  "The high shelves can only be reached from a partner's head, and the liquid underneath decides whose head.",
-  "Under the low roof you cannot climb onto each other. Over mud, Earth must be underneath.",
-  "Frozen water is just floor: over ice, either of you can carry the other."
+  "Whoever stands in their own liquid can carry the other across it, and is always the one underneath.",
+  "The shelves are only reached from a partner's head.",
+  "The door home wants the light plate on the pool shelf and the heavy plate on the bank at once.",
+  "Ice is floor for everyone. On ice, Earth can stand in the pool."
  ],
  "tiles": [
   "########################################",
@@ -25,28 +25,28 @@
   "########################################",
   "########################################",
   "########################################",
-  "#####...........#...........#######....#",
-  "#####...........#...........#######....#",
-  "#####...........#...........#######....#",
-  "#####...........#...........#######....#",
-  "#####...........#...........#######....#",
-  "#####...........#...........#######....#",
-  "#####........###........###########....#",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.......##........####.........#####",
   "#......................................#",
   "#......................................#",
-  "#####==###MMMMMM####WWWWWWWW##MMMMM##==#",
-  "#####..##############################..#",
-  "######................................##",
-  "#######MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM###",
+  "#########MMMMM####WWWWWWWWWWWW##########",
+  "########################################",
+  "########################################",
+  "########################################",
   "########################################"
  ],
  "spawns": {
   "water": [
-   8,
+   32,
    16
   ],
   "earth": [
-   7,
+   33,
    16
   ]
  },
@@ -63,9 +63,9 @@
   {
    "id": "pool",
    "type": "pool",
-   "x": 20,
+   "x": 18,
    "y": 17,
-   "w": 8,
+   "w": 12,
    "duration": 1500
   },
   {
@@ -77,7 +77,7 @@
    "latch": true
   },
   {
-   "id": "gate_water",
+   "id": "gate_pool",
    "type": "door",
    "x": 4,
    "y": 15,
@@ -85,34 +85,62 @@
    "latch": true
   },
   {
+   "id": "gate_home",
+   "type": "door",
+   "x": 35,
+   "y": 15,
+   "h": 2,
+   "latch": true,
+   "required": 2
+  },
+  {
    "id": "plate_mud",
    "type": "plate",
-   "x": 14,
+   "x": 12,
    "y": 13,
    "targets": [
     "gate_mud"
    ]
   },
   {
-   "id": "plate_water",
+   "id": "plate_shelf_heavy",
    "type": "plate",
-   "x": 26,
+   "x": 25,
    "y": 13,
    "weight": "heavy",
    "targets": [
-    "gate_water"
+    "gate_pool"
+   ]
+  },
+  {
+   "id": "plate_shelf",
+   "type": "plate",
+   "x": 22,
+   "y": 13,
+   "targets": [
+    "gate_home"
+   ]
+  },
+  {
+   "id": "plate_bank",
+   "type": "plate",
+   "x": 30,
+   "y": 16,
+   "weight": "heavy",
+   "targets": [
+    "gate_home"
    ]
   },
   {
    "type": "gem",
    "element": "water",
-   "x": 15,
+   "x": 13,
    "y": 13
   },
   {
    "type": "gem",
    "element": "earth",
-   "x": 27,
+   "x": 24,
    "y": 13
   },
   {
@@ -124,13 +152,13 @@
   {
    "type": "exit",
    "element": "water",
-   "x": 35,
+   "x": 37,
    "y": 15
   },
   {
    "type": "exit",
    "element": "earth",
-   "x": 36,
+   "x": 38,
    "y": 15
   }
  ]
