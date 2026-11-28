@@ -2837,6 +2837,39 @@
   ]
  },
  {
+  "id": "airdrop",
+  "name": "Airdrop",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "motor",
+  "core": "a-roof-knocks-the-stone-off-a-gliding-air",
+  "ideas": [
+   "lintel-unloads-the-glider",
+   "hold-switch",
+   "twist-order"
+  ],
+  "order": 260,
+  "line": "a boulder flown by Air and taken off its head by a roof. Anything that falls on a player rides on their head, and Air keeps its glide with a boulder up there (no fan will lift it, though). So the one thing only Earth can push can go by air to a place Earth never reaches. What puts it down is a lintel hung across the flight. Meet it in the right height band and the stone hits it and drops straight down while Air passes underneath.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "aqueduct",
   "name": "Aqueduct",
   "source": "mine",

@@ -234,3 +234,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'lift-lands-on-its-caller': { kind: 'spine', note: "A lift that comes down only while something heavy is held at shoulder height in its shaft (a heavy plate hangs there), and that never crushes, so it settles on whatever called it: the caller is always underneath and can never ride, and the lift stops exactly one load above the floor and nowhere else, so it is never passing a ledge while uncalled. Earth on somebody's shoulders calls it, Earth standing on the stone calls it, and so does the stone riding on somebody's head, which is the only way the one heavy player can be somewhere else while it comes down." },
 });
+
+// Coined while building Airdrop (2026-11-28).
+Object.assign(IDEAS, {
+  'lintel-unloads-the-glider': { kind: 'spine', note: "A boulder that falls on Air's head rides there through a whole glide (measured: the glide is unchanged, though no fan will lift Air while it carries one), so the one object only Earth can push can travel by air to a place Earth never reaches. What puts it down is a roof hung across the flight path: met in the right height band, the stone strikes the lintel and drops straight down while Air passes underneath and flies on. A second, higher lintel a little earlier strips the stone off into the pit if Air comes in too high, so the delivery is a flight through a window about a tile tall, not just a long enough glide." },
+});

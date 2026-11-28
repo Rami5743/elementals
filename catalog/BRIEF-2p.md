@@ -27,6 +27,7 @@ together. `twist-undo`×36, `twist-order`×9, `invert-door`×8, `timed-window`×
 - `stone-ferry` — A rolling boulder is a boat: liquids are floors to it and its rider goes with it, so it is the one thing that carries anybody over sludge nobody can cross. It seats one (a low roof scrapes a second rider off), it only ever travels downhill, and it stops where its run-out puts it, so every crossing spends it and somebody has to haul it back up before the next.
 - `turbine-self-timer` — A turbine stays on for its duration after Air leaves, so a machine thatneeds a hand on it can be launched by somebody who is no longer there: wired backwards, spinning it HOLDS the load and letting go releases it a few seconds later. That run-down is the only way the last operator can also be the passenger: wind it, run, be aboard before it stops.
 - `lift-lands-on-its-caller` — A lift that comes down only while something heavy is held at shoulder height in its shaft (a heavy plate hangs there), and that never crushes, so it settles on whatever called it: the caller is always underneath and can never ride, and the lift stops exactly one load above the floor and nowhere else, so it is never passing a ledge while uncalled. Earth on somebody's shoulders calls it, Earth standing on the stone calls it, and so does the stone riding on somebody's head, which is the only way the one heavy player can be somewhere else while it comes down.
+- `lintel-unloads-the-glider` — A boulder that falls on Air's head rides there through a whole glide (measured: the glide is unchanged, though no fan will lift Air while it carries one), so the one object only Earth can push can travel by air to a place Earth never reaches. What puts it down is a roof hung across the flight path: met in the right height band, the stone strikes the lintel and drops straight down while Air passes underneath and flies on. A second, higher lintel a little earlier strips the stone off into the pit if Air comes in too high, so the delivery is a flight through a window about a tile tall, not just a long enough glide.
 
 ## Pairings not yet seen at this count
 
@@ -37,13 +38,13 @@ target.
 - boulder-carry + lock-per-element
 - lift-lands-on-its-caller + trigger-from-above
 - drawbridge-eaten-back-to-the-mark + low-roof-no-jump
+- lintel-unloads-the-glider + timed-window
 - twist-setup + two-is-not-heavy
 - counterweight-you-must-remove + plank-sums-plate-maxes
 - turbine-self-timer + twist-self-block
 - lock-per-element + threshold-is-a-switch
 - pound-to-move + two-is-not-heavy
 - door-pushes-you-through + freeze-bridge
-- lift-sorts-by-weight + object-as-permanent-switch
 
 ## This repo's 2-player levels
 

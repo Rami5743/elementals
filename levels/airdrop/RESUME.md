@@ -1,20 +1,22 @@
 # Airdrop: resume notes
 
-**Design (two sentences).** Earth tips the level's only boulder onto Air's head, and Air glides it
-out over a pit to an island plate nobody can stand on: a rock lintel hanging from the roof scrapes
-the boulder off mid-glide, so the release point is fixed and the skill is flying in the one-tile
-band where the boulder hits the lintel and Air passes under it. The boulder is also what holds the
-start-side gate open, so sending it away shuts the way the third player needs, and the delivery has
-to come after that player is through (Fire + Earth + Air, motor on).
+**Design (two sentences).** Earth tips the level's only boulder off the top of a lift onto Air's
+head, and Air glides it through the window between two lintels hung from the roof: the second
+lintel knocks it off onto the cap of a chute, while the first strips it into the pit if Air comes in
+too high. The stone starts on the plate that runs the gale the light players ride up and that holds
+the chute's cap open, so it has to stay there until Fire and Air are up, and once it has flown Earth
+must come back down and stand in its place to let it drop (Fire + Earth + Air, motor on).
 
-Idea key (invented): `lintel-unloads-the-glider`. Core tag: `roof-scrapes-the-cargo-off-mid-glide`.
+Idea key (invented): `lintel-unloads-the-glider`. Core tag: `a-roof-knocks-the-stone-off-a-gliding-air`.
 
-## Status
-- Design written; no level.json yet beyond the scaffold.
-- Next: probe that Air can carry a boulder, glide with it, and that a lintel scrapes it off cleanly.
+## Status: finished
+- `node kit.mjs check airdrop`: No problems. Solved in 23.4 s (par 70 s), 3/3 gems, all three
+  players necessary, two shortcuts proved closed.
+- `node tools/novelty.mjs airdrop`: PASS (invented).
+- build.mjs and catalog.mjs run; NOTES.md written.
+- The level was built with a generator script in the session scratchpad; level.json is the source
+  of truth now.
 
-## Status (milestone 2-3)
-- level.json validates (generator: scratchpad gen.mjs; layout reproduced from the JSON itself).
-- solution.mjs runs: gale ride, lift load, tip onto Air all work; the flight does not yet deliver
-  (`air timed out waiting for the stone to reach the chute at tick 1207 (at 27.41)`).
-- Next: tune the lintel heights / Air's jump hold so the glide passes the window.
+## If anyone picks this up again
+- The solve is 23.4 s, under the 30 s aim. A further real phase would be the place to lengthen it,
+  not more distance.

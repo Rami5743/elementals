@@ -19,7 +19,7 @@ function* rideGale(c, deckX) {
 /** Walk off the deck into the fan hole (the gale is off by now) and drop to the hall. */
 function* dropHome(c, exitX) {
   yield* until(c, () => c.tx <= 9.2, IN_LEFT, 600, c.me.element + ' to reach the fan hole');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 600, c.me.element + ' to land in the hall');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, 0, 600, c.me.element + ' to land in the hall');
   yield* enterHome(c, exitX);
 }
 
@@ -75,7 +75,7 @@ const air = function* (c) {
   for (let t = 0; t < 12; t++) yield IN_LEFT | IN_JUMP;
   yield* until(c, () => c.me.grounded === 1, IN_LEFT, 300, 'air to clear the chute');
   yield* until(c, () => c.tx <= 26, IN_LEFT, 300, 'air to leave the island');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, IN_LEFT | IN_JUMP, 600, 'air to glide into the pit');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, IN_LEFT | IN_JUMP, 600, 'air to glide into the pit');
   yield* go(c, 11.5);
   yield* enterHome(c, 2);
 };

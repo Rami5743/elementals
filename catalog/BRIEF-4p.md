@@ -33,6 +33,7 @@ together. `twist-undo`×35, `quorum`×33, `timed-window`×8, `twist-order`×8, `
 - `seam-is-two-keys` — A plate senses whatever overlaps it, and its sensor stops 2 px short of each edge of its tile, so anybody (or any crate or boulder) standing over the join of two adjacent plates presses both. A lock that counts presses therefore counts feet, not people: four keys can be held by two bodies, and a lock that looks as if it needs everybody on it lets someone through. A heavy plate beside a light one is two keys only for Earth or a stone and one for anyone else, so the same seam deals out keys by weight.
 - `first-grating-catches-the-counterweight` — A pulley platform sinking through a one-way grating leaves whatever it carries on top, so a counterweight running in a shaft of gratings sheds its load on the FIRST grating it meets going down — and a crate left on a grating stops the rising counterweight from below, so the lift opposite stops at the matching floor. The crate can only ever be put down one way and never pushed: to move it up a grating, enough riders on the lift must outweigh counterweight and crate together (the counterweight then picks it up as it rises), and then one of them must get off so that it comes back down and the higher grating catches it. Nobody can carry it down again.
 - `lift-lands-on-its-caller` — A lift that comes down only while something heavy is held at shoulder height in its shaft (a heavy plate hangs there), and that never crushes, so it settles on whatever called it: the caller is always underneath and can never ride, and the lift stops exactly one load above the floor and nowhere else, so it is never passing a ledge while uncalled. Earth on somebody's shoulders calls it, Earth standing on the stone calls it, and so does the stone riding on somebody's head, which is the only way the one heavy player can be somewhere else while it comes down.
+- `lintel-unloads-the-glider` — A boulder that falls on Air's head rides there through a whole glide (measured: the glide is unchanged, though no fan will lift Air while it carries one), so the one object only Earth can push can travel by air to a place Earth never reaches. What puts it down is a roof hung across the flight path: met in the right height band, the stone strikes the lintel and drops straight down while Air passes underneath and flies on. A second, higher lintel a little earlier strips the stone off into the pit if Air comes in too high, so the delivery is a flight through a window about a tile tall, not just a long enough glide.
 
 ## Pairings not yet seen at this count
 
@@ -48,8 +49,8 @@ target.
 - first-grating-catches-the-counterweight + low-roof-no-jump
 - belt-reverse + stone-held-from-below
 - causeway-as-veto + fan-passenger
+- lintel-unloads-the-glider + pound-chain
 - fan-passenger + three-load-rope-control
-- stand-aside-is-the-switch + timed-window
 
 ## This repo's 4-player levels
 
