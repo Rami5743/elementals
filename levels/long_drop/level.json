@@ -13,9 +13,10 @@
   "parTicks": 12000,
   "hints": [
     "Nobody can push the stone. It rolls downhill, and only Air can carry it, by catching it in the pocket.",
-    "Let go from the top, the stone flies far. Stopped at the lip and let go there, it drops short.",
-    "Only Water can stand on the lip.",
-    "Fire has to be in its room before the stone leaves the near plate."
+    "Let go from the top, the stone flies far. Stopped by someone standing on the lip, and let go there, it drops short.",
+    "To let it go from the lip, hop back up the slope over it. Stepping off into the wind lets it fly far.",
+    "The far plate lets Fire into its room; the near plate opens the way home. Both are needed, one at a time.",
+    "Once Fire is in its room, who is left to stand on the lip?"
   ],
   "tiles": [
     "########################################",
@@ -30,7 +31,7 @@
     "######\\................#####...#########",
     "#######\\...............#####...#########",
     "########\\..............#####...#########",
-    "#########W.............#####...#########",
+    "##########.............#####...#########",
     "##########.............#...............#",
     "##########.............#...............#",
     "##########.............................#",
@@ -43,11 +44,11 @@
   ],
   "spawns": {
     "fire": [
-      32,
+      31,
       16
     ],
     "water": [
-      31,
+      32,
       16
     ],
     "air": [
@@ -107,6 +108,15 @@
       "strength": 2.7
     },
     {
+      "id": "lipguard",
+      "type": "fan",
+      "x": 9.75,
+      "y": 5,
+      "w": 0.25,
+      "h": 7,
+      "strength": 2.7
+    },
+    {
       "id": "lift",
       "type": "fan",
       "x": 29,
@@ -118,12 +128,12 @@
     {
       "id": "near",
       "type": "plate",
-      "x": 12,
+      "x": 11,
       "y": 15,
-      "w": 1,
+      "w": 2,
       "weight": "heavy",
       "targets": [
-        "lavagate"
+        "exitgate"
       ]
     },
     {
@@ -131,10 +141,10 @@
       "type": "plate",
       "x": 14,
       "y": 15,
-      "w": 1,
+      "w": 2,
       "weight": "heavy",
       "targets": [
-        "exitgate"
+        "lavagate"
       ]
     },
     {
@@ -179,7 +189,7 @@
       "type": "gem",
       "element": "air",
       "x": 15,
-      "y": 2
+      "y": 3
     },
     {
       "id": "gem_fire",
