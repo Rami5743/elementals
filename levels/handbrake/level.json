@@ -8,24 +8,19 @@
       "fire",
       "earth",
       "air"
-    ],
-    [
-      "water",
-      "earth",
-      "air"
     ]
   ],
   "parTicks": 7200,
   "hints": [
-    "On the rope Air weighs half, Fire and Water one, Earth two and the stone three. The pan you ride weighs a half of its own.",
+    "On the rope Air weighs half, Fire one, Earth two and the stone three. The pan below the loft weighs a half of its own, so an empty rope comes home.",
+    "The goods lift runs on the torch in the cellar. An empty rope is heavy enough to take Fire down, but not Air.",
     "The stone is the only thing heavier than Earth on the rope, and only Earth can push it.",
-    "The lever by the pit is a brake. With the brake on, you can load the rope and nothing moves until somebody lets go.",
+    "The lever by the goods lift is a brake on the rope. With it on you can load the rope and nothing moves until somebody lets go: the turbine upstairs lets go too.",
     "Whoever lets the brake go for Earth has to be upstairs already."
   ],
   "tiles": [
     "########################################",
     "########################################",
-    "########################################",
     "##################.....................#",
     "##################.....................#",
     "##################.....................#",
@@ -36,32 +31,29 @@
     "#..............................#########",
     "#..............................#########",
     "#..............................#########",
-    "############..##..######..##############",
-    "############..##..######################",
-    "############..##..######################",
-    "############..##..######################",
-    "#########.........######################",
-    "#########.........######################",
-    "#########.........######################",
-    "############..##..######################",
+    "############..####..####..##############",
+    "############..####..####..##############",
+    "############..####..####################",
+    "############..####..####################",
+    "############..####..####################",
+    "#########...........####################",
+    "#########...........####################",
+    "#########...........####################",
+    "############..####..####################",
     "########################################"
   ],
   "spawns": {
     "earth": [
       5,
-      12
+      11
     ],
     "fire": [
       22,
-      12
-    ],
-    "water": [
-      22,
-      12
+      11
     ],
     "air": [
       20,
-      12
+      11
     ]
   },
   "entities": [
@@ -69,13 +61,13 @@
       "id": "rope",
       "type": "pulley",
       "x": 12,
-      "y": 13,
+      "y": 12,
       "w": 2,
       "to": [
         24,
         13
       ],
-      "range": 7,
+      "range": 8,
       "weights": [
         0,
         0.5
@@ -85,15 +77,15 @@
       "id": "brake",
       "type": "door",
       "x": 12,
-      "y": 13.5,
+      "y": 12,
       "w": 2,
       "h": 1
     },
     {
       "id": "brake_hall",
       "type": "lever",
-      "x": 19,
-      "y": 12,
+      "x": 17,
+      "y": 11,
       "on": true,
       "targets": [
         "brake"
@@ -101,33 +93,59 @@
     },
     {
       "id": "brake_loft",
-      "type": "lever",
-      "x": 20,
-      "y": 5,
+      "type": "turbine",
+      "x": 27,
+      "y": 4,
+      "duration": 240,
       "targets": [
         "brake"
       ]
     },
     {
+      "id": "torch",
+      "type": "torch",
+      "x": 15,
+      "y": 19,
+      "targets": [
+        "goods"
+      ]
+    },
+    {
+      "id": "sill_a",
+      "type": "door",
+      "x": 12,
+      "y": 20,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "sill_goods",
+      "type": "door",
+      "x": 18,
+      "y": 20,
+      "w": 2,
+      "h": 1
+    },
+    {
       "id": "stone",
       "type": "boulder",
       "x": 9,
-      "y": 12
+      "y": 11
     },
     {
       "id": "goods",
       "type": "elevator",
-      "x": 16,
-      "y": 20,
+      "x": 18,
+      "y": 12,
       "w": 2,
       "path": [
         [
-          16,
-          20
+          18,
+          12
         ],
         [
-          16,
-          13
+          18,
+          20
         ]
       ],
       "mode": "loop",
@@ -137,13 +155,7 @@
       "type": "gem",
       "element": "fire",
       "x": 21,
-      "y": 12
-    },
-    {
-      "type": "gem",
-      "element": "water",
-      "x": 21,
-      "y": 12
+      "y": 11
     },
     {
       "type": "gem",
@@ -155,36 +167,30 @@
       "type": "gem",
       "element": "air",
       "x": 19,
-      "y": 5
+      "y": 4
     },
     {
       "type": "exit",
       "element": "fire",
       "x": 30,
-      "y": 4
-    },
-    {
-      "type": "exit",
-      "element": "water",
-      "x": 30,
-      "y": 4
+      "y": 3
     },
     {
       "type": "exit",
       "element": "earth",
       "x": 33,
-      "y": 4
+      "y": 3
     },
     {
       "type": "exit",
       "element": "air",
       "x": 36,
-      "y": 4
+      "y": 3
     },
     {
       "type": "sign",
-      "x": 17,
-      "y": 10,
+      "x": 16,
+      "y": 9,
       "text": "brake"
     }
   ]
