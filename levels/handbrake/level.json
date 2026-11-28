@@ -1,0 +1,191 @@
+{
+  "id": "handbrake",
+  "name": "Handbrake",
+  "order": 261,
+  "description": "Only the stone outweighs Earth, and only Earth can load it. The rope has a brake.",
+  "supports": [
+    [
+      "fire",
+      "earth",
+      "air"
+    ],
+    [
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "On the rope Air weighs half, Fire and Water one, Earth two and the stone three. The pan you ride weighs a half of its own.",
+    "The stone is the only thing heavier than Earth on the rope, and only Earth can push it.",
+    "The lever by the pit is a brake. With the brake on, you can load the rope and nothing moves until somebody lets go.",
+    "Whoever lets the brake go for Earth has to be upstairs already."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "##################.....................#",
+    "##################.....................#",
+    "##################.....................#",
+    "########################..##############",
+    "########################..##############",
+    "########################..##############",
+    "########################..##############",
+    "#..............................#########",
+    "#..............................#########",
+    "#..............................#########",
+    "############..##..######..##############",
+    "############..##..######################",
+    "############..##..######################",
+    "############..##..######################",
+    "#########.........######################",
+    "#########.........######################",
+    "#########.........######################",
+    "############..##..######################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      5,
+      12
+    ],
+    "fire": [
+      22,
+      12
+    ],
+    "water": [
+      22,
+      12
+    ],
+    "air": [
+      20,
+      12
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 12,
+      "y": 13,
+      "w": 2,
+      "to": [
+        24,
+        13
+      ],
+      "range": 7,
+      "weights": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "brake",
+      "type": "door",
+      "x": 12,
+      "y": 13.5,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "brake_hall",
+      "type": "lever",
+      "x": 19,
+      "y": 12,
+      "on": true,
+      "targets": [
+        "brake"
+      ]
+    },
+    {
+      "id": "brake_loft",
+      "type": "lever",
+      "x": 20,
+      "y": 5,
+      "targets": [
+        "brake"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 9,
+      "y": 12
+    },
+    {
+      "id": "goods",
+      "type": "elevator",
+      "x": 16,
+      "y": 20,
+      "w": 2,
+      "path": [
+        [
+          16,
+          20
+        ],
+        [
+          16,
+          13
+        ]
+      ],
+      "mode": "loop",
+      "pause": 180
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 21,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 21,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 10,
+      "y": 19
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 19,
+      "y": 5
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 30,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 30,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 33,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 36,
+      "y": 4
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 10,
+      "text": "brake"
+    }
+  ]
+}
