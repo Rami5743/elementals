@@ -14,7 +14,8 @@
   "hints": [
     "Only Fire can wade the lava, so only Fire can float the crate out of it.",
     "Earth can only push the stone on ice, and only Water on the freeze pad makes ice.",
-    "The stone can do the crate's job on the plate, and more."
+    "The stone can do the crate's job on the plate, and more.",
+    "Never float the crate east past the key: nobody could get behind it again."
   ],
   "tiles": [
     "########################################",
@@ -95,24 +96,15 @@
       ]
     },
     {
-      "id": "keyStone",
-      "type": "plate",
-      "x": 6,
-      "y": 18,
-      "weight": "heavy",
-      "targets": [
-        "gate"
-      ]
-    },
-    {
       "id": "berth",
       "type": "plate",
       "x": 6,
       "y": 18,
-      "w": 2,
+      "w": 5,
       "weight": "heavy",
       "targets": [
-        "exitDoor"
+        "exitDoor",
+        "gate"
       ]
     },
     {
