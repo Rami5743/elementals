@@ -38,6 +38,7 @@ together. `twist-undo`×36, `quorum`×28, `twist-order`×13, `timed-window`×8, 
 - `moat-picks-the-carrier` — An updraft shaft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool, so the moat decides who carries and the wind strength decides who may ride: a thermal (1.54) lifts Air with any one passenger, a gale (2.7) lifts Fire or Water with any one, and nothing lifts Earth from below. Earth can only ever go up as a passenger, carried by a different partner in each shaft, so the one body no wind lifts has to be ferried first whenever it is also the only one heavy enough to hold the plate that powers the next shaft.
 - `brake-is-the-pickup` — Without Earth nobody can push a boulder, so it only ever rolls downhill, and the only way it goes back up is on Air's head. Air cannot lift it off the ground: Air takes it by being the brake. A rolling stone stops in the cell uphill of whoever stands in its way, and Air is short enough that the stone comes to rest over its shoulder, so Air's next jump carries it off (measured: on a slope tile only; on flat ground the stone just touches Air's side and stays). Fire or Water in the same place stop it and leave it there. So two bodies on one slope do opposite things to the same stone: the tall one parks it (on a plate, say), the short one takes it away. A carried stone that is blocked blocks Air too, so it can only be put down where it trails behind Air, under a roof Air fits beneath: the stone goes back to the slope above whoever is braking, and from there it can only come down.
 - `ice-while-the-way-off-is-shut` — A pool's freeze pad and the door off its far shore stand in the same nook above a one-file corridor, wired inverted, so the pool is ice only while the way off it is shut: nobody can be held a crossing. The party walks out onto the ice and queues at the shut door, the pad-holder steps aside off the pad, and the door opens on a countdown that thaws the ice under the queue. Whoever holds the pad drops back into the line behind everyone, so Water ends every crossing last. The door has to be wide: a one-tile door comes to rest on whoever stands in it and holds itself open (measured), a wide one shoves them out of its far end and shuts.
+- `wader-is-the-ladder` — Whoever stands in their own liquid can carry the other over it, and is therefore always the one underneath: over water Water lifts Earth, over mud Earth lifts Water. So the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can never be lifted out of it (nobody else can stand in it to be the ladder) until the pool is frozen. Then the ice is footing for the partner, and the freeze pad is used not as a bridge but to put its own owner on top.
 
 ## Pairings not yet seen at this count
 
@@ -47,14 +48,14 @@ target.
 - stone-ferry + twist-order
 - brake-is-the-pickup + object-as-permanent-switch
 - counterweight-you-must-remove + door-pushes-you-through
-- lift-as-floor + liquid-lane
 - plank-sums-plate-maxes + twist-undo
 - object-as-permanent-switch + turbine-self-timer
 - belt-plate-held-only-by-a-jam + twist-two-clocks
-- lift-as-floor + wide-door
 - lift-corner-path + moat-picks-the-carrier
 - ice-while-the-way-off-is-shut + twist-two-clocks
 - partner-builds-your-landing + timed-window
+- cap-plate-stills-its-own-draught + object-as-permanent-switch
+- partner-builds-your-landing + twist-two-clocks
 
 ## This repo's 3-player levels
 

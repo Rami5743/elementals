@@ -5148,6 +5148,41 @@
   ]
  },
  {
+  "id": "ford",
+  "name": "Ford",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+earth"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "freeze-your-own-pool-so-the-partner-can-stand-in-it-and-lift-you",
+  "ideas": [
+   "wader-is-the-ladder",
+   "head-stack",
+   "twist-backwards"
+  ],
+  "order": 162,
+  "line": "whoever stands in their own liquid is always the one underneath a stack, so the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can only be lifted out of it once the pool is frozen and the partner can stand there as the ladder.",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:pool-timed",
+   "opt:required:2",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "four_stage_ram",
   "name": "Four-Stage Ram",
   "source": "mine",

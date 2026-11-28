@@ -3365,6 +3365,54 @@ Entities:
   X  exit_air     exit       at (33,17)  air
 ```
 
+## Ford (`ford`) — 2p, core `freeze-your-own-pool-so-the-partner-can-stand-in-it-and-lift-you`
+
+```
+Ford (ford) for water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  #####.........#....................#####
+ 9  #####.........#....................#####
+10  #####.........#....................#####
+11  #####.........#....................#####
+12  #####.........#....................#####
+13  #####.......p*#.......*p.p.........#####
+14  #####.......==........====.........#####
+15  #XX.D..............................DD..#
+16  #XX.D...p......................@@..DD*f#
+17  #########MMMMM#==#WWWWWWWWWWWW###==#####
+18  ###############..################..#####
+19  ################..................######
+20  #################MMMMMMMMMMMMMMMM#######
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (31,16)  earth (32,16)
+Entities:
+  f  pad          freezepad  at (38,16)  -> pool
+  W  pool         pool       at (18,17)  12x1  <- pad  duration 1800
+  D  gate_mud     door       at (35,15)  1x2  <- plate_mud  latch
+  D  gate_pool    door       at (36,15)  1x2  <- plate_shelf_heavy  latch
+  D  gate_home    door       at (4,15)  1x2  <- plate_shelf, plate_bank (needs 2)  latch
+  p  plate_mud    plate      at (12,13)  -> gate_mud
+  p  plate_shelf_heavy plate      at (23,13)  -> gate_pool  weight heavy
+  p  plate_shelf  plate      at (25,13)  -> gate_home
+  p  plate_bank   plate      at (8,16)  -> gate_home  weight heavy
+  *  gem_9        gem        at (13,13)  water
+  *  gem_10       gem        at (22,13)  earth
+  *  gem_11       gem        at (37,16)  water
+  X  exit_12      exit       at (1,15)  water
+  X  exit_13      exit       at (2,15)  earth
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

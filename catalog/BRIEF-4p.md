@@ -37,6 +37,7 @@ together. `twist-undo`×35, `quorum`×33, `twist-order`×10, `timed-window`×8, 
 - `brake-lets-the-loader-ride` — A rope moves the instant it is out of balance, so whoever puts the counterweight on can never be the one it lifts: the pan leaves before they reach it. A brake breaks that: a door across the counterweight pan's own row (platforms pass through doors, but whatever rides on them cannot), so with the brake shut everything loaded on the pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across and board, and somebody already at the top lets go. The brake has to be set before the stone goes on, by the player whose instinct is to load first, and the release can only come from a partner who is already upstairs; a braked rope still shudders by a pixel, so the riders' pan has to sit a step down where the shudder is never a lip.
 - `brake-is-the-pickup` — Without Earth nobody can push a boulder, so it only ever rolls downhill, and the only way it goes back up is on Air's head. Air cannot lift it off the ground: Air takes it by being the brake. A rolling stone stops in the cell uphill of whoever stands in its way, and Air is short enough that the stone comes to rest over its shoulder, so Air's next jump carries it off (measured: on a slope tile only; on flat ground the stone just touches Air's side and stays). Fire or Water in the same place stop it and leave it there. So two bodies on one slope do opposite things to the same stone: the tall one parks it (on a plate, say), the short one takes it away. A carried stone that is blocked blocks Air too, so it can only be put down where it trails behind Air, under a roof Air fits beneath: the stone goes back to the slope above whoever is braking, and from there it can only come down.
 - `float-moves-only-for-its-wader` — A crate or boulder in a liquid floats, and nothing pushes it except somebody standing beside it, so in a one-tile canal a float moves only for whoever may stand in the liquid on its near side: in lava only Fire, in thawed water only Water, and a boulder (which only Earth can push) only while the water is frozen, which needs Water away on the freeze pad. Who can move a float, and which way, is decided by the liquid on the tile beside it and the state of the pool, not by the float: a crate Fire floats out of its lava onto the first water tile can be pushed back only by somebody standing on that tile, and pushed fully off it into the lava only by Fire, standing in the lava.
+- `wader-is-the-ladder` — Whoever stands in their own liquid can carry the other over it, and is therefore always the one underneath: over water Water lifts Earth, over mud Earth lifts Water. So the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can never be lifted out of it (nobody else can stand in it to be the ladder) until the pool is frozen. Then the ice is footing for the partner, and the freeze pad is used not as a bridge but to put its own owner on top.
 
 ## Pairings not yet seen at this count
 
@@ -51,9 +52,9 @@ target.
 - dark + twist-undo
 - cargo-as-clock-contact + stone-held-from-below
 - reversible-switch-maze + stone-held-from-below
+- timed-window + wader-is-the-ladder
 - airlock-with-no-room + timed-window
 - freeze-bridge + stone-held-from-below
-- glide-dismount + twist-stranding
 
 ## This repo's 4-player levels
 

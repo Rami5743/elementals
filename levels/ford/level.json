@@ -1,0 +1,165 @@
+{
+ "id": "ford",
+ "name": "Ford",
+ "order": 162,
+ "description": "Whoever stands in their own liquid is the one underneath. To be lifted out of your own pool, freeze it.",
+ "supports": [
+  [
+   "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 7200,
+ "hints": [
+  "Whoever stands in their own liquid can carry the other across it, and is always the one underneath.",
+  "The shelves are only reached from a partner's head.",
+  "The door home wants the light plate on the pool shelf and the heavy plate on the bank at once.",
+  "Ice is floor for everyone. On ice, Earth can stand in the pool."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.........#....................#####",
+  "#####.......==........====.........#####",
+  "#......................................#",
+  "#......................................#",
+  "#########MMMMM#==#WWWWWWWWWWWW###==#####",
+  "###############..################..#####",
+  "################..................######",
+  "#################MMMMMMMMMMMMMMMM#######",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   31,
+   16
+  ],
+  "earth": [
+   32,
+   16
+  ]
+ },
+ "entities": [
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 38,
+   "y": 16,
+   "targets": [
+    "pool"
+   ]
+  },
+  {
+   "id": "pool",
+   "type": "pool",
+   "x": 18,
+   "y": 17,
+   "w": 12,
+   "duration": 1800
+  },
+  {
+   "id": "gate_mud",
+   "type": "door",
+   "x": 35,
+   "y": 15,
+   "h": 2,
+   "latch": true
+  },
+  {
+   "id": "gate_pool",
+   "type": "door",
+   "x": 36,
+   "y": 15,
+   "h": 2,
+   "latch": true
+  },
+  {
+   "id": "gate_home",
+   "type": "door",
+   "x": 4,
+   "y": 15,
+   "h": 2,
+   "latch": true,
+   "required": 2
+  },
+  {
+   "id": "plate_mud",
+   "type": "plate",
+   "x": 12,
+   "y": 13,
+   "targets": [
+    "gate_mud"
+   ]
+  },
+  {
+   "id": "plate_shelf_heavy",
+   "type": "plate",
+   "x": 23,
+   "y": 13,
+   "weight": "heavy",
+   "targets": [
+    "gate_pool"
+   ]
+  },
+  {
+   "id": "plate_shelf",
+   "type": "plate",
+   "x": 25,
+   "y": 13,
+   "targets": [
+    "gate_home"
+   ]
+  },
+  {
+   "id": "plate_bank",
+   "type": "plate",
+   "x": 8,
+   "y": 16,
+   "weight": "heavy",
+   "targets": [
+    "gate_home"
+   ]
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 22,
+   "y": 13
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 37,
+   "y": 16
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 2,
+   "y": 15
+  }
+ ]
+}
