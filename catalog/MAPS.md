@@ -7165,6 +7165,61 @@ Entities:
   X  exit_15      exit       at (37,15)  water
 ```
 
+## Long Drop (`long_drop`) — 3p, core `where-the-brake-lets-the-stone-go-decides-how-far-it-flies`
+
+```
+Long Drop (long_drop) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #............................^^.D##....#
+ 2  #............................^^.D##..X.#
+ 3  #..............*.............^^.D.*p.X.#
+ 4  ####..######################.^^##LL#####
+ 5  ####..#...^^^^^^^^^^^^^......^^#########
+ 6  ####..#...^^^^^^^^^^^^^#####.^^#########
+ 7  ####\.....^^^^^^^^^^^^^#####.^^#########
+ 8  #####\....^^^^^^^^^^^^^#####.^^#########
+ 9  ######\...^^^^^^^^^^^^^#####.^^#########
+10  #######\*.^^^^^^^^^^^^^#####.^^#########
+11  ########\.^^^^^^^^^^^^^#####.^^#########
+12  ##########^^^^^^^^^^^^^#####.^^#########
+13  ##########^^^^^^^^^^^^^#.....^^..D.....#
+14  ##########^^^^^^^^^^^^^#.........D.....#
+15  ##########^pp^pp^^^^^^^..........D.....#
+16  ##########>>>>>>>>>>>>>\O..T..@@@D^....#
+17  ########################\D..######^DD###
+18  #########################\.=######^....#
+19  ##########################\T######^..XX#
+20  ###########################\######^..XX#
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (31,16)  water (32,16)  air (30,16)
+Entities:
+  O  stone        boulder    at (24,16)
+  D  stop         door       at (25,17)  <- pocket
+  T  pocket       turbine    at (27,19)  -> stop
+  T  winder       turbine    at (27,16)  -> belt  duration 300
+  >  belt         belt       at (10,16)  13x1  <- winder  speed 2.5
+  ^  vault        fan        at (10,5)  13x11  strength 2.7
+  ^  lipguard     fan        at (9.75,5)  0.25x7  strength 2.7
+  ^  lift         fan        at (29,1)  2x13  strength 2.7
+  p  near         plate      at (11,15)  2x1  -> hatch  weight heavy
+  p  far          plate      at (14,15)  2x1  -> lavagate  weight heavy
+  D  lavagate     door       at (32,1)  1x3  <- far
+  p  keyplate     plate      at (35,3)  -> innergate
+  D  innergate    door       at (33,13)  1x4  <- keyplate
+  D  hatch        door       at (35,17)  2x1  <- near
+  ^  bubbler      fan        at (34,16)  1x5  strength 2.7
+  *  gem_water    gem        at (8,10)  water
+  *  gem_air      gem        at (15,3)  air
+  *  gem_fire     gem        at (34,3)  fire
+  X  exit_fire    exit       at (37,2)  fire
+  X  exit_water   exit       at (37,19)  water
+  X  exit_air     exit       at (38,19)  air
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

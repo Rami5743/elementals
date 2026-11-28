@@ -279,3 +279,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'float-moves-only-for-its-wader': { kind: 'spine', note: "A crate or boulder in a liquid floats, and nothing pushes it except somebody standing beside it, so in a one-tile canal a float moves only for whoever may stand in the liquid on its near side: in lava only Fire, in thawed water only Water, and a boulder (which only Earth can push) only while the water is frozen, which needs Water away on the freeze pad. Who can move a float, and which way, is decided by the liquid on the tile beside it and the state of the pool, not by the float: a crate Fire floats out of its lava onto the first water tile can be pushed back only by somebody standing on that tile, and pushed fully off it into the lava only by Fire, standing in the lava." },
 });
+
+// Coined while building Long Drop (2026-11-28).
+Object.assign(IDEAS, {
+  'brake-sets-the-throw': { kind: 'spine', note: "A rolling stone that runs off a ledge flies as far as its speed carries it, and on a slope it reaches full speed within two tiles, so wherever it is let go up the slope it lands in the same far place. The only way to throw it short is to stop it right at the bottom (somebody standing on the one-tile lip at the foot) and let it go from there: from rest on the last slope cell it crosses the lip slowly and drops close in. One body standing in one spot is the whole difference between two landing places, and the brake has to get out of the way backwards, hopping uphill over the stone (stepping off forward lets it fly far after all). A stone that stops on a flat lip can never move again without Earth, so the lip's far edge carries a sliver of updraft: nobody can brake so far out that the stone ends up resting on the lip instead of falling." },
+});

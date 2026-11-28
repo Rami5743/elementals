@@ -31,12 +31,14 @@ together. `twist-undo`×38, `twist-order`×10, `machine-strands-operator`×9, `t
 - `brake-lets-the-loader-ride` — A rope moves the instant it is out of balance, so whoever puts the counterweight on can never be the one it lifts: the pan leaves before they reach it. A brake breaks that: a door across the counterweight pan's own row (platforms pass through doors, but whatever rides on them cannot), so with the brake shut everything loaded on the pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across and board, and somebody already at the top lets go. The brake has to be set before the stone goes on, by the player whose instinct is to load first, and the release can only come from a partner who is already upstairs; a braked rope still shudders by a pixel, so the riders' pan has to sit a step down where the shudder is never a lip.
 - `moat-picks-the-carrier` — An updraft shaft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool, so the moat decides who carries and the wind strength decides who may ride: a thermal (1.54) lifts Air with any one passenger, a gale (2.7) lifts Fire or Water with any one, and nothing lifts Earth from below. Earth can only ever go up as a passenger, carried by a different partner in each shaft, so the one body no wind lifts has to be ferried first whenever it is also the only one heavy enough to hold the plate that powers the next shaft.
 - `float-moves-only-for-its-wader` — A crate or boulder in a liquid floats, and nothing pushes it except somebody standing beside it, so in a one-tile canal a float moves only for whoever may stand in the liquid on its near side: in lava only Fire, in thawed water only Water, and a boulder (which only Earth can push) only while the water is frozen, which needs Water away on the freeze pad. Who can move a float, and which way, is decided by the liquid on the tile beside it and the state of the pool, not by the float: a crate Fire floats out of its lava onto the first water tile can be pushed back only by somebody standing on that tile, and pushed fully off it into the lava only by Fire, standing in the lava.
+- `brake-sets-the-throw` — A rolling stone that runs off a ledge flies as far as its speed carries it, and on a slope it reaches full speed within two tiles, so wherever it is let go up the slope it lands in the same far place. The only way to throw it short is to stop it right at the bottom (somebody standing on the one-tile lip at the foot) and let it go from there: from rest on the last slope cell it crosses the lip slowly and drops close in. One body standing in one spot is the whole difference between two landing places, and the brake has to get out of the way backwards, hopping uphill over the stone (stepping off forward lets it fly far after all). A stone that stops on a flat lip can never move again without Earth, so the lip's far edge carries a sliver of updraft: nobody can brake so far out that the stone ends up resting on the lip instead of falling.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - belt-cargo + moat-picks-the-carrier
+- brake-sets-the-throw + freeze-invert
 - ferryman-is-a-key + object-as-permanent-switch
 - drawbridge-eaten-back-to-the-mark + invert-door
 - moat-picks-the-carrier + pound-to-move
@@ -47,7 +49,6 @@ target.
 - lintel-unloads-the-glider + twist-undo
 - drawbridge-eaten-back-to-the-mark + hop-beats-belt
 - climb-then-steer + lock-per-element
-- glide-passenger + lift-sorts-by-weight
 
 ## This repo's 2-player levels
 

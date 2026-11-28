@@ -265,9 +265,9 @@ export const solutions = {
   ],
   roles: {
     'fire,water,air': {
-      fire: 'Wades the lava into its room while the stone is on the near plate, and holds the inner gate open at the end.',
-      water: 'Brakes the stone on the lip, the only place that makes it drop short.',
-      air: 'Catches the stone in the pocket and carries it up to the launch slope, twice.',
+      fire: 'Wades the lava into its room while the stone is on the far plate, and holds the inner gate open from the key plate at the end.',
+      water: 'Brakes the last throw: stands on the lip, stops the stone and hops back over it, so it drops short onto the near plate.',
+      air: 'Catches the stone in the pocket, runs the belt and carries the stone up to the launch slope for both throws.',
     },
   },
 };

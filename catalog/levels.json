@@ -6029,6 +6029,45 @@
   ]
  },
  {
+  "id": "long_drop",
+  "name": "Long Drop",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "motor",
+  "core": "where-the-brake-lets-the-stone-go-decides-how-far-it-flies",
+  "ideas": [
+   "brake-sets-the-throw",
+   "brake-is-the-pickup",
+   "twist-order"
+  ],
+  "order": 263,
+  "line": "where a rolling stone is let go decides how far it flies. On the launch slope it reaches full speed within two tiles, so let go from anywhere up the slope it flies off the lip and lands far out, on the far plate. Stopped by somebody standing on the one-tile lip at the foot, and let go from there, it crosses the lip slowly and drops short, onto the near plate. One body in one spot is the whole difference between the two.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:rolling-boulder",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "makeweight",
   "name": "Makeweight",
   "source": "mine",
