@@ -289,3 +289,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'wader-is-the-ladder': { kind: 'spine', note: "Whoever stands in their own liquid can carry the other over it, and is therefore always the one underneath: over water Water lifts Earth, over mud Earth lifts Water. So the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can never be lifted out of it (nobody else can stand in it to be the ladder) until the pool is frozen. Then the ice is footing for the partner, and the freeze pad is used not as a bridge but to put its own owner on top." },
 });
+
+// Coined while building Long Drop (2026-11-28).
+Object.assign(IDEAS, {
+  'brake-sets-the-throw': { kind: 'spine', note: "A rolling stone that runs off a ledge flies as far as its speed carries it, and on a slope it reaches full speed within two tiles, so wherever it is let go up the slope it lands in the same far place. The only way to throw it short is to stop it right at the bottom (somebody standing on the one-tile lip at the foot) and let it go from there: from rest on the last slope cell it crosses the lip slowly and drops close in. One body standing in one spot is the whole difference between two landing places, and the brake has to get out of the way backwards, hopping uphill over the stone (stepping off forward lets it fly far after all). A stone that stops on a flat lip can never move again without Earth, so the lip's far edge carries a sliver of updraft: nobody can brake so far out that the stone ends up resting on the lip instead of falling." },
+});

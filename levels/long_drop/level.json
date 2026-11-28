@@ -1,0 +1,233 @@
+{
+  "id": "long_drop",
+  "name": "Long Drop",
+  "order": 263,
+  "description": "Let the stone go and it lands far; catch it at the lip and it drops short.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "Nobody can push the stone. It rolls downhill, and only Air can carry it, by catching it in the pocket.",
+    "Let go from the top, the stone flies far. Stopped by someone standing on the lip, and let go there, it drops short.",
+    "To let it go from the lip, hop back up the slope over it. Stepping off into the wind lets it fly far.",
+    "The far plate lets Fire into its room; the near plate opens the hatch home. Both are needed, one at a time.",
+    "Once Fire is in its room, who is left to stand on the lip?"
+  ],
+  "tiles": [
+    "########################################",
+    "#................................##....#",
+    "#................................##....#",
+    "#......................................#",
+    "####..######################...##LL#####",
+    "####..#........................#########",
+    "####..#................#####...#########",
+    "####\\..................#####...#########",
+    "#####\\.................#####...#########",
+    "######\\................#####...#########",
+    "#######\\...............#####...#########",
+    "########\\..............#####...#########",
+    "##########.............#####...#########",
+    "##########.............#...............#",
+    "##########.............#...............#",
+    "##########.............................#",
+    "##########.............\\...............#",
+    "########################\\...######...###",
+    "#########################\\.=######.....#",
+    "##########################\\.######.....#",
+    "###########################\\######.....#",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      31,
+      16
+    ],
+    "water": [
+      32,
+      16
+    ],
+    "air": [
+      30,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 24,
+      "y": 16,
+      "rolls": true
+    },
+    {
+      "id": "stop",
+      "type": "door",
+      "x": 25,
+      "y": 17,
+      "h": 1
+    },
+    {
+      "id": "pocket",
+      "type": "turbine",
+      "x": 27,
+      "y": 19,
+      "targets": [
+        "stop"
+      ]
+    },
+    {
+      "id": "winder",
+      "type": "turbine",
+      "x": 27,
+      "y": 16,
+      "duration": 300,
+      "targets": [
+        "belt"
+      ]
+    },
+    {
+      "id": "belt",
+      "type": "belt",
+      "x": 10,
+      "y": 16,
+      "w": 13,
+      "speed": 2.5
+    },
+    {
+      "id": "vault",
+      "type": "fan",
+      "x": 10,
+      "y": 5,
+      "w": 13,
+      "h": 11,
+      "strength": 2.7
+    },
+    {
+      "id": "lipguard",
+      "type": "fan",
+      "x": 9.75,
+      "y": 5,
+      "w": 0.25,
+      "h": 7,
+      "strength": 2.7
+    },
+    {
+      "id": "lift",
+      "type": "fan",
+      "x": 29,
+      "y": 1,
+      "w": 2,
+      "h": 13,
+      "strength": 2.7
+    },
+    {
+      "id": "near",
+      "type": "plate",
+      "x": 11,
+      "y": 15,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "far",
+      "type": "plate",
+      "x": 14,
+      "y": 15,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "lavagate"
+      ]
+    },
+    {
+      "id": "lavagate",
+      "type": "door",
+      "x": 32,
+      "y": 1,
+      "h": 3
+    },
+    {
+      "id": "keyplate",
+      "type": "plate",
+      "x": 35,
+      "y": 3,
+      "targets": [
+        "innergate"
+      ]
+    },
+    {
+      "id": "innergate",
+      "type": "door",
+      "x": 33,
+      "y": 13,
+      "h": 4
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 35,
+      "y": 17,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "bubbler",
+      "type": "fan",
+      "x": 34,
+      "y": 16,
+      "w": 1,
+      "h": 5,
+      "strength": 2.7
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 8,
+      "y": 10
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 15,
+      "y": 3
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 34,
+      "y": 3
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 2
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 19
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 38,
+      "y": 19
+    }
+  ]
+}
