@@ -1,5 +1,5 @@
 // Updraft Relay: solution scripts. See NOTES.md for the plan.
-import { IN_LEFT, IN_RIGHT, TILE, go, leap, until, wait, drop, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, leap, until, wait, drop, waitFlag, runJump } from '../../kit.mjs';
 
 const onHead = (c, el) => {
   const o = c.player(el);
@@ -141,13 +141,123 @@ const air = function* (c) {
   yield* go(c, 32);
 };
 
+// ---- shortcuts that must fail ----
+const idle = function* (c) { yield* wait(c, 10); };
+const holdHallPlate = function* (c) { yield* go(c, 16); yield* wait(c, 5000); };
+
+// 1. Air skips Fire: a running jump and a long glide over the lava moat into the gale.
+const airGlidesOverLava = function* (c) {
+  yield* waitFlag(c, 'plateHeld');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    yield* go(c, 12);
+    yield* until(c, () => c.tx <= 9.2, IN_LEFT, 300, 'run-up');
+    for (let k = 0; k < 160 && c.me.grounded !== 1 || k < 4; k++) yield IN_LEFT | IN_JUMP;
+    yield* until(c, () => c.me.grounded === 1, IN_LEFT, 300, 'land');
+  }
+};
+const waterHoldsForAir = function* (c) { yield* go(c, 16); c.flag('plateHeld'); yield* wait(c, 5000); };
+
+// 2. Water skips Air: ferried to the loft by Fire, it jumps the mist moat into the thermal.
+const fireFerriesWater = function* (c) {
+  yield* go(c, 10);
+  c.flag('fireReady');
+  yield* waitFlag(c, 'waterOn');
+  yield* waitFlag(c, 'plateHeld');
+  yield* rideShaft(c, 3, 10, 5.6, 'fire+water up the lava');
+  c.flag('fireUp');
+  yield* waitFlag(c, 'waterOff');
+  yield* go(c, 7);           // hold the loft plate: the mist thermal is on
+  c.flag('loftHeld');
+  yield* wait(c, 4000);
+};
+const waterJumpsMist = function* (c) {
+  yield* waitFlag(c, 'fireReady');
+  yield* go(c, 11);
+  yield* leap(c, 10);
+  c.flag('waterOn');
+  yield* until(c, () => row(c) < 10, 0, 1500, 'Water to rise up the lava gale');
+  yield* until(c, () => c.tx >= 6.5, IN_RIGHT, 300, 'Water to steer out');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'Water to land');
+  yield* waitFlag(c, 'fireUp');
+  yield* go(c, 10);
+  c.flag('waterOff');
+  yield* waitFlag(c, 'loftHeld');
+  yield* runJump(c, 8, 13, 19);
+  yield* until(c, () => c.bottom < 5 * TILE, IN_RIGHT, 600, 'Water to reach the top');
+};
+const airHoldsHallPlate = function* (c) {
+  yield* waitFlag(c, 'fireReady');
+  yield* go(c, 16);
+  c.flag('plateHeld');
+  yield* wait(c, 5000);
+};
+
+// 3. The express before the top plate: Air carries Earth straight up from the hall.
+const airCarriesEarthEarly = function* (c) {
+  yield* go(c, 31);
+  c.flag('airReady');
+  yield* waitFlag(c, 'earthOnAir');
+  yield* until(c, () => c.tx >= 36.8, IN_RIGHT, 300, 'Air to reach the express');
+  yield* until(c, () => c.bottom < 10 * TILE, 0, 900, 'Air and Earth to rise up the express');
+};
+const earthMountsEarly = function* (c) {
+  yield* go(c, 30);
+  yield* waitFlag(c, 'airReady');
+  yield* leap(c, 31);
+  c.flag('earthOnAir');
+  yield* wait(c, 3000);
+};
+
+// 4. No loft plate at all: Air stands in the mist with Fire on its head and springs it up the
+//    shaft (Fire jumps off Air's head while Air jumps; the best timing measured). It falls short
+//    of the lip at the top by more than half a tile.
+const fireBoostedUpMist = function* (c) {
+  yield* go(c, 10);
+  c.flag('fireReady');
+  yield* waitFlag(c, 'airOn');
+  yield* waitFlag(c, 'plateHeld');
+  yield* rideShaft(c, 3, 10, 5.6, 'fire+air up the lava');
+  yield* waitFlag(c, 'airWaits');
+  yield* go(c, 10);
+  yield* leap(c, 11);
+  c.flag('fireOnAir');
+  yield* waitFlag(c, 'airJumped');
+  yield* wait(c, 20);
+  for (let k = 0; k < 30; k++) yield IN_JUMP | IN_RIGHT;
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 300, 'Fire to land');
+  yield* until(c, () => c.bottom <= 5 * TILE && c.tx > 20.5, IN_RIGHT, 300, 'Fire to reach the top');
+};
+const airSpringsFire = function* (c) {
+  yield* waitFlag(c, 'fireReady');
+  yield* go(c, 11);
+  yield* leap(c, 10);
+  c.flag('airOn');
+  yield* until(c, () => row(c) < 10, 0, 1500, 'Air to rise up the lava gale');
+  yield* until(c, () => c.tx >= 6.5, IN_RIGHT, 300, 'Air to steer out');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'Air to land');
+  yield* go(c, 11);
+  c.flag('airWaits');
+  yield* waitFlag(c, 'fireOnAir');
+  yield* until(c, () => Math.abs(c.tx - 19) < 0.15, IN_RIGHT, 600, 'Air to reach the foot of the mist shaft');
+  yield* wait(c, 20);
+  c.flag('airJumped');
+  for (let k = 0; k < 20; k++) yield IN_JUMP;
+  yield* wait(c, 200);
+};
+const waterHoldsHall = function* (c) { yield* waitFlag(c, 'fireReady'); yield* go(c, 16); c.flag('plateHeld'); yield* wait(c, 5000); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air glides over the lava moat into the gale by itself', scripts: { fire: idle, water: waterHoldsForAir, earth: idle, air: airGlidesOverLava } },
+        { name: 'Water jumps the mist moat into the thermal', scripts: { fire: fireFerriesWater, water: waterJumpsMist, earth: idle, air: airHoldsHallPlate } },
+        { name: 'Air springs Fire up the mist shaft with the thermal off', scripts: { fire: fireBoostedUpMist, water: waterHoldsHall, earth: idle, air: airSpringsFire } },
+        { name: 'Air carries Earth up the express before anyone holds the top plate', scripts: { fire: idle, water: idle, earth: earthMountsEarly, air: airCarriesEarthEarly } },
+      ],
     },
   ],
   roles: {

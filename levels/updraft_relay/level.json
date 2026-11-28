@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 9000,
+  "parTicks": 6000,
   "hints": [
     "Only Fire can stand in the lava, only Air in the mist: whoever stands at the foot of a shaft carries whoever rides on their head.",
     "A gale lifts Fire with a passenger; a thermal lifts Air with one. Nothing lifts Earth on its own.",
@@ -114,6 +114,30 @@
       "targets": [
         "express"
       ]
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 2,
+      "y": 14
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 19,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 37,
+      "y": 10
     },
     {
       "type": "exit",
