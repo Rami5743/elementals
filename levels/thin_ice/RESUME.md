@@ -16,8 +16,9 @@ melt ticks per one-tile block — but any level built on it can be lost for good
 the ice, so it was dropped.)
 
 ## Status
-- level.json validates; solution passes `check` with no problems, but solves in only 16.6 s (< 20).
+- Two pools now (Water has to lead at both pads and ends last after each). `check`: No problems,
+  solved in 30.9 s.
 
 ## Next
-- Add a further phase so the puzzle (not the walk) is longer: a real shunt at the start
-  (Water from the back of the queue to the front) and/or a second crossing.
+- Tune the thaw so queueing on the ice (the intended two-half crossing) is needed, not just running
+  from the bank; write shortcut scripts; NOTES.md, meta.json, ideas.mjs key; build + catalog.
