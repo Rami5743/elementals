@@ -1,20 +1,22 @@
 # Thin Ice — resume notes
 
-**Design in two sentences.** A floor of one-tile ice blocks under a one-tile roof is the only road
-between the halls: a running pass costs each block 17 of the 20 ticks of Fire's touch that melt it
-(measured, never reset), so Fire can cross it exactly once, can never stop or queue on it, and its
-second pass drops the whole floor into the lava trench beneath. The bridge is therefore everyone's
-road AND the boulder's grave (the heavy key is a plate in the trench): it has to carry everybody
-who needs it before Fire takes it down on purpose, and the one left behind to drop the stone in
-(Earth) has to be fetched by a machine the others run from the far side.
+**Design in two sentences.** Everyone files along a corridor one tile high, where nobody can pass
+anybody except under a nook above the line; Water's freeze pad and the door off the far shore of
+her pool hang on the same nook, wired inverted, so the pool is ice only while the way off it is shut:
+the party walks out onto the ice and queues at the shut door, Water steps aside off the pad, and the
+door opens on a three-second thaw that Fire has to melt an ice block inside of before the queue
+behind can get off. Beyond, Air stands aside on a turbine nook to hold the vault gate while Earth
+goes through to a heavy plate that holds it from the far side for Air.
 
-Invented idea key: `ice-takes-one-pass`. Other ideas: `single-file-stone`, `machine-strands-operator`
-or `twist-sacrifice`. Motor: Fire's clear run over the ice (cannot stop), plus at most one timed ride.
+Ideas: `ice-while-the-way-off-is-shut` (invented, add to tools/ideas.mjs), `stand-aside-is-the-switch`
+(new at 4p), `twist-order`. Motor: the thaw window (one precision moment).
+
+(The first draft, Fire's ice that survives exactly one running pass, is measured and true — 17 of 20
+melt ticks per one-tile block — but any level built on it can be lost for good by one hesitation on
+the ice, so it was dropped.)
 
 ## Status
-- Probe done: running pass = melt 17/20 per one-tile block; second pass melts them all, Fire lands
-  in lava unharmed; hopping (open headroom) spends ~0-12 per block.
-- Scaffolded with `kit.mjs new`; level.json is still the template.
+- Design settled; building the map with a generator in the scratchpad.
 
 ## Next
-- Lay out the map with a generator in the scratchpad; settle Earth's return machine.
+- Generator -> level.json, `kit.mjs show`, then solution scripts.
