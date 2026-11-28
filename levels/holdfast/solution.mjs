@@ -2,7 +2,7 @@
 // The hoist holds only for Earth riding the stone; the cage rises only when the hoist arrives held,
 // then stays up while anything stands on it (and holds the hoist too). Air starts the hoist from a
 // turbine it reaches only on two partners standing on the cage.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, wait } from '../../kit.mjs';
 import { climbAboard } from '../_lib.mjs';
 
 const RU = 5 * TILE; // loft / vault floor
@@ -59,7 +59,7 @@ const water = function* (c) {
 };
 
 const air = function* (c) {
-  yield* until(c, () => c.has('water-on-fire') && c.has('earth-seated'), 0, 2400, 'the tower and the seat');
+  yield* until(c, () => c.has('water-on-fire') && c.has('earth-aboard'), 0, 2400, 'the tower, and Earth on the hoist');
   yield* mountDais(c, 21);
   yield* climbAboard(c, 'water'); // up here Air touches the turbine: the hoist sets off
   yield* until(c, () => cageUp(c), 0, 3000, 'the cage to rise');
@@ -68,18 +68,25 @@ const air = function* (c) {
 };
 
 const earth = function* (c) {
-  // the stone onto the hoist's one-way floor
+  // the stone is up in the loft: ride the hoist up alone, held only while Air keeps the turbine turning
+  yield* go(c, 8.5);
+  c.flag('earth-aboard');
+  yield* until(c, () => hoistUp(c), 0, 3000, 'the hoist at the top');
+  // step off onto the loft, hop over the stone, and push it back onto the hoist
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === RU && c.tx > 9.2, IN_RIGHT, 120, 'stepping off the hoist');
+  yield* jump(c, 1, { steerUntil: 11.4 });
+  yield* go(c, 11.5);
   yield* until(c, () => c.ent('stone').s.x <= 8 * TILE + 1, IN_LEFT, 600, 'the stone onto the hoist');
-  yield* go(c, 9.6);
-  // climb onto the stone
-  yield* climbTo(c, 8.5, 18 * TILE + 2, 'getting onto the stone');
-  c.flag('earth-seated');
-  yield* until(c, () => hoistUp(c) && cageUp(c), 0, 3000, 'the hoist and the cage at the top');
-  // off the stone to the right, then throw it back down the chute onto the key plate
+  // sit on it: only Earth on the stone holds the hoist, and its arrival sends the cage up
+  yield* climbTo(c, 8.5, 4 * TILE + 2, 'getting onto the stone');
+  yield* until(c, () => cageUp(c), 0, 3000, 'the cage at the top');
+  // off the stone to the right, then throw it down the hole onto the key plate in the hall
   yield* until(c, () => c.me.grounded === 1 && c.bottom === RU && c.tx > 9.2, IN_RIGHT, 120, 'stepping off the stone');
-  yield* until(c, () => c.tx <= 8.4 || c.ent('stone').s.y > RU, IN_LEFT, 600, 'the stone into the chute');
+  yield* until(c, () => c.tx <= 8.4 || c.ent('stone').s.y > 4 * TILE + 8, IN_LEFT, 600, 'the stone into the hole');
   yield* until(c, () => c.ent('key').s.on === 1, 0, 600, 'the stone on the key plate');
   yield* until(c, () => c.ent('vault').s.open >= 90, 0, 600, 'the vault door');
+  yield* go(c, 12.4);
+  yield* jump(c, 1, { steerUntil: 14.6 }); // over the second hole and through the door
   yield* go(c, 15);
 };
 
