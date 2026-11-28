@@ -13,7 +13,8 @@ Core idea key (coined): `boost-strands-the-springboard`.
 ## Status
 - [x] design written (this file)
 - [x] level.json validates (generator: scratchpad gen.mjs; map is reproduced by the layout below)
-- [x] solution runs: check passes, 35.6 s, par 80 s, no shortcuts scripted yet
+- [x] solution runs: check passes, 35.8 s, par 80 s; six shortcut scripts all fail for the right reason
+- pool duration 720 (script needs ~500 from leaving the pad to Fire off the ice); in-shaft boost works for rider delay 1..24 ticks
 - [ ] shortcut scripts, timing tune of the pool (D=600), NOTES.md, meta.json, novelty, build
 
 ## Measured
@@ -21,5 +22,5 @@ Core idea key (coined): `boost-strands-the-springboard`.
   d<=0: 3.63 tiles (plain head-stand); d=2: 4.47; d=6..26: 5.3–6.3; d=30: 4.78.
 
 ## Next
-Write shortcut scripts: Water throws Fire up the water shaft (Fire stranded behind the strip);
-boost from beside a shaft/gale column; head-stand without timing; Fire alone. Then NOTES/meta.
+Widen the map to the full 40 columns (+8 to everything right of x=13), retune pool duration,
+then NOTES.md, meta.json, novelty, build, catalog.
