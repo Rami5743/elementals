@@ -279,3 +279,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'float-moves-only-for-its-wader': { kind: 'spine', note: "A crate or boulder in a liquid floats, and nothing pushes it except somebody standing beside it, so in a one-tile canal a float moves only for whoever may stand in the liquid on its near side: in lava only Fire, in thawed water only Water, and a boulder (which only Earth can push) only while the water is frozen, which needs Water away on the freeze pad. Who can move a float, and which way, is decided by the liquid on the tile beside it and the state of the pool, not by the float: a crate Fire floats out of its lava onto the first water tile can be pushed back only by somebody standing on that tile, and pushed fully off it into the lava only by Fire, standing in the lava." },
 });
+
+// Coined while building Thin Ice (2026-11-28).
+Object.assign(IDEAS, {
+  'ice-while-the-way-off-is-shut': { kind: 'spine', note: "A pool's freeze pad and the door off its far shore stand in the same nook above a one-file corridor, wired inverted, so the pool is ice only while the way off it is shut: nobody can be held a crossing. The party walks out onto the ice and queues at the shut door, the pad-holder steps aside off the pad, and the door opens on a countdown that thaws the ice under the queue. Whoever holds the pad drops back into the line behind everyone, so Water ends every crossing last. The door has to be wide: a one-tile door comes to rest on whoever stands in it and holds itself open (measured), a wide one shoves them out of its far end and shuts." },
+});

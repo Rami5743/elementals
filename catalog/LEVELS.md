@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 187 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 188 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (62)
@@ -797,7 +797,7 @@ Totals: 79 campaign levels, 187 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (61)
+## 4 players — this repo (62)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1036,6 +1036,10 @@ Totals: 79 campaign levels, 187 in this repo, of which 11 now ship in the campai
   - idea: the moat picks the carrier. An updraft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool; the wind decides who may ride along. Nothing lifts Earth from below, so Earth only ever goes up as a passenger, and here it has to go first, because it is the only weight that can hold the plate that switches on the shaft everybody else needs.
   - ideas: fan-passenger, moat-picks-the-carrier, hold-switch, twist-order
   - features: ent:fan ent:plate opt:fan:hang-time opt:fan:lifts-all opt:heavy-plate tile:lava tile:mist tile:one-way
+- **Thin Ice** `thin_ice` (4p: fire+water+earth+air) core=`the-ice-holds-only-while-the-way-off-is-shut` challenge=motor par=5400
+  - idea: the ice that holds only while the way off it is shut. Each pool's freeze pad and the door off its far shore stand in the same nook, wired inverted. Water can freeze the pool, but while she stands there to keep it frozen the door at the far shore is shut, so she can never hold a crossing open for anybody. The party walks out onto the ice and queues at the shut door. Then Water steps aside off the pad, the door opens, and the ice starts to thaw under the queue.
+  - ideas: ice-while-the-way-off-is-shut, stand-aside-is-the-switch, no-overtaking, freeze-bridge, twist-order
+  - features: ent:door ent:freezepad ent:ice ent:plate ent:pool ent:turbine opt:heavy-plate opt:invert:door opt:pool-timed opt:wide-door tile:one-way tile:water
 
 ## 4 players — campaign (23)
 
