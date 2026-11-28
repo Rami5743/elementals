@@ -16,9 +16,10 @@ melt ticks per one-tile block — but any level built on it can be lost for good
 the ice, so it was dropped.)
 
 ## Status
-- Two pools now (Water has to lead at both pads and ends last after each). `check`: No problems,
-  solved in 30.9 s.
+- Pools are 6 tiles, thaw 190 ticks; doors are wide (w2 h1) because a one-tile door can be held
+  open by a body standing in it (measured) and a wide one shoves the body out and shuts.
+- `check`: No problems, 31.4 s. Shortcuts proved: crossing the first pool from the bank (Earth
+  drowns), Earth jamming the gate for Air (Air cannot get through).
 
 ## Next
-- Tune the thaw so queueing on the ice (the intended two-half crossing) is needed, not just running
-  from the bank; write shortcut scripts; NOTES.md, meta.json, ideas.mjs key; build + catalog.
+- NOTES.md, meta.json, ideas.mjs key, novelty, build, catalog.
