@@ -33,12 +33,12 @@ const iced = (c) => c.ent('pool').s.on === 1;
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   // 1. Into the lava dock, behind the crate, and float it out onto the key plate.
-  yield* go(c, 2);
-  yield* dropIn(c);
+  yield* go(c, 1);
+  yield* dropIn(c); // onto the gem at the end of the dock
   // push east; stop with Fire's right edge at the end of the lava (x=224)
   yield* until(c, () => c.me.x + 22 >= 222, IN_RIGHT, 600, 'pushing the crate onto the key');
   c.flag('crateOnKey');
-  yield* climbOut(c, 2);
+  yield* climbOut(c, 1);
   yield* go(c, 8);
   // 2. Wait for the ice (Water on the pad), then shove the same crate back into the lava.
   yield* waitFlag(c, 'onPad');
@@ -52,33 +52,35 @@ const fire = function* (c) {
   // 3. When the stone is home, the gate is open again: go home.
   yield* waitFlag(c, 'earthOut');
   yield* until(c, () => c.ent('gate').s.open >= 100, 0, 600, 'the gate');
-  yield* hopSludge(c, 18);
-  yield* hopSludge(c, 31);
-  yield* go(c, 35);
+  yield* hopSludge(c, 24);
+  yield* until(c, () => c.player('water').x > 34.5 * TILE, 0, 900, 'Water through the exit door');
+  yield* hopSludge(c, 33);
+  yield* go(c, 36);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* waitFlag(c, 'crateOnKey');
   yield* until(c, () => c.ent('gate').s.open >= 100, 0, 600, 'the gate');
-  yield* hopSludge(c, 18);
+  yield* hopSludge(c, 24);
+  yield* go(c, 27);
+  yield* dropIn(c); // its own water: the gem at the end of the canal
   yield* go(c, 28);
-  yield* jump(c, 0, { hold: 12 }); // the gem
-  yield* go(c, 26);
+  yield* climbOut(c, 27);
+  yield* go(c, 31);
   c.flag('onPad');
   yield* waitFlag(c, 'earthOut');
-  yield* waitFlag(c, 'fireHome');
   yield* until(c, () => c.ent('exitDoor').s.open >= 100, 0, 600, 'the exit door');
-  yield* hopSludge(c, 31);
+  yield* hopSludge(c, 33);
   yield* go(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
   yield* waitFlag(c, 'crateOnKey');
-  yield* until(c, () => c.ent('gate').s.open >= 100 && c.player('water').x > 20 * TILE, 0, 900, 'the gate and Water ahead');
-  yield* hopSludge(c, 18);
-  yield* go(c, 22);
+  yield* until(c, () => c.ent('gate').s.open >= 100 && c.player('water').x > 28.5 * TILE, 0, 900, 'the gate and Water ahead');
+  yield* hopSludge(c, 24);
+  yield* go(c, 27);
   c.flag('earthReady');
   yield* waitFlag(c, 'cleared');
   yield* until(c, () => iced(c), 0, 600, 'the ice');
@@ -88,11 +90,11 @@ const earth = function* (c) {
   yield* climbOut(c, 9);
   c.flag('earthOut');
   yield* until(c, () => c.ent('gate').s.open >= 100, 0, 600, 'the gate');
-  yield* until(c, () => c.player('fire').x > 34 * TILE, 0, 900, 'Fire ahead');
+  yield* until(c, () => c.player('fire').x > 35.5 * TILE, 0, 900, 'Fire ahead');
   c.flag('fireHome');
-  yield* hopSludge(c, 18);
-  yield* hopSludge(c, 31);
-  yield* go(c, 33);
+  yield* hopSludge(c, 24);
+  yield* hopSludge(c, 33);
+  yield* go(c, 35);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */

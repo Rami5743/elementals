@@ -28,4 +28,4 @@ Coined idea key: `float-moves-only-for-its-wader`.
 ## Status
 - Design done; generator next (scratchpad gen.mjs).
 - level.json validates (milestone 2); solution.mjs runs (milestone 3). Fixing sludge hops at the doors.
-- `check` passes with No problems (25.3 s). Next: lengthen to 30 s+, shortcuts, NOTES, meta, novelty.
+- `check` passes with No problems (32.1 s). Next: shortcuts, NOTES, meta, novelty, build, catalog.
