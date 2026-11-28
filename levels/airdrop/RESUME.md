@@ -12,3 +12,9 @@ Idea key (invented): `lintel-unloads-the-glider`. Core tag: `roof-scrapes-the-ca
 ## Status
 - Design written; no level.json yet beyond the scaffold.
 - Next: probe that Air can carry a boulder, glide with it, and that a lintel scrapes it off cleanly.
+
+## Status (milestone 2-3)
+- level.json validates (generator: scratchpad gen.mjs; layout reproduced from the JSON itself).
+- solution.mjs runs: gale ride, lift load, tip onto Air all work; the flight does not yet deliver
+  (`air timed out waiting for the stone to reach the chute at tick 1207 (at 27.41)`).
+- Next: tune the lintel heights / Air's jump hold so the glide passes the window.

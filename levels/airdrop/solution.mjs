@@ -1,55 +1,107 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Airdrop: Earth tips the only stone onto Air's head from the top of the lift, and Air flies it
+// through the window between two lintels; the second one knocks it off into the chute.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
+
+const T = (x) => x * TILE + TILE / 2;
+const stone = (c) => c.ent('stone').s;
+const lift = (c) => c.ent('lift').s;
+const lightsUp = (c) => c.has('fireUp') && c.has('airUp');
+
+/** Ride the gale up from the hall and step off onto the deck to the right of the fan. */
+function* rideGale(c, deckX) {
+  yield* go(c, 8.5, { noHop: true });
+  yield* until(c, () => c.bottom <= 7 * TILE, 0, 600, 'the gale to lift ' + c.me.element);
+  yield* until(c, () => c.tx >= 10.2, IN_RIGHT, 300, c.me.element + ' to step onto the deck');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, c.me.element + ' to land on the deck');
+  yield* go(c, deckX);
+}
+
+/** Walk off the deck into the fan hole (the gale is off by now) and drop to the hall. */
+function* dropHome(c, exitX) {
+  yield* until(c, () => c.tx <= 9.3 && c.bottom > 9 * TILE, IN_LEFT, 600, c.me.element + ' to drop into the hall');
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 600, c.me.element + ' to land in the hall');
+  yield* until(c, () => c.ent('home').s.open >= 90, 0, 3000, 'the home door');
+  yield* go(c, exitX);
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+  yield* wait(c, 20);
+  yield* rideGale(c, 11);
+  yield* go(c, 2); // the gem at the back of the deck
+  yield* go(c, 11);
+  c.flag('fireUp');
+  yield* waitFlag(c, 'loaded');
+  yield* go(c, 12); // the lift's call plate
+  yield* until(c, () => c.has('dropped'), 0, 3000, 'the stone to reach the chute');
+  yield* wait(c, 30);
+  yield* go(c, 10.4);
+  yield* dropHome(c, 3);
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
+const air = function* (c) {
+  yield* rideGale(c, 10.6);
+  c.flag('airUp');
+  // across the empty lift shaft and down onto the launch ledge under its lip
+  yield* until(c, () => c.tx >= 15.2, IN_RIGHT | IN_JUMP, 300, 'air to cross the shaft');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'air to land on the launch ledge');
+  yield* go(c, 15.45, { tol: 3 });
+  c.flag('airReady');
+  // the stone lands on Air's head
+  yield* until(c, () => stone(c).y + 30 >= c.me.y - 2 && stone(c).y < c.me.y && Math.abs(stone(c).x + 15 - c.cx) < 16 && stone(c).vy === 0 || (stone(c).y > c.me.y - 34 && stone(c).y < c.me.y - 20 && Math.abs(stone(c).x + 15 - c.cx) < 16), 0, 900, 'the stone to land on Air');
+  yield* wait(c, 10);
+  // run for the lip, jump, glide
+  const hold = +(process.env.AIRHOLD ?? 6);
+  yield* until(c, () => c.tx >= 19.3, IN_RIGHT, 300, 'air to reach the lip');
+  for (let t = 0; t < hold; t++) yield IN_RIGHT | IN_JUMP;
+  yield IN_RIGHT;
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT | IN_JUMP, 600, 'air to land after the flight');
+  yield* until(c, () => c.has('dropped'), 0, 300, 'the stone to reach the chute');
+  // home: back west along the shelf, hop the chute, glide down into the pit
+  yield* until(c, () => c.tx <= 29.6, IN_LEFT, 600, 'air to walk back to the lintel');
+  for (let t = 0; t < 12; t++) yield IN_LEFT | IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 300, 'air to clear the chute');
+  yield* until(c, () => c.tx <= 26, IN_LEFT, 300, 'air to leave the island');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, IN_LEFT | IN_JUMP, 600, 'air to glide into the pit');
+  yield* go(c, 11.5);
+  yield* until(c, () => c.ent('home').s.open >= 90, 0, 3000, 'the home door');
+  yield* go(c, 1);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* until(c, () => lightsUp(c), 0, 1200, 'Fire and Air to ride the gale');
+  // push the stone off the fan plate and onto the lift (the gale dies)
+  yield* until(c, () => c.tx >= 13.45, IN_RIGHT, 600, 'earth to push the stone onto the lift');
+  c.flag('loaded');
+  yield* until(c, () => lift(c).y <= 8 * TILE + 1, 0, 900, 'the lift to reach the deck');
+  yield* waitFlag(c, 'airReady');
+  // tip it off the right-hand edge of the lift onto Air
+  yield* until(c, () => stone(c).x >= 15 * TILE + 2, IN_RIGHT, 300, 'earth to tip the stone off the lift');
+  yield* wait(c, 2);
+  yield* until(c, () => c.ent('drop').s.on === 1, 0, 1500, 'the stone to reach the chute');
+  c.flag('dropped');
+  yield* go(c, 13.4);
+  yield* until(c, () => lift(c).y >= 20 * TILE - 1, 0, 900, 'the lift to come down');
+  yield* until(c, () => c.ent('home').s.open >= 90, 0, 3000, 'the home door');
   yield* go(c, 2);
-};
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'earth', 'air'],
+      scripts: { fire, earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,earth,air': {
+      fire: 'Rides the gale while the stone still powers it, then holds the lift up from the deck.',
+      earth: 'Takes the stone off the fan plate, rides up beside it and tips it onto Air.',
+      air: 'Catches the stone on its head and flies it through the lintels into the chute.',
     },
   },
 };
