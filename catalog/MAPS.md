@@ -3125,6 +3125,46 @@ Entities:
   *  gem_a        gem        at (31,8)  air
 ```
 
+## Sash Weights (`sash_weights`) — 2p, core `two-riders-lift-the-crate-one-steps-off-so-the-higher-grating-catches-it`
+
+```
+Sash Weights (sash_weights) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ##############################.........#
+ 5  ##.###########################.........#
+ 6  ##.###########################.........#
+ 7  ##.###########################uu#======#
+ 8  ##.###################.......#..#......#
+ 9  ##.###################.......#..#...===#
+10  ##.###################....*.....#......#
+11  ##=###################.#######..#==....#
+12  ##.###################.#.....#..#......#
+13  ##.###################.#..X.X#..#...===#
+14  ##x###################.#..X.X...#......#
+15  ##=###################.##.####..#==....#
+16  ##.#...................................#
+17  ##.#................................===#
+18  ##.#..@.@..............................#
+19  ##u###########################==########
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,18)  water (8,18)
+Entities:
+  u  rope         pulley     at (30,7)  2x1  range 12  second platform at (2,19)  platforms weigh 0 and 0.5
+  x  sash         box        at (2,14)
+  *  gem_landing  gem        at (26,10)  fire
+  X  exit_3       exit       at (26,13)  fire
+  X  exit_4       exit       at (28,13)  water
+  "  sign_5       sign       at (5,16)  "Two weigh more than the crate. One does not."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
@@ -6673,6 +6713,108 @@ Entities:
   *  gem_16       gem        at (24,8)  fire
   *  gem_17       gem        at (29,8)  water
   *  gem_18       gem        at (27,19)  earth
+```
+
+## Straddle (`straddle`) — 3p, core `one-body-on-the-join-of-two-plates-is-two-keys`
+
+```
+Straddle (straddle) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ########################################
+13  ########################################
+14  ########################################
+15  ##########################.......D.....#
+16  #.............D........###.......D.XXX.#
+17  #.............D........*pp....*..D.XXX.#
+18  #p*.....pp.@@@D....pp.#####p############
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (11,18)  water (12,18)  earth (13,18)
+Entities:
+  D  A            door       at (14,16)  1x3  <- w1, w2, s1, s2, m1, m2 (needs 4)
+  D  F            door       at (33,15)  1x3  <- home, slot (needs 2)  latch
+  p  home         plate      at (1,18)  -> F  weight heavy
+  p  w1           plate      at (8,18)  -> A
+  p  w2           plate      at (9,18)  -> A
+  p  s1           plate      at (19,18)  -> A  weight heavy
+  p  s2           plate      at (20,18)  -> A
+  p  m1           plate      at (24,17)  -> A
+  p  m2           plate      at (25,17)  -> A
+  p  slot         plate      at (27,18)  -> F  weight heavy
+  O  stone        boulder    at (24.5,17)
+  *  gem_earth    gem        at (2,18)  earth
+  *  gem_water    gem        at (23,17)  water
+  *  gem_fire     gem        at (30,17)  fire
+  X  exit_fire    exit       at (36,16)  fire
+  X  exit_water   exit       at (37,16)  water
+  X  exit_earth   exit       at (35,16)  earth
+```
+
+## Caryatid (`caryatid`) — 3p, core `the-lift-only-comes-down-onto-a-heavy-load-at-shoulder-height`
+
+```
+Caryatid (caryatid) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  #.....D......................###########
+ 6  #.....D......................###########
+ 7  #.XXX.D......................###########
+ 8  #.XXX.D.........@@@..x....x..###########
+ 9  ######S#====###=########EE##############
+10  ########....##p.*#######..##############
+11  ########====############..##############
+12  ########....############..##############
+13  ########====############.*##############
+14  ########....############..##############
+15  ########====###########...D.############
+16  ########....###########p..Dp############
+17  ########====############pp##############
+18  ########.................O##############
+19  ########################==##############
+20  ########################.*##############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (18,8)  water (16,8)  earth (17,8)
+Entities:
+  E  lift         elevator   at (24,9)  2x1  <- call  speed 2  path (24,9)-(24,18)
+  p  call         plate      at (24,17)  2x1  -> lift  weight heavy
+  p  plateW       plate      at (23,16)  -> gate
+  p  plateE       plate      at (27,16)  -> gate
+  D  door         door       at (26,15)  1x2  <- weight
+  p  weight       plate      at (14,10)  -> door  weight heavy
+  D  gate         door       at (6,5)  1x4  <- plateW, plateE (needs 2)
+  O  stone        boulder    at (25,18)
+  x  crateA       box        at (21,8)
+  x  crateB       box        at (26,8)
+  *  gem_10       gem        at (25,13)  fire
+  *  gem_11       gem        at (25,20)  water
+  *  gem_12       gem        at (16,10)  earth
+  "  sign_13      sign       at (9,5)  "The lift comes down for weight on shoulders."
+  X  exit_14      exit       at (2,7)  fire
+  X  exit_15      exit       at (3,7)  water
+  X  exit_16      exit       at (4,7)  earth
 ```
 
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`

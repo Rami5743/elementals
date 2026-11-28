@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 175 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 178 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (57)
+## 2 players — this repo (58)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -255,6 +255,10 @@ Totals: 79 campaign levels, 175 in this repo, of which 11 now ship in the campai
   - idea: an airlock with no room in it. Each home is behind two doors back to back: the outer one is open only while your lever is off, the inner one only while both levers are on, so the two are never open together and nobody can stand between them. The only way through is to shut the outer door on purpose on something lying in its doorway, and push that thing home ahead of you. A door that shuts on something stops at its height: the stone (30 px) lets Earth under it, the crate (28 px) only Air.
   - ideas: airlock-with-no-room, twist-undo, twist-order
   - features: ent:boulder ent:box ent:door ent:fan ent:lever opt:invert:door opt:required:2 opt:rolling-boulder tile:mist tile:mud tile:slope
+- **Sash Weights** `sash_weights` (2p: fire+water) core=`two-riders-lift-the-crate-one-steps-off-so-the-higher-grating-catches-it` challenge=mind par=6000
+  - idea: a counterweight that drops its load on the first grating it meets. The two-seat lift on the right hangs on one rope against a counterweight running in a sealed one-tile shaft on the left, through two one-way gratings. Whatever rides the counterweight down is put off on the first grating it passes, and the crate standing on a grating stops the rising counterweight — so the lift opposite stops at the matching floor. Nobody can ever touch the crate: the only way to move it is to out-weigh it.
+  - ideas: first-grating-catches-the-counterweight, twist-backwards, twist-order
+  - features: ent:box ent:pulley opt:seesaw-range tile:one-way
 
 ## 2 players — campaign (34)
 
@@ -397,7 +401,7 @@ Totals: 79 campaign levels, 175 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (59)
+## 3 players — this repo (61)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -632,6 +636,14 @@ Totals: 79 campaign levels, 175 in this repo, of which 11 now ship in the campai
   - idea: a drawbridge that is eaten from its far end back towards its hinge, faster than anyone runs, whenever anything heavy is past the mark. So the weight can never cross, everything beyond the mark is thrown into the hall in order of distance, and the bridge then slides back out carrying whoever stands on it.
   - ideas: drawbridge-eaten-back-to-the-mark, twist-order, shared-switch-two-gates
   - features: ent:boulder ent:door ent:elevator ent:freezepad ent:lever ent:plate ent:pool opt:elevator:powered opt:heavy-plate opt:pool-timed opt:wide-door tile:one-way tile:water
+- **Straddle** `straddle` (3p: fire+water+earth) core=`one-body-on-the-join-of-two-plates-is-two-keys` challenge=mind par=6000
+  - idea: a plate is pressed by anything that overlaps it, and its sensor stops 2 px short of each edge of its tile, so one body standing on the join of two adjacent plates presses both. A door that counts presses counts feet, not people: here a four-key door is held by two bodies, the stone starts out as two of the keys, and a heavy plate beside a light one is two keys for Earth and one for anybody else.
+  - ideas: seam-is-two-keys, counterweight-you-must-remove, quorum
+  - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:latch opt:required:2 opt:required:4
+- **Caryatid** `caryatid` (3p: fire+water+earth) core=`the-lift-only-comes-down-onto-a-heavy-load-at-shoulder-height` challenge=mind par=5400
+  - idea: a lift that comes down only while something heavy is held at shoulder height in its shaft, and that settles on whatever called it. A heavy plate hangs in the shaft one body above the grating at its foot, so nothing standing on the grating reaches it. Something heavy on top of something else does: Earth on a partner's shoulders, Earth standing on the stone, or the stone riding on somebody's head. A lift never crushes, so it stops on that load. The caller is always underneath it and can never be the one who rides.
+  - ideas: lift-lands-on-its-caller, boulder-carry, object-as-permanent-switch
+  - features: ent:boulder ent:box ent:door ent:elevator ent:plate opt:heavy-plate opt:required:2 tile:one-way tile:sludge
 
 ## 3 players — campaign (30)
 
