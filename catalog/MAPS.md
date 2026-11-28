@@ -11034,3 +11034,53 @@ Entities:
   X  exit_12      exit       at (31,3)  water
   X  exit_13      exit       at (32,3)  air
 ```
+
+## Thin Ice (`thin_ice`) — 4p, core `the-ice-holds-only-while-the-way-off-is-shut`
+
+```
+Thin Ice (thin_ice) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  #########.##########.#.#.########.######
+11  #########p##########.#.#p########T######
+12  ##..@@@@.=......DD.I=.=.=......DD=.DD.##
+13  ##########WWWWWW#########WWWWWW######.##
+14  #####################################.##
+15  #####################################.##
+16  ##################.....................#
+17  ##################...X.....X.....X....X#
+18  ##################.p.X.....X.....X....X#
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (7,12)  water (6,12)  air (5,12)  earth (4,12)
+Entities:
+  W  pool1        pool       at (10,13)  6x1  <- pad1  duration 190
+  f  pad1         freezepad  at (9,11)  -> pool1
+  p  aside1       plate      at (9,11)  -> shore1
+  D  shore1       door       at (16,12)  2x1  <- aside1  invert
+  I  ice          ice        at (19,12)
+  W  pool2        pool       at (25,13)  6x1  <- pad2  duration 190
+  f  pad2         freezepad  at (24,11)  -> pool2
+  p  aside2       plate      at (24,11)  -> shore2
+  D  shore2       door       at (31,12)  2x1  <- aside2  invert
+  T  turbine      turbine    at (33,11)  -> gate
+  D  gate         door       at (35,12)  2x1  <- turbine, weigh
+  p  weigh        plate      at (19,18)  -> gate  weight heavy
+  X  exit_12      exit       at (21,17)  earth
+  X  exit_13      exit       at (27,17)  air
+  X  exit_14      exit       at (33,17)  water
+  X  exit_15      exit       at (38,17)  fire
+```

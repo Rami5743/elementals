@@ -269,3 +269,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'moat-picks-the-carrier': { kind: 'spine', note: "An updraft shaft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool, so the moat decides who carries and the wind strength decides who may ride: a thermal (1.54) lifts Air with any one passenger, a gale (2.7) lifts Fire or Water with any one, and nothing lifts Earth from below. Earth can only ever go up as a passenger, carried by a different partner in each shaft, so the one body no wind lifts has to be ferried first whenever it is also the only one heavy enough to hold the plate that powers the next shaft." },
 });
+
+// Coined while building Thin Ice (2026-11-28).
+Object.assign(IDEAS, {
+  'ice-while-the-way-off-is-shut': { kind: 'spine', note: "A pool's freeze pad and the door off its far shore stand in the same nook above a one-file corridor, wired inverted, so the pool is ice only while the way off it is shut: nobody can be held a crossing. The party walks out onto the ice and queues at the shut door, the pad-holder steps aside off the pad, and the door opens on a countdown that thaws the ice under the queue. Whoever holds the pad drops back into the line behind everyone, so Water ends every crossing last. The door has to be wide: a one-tile door comes to rest on whoever stands in it and holds itself open (measured), a wide one shoves them out of its far end and shuts." },
+});

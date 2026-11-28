@@ -16,10 +16,10 @@ melt ticks per one-tile block — but any level built on it can be lost for good
 the ice, so it was dropped.)
 
 ## Status
-- Pools are 6 tiles, thaw 190 ticks; doors are wide (w2 h1) because a one-tile door can be held
-  open by a body standing in it (measured) and a wide one shoves the body out and shuts.
-- `check`: No problems, 31.4 s. Shortcuts proved: crossing the first pool from the bank (Earth
-  drowns), Earth jamming the gate for Air (Air cannot get through).
+- Finished. `check`: No problems, solved in 31.4 s (par 90 s); shortcuts proved: crossing pool 1
+  from the bank (Earth drowns), Earth jamming the gate for Air (Air cannot get through).
+- `novelty`: PASS (invented) on `ice-while-the-way-off-is-shut` (added to tools/ideas.mjs).
+- NOTES.md, meta.json written; tools/build.mjs and tools/catalog.mjs run.
 
 ## Next
-- NOTES.md, meta.json, ideas.mjs key, novelty, build, catalog.
+- Nothing; play-test feedback only.

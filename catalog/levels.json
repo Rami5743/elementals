@@ -8246,6 +8246,44 @@
   ]
  },
  {
+  "id": "thin_ice",
+  "name": "Thin Ice",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-ice-holds-only-while-the-way-off-is-shut",
+  "ideas": [
+   "ice-while-the-way-off-is-shut",
+   "stand-aside-is-the-switch",
+   "no-overtaking",
+   "freeze-bridge",
+   "twist-order"
+  ],
+  "order": 359,
+  "line": "the ice that holds only while the way off it is shut. Each pool's freeze pad and the door off its far shore stand in the same nook, wired inverted. Water can freeze the pool, but while she stands there to keep it frozen the door at the far shore is shut, so she can never hold a crossing open for anybody. The party walks out onto the ice and queues at the shut door. Then Water steps aside off the pad, the door opens, and the ice starts to thaw under the queue.",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:wide-door",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "three_key_dock",
   "name": "Three-Key Dock",
   "source": "mine",
