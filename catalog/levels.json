@@ -6524,6 +6524,43 @@
   ]
  },
  {
+  "id": "pontoon",
+  "name": "Pontoon",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-float-moves-only-for-whoever-can-stand-in-the-liquid-beside-it",
+  "ideas": [
+   "float-moves-only-for-its-wader",
+   "twist-undo",
+   "shared-switch-two-gates"
+  ],
+  "order": 262,
+  "line": "a float moves only for whoever can stand in the liquid beside it. A crate or a stone in a one-tile canal floats, and nobody can hop or climb past it, so it is pushed only by somebody standing on the tile next to it. In the lava dock only Fire stands there, in thawed water only Water, and on ice anybody. The stone moves for Earth alone, and so only on ice, and the ice lasts only while Water is away on the freeze pad beyond the upper gate. Who can move a float, and which way, is set by the liquid under the tile beside it, not by the float.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "porter",
   "name": "Porter",
   "source": "mine",

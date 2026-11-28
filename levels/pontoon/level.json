@@ -1,0 +1,182 @@
+{
+  "id": "pontoon",
+  "name": "Pontoon",
+  "order": 262,
+  "description": "A float only moves for the one who can stand in the liquid beside it.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Only Fire can wade the lava, so only Fire can float the crate out of it.",
+    "Earth can only push the stone on ice, and only Water on the freeze pad makes ice.",
+    "The stone can do the crate's job on the plate, and more.",
+    "Never float the crate east past the key: nobody could get behind it again."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#=#######=##############S##=#####S######",
+    "#............................###########",
+    "#LLLLLLWWWWWWWWWWWWWWWWWWWWWW###########",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      4,
+      16
+    ],
+    "earth": [
+      6,
+      16
+    ],
+    "water": [
+      12,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 2,
+      "y": 18
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 21,
+      "y": 18
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 7,
+      "y": 19,
+      "w": 22,
+      "duration": 120
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 29,
+      "y": 16,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "x": 7,
+      "y": 18,
+      "targets": [
+        "gate",
+        "sluice"
+      ]
+    },
+    {
+      "id": "berth",
+      "type": "plate",
+      "x": 6,
+      "y": 18,
+      "w": 5,
+      "weight": "heavy",
+      "targets": [
+        "exitDoor",
+        "gate"
+      ]
+    },
+    {
+      "id": "apron",
+      "type": "plate",
+      "x": 8,
+      "y": 18,
+      "w": 3,
+      "targets": [
+        "sluice"
+      ]
+    },
+    {
+      "id": "sluice",
+      "type": "door",
+      "x": 11,
+      "y": 18,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 24,
+      "y": 13,
+      "h": 4
+    },
+    {
+      "id": "exitDoor",
+      "type": "door",
+      "x": 33,
+      "y": 13,
+      "h": 4
+    },
+    {
+      "id": "gemFire",
+      "type": "gem",
+      "element": "fire",
+      "x": 1,
+      "y": 18
+    },
+    {
+      "id": "gemEarth",
+      "type": "gem",
+      "element": "earth",
+      "x": 26,
+      "y": 18
+    },
+    {
+      "id": "gemWater",
+      "type": "gem",
+      "element": "water",
+      "x": 28,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 36,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 15
+    }
+  ]
+}

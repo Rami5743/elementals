@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 186 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 187 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (62)
@@ -417,7 +417,7 @@ Totals: 79 campaign levels, 186 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (63)
+## 3 players — this repo (64)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -668,6 +668,10 @@ Totals: 79 campaign levels, 186 in this repo, of which 11 now ship in the campai
   - idea: a brake on a rope. A door is laid across the counterweight pan's own row. Platforms pass through doors, but whatever rides on them cannot. So with the brake shut, anything loaded on that pan is really standing on the door, and the rope waits however unequal the loads are. That breaks the rule every rope in the game obeys: the player who loads the counterweight is never the one it lifts, because the pan leaves before they can reach it. Here the one heavy player can load the one heavy stone, walk across, board, and have somebody upstairs let go.
   - ideas: brake-lets-the-loader-ride, twist-undo, twist-order
   - features: ent:boulder ent:door ent:elevator ent:lever ent:pulley ent:torch ent:turbine opt:elevator:loop opt:rolling-boulder opt:seesaw-range opt:turbine-timed opt:wide-door tile:slope
+- **Pontoon** `pontoon` (3p: fire+water+earth) core=`a-float-moves-only-for-whoever-can-stand-in-the-liquid-beside-it` challenge=mind par=6000
+  - idea: a float moves only for whoever can stand in the liquid beside it. A crate or a stone in a one-tile canal floats, and nobody can hop or climb past it, so it is pushed only by somebody standing on the tile next to it. In the lava dock only Fire stands there, in thawed water only Water, and on ice anybody. The stone moves for Earth alone, and so only on ice, and the ice lasts only while Water is away on the freeze pad beyond the upper gate. Who can move a float, and which way, is set by the liquid under the tile beside it, not by the float.
+  - ideas: float-moves-only-for-its-wader, twist-undo, shared-switch-two-gates
+  - features: ent:boulder ent:box ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed tile:lava tile:one-way tile:sludge tile:water
 
 ## 3 players — campaign (30)
 

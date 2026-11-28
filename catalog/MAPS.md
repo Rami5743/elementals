@@ -7115,6 +7115,56 @@ Entities:
   "  sign_15      sign       at (16,9)  "brake"
 ```
 
+## Pontoon (`pontoon`) — 3p, core `a-float-moves-only-for-whoever-can-stand-in-the-liquid-beside-it`
+
+```
+Pontoon (pontoon) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ########################################
+13  #.......................D........D.....#
+14  #.......................D........D.....#
+15  #.......................D........D.XXX.#
+16  #...@.@.....@...........D....f...D.XXX.#
+17  #=#######=##############S##=#####S######
+18  #*x...pppppD.........O....*.*###########
+19  #LLLLLLWWWWWWWWWWWWWWWWWWWWWW###########
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (4,16)  earth (6,16)  water (12,16)
+Entities:
+  x  crate        box        at (2,18)
+  O  stone        boulder    at (21,18)
+  W  pool         pool       at (7,19)  22x1  <- pad  duration 120
+  f  pad          freezepad  at (29,16)  -> pool
+  p  key          plate      at (7,18)  -> gate, sluice
+  p  berth        plate      at (6,18)  5x1  -> exitDoor, gate  weight heavy
+  p  apron        plate      at (8,18)  3x1  -> sluice
+  D  sluice       door       at (11,18)  <- key, apron  invert
+  D  gate         door       at (24,13)  1x4  <- key, berth
+  D  exitDoor     door       at (33,13)  1x4  <- berth
+  *  gemFire      gem        at (1,18)  fire
+  *  gemEarth     gem        at (26,18)  earth
+  *  gemWater     gem        at (28,18)  water
+  X  exit_13      exit       at (35,15)  earth
+  X  exit_14      exit       at (36,15)  fire
+  X  exit_15      exit       at (37,15)  water
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
