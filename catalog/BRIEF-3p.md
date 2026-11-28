@@ -37,6 +37,7 @@ together. `twist-undo`×35, `quorum`×28, `twist-order`×13, `timed-window`×8, 
 - `cap-plate-stills-its-own-draught` — A plate hung in an updraft's own column, wired to it inverted: a rider is lifted only until its head reaches the plate and then bobs just under it, so the plate is a stop, and nobody ever rides out onto the shelf beneath it (only a passenger jumping off the rider's head gets up). Whoever STANDS in the plate stills that draught, and every other draught wired to it, for as long as they stay: Air can then come down a shaft it could never descend, but cannot fly up any draught either. So whoever stands in the cap decides whether Air may go up or down, and has to give the cap up and take it back in turn.
 - `moat-picks-the-carrier` — An updraft shaft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool, so the moat decides who carries and the wind strength decides who may ride: a thermal (1.54) lifts Air with any one passenger, a gale (2.7) lifts Fire or Water with any one, and nothing lifts Earth from below. Earth can only ever go up as a passenger, carried by a different partner in each shaft, so the one body no wind lifts has to be ferried first whenever it is also the only one heavy enough to hold the plate that powers the next shaft.
 - `brake-is-the-pickup` — Without Earth nobody can push a boulder, so it only ever rolls downhill, and the only way it goes back up is on Air's head. Air cannot lift it off the ground: Air takes it by being the brake. A rolling stone stops in the cell uphill of whoever stands in its way, and Air is short enough that the stone comes to rest over its shoulder, so Air's next jump carries it off (measured: on a slope tile only; on flat ground the stone just touches Air's side and stays). Fire or Water in the same place stop it and leave it there. So two bodies on one slope do opposite things to the same stone: the tall one parks it (on a plate, say), the short one takes it away. A carried stone that is blocked blocks Air too, so it can only be put down where it trails behind Air, under a roof Air fits beneath: the stone goes back to the slope above whoever is braking, and from there it can only come down.
+- `wader-is-the-ladder` — Whoever stands in their own liquid can carry the other over it, and is therefore always the one underneath: over water Water lifts Earth, over mud Earth lifts Water. So the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can never be lifted out of it (nobody else can stand in it to be the ladder) until the pool is frozen. Then the ice is footing for the partner, and the freeze pad is used not as a bridge but to put its own owner on top.
 
 ## Pairings not yet seen at this count
 
@@ -53,7 +54,7 @@ target.
 - ferryman-is-a-key + twist-order
 - direction-qualified-transit-contact + glide-passenger
 - door-pushes-you-through + torch-bridge
-- cap-plate-stills-its-own-draught + machine-strands-operator
+- quorum + wader-is-the-ladder
 
 ## This repo's 3-player levels
 

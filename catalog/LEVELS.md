@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 186 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 187 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (62)
+## 2 players — this repo (63)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -275,6 +275,10 @@ Totals: 79 campaign levels, 186 in this repo, of which 11 now ship in the campai
   - idea: without Earth, the stone only goes uphill on Air's head, and Air can only take it by being the brake: a rolling stone stops over Air's shoulder and leaves with Air's next jump, while the same stone stopped by Fire stays exactly where it stopped.
   - ideas: brake-is-the-pickup, stone-held-from-below, timed-window, twist-order
   - features: ent:boulder ent:button ent:door ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:heavy-plate opt:rolling-boulder opt:wide-door tile:one-way tile:slope
+- **Ford** `ford` (2p: water+earth) core=`freeze-your-own-pool-so-the-partner-can-stand-in-it-and-lift-you` challenge=mind par=7200
+  - idea: whoever stands in their own liquid is always the one underneath a stack, so the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can only be lifted out of it once the pool is frozen and the partner can stand there as the ladder.
+  - ideas: wader-is-the-ladder, head-stack, twist-backwards
+  - features: ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:latch opt:pool-timed opt:required:2 tile:mud tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

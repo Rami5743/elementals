@@ -37,13 +37,13 @@ together. `twist-undo`×35, `quorum`×33, `twist-order`×9, `timed-window`×8, `
 - `cap-plate-stills-its-own-draught` — A plate hung in an updraft's own column, wired to it inverted: a rider is lifted only until its head reaches the plate and then bobs just under it, so the plate is a stop, and nobody ever rides out onto the shelf beneath it (only a passenger jumping off the rider's head gets up). Whoever STANDS in the plate stills that draught, and every other draught wired to it, for as long as they stay: Air can then come down a shaft it could never descend, but cannot fly up any draught either. So whoever stands in the cap decides whether Air may go up or down, and has to give the cap up and take it back in turn.
 - `brake-lets-the-loader-ride` — A rope moves the instant it is out of balance, so whoever puts the counterweight on can never be the one it lifts: the pan leaves before they reach it. A brake breaks that: a door across the counterweight pan's own row (platforms pass through doors, but whatever rides on them cannot), so with the brake shut everything loaded on the pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across and board, and somebody already at the top lets go. The brake has to be set before the stone goes on, by the player whose instinct is to load first, and the release can only come from a partner who is already upstairs; a braked rope still shudders by a pixel, so the riders' pan has to sit a step down where the shudder is never a lip.
 - `brake-is-the-pickup` — Without Earth nobody can push a boulder, so it only ever rolls downhill, and the only way it goes back up is on Air's head. Air cannot lift it off the ground: Air takes it by being the brake. A rolling stone stops in the cell uphill of whoever stands in its way, and Air is short enough that the stone comes to rest over its shoulder, so Air's next jump carries it off (measured: on a slope tile only; on flat ground the stone just touches Air's side and stays). Fire or Water in the same place stop it and leave it there. So two bodies on one slope do opposite things to the same stone: the tall one parks it (on a plate, say), the short one takes it away. A carried stone that is blocked blocks Air too, so it can only be put down where it trails behind Air, under a roof Air fits beneath: the stone goes back to the slope above whoever is braking, and from there it can only come down.
+- `wader-is-the-ladder` — Whoever stands in their own liquid can carry the other over it, and is therefore always the one underneath: over water Water lifts Earth, over mud Earth lifts Water. So the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can never be lifted out of it (nobody else can stand in it to be the ladder) until the pool is frozen. Then the ice is footing for the partner, and the freeze pad is used not as a bridge but to put its own owner on top.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - boulder-carry + lintel-unloads-the-glider
-- dark + machine-strands-operator
 - glide-dismount + lift-press
 - freeze-invert + glide-dismount
 - stand-aside-is-the-switch + turbine-out-of-reach
@@ -54,6 +54,7 @@ target.
 - drawbridge-eaten-back-to-the-mark + twist-undo
 - glide-dismount + seesaw-balance
 - boulder-carry + single-file-stone
+- belt-cargo + tower-presses-a-column
 
 ## This repo's 4-player levels
 
