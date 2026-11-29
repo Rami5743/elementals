@@ -26,8 +26,10 @@ loop goods lift cellar<->hall, a one-way drop shaft loft->hall. Rope range 9; pa
 - [x] design
 - [x] level.json validates
 - [x] solution runs: `check` passes, 39.7 s, par 120 s, both gems
-- [ ] shortcut scripts, NOTES.md, meta.json, novelty, build + catalog
+- [x] shortcut scripts: 4, all fail for the blocked reason (no-brake, hall release strands Air,
+      boost up pan B's tube, stone pushed east stopped by the bump)
+- [x] stone rolls and every wall of its reach is a slope, so it can never be cornered
+- [ ] NOTES.md, meta.json, novelty, build + catalog
 
 ## Next
-Shortcuts to script: Air released by Earth from the hall lever then stranded (must fail at 6000
-ticks), both ride together (3 vs 3), Earth loads without the brake, Air boost up the shafts.
+Write NOTES.md and meta.json, run novelty, audit --fast, build.mjs and catalog.mjs, commit.
