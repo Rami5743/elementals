@@ -1,4 +1,4 @@
-# Dumbwaiter — resume notes
+# Hoistway — resume notes (id: hoistway)
 
 **Design (two sentences).** One rope with two 4-wide pans (X left, Y right, equal, range 13) is the
 only way Earth and the boulder reach the upper floor, while Fire, Water and Air come back up by an
@@ -19,7 +19,7 @@ belt openings at (17,16)/(20,16), passage under it at row 18. Top: L floor 5-16,
 R2 floor 31-38 with Earth's heavy plate (31), latch door (36), Earth's exit (38). Heavy plate over
 X's top stop (1-4, row 5). Stone bottom-left, crate bottom-right.
 
-**Status.** Design settled; no level.json yet. **Next:** generator script, level.json, probes of
+**Status.** level.json validates (generator: scratchpad dumbwaiter-ae20/gen.mjs). solution.mjs is still the scaffold. **Next:** probes of
 the belt filter and the column windows, then solution.mjs.
 
 Order 361. Branch claude/levels-4p-b. Motor off.
