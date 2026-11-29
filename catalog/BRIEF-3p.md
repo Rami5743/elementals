@@ -39,12 +39,12 @@ together. `twist-undo`×36, `quorum`×28, `twist-order`×14, `timed-window`×8, 
 - `ice-while-the-way-off-is-shut` — A pool's freeze pad and the door off its far shore stand in the same nook above a one-file corridor, wired inverted, so the pool is ice only while the way off it is shut: nobody can be held a crossing. The party walks out onto the ice and queues at the shut door, the pad-holder steps aside off the pad, and the door opens on a countdown that thaws the ice under the queue. Whoever holds the pad drops back into the line behind everyone, so Water ends every crossing last. The door has to be wide: a one-tile door comes to rest on whoever stands in it and holds itself open (measured), a wide one shoves them out of its far end and shuts.
 - `wader-is-the-ladder` — Whoever stands in their own liquid can carry the other over it, and is therefore always the one underneath: over water Water lifts Earth, over mud Earth lifts Water. So the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can never be lifted out of it (nobody else can stand in it to be the ladder) until the pool is frozen. Then the ice is footing for the partner, and the freeze pad is used not as a bridge but to put its own owner on top.
 - `cargo-seals-its-own-lift` — A powered lift wired to a plate hung at its OWN top stop (plates sense in mid-air), so the starter only has to run until the load arrives: from then on whatever the lift carried up holds it up, nobody below can call it back while it is loaded, and the only way to send it down is to take the load off at the top, which leaves the unloader up there, so a sealed lift never carries anyone down. Hang the plate at rider height over the stone instead of at the stone and only somebody riding the stone seals it (the stone alone, or the rider alone, comes straight back down). Wire the same plate to a second lift and that lift rises only when the first arrives held, carrying whoever stands on it, the one working the starter included. And the load on one lift can be the seal of the other, so the last one off a lift is holding up everything wired to it.
+- `loader-and-load-take-turns` — The one weight that has to end at the top (a boulder only Earth can push) and the one player who can move it are, together, heavier than anything that can be put in the other cage, and each is the only counterweight heavy enough to lift the other. So they take turns on the rope: the loader rides up to the load, rides down with it, steps off to send it up alone, and rides up the other side against it. Stepping off a cage is what makes it rise.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
-- quorum + stone-ferry
 - glide-passenger + pound-needs-headroom
 - float-moves-only-for-its-wader + glide-passenger
 - boost-strands-the-springboard + twist-order
@@ -52,6 +52,7 @@ target.
 - door-pushes-you-through + torch-bridge
 - feed-the-engine-mid-ride + twist-undo
 - airlock-with-no-room + object-as-permanent-switch
+- invert-door + loader-and-load-take-turns
 - stone-ferry + torch-bridge
 - ferryman-is-a-key + object-as-permanent-switch
 - fractional-rider-keeper + glide-passenger

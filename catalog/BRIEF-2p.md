@@ -34,6 +34,7 @@ together. `twist-undo`×38, `twist-order`×10, `machine-strands-operator`×9, `t
 - `ice-while-the-way-off-is-shut` — A pool's freeze pad and the door off its far shore stand in the same nook above a one-file corridor, wired inverted, so the pool is ice only while the way off it is shut: nobody can be held a crossing. The party walks out onto the ice and queues at the shut door, the pad-holder steps aside off the pad, and the door opens on a countdown that thaws the ice under the queue. Whoever holds the pad drops back into the line behind everyone, so Water ends every crossing last. The door has to be wide: a one-tile door comes to rest on whoever stands in it and holds itself open (measured), a wide one shoves them out of its far end and shuts.
 - `brake-sets-the-throw` — A rolling stone that runs off a ledge flies as far as its speed carries it, and on a slope it reaches full speed within two tiles, so wherever it is let go up the slope it lands in the same far place. The only way to throw it short is to stop it right at the bottom (somebody standing on the one-tile lip at the foot) and let it go from there: from rest on the last slope cell it crosses the lip slowly and drops close in. One body standing in one spot is the whole difference between two landing places, and the brake has to get out of the way backwards, hopping uphill over the stone (stepping off forward lets it fly far after all). A stone that stops on a flat lip can never move again without Earth, so the lip's far edge carries a sliver of updraft: nobody can brake so far out that the stone ends up resting on the lip instead of falling.
 - `cargo-seals-its-own-lift` — A powered lift wired to a plate hung at its OWN top stop (plates sense in mid-air), so the starter only has to run until the load arrives: from then on whatever the lift carried up holds it up, nobody below can call it back while it is loaded, and the only way to send it down is to take the load off at the top, which leaves the unloader up there, so a sealed lift never carries anyone down. Hang the plate at rider height over the stone instead of at the stone and only somebody riding the stone seals it (the stone alone, or the rider alone, comes straight back down). Wire the same plate to a second lift and that lift rises only when the first arrives held, carrying whoever stands on it, the one working the starter included. And the load on one lift can be the seal of the other, so the last one off a lift is holding up everything wired to it.
+- `loader-and-load-take-turns` — The one weight that has to end at the top (a boulder only Earth can push) and the one player who can move it are, together, heavier than anything that can be put in the other cage, and each is the only counterweight heavy enough to lift the other. So they take turns on the rope: the loader rides up to the load, rides down with it, steps off to send it up alone, and rides up the other side against it. Stepping off a cage is what makes it rise.
 
 ## Pairings not yet seen at this count
 
@@ -48,9 +49,9 @@ target.
 - ferryman-is-a-key + hop-beats-belt
 - door-pushes-you-through + head-stack
 - drawbridge-eaten-back-to-the-mark + twist-undo
+- loader-and-load-take-turns + twist-self-block
 - fan-passenger + lock-per-element
 - door-pushes-you-through + twist-self-block
-- brake-lets-the-loader-ride + twist-sacrifice
 
 ## This repo's 2-player levels
 

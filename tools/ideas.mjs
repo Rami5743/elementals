@@ -299,3 +299,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'cargo-seals-its-own-lift': { kind: 'spine', note: "A powered lift wired to a plate hung at its OWN top stop (plates sense in mid-air), so the starter only has to run until the load arrives: from then on whatever the lift carried up holds it up, nobody below can call it back while it is loaded, and the only way to send it down is to take the load off at the top, which leaves the unloader up there, so a sealed lift never carries anyone down. Hang the plate at rider height over the stone instead of at the stone and only somebody riding the stone seals it (the stone alone, or the rider alone, comes straight back down). Wire the same plate to a second lift and that lift rises only when the first arrives held, carrying whoever stands on it, the one working the starter included. And the load on one lift can be the seal of the other, so the last one off a lift is holding up everything wired to it." },
 });
+
+// Coined while building Hoistway (2026-11-29).
+Object.assign(IDEAS, {
+  'loader-and-load-take-turns': { kind: 'spine', note: "The one weight that has to end at the top (a boulder only Earth can push) and the one player who can move it are, together, heavier than anything that can be put in the other cage, and each is the only counterweight heavy enough to lift the other. So they take turns on the rope: the loader rides up to the load, rides down with it, steps off to send it up alone, and rides up the other side against it. Stepping off a cage is what makes it rise." },
+});

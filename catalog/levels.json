@@ -5606,6 +5606,44 @@
   ]
  },
  {
+  "id": "hoistway",
+  "name": "Hoistway",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 20000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-and-the-boulder-take-turns-as-each-others-counterweight",
+  "ideas": [
+   "loader-and-load-take-turns",
+   "twist-undo",
+   "belt-filter"
+  ],
+  "order": 361,
+  "line": "the loader and its load taking turns on a rope. The boulder has to end at the top, only Earth can push it, and Earth and the boulder together (5) outweigh anything that can be put in the other cage, so each has to be the counterweight that lifts the other.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "opt:belt:blocks-earth",
+   "opt:belt:walkable",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:2",
+   "opt:seesaw-range"
+  ]
+ },
+ {
   "id": "holdfast",
   "name": "Holdfast",
   "source": "mine",
