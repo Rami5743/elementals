@@ -24,9 +24,10 @@ loop goods lift cellar<->hall, a one-way drop shaft loft->hall. Rope range 9; pa
 
 ## Status
 - [x] design
-- [ ] level.json validates
-- [ ] solution runs
-- [ ] check passes
+- [x] level.json validates
+- [x] solution runs: `check` passes, 39.7 s, par 120 s, both gems
+- [ ] shortcut scripts, NOTES.md, meta.json, novelty, build + catalog
 
 ## Next
-Write the generator, `node kit.mjs show brim`, then the solution script.
+Shortcuts to script: Air released by Earth from the hall lever then stranded (must fail at 6000
+ticks), both ride together (3 vs 3), Earth loads without the brake, Air boost up the shafts.
