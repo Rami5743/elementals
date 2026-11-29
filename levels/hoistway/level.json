@@ -2,7 +2,7 @@
  "id": "hoistway",
  "name": "Hoistway",
  "order": 361,
- "description": "One rope, two pans, and a boulder only Earth can load. Earth and the boulder can never ride together.",
+ "description": "One rope, two cages. The boulder has to end up at the top, only Earth can push it, and Earth and the boulder are too heavy to ride together.",
  "supports": [
   [
    "fire",
@@ -11,12 +11,12 @@
    "air"
   ]
  ],
- "parTicks": 14000,
+ "parTicks": 20000,
  "hints": [
-  "On the rope Air weighs a half, Fire, Water and the crate one each, Earth two, the boulder three. The heavier pan goes down; equal pans stay put.",
-  "Earth and the boulder together weigh five: nothing you can put on the other pan is that heavy.",
-  "Fire, Water and the crate weigh exactly what the boulder weighs. Somebody light has to tip it.",
-  "The boulder can go up without Earth. Then it is the only thing heavy enough to bring Earth up after it."
+  "On the rope Air weighs a half, Fire, Water and the crate one each, Earth two, a boulder three. The heavier cage goes down; equal cages stay put.",
+  "The right cage carries a boulder of its own: it always weighs three before anyone gets on.",
+  "Earth can only reach the boulder by riding the left cage up, and only the left cage can carry it.",
+  "Earth and the boulder together outweigh everything you can put in the other cage. One of them has to be the counterweight for the other."
  ],
  "tiles": [
   "########################################",
@@ -25,38 +25,38 @@
   "#................#..#..................#",
   "#................#..#..................#",
   "#................#..#..................#",
-  "#....#############..#############.#....#",
-  "#....#############..#############.#....#",
-  "#....#############..###############....#",
-  "#....#############..###############....#",
-  "#....#############..###############....#",
-  "#....#############..###############....#",
-  "#....#############..###############....#",
-  "#....#############..###############....#",
-  "#....#############..###############....#",
-  "#................#..#..................#",
-  "#......................................#",
-  "#...............#.##.#.................#",
-  "#......................................#",
-  "#....##############################....#",
-  "########################################",
+  "#.##......#####..#..#######.######.....#",
+  "####......########..#######.######.....#",
+  "####......########..##############.....#",
+  "####......########..##############.....#",
+  "####......########..##############.....#",
+  "####......########..##############.....#",
+  "####......########..##############.....#",
+  "####......########..##############.....#",
+  "####......########..##############.....#",
+  "####.............#..#..................#",
+  "####...................................#",
+  "####............#.##.#.................#",
+  "####...................................#",
+  "####......########################.....#",
+  "####......########################.....#",
   "########################################"
  ],
  "spawns": {
   "earth": [
-   11,
+   12,
    18
   ],
   "fire": [
-   13,
+   14,
    18
   ],
   "water": [
-   26,
+   24,
    18
   ],
   "air": [
-   29,
+   26,
    18
   ]
  },
@@ -64,14 +64,15 @@
   {
    "id": "rope",
    "type": "pulley",
-   "x": 1,
+   "x": 4,
    "y": 6,
-   "w": 4,
+   "w": 6,
    "to": [
-    35,
-    19
+    34,
+    20,
+    5
    ],
-   "range": 13
+   "range": 14
   },
   {
    "id": "wind",
@@ -101,23 +102,47 @@
    "speed": 2.8
   },
   {
+   "id": "beltTop",
+   "type": "belt",
+   "x": 15,
+   "y": 6,
+   "w": 2,
+   "h": 1,
+   "speed": -1.5
+  },
+  {
+   "id": "beltTopL",
+   "type": "belt",
+   "x": 1,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "speed": 1.5
+  },
+  {
    "id": "stone",
    "type": "boulder",
-   "x": 7,
-   "y": 18
+   "x": 12,
+   "y": 5
+  },
+  {
+   "id": "ballast",
+   "type": "boulder",
+   "x": 38,
+   "y": 19
   },
   {
    "id": "crate",
    "type": "box",
-   "x": 31,
-   "y": 18
+   "x": 3,
+   "y": 5
   },
   {
    "id": "pan_plate",
    "type": "plate",
-   "x": 1,
+   "x": 4,
    "y": 5,
-   "w": 4,
+   "w": 6,
    "weight": "heavy",
    "targets": [
     "gate"
@@ -126,7 +151,7 @@
   {
    "id": "earth_plate",
    "type": "plate",
-   "x": 27,
+   "x": 33,
    "y": 5,
    "weight": "heavy",
    "targets": [
@@ -136,7 +161,7 @@
   {
    "id": "gate",
    "type": "door",
-   "x": 33,
+   "x": 27,
    "y": 6,
    "h": 1,
    "required": 2,
@@ -145,13 +170,13 @@
   {
    "type": "exit",
    "element": "fire",
-   "x": 25,
+   "x": 11,
    "y": 4
   },
   {
    "type": "exit",
    "element": "water",
-   "x": 11,
+   "x": 13,
    "y": 4
   },
   {
@@ -163,13 +188,13 @@
   {
    "type": "exit",
    "element": "earth",
-   "x": 33,
+   "x": 27,
    "y": 6
   },
   {
    "type": "gem",
    "element": "fire",
-   "x": 6,
+   "x": 13,
    "y": 5
   },
   {
@@ -192,9 +217,9 @@
   },
   {
    "type": "sign",
-   "x": 5,
+   "x": 22,
    "y": 15,
-   "text": "Rope: Air 1/2  Fire 1  Water 1  Earth 2  crate 1  stone 3"
+   "text": "Rope: Air 1/2  Fire 1  Water 1  Earth 2  crate 1  boulder 3"
   }
  ]
 }
