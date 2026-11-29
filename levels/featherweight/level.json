@@ -2,7 +2,7 @@
   "id": "featherweight",
   "name": "Featherweight",
   "order": 264,
-  "description": "Two trapdoors on ropes. One is held by whoever is still behind you, the other by whoever is already across.",
+  "description": "Two trapdoors on ropes, there and back. Each is held by whoever stands on the platform at the other end of its rope.",
   "supports": [
     [
       "water",
@@ -10,30 +10,30 @@
       "air"
     ]
   ],
-  "parTicks": 4800,
+  "parTicks": 6000,
   "hints": [
     "Each trapdoor is one end of a rope. It holds while the platform at the other end weighs at least as much as the walker and the trapdoor together.",
-    "On a rope Air weighs half as much as Water. The platforms carry a weight of their own: the trapdoor half, its partner one.",
-    "On the first rope the partner is on your side: the heaviest crosses first. On the second it is on the far side."
+    "On a rope Air weighs half as much as Water, and Earth twice. The trapdoors weigh half a Water of their own, the platforms opposite them a whole one.",
+    "Where the platform is on your side, whoever is still behind holds the trapdoor. Where it is on the far side, whoever is already across does."
   ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
     "########################################",
-    "#.........######.......#######.....#####",
-    "#.........######.......#######.....#####",
-    "#.........######.......#######.....#####",
-    "#.........######.......#######.....#####",
-    "#.........######.......#######.....#####",
-    "#.........######.......#######.........#",
-    "#.........######.......#######.........#",
+    "#####........######.......#######......#",
+    "#####........######.......#######......#",
+    "#####........######.......#######......#",
+    "#####........######.......#######......#",
+    "#####........######.......#######......#",
+    "#............######.......#######......#",
+    "#............######.......#######......#",
     "#......................................#",
-    "###...##==##..#####==#####..###...######",
-    "########..##..#####..#####..############",
-    "########==##..#####==#####..############",
-    "########......#####.........############",
-    "############..############..############",
+    "######...##==##..#####==#####..###...###",
+    "###########..##..#####..#####..#########",
+    "###########==##..#####==#####..#########",
+    "###########......#####.........#########",
+    "###############..############..#########",
     "########################################",
     "########################################",
     "########################################",
@@ -42,15 +42,15 @@
   ],
   "spawns": {
     "air": [
-      1,
+      5,
       11
     ],
     "water": [
-      6,
+      9,
       11
     ],
     "earth": [
-      7,
+      10,
       11
     ]
   },
@@ -58,11 +58,11 @@
     {
       "id": "rope1",
       "type": "pulley",
-      "x": 12,
+      "x": 15,
       "y": 12,
       "w": 2,
       "to": [
-        3,
+        6,
         12,
         3
       ],
@@ -75,11 +75,11 @@
     {
       "id": "rope2",
       "type": "pulley",
-      "x": 26,
+      "x": 29,
       "y": 12,
       "w": 2,
       "to": [
-        31,
+        34,
         12,
         3
       ],
@@ -92,7 +92,7 @@
     {
       "id": "scale",
       "type": "plate",
-      "x": 30,
+      "x": 33,
       "y": 11,
       "weight": "heavy",
       "targets": [
@@ -102,7 +102,7 @@
     {
       "id": "exitDoor",
       "type": "door",
-      "x": 35,
+      "x": 4,
       "y": 9,
       "h": 3,
       "latch": true
@@ -110,38 +110,44 @@
     {
       "type": "exit",
       "element": "air",
-      "x": 38,
+      "x": 1,
       "y": 10
     },
     {
       "type": "exit",
       "element": "water",
-      "x": 37,
+      "x": 2,
       "y": 10
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 36,
+      "x": 3,
       "y": 10
     },
     {
       "type": "gem",
       "element": "air",
-      "x": 2,
+      "x": 5,
       "y": 8
     },
     {
       "type": "gem",
       "element": "water",
-      "x": 17,
+      "x": 20,
       "y": 9
     },
     {
       "type": "gem",
       "element": "earth",
-      "x": 29,
-      "y": 11
+      "x": 33,
+      "y": 10
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 6,
+      "text": "Who holds it now?"
     }
   ]
 }
