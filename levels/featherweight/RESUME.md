@@ -22,7 +22,7 @@ leaves a 20 px gap and a plank can never be a flush, one-sided bridge.)
 
 ## Status
 - [x] design
-- [ ] level.json validates
+- [x] level.json validates (probe: W+A behind hold Earth exactly; Air alone drops it 4 tiles)
 - [ ] solution runs
 - [ ] check passes
 
