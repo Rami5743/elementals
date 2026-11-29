@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 191 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 192 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (63)
+## 2 players — this repo (64)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -279,6 +279,10 @@ Totals: 79 campaign levels, 191 in this repo, of which 11 now ship in the campai
   - idea: whoever stands in their own liquid is always the one underneath a stack, so the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can only be lifted out of it once the pool is frozen and the partner can stand there as the ladder.
   - ideas: wader-is-the-ladder, head-stack, twist-backwards
   - features: ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:latch opt:pool-timed opt:required:2 tile:mud tile:one-way tile:water
+- **Brim** `brim` (2p: earth+air) core=`be-the-counterweight-first-then-brake-the-rope-and-ride-the-stone` challenge=mind par=7200
+  - idea: a brake on a rope, for two players. A door is laid across the counterweight pan's own row; platforms pass through doors but whatever rides on them cannot, so with the brake shut anything loaded on that pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across, board the other pan, and have somebody upstairs let go. And before that, the heavy player has to spend itself, not the stone, as the counterweight that puts the releaser upstairs.
+  - ideas: brake-lets-the-loader-ride, machine-strands-operator, twist-order
+  - features: ent:boulder ent:door ent:elevator ent:lever ent:pulley ent:turbine opt:elevator:loop opt:rolling-boulder opt:seesaw-range opt:turbine-timed opt:wide-door tile:slope
 
 ## 2 players — campaign (34)
 

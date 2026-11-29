@@ -29,7 +29,7 @@ loop goods lift cellar<->hall, a one-way drop shaft loft->hall. Rope range 9; pa
 - [x] shortcut scripts: 4, all fail for the blocked reason (no-brake, hall release strands Air,
       boost up pan B's tube, stone pushed east stopped by the bump)
 - [x] stone rolls and every wall of its reach is a slope, so it can never be cornered
-- [ ] NOTES.md, meta.json, novelty, build + catalog
+- [x] NOTES.md, meta.json; novelty PASS (new here); audit --fast ok; build.mjs + catalog.mjs run
 
 ## Next
-Write NOTES.md and meta.json, run novelty, audit --fast, build.mjs and catalog.mjs, commit.
+Done. `check`: No problems, 39 s, par 120 s. Nothing failing.

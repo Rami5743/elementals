@@ -3414,6 +3414,53 @@ Entities:
   X  exit_13      exit       at (2,15)  earth
 ```
 
+## Brim (`brim`) — 2p, core `be-the-counterweight-first-then-brake-the-rope-and-ride-the-stone`
+
+```
+Brim (brim) for earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###################............X.X.....#
+ 2  ###################..........T.X.X.....#
+ 3  ########################.############.##
+ 4  ########################.############.##
+ 5  ########################.############.##
+ 6  ########################.############.##
+ 7  ########################.############.##
+ 8  #...........................*..######.##
+ 9  #..............................######.##
+10  #\@..O.....l.....#.........@...######.##
+11  ########DD#####EE#######.############.##
+12  ########..#####..#######u############.##
+13  ########..#####..####################.##
+14  ########..#####..####################.##
+15  ########..#####..####################.##
+16  ########..#####..####################.##
+17  #####.................................##
+18  #####.................................##
+19  #####\......*......................../##
+20  ########DD#####DD#######################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (2,10)  air (27,10)
+Entities:
+  u  rope         pulley     at (8,11)  2x1  range 9  second platform at (24,12)  platforms weigh 0 and 0.5
+  D  brake        door       at (8,11)  2x1  <- brake_hall, brake_loft
+  l  brake_hall   lever      at (11,10)  -> brake  on
+  T  brake_loft   turbine    at (29,2)  -> brake  duration 300
+  D  sill_a       door       at (8,20)  2x1
+  D  sill_goods   door       at (15,20)  2x1
+  E  goods        elevator   at (15,11)  2x1  mode loop  pause 150  path (15,11)-(15,20)
+  O  stone        boulder    at (5,10)
+  *  gem_earth    gem        at (12,19)  earth
+  *  gem_air      gem        at (28,8)  air
+  X  exit_earth   exit       at (31,1)  earth
+  X  exit_air     exit       at (33,1)  air
+  "  sign_brake   sign       at (9,8)  "brake"
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
