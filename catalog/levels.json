@@ -5009,6 +5009,37 @@
   ]
  },
  {
+  "id": "featherweight",
+  "name": "Featherweight",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "trapdoor-held-by-the-other-side-of-the-party",
+  "ideas": [
+   "rope-trapdoor-held-by-the-party",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 264,
+  "line": "a trapdoor on a rope, held by the party. The only floor over each gap is one platform of a pulley, and its partner platform lies flush in the floor of one bank. The trapdoor holds a walker exactly while whoever stands on the partner, plus its ballast, weighs at least as much as the walker plus the trapdoor. Which bank the partner is on decides who holds it. With the partner behind you, it is the people you are leaving. With the partner ahead of you, it is the people already across.",
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "ent:pulley",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:seesaw-range",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "finale",
   "name": "Finale",
   "source": "mine",

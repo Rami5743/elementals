@@ -7269,6 +7269,51 @@ Entities:
   X  exit_air     exit       at (38,19)  air
 ```
 
+## Featherweight (`featherweight`) — 3p, core `trapdoor-held-by-the-other-side-of-the-party`
+
+```
+Featherweight (featherweight) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  #####........######.......#######......#
+ 5  #####........######.......#######......#
+ 6  #####........######.......#######......#
+ 7  #####........######.......#######......#
+ 8  #####*.......######.......#######......#
+ 9  #...D........######.*.....#######......#
+10  #XXXD........######.......#######*.....#
+11  #XXXD@...@@......................p.....#
+12  ######uuu##==##uu#####==#####uu###uuu###
+13  ###########..##..#####..#####..#########
+14  ###########==##..#####==#####..#########
+15  ###########......#####.........#########
+16  ###############..############..#########
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (5,11)  water (9,11)  earth (10,11)
+Entities:
+  u  rope1        pulley     at (15,12)  2x1  range 4  second platform at (6,12)  platforms weigh 0.5 and 1
+  u  rope2        pulley     at (29,12)  2x1  range 4  second platform at (34,12)  platforms weigh 0.5 and 1
+  p  scale        plate      at (33,11)  -> exitDoor  weight heavy
+  D  exitDoor     door       at (4,9)  1x3  <- scale  latch
+  X  exit_4       exit       at (1,10)  air
+  X  exit_5       exit       at (2,10)  water
+  X  exit_6       exit       at (3,10)  earth
+  *  gem_7        gem        at (5,8)  air
+  *  gem_8        gem        at (20,9)  water
+  *  gem_9        gem        at (33,10)  earth
+  "  sign_10      sign       at (20,6)  "Who holds it now?"
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 191 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 192 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (63)
@@ -421,7 +421,7 @@ Totals: 79 campaign levels, 191 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (65)
+## 3 players — this repo (66)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -680,6 +680,10 @@ Totals: 79 campaign levels, 191 in this repo, of which 11 now ship in the campai
   - idea: where a rolling stone is let go decides how far it flies. On the launch slope it reaches full speed within two tiles, so let go from anywhere up the slope it flies off the lip and lands far out, on the far plate. Stopped by somebody standing on the one-tile lip at the foot, and let go from there, it crosses the lip slowly and drops short, onto the near plate. One body in one spot is the whole difference between the two.
   - ideas: brake-sets-the-throw, brake-is-the-pickup, twist-order
   - features: ent:belt ent:boulder ent:door ent:fan ent:plate ent:turbine opt:belt:walkable opt:fan:lifts-all opt:heavy-plate opt:rolling-boulder opt:turbine-timed opt:wide-door tile:lava tile:one-way tile:slope
+- **Featherweight** `featherweight` (3p: water+earth+air) core=`trapdoor-held-by-the-other-side-of-the-party` challenge=mind par=6000
+  - idea: a trapdoor on a rope, held by the party. The only floor over each gap is one platform of a pulley, and its partner platform lies flush in the floor of one bank. The trapdoor holds a walker exactly while whoever stands on the partner, plus its ballast, weighs at least as much as the walker plus the trapdoor. Which bank the partner is on decides who holds it. With the partner behind you, it is the people you are leaving. With the partner ahead of you, it is the people already across.
+  - ideas: rope-trapdoor-held-by-the-party, twist-backwards, twist-order
+  - features: ent:door ent:plate ent:pulley opt:heavy-plate opt:latch opt:seesaw-range tile:one-way
 
 ## 3 players — campaign (30)
 
