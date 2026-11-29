@@ -304,3 +304,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'rope-trapdoor-held-by-the-party': { kind: 'spine', note: "The only floor over a gap under a one-tile roof is one platform of a pulley, and its partner platform lies flush in the floor of one bank, so the trapdoor holds a walker exactly while the partner's load (bodies standing on it plus its own ballast) is at least the walker plus the trapdoor's own weight; too heavy a walker rides it four tiles down into a pit that tunnels back. Which bank the partner is on decides who holds it: on the near bank, whoever is still behind, so the party must cross heaviest first and lightest last; on the far bank, whoever is already across, so lightest first and heaviest last. Each arrival or departure changes the counterweight for the next, so the order is the puzzle, and crossing the same ropes back reverses both orders again. With trapdoor 1/2 and ballast 1, Air's half weight on a rope makes every crossing an exact balance: only Air is light enough for the bare ballast, and Earth needs Water and Air together, which a plank or a plate would have counted differently." },
 });
+
+// Coined while building Hoistway (2026-11-29).
+Object.assign(IDEAS, {
+  'loader-and-load-take-turns': { kind: 'spine', note: "The one weight that has to end at the top (a boulder only Earth can push) and the one player who can move it are, together, heavier than anything that can be put in the other cage, and each is the only counterweight heavy enough to lift the other. So they take turns on the rope: the loader rides up to the load, rides down with it, steps off to send it up alone, and rides up the other side against it. Stepping off a cage is what makes it rise." },
+});

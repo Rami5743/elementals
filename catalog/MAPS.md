@@ -11432,3 +11432,58 @@ Entities:
   *  gem_14       gem        at (8,4)  earth
   *  gem_15       gem        at (21,13)  air
 ```
+
+## Hoistway (`hoistway`) — 4p, core `earth-and-the-boulder-take-turns-as-each-others-counterweight`
+
+```
+Hoistway (hoistway) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #.................^^...................#
+ 2  #................#^^#...*..............#
+ 3  #................#^^#..................#
+ 4  #..........X.X...#^^#..X...............#
+ 5  #..xpppppp.XO**..#^^#..X.........p.....#
+ 6  #>##uuuuuu#####<<#^^#######X######.....#
+ 7  ####......########^^#######X######.....#
+ 8  ####......########^^##############.....#
+ 9  ####......########^^##############.....#
+10  ####......########^^##############.....#
+11  ####......########^^##############.....#
+12  ####......########^^##############.....#
+13  ####......########^^##############.....#
+14  ####......########^^##############.....#
+15  ####.............#^^#..................#
+16  ####..............^^...................#
+17  ####............#<##>#.................#
+18  ####........@.@...*.....@.@............#
+19  ####......########################....O#
+20  ####......########################uuuuu#
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (12,18)  fire (14,18)  water (24,18)  air (26,18)
+Entities:
+  u  rope         pulley     at (4,6)  6x1  range 14  second platform at (34,20)
+  ^  wind         fan        at (18,1)  2x16  strength 2.7
+  >  beltL        belt       at (17,17)  speed -2.8
+  >  beltR        belt       at (20,17)  speed 2.8
+  >  beltTop      belt       at (15,6)  2x1  speed -1.5
+  >  beltTopL     belt       at (1,6)  speed 1.5
+  O  stone        boulder    at (12,5)
+  O  ballast      boulder    at (38,19)
+  x  crate        box        at (3,5)
+  p  pan_plate    plate      at (4,5)  6x1  -> gate  weight heavy
+  p  earth_plate  plate      at (33,5)  -> gate  weight heavy
+  D  gate         door       at (27,6)  <- pan_plate, earth_plate (needs 2)  latch
+  X  exit_12      exit       at (11,4)  fire
+  X  exit_13      exit       at (13,4)  water
+  X  exit_14      exit       at (23,4)  air
+  X  exit_15      exit       at (27,6)  earth
+  *  gem_16       gem        at (13,5)  fire
+  *  gem_17       gem        at (14,5)  water
+  *  gem_18       gem        at (18,18)  earth
+  *  gem_19       gem        at (24,2)  air
+  "  sign_20      sign       at (22,15)  "Rope: Air 1/2  Fire 1  Water 1  Earth 2  crate 1  boulder 3"
+```

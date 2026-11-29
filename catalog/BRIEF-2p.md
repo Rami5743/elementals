@@ -34,6 +34,7 @@ together. `twist-undo`×38, `twist-order`×11, `machine-strands-operator`×10, `
 - `brake-sets-the-throw` — A rolling stone that runs off a ledge flies as far as its speed carries it, and on a slope it reaches full speed within two tiles, so wherever it is let go up the slope it lands in the same far place. The only way to throw it short is to stop it right at the bottom (somebody standing on the one-tile lip at the foot) and let it go from there: from rest on the last slope cell it crosses the lip slowly and drops close in. One body standing in one spot is the whole difference between two landing places, and the brake has to get out of the way backwards, hopping uphill over the stone (stepping off forward lets it fly far after all). A stone that stops on a flat lip can never move again without Earth, so the lip's far edge carries a sliver of updraft: nobody can brake so far out that the stone ends up resting on the lip instead of falling.
 - `cargo-seals-its-own-lift` — A powered lift wired to a plate hung at its OWN top stop (plates sense in mid-air), so the starter only has to run until the load arrives: from then on whatever the lift carried up holds it up, nobody below can call it back while it is loaded, and the only way to send it down is to take the load off at the top, which leaves the unloader up there, so a sealed lift never carries anyone down. Hang the plate at rider height over the stone instead of at the stone and only somebody riding the stone seals it (the stone alone, or the rider alone, comes straight back down). Wire the same plate to a second lift and that lift rises only when the first arrives held, carrying whoever stands on it, the one working the starter included. And the load on one lift can be the seal of the other, so the last one off a lift is holding up everything wired to it.
 - `rope-trapdoor-held-by-the-party` — The only floor over a gap under a one-tile roof is one platform of a pulley, and its partner platform lies flush in the floor of one bank, so the trapdoor holds a walker exactly while the partner's load (bodies standing on it plus its own ballast) is at least the walker plus the trapdoor's own weight; too heavy a walker rides it four tiles down into a pit that tunnels back. Which bank the partner is on decides who holds it: on the near bank, whoever is still behind, so the party must cross heaviest first and lightest last; on the far bank, whoever is already across, so lightest first and heaviest last. Each arrival or departure changes the counterweight for the next, so the order is the puzzle, and crossing the same ropes back reverses both orders again. With trapdoor 1/2 and ballast 1, Air's half weight on a rope makes every crossing an exact balance: only Air is light enough for the bare ballast, and Earth needs Water and Air together, which a plank or a plate would have counted differently.
+- `loader-and-load-take-turns` — The one weight that has to end at the top (a boulder only Earth can push) and the one player who can move it are, together, heavier than anything that can be put in the other cage, and each is the only counterweight heavy enough to lift the other. So they take turns on the rope: the loader rides up to the load, rides down with it, steps off to send it up alone, and rides up the other side against it. Stepping off a cage is what makes it rise.
 
 ## Pairings not yet seen at this count
 
@@ -42,7 +43,6 @@ target.
 - object-as-permanent-switch + turbine-self-timer
 - ferryman-is-a-key + twist-order
 - drawbridge-eaten-back-to-the-mark + hop-beats-belt
-- dark + ice-while-the-way-off-is-shut
 - lock-per-element + twist-backwards
 - lock-per-element + two-stage-piston-handoff
 - hold-switch + plank-sums-plate-maxes
@@ -51,6 +51,7 @@ target.
 - lock-per-element + trip-plate-in-the-shaft
 - belt-plate-held-only-by-a-jam + lock-per-element
 - freeze-bridge + lift-sorts-by-weight
+- lock-per-element + unload-the-pan-you-ride
 
 ## This repo's 2-player levels
 
