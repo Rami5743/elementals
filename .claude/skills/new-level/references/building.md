@@ -3,7 +3,9 @@
 ## Shape the map with a script, not by hand
 
 Write a generator in the scratchpad (not in the repo) that builds the 22 rows from string segments
-and asserts every row is exactly 40 characters, then writes `levels/<id>/level.json`. Editing 22
+and asserts every row is exactly 40 characters, then writes `levels/<id>/level.json`. Put it in a
+folder named after the level id — `<scratchpad>/<id>/gen.mjs`, never a bare `gen.mjs`: night agents
+building in parallel share one scratchpad, and on 2026-11-29 one overwrote another's. Editing 22
 40-character strings by hand produces off-by-one walls that take longer to find than the generator
 takes to write.
 
