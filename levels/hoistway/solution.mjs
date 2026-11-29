@@ -99,7 +99,7 @@ const water = function* (c) {
 };
 
 // Fire: brings the crate onto X, and later the last half of the weight that lifts Earth.
-const fire = function* (c) {
+const makeFire = (mode) => function* (c) {
   yield* waitFlag(c, 'W_on');
   yield* up(c, 'L', 'L');
   yield* bound(c, 2);                                            // across X, behind the crate
@@ -110,6 +110,18 @@ const fire = function* (c) {
   yield* bound(c, 11);                                           // off the crate, out of the pocket
   c.flag('F_off1');
   yield* up(c, 'L', 'L');
+  if (mode === 'stay') {
+    // Earth stays on X with the stone: Fire drops down X's shaft, goes up the other side and
+    // joins Water on Y, against Air, the stone and Earth.
+    yield* waitFlag(c, 'r3');
+    yield* go(c, 9);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom > 19 * TILE, 0, 600, 'Fire down onto X');
+    yield* bound(c, 11);
+    yield* up(c, 'L', 'R');
+    yield* go(c, 35);
+    yield* until(c, () => xUp(c), 0, 1500, 'Earth and the stone to ride up together');
+    return;
+  }
   // rides 2-4 happen without Fire. Ride 5: onto X at the top beside Air and the stone.
   yield* waitFlag(c, 'E_onY');
   yield* go(c, 5);
@@ -124,7 +136,7 @@ const fire = function* (c) {
 };
 
 // Earth: rides up to the stone, down with it, and up the other side against it.
-const earth = function* (c) {
+const makeEarth = (mode) => function* (c) {
   yield* waitFlag(c, 'r1');
   yield* go(c, 9);                                               // down into the pocket, onto X
   c.flag('E_onX');
@@ -135,6 +147,8 @@ const earth = function* (c) {
   yield* bound(c, 13.5);                                         // across X and over the stone
   yield* until(c, () => c.ent('stone').s.x <= 8 * TILE, IN_LEFT, 900, 'the stone onto X');
   yield* until(c, () => xDown(c), 0, 1500, 'X to carry Earth and the stone down (ride 3)');
+  c.flag('r3');
+  if (mode === 'stay') { yield* until(c, () => xUp(c), 0, 4000, 'Earth and the stone to ride up together'); return; }
   // stepping off sends the stone back up (ride 4)
   yield* bound(c, 11);
   yield* until(c, () => xUp(c), 0, 1500, 'the stone to go up without Earth (ride 4)');
@@ -148,12 +162,72 @@ const earth = function* (c) {
   yield* go(c, 27);                                              // down into the pit: home
 };
 
+const fire = makeFire('main');
+const earth = makeEarth('main');
+
+// ---------------------------------------------------------------------------------------------
+// Shortcuts that must fail.
+
+const idle = function* (c) { yield* until(c, () => false, 0, 3000, 'nothing'); };
+const outOfTheWay = (x) => function* (c) { yield* go(c, x); yield* until(c, () => false, 0, 3000, 'nothing'); };
+
+// 1. Earth walks into the updraft against the belt.
+const earthAgainstTheBelt = function* (c) {
+  yield* go(c, 15);
+  yield* jump(c, 1, { steerUntil: 16.2 });
+  yield* until(c, () => c.me.y < 15 * TILE, IN_RIGHT, 1500, 'Earth to walk against the belt into the updraft');
+  yield* until(c, () => c.me.y <= TILE + 2, 0, 900, 'Earth to the top of the updraft');
+};
+
+// 2. Earth on Air's head: Air carries it onto the ledge and into the opening.
+const airCarriesEarth = function* (c) {
+  yield* until(c, () => c.player('fire').x > 28 * TILE && c.player('water').x > 28 * TILE, 0, 600, 'Fire and Water out of the way');
+  yield* go(c, 14);
+  c.flag('A_ready');
+  yield* waitFlag(c, 'E_jump');
+  yield* go(c, 12.5, { noHop: true });                           // under Earth while it is in the air
+  yield* waitFlag(c, 'E_onA');
+  yield* go(c, 15, { noHop: true });
+  yield* jump(c, 1, { steerUntil: 16.2 });                       // onto the ledge, carrying Earth
+  yield* until(c, () => c.me.y < 15 * TILE, IN_RIGHT, 900, 'Air into the updraft');
+};
+const earthOnAir = function* (c) {
+  yield* go(c, 12.5);
+  yield* waitFlag(c, 'A_ready');
+  c.flag('E_jump');
+  yield* jump(c, 0, { hold: 30 });                               // Air walks in underneath
+  if (c.bottom > 18.5 * TILE) throw new Error("Earth did not land on Air's head");
+  c.flag('E_onA');
+  yield* until(c, () => c.me.y < 13 * TILE, 0, 1500, "Earth to be carried into the updraft on Air's head");
+};
+
+// 3. Fire, upstairs, pushes the stone onto X instead of Earth.
+const firePushesTheStone = function* (c) {
+  yield* up(c, 'L', 'L');
+  yield* go(c, 14);
+  yield* until(c, () => c.ent('stone').s.x <= 8 * TILE, IN_LEFT, 900, 'the stone to move for Fire');
+};
+
+// 4. Air, Fire and Water ride X down without the crate: 2.5 against the ballast's 3.
+const fireNoCrate = function* (c) {
+  yield* waitFlag(c, 'W_on');
+  yield* up(c, 'L', 'L');
+  yield* go(c, 5);
+  yield* until(c, () => xDown(c), 0, 1500, 'X to come down without the crate');
+};
+
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth walks against the belt into the updraft', scripts: { fire: idle, water: idle, air: idle, earth: earthAgainstTheBelt } },
+        { name: 'Air carries Earth on its head into the updraft', scripts: { fire: outOfTheWay(30), water: outOfTheWay(32), air: airCarriesEarth, earth: earthOnAir } },
+        { name: 'Fire pushes the stone onto the cage', scripts: { fire: firePushesTheStone, water: idle, air: idle, earth: idle } },
+        { name: 'Air, Fire and Water ride down without the crate', scripts: { fire: fireNoCrate, water, air, earth: idle } },
+        { name: 'Earth rides back up beside the stone', scripts: { fire: makeFire('stay'), water, air, earth: makeEarth('stay') }, maxTicks: 12000 },
+      ],
     },
   ],
   roles: {
