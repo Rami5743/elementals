@@ -3211,6 +3211,42 @@
   ]
  },
  {
+  "id": "brim",
+  "name": "Brim",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "be-the-counterweight-first-then-brake-the-rope-and-ride-the-stone",
+  "ideas": [
+   "brake-lets-the-loader-ride",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 163,
+  "line": "a brake on a rope, for two players. A door is laid across the counterweight pan's own row; platforms pass through doors but whatever rides on them cannot, so with the brake shut anything loaded on that pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across, board the other pan, and have somebody upstairs let go. And before that, the heavy player has to spend itself, not the stone, as the counterweight that puts the releaser upstairs.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:pulley",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:rolling-boulder",
+   "opt:seesaw-range",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "cargo",
   "name": "Cargo",
   "source": "mine",
