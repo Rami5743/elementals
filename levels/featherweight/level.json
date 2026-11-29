@@ -1,0 +1,153 @@
+{
+  "id": "featherweight",
+  "name": "Featherweight",
+  "order": 264,
+  "description": "Two trapdoors on ropes, there and back. Each is held by whoever stands on the platform at the other end of its rope.",
+  "supports": [
+    [
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Each trapdoor is one end of a rope. It holds while the platform at the other end weighs at least as much as the walker and the trapdoor together.",
+    "On a rope Air weighs half as much as Water, and Earth twice. The trapdoors weigh half a Water of their own, the platforms opposite them a whole one.",
+    "Where the platform is on your side, whoever is still behind holds the trapdoor. Where it is on the far side, whoever is already across does."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#####........######.......#######......#",
+    "#####........######.......#######......#",
+    "#####........######.......#######......#",
+    "#####........######.......#######......#",
+    "#####........######.......#######......#",
+    "#............######.......#######......#",
+    "#............######.......#######......#",
+    "#......................................#",
+    "######...##==##..#####==#####..###...###",
+    "###########..##..#####..#####..#########",
+    "###########==##..#####==#####..#########",
+    "###########......#####.........#########",
+    "###############..############..#########",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      5,
+      11
+    ],
+    "water": [
+      9,
+      11
+    ],
+    "earth": [
+      10,
+      11
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope1",
+      "type": "pulley",
+      "x": 15,
+      "y": 12,
+      "w": 2,
+      "to": [
+        6,
+        12,
+        3
+      ],
+      "range": 4,
+      "weights": [
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "rope2",
+      "type": "pulley",
+      "x": 29,
+      "y": 12,
+      "w": 2,
+      "to": [
+        34,
+        12,
+        3
+      ],
+      "range": 4,
+      "weights": [
+        0.5,
+        1
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 33,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "exitDoor"
+      ]
+    },
+    {
+      "id": "exitDoor",
+      "type": "door",
+      "x": 4,
+      "y": 9,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 1,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 3,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 5,
+      "y": 8
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 20,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 33,
+      "y": 10
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 6,
+      "text": "Who holds it now?"
+    }
+  ]
+}
