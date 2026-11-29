@@ -17,7 +17,7 @@ upper X-side floor, which ends in a shaft or an inward belt on every side.
 **Abstract search** (scratchpad dumbwaiter-ae20/bfs2.mjs + sweep8.mjs `BBBBLL 0 3 X`): 2484 states,
 0 dead, 6 rides minimum, every player and the crate needed.
 
-**Status.** level.json v2 validates. solution.mjs is still v1's and fails. **Next:** rewrite the
-six-ride solution and the shortcuts for v2, then NOTES.md, ideas key, novelty, build, catalog.
+**Status.** v2 passes `check`: solved in 103.7 s, par 333 s, 4/4 gems, every player needed. **Next:**
+shortcut scripts, NOTES.md, ideas key, novelty, build, catalog.
 
 Order 361. Branch claude/levels-4p-b. Motor off.
