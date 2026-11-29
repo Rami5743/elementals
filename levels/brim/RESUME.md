@@ -1,28 +1,32 @@
 # Brim — resume notes
 
-**Design (two sentences).** One lift, wired *inverted* to a plate hung over its shaft, rises until
-whatever it carries touches the plate and then hovers there, so the top of the load always arrives
-at the same height ("the brim") and each body or crate riding above you puts you one floor lower;
-every time someone steps off, the lift climbs by that body's height. Fire + Earth must use the
-order of the stack (who rides on whose head, who carries the crate, and who steps off first) to
-deliver each of them to a floor the other cannot reach, with exits and gems on different floors.
+**Design (two sentences).** A rope (pulley) with a brake: a door laid across the counterweight
+pan's row, so whatever is loaded on that pan stands on the door and the rope waits. Earth + Air:
+Earth is first the counterweight that sends Air up to the loft (and sinks to the cellar), then
+climbs back, sets the brake *before* loading the one stone, loads it, boards the riders' pan, and
+Air spins the loft turbine to let go: the loader rides its own counterweight.
 
-New idea key: `load-height-sets-the-stop` (invented; to be added to tools/ideas.mjs).
+Idea keys: `brake-lets-the-loader-ride` (untouched at 2 players), `twist-order`,
+`machine-strands-operator`.
 
-## Measured so far (probe in scratchpad, not in the repo)
-- Servo works: Earth aboard, plate at row 10, lift settles with the platform at 382 px
-  (= plate bottom 352 + Earth's 30 px), jittering 1 px, plate flickering. Bodies: Fire/Water/Earth
-  and the boulder 30 px tall, Air and the crate 28 px.
-- So the top rider's feet are always 2 px above the floor of the row two below the plate: they step
-  *down* onto that floor. Each body lower in the stack is 30 px further down: steps down 4, 6 px.
+## Pivot (why not the first idea)
+First tried to invent `load-height-sets-the-stop`: a lift wired inverted to a plate over its own
+shaft rises until its load touches the plate (measured: works, hovers within 1 px). Abandoned:
+(1) a rider holding a direction steps out of any 1-tile side opening the lift *passes* on the way
+up (measured), so floors cannot be selected by stack height; (2) each body above you puts you
+2 px higher than the tile grid, so only the top of a stack fits a 1-tile opening; (3) objects can
+never leave a servo well sideways, so a crate fed in is lost for good (unwinnable states).
+
+## Layout (generator in the scratchpad)
+Loft floor row 3 (exits, turbine), hall floor row 11 (start, stone, brake lever, pan A at x8,
+pan B alcove at x24 one step down), cellar floor row 20 (pan A's bottom, Earth's gem), a 2-wide
+loop goods lift cellar<->hall, a one-way drop shaft loft->hall. Rope range 9; pan B weighs 0.5.
 
 ## Status
-- [x] idea found and measured
-- [ ] level.json
-- [ ] solution
+- [x] design
+- [ ] level.json validates
+- [ ] solution runs
 - [ ] check passes
 
 ## Next
-Lay out the shaft and floors (1-tile-tall side openings alternate left/right so floors one tile
-apart cannot be jumped between), decide the floor contents so that several rides in a forced order
-are needed, then write level.json with a generator script in the scratchpad.
+Write the generator, `node kit.mjs show brim`, then the solution script.
