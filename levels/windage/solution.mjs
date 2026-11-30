@@ -60,8 +60,8 @@ function* landInLoft(c) {
   yield* until(c, () => c.tx < 13 && c.me.grounded === 1, IN_LEFT, 600, 'landing in the loft');
 }
 
-/** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
+/** Phase 1 and the trip home, for Fire. */
+function* fireFetchAndReturn(c) {
   yield* until(c, () => pitDown(c), 0, 400, 'the crate to sink the windy platform');
   yield* intoThePit(c);
   yield* go(c, 16.6, { tol: 4 });
@@ -78,6 +78,11 @@ const fire = function* (c) {
   yield* go(c, 24); // hops over Earth
   yield* homeByTheUpdraft(c);
   c.flag('fireBack');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const fire = function* (c) {
+  yield* fireFetchAndReturn(c);
   yield* until(c, () => pitDown(c), 0, 900, 'the pit');
   yield* waitFlag(c, 'earthDone');
   yield* until(c, () => galeOn(c), 0, 600, 'the gale');
@@ -86,8 +91,8 @@ const fire = function* (c) {
   yield* go(c, 2);
 };
 
-/** @type {import('../../kit.mjs').Script} */
-const water = function* (c) {
+/** Phase 1 for Water: the second weight that brings Earth's lift down. */
+function* waterFetch(c) {
   yield* waitFlag(c, 'fireIn');
   yield* intoThePit(c);
   c.flag('waterIn');
@@ -102,6 +107,11 @@ const water = function* (c) {
   c.flag('waterOff');
   yield* waitFlag(c, 'earthOn');
   yield* until(c, () => c.player('fire').x > 23 * TILE, 0, 300, 'Fire off the lift');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const water = function* (c) {
+  yield* waterFetch(c);
   yield* waitFlag(c, 'fireBack');
   yield* homeByTheUpdraft(c);
   yield* until(c, () => pitDown(c), 0, 900, 'the pit');
@@ -131,13 +141,114 @@ const earth = function* (c) {
   yield* until(c, () => c.me.inDoor === 1, 0, 300, 'home');
 };
 
+// ---- shortcuts that must fail ---------------------------------------------------------------
+
+/** Earth boards as usual, but only Fire comes back: crate + Fire against Earth is a tie. Earth jumps
+ *  over and over to pump its lift up (a seesaw would forget it in mid-air; the rope does not). */
+const waterStaysDown = function* (c) {
+  yield* waterFetch(c);
+  yield* wait(c, 4000);
+};
+const earthPumps = function* (c) {
+  yield* go(c, 24);
+  yield* waitFlag(c, 'waterOff');
+  yield* until(c, () => c.me.x + 26 <= 22 * TILE - 1, IN_LEFT, 300, 'stepping fully onto the lift');
+  c.flag('earthOn');
+  yield* waitFlag(c, 'fireBack');
+  yield* wait(c, 200);
+  let best = 99;
+  for (let i = 0; i < 25; i++) {
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+    for (let t = 0; t < 30; t++) { best = Math.min(best, c.ent('rope').s.y / TILE); yield IN_JUMP; }
+    yield 0;
+  }
+  throw new Error(`Earth's lift never rose above row ${best.toFixed(2)}; the deck is at row 9`);
+};
+
+/** Fire carries Earth on its head into the far updraft (a 2.0 gale) to reach the top corridor. */
+const fireCarriesEarth = function* (c) {
+  yield* fireFetchAndReturnUntilBoard(c);
+};
+function* fireFetchAndReturnUntilBoard(c) {
+  // Fire and Water fetch the lift down as usual, but Earth never boards; Fire waits at the updraft
+  yield* until(c, () => pitDown(c), 0, 400, 'the crate to sink the windy platform');
+  yield* intoThePit(c);
+  yield* go(c, 16.6, { tol: 4 });
+  c.flag('fireIn');
+  yield* waitFlag(c, 'waterIn');
+  yield* interact(c);
+  yield* rise(c, 16, 2);
+  yield* overToTheDeck(c);
+  c.flag('fireOnDeck');
+  yield* until(c, () => c.me.x <= 20 * TILE + 1, IN_LEFT, 300, 'the far end of the lift');
+  yield* until(c, () => pitUp(c), 0, 900, 'the lift down to the bottom hall');
+  yield* waitFlag(c, 'waterOff');
+  yield* go(c, 35.5, { tol: 4 });
+  c.flag('fireUnder');
+  yield* waitFlag(c, 'earthOnHead');
+  yield* until(c, () => c.tx > 37.6, IN_RIGHT, 300, 'the far updraft');
+  yield* wait(c, 900);
+}
+const waterOffAndWaits = function* (c) {
+  yield* waitFlag(c, 'fireIn');
+  yield* intoThePit(c);
+  c.flag('waterIn');
+  yield* until(c, () => galeOn(c), 0, 300, 'the gale');
+  yield* rise(c, 14, 2);
+  yield* waitFlag(c, 'fireOnDeck');
+  yield* overToTheDeck(c);
+  yield* until(c, () => c.me.x + 22 <= 22 * TILE - 1, IN_LEFT, 300, 'stepping fully onto the lift');
+  yield* until(c, () => pitUp(c), 0, 900, 'the lift down to the bottom hall');
+  c.flag('waterOff'); // stays on the lift with Fire's help gone: never mind, Earth is not boarding
+  yield* wait(c, 3000);
+};
+const earthRidesFire = function* (c) {
+  yield* waitFlag(c, 'fireUnder');
+  yield* go(c, 34.3, { tol: 3 });
+  // hop east onto Fire's head
+  yield* until(c, () => c.me.grounded === 1 && c.bottom < 17 * TILE - 20, IN_RIGHT | IN_JUMP, 120, "onto Fire's head");
+  c.flag('earthOnHead');
+  yield* until(c, () => c.me.y < 4 * TILE, 0, 900, "Earth lifted to the top corridor on Fire's head");
+};
+
+/** Fire and Water ride the gale over and both stand on the heavy seal instead of Earth. */
+const fireOnSeal = function* (c) {
+  yield* until(c, () => pitDown(c), 0, 400, 'the crate to sink the windy platform');
+  yield* intoThePit(c);
+  yield* go(c, 16.6, { tol: 4 });
+  c.flag('fireIn');
+  yield* waitFlag(c, 'waterIn');
+  yield* interact(c);
+  yield* rise(c, 16, 2);
+  yield* overToTheDeck(c);
+  c.flag('fireOnDeck');
+  yield* go(c, 28.6, { tol: 3 });
+  yield* wait(c, 900);
+};
+const waterOnSeal = function* (c) {
+  yield* waitFlag(c, 'fireIn');
+  yield* intoThePit(c);
+  c.flag('waterIn');
+  yield* until(c, () => galeOn(c), 0, 300, 'the gale');
+  yield* rise(c, 14, 2);
+  yield* waitFlag(c, 'fireOnDeck');
+  yield* overToTheDeck(c);
+  yield* go(c, 29.4, { tol: 3 });
+  yield* wait(c, 900);
+};
+const earthIdle = function* (c) { yield* wait(c, 3000); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth pumps its lift up by jumping, with only the crate and Fire against it', scripts: { fire: fireFetchAndReturn, water: waterStaysDown, earth: earthPumps }, maxTicks: 5000 },
+        { name: 'Fire carries Earth up the far updraft to skip the rope', scripts: { fire: fireCarriesEarth, water: waterOffAndWaits, earth: earthRidesFire }, maxTicks: 4000 },
+        { name: 'Fire and Water stand on the heavy seal instead of Earth', scripts: { fire: fireOnSeal, water: waterOnSeal, earth: earthIdle }, maxTicks: 4000 },
+      ],
     },
   ],
   roles: {

@@ -7361,6 +7361,57 @@ Entities:
   "  sign_10      sign       at (20,6)  "Who holds it now?"
 ```
 
+## Windage (`windage`) — 3p, core `the-counterweight-can-only-leave-the-scale-by-the-wind`
+
+```
+Windage (windage) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #....D........^^^^...................^^#
+ 2  #....D........^^^^...................^^#
+ 3  #....D........*^*^...................^^#
+ 4  #....D........^^^^#########=#########^^#
+ 5  #....D........^^^^##...........######^^#
+ 6  #....D........^^^^##...........######^^#
+ 7  #.X.XD........^^^^##...........######^^#
+ 8  #.X.XD@.@....#^x^^##.....*...p.######^^#
+ 9  ##############^^^^##..###############^^#
+10  ##############^^^^##..###############^^#
+11  ##############^^^^##..###############^^#
+12  ##############b^^b##..###############^^#
+13  ##############^^^^##..###############^^#
+14  ##############^^^^##.................^^#
+15  ##############^^^^##.................^^#
+16  ##############b^^b##.............@...^^#
+17  ##############====##uu######DD##########
+18  ############################X.##########
+19  ############################X.##########
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,8)  water (8,8)  earth (33,16)
+Entities:
+  u  rope         pulley     at (14,9)  4x1  range 8  second platform at (20,17)
+  ^  gale         fan        at (14,1)  4x16  <- btnLow, btnLowR, btnMid, btnMidR  strength 2
+  b  btnLow       button     at (14,16)  -> gale  mode timed  duration 420
+  b  btnLowR      button     at (17,16)  -> gale  mode timed  duration 420
+  b  btnMid       button     at (14,12)  -> gale  mode timed  duration 420
+  b  btnMidR      button     at (17,12)  -> gale  mode timed  duration 420
+  ^  updraft      fan        at (37,1)  2x16  strength 2
+  x  crate        box        at (15,8)
+  p  seal         plate      at (29,8)  -> trap, loftGate  weight heavy
+  D  trap         door       at (28,17)  2x1  <- seal  latch
+  D  loftGate     door       at (5,1)  1x8  <- seal  latch
+  X  exit_11      exit       at (2,7)  fire
+  X  exit_12      exit       at (4,7)  water
+  X  exit_13      exit       at (28,18)  earth
+  *  gem_14       gem        at (16,3)  fire
+  *  gem_15       gem        at (14,3)  water
+  *  gem_16       gem        at (25,8)  earth
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
