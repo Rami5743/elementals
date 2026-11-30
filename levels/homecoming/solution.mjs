@@ -8,7 +8,7 @@
 // draught again; Fire out; Water in; Fire in; Air down; Air home; Earth home.
 import { IN_RIGHT, go, jump, until, holdAt, waitFlag } from '../../kit.mjs';
 
-const open = (c, id) => c.ent(id).s.open >= 60;
+const open = (c, id) => c.ent(id).s.open >= c.ent(id).def.h - 2;
 const home = (c, el) => c.player(el).inDoor === 1;
 
 // Air: from the draught to its bay (upper right), over the ledge and the shelf
@@ -67,13 +67,77 @@ const earth = function* (c) {
   yield* go(c, 4);
 };
 
+// ---- Shortcuts that must fail ----
+/** @type {import('../../kit.mjs').Script} */
+const idle = function* (c) {
+  for (;;) yield 0;
+};
+
+// 1. No doorman: Water stands under the roof plate and Fire jumps from Water's head at it.
+//    The plate is nine tiles up; Fire's door never opens.
+const towerWater = function* (c) {
+  yield* go(c, 26);
+  yield* go(c, 20);
+  c.flag('waterUnder');
+  for (;;) yield 0;
+};
+const towerFire = function* (c) {
+  yield* waitFlag(c, 'waterUnder');
+  yield* go(c, 18.4);
+  yield* jump(c, 1, { steerUntil: 19.9 }); // onto Water's head
+  yield* jump(c, 0); // and as high as Fire goes
+  yield* go(c, 4);
+};
+const airStaysDown = function* (c) {
+  yield* go(c, 14);
+  for (;;) yield 0;
+};
+
+// 2. Fire props his own door: he stands in it while Air is up, so the door rests on him and he
+//    can step in or out without the doorman. But the door is over his lava and his plate runs a
+//    tile past it, so propping it is being home: Water's door stays shut.
+const propAir = function* (c) {
+  yield* waitFlag(c, 'waterOut');
+  yield* go(c, 20);
+  yield* holdAt(c, 20, () => c.has('propped'));
+  yield* until(c, () => c.tx >= 21.6, IN_RIGHT, 300, 'out of the draught');
+  for (;;) yield 0;
+};
+const propFire = function* (c) {
+  yield* until(c, () => open(c, 'doorFire'), 0, 2000, "Fire's door");
+  yield* go(c, 8.4); // under the door, half in the tunnel
+  c.flag('propped');
+  for (;;) yield 0;
+};
+const propWater = function* (c) {
+  yield* go(c, 26);
+  c.flag('waterOut');
+  yield* waitFlag(c, 'propped');
+  yield* go(c, 35); // Water's door is shut while Fire's plate is held
+};
+
+// 3. Air stands in for Water on Water's plate: Water's bay is behind water.
+const airIntoWaterBay = function* (c) {
+  yield* waitFlag(c, 'waterOut');
+  yield* go(c, 35);
+};
+const waterJustOut = function* (c) {
+  yield* go(c, 26);
+  c.flag('waterOut');
+  for (;;) yield 0;
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'no doorman: Fire jumps at the roof plate from Water\'s head', scripts: { fire: towerFire, water: towerWater, earth: idle, air: airStaysDown }, maxTicks: 2400 },
+        { name: 'Fire props his own door open and lets Water in', scripts: { fire: propFire, water: propWater, earth: idle, air: propAir }, maxTicks: 2400 },
+        { name: "Air stands in on Water's plate", scripts: { fire: idle, water: waterJustOut, earth: idle, air: airIntoWaterBay }, maxTicks: 2400 },
+      ],
     },
   ],
   roles: {
