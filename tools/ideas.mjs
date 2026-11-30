@@ -384,3 +384,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'outrun-the-counterweight': { kind: 'spine', note: "A seesaw's only counterweight is a boulder that a slow machine delivers onto it (a hoist that climbs, runs over the pan and has its load scraped off by a lintel), and only Earth can load the machine. The stone (3) lifts any two light players or Earth alone, never all three, so it must be spent twice and hauled back between, and the light pair has to ride first. The last ride is always Earth's, and the loader can be the passenger only by calling the machine and beating the stone to the far pan: the delivery time is the head start, and a partner who presses the button for Earth is left below needing a ride only Earth can load." },
 });
+
+// Coined while building Leapfrog (2026-11-30).
+Object.assign(IDEAS, {
+  'throw-off-a-jumping-partner': { kind: 'spine', note: "A rider carried up by a partner's own jump, and jumping off near the top of it, goes far higher than any standing boost (measured, Fire and Water: alone 2.69 tiles, off a partner standing still 3.63, off a partner who jumped 6-26 ticks earlier 5 tiles or more, best 6.31 at about 16 ticks). So a ledge four or five tiles up is a place only a pair jumping together reaches: five tiles is a timed throw, four a forgiving one. The thrower always stays on the ground, so every throw leaves somebody below who needs a machine, an open door or a throw back from the one who went up; and a shelf whose surface is one element's own liquid decides who may be thrown there and who has to be the base." },
+});
