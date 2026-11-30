@@ -1,0 +1,333 @@
+{
+  "id": "pass_the_torch",
+  "name": "Pass the Torch",
+  "order": 367,
+  "description": "Four wells, two hatches each way down: every lever is the key to one hatch and the lock on another.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4800,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#L#.########.########.###########.######",
+    "###.########.########.###########.######",
+    "###...######...######...#########...####",
+    "###...######...######...#########...####",
+    "###V#.######M#.######W#.#########L#.####",
+    "#####.########.########.###########.####",
+    "#####...######...######...#########...##",
+    "#####...######...######...#########...##",
+    "#####V########M########W###########L####",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      35,
+      8
+    ],
+    "air": [
+      36,
+      8
+    ],
+    "earth": [
+      37,
+      8
+    ],
+    "water": [
+      38,
+      8
+    ]
+  },
+  "entities": [
+    {
+      "id": "fire_upper_key",
+      "type": "door",
+      "x": 33,
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "fire_upper_lock",
+      "type": "door",
+      "x": 33,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "fire_lower_key",
+      "type": "door",
+      "x": 35,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "fire_lower_lock",
+      "type": "door",
+      "x": 35,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "water_upper_key",
+      "type": "door",
+      "x": 21,
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "water_upper_lock",
+      "type": "door",
+      "x": 21,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "water_lower_key",
+      "type": "door",
+      "x": 23,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "water_lower_lock",
+      "type": "door",
+      "x": 23,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "earth_upper_key",
+      "type": "door",
+      "x": 12,
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "earth_upper_lock",
+      "type": "door",
+      "x": 12,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "earth_lower_key",
+      "type": "door",
+      "x": 14,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "earth_lower_lock",
+      "type": "door",
+      "x": 14,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "air_upper_key",
+      "type": "door",
+      "x": 3,
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "air_upper_lock",
+      "type": "door",
+      "x": 3,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "air_lower_key",
+      "type": "door",
+      "x": 5,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "air_lower_lock",
+      "type": "door",
+      "x": 5,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "pad",
+      "type": "plate",
+      "x": 1,
+      "y": 8,
+      "targets": [
+        "air_upper_key",
+        "earth_upper_lock"
+      ]
+    },
+    {
+      "id": "fire_upper_lever",
+      "type": "lever",
+      "x": 34,
+      "y": 12,
+      "targets": [
+        "earth_lower_key",
+        "fire_lower_lock"
+      ]
+    },
+    {
+      "id": "fire_lower_lever",
+      "type": "lever",
+      "x": 37,
+      "y": 16,
+      "targets": [
+        "air_lower_key",
+        "water_lower_lock"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 35,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 36,
+      "y": 15
+    },
+    {
+      "id": "water_upper_lever",
+      "type": "lever",
+      "x": 22,
+      "y": 12,
+      "targets": [
+        "fire_upper_key",
+        "air_upper_lock"
+      ]
+    },
+    {
+      "id": "water_lower_lever",
+      "type": "lever",
+      "x": 25,
+      "y": 16,
+      "targets": [
+        "air_lower_key",
+        "water_lower_lock"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 23,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 24,
+      "y": 15
+    },
+    {
+      "id": "earth_upper_lever",
+      "type": "lever",
+      "x": 13,
+      "y": 12,
+      "targets": [
+        "water_upper_key",
+        "fire_upper_lock"
+      ]
+    },
+    {
+      "id": "earth_lower_lever",
+      "type": "lever",
+      "x": 16,
+      "y": 16,
+      "targets": [
+        "fire_lower_key",
+        "earth_lower_lock",
+        "air_lower_lock"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 14,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 15,
+      "y": 15
+    },
+    {
+      "id": "air_upper_lever",
+      "type": "lever",
+      "x": 4,
+      "y": 12,
+      "targets": [
+        "earth_upper_key",
+        "water_upper_lock"
+      ]
+    },
+    {
+      "id": "air_lower_lever",
+      "type": "lever",
+      "x": 7,
+      "y": 16,
+      "targets": [
+        "water_lower_key"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 5,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 6,
+      "y": 15
+    }
+  ]
+}
