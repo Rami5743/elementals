@@ -1,7 +1,7 @@
 // Leapfrog: nobody can jump onto any of the shelves, and nobody can jump onto them from a partner
 // who is standing still. Ride a partner's jump and jump off near the top of it: that throw is the
 // only way up.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, leap, until, interact, wait } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, leap, until, interact, wait, drop } from '../../kit.mjs';
 
 const ROW = (r) => r * TILE;
 const other = (c) => (c.me.element === 'fire' ? 'water' : 'fire');
@@ -38,15 +38,27 @@ const standingAt = (c, who, x) => c.player(who).grounded === 1 && Math.abs(c.pla
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  // Hall A: Water is the base, Fire is thrown onto the lava shelf (4 up: a forgiving throw).
-  yield* until(c, () => standingAt(c, 'water', 5), 0, 600, 'Water at the throwing spot');
-  yield* mount(c, 5);
-  yield* ride(c, 'throwFire', 14, IN_LEFT, 16);
-  yield* go(c, 1); // the gem
-  yield* go(c, 2);
-  yield* interact(c); // the lever opens the door into Hall B
+  // Fire starts up on the lava, at the Hall B end of the tunnel. Nothing up here helps yet: back
+  // through the tunnel, off the end of the shelf, down into Hall A to be Water's base.
+  yield* go(c, 4);
+  c.flag('fireBase');
+  // Hall A, first: Fire is the base, Water is thrown onto her rock perch for her gem. It has to
+  // come first: once Fire is up on the lava again he leaves Hall A for good.
+  yield* base(c, 'throwWaterA');
+  yield* go(c, 6);
+  c.flag('fireAside');
+  // Then Water is the base, Fire is thrown onto the lava shelf (4 up: a forgiving throw).
+  yield* until(c, () => standingAt(c, 'water', 4), 0, 600, 'Water at the throwing spot');
+  yield* mount(c, 4);
+  yield* ride(c, 'throwFire', 14, IN_RIGHT, 18);
+  yield* go(c, 9); // the gem
+  yield* go(c, 7);
+  yield* interact(c); // lever off: Water's door opens (and the lift is disarmed)
   c.flag('lever');
-  yield* until(c, () => c.ent('door').s.open >= 90, 0, 300, 'the door');
+  yield* until(c, () => c.player('water').x > 13.5 * TILE, 0, 1200, 'Water through her door');
+  yield* interact(c); // lever on again: her door shuts behind her, the lift is armed
+  // Fire's own way east: the lava tunnel, then down off the ledge into Hall B.
+  yield* go(c, 14);
   yield* go(c, 22);
   c.flag('fireAtB');
   // Hall B: Fire is the base, Water is thrown onto the water shelf (5 up: the hard throw).
@@ -69,9 +81,16 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* go(c, 5);
+  yield* go(c, 8.5); // under the lava shelf, out of the way of Fire coming down
+  yield* until(c, () => c.has('fireBase') && standingAt(c, 'fire', 4), 0, 900, 'Fire at the throwing spot');
+  yield* go(c, 5.5);
+  yield* mount(c, 4);
+  yield* ride(c, 'throwWaterA', 14, IN_LEFT, 21);
+  yield* go(c, 1); // her first gem
+  yield* until(c, () => c.has('fireAside'), 0, 600, 'Fire out of the way');
+  yield* go(c, 4);
   yield* base(c, 'throwFire');
-  yield* until(c, () => c.has('lever') && c.ent('door').s.open >= 90, 0, 1500, 'the door');
+  yield* until(c, () => c.has('lever') && c.ent('door').s.open >= 60, 0, 1500, 'the door');
   yield* go(c, 18);
   yield* until(c, () => c.has('fireAtB'), 0, 900, 'Fire at the throwing spot');
   yield* go(c, 20.5);
@@ -95,7 +114,11 @@ const water = function* (c) {
   yield* go(c, 32);
   yield* base(c, 'throwLast');
   yield* until(c, () => c.player('fire').y < ROW(8), 0, 600, 'Fire on the perch');
-  yield* go(c, 30);
+  // Home is under the floor: down through the trapdoor and along the passage.
+  yield* go(c, 33);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= ROW(20), 0, 300, 'the bottom of the chute');
+  yield* go(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
