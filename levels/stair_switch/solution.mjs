@@ -123,13 +123,107 @@ const air = function* (c) {
   yield* go(c, 6);
 };
 
+// ---- Shortcuts that must fail ----
+
+// The obvious plan: keep the party together. Everybody follows through each door as it opens and
+// nobody stays behind. Upstairs, door 4 is shut, and both of its levers are downstairs.
+const togetherFire = function* (c) {
+  yield* intoNook(c, 6, -1);
+  yield* pull(c);
+  c.flag('f0');
+  yield* outOfNook(c, 6);
+  yield* until(c, () => c.has('w1') && c.player('air').x > 13 * TILE, 0, 1200, 'Water to pull, Air in room 1');
+  yield* intoNook(c, 16, -1);
+  yield* pull(c);
+  c.flag('f1');
+  yield* outOfNook(c, 16);
+  yield* go(c, 30);
+  yield* until(c, () => c.has('a1'), 0, 1200, 'Air to pull');
+  yield* until(c, () => upstairs(c.player('air')) || c.player('air').x > 33 * TILE, 0, 1200, 'Air ahead');
+  yield* climbLadder(c);
+  yield* until(c, () => open(c, 2), 0, 600, 'door 2');
+  yield* go(c, 13);
+  yield* until(c, () => open(c, 4), 0, 3000, 'door 4');
+  yield* go(c, 2);
+};
+const togetherWater = function* (c) {
+  yield* until(c, () => c.has('f0') && open(c, 0), 0, 600, 'door 0');
+  yield* intoNook(c, 18, 1);
+  yield* pull(c);
+  c.flag('w1');
+  yield* outOfNook(c, 18);
+  yield* until(c, () => c.has('f1') && open(c, 1), 0, 1200, 'door 1');
+  yield* go(c, 28);
+  yield* until(c, () => upstairs(c.player('fire')), 0, 1800, 'Fire up the ladder');
+  yield* climbLadder(c);
+  yield* until(c, () => open(c, 2), 0, 600, 'door 2');
+  yield* go(c, 16);
+  yield* until(c, () => open(c, 4), 0, 3000, 'door 4');
+  yield* go(c, 4);
+};
+const togetherAir = function* (c) {
+  yield* until(c, () => c.has('f0') && open(c, 0), 0, 600, 'door 0');
+  yield* go(c, 21);
+  yield* until(c, () => c.has('f1') && open(c, 1), 0, 1200, 'door 1');
+  yield* intoNook(c, 27, 1);
+  yield* until(c, () => c.player('fire').x > 25 * TILE && c.player('water').x > 25 * TILE, 0, 1800, 'everybody in room 2');
+  yield* pull(c);
+  c.flag('a1');
+  yield* outOfNook(c, 27);
+  yield* climbLadder(c);
+  yield* until(c, () => open(c, 2) && open(c, 3), 0, 600, 'doors 2 and 3');
+  yield* go(c, 18);
+  yield* until(c, () => open(c, 4), 0, 3000, 'door 4');
+  yield* go(c, 6);
+};
+
+// A body as a doorstop: Air stands in door 2 while Water's second pull shuts it, so that Water can
+// come up and walk through without Air's two pulls in room 4. The door rests on Air's head, but
+// Air fills the gap: when Air steps out, the door drops before Water can step in.
+const stopAir = function* (c) {
+  yield* until(c, () => c.has('w1') && open(c, 0), 0, 1200, 'door 0');
+  yield* go(c, 20);
+  yield* until(c, () => c.has('f1') && open(c, 1), 0, 1200, 'door 1');
+  yield* intoNook(c, 27, 1);
+  yield* until(c, () => c.has('f2'), 0, 1200, 'Fire to shut door 1');
+  yield* wait(c, 20);
+  yield* pull(c);
+  c.flag('a1');
+  yield* outOfNook(c, 27);
+  yield* climbLadder(c);
+  yield* until(c, () => c.has('fire-in-4'), 0, 1200, 'Fire in room 4');
+  yield* go(c, 31); // standing in the doorway
+  c.flag('air-in-4');
+  yield* until(c, () => c.player('water').x > 33 * TILE && upstairs(c.player('water')), 0, 3000, 'Water on the landing');
+  yield* go(c, 28); // step out of the doorway, into room 3, and let Water follow
+  yield* go(c, 26);
+  yield* until(c, () => open(c, 3), 0, 1200, 'door 3');
+};
+const stopWater = function* (c) {
+  yield* until(c, () => c.has('f0') && open(c, 0), 0, 600, 'door 0');
+  yield* intoNook(c, 18, 1);
+  yield* pull(c);
+  c.flag('w1');
+  yield* until(c, () => c.has('fire-in-4') && c.has('air-in-4'), 0, 3000, 'Fire and Air upstairs');
+  yield* pull(c);
+  c.flag('w2');
+  yield* outOfNook(c, 18);
+  yield* until(c, () => open(c, 1), 0, 600, 'door 1');
+  yield* climbLadder(c);
+  yield* go(c, 29); // through door 2 behind Air, if it is still up
+  yield* go(c, 4);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'air'],
       scripts: { fire, water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'the party stays together through every door', scripts: { fire: togetherFire, water: togetherWater, air: togetherAir } },
+        { name: 'Air holds door 2 up with its body for Water', scripts: { fire, water: stopWater, air: stopAir } },
+      ],
     },
   ],
   roles: {

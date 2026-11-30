@@ -419,3 +419,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'ferry-runs-only-while-you-hop': { kind: 'spine', note: "A loop ferry wired inverted to a plate hung at rider height along its whole path, so it halts the instant anybody stands on it and runs only while every rider is in the air. Nobody can ride it by standing: it is crossed by hopping, steering each jump back over the moving deck (in the air you keep only your own speed), and a missed landing drops you into a trench whose belt washes you back to the start. Standing still on it is therefore a switch with a price: plates on the deck's two ends at the far dock make the parked ferry a two-body key, but while anybody stands on it the ferry cannot fetch anyone else, so the key can only be turned once the whole party has crossed, and whoever holds it is the last one home." },
 });
+
+// Coined while building Stair Switch (2026-11-30).
+Object.assign(IDEAS, {
+  'every-lever-flips-two-doors': { kind: 'spine', note: "A doorway built as a two-way stair switch (an ordinary door beside an inverted door that needs both inputs, both wired to the same two levers) is open exactly while one of its two levers is thrown, so either lever flips it from wherever that lever stands. Give every lever two such doorways and levers and doors close into one ring, and the ring keeps a parity: every pull flips two doors, so the number of open doors is always even, and an odd ring can never be open all at once. No lever opens a door by itself; the door ahead is always paid for by flipping another somewhere else, so the party cannot cross together: somebody has to shut a door behind the others, or on themselves, so that a partner's lever, pulled again from far away, opens two at once." },
+});

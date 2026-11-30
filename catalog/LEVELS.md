@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 216 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 217 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (72)
@@ -457,7 +457,7 @@ Totals: 79 campaign levels, 216 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (74)
+## 3 players — this repo (75)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -752,6 +752,10 @@ Totals: 79 campaign levels, 216 in this repo, of which 11 now ship in the campai
   - idea: a ferry that halts the instant anybody stands on it. It is wired inverted to a plate hung at rider height along its whole path, so it runs only while every rider is in the air: you cross it by hopping. And because standing still on it is a switch, the parked ferry is also a key, one that strands everyone not yet aboard.
   - ideas: ferry-runs-only-while-you-hop, quorum, twist-order
   - features: ent:belt ent:door ent:elevator ent:plate opt:belt:blocks-all opt:elevator:loop opt:heavy-plate opt:invert:elevator opt:required:2 tile:one-way
+- **Stair Switch** `stair_switch` (3p: fire+water+air) core=`every-pull-flips-two-doors-so-never-all-five-open` challenge=mind par=6000
+  - idea: doors wired as two-way stair switches, closed into a ring. Every doorway is open exactly while one of its two levers is thrown, so either lever flips it, and every lever is wired to two doorways. Each pull therefore flips two doors, and the number of open doors is always even: the five doors can never all be open at once, and no lever ever opens a door without changing another one somewhere else.
+  - ideas: every-lever-flips-two-doors, twist-stranding, twist-undo
+  - features: ent:door ent:lever opt:invert:door opt:required:2 tile:lava tile:mist tile:one-way tile:water
 
 ## 3 players — campaign (30)
 
