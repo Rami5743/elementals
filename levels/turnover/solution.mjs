@@ -1,7 +1,7 @@
 // Turnover: Earth + Air. Air reaches the clock only from Earth's head; Earth crosses the pit only on
 // Air's head. The stone goes over first (only Earth can load it), Air flies home on the wind, and
 // Earth crosses last, inside one run-down of the clock.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, interact, until, wait, waitFlag } from '../../kit.mjs';
 
 const on = (c, id) => c.ent(id).s.on === 1;
 const stoneX = (c) => c.ent('stone').s.x / TILE;
@@ -42,10 +42,10 @@ function* airToBank(c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 15 * TILE, 0, 60, 'down onto the bank');
 }
 
-/** Air: hop in the slot under the hatch until whatever is on the hatch is on Air's head. */
+/** Air: press the button in the slot under the hatch; whatever is on the hatch lands on Air's head. */
 function* airLoads(c, loaded) {
   yield* go(c, 10);
-  yield* until(c, () => on(c, 'chute'), IN_JUMP, 20, 'the chute turbine');
+  yield* interact(c); // the button under the hatch
   yield* until(c, loaded, 0, 120, 'the load on my head');
 }
 
@@ -63,6 +63,21 @@ const earth = function* (c) {
   c.flag('pushed');
   // 2. be the ladder for the first crossing
   yield* earthToLadder(c, 'ladder');
+  // while Air carries the stone over and flies home, fetch the gem down Earth's ladder of rungs
+  yield* waitFlag(c, 'spun');
+  yield* until(c, () => c.player('air').x / TILE > 4, 0, 200, 'air gone east');
+  yield* go(c, 2.5);
+  for (const rung of [14, 16]) {
+    yield* wait(c, 3);
+    yield* until(c, () => c.me.grounded === 0, IN_DOWN, 10, 'dropping through');
+    yield* until(c, () => c.me.grounded === 1 && c.bottom === rung * TILE, 0, 60, `down to the rung at ${rung}`);
+  }
+  for (const rung of [14, 12]) {
+    yield* until(c, () => c.me.grounded === 0, IN_JUMP, 20, 'takeoff');
+    yield* until(c, () => c.me.grounded === 1 && c.bottom === rung * TILE, IN_JUMP, 90, `up to ${rung}`);
+    yield* wait(c, 2);
+  }
+  yield* earthToLadder(c, 'ladder2');
   // 3. ladder again once Air is home, then run onto the hatch before the clock runs out
   yield* waitFlag(c, 'spun2');
   yield* go(c, 10);
@@ -189,9 +204,8 @@ const airTakesTheStoneEarly = function* (c) {
   const stone = c.ent('stone');
   for (let i = 0; i < 5; i++) {
     yield* go(c, 10);
-    yield* until(c, () => stone.s.y + 30 === c.me.y || c.me.grounded === 0, IN_JUMP, 30, 'hop');
-    yield* until(c, () => c.me.grounded === 1, 0, 90, 'land');
-    yield* wait(c, 20);
+    yield* interact(c);
+    yield* wait(c, 70);
   }
   yield* until(c, () => stone.s.y + 30 === c.me.y, 0, 1, 'the stone on my head with the clock stopped');
 };

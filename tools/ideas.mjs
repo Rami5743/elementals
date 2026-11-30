@@ -309,3 +309,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'loader-and-load-take-turns': { kind: 'spine', note: "The one weight that has to end at the top (a boulder only Earth can push) and the one player who can move it are, together, heavier than anything that can be put in the other cage, and each is the only counterweight heavy enough to lift the other. So they take turns on the rope: the loader rides up to the load, rides down with it, steps off to send it up alone, and rides up the other side against it. Stepping off a cage is what makes it rise." },
 });
+
+// Coined while building Turnover (2026-11-30).
+Object.assign(IDEAS, {
+  'ladder-then-passenger': { kind: 'spine', note: "The clock that opens the only way across hangs where Air reaches it only from Earth's head, and the gap it opens is one Earth crosses only on Air's head, so inside a single run-down the stack has to turn over: Air climbs Earth to start it, then Earth climbs Air to beat it. Neither can be both the ladder and the passenger, so the run is one coordinated move, and every crossing has to begin with both of them back under the clock. Anything else that has to cross on Air's head (a stone only Earth can load) has to go while Earth is still there to be the ladder, so the cargo goes first and the ladder last." },
+});

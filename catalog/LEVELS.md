@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 194 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 195 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (64)
+## 2 players — this repo (65)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -283,6 +283,10 @@ Totals: 79 campaign levels, 194 in this repo, of which 11 now ship in the campai
   - idea: a brake on a rope, for two players. A door is laid across the counterweight pan's own row; platforms pass through doors but whatever rides on them cannot, so with the brake shut anything loaded on that pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across, board the other pan, and have somebody upstairs let go. And before that, the heavy player has to spend itself, not the stone, as the counterweight that puts the releaser upstairs.
   - ideas: brake-lets-the-loader-ride, machine-strands-operator, twist-order
   - features: ent:boulder ent:door ent:elevator ent:lever ent:pulley ent:turbine opt:elevator:loop opt:rolling-boulder opt:seesaw-range opt:turbine-timed opt:wide-door tile:slope
+- **Turnover** `turnover` (2p: earth+air) core=`stand-on-earth-to-start-the-clock-carry-earth-to-beat-it` challenge=motor par=4500
+  - idea: the stack has to turn over against the clock. Air reaches the clock turbine only from Earth's head, and the gate the clock opens is across a pit Earth crosses only on Air's head, so every crossing starts with Air on top and has to end with Earth on top before the clock runs down.
+  - ideas: ladder-then-passenger, turbine-self-timer, twist-order, glide-passenger
+  - features: ent:boulder ent:button ent:door ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:heavy-plate opt:required:2 opt:turbine-timed tile:mist tile:mud tile:one-way
 
 ## 2 players — campaign (34)
 
