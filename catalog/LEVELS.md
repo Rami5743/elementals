@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 199 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 200 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (66)
@@ -829,7 +829,7 @@ Totals: 79 campaign levels, 199 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (65)
+## 4 players — this repo (66)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1084,6 +1084,10 @@ Totals: 79 campaign levels, 199 in this repo, of which 11 now ship in the campai
   - idea: `flying-stack-dealt-from-the-top`. Air glides exactly the same whatever stands on its head, even all three partners stacked, so the party flies as one tower. In flight anybody can jump off, but they take everyone above them along. The stack is a deck dealt from the top: the first to get off must be the last to climb on.
   - ideas: flying-stack-dealt-from-the-top, glide-passenger, machine-strands-operator, twist-undo
   - features: ent:door ent:elevator ent:freezepad ent:ice ent:lever ent:plate ent:pool opt:elevator:loop opt:elevator:powered opt:heavy-plate opt:invert:elevator opt:pool-timed tile:one-way tile:water
+- **Homecoming** `homecoming` (4p: fire+water+earth+air) core=`every-doorstep-is-a-switch` challenge=mind par=6000
+  - idea: every exit stands on a plate that fills its bay, so being home is a switch. The doors into the four bays are wired to each other's home plates, and getting all four of you home at once means nearly everyone has to leave home first.
+  - ideas: home-plate-circuit, twist-undo
+  - features: ent:door ent:fan ent:plate opt:fan:lifts-air opt:heavy-plate opt:invert:door opt:required:2 tile:lava tile:mist tile:mud tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

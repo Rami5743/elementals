@@ -37,6 +37,7 @@ together. `twist-undo`×38, `twist-order`×13, `machine-strands-operator`×11, `
 - `flying-stack-dealt-from-the-top` — Air glides exactly the same whatever stands on its head (measured: alone, with Earth, with three partners stacked), so the whole party can make one flight as a tower. In flight any rider can jump off, but takes everyone above them along, so the stack comes apart like a deck dealt from the top: the first to get off has to be the last to climb on. Perches the stack passes under (one-way ledges) are reached only by jumping up through them from the tower, so who stands how high on the launch decides who can be put down where; and Earth, who cannot climb onto a three-high stack from the floor, can only be on top by climbing last from a step.
 - `counterweight-leaves-only-by-the-wind` — The counterweight platform of a pulley lies at the foot of a gale in a sealed pit, so the light players who are the counterweight can be put on it only by dropping in from above and taken off it only by the wind, while Earth, whom no wind lifts, rides the other platform. The rope goes on counting a flier until it lands somewhere else, so the counterweight leaves the scale only once it has been blown out of the pit and has landed: that is the one way to send Earth back down. And because equal sides stay where they are, the counterweight first has to ride the OTHER platform, two light bodies against the cargo left in the pit, to fetch Earth's lift down before Earth can board it at all.
 - `ice-holds-fire-once` — Ice counts Fire's touch per block, 20 ticks in all, ever, and never forgets it, so a run of one-tile ice blocks over sludge is a floor that bears Fire exactly once: a full-speed crossing costs 17 ticks of every block, a second crossing melts the first block under him, and he can never stop on it (three ticks later he is in the sludge). Everyone else walks it, waits on it and crosses it as often as they like. So a door at the far end of a run has to open while Fire is already on the ice: wired to a timed button on the far side that runs out before a full run is over, it makes him set off before his partner presses it, and the partner must press on his word. And because a run takes Fire only once, the way out and the way home are two different runs; taking the easy one out (its door behind you) spends the only one that leads back.
+- `home-plate-circuit` — Every exit stands on a plate that covers the whole bay behind its door (the door sits in the owner's own moat, and the plate runs a tile past it), and only the owner can enter the bay, so being home IS a switch, and propping your own door is being home too. The doors into the bays are wired to each other's home plates. The win needs all four plates held at once, but the way there does not: a door can be open only while some home is empty, or only while two others are full, so players who start at home have to come out first, and players who got in have to come out again to let someone else in. The one input that is not a home is a plate under the roof that only Air, hovering in a draught, can hold: the doorman for a door that opens for nothing else, in or out.
 
 ## Pairings not yet seen at this count
 
@@ -44,7 +45,6 @@ Candidates only, and a rolled sample — inventing something the vocabulary cann
 target. 
 - belt-cargo + lock-per-element
 - crate-worn-as-a-hat + lock-per-element
-- belt-cargo + cargo-seals-its-own-lift
 - brake-makes-transit-contact-stable + lock-per-element
 - float-moves-only-for-its-wader + twist-sacrifice
 - invert-door + loader-and-load-take-turns
@@ -54,6 +54,7 @@ target.
 - ferryman-is-a-key + shared-switch-two-gates
 - brake-sets-the-throw + low-roof-no-jump
 - lintel-unloads-the-glider + shared-switch-two-gates
+- hoist-unloads-comparator + lock-per-element
 
 ## This repo's 2-player levels
 
