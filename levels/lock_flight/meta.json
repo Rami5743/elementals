@@ -1,0 +1,10 @@
+{
+  "order": 267,
+  "challenge": "mind",
+  "core": "one-more-held-plate-shuts-the-gate",
+  "ideas": [
+    "exact-count-gate",
+    "twist-order",
+    "twist-undo"
+  ]
+}

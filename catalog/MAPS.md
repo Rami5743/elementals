@@ -7581,6 +7581,67 @@ Entities:
   !  cpEast       checkpoint at (22,16)
 ```
 
+## Lock Flight (`lock_flight`) — 3p, core `one-more-held-plate-shuts-the-gate`
+
+```
+Lock Flight (lock_flight) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  #.........#...#...#...#.......#........#
+10  #.........#...#...#...#.......#........#
+11  #.........#...#...#...#.......#........#
+12  #.........#...#...#...#.......#........#
+13  #.........#...#...#...#.......#........#
+14  #.........D...D...D...D.......D........#
+15  #.........D.*.D...D...D.......D........#
+16  #####.....D...D.*.D...D.......DXXX.#####
+17  #p*..@p@@.D...D...D...D.......DXXX.p..p#
+18  #WWW######S###S###S###S##===##S#####WWW#
+19  #########################.p.############
+20  #########################LLL############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (8,17)  water (5,17)  earth (7,17)
+Entities:
+  p  p_foot_heavy plate      at (6,17)  -> g1_low, g1_high, g2_low, g2_high, g3_low, g3_high, g4_low, g4_high, g5_low, g5_high  weight heavy
+  p  p_foot_pool  plate      at (1,17)  -> g1_low, g1_high, g2_low, g2_high, g3_low, g3_high, g4_low, g4_high, g5_low, g5_high
+  p  p_keeper     plate      at (26,19)  -> g1_low, g1_high, g2_low, g2_high, g3_low, g3_high, g4_low, g4_high, g5_low, g5_high
+  p  p_top_heavy  plate      at (35,17)  -> g1_low, g1_high, g2_low, g2_high, g3_low, g3_high, g4_low, g4_high, g5_low, g5_high  weight heavy
+  p  p_top_pool   plate      at (38,17)  -> g1_low, g1_high, g2_low, g2_high, g3_low, g3_high, g4_low, g4_high, g5_low, g5_high
+  D  g1_low       door       at (10,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool (needs 2)
+  D  g1_high      door       at (10,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool (needs 3)  invert
+  D  g2_low       door       at (14,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool
+  D  g2_high      door       at (14,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool (needs 2)  invert
+  D  g3_low       door       at (18,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool (needs 2)
+  D  g3_high      door       at (18,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool (needs 3)  invert
+  D  g4_low       door       at (22,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool
+  D  g4_high      door       at (22,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool (needs 2)  invert
+  D  g5_low       door       at (30,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool (needs 2)
+  D  g5_high      door       at (30,14)  1x4  <- p_foot_heavy, p_foot_pool, p_keeper, p_top_heavy, p_top_pool (needs 3)  invert
+  "  sign_15      sign       at (11,11)  "two"
+  "  sign_16      sign       at (15,11)  "one"
+  "  sign_17      sign       at (19,11)  "two"
+  "  sign_18      sign       at (23,11)  "one"
+  "  sign_19      sign       at (31,11)  "two"
+  "  sign_20      sign       at (2,11)  "not one more"
+  *  gem_water    gem        at (2,17)  water
+  *  gem_fire     gem        at (12,15)  fire
+  *  gem_earth    gem        at (16,16)  earth
+  X  exit_24      exit       at (31,16)  fire
+  X  exit_25      exit       at (32,16)  earth
+  X  exit_26      exit       at (33,16)  water
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

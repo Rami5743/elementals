@@ -14,7 +14,7 @@
   "hints": [
     "Each gate counts the plates being held and opens only on its own number: not one fewer, and not one more.",
     "Whoever goes up first leaves the other two holding the two plates at the foot.",
-    "The middle gate wants one plate: somebody has to step OFF.",
+    "The gates marked one want one plate: somebody has to step OFF to open them.",
     "The first one up is not the first one home. Somebody has to keep the lock."
   ],
   "tiles": [

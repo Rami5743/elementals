@@ -1,6 +1,6 @@
 // Lock Flight: five gates, each two doors in one doorway on the same five plates. One opens at
 // k held plates, the other is inverted at k + 1, so the gate is open for exactly k: 2, 1, 2, 1, 2.
-import { IN_DOWN, TILE, go, jump, until, wait } from '../../kit.mjs';
+import { IN_DOWN, IN_RIGHT, TILE, go, jump, until, wait } from '../../kit.mjs';
 
 const GATE = { 1: 10, 2: 14, 3: 18, 4: 22, 5: 30 };
 const FULL = 4 * TILE;
@@ -102,13 +102,80 @@ const earth = function* (c) {
   c.flag('earth-home');
 };
 
+// ---- Shortcuts that must fail ----
+
+/** The first one up goes all the way home: Water walks Fire up the whole flight. */
+const fireStraightUp = function* (c) {
+  yield* climb(c, 1, 13); c.flag('fire-in-1');
+  yield* climb(c, 2, 17); c.flag('fire-in-2');
+  yield* climb(c, 3, 21); c.flag('fire-in-3');
+  yield* climb(c, 4, 29); c.flag('fire-in-4');
+  yield* climb(c, 5, 31); c.flag('fire-up');
+};
+const waterWalksFireHomeThenClimbs = function* (c) {
+  yield* go(c, 1);
+  c.flag('water-on');
+  for (const [n, x] of [[1, 3], [2, 1], [3, 3], [4, 1]]) {
+    yield* flagged(c, `fire-in-${n}`);
+    yield* go(c, x);
+  }
+  yield* flagged(c, 'fire-up');
+  yield* go(c, 4);                                  // off: only Earth holds anything now, 1
+  yield* climb(c, 1, 13);                           // gate 1 wants 2: Fire can hold neither top plate
+  yield* climb(c, 2, 17);
+  yield* climb(c, 3, 21);
+  yield* climb(c, 4, 29);
+  yield* climb(c, 5, 33);
+};
+const earthHoldsTheFoot = function* (c) {
+  yield* flagged(c, 'water-on');
+  yield* go(c, 6);
+};
+
+/** Earth goes up first, with Fire standing on the heavy plate in its place. */
+const fireOnTheHeavyPlate = function* (c) {
+  yield* until(c, () => c.player('earth').x > 8.5 * TILE, 0, 600, 'Earth to pass');
+  yield* go(c, 6);
+};
+const waterOnItsPlate = function* (c) {
+  yield* go(c, 1);
+};
+const earthFirst = function* (c) {
+  yield* go(c, 9);
+  yield* climb(c, 1, 13);
+  yield* climb(c, 2, 17);
+  yield* climb(c, 3, 21);
+  yield* climb(c, 4, 29);
+  yield* climb(c, 5, 32);
+};
+
+/** Fire leans into the doorway of gate 1 so that the door comes down on it and stays open. */
+const fireIsTheDoorstop = function* (c) {
+  yield* until(c, () => gateOpen(c, 1), 0, 1200, 'gate 1 to open');
+  yield* until(c, () => c.me.x + 22 >= 10 * TILE + 6, IN_RIGHT, 600, 'the doorway');
+  c.flag('stop');
+  yield* wait(c, 600);
+};
+const waterSlipsThrough = function* (c) {
+  yield* go(c, 1);
+  c.flag('water-on');
+  yield* flagged(c, 'stop');
+  yield* go(c, 8);                                  // off: 1, gate 1 shuts unless Fire holds it
+  yield* climb(c, 1, 13);
+  yield* climb(c, 2, 17);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'the first one up goes straight home', scripts: { fire: fireStraightUp, water: waterWalksFireHomeThenClimbs, earth: earthHoldsTheFoot }, maxTicks: 6000 },
+        { name: 'Earth goes first while Fire stands on the heavy plate', scripts: { fire: fireOnTheHeavyPlate, water: waterOnItsPlate, earth: earthFirst }, maxTicks: 3000 },
+        { name: 'Fire holds gate 1 open with its body', scripts: { fire: fireIsTheDoorstop, water: waterSlipsThrough, earth: earthHoldsTheFoot }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {
