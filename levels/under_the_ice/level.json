@@ -1,0 +1,191 @@
+{
+  "id": "under_the_ice",
+  "name": "Under the Ice",
+  "order": 368,
+  "description": "The lake freezes only from a pit under it, and whoever freezes it cannot climb out.",
+  "hints": [
+    "Only Water can walk on water. Where does her crawlway lead?",
+    "The ice lasts only while Water is in the pit. Cross while she holds it, then go and get her.",
+    "Fire's torch opens the trapdoor into the cellar.",
+    "The cell opens from the cellar under the far bank. What there is heavy enough?",
+    "The lift lands where the scale is. Step off before Air calls it."
+  ],
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5400,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#####.......###############............#",
+    "#####..................................#",
+    "#......................................#",
+    "#.WWW#######WWWWWWWWWWWWWWW#......######",
+    "#.##########################......######",
+    "#.##########################......######",
+    "#.########################.............#",
+    "#.########################.............#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      10,
+      11
+    ],
+    "fire": [
+      8,
+      11
+    ],
+    "earth": [
+      7,
+      11
+    ],
+    "air": [
+      6,
+      11
+    ]
+  },
+  "entities": [
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 12,
+      "y": 12,
+      "w": 15,
+      "duration": 120
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 4,
+      "y": 19,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "cell_door",
+      "type": "door",
+      "x": 25,
+      "y": 17,
+      "h": 3
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 31,
+      "y": 19,
+      "weight": "heavy",
+      "targets": [
+        "cell_door"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 28,
+      "y": 12
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 34,
+      "y": 11,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 29,
+      "y": 12,
+      "w": 5,
+      "path": [
+        [
+          29,
+          12
+        ],
+        [
+          29,
+          19
+        ]
+      ],
+      "speed": 1.5
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 38,
+      "y": 15,
+      "duration": 300,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 20,
+      "y": 11
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 33,
+      "y": 11
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 30,
+      "y": 19
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 38,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 38,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 36,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 37,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 35,
+      "y": 10
+    }
+  ]
+}
