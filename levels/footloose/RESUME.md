@@ -1,3 +1,3 @@
 # RESUME (footloose)
 
-Work in progress. Core: a loop ferry that halts while anyone stands on it (inverted plate at rider height along its path), so it only travels while its riders are in the air. Next: probe the hop-ride, build layout, scripts.
+Check passes (35.8 s, 3 shortcuts fail). Remaining: meta.json, ideas.mjs key ferry-runs-only-while-you-hop, NOTES.md, novelty, build+catalog, final commit (delete this file).
