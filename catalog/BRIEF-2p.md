@@ -44,6 +44,7 @@ together. `twist-undo`×41, `twist-order`×13, `machine-strands-operator`×12, `
 - `slow-door-outlives-its-signal` — Every door moves 4 px a tick, so a fourteen-tile portcullis takes nearly two seconds to go right up or come right down, while a three-tile shutter takes under half a second. Hang both in one doorway on one key, one of them inverted, and the doorway looks impassable: while the key is held one door is shut, while it is free the other is. It opens only in the second and a half after the key CHANGES, while the slow door is still on its way, and only if the key stayed put long enough beforehand for the slow door to go all the way (let go too soon and the window is short or never comes). With the shutter inverted the way opens after a key is let go; with the portcullis inverted, after a key is pressed; so one key can work two gates in opposite phase. Whoever turns a key is always too far away to use the window it makes, so every crossing strands somebody, and the far-side key that fetches them can be any number of gates ahead. The doorway sits over a pit, so nobody can stand under a door and prop it.
 - `outrun-the-counterweight` — A seesaw's only counterweight is a boulder that a slow machine delivers onto it (a hoist that climbs, runs over the pan and has its load scraped off by a lintel), and only Earth can load the machine. The stone (3) lifts any two light players or Earth alone, never all three, so it must be spent twice and hauled back between, and the light pair has to ride first. The last ride is always Earth's, and the loader can be the passenger only by calling the machine and beating the stone to the far pan: the delivery time is the head start, and a partner who presses the button for Earth is left below needing a ride only Earth can load.
 - `lid-roofs-its-pier` — A wide door laid flush over a pit is a lid: a bridge to everyone walking over it and a roof to anyone in the pit under it. Wired inverted to a plate on the pit's floor, it is shut exactly while somebody stands down there, so the only person who can ever build the bridge is the one person who cannot use it, and the pier is sealed in for as long as the bridge stands. The pit is four deep with its only step on the near side, so the pier can climb out once the lid lifts, but only back where it started: every crossing leaves the pier behind. A lever that shuts lids from elsewhere fetches the piers, but only those who have already climbed out, since the throw that bridges a pit also roofs whoever is still in it; and a heavy plate under two lids makes Earth the only pier for both, so Earth has to be stranded, fetched and sent down again.
+- `weighbridge-weighs-only-the-feet` — A floor that gives way under anything heavy (a wide door wired to a heavy plate lying on it, over a chute) weighs only the bodies whose feet are on it, because a plate reads what overlaps it and a rider is a body higher: Earth on a partner's head is weightless to it, Earth on its own feet drops straight through, and a boulder, which nobody can carry, can never cross at all. So the heavy player crosses only as a passenger and needs a carrier every time; the stone's only way past is DOWN, the bridge being the only door to the cellar beneath it; and the trap that keeps Earth out is also Earth's only way home, walked onto on purpose. A rope behind it weighs the opposite way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.
 
 ## Pairings not yet seen at this count
 
@@ -51,6 +52,7 @@ Candidates only, and a rolled sample — inventing something the vocabulary cann
 target. 
 - freeze-bridge + tower-presses-a-column
 - hop-beats-belt + plank-sums-plate-maxes
+- hold-switch + weighbridge-weighs-only-the-feet
 - seam-is-two-keys + twist-undo
 - cargo-seals-its-own-lift + hop-beats-belt
 - hop-beats-belt + seam-is-two-keys
@@ -60,7 +62,6 @@ target.
 - ferryman-is-a-key + glide-dismount
 - invert-door + tower-presses-a-column
 - ferryman-is-a-key + hop-beats-belt
-- hold-switch + ice-while-the-way-off-is-shut
 
 ## This repo's 2-player levels
 

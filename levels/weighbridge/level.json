@@ -1,0 +1,257 @@
+{
+  "id": "weighbridge",
+  "name": "Weighbridge",
+  "order": 366,
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "description": "The bridge gives way under anything heavy. Earth has to be carried; the stone has to fall.",
+  "parTicks": 4800,
+  "hints": [
+    "The bridge only feels a body standing on it with its own feet. A rider is not on it.",
+    "Nobody can get behind the stone from the hall. What is under the bridge, and where else does the cellar lead?",
+    "On the rope everybody counts, riders too: Air 1/2, Fire and Water 1, Earth 2, the stone 3."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.....#.....#######....................#",
+    "#.....#.....#######....................#",
+    "#.==..#................................#",
+    "#......................................#",
+    "#=...####=####...######...==.###########",
+    "#.#######.####...######.....############",
+    "#=#######=####...##.###....#############",
+    "#.#######.####...##.###...##############",
+    "#=.......=.......##.###..###############",
+    "#................##.####################",
+    "##############......####################",
+    "##############......####################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      2,
+      7
+    ],
+    "water": [
+      3,
+      7
+    ],
+    "fire": [
+      8,
+      9
+    ],
+    "earth": [
+      10,
+      9
+    ]
+  },
+  "entities": [
+    {
+      "type": "boulder",
+      "id": "stone",
+      "x": 5,
+      "y": 9
+    },
+    {
+      "type": "belt",
+      "id": "feeder",
+      "x": 2,
+      "y": 10,
+      "w": 3,
+      "speed": 3
+    },
+    {
+      "type": "door",
+      "id": "cage",
+      "x": 6,
+      "y": 9,
+      "h": 1,
+      "latch": true
+    },
+    {
+      "type": "plate",
+      "id": "key",
+      "x": 20,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "cage"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "scale",
+      "x": 14,
+      "y": 9,
+      "w": 3,
+      "weight": "heavy",
+      "targets": [
+        "bridge"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "bridge",
+      "x": 14,
+      "y": 10,
+      "w": 3,
+      "h": 1
+    },
+    {
+      "type": "belt",
+      "id": "belt",
+      "x": 14,
+      "y": 17,
+      "w": 5,
+      "speed": 1.5,
+      "mode": "reverse"
+    },
+    {
+      "type": "lever",
+      "id": "points",
+      "x": 18,
+      "y": 16,
+      "on": true,
+      "targets": [
+        "belt"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "pit10",
+      "x": 23,
+      "y": 10,
+      "w": 2,
+      "targets": [
+        "belt"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "pit11",
+      "x": 23,
+      "y": 11,
+      "w": 2,
+      "targets": [
+        "belt"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "pit12",
+      "x": 23,
+      "y": 12,
+      "w": 2,
+      "targets": [
+        "belt"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "pit13",
+      "x": 23,
+      "y": 13,
+      "w": 2,
+      "targets": [
+        "belt"
+      ]
+    },
+    {
+      "type": "pulley",
+      "id": "rope",
+      "x": 23,
+      "y": 10,
+      "w": 2,
+      "to": [
+        19,
+        17,
+        1
+      ],
+      "range": 4,
+      "weights": [
+        0,
+        1
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "pocket",
+      "x": 19,
+      "y": 12,
+      "weight": "heavy",
+      "targets": [
+        "vault"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "vault",
+      "x": 30,
+      "y": 6,
+      "h": 4,
+      "latch": true
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 12,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 18,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 12,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 36,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 34,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
+      "y": 8
+    }
+  ]
+}

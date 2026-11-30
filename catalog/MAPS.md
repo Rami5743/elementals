@@ -12408,3 +12408,60 @@ Entities:
   X  exit_18      exit       at (37,13)  earth
   X  exit_19      exit       at (38,13)  water
 ```
+
+## Weighbridge (`weighbridge`) — 4p, core `the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls`
+
+```
+Weighbridge (weighbridge) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  #.*...#.....#######...........D........#
+ 7  #.@@..#.....#######...........D........#
+ 8  #.==..#.......................D.X.X.X.X#
+ 9  #....OD.@.@.*.ppp.*.p.........D.X.X.X.X#
+10  #=>>>####=####DDD######uu.==.###########
+11  #.#######.####...######pp...############
+12  #=#######=####...##p###pp..#############
+13  #.#######.####...##.###pp.##############
+14  #=.......=.......##.###..###############
+15  #...........*....##.####################
+16  ##############....l.####################
+17  ##############>>>>>u####################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (2,7)  water (3,7)  fire (8,9)  earth (10,9)
+Entities:
+  O  stone        boulder    at (5,9)
+  >  feeder       belt       at (2,10)  3x1  speed 3
+  D  cage         door       at (6,9)  <- key  latch
+  p  key          plate      at (20,9)  -> cage  weight heavy
+  p  scale        plate      at (14,9)  3x1  -> bridge  weight heavy
+  D  bridge       door       at (14,10)  3x1  <- scale
+  >  belt         belt       at (14,17)  5x1  <- points, pit10, pit11, pit12, pit13  mode reverse  speed 1.5
+  l  points       lever      at (18,16)  -> belt  on
+  p  pit10        plate      at (23,10)  2x1  -> belt
+  p  pit11        plate      at (23,11)  2x1  -> belt
+  p  pit12        plate      at (23,12)  2x1  -> belt
+  p  pit13        plate      at (23,13)  2x1  -> belt
+  u  rope         pulley     at (23,10)  2x1  range 4  second platform at (19,17)  platforms weigh 0 and 1
+  p  pocket       plate      at (19,12)  -> vault  weight heavy
+  D  vault        door       at (30,6)  1x4  <- pocket  latch
+  *  gem_15       gem        at (2,6)  air
+  *  gem_16       gem        at (12,15)  earth
+  *  gem_17       gem        at (18,9)  fire
+  *  gem_18       gem        at (12,9)  water
+  X  exit_19      exit       at (32,8)  air
+  X  exit_20      exit       at (36,8)  water
+  X  exit_21      exit       at (34,8)  fire
+  X  exit_22      exit       at (38,8)  earth
+```

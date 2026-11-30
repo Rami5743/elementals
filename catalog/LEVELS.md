@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 211 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 212 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (71)
@@ -865,7 +865,7 @@ Totals: 79 campaign levels, 211 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (68)
+## 4 players — this repo (69)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1132,6 +1132,10 @@ Totals: 79 campaign levels, 211 in this repo, of which 11 now ship in the campai
   - idea: a gate that opens only while one of its doors is still on its way. Every gate here is a fourteen-tile portcullis and a three-tile shutter in the same doorway, on the same key, one of them inverted. Whichever way the key is set, one of the two is shut, so the doorway looks impassable. But a door moves 4 px a tick: the shutter changes in under half a second, the portcullis takes nearly two. For about a second and a half after a key changes, both are up, and that is the only way through. Whoever turns a key is always too far away to use the window it makes.
   - ideas: slow-door-outlives-its-signal, timed-window, machine-strands-operator
   - features: ent:door ent:elevator ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:door tile:lava tile:mud tile:one-way tile:water
+- **Weighbridge** `weighbridge` (4p: fire+water+earth+air) core=`the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls` challenge=mind par=4800
+  - idea: a floor that weighs only the feet on it. The bridge between the two halls is a trapdoor over a chute, and it opens under anything heavy that stands on it, but a heavy plate reads what overlaps it and a rider is a body higher up. So Earth on a partner's head crosses as if it weighed nothing, Earth on its own feet drops straight through, and the boulder, which nobody can carry, can never cross at all: its only way past is *down*. Behind the bridge stands a rope that weighs the other way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.
+  - ideas: weighbridge-weighs-only-the-feet, twist-backwards, twist-order
+  - features: ent:belt ent:boulder ent:door ent:lever ent:plate ent:pulley opt:belt:blocks-earth opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:latch opt:seesaw-range opt:wide-door tile:one-way
 
 ## 4 players — campaign (23)
 
