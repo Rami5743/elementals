@@ -18,9 +18,21 @@ function* climbToStore(c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
+  // melt the ice that walls the boulder in on the landing
+  yield* go(c, 16.2);
+  yield* until(c, () => ent(c, 'ice').gone === 1, IN_RIGHT, 400, 'the ice to melt');
+  // onto the landing and up to the lower ledge, out of the boulder's way
+  yield* go(c, 17);
+  yield* jump(c, 1, { steerUntil: 18 });
+  yield* go(c, 18);
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom <= 9 * TILE + 1, 0, 120, 'landing on the lower ledge');
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom <= 7 * TILE + 1, 0, 120, 'landing on the upper ledge');
+  yield* go(c, 18.4);
+  c.flag('fireOnLedge');
   yield* waitFlag(c, 'rockIn');
   yield* waitFlag(c, 'earthUp');
-  yield* climbToStore(c);
   // into the store, past Earth on the crate key
   yield* waitFlag(c, 'onKey');
   yield* go(c, 12);
@@ -57,9 +69,21 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
+  // once the ice is gone: up onto the landing, over the boulder, and push it off the step
+  yield* waitFlag(c, 'fireOnLedge');
+  yield* go(c, 17);
+  yield* jump(c, 1, { steerUntil: 18 });
+  yield* go(c, 19);
+  yield* jump(c, 0); // up through the lower ledge, along it and down behind the boulder
+  yield* until(c, () => c.me.grounded === 1 && c.bottom <= 9 * TILE + 1, 0, 120, 'landing on the lower ledge');
+  yield* go(c, 19.2);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 11 * TILE - 1, 0, 60, 'dropping behind the boulder');
+  yield* until(c, () => ent(c, 'rock').y / TILE > 10.3, IN_LEFT, 300, 'pushing the boulder off the step');
+  yield* until(c, () => ent(c, 'rock').vx === 0 && ent(c, 'rock').y / TILE > 12.9, 0, 300, 'the boulder to roll down');
   // the boulder into the well: it is the key that opens the store
-  yield* until(c, () => c.tx <= 12.4, IN_LEFT, 300, 'pushing the boulder into the well');
-  yield* until(c, () => ent(c, 'rock').y / TILE > 14.5, 0, 120, 'the boulder to drop');
+  yield* go(c, 16);
+  yield* until(c, () => ent(c, 'rock').y / TILE > 14.5, IN_LEFT, 400, 'pushing the boulder into the well');
   c.flag('rockIn');
   yield* climbToStore(c);
   c.flag('earthUp');
