@@ -8657,6 +8657,38 @@
   ]
  },
  {
+  "id": "stair_switch",
+  "name": "Stair Switch",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "every-pull-flips-two-doors-so-never-all-five-open",
+  "ideas": [
+   "every-lever-flips-two-doors",
+   "twist-stranding",
+   "twist-undo"
+  ],
+  "order": 273,
+  "line": "doors wired as two-way stair switches, closed into a ring. Every doorway is open exactly while one of its two levers is thrown, so either lever flips it, and every lever is wired to two doorways. Each pull therefore flips two doors, and the number of open doors is always even: the five doors can never all be open at once, and no lever ever opens a door without changing another one somewhere else.",
+  "tokens": [
+   "ent:door",
+   "ent:lever",
+   "opt:invert:door",
+   "opt:required:2",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "stand_ins",
   "name": "Stand-Ins",
   "source": "mine",

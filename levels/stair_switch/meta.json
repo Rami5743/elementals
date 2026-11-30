@@ -1,0 +1,10 @@
+{
+  "order": 273,
+  "challenge": "mind",
+  "core": "every-pull-flips-two-doors-so-never-all-five-open",
+  "ideas": [
+    "every-lever-flips-two-doors",
+    "twist-stranding",
+    "twist-undo"
+  ]
+}

@@ -430,3 +430,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'well-reads-the-stack-by-storey': { kind: 'spine', note: "A one-wide well hangs a heavy plate at each storey (plates sense in mid-air), so whatever is dropped in presses the key at the height its place in the stack puts it: the first thing in is the bottom key, the last the top, and the order of dropping is the combination. A crate under a boulder and a boulder under a crate press different locks with the same two objects. Here the bottom key opens the store that holds the crate, so the boulder has to go in first, and the top key opens the way home, so the boulder has to end up last: the stack must be turned over, which means bringing the bottom one up and out from under the rest (a lift in the well's floor, and a lintel beside it that scrapes the crate off the boulder as Earth pushes it out)." },
 });
+
+// Coined while building Stair Switch (2026-11-30).
+Object.assign(IDEAS, {
+  'every-lever-flips-two-doors': { kind: 'spine', note: "A doorway built as a two-way stair switch (an ordinary door beside an inverted door that needs both inputs, both wired to the same two levers) is open exactly while one of its two levers is thrown, so either lever flips it from wherever that lever stands. Give every lever two such doorways and levers and doors close into one ring, and the ring keeps a parity: every pull flips two doors, so the number of open doors is always even, and an odd ring can never be open all at once. No lever opens a door by itself; the door ahead is always paid for by flipping another somewhere else, so the party cannot cross together: somebody has to shut a door behind the others, or on themselves, so that a partner's lever, pulled again from far away, opens two at once." },
+});

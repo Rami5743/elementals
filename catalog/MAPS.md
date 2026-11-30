@@ -8258,6 +8258,61 @@ Entities:
   X  exit_12      exit       at (36,12)  earth
 ```
 
+## Stair Switch (`stair_switch`) — 3p, core `every-pull-flips-two-doors-so-never-all-five-open`
+
+```
+Stair Switch (stair_switch) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  #........DD.........DD.........DD......#
+ 8  #.X.X.X..DD.........DD.........DD......#
+ 9  #.X.X.X..DD.........DD.........DD......#
+10  ###############=####################===#
+11  ###############..*l#################...#
+12  ################VVV#################===#
+13  ####################################...#
+14  ####################################===#
+15  #..........DD..........DD..............#
+16  #......@@@.DD..........DD...........===#
+17  #..........DD..........DD..............#
+18  ######=#########=#=########=############
+19  ###l*..######l...#..*l#####...l#########
+20  ###LLL#######LLL###WWW######VVV#########
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (7,16)  water (8,16)  air (9,16)
+Entities:
+  D  p0a          door       at (11,15)  1x3  <- fire_lever_room0, fire_lever_room1
+  D  p0b          door       at (12,15)  1x3  <- fire_lever_room0, fire_lever_room1 (needs 2)  invert
+  D  p1a          door       at (23,15)  1x3  <- fire_lever_room1, air_lever_room2
+  D  p1b          door       at (24,15)  1x3  <- fire_lever_room1, air_lever_room2 (needs 2)  invert
+  D  p2a          door       at (31,7)  1x3  <- water_lever_room1, air_lever_room4
+  D  p2b          door       at (32,7)  1x3  <- water_lever_room1, air_lever_room4 (needs 2)  invert
+  D  p3a          door       at (20,7)  1x3  <- air_lever_room2, air_lever_room4
+  D  p3b          door       at (21,7)  1x3  <- air_lever_room2, air_lever_room4 (needs 2)  invert
+  D  p4a          door       at (9,7)  1x3  <- fire_lever_room0, water_lever_room1
+  D  p4b          door       at (10,7)  1x3  <- fire_lever_room0, water_lever_room1 (needs 2)  invert
+  l  fire_lever_room0 lever      at (3,19)  -> p0a, p0b, p4a, p4b
+  l  fire_lever_room1 lever      at (13,19)  -> p0a, p0b, p1a, p1b
+  l  water_lever_room1 lever      at (21,19)  -> p2a, p2b, p4a, p4b
+  l  air_lever_room2 lever      at (30,19)  -> p1a, p1b, p3a, p3b
+  l  air_lever_room4 lever      at (18,11)  -> p2a, p2b, p3a, p3b
+  *  gem_15       gem        at (4,19)  fire
+  *  gem_16       gem        at (20,19)  water
+  *  gem_17       gem        at (17,11)  air
+  X  exit_18      exit       at (2,8)  fire
+  X  exit_19      exit       at (4,8)  water
+  X  exit_20      exit       at (6,8)  air
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

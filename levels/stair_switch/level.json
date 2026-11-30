@@ -1,0 +1,245 @@
+{
+  "id": "stair_switch",
+  "name": "Stair Switch",
+  "order": 273,
+  "description": "Five doors, five levers, and every lever flips two doors.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "###############=####################===#",
+    "###############....#################...#",
+    "################VVV#################===#",
+    "####################################...#",
+    "####################################===#",
+    "#......................................#",
+    "#...................................===#",
+    "#......................................#",
+    "######=#########=#=########=############",
+    "###....######....#....#####....#########",
+    "###LLL#######LLL###WWW######VVV#########",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      7,
+      16
+    ],
+    "water": [
+      8,
+      16
+    ],
+    "air": [
+      9,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "type": "door",
+      "id": "p0a",
+      "x": 11,
+      "y": 15,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "door",
+      "id": "p0b",
+      "x": 12,
+      "y": 15,
+      "w": 1,
+      "h": 3,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "type": "door",
+      "id": "p1a",
+      "x": 23,
+      "y": 15,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "door",
+      "id": "p1b",
+      "x": 24,
+      "y": 15,
+      "w": 1,
+      "h": 3,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "type": "door",
+      "id": "p2a",
+      "x": 31,
+      "y": 7,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "door",
+      "id": "p2b",
+      "x": 32,
+      "y": 7,
+      "w": 1,
+      "h": 3,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "type": "door",
+      "id": "p3a",
+      "x": 20,
+      "y": 7,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "door",
+      "id": "p3b",
+      "x": 21,
+      "y": 7,
+      "w": 1,
+      "h": 3,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "type": "door",
+      "id": "p4a",
+      "x": 9,
+      "y": 7,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "door",
+      "id": "p4b",
+      "x": 10,
+      "y": 7,
+      "w": 1,
+      "h": 3,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "type": "lever",
+      "id": "fire_lever_room0",
+      "x": 3,
+      "y": 19,
+      "targets": [
+        "p0a",
+        "p0b",
+        "p4a",
+        "p4b"
+      ]
+    },
+    {
+      "type": "lever",
+      "id": "fire_lever_room1",
+      "x": 13,
+      "y": 19,
+      "targets": [
+        "p0a",
+        "p0b",
+        "p1a",
+        "p1b"
+      ]
+    },
+    {
+      "type": "lever",
+      "id": "water_lever_room1",
+      "x": 21,
+      "y": 19,
+      "targets": [
+        "p2a",
+        "p2b",
+        "p4a",
+        "p4b"
+      ]
+    },
+    {
+      "type": "lever",
+      "id": "air_lever_room2",
+      "x": 30,
+      "y": 19,
+      "targets": [
+        "p1a",
+        "p1b",
+        "p3a",
+        "p3b"
+      ]
+    },
+    {
+      "type": "lever",
+      "id": "air_lever_room4",
+      "x": 18,
+      "y": 11,
+      "targets": [
+        "p2a",
+        "p2b",
+        "p3a",
+        "p3b"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 4,
+      "y": 19
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 20,
+      "y": 19
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 17,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 2,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 6,
+      "y": 8
+    }
+  ],
+  "hints": [
+    "Every lever flips two doors, so there is no lever for one door alone: to open the door in front of you, something else has to give.",
+    "Count the open doors after each pull. However you pull, the count is always even: five can never all be open at once.",
+    "Somebody has to stay behind and shut a door on themselves. The lever that lets them out is far away."
+  ]
+}
