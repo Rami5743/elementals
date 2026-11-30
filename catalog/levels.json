@@ -6939,6 +6939,38 @@
   ]
  },
  {
+  "id": "pass_the_torch",
+  "name": "Pass the Torch",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "every-lever-is-one-wells-key-and-anothers-lock",
+  "ideas": [
+   "key-over-lock-hatches",
+   "twist-undo",
+   "twist-order"
+  ],
+  "order": 367,
+  "line": "a way down that is open only while one switch is on and another is off. Each well under the hall is a one-way shaft with two one-tile hatches stacked in it: the upper hatch opens on its key, the lower one is inverted and shuts on its lock. Every lever in the level is the key to one hatch and the lock on another, so whoever has just been let down is the only one who can let the next one down, and the help they give becomes, one step later, the lock on somebody else.",
+  "tokens": [
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "opt:invert:door",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:water"
+  ]
+ },
+ {
   "id": "passing_permit",
   "name": "Passing Permit",
   "source": "mine",

@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 212 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 213 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (71)
@@ -865,7 +865,7 @@ Totals: 79 campaign levels, 212 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (69)
+## 4 players — this repo (70)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1136,6 +1136,10 @@ Totals: 79 campaign levels, 212 in this repo, of which 11 now ship in the campai
   - idea: a floor that weighs only the feet on it. The bridge between the two halls is a trapdoor over a chute, and it opens under anything heavy that stands on it, but a heavy plate reads what overlaps it and a rider is a body higher up. So Earth on a partner's head crosses as if it weighed nothing, Earth on its own feet drops straight through, and the boulder, which nobody can carry, can never cross at all: its only way past is *down*. Behind the bridge stands a rope that weighs the other way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.
   - ideas: weighbridge-weighs-only-the-feet, twist-backwards, twist-order
   - features: ent:belt ent:boulder ent:door ent:lever ent:plate ent:pulley opt:belt:blocks-earth opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:latch opt:seesaw-range opt:wide-door tile:one-way
+- **Pass the Torch** `pass_the_torch` (4p: fire+water+earth+air) core=`every-lever-is-one-wells-key-and-anothers-lock` challenge=mind par=4800
+  - idea: a way down that is open only while one switch is on and another is off. Each well under the hall is a one-way shaft with two one-tile hatches stacked in it: the upper hatch opens on its key, the lower one is inverted and shuts on its lock. Every lever in the level is the key to one hatch and the lock on another, so whoever has just been let down is the only one who can let the next one down, and the help they give becomes, one step later, the lock on somebody else.
+  - ideas: key-over-lock-hatches, twist-undo, twist-order
+  - features: ent:door ent:lever ent:plate opt:invert:door tile:lava tile:mist tile:mud tile:water
 
 ## 4 players — campaign (23)
 

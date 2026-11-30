@@ -12465,3 +12465,70 @@ Entities:
   X  exit_21      exit       at (34,8)  fire
   X  exit_22      exit       at (38,8)  earth
 ```
+
+## Pass the Torch (`pass_the_torch`) — 4p, core `every-lever-is-one-wells-key-and-anothers-lock`
+
+```
+Pass the Torch (pass_the_torch) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  #......................................#
+ 7  #......................................#
+ 8  #p.................................@@@@#
+ 9  #L#D########D########D###########D######
+10  ###D########D########D###########D######
+11  ###...######...######...#########...####
+12  ###.l.######.l.######.l.#########.l.####
+13  ###V#D######M#D######W#D#########L#D####
+14  #####D########D########D###########D####
+15  #####.X.######.X.######.X.#########.X.##
+16  #####*Xl######*Xl######*Xl#########*Xl##
+17  #####V########M########W###########L####
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (35,8)  air (36,8)  earth (37,8)  water (38,8)
+Entities:
+  D  fire_upper_key door       at (33,9)  <- water_upper_lever
+  D  fire_upper_lock door       at (33,10)  <- earth_upper_lever  invert
+  D  fire_lower_key door       at (35,13)  <- earth_lower_lever
+  D  fire_lower_lock door       at (35,14)  <- fire_upper_lever  invert
+  D  water_upper_key door       at (21,9)  <- earth_upper_lever
+  D  water_upper_lock door       at (21,10)  <- air_upper_lever  invert
+  D  water_lower_key door       at (23,13)  <- air_lower_lever
+  D  water_lower_lock door       at (23,14)  <- fire_lower_lever, water_lower_lever  invert
+  D  earth_upper_key door       at (12,9)  <- air_upper_lever
+  D  earth_upper_lock door       at (12,10)  <- pad  invert
+  D  earth_lower_key door       at (14,13)  <- fire_upper_lever
+  D  earth_lower_lock door       at (14,14)  <- earth_lower_lever  invert
+  D  air_upper_key door       at (3,9)  <- pad
+  D  air_upper_lock door       at (3,10)  <- water_upper_lever  invert
+  D  air_lower_key door       at (5,13)  <- fire_lower_lever, water_lower_lever
+  D  air_lower_lock door       at (5,14)  <- earth_lower_lever  invert
+  p  pad          plate      at (1,8)  -> air_upper_key, earth_upper_lock
+  l  fire_upper_lever lever      at (34,12)  -> earth_lower_key, fire_lower_lock
+  l  fire_lower_lever lever      at (37,16)  -> air_lower_key, water_lower_lock
+  *  gem_19       gem        at (35,16)  fire
+  X  exit_20      exit       at (36,15)  fire
+  l  water_upper_lever lever      at (22,12)  -> fire_upper_key, air_upper_lock
+  l  water_lower_lever lever      at (25,16)  -> air_lower_key, water_lower_lock
+  *  gem_23       gem        at (23,16)  water
+  X  exit_24      exit       at (24,15)  water
+  l  earth_upper_lever lever      at (13,12)  -> water_upper_key, fire_upper_lock
+  l  earth_lower_lever lever      at (16,16)  -> fire_lower_key, earth_lower_lock, air_lower_lock
+  *  gem_27       gem        at (14,16)  earth
+  X  exit_28      exit       at (15,15)  earth
+  l  air_upper_lever lever      at (4,12)  -> earth_upper_key, water_upper_lock
+  l  air_lower_lever lever      at (7,16)  -> water_lower_key
+  *  gem_31       gem        at (5,16)  air
+  X  exit_32      exit       at (6,15)  air
+```

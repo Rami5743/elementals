@@ -111,13 +111,53 @@ const water = function* (c) {
   yield* go(c, x + 3);
 };
 
+// ---- Shortcuts that must fail ----
+// 1. Nobody takes their help back: Air and Earth leave their upper levers on. Water's lock
+//    (Air's upper lever) stays shut under Water's key, so Water never gets down.
+const fireStepsOff = function* (c) {
+  yield* go(c, 1); c.flag('pad');
+  yield* ready(c, 'airIn');
+  yield* go(c, 2); c.flag('padOff');
+};
+const airKeepsLever = function* (c) {
+  yield* ready(c, 'pad');
+  yield* down(c, COL.air, 13); c.flag('airIn');
+  yield* go(c, COL.air + 1); yield* interact(c); c.flag('airUon');
+};
+const earthKeepsLever = function* (c) {
+  yield* ready(c, 'airUon', 'padOff');
+  yield* down(c, COL.earth, 13); c.flag('earthIn');
+  yield* go(c, COL.earth + 1); yield* interact(c); c.flag('earthUon');
+};
+const waterTriesDown = function* (c) {
+  yield* ready(c, 'earthUon');
+  yield* down(c, COL.water, 13);
+};
+// 2. Fire stays on the pad to "keep helping": the pad is Earth's lock.
+const fireStaysOnPad = function* (c) { yield* go(c, 1); c.flag('pad'); c.flag('padOff'); };
+const earthTriesDown = function* (c) {
+  yield* ready(c, 'airUon');
+  yield* down(c, COL.earth, 13);
+};
+// 3. Earth jumps into Air's well while it is open, to throw Air's lever for it: the mist kills Earth.
+const airWaits = function* (c) { yield* ready(c, 'pad'); };
+const earthTakesAirsWell = function* (c) {
+  yield* go(c, COL.air + 3); yield* ready(c, 'pad');
+  yield* down(c, COL.air, 13);
+  yield* go(c, COL.air + 1); yield* interact(c);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'nobody takes a lever back', scripts: { fire: fireStepsOff, air: airKeepsLever, earth: earthKeepsLever, water: waterTriesDown }, maxTicks: 3000 },
+        { name: 'Fire never leaves the pad', scripts: { fire: fireStaysOnPad, air: airKeepsLever, earth: earthTriesDown, water: waterTriesDown }, maxTicks: 3000 },
+        { name: 'Earth drops into Air\'s open well', scripts: { fire: fireStaysOnPad, air: airWaits, earth: earthTakesAirsWell, water: waterTriesDown }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {
