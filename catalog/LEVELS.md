@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 206 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 207 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (69)
+## 2 players — this repo (70)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -303,6 +303,10 @@ Totals: 79 campaign levels, 206 in this repo, of which 11 now ship in the campai
   - idea: the Chinese rings puzzle (baguenaudier) as a lock. Four levers, and each one can be reached only while the lever before it is ON and every lever before that is OFF. Lever 1 is always in reach, and lever 4 opens the way home, so the only route is the Gray-code sequence **1, 2, 1, 3, 1, 2, 1, 4**: eight throws, and lever 1 alone is thrown four times, twice back off.
   - ideas: chinese-rings-lock, liquid-lane, twist-undo
   - features: ent:door ent:lever opt:invert:door tile:lava tile:one-way tile:water
+- **Escapement** `escapement` (2p: fire+water) core=`a-gate-cannot-cut-the-train-only-the-seam-can` challenge=mind par=6000
+  - idea: a train of stones that no gate can cut. Stones on a belt run nose to tail, and a gate shut on a moving train rests on the stone under it and lets the whole train through. The only knife is the seam between two belts: shut the gate one stone past the seam, run the train into it, then turn the near belt back, and exactly one stone stays behind in the pocket.
+  - ideas: train-cut-only-at-the-seam, no-hands-for-cargo, liquid-lane, twist-undo
+  - features: ent:belt ent:boulder ent:door ent:lever ent:plate opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:invert:door opt:latch opt:required:3 tile:lava tile:water
 
 ## 2 players — campaign (34)
 

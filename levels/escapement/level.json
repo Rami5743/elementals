@@ -1,0 +1,212 @@
+{
+  "id": "escapement",
+  "name": "Escapement",
+  "order": 169,
+  "description": "Three stones on two belts, three bays to fill. A gate cannot cut the train.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "A gate that shuts on a moving train lets the whole train through. It never splits it.",
+    "Stop the train against the shut gate, then turn the west belt round: only the stone already past the seam stays.",
+    "All three stones start in the east bay, and the only way back west is all of them at once.",
+    "Fill the east bay before the pocket: a full pocket is the stone in the way."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#...........###...........###..........#",
+    "#...........###...........###..........#",
+    "#......................................#",
+    "############LLL###########WWW###########",
+    "########################################",
+    "##....................................##",
+    "##....................................##",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      17,
+      16
+    ],
+    "water": [
+      23,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "west_belt",
+      "type": "belt",
+      "x": 2,
+      "y": 20,
+      "w": 18,
+      "speed": -2,
+      "mode": "reverse"
+    },
+    {
+      "id": "east_belt",
+      "type": "belt",
+      "x": 20,
+      "y": 20,
+      "w": 18,
+      "speed": 2,
+      "mode": "reverse"
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 21,
+      "y": 19,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "stone_a",
+      "type": "boulder",
+      "x": 33,
+      "y": 19
+    },
+    {
+      "id": "stone_b",
+      "type": "boulder",
+      "x": 34,
+      "y": 19
+    },
+    {
+      "id": "stone_c",
+      "type": "boulder",
+      "x": 35,
+      "y": 19
+    },
+    {
+      "id": "west_bay",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 2,
+      "y": 19,
+      "targets": [
+        "fire_home",
+        "water_home"
+      ]
+    },
+    {
+      "id": "pocket",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 20,
+      "y": 19,
+      "targets": [
+        "fire_home",
+        "water_home",
+        "airlock"
+      ]
+    },
+    {
+      "id": "east_bay",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 37,
+      "y": 19,
+      "targets": [
+        "fire_home",
+        "water_home"
+      ]
+    },
+    {
+      "id": "fire_home",
+      "type": "door",
+      "x": 5,
+      "y": 14,
+      "h": 3,
+      "required": 3,
+      "latch": true
+    },
+    {
+      "id": "west_lever",
+      "type": "lever",
+      "x": 9,
+      "y": 16,
+      "targets": [
+        "west_belt"
+      ]
+    },
+    {
+      "id": "airlock",
+      "type": "door",
+      "x": 15,
+      "y": 14,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "gate_lever",
+      "type": "lever",
+      "x": 21,
+      "y": 16,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "east_lever",
+      "type": "lever",
+      "x": 31,
+      "y": 16,
+      "targets": [
+        "east_belt"
+      ]
+    },
+    {
+      "id": "water_home",
+      "type": "door",
+      "x": 34,
+      "y": 14,
+      "h": 3,
+      "required": 3,
+      "latch": true
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 2,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 15
+    },
+    {
+      "id": "fire_gem",
+      "type": "gem",
+      "element": "fire",
+      "x": 13,
+      "y": 16
+    },
+    {
+      "id": "water_gem",
+      "type": "gem",
+      "element": "water",
+      "x": 27,
+      "y": 16
+    }
+  ]
+}
