@@ -4,27 +4,42 @@ Branch `claude/levels-4p-b`, order 363, 4 players (Fire, Water, Earth, Air), mot
 
 ## Core (invented): `rope-dips-the-heavy-side`
 
-A pulley whose two pans bottom out ON a liquid tile (measured: a pan that drops `range` tiles onto
-a liquid row stands its riders in that liquid; Fire on a water-bottomed pan dies, on a lava one
-lives). So the heavier side of a rope always sinks into its own well: everybody who rides the
-sinking pan has to own that liquid, or ride on the head of the one who does (the carrier's liquid
-is safe for a rider). And at the bottom the pan can only be boarded or left by the well's owner, or
-by somebody standing on the owner's head. Going up is free of liquids, coming down is not: the
-counterweight that lifts you has to be someone who may go into the other well.
+A pulley whose two pans bottom out ON a liquid tile. Measured (scratchpad `dip/probe.mjs`): a pan
+that drops `range` tiles lands flush on the liquid tile at row `y + range`, and its rider stands
+in that liquid: Fire on a water-bottomed pan dies, on a lava one lives. A rider on the owner's head
+rides into the owner's well safely and can jump off into the chamber beside it.
 
-## Plan
+So the heavier side of a rope always sinks into its own well, and every plank of the walkway is
+the top pan of a rope: you can cross a plank only while its partner (down in another well)
+outweighs you; otherwise it sinks under you into a well that is not yours.
 
-- Two storeys; the ropes are the only way up. Wells at the bottom of each pan: lava, water, mud,
-  mist (one per element), so every descent is a question of who may go into which well.
-- Weights on a rope: Air 1/2, Fire 1, Water 1, Earth 2, crate 1, boulder 3.
-- Abstract search (scratchpad `wellhead/search.mjs`) before tiles: find a start / well layout whose
-  shortest solution is long, forced, and has a counter-intuitive step (someone has to go back down).
-- Every player a gem; aim >= 30 s; no state that cannot be finished (deaths restart, fine).
+## Layout (abstract model, scratchpad `wellhead/line.mjs`)
+
+One-tile-high walkway on top (no jumping, no stacking), one-tile-high corridor at the bottom.
+Four shafts, left to right: mud (rope 0), lava (rope 1), water (rope 0), mist (rope 1).
+Rope 0: mud pan own weight 0, water pan own weight 0.5..1.5 (rests down). Rope 1: lava 0, mist
+0.5 (rests down). At the bottom nobody crosses another's well; at the top a plank that is down is
+a hole.
+
+Best verified variant (BFS, 21-26 abstract steps, 0 dead states):
+- Fire crosses the mud plank, sinks the lava plank into lava and walks into the Earth/Fire chamber.
+- Earth sinks the mud plank into the mud: that raises the water plank as a bridge for Air.
+- Air crosses lava plank (balanced 0.5 v 0.5) and the raised water plank, falls into its mist well.
+- Air standing in the mist well makes the lava plank hold Water (1 v 0.5+0.5).
+- Fire carries Earth up a gale from their chamber to the exit hall (top right); a gale loop
+  from the exit hall back to the start removes every stranding.
+
+## Blocking
+
+Necessity: in the pure rope model Fire/Earth/Air come out necessary but Water (or, in the
+variant where Water starts down in its own well and holds the mud plank for Fire, Air) can
+finish while idle. Next: give the spare player a weight job or use the level's single allowed
+element barrier for them; then tiles.
 
 ## Status
 
-- [x] dip measured (scratchpad `dip/probe.mjs`)
-- [ ] abstract search
+- [x] dip measured
+- [x] abstract search (scratchpad `wellhead/*.mjs`)
 - [ ] level.json
 - [ ] solution.mjs
 - [ ] check passes
