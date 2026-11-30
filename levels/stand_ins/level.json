@@ -1,15 +1,15 @@
 {
   "id": "stand_ins",
   "name": "Stand-Ins",
-  "order": 1000,
-  "description": "A one-wide well reads its keys by height. What goes in first ends up at the bottom.",
+  "order": 172,
+  "description": "A one-wide well reads its keys by storey. What goes in first ends up at the bottom.",
   "supports": [
     [
       "fire",
       "earth"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 4800,
   "tiles": [
     "########################################",
     "########################################",

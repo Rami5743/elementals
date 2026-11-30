@@ -17,7 +17,7 @@ function* climbToStore(c) {
 }
 
 /** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
+function* fireOpening(c) {
   // melt the ice that walls the boulder in on the landing
   yield* go(c, 16.2);
   yield* until(c, () => ent(c, 'ice').gone === 1, IN_RIGHT, 400, 'the ice to melt');
@@ -31,6 +31,10 @@ const fire = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom <= 7 * TILE + 1, 0, 120, 'landing on the upper ledge');
   yield* go(c, 18.4);
   c.flag('fireOnLedge');
+}
+
+// Into the store, fetch the crate and drop it down the hole; then down after it, to the lever.
+function* fireFetch(c) {
   yield* waitFlag(c, 'rockIn');
   yield* waitFlag(c, 'earthUp');
   // into the store, past Earth on the crate key
@@ -52,6 +56,12 @@ const fire = function* (c) {
   yield* jump(c, 1, { steerUntil: 13 });
   yield* go(c, 13.2);
   c.flag('fireDown');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const fire = function* (c) {
+  yield* fireOpening(c);
+  yield* fireFetch(c);
   yield* waitFlag(c, 'earthDown');
   // the stack is the wrong way up: raise the floor of the well
   yield* interact(c);
@@ -68,7 +78,7 @@ const fire = function* (c) {
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+function* earthOpening(c) {
   // once the ice is gone: up onto the landing, over the boulder, and push it off the step
   yield* waitFlag(c, 'fireOnLedge');
   yield* go(c, 17);
@@ -85,6 +95,10 @@ const earth = function* (c) {
   yield* go(c, 16);
   yield* until(c, () => ent(c, 'rock').y / TILE > 14.5, IN_LEFT, 400, 'pushing the boulder into the well');
   c.flag('rockIn');
+}
+
+// Up to the store, hold the crate key while Fire fetches the crate, then down the hole.
+function* earthKey(c) {
   yield* climbToStore(c);
   c.flag('earthUp');
   yield* go(c, 15);
@@ -96,6 +110,12 @@ const earth = function* (c) {
   yield* jump(c, 1, { steerUntil: 12 });
   yield* go(c, 12.3);
   c.flag('earthDown');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* earthOpening(c);
+  yield* earthKey(c);
   yield* waitFlag(c, 'raised');
   // push the boulder out under the lintel: the crate is scraped off onto the lift
   yield* until(c, () => rockX(c) < 7.4, IN_LEFT, 400, 'pushing the stack under the lintel and up the slope');
@@ -116,13 +136,68 @@ const earth = function* (c) {
   yield* go(c, 35);
 };
 
+// ---- Shortcuts that must fail ----
+
+// A. Earth keys the store door by standing in the empty well; Fire goes for the crate alone.
+const fireAloneForCrate = function* (c) {
+  yield* fireOpening(c);
+  yield* until(c, () => ent(c, 'storedoor').open >= 150, 0, 900, 'the store door to open');
+  yield* go(c, 12);
+  // the crate door needs a heavy key on the plate in the store, and Earth is down the well
+  yield* until(c, () => ent(c, 'cratedoor').open >= 150, 0, 3000, 'the crate door to open');
+  yield* jump(c, -1, { steerUntil: 8 });
+  yield* go(c, 8);
+  yield* until(c, () => ent(c, 'crate').y / TILE > 6.4, IN_RIGHT, 300, 'pushing the crate into the hole');
+};
+const earthInTheWell = function* (c) {
+  yield* go(c, 11);
+  yield* wait(c, 5000);
+};
+
+// B. The obvious order: boulder in, crate dropped on top of it, everybody to the exits.
+const fireCrateOnTop = function* (c) {
+  yield* fireOpening(c);
+  yield* fireFetch(c);
+  yield* waitFlag(c, 'earthDown');
+  yield* climbToStore(c);
+  yield* go(c, 33);
+};
+const earthCrateOnTop = function* (c) {
+  yield* earthOpening(c);
+  yield* earthKey(c);
+  yield* until(c, () => c.player('fire').inDoor === 1 || c.player('fire').x / TILE > 20, 0, 1500, 'Fire to start up');
+  yield* climbToStore(c);
+  yield* go(c, 35);
+};
+
+// C. Earth is the top key itself: it stands on the boulder in the well while Fire walks home,
+// then tries to follow.
+const fireWalksHome = function* (c) {
+  yield* fireOpening(c);
+  yield* until(c, () => ent(c, 'exitdoor').open >= 150, 0, 1500, 'the exit door to open');
+  yield* go(c, 33);
+};
+const earthStandsOnTheBoulder = function* (c) {
+  yield* earthOpening(c);
+  yield* until(c, () => c.tx <= 11.6, IN_LEFT, 120, 'stepping into the well');
+  yield* until(c, () => c.player('fire').inDoor === 1, 0, 3000, 'Fire to get home');
+  yield* until(c, () => c.tx >= 11.45, IN_RIGHT, 30, 'centring in the well');
+  yield* jump(c, 1, { steerUntil: 13 });
+  yield* climbToStore(c);
+  yield* go(c, 35);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'earth'],
       scripts: { fire, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth keys the store door from the empty well and Fire fetches the crate alone', scripts: { fire: fireAloneForCrate, earth: earthInTheWell } },
+        { name: 'crate dropped on top of the boulder, then straight to the exits', scripts: { fire: fireCrateOnTop, earth: earthCrateOnTop } },
+        { name: 'Earth stands on the boulder as the top key while Fire goes home, then follows', scripts: { fire: fireWalksHome, earth: earthStandsOnTheBoulder } },
+      ],
     },
   ],
   roles: {

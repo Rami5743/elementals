@@ -8623,6 +8623,42 @@
   ]
  },
  {
+  "id": "stand_ins",
+  "name": "Stand-Ins",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-well-reads-its-keys-by-storey-so-the-stack-must-be-turned-over",
+  "ideas": [
+   "well-reads-the-stack-by-storey",
+   "object-as-permanent-switch",
+   "twist-undo",
+   "twist-order"
+  ],
+  "order": 172,
+  "line": "a well that reads its keys by storey. The well is one tile wide and two storeys deep, and a heavy plate hangs at each storey (plates sense in mid-air). Whatever is dropped in lands on whatever was dropped before it, so each object presses the plate its place in the stack puts it at. The first thing in is the bottom key and the last thing in is the top key: the order of dropping is the combination. The **bottom** key opens the store that holds the crate. The **top** key opens the way home. The boulder is the only heavy object, so it has to go in first to open the store and has to end up on top to open the exit. The stack has to be turned over.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:ice",
+   "ent:lever",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:rolling-boulder",
+   "tile:one-way",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "steelyard",
   "name": "Steelyard",
   "source": "mine",
