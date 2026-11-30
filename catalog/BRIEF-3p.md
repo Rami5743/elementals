@@ -48,6 +48,7 @@ together. `twist-undo`×37, `quorum`×28, `twist-order`×17, `timed-window`×9, 
 - `fence-opens-under-the-escort` — A fence of one-tile doors across one lane, each door wired to a plate in a parallel lane that only the partner can walk (the liquid on each lane's floor decides who walks which), so at every moment the only gap in the fence is the one the partner's position names: the escort carries the hole along and the walker can only ever be where the escort lets them. Wired straight, the hole is under the escort and the pair walk side by side; wired mirror-wise, the first door belongs to the far end of the escort's lane, so the escort must go to the far end first and walk BACK while the walker goes forward, which nobody expects of an escort. Laid on a belt running toward the far end, the escort's lane is a free ride out and a treadmill back: every pause carries the escort off the plate and shuts the door in front of the walker. And with two fenced lanes, each one's doors keyed by the other's plates and travelled in opposite directions, nobody can lead: the pair leapfrog, each standing still as the other's key in turn.
 - `chinese-rings-lock` — The Chinese rings (baguenaudier) built out of levers and gates: lever 1 is always in reach, and lever k stands behind a gate that is open only while lever k-1 is ON and behind inverted gates that are open only while every earlier lever is OFF. The levers then count in a Gray code with one legal path through it, so reaching the last lever takes 2^(n-1) throws in an order nobody reads off the map (1, 2, 1, 3, 1, 2, 1, 4 for four), and lever 1, the one that looks finished after the first throw, is thrown four times, half of them OFF. Split the levers between two players behind their own liquids and the rings alternate hands, and whoever is inside a room when the partner throws the lever that rules its gate is shut in until the partner throws it back, so the order of leaving rooms is part of the puzzle. Every throw can be undone and every upper room has a one-way chute out, so no mistake is fatal; it only costs throws.
 - `outweighed-holds-the-key` — The plates hang over the RAISED positions of a rope's two platforms, a body's height above where anyone stands, so a key is held only by whoever is up there, and whoever is up there is the lighter side: the key-holder is always the one being outweighed, never the weight. On a rope Air pulls with half a body, so Air is the only player a single partner can hold up in a key; Water on the far platform holds Air aloft, while Water over Air just sinks. And because a rope with equal sides stays wherever it is, a tip set by a heavy body is kept by anything equal to what it is holding up: Earth tips the rope so the first crate rides up into a key, the second crate is put down beside him, and he steps off, leaving crate against crate holding the door with nobody aboard. (A seesaw cannot do this: equal pans go back to level.)
+- `slow-door-outlives-its-signal` — Every door moves 4 px a tick, so a fourteen-tile portcullis takes nearly two seconds to go right up or come right down, while a three-tile shutter takes under half a second. Hang both in one doorway on one key, one of them inverted, and the doorway looks impassable: while the key is held one door is shut, while it is free the other is. It opens only in the second and a half after the key CHANGES, while the slow door is still on its way, and only if the key stayed put long enough beforehand for the slow door to go all the way (let go too soon and the window is short or never comes). With the shutter inverted the way opens after a key is let go; with the portcullis inverted, after a key is pressed; so one key can work two gates in opposite phase. Whoever turns a key is always too far away to use the window it makes, so every crossing strands somebody, and the far-side key that fetches them can be any number of gates ahead. The doorway sits over a pit, so nobody can stand under a door and prop it.
 
 ## Pairings not yet seen at this count
 
@@ -55,6 +56,7 @@ Candidates only, and a rolled sample — inventing something the vocabulary cann
 target. 
 - counterweight-you-must-remove + loader-and-load-take-turns
 - ladder-then-passenger + twist-stranding
+- slow-door-outlives-its-signal + twist-self-block
 - direction-qualified-transit-contact + glide-passenger
 - cap-plate-stills-its-own-draught + twist-stranding
 - airlock-with-no-room + timed-window
@@ -64,7 +66,6 @@ target.
 - glide-passenger + twist-setup
 - glide-passenger + grating-memory-with-erase
 - fence-opens-under-the-escort + twist-self-block
-- home-plate-circuit + lift-corner-path
 
 ## This repo's 3-player levels
 

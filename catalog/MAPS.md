@@ -12099,3 +12099,57 @@ Entities:
   X  exit_16      exit       at (34,16)  water
   "  sign_17      sign       at (15,11)  "Heavier side goes down. Equal sides stay put."
 ```
+
+## Portcullis (`portcullis`) — 4p, core `two-speed-doors-pass-only-in-the-changeover`
+
+```
+Portcullis (portcullis) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #########D############D########D########
+ 2  #########D############D########D########
+ 3  #########D############D########D########
+ 4  #########D############D########D########
+ 5  #########D############D########D########
+ 6  #.......#D#..........#D#......#D#......#
+ 7  #.......#D#..........#D#......#D#......#
+ 8  #.......#D#..........#D#......#D#......#
+ 9  #.......#D#..........#D#......#D#......#
+10  #.......#D#..........#D#......#D#......#
+11  #.......#D#..........#D#......#D#T.*...#
+12  #........D............D........D.###...#
+13  #........D............D........D...XXXX#
+14  #.@.@.@@.D............D.p......D...XXXX#
+15  #=####=##.#=#######=##.####=#=#.#=######
+16  #..*p#.##.#...*.p##.##.#p*..#.#.#.######
+17  ##MMM#.##.###LLLL##.##.#WWW##.#.#.######
+18  ######.##.#########.##.######.#.#.######
+19  ######.............................#####
+20  ######E#################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (2,14)  fire (4,14)  air (6,14)  water (7,14)
+Entities:
+  D  portA        door       at (9,1)  1x14  <- keyEarth, keyAir
+  D  shutA        door       at (9,12)  1x3  <- keyEarth, keyAir  invert
+  D  portB        door       at (22,1)  1x14  <- keyFire, keyVault
+  D  shutB        door       at (22,12)  1x3  <- keyFire, keyVault  invert
+  D  portC        door       at (31,1)  1x14  <- keyAir, keyWater  invert
+  D  shutC        door       at (31,12)  1x3  <- keyAir, keyWater
+  p  keyEarth     plate      at (4,16)  -> portA, shutA  weight heavy
+  T  keyAir       turbine    at (33,11)  -> portA, shutA, portC, shutC
+  p  keyFire      plate      at (16,16)  -> portB, shutB
+  p  keyVault     plate      at (24,14)  -> portB, shutB  weight heavy
+  p  keyWater     plate      at (24,16)  -> portC, shutC
+  E  lift         elevator   at (6,20)  mode loop  pause 60  path (6,20)-(6,15)
+  *  gem_12       gem        at (3,16)  earth
+  *  gem_13       gem        at (35,11)  air
+  *  gem_14       gem        at (14,16)  fire
+  *  gem_15       gem        at (25,16)  water
+  X  exit_16      exit       at (35,13)  fire
+  X  exit_17      exit       at (36,13)  air
+  X  exit_18      exit       at (37,13)  earth
+  X  exit_19      exit       at (38,13)  water
+```

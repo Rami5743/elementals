@@ -15,8 +15,9 @@
   "hints": [
     "Holding a key shuts the shutter of the first two gates and raises their portcullis. Letting go does the opposite, and a portcullis is slow.",
     "Stay on the key until the portcullis is right up, then let go: the way is open while it comes down.",
-    "The last gate is the other way round: it opens just after its key is pressed, while its portcullis comes down.",
-    "Whoever holds a key can never use its window. Someone on the far side has to fetch them, and the turbine is the far side of two gates."
+    "The last gate is the other way round: it opens just after a key is pressed, while its portcullis comes down.",
+    "Whoever turns a key can never use its window. Someone on the far side has to fetch them.",
+    "Air's turbine works the first gate and the last gate at once."
   ],
   "tiles": [
     "########################################",
