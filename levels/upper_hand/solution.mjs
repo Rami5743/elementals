@@ -45,7 +45,7 @@ const water = function* (c) {
   yield* push(c, 'crateB', -1, () => c.ent('crateB').s.x < 24 * TILE, 24.4);
   c.flag('crateB');
   yield* until(c, () => c.player('fire').x > 30 * TILE, 0, 900, 'Fire to go ahead');
-  yield* go(c, 32);
+  yield* go(c, 34);
 };
 
 const air = function* (c) {
@@ -65,7 +65,7 @@ const air = function* (c) {
   yield* jump(c, 0);
   yield* until(c, () => c.has('crateB'), 0, 4000, 'crate B');
   yield* bridgeToEastFloor(c);
-  yield* go(c, 34);
+  yield* go(c, 36);
 };
 
 const earth = function* (c) {
@@ -89,12 +89,12 @@ const earth = function* (c) {
   yield* go(c, 22.4);
   yield* jump(c, 1, { steerUntil: 25.6 });
   c.flag('earthOff');
-  yield* go(c, 31);
+  yield* go(c, 33);
 };
 
 const fire = function* (c) {
   yield* until(c, () => c.has('shelf') && c.ent('innerDoor').s.open >= 150, 0, 3000, 'the inner door');
-  yield* go(c, 3.4);
+  yield* go(c, 4.4);
   yield* jump(c, -1, { steerUntil: 1.2 }); // over crate A into the lava (gem)
   yield* until(c, () => c.me.grounded === 1, 0, 60, 'landing in the lava');
   yield* push(c, 'crateA', 1, () => crateAOnLeft(c), 18.7);
@@ -105,7 +105,7 @@ const fire = function* (c) {
   yield* go(c, 25.4);
   yield* go(c, 26.6); // wait on the east step: crate B passes underneath
   yield* until(c, () => c.has('crateB') && c.player('air').x > 30 * TILE, 0, 4000, 'crate B and Air');
-  yield* go(c, 33);
+  yield* go(c, 35);
 };
 
 
@@ -128,7 +128,7 @@ const earthNoCrateB = function* (c) {
   yield* wait(c, 30);
   yield* jump(c, 1, { steerUntil: 25.6 });
   c.flag('crateB'); // nobody fetched it: Earth just leaves
-  yield* go(c, 31);
+  yield* go(c, 33);
 };
 const waterNoCrateB = function* (c) {
   yield* wait(c, 10);
@@ -140,7 +140,33 @@ const waterNoCrateB = function* (c) {
   yield* go(c, 25.4);
   yield* go(c, 26.6);
   yield* until(c, () => c.player('fire').x > 30 * TILE, 0, 2000, 'Fire ahead');
-  yield* go(c, 32);
+  yield* go(c, 34);
+};
+const airNoCrateB = function* (c) {
+  yield* until(c, () => c.has('waterOn') && c.ent('beam').s.d > 30, 0, 600, 'the right platform to rise');
+  yield* go(c, 25.5);
+  yield* jump(c, -1, { hold: 6, steerUntil: 24.2 });
+  c.flag('airOn');
+  yield* until(c, () => c.has('flipped') && c.has('waterOff'), 0, 8000, 'the tip');
+  yield* go(c, 25.6);
+  c.flag('airOff');
+  yield* until(c, () => c.has('crateB'), 0, 4000, 'Earth to leave');
+  yield* go(c, 36);
+};
+const fireNoCrateB = function* (c) {
+  yield* until(c, () => c.has('shelf') && c.ent('innerDoor').s.open >= 150, 0, 3000, 'the inner door');
+  yield* go(c, 4.4);
+  yield* jump(c, -1, { steerUntil: 1.2 });
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'lava');
+  yield* push(c, 'crateA', 1, () => crateAOnLeft(c), 18.7);
+  c.flag('crateA');
+  yield* go(c, 16.5);
+  yield* until(c, () => c.has('flipped'), 0, 6000, 'the tip');
+  yield* westUpToBridge(c);
+  yield* go(c, 25.4);
+  yield* go(c, 26.6);
+  yield* until(c, () => c.has('crateB') && c.player('air').x > 30 * TILE, 0, 4000, 'Air ahead');
+  yield* go(c, 35);
 };
 
 // 2. Water and Air hold the west door properly, but Earth never goes up on the shelf: Fire goes
@@ -150,7 +176,7 @@ const earthStaysOut = function* (c) {
 };
 const fireAlone = function* (c) {
   yield* until(c, () => on(c, 'westKey') && c.ent('westDoor').s.open >= 150, 0, 900, 'the west door');
-  yield* go(c, 3.4);
+  yield* go(c, 4.4);
   yield* jump(c, -1, { steerUntil: 1.2 });
   yield* push(c, 'crateA', 1, () => crateAOnLeft(c), 18.7);
 };
@@ -170,9 +196,13 @@ const waterAloft = function* (c) {
   yield* drop(c); // down on to the raised right platform: 1 against Air's half
   yield* wait(c, 3000);
 };
+// Earth and Fire need the west door held open for the whole errand (crate A has to come back
+// out through it), so they wait for it to stay open for two seconds.
 const earthWaits = function* (c) {
   yield* go(c, 13.6);
-  yield* until(c, () => on(c, 'westKey') && c.ent('westDoor').s.open >= 150, 0, 2400, 'the west door');
+  let held = 0;
+  const heldOpen = () => (held = c.ent('westDoor').s.open >= 150 ? held + 1 : 0) >= 120;
+  yield* until(c, heldOpen, 0, 2400, 'the west door to stay open');
   yield* go(c, 11.5);
 };
 
@@ -185,7 +215,7 @@ export const solutions = {
       shortcuts: [
         {
           name: 'Earth hops off at the end with no crate B to take his place',
-          scripts: { fire, air, water: waterNoCrateB, earth: earthNoCrateB },
+          scripts: { fire: fireNoCrateB, air: airNoCrateB, water: waterNoCrateB, earth: earthNoCrateB },
           maxTicks: 6000,
         },
         {

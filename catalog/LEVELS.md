@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 202 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 203 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (67)
@@ -837,7 +837,7 @@ Totals: 79 campaign levels, 202 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (66)
+## 4 players — this repo (67)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1096,6 +1096,10 @@ Totals: 79 campaign levels, 202 in this repo, of which 11 now ship in the campai
   - idea: every exit stands on a plate that fills its bay, so being home is a switch. The doors into the four bays are wired to each other's home plates, and getting all four of you home at once means nearly everyone has to leave home first.
   - ideas: home-plate-circuit, twist-undo
   - features: ent:door ent:fan ent:plate opt:fan:lifts-air opt:heavy-plate opt:invert:door opt:required:2 tile:lava tile:mist tile:mud tile:one-way tile:water
+- **Upper Hand** `upper_hand` (4p: fire+water+earth+air) core=`the-lighter-side-holds-the-key-and-a-crate-replaces-the-weight` challenge=mind par=5400
+  - idea: the key is held by whoever is outweighed. Two plates hang over the *raised* positions of a rope's two platforms, a body's height above where anybody can stand, so a plate is pressed only by what rides up into it, and what rides up is always the lighter side. The weight never holds the key; it holds up whoever does. And because a rope with equal sides stays wherever it is, a tip set by a heavy body is kept by anything that weighs the same as what it is holding up: at the end two crates hold the vault door open between them with nobody aboard.
+  - ideas: outweighed-holds-the-key, object-as-permanent-switch, twist-backwards
+  - features: ent:box ent:door ent:plate ent:pulley opt:heavy-plate opt:seesaw-range tile:lava tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

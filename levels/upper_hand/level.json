@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 7200,
+  "parTicks": 5400,
   "hints": [
     "The plates hang where only a RAISED platform puts you. Whoever presses one is the lighter side.",
     "On a rope Air weighs half. Equal sides stay where they are: tip it with someone heavy, then swap them for something that weighs the same.",
@@ -36,7 +36,7 @@
     "#................=========.............#",
     "#........##....==.........==...........#",
     "#......................................#",
-    "#LL################......############WW#",
+    "#LLL###############......############WW#",
     "########################################",
     "########################################",
     "########################################"
@@ -70,7 +70,8 @@
         22,
         18
       ],
-      "range": 1
+      "range": 1,
+      "speed": 0.6
     },
     {
       "id": "westKey",
@@ -162,25 +163,25 @@
     {
       "type": "exit",
       "element": "air",
-      "x": 34,
+      "x": 36,
       "y": 16
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 33,
+      "x": 35,
       "y": 16
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 31,
+      "x": 33,
       "y": 16
     },
     {
       "type": "exit",
       "element": "water",
-      "x": 32,
+      "x": 34,
       "y": 16
     },
     {
