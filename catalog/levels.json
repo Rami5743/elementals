@@ -5350,6 +5350,40 @@
   ]
  },
  {
+  "id": "footloose",
+  "name": "Footloose",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "ferry-halts-under-standing-feet",
+  "ideas": [
+   "ferry-runs-only-while-you-hop",
+   "quorum",
+   "twist-order"
+  ],
+  "order": 272,
+  "line": "a ferry that halts the instant anybody stands on it. It is wired inverted to a plate hung at rider height along its whole path, so it runs only while every rider is in the air: you cross it by hopping. And because standing still on it is a switch, the parked ferry is also a key, one that strands everyone not yet aboard.",
+  "tokens": [
+   "ent:belt",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "opt:belt:blocks-all",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "opt:invert:elevator",
+   "opt:required:2",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "footprint_ledger",
   "name": "Footprint Ledger",
   "source": "mine",

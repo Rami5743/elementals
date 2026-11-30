@@ -8162,6 +8162,53 @@ Entities:
   X  exit_water   exit       at (24,10)  water
 ```
 
+## Footloose (`footloose`) — 3p, core `ferry-halts-under-standing-feet`
+
+```
+Footloose (footloose) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  #...............................D......#
+ 9  #...............................D......#
+10  #...............................D......#
+11  #............*....*...*.........D......#
+12  #.............................X.D.X.X..#
+13  #.@.@.@..ppppppppppppppppppp..X.D.X.Xp.#
+14  #########................EEE############
+15  #########...................############
+16  #########==.................############
+17  #########...................############
+18  #########===................############
+19  #########...................############
+20  #########<<<<<<<<<<<<<<<<<<<############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,13)  water (4,13)  earth (6,13)
+Entities:
+  E  ferry        elevator   at (25,14)  3x1  <- deck  mode loop  speed 2  pause 90  invert  path (25,14)-(9,14)
+  p  deck         plate      at (9,13)  19x1  -> ferry
+  p  dockA        plate      at (25,13)  -> gate
+  p  dockB        plate      at (27,13)  -> gate
+  p  heavy        plate      at (37,13)  -> gate  weight heavy
+  D  gate         door       at (32,8)  1x6  <- dockA, dockB, heavy (needs 2)
+  >  wash         belt       at (9,20)  19x1  speed -3.6
+  *  gem_7        gem        at (13,11)  fire
+  *  gem_8        gem        at (18,11)  water
+  *  gem_9        gem        at (22,11)  earth
+  X  exit_10      exit       at (30,12)  fire
+  X  exit_11      exit       at (34,12)  water
+  X  exit_12      exit       at (36,12)  earth
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

@@ -13,8 +13,8 @@
  "parTicks": 6000,
  "hints": [
   "The ferry stops the moment anyone stands on it. It only moves while you are in the air.",
-  "The gate counts two riders standing on the ferry's two ends at the far dock, or Earth on the plate behind it.",
-  "Earth goes through first. Fire's door is on this side of the gate."
+  "The gate wants two keys at once: the two ends of the docked ferry, and the heavy plate behind the gate.",
+  "While anyone stands on the ferry it cannot fetch anybody else."
  ],
  "tiles": [
   "########################################",
@@ -58,16 +58,16 @@
   {
    "id": "ferry",
    "type": "elevator",
-   "x": 9,
+   "x": 25,
    "y": 14,
    "w": 3,
    "path": [
     [
-     9,
+     25,
      14
     ],
     [
-     25,
+     9,
      14
     ]
    ],
