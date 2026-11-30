@@ -135,7 +135,8 @@
       "x": 5,
       "y": 14,
       "h": 3,
-      "required": 3
+      "required": 3,
+      "latch": true
     },
     {
       "id": "west_lever",
@@ -178,7 +179,8 @@
       "x": 34,
       "y": 14,
       "h": 3,
-      "required": 3
+      "required": 3,
+      "latch": true
     },
     {
       "type": "exit",
