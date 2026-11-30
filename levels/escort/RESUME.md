@@ -7,4 +7,4 @@ lane, so the only gap in the fence is the one beneath the escort. Section A: Wat
 (direct wiring). Section B: Fire escorts Water with mirrored wiring (escort walks the opposite way)
 on a belt that pushes him back (the motor moment: holding a plate on a treadmill).
 
-Status: sections A (direct) and B (mirrored, belt) solve in 21.6 s. Next: a third section (mutual leapfrog fence) to reach 30 s, shortcuts, NOTES, meta, ideas.mjs.
+Status: three sections (A direct, B mirrored on a belt, C mutual leapfrog) solve in 31.3 s, check clean, 3 shortcuts. Next: meta.json, ideas.mjs, NOTES.md, novelty, build, catalog.

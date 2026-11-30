@@ -50,13 +50,28 @@ const fire = function* (c) {
   // ride the belt to the far wall: the rightmost plate opens Water's FIRST door
   yield* until(c, () => c.tx > 38, IN_RIGHT, 600, 'the far wall');
   c.flag('b0');
-  const plan = [[38, 'b_door_25', 'w25'], [34, 'b_door_28', 'w28'], [30, 'b_door_31', 'w31'], [26, 'b_door_34', 'w34']];
-  for (const [px, , wf] of plan) {
-    if (px < 38) yield* creep(c, px);
-    yield* treadHold(c, px, () => c.has(wf));
+  // each plate is three tiles wide; he works the left end of it so that a pause costs the least
+  const plan = [[36, 'w25'], [31, 'w28'], [26, 'w31'], [22, 'w34']];
+  for (const [px, wf] of plan) {
+    if (px < 36) yield* creep(c, px - 0.3);
+    yield* treadHold(c, px - 0.3, () => c.has(wf));
   }
-  yield* creep(c, 22);
-  yield* go(c, 22);
+  // off the belt and down the hub ledges to his own lane of the mutual fence
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 8 * TILE, IN_LEFT, 300, 'the hub');
+  for (const row of [10, 12, 14, 16]) {
+    yield* drop(c);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom >= row * TILE, 0, 200, `row ${row}`);
+  }
+  // C: leapfrog with Water, who is coming the other way in the lane below
+  for (const [door, plate, wf, mine] of [[24, 26, 'cW1', 'cP1'], [28, 31, 'cW2', 'cP2'], [33, 35, 'cW3', 'cP3']]) {
+    yield* waitFlag(c, wf);
+    yield* go(c, door - 1);
+    yield* until(c, () => open(c, `c_door_f${door}`), 0, 1500, `door ${door}`);
+    yield* go(c, plate);
+    c.flag(mine);
+  }
+  yield* waitFlag(c, 'cDone');
+  yield* go(c, 36);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -79,6 +94,62 @@ const water = function* (c) {
     yield* go(c, rest);
     c.flag(f);
   }
+  // down the shaft into her lane of the mutual fence; she lands on the plate for Fire's first door
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, IN_RIGHT, 400, 'the shaft');
+  c.flag('cW1');
+  for (const [door, plate, ff, mine] of [[36, 34, 'cP1', 'cW2'], [32, 30, 'cP2', 'cW3'], [27, 25, 'cP3', 'cDone']]) {
+    yield* waitFlag(c, ff);
+    yield* go(c, door + 1);
+    yield* until(c, () => open(c, `c_door_w${door}`), 0, 1500, `door ${door}`);
+    yield* go(c, plate);
+    c.flag(mine);
+  }
+  yield* go(c, 22);
+};
+
+// ---- Shortcuts that must fail ----
+/** Fire walks for home without waiting for an escort. */
+const fireAlone = function* (c) {
+  yield* go(c, 16);
+};
+/** Water never escorts: she goes straight down the hub and along her own flooded lane. */
+const waterAlone = function* (c) {
+  yield* go(c, 19);
+  for (const row of [8, 10, 12]) {
+    yield* until(c, () => c.me.grounded === 1 && c.bottom >= row * TILE, 0, 200, `row ${row}`);
+    if (row < 12) yield* drop(c);
+  }
+  yield* go(c, 38);
+};
+/** The plausible wrong plan: once through the first fence Fire heads straight for his own lane
+ *  below (the belt "obviously" just carries him away from Water), and Water tries the flooded
+ *  lane on her own. */
+const fireSkipsTheBelt = function* (c) {
+  for (const [door, rest] of [[5, 7], [8, 10], [11, 13], [14, 16]]) {
+    yield* go(c, door - 1);
+    yield* until(c, () => open(c, `a_door_${door}`), 0, 1500, `door ${door}`);
+    yield* go(c, rest);
+    c.flag(`a${door}`);
+  }
+  yield* go(c, 19.5);
+  for (const row of [14, 16]) {
+    yield* drop(c);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom >= row * TILE, 0, 200, `row ${row}`);
+  }
+  c.flag('fireUp');
+  yield* go(c, 36);
+};
+const waterWithoutEscortInB = function* (c) {
+  for (const x of [5, 8, 11, 14]) {
+    yield* go(c, x);
+    yield* waitFlag(c, `a${x}`);
+  }
+  yield* waitFlag(c, 'fireUp');
+  yield* go(c, 19);
+  for (const row of [8, 10, 12]) {
+    yield* until(c, () => c.me.grounded === 1 && c.bottom >= row * TILE, 0, 200, `row ${row}`);
+    if (row < 12) yield* drop(c);
+  }
   yield* go(c, 38);
 };
 
@@ -88,7 +159,11 @@ export const solutions = {
     {
       elements: ['fire', 'water'],
       scripts: { fire, water },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire walks the lava corridor without an escort', scripts: { fire: fireAlone, water: function* () {} }, maxTicks: 1200 },
+        { name: 'Water skips the escorting and walks her own lane', scripts: { fire: function* () {}, water: waterAlone }, maxTicks: 1500 },
+        { name: 'Fire skips the belt and goes straight down to his own lane', scripts: { fire: fireSkipsTheBelt, water: waterWithoutEscortInB }, maxTicks: 2500 },
+      ],
     },
   ],
   roles: {
