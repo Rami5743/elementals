@@ -36,8 +36,10 @@ function* airSpinsClock(c, flag) {
 function* airToBank(c) {
   yield* go(c, 4);
   yield* hopTo(c, 1, 5.5, 30);
-  yield* until(c, () => c.tx >= 12.2, IN_RIGHT, 300, 'the end of the passage');
-  yield* until(c, () => c.me.grounded === 1, c.tx > 12.6 ? IN_LEFT : 0, 120, 'down onto the bank');
+  yield* until(c, () => c.tx >= 12.1, IN_RIGHT, 300, 'the end of the passage');
+  // drop beside the bank's updraft (x=13), not into it
+  for (let t = 0; t < 120 && c.me.grounded !== 1; t++) yield c.tx > 12.4 ? IN_LEFT : c.tx < 12.2 ? IN_RIGHT : 0;
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 15 * TILE, 0, 60, 'down onto the bank');
 }
 
 /** Air: hop in the slot under the hatch until whatever is on the hatch is on Air's head. */
