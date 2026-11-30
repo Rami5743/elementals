@@ -46,11 +46,13 @@ const earth = function* (c) {
   yield* waitFlag(c, 'fire-clear');
   // Home the only way Earth can go alone: onto the bridge, which drops Earth into the cellar.
   yield* go(c, 15, { max: 600 });
-  yield* until(c, () => c.bottom > 16 * TILE, 0, 120, 'the fall into the cellar');
-  // The belt runs back towards the passage: it carries Earth to the step.
-  yield* bound(c, 12); // the earth gem
-  yield* go(c, 11);
-  yield* interact(c); // turn the belt round: from now on it runs to the shaft, for the stone
+  yield* until(c, () => c.bottom > 16 * TILE && c.me.grounded === 1, 0, 120, 'the fall into the cellar');
+  // The belt runs back towards the passage, homewards. Before leaving, walk up it to the lever
+  // at the mouth of the shaft and turn it: from now on it runs to the shaft, for the stone.
+  yield* until(c, () => c.tx >= 18.2, IN_RIGHT, 600, 'the lever at the shaft');
+  yield* interact(c);
+  yield* until(c, () => c.tx <= 14.7, IN_LEFT, 600, 'back along the belt');
+  yield* bound(c, 12); // up the step into the passage, and the earth gem
   yield* go(c, 9);
   yield* climbToHall(c); // up the gratings and through the hatch into the hall
   c.flag('earth-back');
@@ -77,8 +79,12 @@ const fire = function* (c) {
   yield* wait(c, 20);
   yield* go(c, 19); // the bridge carries Fire, and Earth on Fire's head is weightless to it
   yield* until(c, () => cageOpen(c), 0, 300, 'the cage to open');
-  yield* go(c, 24); // out of Earth's way, onto the big pan: one against the small pan's one, a tie
+  yield* go(c, 22); // hop over Earth, out of the way of Earth's way home
   c.flag('fire-clear');
+  // The pan is two wide and wants all four: Fire rides on Water's head.
+  yield* waitFlag(c, 'water-on-pan');
+  yield* leap(c, 24);
+  c.flag('fire-on-pan');
   yield* home(c, 34);
 };
 
@@ -87,7 +93,7 @@ const water = function* (c) {
   yield* waitFlag(c, 'dropped');
   yield* until(c, () => c.player('earth').x < 11 * TILE, 0, 300, 'Earth to come back');
   yield* go(c, 12); // hops over Earth to the water gem, under the low roof
-  yield* go(c, 22); // across the bridge onto the pan: Fire and Water, 2 against 4
+  yield* go(c, 24); // across the bridge to the far end of the pan: 1 against the stone's 4
   c.flag('water-on-pan');
   yield* home(c, 36);
 };
@@ -103,7 +109,8 @@ const air = function* (c) {
   yield* waitFlag(c, 'aboard-2');
   yield* wait(c, 20);
   // The lightest carries the heaviest: Earth on Air's head is weightless to the bridge.
-  yield* go(c, 21); // onto the pan with Earth aboard: Air's half tips the rope, 4.5 against 4
+  yield* waitFlag(c, 'fire-on-pan');
+  yield* go(c, 23); // onto the pan with Earth aboard: Air's half tips the rope, 4.5 against 4
   yield* home(c, 32);
 };
 
