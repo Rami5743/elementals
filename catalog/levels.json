@@ -9617,6 +9617,44 @@
   ]
  },
  {
+  "id": "weighbridge",
+  "name": "Weighbridge",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls",
+  "ideas": [
+   "weighbridge-weighs-only-the-feet",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 366,
+  "line": "a floor that weighs only the feet on it. The bridge between the two halls is a trapdoor over a chute, and it opens under anything heavy that stands on it, but a heavy plate reads what overlaps it and a rider is a body higher up. So Earth on a partner's head crosses as if it weighed nothing, Earth on its own feet drops straight through, and the boulder, which nobody can carry, can never cross at all: its only way past is *down*. Behind the bridge stands a rope that weighs the other way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "ent:pulley",
+   "opt:belt:blocks-earth",
+   "opt:belt:reverse",
+   "opt:belt:walkable",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:seesaw-range",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "weight_of_two",
   "name": "Weight of Two",
   "source": "mine",

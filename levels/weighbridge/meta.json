@@ -1,1 +1,6 @@
-{ "order": 366, "challenge": "mind", "core": "the-heavy-crosses-only-as-a-rider", "ideas": ["weighbridge-weighs-only-the-feet"] }
+{
+  "order": 366,
+  "challenge": "mind",
+  "core": "the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls",
+  "ideas": ["weighbridge-weighs-only-the-feet", "twist-backwards", "twist-order"]
+}

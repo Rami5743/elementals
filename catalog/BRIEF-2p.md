@@ -42,6 +42,7 @@ together. `twist-undo`×40, `twist-order`×13, `machine-strands-operator`×12, `
 - `outweighed-holds-the-key` — The plates hang over the RAISED positions of a rope's two platforms, a body's height above where anyone stands, so a key is held only by whoever is up there, and whoever is up there is the lighter side: the key-holder is always the one being outweighed, never the weight. On a rope Air pulls with half a body, so Air is the only player a single partner can hold up in a key; Water on the far platform holds Air aloft, while Water over Air just sinks. And because a rope with equal sides stays wherever it is, a tip set by a heavy body is kept by anything equal to what it is holding up: Earth tips the rope so the first crate rides up into a key, the second crate is put down beside him, and he steps off, leaving crate against crate holding the door with nobody aboard. (A seesaw cannot do this: equal pans go back to level.)
 - `air-pumps-the-plank` — A seesaw between three storeys (floor, landings at its level position, galleries at its top) where nobody can climb but Air, whom a gentle draught lifts alone: so the only height anybody ever gains for free is Air's, and the plank is the only machine that turns it into somebody else's. Air weighs a whole body on the plank (on a rope only half, where this would not work), so every time Air rides a draught up and steps onto the high pan it is one more body there: against one partner it ties the plank and parks them on a landing half a storey up; with the crate or a second rider beside it, it outweighs and lifts. Each pump spends the climb, because Air rides down again with the pan. The party therefore rises half a storey per climb, the crate is loaded once and becomes a standing counterweight that Air tops up, and the partners have to keep stepping off onto the landings and back on, giving up the height they hold so the next tie can carry someone else.
 - `slow-door-outlives-its-signal` — Every door moves 4 px a tick, so a fourteen-tile portcullis takes nearly two seconds to go right up or come right down, while a three-tile shutter takes under half a second. Hang both in one doorway on one key, one of them inverted, and the doorway looks impassable: while the key is held one door is shut, while it is free the other is. It opens only in the second and a half after the key CHANGES, while the slow door is still on its way, and only if the key stayed put long enough beforehand for the slow door to go all the way (let go too soon and the window is short or never comes). With the shutter inverted the way opens after a key is let go; with the portcullis inverted, after a key is pressed; so one key can work two gates in opposite phase. Whoever turns a key is always too far away to use the window it makes, so every crossing strands somebody, and the far-side key that fetches them can be any number of gates ahead. The doorway sits over a pit, so nobody can stand under a door and prop it.
+- `weighbridge-weighs-only-the-feet` — A floor that gives way under anything heavy (a wide door wired to a heavy plate lying on it, over a chute) weighs only the bodies whose feet are on it, because a plate reads what overlaps it and a rider is a body higher: Earth on a partner's head is weightless to it, Earth on its own feet drops straight through, and a boulder, which nobody can carry, can never cross at all. So the heavy player crosses only as a passenger and needs a carrier every time; the stone's only way past is DOWN, the bridge being the only door to the cellar beneath it; and the trap that keeps Earth out is also Earth's only way home, walked onto on purpose. A rope behind it weighs the opposite way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.
 
 ## Pairings not yet seen at this count
 
@@ -50,6 +51,7 @@ target.
 - lift-as-floor + lock-per-element
 - lintel-unloads-the-glider + twist-order
 - cargo-seals-its-own-lift + twist-undo
+- object-as-permanent-switch + weighbridge-weighs-only-the-feet
 - hold-switch + ice-while-the-way-off-is-shut
 - pound-to-move + seam-is-two-keys
 - dark + lock-per-element
@@ -58,7 +60,6 @@ target.
 - hop-beats-belt + lintel-unloads-the-glider
 - home-plate-circuit + liquid-lane
 - low-roof-no-jump + seam-is-two-keys
-- hold-switch + two-is-not-heavy
 
 ## This repo's 2-player levels
 
