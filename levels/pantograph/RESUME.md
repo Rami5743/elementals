@@ -1,9 +1,15 @@
-# RESUME — pantograph (2p, motor off, order 165)
+# RESUME — pantograph (2p Fire+Water, motor off, order 165)
 
-Plan: a crate standing on a one-way ledge is lifted onto the head of whoever jumps up under it
-(engine fact). Worn like a hat, it fills the tile above the wearer's head, so it presses plates
-hung at head+1 height ("overhead contacts") that a lone walker cannot hold, and it is scraped off
-by any one-tile-high passage. Build a 2p level around who wears the hat where.
+Idea (to coin in tools/ideas.mjs): a crate on a one-way ledge is lifted onto the head of whoever
+jumps up under it; worn like a hat it fills the tile above the wearer's head, so it holds plates
+hung at head+1 height in a two-tall gallery ("contacts"), which nobody can hold alone. It comes off
+only by dropping through a grating (it stays lying on it), and goes on only from underneath one.
 
-State: skeleton only (kit scaffold). Next: probe pickup / overhead plate / scrape-off in a scratch
-level, then design on paper, then generator in scratchpad/pantograph/gen.mjs.
+Layout: gallery (rows 12-13, floor 14) over a hall (rows 15-17, floor 18). Gratings (=) in the
+gallery floor over two-tall plinths in the hall. Contacts c1 (west hall door d1), c2 (east hall
+door d2). Gallery door g1 opens only from plate pg in a lava tunnel (Fire only), which also is
+Fire's way home under d2.
+
+State: v1 passes check (23.2 s). Generator: scratchpad/pantograph/gen.mjs (not in repo).
+Next: add a phase to reach 30+ s, shortcut scripts, NOTES.md, ideas.mjs key, meta ideas,
+novelty, build + catalog, delete this file.
