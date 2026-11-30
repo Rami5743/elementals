@@ -1,0 +1,139 @@
+{
+  "id": "half_measure",
+  "name": "Half Measure",
+  "order": 268,
+  "description": "Only Air can climb. Every climb is one more body on the scale.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 12000,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "######............................######",
+    "######............................######",
+    "######............................######",
+    "#......................................#",
+    "#..##############......##############..#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#..........######......######..........#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#################......#################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      8,
+      18
+    ],
+    "water": [
+      31,
+      18
+    ],
+    "air": [
+      5,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "scale",
+      "type": "seesaw",
+      "x": 17,
+      "y": 13,
+      "w": 6,
+      "range": 12
+    },
+    {
+      "id": "draught_l",
+      "type": "fan",
+      "x": 1,
+      "y": 6,
+      "w": 2,
+      "h": 13,
+      "strength": 0.9
+    },
+    {
+      "id": "draught_r",
+      "type": "fan",
+      "x": 37,
+      "y": 6,
+      "w": 2,
+      "h": 13,
+      "strength": 0.9
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 27,
+      "y": 18
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 12,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 19,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 38,
+      "y": 6
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 8,
+      "y": 5
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 11,
+      "y": 5
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 31,
+      "y": 5
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 16,
+      "text": "Only the wind lifts Air."
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 9,
+      "text": "The scale weighs us all the same."
+    }
+  ],
+  "hints": [
+    "Nobody but Air can climb. Every time Air comes back down the scale, it can carry someone up.",
+    "Air weighs as much as Fire or Water on the scale: one of you against Air leaves the plank level, at the landings.",
+    "A landing is half-way home. Step off there, and the crate can do a body's job on the other pan."
+  ]
+}

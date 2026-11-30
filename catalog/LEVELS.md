@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 205 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 206 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (69)
@@ -445,7 +445,7 @@ Totals: 79 campaign levels, 205 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (69)
+## 3 players — this repo (70)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -720,6 +720,10 @@ Totals: 79 campaign levels, 205 in this repo, of which 11 now ship in the campai
   - idea: the exact-count gate. Each gate is two doors in the same doorway on the same plates: one opens when k plates are held, the other (inverted) shuts when k + 1 are. So the gate is open for exactly k held plates, and one more shuts it. A plate counts once however many stand on it.
   - ideas: exact-count-gate, twist-order, twist-undo
   - features: ent:door ent:plate opt:heavy-plate opt:invert:door opt:required:1 opt:required:2 opt:required:3 tile:lava tile:one-way tile:sludge tile:water
+- **Half Measure** `half_measure` (3p: fire+water+air) core=`air-climbs-free-and-weighs-a-whole-body` challenge=mind par=12000
+  - idea: Air as the pump of a three-storey seesaw. The draughts lift Air and nobody else, so Air's climbs are the only height anyone gets for free, and the plank weighs Air as a whole body: every climb that ends on the high pan is one more body there.
+  - ideas: air-pumps-the-plank, seesaw-balance, twist-undo
+  - features: ent:box ent:fan ent:seesaw opt:fan:lifts-air opt:seesaw-range
 
 ## 3 players — campaign (30)
 
