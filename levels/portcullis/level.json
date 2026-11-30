@@ -2,7 +2,7 @@
   "id": "portcullis",
   "name": "Portcullis",
   "order": 365,
-  "description": "Each gate is a portcullis and a shutter on one key: you only get through while the portcullis is still coming down.",
+  "description": "Every gate is a portcullis and a shutter on one key: you only get through while the slow one is still on its way.",
   "supports": [
     [
       "fire",
@@ -13,49 +13,50 @@
   ],
   "parTicks": 6000,
   "hints": [
-    "Holding a key opens the portcullis but shuts the shutter under it. Letting go does the opposite, and the portcullis is slow.",
-    "Stay on the key until the portcullis is all the way up, then let go: the way is open while it comes down.",
-    "Whoever holds a key is too far away to use the window. Someone on the far side has to fetch them."
+    "Holding a key shuts the shutter of the first two gates and raises their portcullis. Letting go does the opposite, and a portcullis is slow.",
+    "Stay on the key until the portcullis is right up, then let go: the way is open while it comes down.",
+    "The last gate is the other way round: it opens just after its key is pressed, while its portcullis comes down.",
+    "Whoever holds a key can never use its window. Someone on the far side has to fetch them, and the turbine is the far side of two gates."
   ],
   "tiles": [
     "########################################",
-    "############.##############.############",
-    "############.##############.############",
-    "############.##############.############",
-    "############.##############.############",
-    "############.##############.############",
-    "#..........#.#............#.#......#####",
-    "#..........#.#............#.#......#####",
-    "#..........#.#............#.#......#####",
-    "#..........#.#............#.#......#####",
-    "#..........#.#............#.#......#####",
-    "#..........#.#............#.#......#####",
-    "#...................###............#####",
-    "#..................................#####",
+    "#########.############.########.########",
+    "#########.############.########.########",
+    "#########.############.########.########",
+    "#########.############.########.########",
+    "#########.############.########.########",
+    "#.......#.#..........#.#......#.#......#",
+    "#.......#.#..........#.#......#.#......#",
+    "#.......#.#..........#.#......#.#......#",
+    "#.......#.#..........#.#......#.#......#",
+    "#.......#.#..........#.#......#.#......#",
+    "#.......#.#..........#.#......#.#......#",
+    "#................................###...#",
     "#......................................#",
-    "#####=######.#####=##=#####.######=WWW##",
-    "#####.######.#.....##.#####.######.#####",
-    "#####.######.#LLL####.#####.######.#####",
-    "#####.######.########.#####.######.#####",
-    "#####..............................#####",
-    "#####.##################################",
+    "#......................................#",
+    "#=####=##.#=#######=##.####=#=#.#=######",
+    "#....#.##.#......##.##.#....#.#.#.######",
+    "##MMM#.##.###LLLL##.##.#WWW##.#.#.######",
+    "######.##.#########.##.######.#.#.######",
+    "######.............................#####",
+    "######.#################################",
     "########################################"
   ],
   "spawns": {
     "earth": [
-      4,
+      2,
       14
     ],
     "fire": [
-      7,
+      4,
       14
     ],
     "air": [
-      8,
+      6,
       14
     ],
     "water": [
-      9,
+      7,
       14
     ]
   },
@@ -63,14 +64,14 @@
     {
       "id": "portA",
       "type": "door",
-      "x": 12,
+      "x": 9,
       "y": 1,
       "h": 14
     },
     {
       "id": "shutA",
       "type": "door",
-      "x": 12,
+      "x": 9,
       "y": 12,
       "h": 3,
       "invert": true
@@ -78,23 +79,38 @@
     {
       "id": "portB",
       "type": "door",
-      "x": 27,
+      "x": 22,
       "y": 1,
       "h": 14
     },
     {
       "id": "shutB",
       "type": "door",
-      "x": 27,
+      "x": 22,
       "y": 12,
       "h": 3,
       "invert": true
     },
     {
+      "id": "portC",
+      "type": "door",
+      "x": 31,
+      "y": 1,
+      "h": 14,
+      "invert": true
+    },
+    {
+      "id": "shutC",
+      "type": "door",
+      "x": 31,
+      "y": 12,
+      "h": 3
+    },
+    {
       "id": "keyEarth",
       "type": "plate",
-      "x": 1,
-      "y": 14,
+      "x": 4,
+      "y": 16,
       "weight": "heavy",
       "targets": [
         "portA",
@@ -104,18 +120,31 @@
     {
       "id": "keyAir",
       "type": "turbine",
-      "x": 22,
+      "x": 33,
       "y": 11,
       "targets": [
         "portA",
-        "shutA"
+        "shutA",
+        "portC",
+        "shutC"
       ]
     },
     {
       "id": "keyFire",
       "type": "plate",
-      "x": 14,
+      "x": 16,
       "y": 16,
+      "targets": [
+        "portB",
+        "shutB"
+      ]
+    },
+    {
+      "id": "keyVault",
+      "type": "plate",
+      "x": 24,
+      "y": 14,
+      "weight": "heavy",
       "targets": [
         "portB",
         "shutB"
@@ -124,26 +153,26 @@
     {
       "id": "keyWater",
       "type": "plate",
-      "x": 38,
-      "y": 14,
+      "x": 24,
+      "y": 16,
       "targets": [
-        "portB",
-        "shutB"
+        "portC",
+        "shutC"
       ]
     },
     {
       "id": "lift",
       "type": "elevator",
-      "x": 5,
+      "x": 6,
       "y": 20,
       "w": 1,
       "path": [
         [
-          5,
+          6,
           20
         ],
         [
-          5,
+          6,
           15
         ]
       ],
@@ -153,49 +182,49 @@
     {
       "type": "gem",
       "element": "earth",
-      "x": 2,
-      "y": 14
+      "x": 3,
+      "y": 16
     },
     {
       "type": "gem",
       "element": "air",
-      "x": 20,
+      "x": 35,
       "y": 11
     },
     {
       "type": "gem",
       "element": "fire",
-      "x": 15,
+      "x": 14,
       "y": 16
     },
     {
       "type": "gem",
       "element": "water",
-      "x": 36,
-      "y": 14
+      "x": 25,
+      "y": 16
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 29,
-      "y": 13
-    },
-    {
-      "type": "exit",
-      "element": "earth",
-      "x": 30,
+      "x": 35,
       "y": 13
     },
     {
       "type": "exit",
       "element": "air",
-      "x": 31,
+      "x": 36,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 37,
       "y": 13
     },
     {
       "type": "exit",
       "element": "water",
-      "x": 32,
+      "x": 38,
       "y": 13
     }
   ]
