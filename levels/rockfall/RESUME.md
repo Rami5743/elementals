@@ -9,5 +9,5 @@ hoist's timed button and beat the stone to the far pan. Fire and Water hold the 
 that open the tunnel gate on Earth's race route. The hoist only moves with a heavy load aboard
 (shaft lined with heavy plates, required 2 with the button) so it can never come down on the stone.
 
-Status (19:07): check passes, 31.0 s, 3/3 gems. TODO: race margin, shortcuts, NOTES, meta,
+Status (19:25): check passes, 34.4 s, race margin ~120-150 ticks. Bay door (inverted, same timer) keeps the stone out of the shaft while the hoist is away.
 ideas.mjs coin, novelty, build + catalog, delete this file.

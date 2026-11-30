@@ -8,10 +8,17 @@ const onSummit = (p) => p.y + 30 <= SUMMIT + 1 && p.x >= 14 * TILE;
 const stone = (c) => c.ent('stone').s;
 const scale = (c) => c.ent('scale').s; // d > 0: near (left) pan down
 
-/** Push the stone left into the hoist shaft, then step back into the wall gap. */
+/** Push the stone left onto the hoist platform in the bay, then step back out past the bay door. */
 function* loadHoist(c) {
-  yield* until(c, () => stone(c).x <= TILE + 2, IN_LEFT, 900, 'the stone into the hoist shaft');
-  yield* until(c, () => c.me.x >= 3 * TILE + 3, IN_RIGHT, 120, 'earth to step off the hoist');
+  yield* until(c, () => c.ent('bay_door').s.open >= 90, 0, 1200, 'the bay door to reopen');
+  yield* until(c, () => stone(c).x <= TILE + 2, IN_LEFT, 900, 'the stone onto the hoist');
+  yield* until(c, () => c.me.x >= 4 * TILE + 2, IN_RIGHT, 120, 'earth to step back out of the bay');
+}
+
+/** Jump straight up through a one-way grating and land on it (its surface is tile row `row`). */
+function* climbTo(c, row) {
+  for (let t = 0; t < 16; t++) yield IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1 && c.bottom <= row * TILE + 1, 0, 120, `earth up onto row ${row}`);
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -41,22 +48,25 @@ const water = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  // Ride 1: the pair waits on the far pan; Earth loads the stone.
+  // Ride 1: the stone starts on the hoist. Once the pair waits on the far pan, call the hoist and
+  // get out from under the pans (across the sunk far pan to the foot of the gate).
   yield* until(c, () => c.has('fireOn') && c.has('waterOn'), 0, 2000, 'the pair on the far pan');
-  yield* loadHoist(c);
+  yield* go(c, 4.5);
   yield* interact(c);                       // the hoist's call button
-  // Wait for the stone to come down on the near pan and the pair to step off at the top.
+  yield* go(c, 14);
+  // The stone falls on the near pan, the pair rises; wait for them to step off at the top.
   yield* until(c, () => scale(c).d >= 120 && onSummit(c.player('fire')) && onSummit(c.player('water')), 0, 3000, 'ride 1');
-  // Haul: step onto the sunk near pan, hop over the stone, push it back into the shaft.
-  yield* go(c, 4.6);
-  yield* leap(c, 8);
+  // Haul: walk back onto the sunk near pan, east of the stone, and push it home into the bay.
+  yield* go(c, 7.6);
   yield* loadHoist(c);
-  // Race: once the summit holds the gate open and the hoist has taken the stone up, run for the far pan.
+  // Race: once the summit holds the gate open, call the hoist and run for the far pan.
   yield* until(c, () => c.ent('gate').s.open >= 90, 0, 3000, 'the summit to open the gate');
+  yield* go(c, 4.5);
   yield* interact(c);
-  yield* go(c, 20.5);
-  yield* leap(c, 22.6);                     // onto the step (earth's gem)
-  yield* leap(c, 19.5);                     // up onto the approach
+  yield* wait(c, +(process.env.RF_DELAY ?? 0)); // TEMP probe
+  yield* go(c, 21.5);
+  yield* climbTo(c, 16);                    // up through the low grating (earth's gem)
+  yield* climbTo(c, 14);                    // up through the approach floor
   yield* go(c, 11);                         // the far pan
   yield* until(c, () => c.bottom <= SUMMIT + 1, 0, 2000, 'the scale to lift earth');
   yield* until(c, () => c.player('water').inDoor === 1 && c.player('fire').inDoor === 1, 0, 1200, 'the pair home');
