@@ -8020,6 +8020,55 @@ Entities:
   X  exit_29      exit       at (30,8)  water
 ```
 
+## Manhole (`manhole`) — 3p, core `the-bridge-builder-stands-under-the-bridge`
+
+```
+Manhole (manhole) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  #.................................D....#
+ 9  #.................................D....#
+10  #.................................DXXX.#
+11  #.@.@..@...............*........l.DXXX.#
+12  #########DDDD#####DDDD#####DDDD#########
+13  #########....#####....#####....#########
+14  ##########...######...######...#########
+15  ##########*pp######*pp######lpp#########
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (2,11)  earth (4,11)  fire (7,11)
+Entities:
+  D  lid1         door       at (9,12)  4x1  <- plate1, lever_a  invert
+  p  plate1       plate      at (11,15)  2x1  -> lid1
+  D  lid2         door       at (18,12)  4x1  <- plate2, lever_a  invert
+  p  plate2       plate      at (20,15)  2x1  -> lid2  weight heavy
+  D  lid3         door       at (27,12)  4x1  <- plate3, lever_b  invert
+  p  plate3       plate      at (29,15)  2x1  -> lid3  weight heavy
+  l  lever_a      lever      at (28,15)  -> lid1, lid2, bar
+  l  lever_b      lever      at (32,11)  -> lid3, bar
+  D  bar          door       at (34,8)  1x4  <- lever_a, lever_b  invert
+  *  gem_fire     gem        at (10,15)  fire
+  *  gem_earth    gem        at (19,15)  earth
+  *  gem_water    gem        at (23,11)  water
+  X  exit_12      exit       at (35,10)  earth
+  X  exit_13      exit       at (36,10)  fire
+  X  exit_14      exit       at (37,10)  water
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

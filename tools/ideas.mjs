@@ -389,3 +389,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'throw-off-a-jumping-partner': { kind: 'spine', note: "A rider carried up by a partner's own jump, and jumping off near the top of it, goes far higher than any standing boost (measured, Fire and Water: alone 2.69 tiles, off a partner standing still 3.63, off a partner who jumped 6-26 ticks earlier 5 tiles or more, best 6.31 at about 16 ticks). So a ledge four or five tiles up is a place only a pair jumping together reaches: five tiles is a timed throw, four a forgiving one. The thrower always stays on the ground, so every throw leaves somebody below who needs a machine, an open door or a throw back from the one who went up; and a shelf whose surface is one element's own liquid decides who may be thrown there and who has to be the base." },
 });
+
+// Coined while building Manhole (2026-11-30).
+Object.assign(IDEAS, {
+  'lid-roofs-its-pier': { kind: 'spine', note: "A wide door laid flush over a pit is a lid: a bridge to everyone walking over it and a roof to anyone in the pit under it. Wired inverted to a plate on the pit's floor, it is shut exactly while somebody stands down there, so the only person who can ever build the bridge is the one person who cannot use it, and the pier is sealed in for as long as the bridge stands. The pit is four deep with its only step on the near side, so the pier can climb out once the lid lifts, but only back where it started: every crossing leaves the pier behind. A lever that shuts lids from elsewhere fetches the piers, but only those who have already climbed out, since the throw that bridges a pit also roofs whoever is still in it; and a heavy plate under two lids makes Earth the only pier for both, so Earth has to be stranded, fetched and sent down again." },
+});

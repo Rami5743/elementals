@@ -1,0 +1,188 @@
+{
+  "id": "manhole",
+  "name": "Manhole",
+  "order": 270,
+  "description": "A lid is a bridge for the people on top and a roof for the one underneath.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "A lid is shut only while somebody stands on the plate at the bottom of its pit, and you can only climb out of a pit back the way you came.",
+    "Only Earth is heavy enough for the last two lids, and Earth cannot hold both at once.",
+    "The lever at the bottom of the last pit shuts the first two lids for good, and anyone still under them: climb out before it is thrown.",
+    "Both levers bar the doors. Throw each one back once nobody needs it."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#########....#####....#####....#########",
+    "#########....#####....#####....#########",
+    "##########...######...######...#########",
+    "##########...######...######...#########",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      2,
+      11
+    ],
+    "earth": [
+      4,
+      11
+    ],
+    "fire": [
+      7,
+      11
+    ]
+  },
+  "entities": [
+    {
+      "id": "lid1",
+      "type": "door",
+      "x": 9,
+      "y": 12,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "plate1",
+      "type": "plate",
+      "x": 11,
+      "y": 15,
+      "w": 2,
+      "targets": [
+        "lid1"
+      ]
+    },
+    {
+      "id": "lid2",
+      "type": "door",
+      "x": 18,
+      "y": 12,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "plate2",
+      "type": "plate",
+      "x": 20,
+      "y": 15,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "lid2"
+      ]
+    },
+    {
+      "id": "lid3",
+      "type": "door",
+      "x": 27,
+      "y": 12,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "plate3",
+      "type": "plate",
+      "x": 29,
+      "y": 15,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "lid3"
+      ]
+    },
+    {
+      "id": "lever_a",
+      "type": "lever",
+      "x": 28,
+      "y": 15,
+      "targets": [
+        "lid1",
+        "lid2",
+        "bar"
+      ]
+    },
+    {
+      "id": "lever_b",
+      "type": "lever",
+      "x": 32,
+      "y": 11,
+      "targets": [
+        "lid3",
+        "bar"
+      ]
+    },
+    {
+      "id": "bar",
+      "type": "door",
+      "x": 34,
+      "y": 8,
+      "w": 1,
+      "h": 4,
+      "invert": true
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 10,
+      "y": 15
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 19,
+      "y": 15
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 23,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 36,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 10
+    }
+  ]
+}

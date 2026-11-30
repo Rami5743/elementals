@@ -6626,6 +6626,37 @@
   ]
  },
  {
+  "id": "manhole",
+  "name": "Manhole",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-bridge-builder-stands-under-the-bridge",
+  "ideas": [
+   "lid-roofs-its-pier",
+   "machine-strands-operator",
+   "twist-undo",
+   "twist-order"
+  ],
+  "order": 270,
+  "line": "a lid. A wide door laid flush over a pit is a bridge for everyone walking over it and a roof for whoever is in the pit underneath, and it is shut only while somebody stands on the plate at the bottom of the pit. The one person who can build a bridge is the one person who cannot use it.",
+  "tokens": [
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:wide-door"
+  ]
+ },
+ {
   "id": "mass_arithmetic",
   "name": "Mass Arithmetic",
   "source": "mine",
