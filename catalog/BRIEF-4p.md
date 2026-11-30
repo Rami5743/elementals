@@ -43,6 +43,7 @@ together. `twist-undo`×37, `quorum`×33, `twist-order`×11, `timed-window`×8, 
 - `counterweight-leaves-only-by-the-wind` — The counterweight platform of a pulley lies at the foot of a gale in a sealed pit, so the light players who are the counterweight can be put on it only by dropping in from above and taken off it only by the wind, while Earth, whom no wind lifts, rides the other platform. The rope goes on counting a flier until it lands somewhere else, so the counterweight leaves the scale only once it has been blown out of the pit and has landed: that is the one way to send Earth back down. And because equal sides stay where they are, the counterweight first has to ride the OTHER platform, two light bodies against the cargo left in the pit, to fetch Earth's lift down before Earth can board it at all.
 - `ladder-then-passenger` — The clock that opens the only way across hangs where Air reaches it only from Earth's head, and the gap it opens is one Earth crosses only on Air's head, so inside a single run-down the stack has to turn over: Air climbs Earth to start it, then Earth climbs Air to beat it. Neither can be both the ladder and the passenger, so the run is one coordinated move, and every crossing has to begin with both of them back under the clock. Anything else that has to cross on Air's head (a stone only Earth can load) has to go while Earth is still there to be the ladder, so the cargo goes first and the ladder last.
 - `crate-worn-as-a-hat` — A crate standing on a grating (a one-way ledge) is lifted onto the head of whoever jumps up under it and rides there, so it fills the tile above its wearer's head: in a two-tall gallery it holds plates hung at head height that nobody else can hold (a jump only taps them, and a partner on your head ties up both of you). The hat is the one way for a single player to hold such a plate while the other moves. It comes off only by dropping through a grating, where it stays lying, and goes on only from directly underneath that grating, so handing it to your partner means dropping through the floor and letting them climb in under it. Where the space under a grating is one element's liquid, only that element can put the hat on there; and where the plate that opens a door is on the far side from the only player who can stand on the other plate, the hat has to change heads on the way.
+- `ice-holds-fire-once` — Ice counts Fire's touch per block, 20 ticks in all, ever, and never forgets it, so a run of one-tile ice blocks over sludge is a floor that bears Fire exactly once: a full-speed crossing costs 17 ticks of every block, a second crossing melts the first block under him, and he can never stop on it (three ticks later he is in the sludge). Everyone else walks it, waits on it and crosses it as often as they like. So a door at the far end of a run has to open while Fire is already on the ice: wired to a timed button on the far side that runs out before a full run is over, it makes him set off before his partner presses it, and the partner must press on his word. And because a run takes Fire only once, the way out and the way home are two different runs; taking the easy one out (its door behind you) spends the only one that leads back.
 
 ## Pairings not yet seen at this count
 
@@ -56,10 +57,10 @@ target.
 - boulder-float + door-pushes-you-through
 - belt-filter + mass-adds-on-the-beam
 - glide-dismount + shared-switch-two-gates
+- ice-holds-fire-once + invert-door
 - belt-filter + glide-dismount
 - glide-dismount + hoist-one-way-for-cargo
 - door-pushes-you-through + fan-band
-- flying-stack-dealt-from-the-top + glide-dismount
 
 ## This repo's 4-player levels
 

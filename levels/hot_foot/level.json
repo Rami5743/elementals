@@ -1,0 +1,340 @@
+{
+  "id": "hot_foot",
+  "name": "Hot Foot",
+  "order": 266,
+  "description": "Ice holds Fire for a moment and never forgets it. Each run takes him once, and the door at the end of it opens only when he is already on his way.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Every ice block bears Fire for a third of a second in all, ever. A run across costs most of it; stopping costs the rest.",
+    "Each run is longer than its door stays open: Fire has to be on the ice before the button is pressed.",
+    "Fire lives in the west. Whichever run takes him out, the other one has to bring him home."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "#........###############################",
+    "#........###############################",
+    "#........###############################",
+    "#........###############################",
+    "#........############..................#",
+    "#......................................#",
+    "#...=====#WWWWWW#MMM#################.##",
+    "#........############....#.............#",
+    "#===.....############....#.............#",
+    "#........############....#.............#",
+    "#...===..................#.............#",
+    "#........#...........##..#.............#",
+    "########=#SSSSSSSSSSS#.................#",
+    "########.#############.==..............#",
+    "########...............................#",
+    "#########............#########..##=#####",
+    "#########SSSSSSSSSSSS#########.....#####",
+    "#########SSSSSSSSSSSS###################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      4,
+      14
+    ],
+    "water": [
+      6,
+      14
+    ],
+    "fire": [
+      7,
+      14
+    ]
+  },
+  "entities": [
+    {
+      "type": "ice",
+      "id": "lo9",
+      "x": 9,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo10",
+      "x": 10,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo11",
+      "x": 11,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo12",
+      "x": 12,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo13",
+      "x": 13,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo14",
+      "x": 14,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo15",
+      "x": 15,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo16",
+      "x": 16,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo17",
+      "x": 17,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo18",
+      "x": 18,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo19",
+      "x": 19,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "lo20",
+      "x": 20,
+      "y": 18
+    },
+    {
+      "type": "ice",
+      "id": "hi10",
+      "x": 10,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi11",
+      "x": 11,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi12",
+      "x": 12,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi13",
+      "x": 13,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi14",
+      "x": 14,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi15",
+      "x": 15,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi16",
+      "x": 16,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi17",
+      "x": 17,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi18",
+      "x": 18,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi19",
+      "x": 19,
+      "y": 14
+    },
+    {
+      "type": "ice",
+      "id": "hi20",
+      "x": 20,
+      "y": 14
+    },
+    {
+      "type": "freezepad",
+      "id": "pad",
+      "x": 6,
+      "y": 14,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "type": "pool",
+      "id": "pool",
+      "x": 10,
+      "y": 9,
+      "w": 6,
+      "duration": 300
+    },
+    {
+      "type": "door",
+      "id": "doorA",
+      "x": 21,
+      "y": 17,
+      "w": 1,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "type": "boulder",
+      "id": "stone",
+      "x": 21,
+      "y": 8
+    },
+    {
+      "type": "plate",
+      "id": "scale",
+      "x": 37,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "doorA"
+      ]
+    },
+    {
+      "type": "button",
+      "id": "buttonA",
+      "x": 31,
+      "y": 17,
+      "mode": "timed",
+      "duration": 112,
+      "targets": [
+        "doorA",
+        "trapA"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "trapA",
+      "x": 30,
+      "y": 18,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "type": "ice",
+      "id": "wall",
+      "x": 25,
+      "y": 15,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "door",
+      "id": "doorB",
+      "x": 9,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "type": "button",
+      "id": "buttonB",
+      "x": 2,
+      "y": 6,
+      "mode": "timed",
+      "duration": 104,
+      "targets": [
+        "doorB",
+        "trapB"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "trapB",
+      "x": 2,
+      "y": 7,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "type": "gem",
+      "id": "gemWater",
+      "element": "water",
+      "x": 12,
+      "y": 8
+    },
+    {
+      "type": "gem",
+      "id": "gemEarth",
+      "element": "earth",
+      "x": 18,
+      "y": 8
+    },
+    {
+      "type": "gem",
+      "id": "gemFire",
+      "element": "fire",
+      "x": 37,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 1,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 2,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 3,
+      "y": 13
+    },
+    {
+      "type": "checkpoint",
+      "id": "cpEast",
+      "x": 22,
+      "y": 16
+    }
+  ]
+}

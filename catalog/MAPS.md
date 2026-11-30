@@ -7506,6 +7506,81 @@ Entities:
   *  gem_16       gem        at (25,8)  earth
 ```
 
+## Hot Foot (`hot_foot`) — 3p, core `fire-starts-the-ice-run-before-its-door-opens`
+
+```
+Hot Foot (hot_foot) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #........###############################
+ 4  #........###############################
+ 5  #........###############################
+ 6  #.b......###############################
+ 7  #.DD.....############..................#
+ 8  #...........*.....*..O.................#
+ 9  #...=====#WWWWWW#MMM#################.##
+10  #........############....#.............#
+11  #===.....############....#.............#
+12  #........############....#.............#
+13  #XXX===..D...............#...........*.#
+14  #XXX@.@@.#IIIIIIIIIII##..#.............#
+15  ########=#SSSSSSSSSSS#...I.............#
+16  ########.#############!==I.............#
+17  ########.............D!..I.....b.....p.#
+18  #########IIIIIIIIIIII#########DD##=#####
+19  #########SSSSSSSSSSSS#########.....#####
+20  #########SSSSSSSSSSSS###################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (4,14)  water (6,14)  fire (7,14)
+Entities:
+  I  lo9          ice        at (9,18)
+  I  lo10         ice        at (10,18)
+  I  lo11         ice        at (11,18)
+  I  lo12         ice        at (12,18)
+  I  lo13         ice        at (13,18)
+  I  lo14         ice        at (14,18)
+  I  lo15         ice        at (15,18)
+  I  lo16         ice        at (16,18)
+  I  lo17         ice        at (17,18)
+  I  lo18         ice        at (18,18)
+  I  lo19         ice        at (19,18)
+  I  lo20         ice        at (20,18)
+  I  hi10         ice        at (10,14)
+  I  hi11         ice        at (11,14)
+  I  hi12         ice        at (12,14)
+  I  hi13         ice        at (13,14)
+  I  hi14         ice        at (14,14)
+  I  hi15         ice        at (15,14)
+  I  hi16         ice        at (16,14)
+  I  hi17         ice        at (17,14)
+  I  hi18         ice        at (18,14)
+  I  hi19         ice        at (19,14)
+  I  hi20         ice        at (20,14)
+  f  pad          freezepad  at (6,14)  -> pool
+  W  pool         pool       at (10,9)  6x1  <- pad  duration 300
+  D  doorA        door       at (21,17)  <- scale, buttonA (needs 2)
+  O  stone        boulder    at (21,8)
+  p  scale        plate      at (37,17)  -> doorA  weight heavy
+  b  buttonA      button     at (31,17)  -> doorA, trapA  mode timed  duration 112
+  D  trapA        door       at (30,18)  2x1  <- buttonA
+  I  wall         ice        at (25,15)  1x3
+  D  doorB        door       at (9,13)  <- buttonB
+  b  buttonB      button     at (2,6)  -> doorB, trapB  mode timed  duration 104
+  D  trapB        door       at (2,7)  2x1  <- buttonB
+  *  gemWater     gem        at (12,8)  water
+  *  gemEarth     gem        at (18,8)  earth
+  *  gemFire      gem        at (37,13)  fire
+  X  exit_37      exit       at (1,13)  water
+  X  exit_38      exit       at (2,13)  fire
+  X  exit_39      exit       at (3,13)  earth
+  !  cpEast       checkpoint at (22,16)
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

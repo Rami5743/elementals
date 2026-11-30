@@ -1,0 +1,10 @@
+{
+  "order": 266,
+  "challenge": "motor",
+  "core": "fire-starts-the-ice-run-before-its-door-opens",
+  "ideas": [
+    "ice-holds-fire-once",
+    "timed-window",
+    "twist-stranding"
+  ]
+}
