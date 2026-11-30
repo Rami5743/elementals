@@ -11,6 +11,11 @@
     ]
   ],
   "parTicks": 6000,
+  "hints": [
+    "The stone outweighs any two of you, but not all three: it can lift Fire and Water together, or Earth alone.",
+    "Only Earth can put the stone back on the hoist, so whoever rides last has to call the hoist and still reach the scale before the stone does.",
+    "The gate in the tunnel opens only while both plates on the summit are held."
+  ],
   "tiles": [
     "########################################",
     "########################################",

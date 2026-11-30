@@ -63,7 +63,6 @@ const earth = function* (c) {
   yield* until(c, () => c.ent('gate').s.open >= 90, 0, 3000, 'the summit to open the gate');
   yield* go(c, 4.5);
   yield* interact(c);
-  yield* wait(c, +(process.env.RF_DELAY ?? 0)); // TEMP probe
   yield* go(c, 21.5);
   yield* climbTo(c, 16);                    // up through the low grating (earth's gem)
   yield* climbTo(c, 14);                    // up through the approach floor
@@ -73,13 +72,96 @@ const earth = function* (c) {
   yield* go(c, 28);
 };
 
+// ---- Shortcuts that must fail -------------------------------------------------------------
+
+/** Everybody on the far pan for the first fall: 1 + 1 + 2 outweighs the stone's 3, nobody rises. */
+const fireAllAboard = function* (c) {
+  yield* go(c, 10);
+  c.flag('fireOn');
+  yield* until(c, () => c.bottom <= SUMMIT + 1, 0, 2500, 'the scale to lift fire with everyone aboard');
+  yield* go(c, 29);
+};
+const waterAllAboard = function* (c) {
+  yield* go(c, 12);
+  c.flag('waterOn');
+  yield* until(c, () => c.bottom <= SUMMIT + 1, 0, 2500, 'the scale to lift water with everyone aboard');
+  yield* go(c, 30);
+};
+const earthAllAboard = function* (c) {
+  yield* until(c, () => c.has('fireOn') && c.has('waterOn') && scale(c).d <= -120, 0, 2000, 'the pair on the far pan');
+  yield* go(c, 4.5);
+  yield* interact(c);
+  yield* go(c, 11);                         // onto the sunk far pan, beside the pair, before the stone lands
+  yield* until(c, () => c.bottom <= SUMMIT + 1, 0, 2500, 'the scale to lift all three');
+  yield* go(c, 28);
+};
+
+/** Fire stands on Water's head under the summit hatch and jumps up through it. */
+const waterLadder = function* (c) {
+  yield* go(c, 26);
+  c.flag('ladder');
+  yield* wait(c, 900);
+};
+const fireOffTheHead = function* (c) {
+  yield* until(c, () => c.has('ladder'), 0, 900, 'water under the hatch');
+  yield* go(c, 24.5);
+  yield* leap(c, 26);                       // onto Water's head
+  for (let k = 0; k < 4; k++) {
+    for (let t = 0; t < 20; t++) yield IN_JUMP;
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'fire to land');
+    if (c.bottom <= SUMMIT + 1) break;
+  }
+  yield* until(c, () => c.bottom <= SUMMIT + 1, 0, 60, 'fire up through the hatch from a head');
+  yield* go(c, 29);
+};
+const earthWaits = function* (c) {
+  yield* wait(c, 600);
+};
+
+/** After the first ride the pair goes straight home, so the gate stays shut and Earth cannot reach the far pan. */
+const fireStraightHome = function* (c) {
+  yield* go(c, 10);
+  c.flag('fireOn');
+  yield* until(c, () => c.bottom <= SUMMIT + 1, 0, 3000, 'the scale to lift fire');
+  yield* go(c, 37);
+  yield* go(c, 29);
+};
+const waterStraightHome = function* (c) {
+  yield* go(c, 19);
+  yield* go(c, 12);
+  c.flag('waterOn');
+  yield* until(c, () => c.bottom <= SUMMIT + 1, 0, 3000, 'the scale to lift water');
+  yield* go(c, 30);
+};
+const earthWithoutTheGate = function* (c) {
+  yield* until(c, () => c.has('fireOn') && c.has('waterOn'), 0, 2000, 'the pair on the far pan');
+  yield* go(c, 4.5);
+  yield* interact(c);
+  yield* go(c, 14);
+  yield* until(c, () => scale(c).d >= 120 && onSummit(c.player('fire')) && onSummit(c.player('water')), 0, 3000, 'ride 1');
+  yield* go(c, 7.6);
+  yield* loadHoist(c);
+  yield* go(c, 4.5);
+  yield* interact(c);
+  yield* go(c, 21.5);                       // the gate is shut: nobody holds the summit plates
+  yield* climbTo(c, 16);
+  yield* climbTo(c, 14);
+  yield* go(c, 11);
+  yield* until(c, () => c.bottom <= SUMMIT + 1, 0, 2000, 'the scale to lift earth');
+  yield* go(c, 28);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'All three ride the first fall', scripts: { fire: fireAllAboard, water: waterAllAboard, earth: earthAllAboard } },
+        { name: 'Fire jumps through the summit hatch from Water\'s head', scripts: { fire: fireOffTheHead, water: waterLadder, earth: earthWaits } },
+        { name: 'The pair goes home and Earth runs for the far pan anyway', scripts: { fire: fireStraightHome, water: waterStraightHome, earth: earthWithoutTheGate } },
+      ],
     },
   ],
   roles: {

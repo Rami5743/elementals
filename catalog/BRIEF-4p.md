@@ -49,13 +49,13 @@ together. `twist-undo`×38, `quorum`×33, `twist-order`×11, `timed-window`×8, 
 - `fence-opens-under-the-escort` — A fence of one-tile doors across one lane, each door wired to a plate in a parallel lane that only the partner can walk (the liquid on each lane's floor decides who walks which), so at every moment the only gap in the fence is the one the partner's position names: the escort carries the hole along and the walker can only ever be where the escort lets them. Wired straight, the hole is under the escort and the pair walk side by side; wired mirror-wise, the first door belongs to the far end of the escort's lane, so the escort must go to the far end first and walk BACK while the walker goes forward, which nobody expects of an escort. Laid on a belt running toward the far end, the escort's lane is a free ride out and a treadmill back: every pause carries the escort off the plate and shuts the door in front of the walker. And with two fenced lanes, each one's doors keyed by the other's plates and travelled in opposite directions, nobody can lead: the pair leapfrog, each standing still as the other's key in turn.
 - `chinese-rings-lock` — The Chinese rings (baguenaudier) built out of levers and gates: lever 1 is always in reach, and lever k stands behind a gate that is open only while lever k-1 is ON and behind inverted gates that are open only while every earlier lever is OFF. The levers then count in a Gray code with one legal path through it, so reaching the last lever takes 2^(n-1) throws in an order nobody reads off the map (1, 2, 1, 3, 1, 2, 1, 4 for four), and lever 1, the one that looks finished after the first throw, is thrown four times, half of them OFF. Split the levers between two players behind their own liquids and the rings alternate hands, and whoever is inside a room when the partner throws the lever that rules its gate is shut in until the partner throws it back, so the order of leaving rooms is part of the puzzle. Every throw can be undone and every upper room has a one-way chute out, so no mistake is fatal; it only costs throws.
 - `air-pumps-the-plank` — A seesaw between three storeys (floor, landings at its level position, galleries at its top) where nobody can climb but Air, whom a gentle draught lifts alone: so the only height anybody ever gains for free is Air's, and the plank is the only machine that turns it into somebody else's. Air weighs a whole body on the plank (on a rope only half, where this would not work), so every time Air rides a draught up and steps onto the high pan it is one more body there: against one partner it ties the plank and parks them on a landing half a storey up; with the crate or a second rider beside it, it outweighs and lifts. Each pump spends the climb, because Air rides down again with the pan. The party therefore rises half a storey per climb, the crate is loaded once and becomes a standing counterweight that Air tops up, and the partners have to keep stepping off onto the landings and back on, giving up the height they hold so the next tie can carry someone else.
+- `outrun-the-counterweight` — A seesaw's only counterweight is a boulder that a slow machine delivers onto it (a hoist that climbs, runs over the pan and has its load scraped off by a lintel), and only Earth can load the machine. The stone (3) lifts any two light players or Earth alone, never all three, so it must be spent twice and hauled back between, and the light pair has to ride first. The last ride is always Earth's, and the loader can be the passenger only by calling the machine and beating the stone to the far pan: the delivery time is the head start, and a partner who presses the button for Earth is left below needing a ride only Earth can load.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - chinese-rings-lock + low-roof-no-jump
-- counterweight-leaves-only-by-the-wind + invert-door
 - belt-filter + brake-sets-the-throw
 - fan-band + seam-is-two-keys
 - boulder-carry + glide-dismount
@@ -66,6 +66,7 @@ target.
 - dark + reversible-switch-maze
 - brake-sets-the-throw + lock-per-element
 - boulder-carry + ice-holds-fire-once
+- brake-lets-the-loader-ride + fan-band
 
 ## This repo's 4-player levels
 
