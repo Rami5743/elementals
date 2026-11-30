@@ -7913,6 +7913,70 @@ Entities:
   "  sign_11      sign       at (24,9)  "The scale weighs us all the same."
 ```
 
+## Rockfall (`rockfall`) — 3p, core `earth-loads-the-stone-then-beats-it-to-the-scale`
+
+```
+Rockfall (rockfall) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #pppppp#################################
+ 3  #pp......###############################
+ 4  #pp#.....###############################
+ 5  #pp#.....###############################
+ 6  #pp#.....###############################
+ 7  #pp#...................................#
+ 8  #pp#........................XXX........#
+ 9  #pp#.................p..p...XXX......*.#
+10  #pp#..........############=#########LL##
+11  #pp#..........................##########
+12  #pp#..........................##########
+13  #pp#...........@.@.*..........##########
+14  #pp#zzzzzzzzzz#######==#################
+15  #ppD...........D.....*.#################
+16  #ppD...........D.....==#################
+17  #ppDb@.........D.......#################
+18  #EE#####################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (15,13)  water (17,13)  earth (5,17)
+Entities:
+  z  scale        seesaw     at (4,14)  10x1  range 8
+  O  stone        boulder    at (1,17)
+  E  hoist        elevator   at (1,17)  2x1  <- load_3, load_4, load_5, load_6, load_7, load_8, load_9, load_10, load_11, load_12, load_13, load_14, load_15, load_16, load_17, run_load, call (needs 2)  mode powered  speed 1.5  path (1,18)-(1,3)-(8,3)
+  p  load_3       plate      at (1,3)  2x1  -> hoist  weight heavy
+  p  load_4       plate      at (1,4)  2x1  -> hoist  weight heavy
+  p  load_5       plate      at (1,5)  2x1  -> hoist  weight heavy
+  p  load_6       plate      at (1,6)  2x1  -> hoist  weight heavy
+  p  load_7       plate      at (1,7)  2x1  -> hoist  weight heavy
+  p  load_8       plate      at (1,8)  2x1  -> hoist  weight heavy
+  p  load_9       plate      at (1,9)  2x1  -> hoist  weight heavy
+  p  load_10      plate      at (1,10)  2x1  -> hoist  weight heavy
+  p  load_11      plate      at (1,11)  2x1  -> hoist  weight heavy
+  p  load_12      plate      at (1,12)  2x1  -> hoist  weight heavy
+  p  load_13      plate      at (1,13)  2x1  -> hoist  weight heavy
+  p  load_14      plate      at (1,14)  2x1  -> hoist  weight heavy
+  p  load_15      plate      at (1,15)  2x1  -> hoist  weight heavy
+  p  load_16      plate      at (1,16)  2x1  -> hoist  weight heavy
+  p  load_17      plate      at (1,17)  2x1  -> hoist  weight heavy
+  p  run_load     plate      at (1,2)  6x1  -> hoist  weight heavy
+  b  call         button     at (4,17)  -> hoist, bay_door  mode timed  duration 920
+  D  bay_door     door       at (3,15)  1x3  <- call  invert
+  D  gate         door       at (15,15)  1x3  <- plate_a, plate_b (needs 2)
+  p  plate_a      plate      at (21,9)  -> gate
+  p  plate_b      plate      at (24,9)  -> gate
+  *  gem_24       gem        at (21,15)  earth
+  *  gem_25       gem        at (37,9)  fire
+  *  gem_26       gem        at (19,13)  water
+  X  exit_27      exit       at (28,8)  earth
+  X  exit_28      exit       at (29,8)  fire
+  X  exit_29      exit       at (30,8)  water
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

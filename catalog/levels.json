@@ -7708,6 +7708,46 @@
   ]
  },
  {
+  "id": "rockfall",
+  "name": "Rockfall",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "earth-loads-the-stone-then-beats-it-to-the-scale",
+  "ideas": [
+   "outrun-the-counterweight",
+   "seesaw-balance",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 269,
+  "line": "a seesaw whose only counterweight is a boulder dropped onto it by a machine that takes a fixed time to deliver it. Only Earth can load the stone, so the stone can carry Earth only if Earth loads it, calls it, and then outruns it to the other pan.",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "ent:seesaw",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "roof_embargo",
   "name": "Roof Embargo",
   "source": "mine",

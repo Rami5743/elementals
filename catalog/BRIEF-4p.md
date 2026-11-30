@@ -50,12 +50,14 @@ together. `twist-undo`×38, `quorum`×33, `twist-order`×11, `timed-window`×9, 
 - `chinese-rings-lock` — The Chinese rings (baguenaudier) built out of levers and gates: lever 1 is always in reach, and lever k stands behind a gate that is open only while lever k-1 is ON and behind inverted gates that are open only while every earlier lever is OFF. The levers then count in a Gray code with one legal path through it, so reaching the last lever takes 2^(n-1) throws in an order nobody reads off the map (1, 2, 1, 3, 1, 2, 1, 4 for four), and lever 1, the one that looks finished after the first throw, is thrown four times, half of them OFF. Split the levers between two players behind their own liquids and the rings alternate hands, and whoever is inside a room when the partner throws the lever that rules its gate is shut in until the partner throws it back, so the order of leaving rooms is part of the puzzle. Every throw can be undone and every upper room has a one-way chute out, so no mistake is fatal; it only costs throws.
 - `air-pumps-the-plank` — A seesaw between three storeys (floor, landings at its level position, galleries at its top) where nobody can climb but Air, whom a gentle draught lifts alone: so the only height anybody ever gains for free is Air's, and the plank is the only machine that turns it into somebody else's. Air weighs a whole body on the plank (on a rope only half, where this would not work), so every time Air rides a draught up and steps onto the high pan it is one more body there: against one partner it ties the plank and parks them on a landing half a storey up; with the crate or a second rider beside it, it outweighs and lifts. Each pump spends the climb, because Air rides down again with the pan. The party therefore rises half a storey per climb, the crate is loaded once and becomes a standing counterweight that Air tops up, and the partners have to keep stepping off onto the landings and back on, giving up the height they hold so the next tie can carry someone else.
 - `train-cut-only-at-the-seam` — Stones on a belt travel nose to tail as one train, and a gate cannot cut it: a door that shuts on a stone rests on it and the belt carries the stone on out from under it, so the whole train runs through (measured: a door shut on the middle of a three-stone train let all three pass). The only knife is the seam between two reversible belts. Shut a gate exactly one stone past the seam (a stone is 30 px, a tile 32, so only one stone deep cuts clean: two deep leaves the third straddling the seam, held by both belts and going nowhere), run the near belt into it, and turn the near belt back: the one stone over the seam stays pressed against the gate and the rest of the train goes home. So stones cross one at a time and only in the direction the gate faces; the other way they can only go all together, and a layout that needs one stone on the far side starts with sending all of them away from it. A plate under the pocket can shut the way back from the near belt's lever, so whoever turns the near belt is held there while the pocket is full and needs a partner to open the gate.
+- `outrun-the-counterweight` — A seesaw's only counterweight is a boulder that a slow machine delivers onto it (a hoist that climbs, runs over the pan and has its load scraped off by a lintel), and only Earth can load the machine. The stone (3) lifts any two light players or Earth alone, never all three, so it must be spent twice and hauled back between, and the light pair has to ride first. The last ride is always Earth's, and the loader can be the passenger only by calling the machine and beating the stone to the far pan: the delivery time is the head start, and a partner who presses the button for Earth is left below needing a ride only Earth can load.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - first-grating-catches-the-counterweight + reversible-switch-maze
+- outrun-the-counterweight + reversible-switch-maze
 - boulder-carry + partner-builds-your-landing
 - glide-dismount + trigger-from-above
 - fan-band + glide-dismount
@@ -66,7 +68,6 @@ target.
 - float-moves-only-for-its-wader + lock-per-element
 - chinese-rings-lock + head-stack
 - low-roof-no-jump + seam-is-two-keys
-- glide-dismount + hoist-one-way-for-cargo
 
 ## This repo's 4-player levels
 
