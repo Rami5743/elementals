@@ -9,7 +9,7 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 4500,
   "hints": [
     "Only Air can spin a turbine, and the one in the roof is out of reach from the floor.",
     "Air can glide with something on its head. Earth cannot cross the pit any other way.",
@@ -62,7 +62,7 @@
       "type": "turbine",
       "x": 1,
       "y": 6,
-      "duration": 420,
+      "duration": 480,
       "targets": [
         "gate",
         "hatch"

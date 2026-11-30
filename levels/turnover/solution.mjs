@@ -102,13 +102,112 @@ const air = function* (c) {
   yield* go(c, 28);
 };
 
+// ---- shortcuts that must fail ------------------------------------------------------------
+
+/** Earth loads the stone and then just waits at the ladder spot, never lending its head. */
+const earthLoadsAndIdles = function* (c) {
+  yield* until(c, () => stoneX(c) >= 10, IN_RIGHT, 600, 'the stone onto the hatch');
+  yield* until(c, () => c.tx < 2.5, IN_LEFT, 600, 'back in the ladder room');
+  yield* until(c, () => c.tx > 3.4, IN_RIGHT, 120, 'out of the way, east of the niche');
+};
+/** Air tries every way at the clock without Earth: straight up from under the niche, and leaping in
+ * from the shelf and from the passage mouth. */
+const airAloneAtTheClock = function* (c) {
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 12 * TILE && c.tx < 4.5, IN_LEFT, 200, 'down into the ladder room');
+  // a full jump, steering left the whole way: true while the clock has come on
+  function* leapLeft() {
+    for (let t = 0; t < 200; t++) {
+      yield IN_LEFT | (t < 30 ? IN_JUMP : 0);
+      if (on(c, 'clock')) return;
+      if (t > 5 && c.me.grounded === 1) return;
+    }
+  }
+  for (let i = 0; i < 3 && !on(c, 'clock'); i++) {
+    yield* until(c, () => c.tx < 1.36, IN_LEFT, 120, 'under the niche');
+    yield* leapLeft();                       // straight up from under the niche
+    if (on(c, 'clock')) break;
+    yield* go(c, 3.5);
+    yield* leapLeft();                       // a running leap in from the shelf
+    if (on(c, 'clock')) break;
+  }
+  if (!on(c, 'clock')) throw new Error('the clock is out of reach without Earth to stand on');
+};
+
+/** Earth sets off for the bank on foot, through the passage over the gallery. */
+const earthWalksToTheBank = function* (c) {
+  yield* until(c, () => stoneX(c) >= 10, IN_RIGHT, 600, 'the stone onto the hatch');
+  yield* until(c, () => c.tx < 4.2, IN_LEFT, 600, 'back in the ladder room');
+  yield* hopTo(c, 1, 5.5, 30);
+  yield* until(c, () => c.tx > 12.5, IN_RIGHT, 600, 'the bank, on foot');
+};
+const airWaitsOnTheBank = function* (c) {
+  yield* airToBank(c);
+};
+
+/** Earth climbs onto Air's head and Air carries it along the passage to the bank. */
+const earthRides = function* (c) {
+  yield* until(c, () => stoneX(c) >= 10, IN_RIGHT, 600, 'the stone onto the hatch');
+  yield* until(c, () => c.tx < 1.5, IN_LEFT, 600, 'back in the ladder room');
+  c.flag('ready');
+  yield* until(c, () => c.has('under'), 0, 600, 'air underneath');
+  const air = c.player('air');
+  for (let t = 0; t < 120 && !(c.me.grounded === 1 && c.bottom === air.y); t++) {
+    const ax = (air.x + 10) / TILE;
+    yield (c.tx < ax - 0.1 ? IN_RIGHT : c.tx > ax + 0.1 ? IN_LEFT : 0) | (t < 20 ? IN_JUMP : 0);
+  }
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === air.y, 0, 60, 'standing on air');
+  c.flag('aboard');
+  yield* until(c, () => c.has('arrived'), 0, 900, 'the ride');
+};
+const airCarriesEarthOverTheGallery = function* (c) {
+  yield* waitFlag(c, 'ready');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 12 * TILE, IN_LEFT, 200, 'down into the ladder room');
+  yield* go(c, 3.2);
+  c.flag('under');
+  yield* waitFlag(c, 'aboard');
+  yield* until(c, () => c.tx >= 4.3, IN_RIGHT, 120, 'the foot of the passage, with Earth aboard');
+  const rider = c.player('earth');
+  if (rider.y + 30 !== c.me.y) throw new Error(`earth fell off before the leap (earth ${((rider.x + 13) / TILE).toFixed(2)},${((rider.y + 30) / TILE).toFixed(2)})`);
+  for (let t = 0; t < 40; t++) yield IN_RIGHT | (t < 30 ? IN_JUMP : 0); // the stack leaps into the passage
+  for (let t = 0; t < 600 && !(c.tx > 12.5 || c.state.deaths > 0); t++) yield IN_RIGHT;
+  const e = c.player('earth');
+  if (!(c.tx > 12.5 || c.state.deaths > 0)) throw new Error(`stuck: air ${c.tx.toFixed(2)},${(c.bottom / TILE).toFixed(2)} earth ${((e.x + 13) / TILE).toFixed(2)},${((e.y + 30) / TILE).toFixed(2)}`);
+  if (c.state.deaths > 0) throw new Error('the 1-tall passage scraped Earth off onto the mist, and Earth died');
+  c.flag('arrived');
+};
+
+/** Air goes for the stone before anyone has started the clock. */
+const earthLoadsOnly = function* (c) {
+  yield* until(c, () => stoneX(c) >= 10, IN_RIGHT, 600, 'the stone onto the hatch');
+  c.flag('pushed');
+  yield* until(c, () => c.tx < 2.5, IN_LEFT, 600, 'back in the ladder room');
+};
+const airTakesTheStoneEarly = function* (c) {
+  yield* waitFlag(c, 'pushed');
+  yield* until(c, () => c.tx >= 12.1, IN_RIGHT, 300, 'the end of the passage');
+  for (let t = 0; t < 120 && c.me.grounded !== 1; t++) yield c.tx > 12.4 ? IN_LEFT : c.tx < 12.2 ? IN_RIGHT : 0;
+  const stone = c.ent('stone');
+  for (let i = 0; i < 5; i++) {
+    yield* go(c, 10);
+    yield* until(c, () => stone.s.y + 30 === c.me.y || c.me.grounded === 0, IN_JUMP, 30, 'hop');
+    yield* until(c, () => c.me.grounded === 1, 0, 90, 'land');
+    yield* wait(c, 20);
+  }
+  yield* until(c, () => stone.s.y + 30 === c.me.y, 0, 1, 'the stone on my head with the clock stopped');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['earth', 'air'],
       scripts: { earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air reaches the clock without Earth', scripts: { earth: earthLoadsAndIdles, air: airAloneAtTheClock }, maxTicks: 2000 },
+        { name: 'Earth walks to the bank through the passage', scripts: { earth: earthWalksToTheBank, air: airWaitsOnTheBank }, maxTicks: 2000 },
+        { name: 'Air carries Earth through the passage', scripts: { earth: earthRides, air: airCarriesEarthOverTheGallery }, maxTicks: 2000 },
+        { name: 'Air takes the stone before the clock is running', scripts: { earth: earthLoadsOnly, air: airTakesTheStoneEarly }, maxTicks: 2000 },
+      ],
     },
   ],
   roles: {
