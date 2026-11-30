@@ -7118,6 +7118,41 @@
   ]
  },
  {
+  "id": "portcullis",
+  "name": "Portcullis",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "two-speed-doors-pass-only-in-the-changeover",
+  "ideas": [
+   "slow-door-outlives-its-signal",
+   "timed-window",
+   "machine-strands-operator"
+  ],
+  "order": 365,
+  "line": "a gate that opens only while one of its doors is still on its way. Every gate here is a fourteen-tile portcullis and a three-tile shutter in the same doorway, on the same key, one of them inverted. Whichever way the key is set, one of the two is shut, so the doorway looks impassable. But a door moves 4 px a tick: the shutter changes in under half a second, the portcullis takes nearly two. For about a second and a half after a key changes, both are up, and that is the only way through. Whoever turns a key is always too far away to use the window it makes.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "tile:lava",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "porter",
   "name": "Porter",
   "source": "mine",

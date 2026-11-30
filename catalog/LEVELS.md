@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 207 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 208 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (70)
@@ -853,7 +853,7 @@ Totals: 79 campaign levels, 207 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (67)
+## 4 players — this repo (68)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1116,6 +1116,10 @@ Totals: 79 campaign levels, 207 in this repo, of which 11 now ship in the campai
   - idea: the key is held by whoever is outweighed. Two plates hang over the *raised* positions of a rope's two platforms, a body's height above where anybody can stand, so a plate is pressed only by what rides up into it, and what rides up is always the lighter side. The weight never holds the key; it holds up whoever does. And because a rope with equal sides stays wherever it is, a tip set by a heavy body is kept by anything that weighs the same as what it is holding up: at the end two crates hold the vault door open between them with nobody aboard.
   - ideas: outweighed-holds-the-key, object-as-permanent-switch, twist-backwards
   - features: ent:box ent:door ent:plate ent:pulley opt:heavy-plate opt:seesaw-range tile:lava tile:one-way tile:water
+- **Portcullis** `portcullis` (4p: fire+water+earth+air) core=`two-speed-doors-pass-only-in-the-changeover` challenge=motor par=6000
+  - idea: a gate that opens only while one of its doors is still on its way. Every gate here is a fourteen-tile portcullis and a three-tile shutter in the same doorway, on the same key, one of them inverted. Whichever way the key is set, one of the two is shut, so the doorway looks impassable. But a door moves 4 px a tick: the shutter changes in under half a second, the portcullis takes nearly two. For about a second and a half after a key changes, both are up, and that is the only way through. Whoever turns a key is always too far away to use the window it makes.
+  - ideas: slow-door-outlives-its-signal, timed-window, machine-strands-operator
+  - features: ent:door ent:elevator ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:door tile:lava tile:mud tile:one-way tile:water
 
 ## 4 players — campaign (23)
 
