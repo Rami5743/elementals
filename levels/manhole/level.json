@@ -13,9 +13,9 @@
   "parTicks": 3600,
   "hints": [
     "A lid is shut only while somebody stands on the plate at the bottom of its pit, and you can only climb out of a pit back the way you came.",
-    "Only Earth is heavy enough to hold the middle lid.",
-    "A lever shuts lids for good, and anyone still under one: climb out before it is thrown.",
-    "The last lever also bars the doors. Throw it back once everybody is over."
+    "Only Earth is heavy enough for the last two lids, and Earth cannot hold both at once.",
+    "The lever at the bottom of the last pit shuts the first two lids for good, and anyone still under them: climb out before it is thrown.",
+    "Both levers bar the doors. Throw each one back once nobody needs it."
   ],
   "tiles": [
     "########################################",
@@ -110,6 +110,7 @@
       "x": 29,
       "y": 15,
       "w": 2,
+      "weight": "heavy",
       "targets": [
         "lid3"
       ]
@@ -117,11 +118,12 @@
     {
       "id": "lever_a",
       "type": "lever",
-      "x": 24,
-      "y": 11,
+      "x": 28,
+      "y": 15,
       "targets": [
         "lid1",
-        "lid2"
+        "lid2",
+        "bar"
       ]
     },
     {
@@ -161,12 +163,12 @@
       "id": "gem_water",
       "type": "gem",
       "element": "water",
-      "x": 28,
-      "y": 15
+      "x": 23,
+      "y": 11
     },
     {
       "type": "exit",
-      "element": "water",
+      "element": "earth",
       "x": 35,
       "y": 10
     },
@@ -178,7 +180,7 @@
     },
     {
       "type": "exit",
-      "element": "earth",
+      "element": "water",
       "x": 37,
       "y": 10
     }

@@ -384,3 +384,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'outrun-the-counterweight': { kind: 'spine', note: "A seesaw's only counterweight is a boulder that a slow machine delivers onto it (a hoist that climbs, runs over the pan and has its load scraped off by a lintel), and only Earth can load the machine. The stone (3) lifts any two light players or Earth alone, never all three, so it must be spent twice and hauled back between, and the light pair has to ride first. The last ride is always Earth's, and the loader can be the passenger only by calling the machine and beating the stone to the far pan: the delivery time is the head start, and a partner who presses the button for Earth is left below needing a ride only Earth can load." },
 });
+
+// Coined while building Manhole (2026-11-30).
+Object.assign(IDEAS, {
+  'lid-roofs-its-pier': { kind: 'spine', note: "A wide door laid flush over a pit is a lid: a bridge to everyone walking over it and a roof to anyone in the pit under it. Wired inverted to a plate on the pit's floor, it is shut exactly while somebody stands down there, so the only person who can ever build the bridge is the one person who cannot use it, and the pier is sealed in for as long as the bridge stands. The pit is four deep with its only step on the near side, so the pier can climb out once the lid lifts, but only back where it started: every crossing leaves the pier behind. A lever that shuts lids from elsewhere fetches the piers, but only those who have already climbed out, since the throw that bridges a pit also roofs whoever is still in it; and a heavy plate under two lids makes Earth the only pier for both, so Earth has to be stranded, fetched and sent down again." },
+});
