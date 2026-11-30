@@ -2,7 +2,13 @@
   "id": "under_the_ice",
   "name": "Under the Ice",
   "order": 368,
-  "description": "The lake freezes only from underneath.",
+  "description": "The lake freezes only from a pit under it, and whoever freezes it cannot climb out.",
+  "hints": [
+    "Only Water can walk on water. Where does her crawlway lead?",
+    "The ice lasts only while Water is in the pit. Cross while she holds it, then go and get her.",
+    "The cell opens from the cellar under the far bank. What there is heavy enough?",
+    "The lift lands where the scale is. Step off before Air calls it."
+  ],
   "supports": [
     [
       "fire",
@@ -11,7 +17,7 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 5400,
   "tiles": [
     "########################################",
     "########################################",
@@ -82,7 +88,7 @@
     {
       "id": "scale",
       "type": "plate",
-      "x": 37,
+      "x": 31,
       "y": 19,
       "weight": "heavy",
       "targets": [
@@ -111,12 +117,12 @@
           19
         ]
       ],
-      "speed": 2
+      "speed": 1.5
     },
     {
       "id": "turbine",
       "type": "turbine",
-      "x": 26,
+      "x": 38,
       "y": 15,
       "duration": 300,
       "targets": [
@@ -126,8 +132,8 @@
     {
       "type": "gem",
       "element": "water",
-      "x": 14,
-      "y": 19
+      "x": 20,
+      "y": 11
     },
     {
       "type": "gem",
@@ -138,37 +144,37 @@
     {
       "type": "gem",
       "element": "earth",
-      "x": 36,
-      "y": 18
+      "x": 30,
+      "y": 19
     },
     {
       "type": "gem",
       "element": "air",
-      "x": 27,
-      "y": 15
+      "x": 38,
+      "y": 16
     },
     {
       "type": "exit",
       "element": "air",
-      "x": 35,
-      "y": 10
-    },
-    {
-      "type": "exit",
-      "element": "fire",
-      "x": 37,
-      "y": 10
-    },
-    {
-      "type": "exit",
-      "element": "earth",
       "x": 38,
       "y": 10
     },
     {
       "type": "exit",
-      "element": "water",
+      "element": "fire",
       "x": 36,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 37,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 35,
       "y": 10
     }
   ]
