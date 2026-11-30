@@ -6213,6 +6213,41 @@
   ]
  },
  {
+  "id": "lock_flight",
+  "name": "Lock Flight",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "one-more-held-plate-shuts-the-gate",
+  "ideas": [
+   "exact-count-gate",
+   "twist-order",
+   "twist-undo"
+  ],
+  "order": 267,
+  "line": "the exact-count gate. Each gate is two doors in the same doorway on the same plates: one opens when k plates are held, the other (inverted) shuts when k + 1 are. So the gate is open for exactly k held plates, and one more shuts it. A plate counts once however many stand on it.",
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:1",
+   "opt:required:2",
+   "opt:required:3",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "lock_train",
   "name": "Lock Train",
   "source": "mine",
