@@ -3872,6 +3872,55 @@ Entities:
   X  exit_14      exit       at (35,11)  water
 ```
 
+## Stand-Ins (`stand_ins`) — 2p, core `the-well-reads-its-keys-by-storey-so-the-stack-must-be-turned-over`
+
+```
+Stand-Ins (stand_ins) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ######....D......D.........D...........#
+ 3  ######....D......D.........D...........#
+ 4  ######*...D......D.........D...........#
+ 5  ######\...D......D.........D.....X.X...#
+ 6  #######\.xD....p.D.........D.....X.X...#
+ 7  ###########.######===###################
+ 8  ###########.######...###################
+ 9  ######....#......I===###################
+10  ######....#......IO..###################
+11  ######..*.#......I######################
+12  ######\.==#....../######################
+13  #######\....@l@./#######################
+14  ###########p############################
+15  ###########p############################
+16  ###########E############################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (14,13)  earth (12,13)
+Entities:
+  E  lift         elevator   at (11,16)  <- lever  path (11,16)-(11,14)
+  l  lever        lever      at (13,13)  -> lift
+  p  lower_key    plate      at (11,15)  -> storedoor  weight heavy
+  p  upper_key    plate      at (11,14)  -> exitdoor  weight heavy
+  D  storedoor    door       at (17,2)  1x5  <- lower_key
+  p  cratekey     plate      at (15,6)  -> cratedoor  weight heavy
+  D  cratedoor    door       at (10,2)  1x5  <- cratekey
+  D  exitdoor     door       at (27,2)  1x5  <- upper_key
+  x  crate        box        at (9,6)
+  O  rock         boulder    at (18,10)
+  I  ice          ice        at (17,9)  1x3
+  X  exit_11      exit       at (33,5)  fire
+  X  exit_12      exit       at (35,5)  earth
+  *  gem_fire     gem        at (6,4)  fire
+  *  gem_earth    gem        at (8,11)  earth
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
