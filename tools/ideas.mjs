@@ -334,3 +334,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'ice-holds-fire-once': { kind: 'spine', note: "Ice counts Fire's touch per block, 20 ticks in all, ever, and never forgets it, so a run of one-tile ice blocks over sludge is a floor that bears Fire exactly once: a full-speed crossing costs 17 ticks of every block, a second crossing melts the first block under him, and he can never stop on it (three ticks later he is in the sludge). Everyone else walks it, waits on it and crosses it as often as they like. So a door at the far end of a run has to open while Fire is already on the ice: wired to a timed button on the far side that runs out before a full run is over, it makes him set off before his partner presses it, and the partner must press on his word. And because a run takes Fire only once, the way out and the way home are two different runs; taking the easy one out (its door behind you) spends the only one that leads back." },
 });
+
+// Coined while building Homecoming (2026-11-30).
+Object.assign(IDEAS, {
+  'home-plate-circuit': { kind: 'spine', note: "Every exit stands on a plate that covers the whole bay behind its door, and only its owner can enter the bay, so being home IS a switch: the doors into the bays are wired to each other's home plates. The win needs all four plates held at once, but the way there does not: two players hold each other's doors, so one of them can only get in while a stand-in (Air hovering on a plate under the roof) holds the other's, and a player who is already home has to come out again to let someone else's door open." },
+});
