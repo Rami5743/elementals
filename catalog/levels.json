@@ -6249,6 +6249,41 @@
   }
  },
  {
+  "id": "leapfrog",
+  "name": "Leapfrog",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "jump-off-a-partner-at-the-top-of-their-jump",
+  "ideas": [
+   "throw-off-a-jumping-partner",
+   "twist-undo",
+   "hold-switch"
+  ],
+  "order": 170,
+  "line": "the throw. Stand on your partner's head while they jump, and jump off near the top of their jump: you go far higher than anyone can jump, or climb from a partner who is standing still. Measured for Fire and Water: alone 2.69 tiles; off a standing partner 3.63; off a partner who jumped 6-26 ticks before you, 5 tiles or more (best 6.31, at about 16 ticks). Every shelf in this level is four or five tiles up, so only a pair jumping together ever reaches one, and the one who threw always stays on the ground.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "opt:elevator:powered",
+   "opt:invert:door",
+   "opt:latch",
+   "opt:required:2",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "letterbox",
   "name": "Letterbox",
   "source": "mine",
