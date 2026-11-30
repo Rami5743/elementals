@@ -11,9 +11,9 @@
   ],
   "parTicks": 6000,
   "hints": [
-    "Jump up under the crate on the grating: it lands on your head. Wearing it, you hold the plates that hang at head height in the upper gallery.",
-    "You can only take the crate off by dropping through a grating; it stays lying there, and only someone underneath can jump up and put it on.",
-    "Only Fire can stand on the plate in the lava tunnel, so the crate crosses the gallery door on Water. Only Fire can come home through the tunnel, so the last door is held by Fire."
+    "Jump up under the crate on a grating and it lands on your head. Wearing it, you hold the plates that hang at head height in the gallery.",
+    "The crate only comes off if you drop through a grating: it stays lying there, and only somebody underneath can put it on.",
+    "Only Fire stands in lava, so only Fire can hold the plate in the tunnel, and only Fire gets home through it. Work out who must be wearing the crate at each door."
   ],
   "tiles": [
     "########################################",
@@ -28,24 +28,24 @@
     "########################################",
     "########################################",
     "########################################",
-    "#...........................#..........#",
-    "#...........................#..........#",
-    "#########=#############=#####..........#",
+    "#.............................#........#",
+    "#.............................#........#",
+    "###=##########=############=###........#",
     "#......................................#",
-    "#........#.............#...............#",
-    "#.......###...........###..............#",
-    "################.###################.###",
-    "################.....................###",
-    "################LLLLLLLLLLLLLLLLLLLLL###",
+    "#..L..........#............#...........#",
+    "#.###........###..........###..........#",
+    "####################.###############.###",
+    "####################.................###",
+    "####################LLLLLLLLLLLLLLLLL###",
     "########################################"
   ],
   "spawns": {
-    "water": [
-      2,
+    "fire": [
+      7,
       17
     ],
-    "fire": [
-      4,
+    "water": [
+      12,
       17
     ]
   },
@@ -53,13 +53,13 @@
     {
       "id": "hat",
       "type": "box",
-      "x": 9,
+      "x": 3,
       "y": 13
     },
     {
       "id": "c1",
       "type": "plate",
-      "x": 3,
+      "x": 10,
       "y": 12,
       "targets": [
         "d1"
@@ -68,37 +68,53 @@
     {
       "id": "c2",
       "type": "plate",
-      "x": 16,
+      "x": 19,
       "y": 12,
       "targets": [
         "d2"
       ]
     },
     {
+      "id": "pa",
+      "type": "plate",
+      "x": 10,
+      "y": 17,
+      "targets": [
+        "ga"
+      ]
+    },
+    {
+      "id": "ga",
+      "type": "door",
+      "x": 6,
+      "y": 12,
+      "h": 2
+    },
+    {
       "id": "d1",
       "type": "door",
-      "x": 13,
+      "x": 17,
       "y": 15,
       "h": 3
     },
     {
       "id": "g1",
       "type": "door",
-      "x": 13,
+      "x": 17,
       "y": 12,
       "h": 2
     },
     {
       "id": "d2",
       "type": "door",
-      "x": 28,
+      "x": 30,
       "y": 15,
       "h": 3
     },
     {
       "id": "pg",
       "type": "plate",
-      "x": 21,
+      "x": 31,
       "y": 19,
       "targets": [
         "g1"
@@ -107,25 +123,25 @@
     {
       "type": "gem",
       "element": "fire",
-      "x": 26,
+      "x": 34,
       "y": 19
     },
     {
       "type": "gem",
       "element": "water",
-      "x": 19,
+      "x": 1,
       "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 32,
+      "y": 16
     },
     {
       "type": "exit",
       "element": "fire",
       "x": 38,
-      "y": 16
-    },
-    {
-      "type": "exit",
-      "element": "water",
-      "x": 31,
       "y": 16
     }
   ]
