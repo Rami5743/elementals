@@ -309,3 +309,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'loader-and-load-take-turns': { kind: 'spine', note: "The one weight that has to end at the top (a boulder only Earth can push) and the one player who can move it are, together, heavier than anything that can be put in the other cage, and each is the only counterweight heavy enough to lift the other. So they take turns on the rope: the loader rides up to the load, rides down with it, steps off to send it up alone, and rides up the other side against it. Stepping off a cage is what makes it rise." },
 });
+
+// Coined while building House of Cards (2026-11-30).
+Object.assign(IDEAS, {
+  'flying-stack-dealt-from-the-top': { kind: 'spine', note: "Air glides exactly the same whatever stands on its head (measured: alone, with Earth, with three partners stacked), so the whole party can make one flight as a tower. In flight any rider can jump off, but takes everyone above them along, so the stack comes apart like a deck dealt from the top: the first to get off has to be the last to climb on. Perches the stack passes under (one-way ledges) are reached only by jumping up through them from the tower, so who stands how high on the launch decides who can be put down where; and Earth, who cannot climb onto a three-high stack from the floor, can only be on top by climbing last from a step." },
+});

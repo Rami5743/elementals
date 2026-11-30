@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 194 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 195 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (64)
@@ -813,7 +813,7 @@ Totals: 79 campaign levels, 194 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (64)
+## 4 players — this repo (65)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1064,6 +1064,10 @@ Totals: 79 campaign levels, 194 in this repo, of which 11 now ship in the campai
   - idea: the loader and its load taking turns on a rope. The boulder has to end at the top, only Earth can push it, and Earth and the boulder together (5) outweigh anything that can be put in the other cage, so each has to be the counterweight that lifts the other.
   - ideas: loader-and-load-take-turns, twist-undo, belt-filter
   - features: ent:belt ent:boulder ent:box ent:door ent:fan ent:plate ent:pulley opt:belt:blocks-earth opt:belt:walkable opt:fan:lifts-all opt:heavy-plate opt:latch opt:required:2 opt:seesaw-range
+- **House of Cards** `house_of_cards` (4p: fire+water+earth+air) core=`deck-dealt-from-the-glider` challenge=motor par=5000
+  - idea: `flying-stack-dealt-from-the-top`. Air glides exactly the same whatever stands on its head, even all three partners stacked, so the party flies as one tower. In flight anybody can jump off, but they take everyone above them along. The stack is a deck dealt from the top: the first to get off must be the last to climb on.
+  - ideas: flying-stack-dealt-from-the-top, glide-passenger, machine-strands-operator, twist-undo
+  - features: ent:door ent:elevator ent:freezepad ent:ice ent:lever ent:plate ent:pool opt:elevator:loop opt:elevator:powered opt:heavy-plate opt:invert:elevator opt:pool-timed tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

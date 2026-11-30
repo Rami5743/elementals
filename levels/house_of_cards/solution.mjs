@@ -110,6 +110,8 @@ const water = function* (c) {
   yield* boardL0(c);
   c.flag('water-on-l0');
   yield* until(c, () => l0(c) === 9 * TILE, 0, 1500, 'the pit lift up');
+  yield* waitFlag(c, 'earth-off-water');
+  yield* go(c, 7.3); // off the lift before it goes down again
   yield* waitFlag(c, 'earth-on-step');
   yield* waitFlag(c, 'fire-on');
   yield* go(c, 6.5);
@@ -118,9 +120,12 @@ const water = function* (c) {
   c.flag('water-on');
   // ride until past the door, then up through the second ledge onto the freeze pad
   yield* until(c, () => c.tx >= 20.3, 0, 900, 'water past the door');
-  yield* dismount(c, 23); // the gem at the far end of the ledge
-  yield* go(c, 22);
+  yield* dismount(c, 22); // straight onto the pad
   yield* until(c, () => c.ent('pool').s.on === 1, 0, 60, 'the pool to freeze');
+  // once they are down, the gem at the far end of the ledge (the pool stays iced for 5 s)
+  yield* waitFlag(c, 'landed');
+  yield* go(c, 24);
+  yield* go(c, 22);
   // stay on the pad until both are off the ice and the tunnel door is open
   yield* waitFlag(c, 'g-open');
   yield* until(c, () => c.player('air').y > 17 * TILE && c.player('fire').y > 17 * TILE, 0, 600, 'the others off the ice');
@@ -177,13 +182,105 @@ const earth = function* (c) {
   yield* go(c, 38);
 };
 
+// ---- shortcuts that must fail ---------------------------------------------------------------
+
+/** Earth never gives up the plate: the door ahead is open all along, but the lift up is dead. */
+const earthKeepsThePlate = function* (c) {
+  yield* wait(c, 5900);
+};
+
+/** Water rides on to the landing instead of getting off: nobody has iced the pool Air lands in. */
+const waterStaysAboard = function* (c) {
+  yield* waitFlag(c, 'air-in-place');
+  yield* boardL0(c);
+  c.flag('water-on-l0');
+  yield* until(c, () => l0(c) === 9 * TILE, 0, 1500, 'the pit lift up');
+  yield* waitFlag(c, 'earth-off-water');
+  yield* go(c, 7.3);
+  yield* waitFlag(c, 'earth-on-step');
+  yield* waitFlag(c, 'fire-on');
+  yield* go(c, 6.5);
+  yield* leap(c, c.player('fire').x / TILE + 11 / TILE);
+  yield* until(c, () => onHeadOf(c, 'fire'), 0, 120, 'water on fire');
+  c.flag('water-on');
+  yield* wait(c, 5000);
+};
+
+/** Two flights: Air takes only Earth, who opens the door; Air drops into the pit to fetch the rest. */
+const airTwoFlights = function* (c) {
+  yield* boardL0(c);
+  c.flag('air-on-l0');
+  yield* until(c, () => l0(c) === 9 * TILE, 0, 1500, 'the pit lift up');
+  yield* go(c, 4);
+  c.flag('air-in-place');
+  yield* waitFlag(c, 'stacked');
+  yield* wait(c, 20);
+  let t = 0;
+  while (c.me.grounded === 1 || t < 5) { t++; yield IN_RIGHT | (c.tx > 6.4 ? IN_JUMP : 0); }
+  yield* until(c, () => c.ent('p1').s.on === 1, IN_RIGHT | IN_JUMP, 300, 'earth on the plate');
+  yield* until(c, () => onFloor(c, 20), 0, 600, 'air down in the pit'); // let go: down into the pit
+  yield* boardL0(c);
+  yield* until(c, () => l0(c) === 9 * TILE, 0, 1500, 'the pit lift to carry air back up');
+};
+/** The other two wait in the pit for the second flight. */
+const waitsBelow = function* (c) {
+  yield* wait(c, 5900);
+};
+const earthFliesAlone = function* (c) {
+  yield* waitFlag(c, 'air-on-l0');
+  yield* drop(c);
+  yield* until(c, () => onFloor(c, 20), 0, 300, 'earth in the pit');
+  yield* waitFlag(c, 'air-in-place');
+  yield* boardL0(c);
+  yield* until(c, () => l0(c) === 9 * TILE, 0, 1500, 'the pit lift up');
+  yield* go(c, 6.5);
+  yield* leap(c, 4); // straight onto Air
+  yield* until(c, () => onHeadOf(c, 'air'), 0, 120, 'earth on air');
+  c.flag('stacked');
+  yield* until(c, () => c.tx >= 10.3, 0, 900, 'earth over the first ledge');
+  yield* dismount(c, 13);
+  yield* wait(c, 5000);
+};
+
+/** A tower in the pit beside the landing shelf: Air on top of three still cannot reach it. */
+const earthTowerBase = function* (c) {
+  yield* drop(c);
+  yield* until(c, () => onFloor(c, 20), 0, 300, 'earth in the pit');
+  yield* go(c, 23);
+  c.flag('base');
+  yield* wait(c, 5000);
+};
+const towerRider = (base, flag, x) => function* (c) {
+  yield* waitFlag(c, base);
+  yield* go(c, x);
+  yield* leap(c, 23);
+  yield* until(c, () => c.me.grounded === 1 && Math.abs(c.cx - 23.5 * TILE) < 14, 0, 120, `${c.me.element} on the tower`);
+  c.flag(flag);
+  yield* wait(c, 5000);
+};
+const airFromTheTower = function* (c) {
+  yield* waitFlag(c, 'third');
+  yield* go(c, 21);
+  yield* leap(c, 23);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'air on the tower');
+  for (let i = 0; i < 30; i++) yield IN_JUMP | IN_RIGHT;
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'air to land');
+  if (c.bottom !== 13 * TILE) throw new Error(`air could not reach the landing shelf from the tower (landed at row ${(c.bottom / TILE).toFixed(2)})`);
+  yield* wait(c, 5000);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth keeps the plate it starts on', scripts: { fire, water, earth: earthKeepsThePlate, air } },
+        { name: 'Water rides on and nobody ices the landing', scripts: { fire, water: waterStaysAboard, earth, air } },
+        { name: 'two flights: Earth alone first, then the rest', scripts: { fire: waitsBelow, water: waitsBelow, earth: earthFliesAlone, air: airTwoFlights } },
+        { name: 'a tower in the pit up to the landing', scripts: { earth: earthTowerBase, fire: towerRider('base', 'second', 21), water: towerRider('second', 'third', 21), air: airFromTheTower } },
+      ],
     },
   ],
   roles: {

@@ -7,10 +7,14 @@ only lift back up), Water on the freeze pad that ices the landing, and carries F
 It starts with Earth already on that plate (door open, lift dead), and ends with Earth climbing Fire
 to a gallery where its heavy plate raises the lift for the others.
 
-## Status (milestone 4)
+## Status: finished
 
-- `node kit.mjs check house_of_cards`: **No problems**, 39.6 s, 4/4 gems; only warning: NOTES.md.
-- Generator: scratchpad `house_of_cards/gen.mjs` (writes level.json). Harness: `run.mjs`.
-- Next: Water steps off the pit lift at the top at once (it rides down and back now); shortcuts
-  (Earth at the bottom of the stack; ferry one at a time; tower from the pit to the landing; Air alone
-  to the gallery is fine); NOTES.md; meta.json; novelty; build + catalog.
+- `node kit.mjs check house_of_cards`: **No problems**: 32.4 s, par 83.3 s, 4/4 gems, 4 shortcuts
+  scripted and failing for the intended reasons.
+- `node tools/novelty.mjs house_of_cards`: **PASS (invented)**, key `flying-stack-dealt-from-the-top`
+  (added to tools/ideas.mjs).
+- `node tools/audit.mjs --fast`: ok (every player has a gem, one element barrier, interlock).
+- Generator: scratchpad `house_of_cards/gen.mjs` writes level.json; `run.mjs` traces; `window.mjs`
+  measures the dismount windows (Earth: take-off x 10..13; Water: x 19.5..23).
+- Nothing failing. If anything is revisited: the dismount windows are about half a second of stack
+  travel (a positional jump under a four-tile ledge, not a timed door).
