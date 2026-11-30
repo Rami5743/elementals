@@ -1,0 +1,11 @@
+{
+  "order": 362,
+  "challenge": "motor",
+  "core": "deck-dealt-from-the-glider",
+  "ideas": [
+    "flying-stack-dealt-from-the-top",
+    "glide-passenger",
+    "machine-strands-operator",
+    "twist-undo"
+  ]
+}

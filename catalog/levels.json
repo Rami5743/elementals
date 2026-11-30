@@ -5817,6 +5817,45 @@
   ]
  },
  {
+  "id": "house_of_cards",
+  "name": "House of Cards",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "deck-dealt-from-the-glider",
+  "ideas": [
+   "flying-stack-dealt-from-the-top",
+   "glide-passenger",
+   "machine-strands-operator",
+   "twist-undo"
+  ],
+  "order": 362,
+  "line": "`flying-stack-dealt-from-the-top`. Air glides exactly the same whatever stands on its head, even all three partners stacked, so the party flies as one tower. In flight anybody can jump off, but they take everyone above them along. The stack is a deck dealt from the top: the first to get off must be the last to climb on.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "opt:elevator:loop",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:invert:elevator",
+   "opt:pool-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "intermediate_stop",
   "name": "Intermediate Stop",
   "source": "mine",

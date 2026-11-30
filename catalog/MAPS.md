@@ -11487,3 +11487,57 @@ Entities:
   *  gem_19       gem        at (24,2)  air
   "  sign_20      sign       at (22,15)  "Rope: Air 1/2  Fire 1  Water 1  Earth 2  crate 1  boulder 3"
 ```
+
+## House of Cards (`house_of_cards`) — 4p, core `deck-dealt-from-the-glider`
+
+```
+House of Cards (house_of_cards) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #.................#............#########
+ 2  #............@....#............#########
+ 3  #..........====...#............#########
+ 4  #.................#............#########
+ 5  #.................#............#########
+ 6  #.................D............#########
+ 7  #*....!...........D...f.*......#########
+ 8  ###...!...........D..====......#########
+ 9  ########..........D........*...#########
+10  ########..........D............#########
+11  ########..........#............I.#######
+12  ########..........#............I*#######
+13  ########..........#.....#WWWWWW#.#.....#
+14  ########................########...XXXX#
+15  ########................########...XXXX#
+16  ########................########...#####
+17  ########................########...#####
+18  ########......!................D...#####
+19  ########E.@@@.!................Dl.E#####
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (10,19)  fire (11,19)  water (12,19)  earth (13,2)
+Entities:
+  E  lift         elevator   at (8,19)  <- p1  mode loop  speed 2  pause 120  invert  path (8,19)-(8,9)
+  p  p1           plate      at (13,2)  -> d1, lift  weight heavy
+  D  d1           door       at (18,6)  1x5  <- p1
+  f  pad          freezepad  at (22,7)  -> pool
+  W  pool         pool       at (25,13)  6x1  <- pad  duration 300
+  I  ice          ice        at (31,11)  1x2
+  l  lever        lever      at (32,19)  -> g
+  p  p3           plate      at (38,15)  -> e2  weight heavy
+  E  e2           elevator   at (34,19)  <- p3  mode powered  speed 1.5  path (34,19)-(34,16)
+  D  g            door       at (31,18)  1x2  <- lever
+  *  gem_10       gem        at (1,7)  earth
+  *  gem_11       gem        at (24,7)  water
+  *  gem_12       gem        at (32,12)  fire
+  *  gem_13       gem        at (27,9)  air
+  X  exit_14      exit       at (35,14)  fire
+  X  exit_15      exit       at (36,14)  water
+  X  exit_16      exit       at (37,14)  air
+  X  exit_17      exit       at (38,14)  earth
+  !  checkpoint_18 checkpoint at (6,7)
+  !  checkpoint_19 checkpoint at (14,18)
+```
