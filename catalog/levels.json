@@ -4939,6 +4939,44 @@
   ]
  },
  {
+  "id": "escapement",
+  "name": "Escapement",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-gate-cannot-cut-the-train-only-the-seam-can",
+  "ideas": [
+   "train-cut-only-at-the-seam",
+   "no-hands-for-cargo",
+   "liquid-lane",
+   "twist-undo"
+  ],
+  "order": 169,
+  "line": "a train of stones that no gate can cut. Stones on a belt run nose to tail, and a gate shut on a moving train rests on the stone under it and lets the whole train through. The only knife is the seam between two belts: shut the gate one stone past the seam, run the train into it, then turn the near belt back, and exactly one stone stays behind in the pocket.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "opt:belt:reverse",
+   "opt:belt:walkable",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:latch",
+   "opt:required:3",
+   "tile:lava",
+   "tile:water"
+  ]
+ },
+ {
   "id": "escort",
   "name": "Escort",
   "source": "mine",

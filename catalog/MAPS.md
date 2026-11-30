@@ -3727,6 +3727,59 @@ Entities:
   "  sign_19      sign       at (15,2)  "A ring moves: the one before ON, all below OFF"
 ```
 
+## Escapement (`escapement`) — 2p, core `a-gate-cannot-cut-the-train-only-the-seam-can`
+
+```
+Escapement (escapement) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ########################################
+13  ########################################
+14  #....D......###D..........###.....D....#
+15  #.X..D......###D..........###.....D..X.#
+16  #.X..D...l...*.D.@...l.@...*...l..D..X.#
+17  ############LLL###########WWW###########
+18  ########################################
+19  ##p.................pD...........OOO.p##
+20  ##<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>##
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (17,16)  water (23,16)
+Entities:
+  >  west_belt    belt       at (2,20)  18x1  <- west_lever  mode reverse  speed -2
+  >  east_belt    belt       at (20,20)  18x1  <- east_lever  mode reverse  speed 2
+  D  gate         door       at (21,19)  <- gate_lever  invert
+  O  stone_a      boulder    at (33,19)
+  O  stone_b      boulder    at (34,19)
+  O  stone_c      boulder    at (35,19)
+  p  west_bay     plate      at (2,19)  -> fire_home, water_home  weight heavy
+  p  pocket       plate      at (20,19)  -> fire_home, water_home, airlock  weight heavy
+  p  east_bay     plate      at (37,19)  -> fire_home, water_home  weight heavy
+  D  fire_home    door       at (5,14)  1x3  <- west_bay, pocket, east_bay (needs 3)  latch
+  l  west_lever   lever      at (9,16)  -> west_belt
+  D  airlock      door       at (15,14)  1x3  <- pocket  invert
+  l  gate_lever   lever      at (21,16)  -> gate
+  l  east_lever   lever      at (31,16)  -> east_belt
+  D  water_home   door       at (34,14)  1x3  <- west_bay, pocket, east_bay (needs 3)  latch
+  X  exit_15      exit       at (2,15)  fire
+  X  exit_16      exit       at (37,15)  water
+  *  fire_gem     gem        at (13,16)  fire
+  *  water_gem    gem        at (27,16)  water
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
