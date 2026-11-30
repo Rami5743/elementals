@@ -1,87 +1,322 @@
 {
   "id": "lock_flight",
   "name": "Lock Flight",
-  "order": 1000,
-  "description": "Each of you opens the other one's way home.",
+  "order": 267,
+  "description": "Five gates, each open for an exact number of held plates. One more shuts it.",
   "supports": [
     [
       "fire",
-      "water"
+      "water",
+      "earth"
     ]
   ],
-  "parTicks": 1800,
+  "parTicks": 7200,
+  "hints": [
+    "Each gate counts the plates being held and opens only on its own number: not one fewer, and not one more.",
+    "Whoever goes up first leaves the other two holding the two plates at the foot.",
+    "The middle gate wants one plate: somebody has to step OFF.",
+    "The first one up is not the first one home. Somebody has to keep the lock."
+  ],
   "tiles": [
     "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.........#...#...#...#.......#........#",
+    "#.........#...#...#...#.......#........#",
+    "#.........#...#...#...#.......#........#",
+    "#.........#...#...#...#.......#........#",
+    "#.........#...#...#...#.......#........#",
     "#......................................#",
     "#......................................#",
+    "#####..............................#####",
     "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "######............................######",
-    "#......................................#",
-    "#......................................#",
-    "##########################LL############",
+    "#WWW######S###S###S###S##===##S#####WWW#",
+    "#########################...############",
+    "#########################LLL############",
     "########################################"
   ],
   "spawns": {
     "fire": [
-      9,
-      19
+      8,
+      17
     ],
     "water": [
-      11,
-      19
+      5,
+      17
+    ],
+    "earth": [
+      7,
+      17
     ]
   },
   "entities": [
     {
-      "id": "ice",
-      "type": "ice",
-      "x": 5,
-      "y": 18,
-      "h": 2
+      "id": "p_foot_heavy",
+      "type": "plate",
+      "x": 6,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "g1_low",
+        "g1_high",
+        "g2_low",
+        "g2_high",
+        "g3_low",
+        "g3_high",
+        "g4_low",
+        "g4_high",
+        "g5_low",
+        "g5_high"
+      ]
     },
     {
-      "id": "flames",
-      "type": "firewall",
-      "x": 34,
-      "y": 18,
-      "h": 2
+      "id": "p_foot_pool",
+      "type": "plate",
+      "x": 1,
+      "y": 17,
+      "targets": [
+        "g1_low",
+        "g1_high",
+        "g2_low",
+        "g2_high",
+        "g3_low",
+        "g3_high",
+        "g4_low",
+        "g4_high",
+        "g5_low",
+        "g5_high"
+      ]
     },
     {
-      "type": "exit",
+      "id": "p_keeper",
+      "type": "plate",
+      "x": 26,
+      "y": 19,
+      "targets": [
+        "g1_low",
+        "g1_high",
+        "g2_low",
+        "g2_high",
+        "g3_low",
+        "g3_high",
+        "g4_low",
+        "g4_high",
+        "g5_low",
+        "g5_high"
+      ]
+    },
+    {
+      "id": "p_top_heavy",
+      "type": "plate",
+      "x": 35,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "g1_low",
+        "g1_high",
+        "g2_low",
+        "g2_high",
+        "g3_low",
+        "g3_high",
+        "g4_low",
+        "g4_high",
+        "g5_low",
+        "g5_high"
+      ]
+    },
+    {
+      "id": "p_top_pool",
+      "type": "plate",
+      "x": 38,
+      "y": 17,
+      "targets": [
+        "g1_low",
+        "g1_high",
+        "g2_low",
+        "g2_high",
+        "g3_low",
+        "g3_high",
+        "g4_low",
+        "g4_high",
+        "g5_low",
+        "g5_high"
+      ]
+    },
+    {
+      "id": "g1_low",
+      "type": "door",
+      "x": 10,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 2
+    },
+    {
+      "id": "g1_high",
+      "type": "door",
+      "x": 10,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 3,
+      "invert": true
+    },
+    {
+      "id": "g2_low",
+      "type": "door",
+      "x": 14,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 1
+    },
+    {
+      "id": "g2_high",
+      "type": "door",
+      "x": 14,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "g3_low",
+      "type": "door",
+      "x": 18,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 2
+    },
+    {
+      "id": "g3_high",
+      "type": "door",
+      "x": 18,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 3,
+      "invert": true
+    },
+    {
+      "id": "g4_low",
+      "type": "door",
+      "x": 22,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 1
+    },
+    {
+      "id": "g4_high",
+      "type": "door",
+      "x": 22,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "g5_low",
+      "type": "door",
+      "x": 30,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 2
+    },
+    {
+      "id": "g5_high",
+      "type": "door",
+      "x": 30,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 3,
+      "invert": true
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 11,
+      "text": "two"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 11,
+      "text": "one"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 11,
+      "text": "two"
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 11,
+      "text": "one"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 11,
+      "text": "two"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 11,
+      "text": "not one more"
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
       "element": "water",
       "x": 2,
-      "y": 18
+      "y": 17
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 12,
+      "y": 15
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 16,
+      "y": 16
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 37,
-      "y": 18
+      "x": 31,
+      "y": 16
     },
     {
-      "type": "gem",
-      "element": "neutral",
-      "x": 20,
-      "y": 18
+      "type": "exit",
+      "element": "earth",
+      "x": 32,
+      "y": 16
     },
     {
-      "type": "sign",
-      "x": 14,
-      "y": 12,
-      "text": "Fire melts ice. Water puts out flames."
+      "type": "exit",
+      "element": "water",
+      "x": 33,
+      "y": 16
     }
   ]
 }
