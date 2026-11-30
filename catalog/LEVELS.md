@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 202 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 203 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (67)
+## 2 players — this repo (68)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -295,6 +295,10 @@ Totals: 79 campaign levels, 202 in this repo, of which 11 now ship in the campai
   - idea: a lift that reads the height of its load. The lift in the shaft has no floors to stop at. While its lever is on it climbs until the top of whatever it carries touches the roof of the shaft, and it waits there for as long as the load stays. (Measured: the platform itself runs through rock; only what stands on it collides.) So the load's height decides where it parks. A crate alone parks one storey higher than a crate with somebody standing on it. Three plates hang in the shaft, and a parked load holds the rows it fills. The low plate needs the *tall* load, which is backwards from how a lift looks. Two hatches in the shaft lower the roof one notch each. After each notch, the same load parks a row lower.
   - ideas: roof-reads-the-load-height, liquid-lane, machine-strands-operator, twist-backwards
   - features: ent:box ent:door ent:elevator ent:lever ent:plate opt:elevator:powered opt:invert:door opt:required:2 opt:required:3 tile:lava tile:one-way tile:water
+- **Escort** `escort` (2p: fire+water) core=`the-gap-in-the-fence-travels-with-the-escort` challenge=motor par=4000
+  - idea: a fence that opens only where your partner says. Every door in a fenced corridor is wired to a plate in a parallel lane that only the partner can walk, so at any moment the one gap in the fence is the one the partner's position names. The escort carries the hole along, and the walker can only be where the escort lets them. The level plays that idea three ways: wired straight, wired as a mirror on a belt, and wired both ways at once.
+  - ideas: fence-opens-under-the-escort, liquid-lane, twist-backwards
+  - features: ent:belt ent:door ent:plate opt:belt:blocks-earth tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 
