@@ -2,7 +2,7 @@
   "id": "pass_the_torch",
   "name": "Pass the Torch",
   "order": 367,
-  "description": "Four wells, four hatches: every lever down there is the next one's key and the one after's lock.",
+  "description": "Four wells, two hatches each way down: every lever is the key to one hatch and the lock on another.",
   "supports": [
     [
       "fire",
@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 4800,
   "tiles": [
     "########################################",
     "########################################",
@@ -19,18 +19,18 @@
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
     "#......................................#",
     "#......................................#",
     "#......................................#",
-    "#L###.#######.#######.#######.##########",
-    "#####.#######.#######.#######.##########",
-    "#####...#####...#####...#####...########",
-    "#####...#####...#####...#####...########",
-    "#####L#######W#######M#######V##########",
-    "########################################",
+    "#L#.########.########.###########.######",
+    "###.########.########.###########.######",
+    "###...######...######...#########...####",
+    "###...######...######...#########...####",
+    "###V#.######M#.######W#.#########L#.####",
+    "#####.########.########.###########.####",
+    "#####...######...######...#########...##",
+    "#####...######...######...#########...##",
+    "#####V########M########W###########L####",
     "########################################",
     "########################################",
     "########################################",
@@ -38,87 +38,155 @@
   ],
   "spawns": {
     "fire": [
-      31,
-      11
+      35,
+      8
     ],
     "air": [
-      33,
-      11
+      36,
+      8
     ],
     "earth": [
-      35,
-      11
+      37,
+      8
     ],
     "water": [
-      37,
-      11
+      38,
+      8
     ]
   },
   "entities": [
     {
-      "id": "fire_key",
+      "id": "fire_upper_key",
       "type": "door",
-      "x": 5,
-      "y": 12,
+      "x": 33,
+      "y": 9,
       "w": 1,
       "h": 1
     },
     {
-      "id": "fire_veto",
+      "id": "fire_upper_lock",
       "type": "door",
-      "x": 5,
-      "y": 13,
+      "x": 33,
+      "y": 10,
       "w": 1,
       "h": 1,
       "invert": true
     },
     {
-      "id": "water_key",
+      "id": "fire_lower_key",
       "type": "door",
-      "x": 13,
-      "y": 12,
+      "x": 35,
+      "y": 13,
       "w": 1,
       "h": 1
     },
     {
-      "id": "water_veto",
+      "id": "fire_lower_lock",
       "type": "door",
-      "x": 13,
-      "y": 13,
+      "x": 35,
+      "y": 14,
       "w": 1,
       "h": 1,
       "invert": true
     },
     {
-      "id": "earth_key",
+      "id": "water_upper_key",
       "type": "door",
       "x": 21,
-      "y": 12,
+      "y": 9,
       "w": 1,
       "h": 1
     },
     {
-      "id": "earth_veto",
+      "id": "water_upper_lock",
       "type": "door",
       "x": 21,
-      "y": 13,
+      "y": 10,
       "w": 1,
       "h": 1,
       "invert": true
     },
     {
-      "id": "air_key",
+      "id": "water_lower_key",
       "type": "door",
-      "x": 29,
-      "y": 12,
+      "x": 23,
+      "y": 13,
       "w": 1,
       "h": 1
     },
     {
-      "id": "air_veto",
+      "id": "water_lower_lock",
       "type": "door",
-      "x": 29,
+      "x": 23,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "earth_upper_key",
+      "type": "door",
+      "x": 12,
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "earth_upper_lock",
+      "type": "door",
+      "x": 12,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "earth_lower_key",
+      "type": "door",
+      "x": 14,
       "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "earth_lower_lock",
+      "type": "door",
+      "x": 14,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "air_upper_key",
+      "type": "door",
+      "x": 3,
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "air_upper_lock",
+      "type": "door",
+      "x": 3,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "air_lower_key",
+      "type": "door",
+      "x": 5,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "air_lower_lock",
+      "type": "door",
+      "x": 5,
+      "y": 14,
       "w": 1,
       "h": 1,
       "invert": true
@@ -127,99 +195,139 @@
       "id": "pad",
       "type": "plate",
       "x": 1,
-      "y": 11,
+      "y": 8,
       "targets": [
-        "air_key",
-        "earth_veto"
+        "air_upper_key",
+        "earth_upper_lock"
       ]
     },
     {
-      "id": "fire_lever",
+      "id": "fire_upper_lever",
       "type": "lever",
-      "x": 6,
-      "y": 15,
+      "x": 34,
+      "y": 12,
       "targets": [
-        "air_key",
-        "earth_veto"
+        "earth_lower_key",
+        "fire_lower_lock"
+      ]
+    },
+    {
+      "id": "fire_lower_lever",
+      "type": "lever",
+      "x": 37,
+      "y": 16,
+      "targets": [
+        "air_lower_key",
+        "water_lower_lock"
       ]
     },
     {
       "type": "gem",
       "element": "fire",
-      "x": 5,
-      "y": 15
+      "x": 35,
+      "y": 16
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 7,
-      "y": 14
-    },
-    {
-      "id": "water_lever",
-      "type": "lever",
-      "x": 14,
-      "y": 15,
-      "targets": [
-        "fire_key",
-        "air_veto"
-      ]
-    },
-    {
-      "type": "gem",
-      "element": "water",
-      "x": 13,
+      "x": 36,
       "y": 15
     },
     {
-      "type": "exit",
-      "element": "water",
-      "x": 15,
-      "y": 14
-    },
-    {
-      "id": "earth_lever",
+      "id": "water_upper_lever",
       "type": "lever",
       "x": 22,
-      "y": 15,
+      "y": 12,
       "targets": [
-        "water_key",
-        "fire_veto"
+        "fire_upper_key",
+        "air_upper_lock"
       ]
     },
     {
-      "type": "gem",
-      "element": "earth",
-      "x": 21,
-      "y": 15
-    },
-    {
-      "type": "exit",
-      "element": "earth",
-      "x": 23,
-      "y": 14
-    },
-    {
-      "id": "air_lever",
+      "id": "water_lower_lever",
       "type": "lever",
-      "x": 30,
-      "y": 15,
+      "x": 25,
+      "y": 16,
       "targets": [
-        "earth_key",
-        "water_veto"
+        "air_lower_key",
+        "water_lower_lock"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 23,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 24,
+      "y": 15
+    },
+    {
+      "id": "earth_upper_lever",
+      "type": "lever",
+      "x": 13,
+      "y": 12,
+      "targets": [
+        "water_upper_key",
+        "fire_upper_lock"
+      ]
+    },
+    {
+      "id": "earth_lower_lever",
+      "type": "lever",
+      "x": 16,
+      "y": 16,
+      "targets": [
+        "fire_lower_key",
+        "earth_lower_lock",
+        "air_lower_lock"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 14,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 15,
+      "y": 15
+    },
+    {
+      "id": "air_upper_lever",
+      "type": "lever",
+      "x": 4,
+      "y": 12,
+      "targets": [
+        "earth_upper_key",
+        "water_upper_lock"
+      ]
+    },
+    {
+      "id": "air_lower_lever",
+      "type": "lever",
+      "x": 7,
+      "y": 16,
+      "targets": [
+        "water_lower_key"
       ]
     },
     {
       "type": "gem",
       "element": "air",
-      "x": 29,
-      "y": 15
+      "x": 5,
+      "y": 16
     },
     {
       "type": "exit",
       "element": "air",
-      "x": 31,
-      "y": 14
+      "x": 6,
+      "y": 15
     }
   ]
 }

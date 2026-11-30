@@ -1,7 +1,6 @@
 # RESUME (work in progress; delete in final commit)
 
-- Level: pass_the_torch (4p, motor off, order 367). Generator: scratchpad ring/gen.mjs (not in repo).
-- Core: four one-way wells under a hall; each well = key hatch + inverted veto hatch; the lever at
-  the bottom of each well is the next well's key and the veto of the one after (ring).
-- State: check passes at 15.7 s. Next: deepen to >= 30 s (second pad / more phases), NOTES.md,
-  meta.json, ideas.mjs key, shortcuts, novelty, build + catalog.
+- Level: pass_the_torch (4p, motor off, order 367). Generator + abstract models: scratchpad ring/ (not in repo).
+- Core: four two-storey one-way wells; each way down is a key hatch over an inverted lock hatch; every lever is the key to one hatch and the lock on another (relay that must be taken back).
+- State: check passes, 30.4 s, model says 22 forced steps and no dead states.
+- Next: shortcuts, meta.json, ideas.mjs key, NOTES.md, novelty, build + catalog, delete RESUME.

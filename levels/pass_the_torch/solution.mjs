@@ -1,67 +1,114 @@
-// Pass the Torch: four wells under one hall. Each well has two hatches: the upper one opens on
-// its key, the lower one is shut by its veto. The lever at the bottom of each well is the next
-// well's key and the veto of the one after, so every helper has to undo their help one step later.
-//   Air's well:   key = Fire's lava pad (or Fire's lever),  veto = Water's lever
-//   Earth's well: key = Air's lever,                         veto = Fire's lava pad / Fire's lever
-//   Water's well: key = Earth's lever,                       veto = Air's lever
-//   Fire's well:  key = Water's lever,                       veto = Earth's lever
-import { TILE, go, until, interact, wait } from '../../kit.mjs';
+// Pass the Torch: four wells under one hall, two storeys each. Every way down is a pair of
+// one-tile hatches: the upper one opens on its key, the lower one is shut by its lock. Every
+// lever is the key to one hatch and the lock on another, so each helper has to take their help
+// back one step later.
+//
+//   upper hatches (from the hall)        key                    lock
+//     Air's well                         Fire's lava pad        Water's upper lever
+//     Earth's well                       Air's upper lever      Fire's lava pad
+//     Water's well                       Earth's upper lever    Air's upper lever
+//     Fire's well                        Water's upper lever    Earth's upper lever
+//   lower hatches (from the upper room)
+//     Earth's                            Fire's upper lever     Earth's lower lever
+//     Fire's                             Earth's lower lever    Fire's upper lever
+//     Air's                              Fire's lower lever     Earth's lower lever
+//     Water's                            Air's lower lever      Fire's / Water's lower lever
+import { TILE, IN_LEFT, IN_RIGHT, go, until, interact } from '../../kit.mjs';
 
-const both = (c, a, b) => () => c.has(a) && c.has(b);
+const COL = { air: 3, earth: 12, water: 21, fire: 33 };
 const ready = (c, ...fl) => until(c, () => fl.every((f) => c.has(f)), 0, 12000, fl.join(' + '));
+// walk onto the open hatch at x and drop until standing on the floor of row `floor`
+function* down(c, x, floor) {
+  yield* until(c, () => c.me.grounded === 1 && c.me.y >= (floor - 1) * TILE - 4,
+    Math.abs(c.cx - (x * TILE + TILE / 2)) < 4 ? 0 : (c.cx < x * TILE + TILE / 2 ? IN_RIGHT : IN_LEFT), 600, `${c.me.element} to drop to row ${floor}`);
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
+  const x = COL.fire;
   yield* go(c, 1); // onto the lava pad: only Fire can stand here
   c.flag('pad');
   yield* ready(c, 'airIn');
-  yield* go(c, 3); // step off again: the pad is also the veto on Earth's well
+  yield* go(c, 2); // off again: the pad is also the lock on Earth's well
   c.flag('padOff');
-  yield* ready(c, 'waterLever', 'earthOff');
-  yield* go(c, 5); // down Fire's own well
-  yield* go(c, 7);
+  yield* ready(c, 'waterUon', 'earthUoff');
+  yield* down(c, x, 13);
+  c.flag('fireIn');
+  yield* go(c, x + 1);
+  yield* interact(c); // Fire's upper lever: Earth's lower key (and Fire's own lower lock)
+  c.flag('fireUon');
+  yield* ready(c, 'earthDown');
+  yield* interact(c); // take it back, or Fire locks himself out
+  c.flag('fireUoff');
+  yield* ready(c, 'earthDon');
+  yield* down(c, x + 2, 17);
+  c.flag('fireDown');
+  yield* go(c, x + 4);
+  yield* interact(c); // Fire's lower lever: Air's lower key (and Water's lower lock)
+  c.flag('fireDon');
+  yield* ready(c, 'airDown');
+  yield* interact(c); // take it back for Water
+  c.flag('fireDoff');
+  yield* go(c, x + 3);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
+  const x = COL.air;
   yield* ready(c, 'pad');
-  yield* go(c, 29); // both hatches open: drop in
-  yield* until(c, () => c.me.y >= 15 * TILE, 0, 300, 'Air to land in its well');
+  yield* down(c, x, 13);
   c.flag('airIn');
-  yield* go(c, 30);
-  yield* interact(c); // Earth's key (and Water's veto)
-  c.flag('airLever');
+  yield* go(c, x + 1);
+  yield* interact(c); // Earth's upper key (and Water's upper lock)
+  c.flag('airUon');
   yield* ready(c, 'earthIn');
-  yield* interact(c); // take it back: it would lock Water out
-  c.flag('airOff');
-  yield* go(c, 31);
+  yield* interact(c);
+  c.flag('airUoff');
+  yield* ready(c, 'fireDon', 'earthDoff');
+  yield* down(c, x + 2, 17);
+  c.flag('airDown');
+  yield* go(c, x + 4);
+  yield* interact(c); // Water's lower key
+  c.flag('airDon');
+  yield* go(c, x + 3);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  yield* ready(c, 'airLever', 'padOff');
-  yield* go(c, 21);
-  yield* until(c, () => c.me.y >= 15 * TILE, 0, 300, 'Earth to land in its well');
+  const x = COL.earth;
+  yield* ready(c, 'airUon', 'padOff');
+  yield* down(c, x, 13);
   c.flag('earthIn');
-  yield* go(c, 22);
-  yield* interact(c); // Water's key (and Fire's veto)
-  c.flag('earthLever');
+  yield* go(c, x + 1);
+  yield* interact(c); // Water's upper key (and Fire's upper lock)
+  c.flag('earthUon');
   yield* ready(c, 'waterIn');
   yield* interact(c);
-  c.flag('earthOff');
-  yield* go(c, 23);
+  c.flag('earthUoff');
+  yield* ready(c, 'fireUon');
+  yield* down(c, x + 2, 17);
+  c.flag('earthDown');
+  yield* go(c, x + 4);
+  yield* interact(c); // Fire's lower key (and Air's lower lock)
+  c.flag('earthDon');
+  yield* ready(c, 'fireDown');
+  yield* interact(c);
+  c.flag('earthDoff');
+  yield* go(c, x + 3);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* ready(c, 'earthLever', 'airOff');
-  yield* go(c, 13);
-  yield* until(c, () => c.me.y >= 15 * TILE, 0, 300, 'Water to land in its well');
+  const x = COL.water;
+  yield* ready(c, 'earthUon', 'airUoff');
+  yield* down(c, x, 13);
   c.flag('waterIn');
-  yield* go(c, 14);
-  yield* interact(c); // Fire's key (and Air's veto, harmless now)
-  c.flag('waterLever');
-  yield* go(c, 15);
+  yield* go(c, x + 1);
+  yield* interact(c); // Fire's upper key
+  c.flag('waterUon');
+  yield* ready(c, 'airDon', 'fireDoff');
+  yield* down(c, x + 2, 17);
+  yield* go(c, x + 3);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -75,10 +122,10 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth,air': {
-      fire: 'Starts the relay from the lava pad, steps off it again, and goes down last.',
-      water: 'Goes down third and throws the lever that is Fire\'s only key.',
-      earth: 'Goes down second; its lever opens Water\'s well, then has to be thrown back for Fire.',
-      air: 'Goes down first; its lever opens Earth\'s well, then has to be thrown back for Water.',
+      fire: 'Starts the relay from the lava pad and steps off it again; last into the upper rooms, then his two levers pass the turn to Earth and to Air.',
+      water: 'Third down from the hall, and the lever that is Fire\'s only key; last to the bottom, waiting on Air.',
+      earth: 'Second down; opens Water\'s well and then has to shut it again for Fire; first to the bottom and the key to Fire\'s.',
+      air: 'First down; opens Earth\'s well and then has to take it back for Water; its lower lever is Water\'s last key.',
     },
   },
 };
