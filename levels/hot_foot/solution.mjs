@@ -3,7 +3,7 @@
 // blocks costs 17 of them, so Fire crosses each run once and can never stop on it. Each run's door
 // is at its far end, opened by a timed button on that far side that runs out before a full run is
 // over: Fire has to be on the ice before his partner presses it.
-import { IN_LEFT, IN_RIGHT, IN_DOWN, TILE, go, jump, leap, until, interact, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_DOWN, IN_JUMP, TILE, go, jump, leap, until, interact, waitFlag } from '../../kit.mjs';
 
 const frozen = (c) => c.ent('pool').s.on === 1;
 const landedAt = (c, row) => c.me.grounded === 1 && Math.abs(c.bottom - row * TILE) <= 1;
@@ -65,8 +65,7 @@ const water = function* (c) {
 };
 
 // ---------------------------------------------------------------------------------------------
-/** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+const earthPressing = (pressWhen) => function* (c) {
   yield* until(c, () => frozen(c), 0, 300, 'the pool to freeze');
   yield* climbTower(c);
   yield* go(c, 16);                                    // over the frozen pool
@@ -77,8 +76,7 @@ const earth = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom > 15 * TILE, IN_RIGHT, 300, 'Earth down the hole');
   yield* go(c, 31);                                    // onto the trapdoor, at the button
   c.flag('earthAtButton');
-  yield* waitFlag(c, 'fireRunningA');
-  yield* until(c, () => c.player('fire').x / TILE >= 13, 0, 400, 'Fire well out on the lower run');
+  yield* until(c, () => pressWhen(c), 0, 600, 'the moment to press');
   yield* interact(c);                                  // door A opens; the trapdoor drops Earth
   yield* until(c, () => landedAt(c, 20), 0, 200, 'the channel');
   yield* go(c, 34);
@@ -95,6 +93,9 @@ const earth = function* (c) {
   yield* until(c, () => landedAt(c, 15), IN_LEFT, 200, 'the yard');
   yield* go(c, 3);
 };
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = earthPressing((c) => c.has('fireRunningA') && c.player('fire').x / TILE >= 13);
 
 // ---------------------------------------------------------------------------------------------
 /** @type {import('../../kit.mjs').Script} */
@@ -121,13 +122,85 @@ const fire = function* (c) {
   yield* go(c, 2);
 };
 
+// ---------------------------------------------------------------------------------------------
+// Shortcuts that must fail.
+
+// 1. The cautious run: Earth presses while Fire waits at the mouth, and Fire sets off only once he
+//    can see door A open. The run is longer than the door's timer, so it shuts in front of him and
+//    the last blocks melt under him.
+const earthPressesFirst = earthPressing((c) => c.has('fireAtMouth'));
+/** @type {import('../../kit.mjs').Script} */
+const fireWaitsForTheDoor = function* (c) {
+  yield* waitFlag(c, 'earthAtButton');
+  yield* go(c, 8);
+  yield* until(c, () => landedAt(c, 18), IN_DOWN, 120, 'down into the lower run');
+  c.flag('fireAtMouth');
+  yield* until(c, () => c.ent('doorA').s.open >= 30, 0, 400, 'door A to open');
+  c.flag('fireRunningA');
+  yield* until(c, () => c.tx >= 22.5, IN_RIGHT, 400, 'Fire across the lower run');
+  yield* until(c, () => false, 0, 6000, 'nothing');
+};
+
+// 2. Fire takes the high road behind Earth while Water keeps the pool frozen: the mud is Earth's.
+/** @type {import('../../kit.mjs').Script} */
+const waterHoldsThePad = function* (c) {
+  yield* go(c, 6);
+  yield* until(c, () => false, 0, 6000, 'nothing');
+};
+/** @type {import('../../kit.mjs').Script} */
+const fireTakesTheHighRoad = function* (c) {
+  yield* waitFlag(c, 'earthOverPool');
+  yield* climbTower(c);
+  yield* go(c, 30);
+};
+
+// 3. Out by the upper run, whose door is behind you on the way east (no timing at all), and home
+//    over it again. Every block is spent: the first one melts under Fire.
+/** @type {import('../../kit.mjs').Script} */
+const waterOpensTheUpperRunTwice = function* (c) {
+  yield* climbTower(c);
+  yield* toButtonB(c);
+  yield* waitFlag(c, 'fireAtUpperMouth');
+  yield* interact(c);
+  yield* until(c, () => landedAt(c, 11), 0, 200, 'the ledge below');
+  yield* fromLedge11ToTop(c);
+  yield* toButtonB(c);
+  c.flag('waterBackAtButton');
+  yield* waitFlag(c, 'fireRunningB');
+  yield* until(c, () => c.player('fire').x / TILE <= 16, 0, 600, 'Fire on the upper run again');
+  yield* interact(c);
+  yield* until(c, () => false, 0, 6000, 'nothing');
+};
+/** @type {import('../../kit.mjs').Script} */
+const fireOutByTheUpperRun = function* (c) {
+  yield* go(c, 8, { tol: 0.03 });                      // on the lid, right under the mouth
+  c.flag('fireAtUpperMouth');
+  yield* until(c, () => c.ent('doorB').s.open >= 32, 0, 900, 'door B to open');
+  // a short hop pressed into the mouth: one tile up, feet over its floor before the head meets its roof
+  for (let t = 0; t < 60 && c.tx < 9.6; t++) yield (t < 6 ? IN_JUMP : 0) | IN_RIGHT;
+  yield* until(c, () => c.tx >= 21.5, IN_RIGHT, 400, 'Fire east over the upper run');
+  yield* waitFlag(c, 'waterBackAtButton');
+  c.flag('fireRunningB');
+  yield* until(c, () => c.tx <= 8.5, IN_LEFT, 400, 'Fire home over the upper run');
+  yield* until(c, () => landedAt(c, 15), IN_LEFT, 200, 'the yard');
+  yield* go(c, 2);
+};
+/** @type {import('../../kit.mjs').Script} */
+const idle = function* (c) {
+  yield* until(c, () => false, 0, 6000, 'nothing');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire waits until door A is open, then runs', scripts: { fire: fireWaitsForTheDoor, water, earth: earthPressesFirst }, maxTicks: 3000 },
+        { name: 'Fire follows Earth over the high road', scripts: { fire: fireTakesTheHighRoad, water: waterHoldsThePad, earth }, maxTicks: 3000 },
+        { name: 'Fire goes out over the upper run (door behind him) and comes home over it again', scripts: { fire: fireOutByTheUpperRun, water: waterOpensTheUpperRunTwice, earth: idle }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {

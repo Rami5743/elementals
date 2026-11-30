@@ -5817,6 +5817,47 @@
   ]
  },
  {
+  "id": "hot_foot",
+  "name": "Hot Foot",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "motor",
+  "core": "fire-starts-the-ice-run-before-its-door-opens",
+  "ideas": [
+   "ice-holds-fire-once",
+   "timed-window",
+   "twist-stranding"
+  ],
+  "order": 266,
+  "line": "ice that holds Fire once. Ice counts Fire's touch per block, a third of a second in all, ever, and never forgets it, so a run of one-tile ice blocks over sludge bears Fire across exactly once and never lets him stop. The door at the far end of each run therefore has to open while he is already on the ice.",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:plate",
+   "ent:pool",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:mud",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "house_of_cards",
   "name": "House of Cards",
   "source": "mine",
