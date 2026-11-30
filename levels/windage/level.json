@@ -2,7 +2,7 @@
   "id": "windage",
   "name": "Windage",
   "order": 265,
-  "description": "A seesaw with one pan in a gale: the plank forgets whoever the wind lifts off it.",
+  "description": "Fire and Water are the counterweight, and the only way off their platform is the wind.",
   "supports": [
     [
       "fire",
@@ -10,11 +10,11 @@
       "earth"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 7200,
   "hints": [
-    "The plank weighs only what stands on it. Fire, Water and the crate together outweigh Earth.",
-    "Nobody can walk out of the windy pit: the wind is the only way off that pan.",
-    "Two against two leaves the plank level."
+    "Earth's lift and the windy platform hang on one rope. Fire, Water and the crate together outweigh Earth.",
+    "Nobody can walk out of the windy pit: the gale is the only way off that platform.",
+    "Equal weights leave the rope where it is."
   ],
   "tiles": [
     "########################################",
@@ -25,16 +25,16 @@
     "#.................##...........######..#",
     "#.................##...........######..#",
     "#.................##...........######..#",
-    "#.................##...........######..#",
-    "##############........###############..#",
-    "##############.........................#",
-    "##############.........................#",
-    "##############.........................#",
-    "##############........#########======..#",
-    "##############.........................#",
-    "##############....................==...#",
-    "##############.........................#",
-    "##############====..==######..##########",
+    "#............#....##...........######..#",
+    "##############....##..###############..#",
+    "##############....##..###############..#",
+    "##############....##..###############..#",
+    "##############....##..###############..#",
+    "##############....##..###############..#",
+    "##############....##...................#",
+    "##############....##...................#",
+    "##############....##...................#",
+    "##############====##==######..##########",
     "############################..##########",
     "############################..##########",
     "########################################",
@@ -56,20 +56,17 @@
   },
   "entities": [
     {
-      "id": "plank",
-      "type": "seesaw",
+      "id": "rope",
+      "type": "pulley",
       "x": 14,
-      "y": 13,
-      "w": 8,
-      "range": 8
-    },
-    {
-      "id": "plug",
-      "type": "door",
-      "x": 18,
       "y": 9,
-      "w": 2,
-      "h": 9
+      "w": 4,
+      "to": [
+        20,
+        17,
+        2
+      ],
+      "range": 8
     },
     {
       "id": "gale",
@@ -92,6 +89,17 @@
       ]
     },
     {
+      "id": "btnLowR",
+      "type": "button",
+      "x": 17,
+      "y": 16,
+      "mode": "timed",
+      "duration": 420,
+      "targets": [
+        "gale"
+      ]
+    },
+    {
       "id": "btnMid",
       "type": "button",
       "x": 14,
@@ -103,7 +111,18 @@
       ]
     },
     {
-      "id": "lift",
+      "id": "btnMidR",
+      "type": "button",
+      "x": 17,
+      "y": 12,
+      "mode": "timed",
+      "duration": 420,
+      "targets": [
+        "gale"
+      ]
+    },
+    {
+      "id": "updraft",
       "type": "fan",
       "x": 37,
       "y": 1,
@@ -115,7 +134,7 @@
       "id": "crate",
       "type": "box",
       "x": 15,
-      "y": 12
+      "y": 8
     },
     {
       "id": "seal",

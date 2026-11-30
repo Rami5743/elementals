@@ -20,7 +20,7 @@ Layout (seesaw x14 w8 y13 range 8: pans at rows 9 / 13 / 17):
   updraft from BOT back up to the top corridor (Earth never rises in 2.0).
 
 ## Status
-- check: solved in 32.5 s, 3/3 gems, all three co-op checks pass. Only NOTES.md missing. Phase 1 added: crate starts in the pit, Fire rides the gale to the deck and stands on Earth's pan (1 v 1, level) so Earth can board.
+- v2 (pulley instead of seesaw, because a seesaw forgets airborne riders and Earth could pump its pan up by jumping): solved in 51.8 s, 3/3 gems, all co-op checks pass. Shortcuts not yet re-scripted; NOTES.md missing.
 
 ## Next
 - Shortcut scripts, NOTES.md, meta.json, ideas.mjs key, novelty, build, catalog.
