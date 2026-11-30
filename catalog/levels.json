@@ -6534,6 +6534,35 @@
   ]
  },
  {
+  "id": "pantograph",
+  "name": "Pantograph",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-crate-is-a-hat-that-changes-heads",
+  "ideas": [
+   "crate-worn-as-a-hat",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 165,
+  "line": "a crate worn as a hat. A crate lying on a grating (a one-way ledge) is lifted onto the head of whoever jumps up under it, and from then on it fills the tile above its wearer's head. The plates in the upper gallery hang at exactly that height. Nobody can hold one with their own body. A jump only taps it, and standing on your partner's head ties up both of you. Only the wearer of the crate can stand under one and keep it pressed. The hat comes off only by dropping through a grating, where it stays lying, and it goes on only from directly underneath a grating. So handing it to your partner means dropping through the floor and letting them climb in under it.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:plate",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "parallel_flight",
   "name": "Parallel Flight",
   "source": "mine",

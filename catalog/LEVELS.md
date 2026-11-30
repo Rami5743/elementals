@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 197 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 198 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (65)
+## 2 players — this repo (66)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -287,6 +287,10 @@ Totals: 79 campaign levels, 197 in this repo, of which 11 now ship in the campai
   - idea: the stack has to turn over against the clock. Air reaches the clock turbine only from Earth's head, and the gate the clock opens is across a pit Earth crosses only on Air's head, so every crossing starts with Air on top and has to end with Earth on top before the clock runs down.
   - ideas: ladder-then-passenger, turbine-self-timer, twist-order, glide-passenger
   - features: ent:boulder ent:button ent:door ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:heavy-plate opt:required:2 opt:turbine-timed tile:mist tile:mud tile:one-way
+- **Pantograph** `pantograph` (2p: fire+water) core=`the-crate-is-a-hat-that-changes-heads` challenge=mind par=6000
+  - idea: a crate worn as a hat. A crate lying on a grating (a one-way ledge) is lifted onto the head of whoever jumps up under it, and from then on it fills the tile above its wearer's head. The plates in the upper gallery hang at exactly that height. Nobody can hold one with their own body. A jump only taps it, and standing on your partner's head ties up both of you. Only the wearer of the crate can stand under one and keep it pressed. The hat comes off only by dropping through a grating, where it stays lying, and it goes on only from directly underneath a grating. So handing it to your partner means dropping through the floor and letting them climb in under it.
+  - ideas: crate-worn-as-a-hat, machine-strands-operator, twist-order
+  - features: ent:box ent:door ent:plate tile:lava tile:one-way
 
 ## 2 players — campaign (34)
 
