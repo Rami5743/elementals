@@ -314,3 +314,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'flying-stack-dealt-from-the-top': { kind: 'spine', note: "Air glides exactly the same whatever stands on its head (measured: alone, with Earth, with three partners stacked), so the whole party can make one flight as a tower. In flight any rider can jump off, but takes everyone above them along, so the stack comes apart like a deck dealt from the top: the first to get off has to be the last to climb on. Perches the stack passes under (one-way ledges) are reached only by jumping up through them from the tower, so who stands how high on the launch decides who can be put down where; and Earth, who cannot climb onto a three-high stack from the floor, can only be on top by climbing last from a step." },
 });
+
+// Coined while building Windage (2026-11-30).
+Object.assign(IDEAS, {
+  'counterweight-leaves-only-by-the-wind': { kind: 'spine', note: "The counterweight platform of a pulley lies at the foot of a gale in a sealed pit, so the light players who are the counterweight can be put on it only by dropping in from above and taken off it only by the wind, while Earth, whom no wind lifts, rides the other platform. The rope goes on counting a flier until it lands somewhere else, so the counterweight leaves the scale only once it has been blown out of the pit and has landed: that is the one way to send Earth back down. And because equal sides stay where they are, the counterweight first has to ride the OTHER platform, two light bodies against the cargo left in the pit, to fetch Earth's lift down before Earth can board it at all." },
+});

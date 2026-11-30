@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 195 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 196 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (64)
@@ -425,7 +425,7 @@ Totals: 79 campaign levels, 195 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (66)
+## 3 players — this repo (67)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -688,6 +688,10 @@ Totals: 79 campaign levels, 195 in this repo, of which 11 now ship in the campai
   - idea: a trapdoor on a rope, held by the party. The only floor over each gap is one platform of a pulley, and its partner platform lies flush in the floor of one bank. The trapdoor holds a walker exactly while whoever stands on the partner, plus its ballast, weighs at least as much as the walker plus the trapdoor. Which bank the partner is on decides who holds it. With the partner behind you, it is the people you are leaving. With the partner ahead of you, it is the people already across.
   - ideas: rope-trapdoor-held-by-the-party, twist-backwards, twist-order
   - features: ent:door ent:plate ent:pulley opt:heavy-plate opt:latch opt:seesaw-range tile:one-way
+- **Windage** `windage` (3p: fire+water+earth) core=`the-counterweight-can-only-leave-the-scale-by-the-wind` challenge=mind par=7200
+  - idea: a counterweight that can leave the scale only by the wind. One platform of a pulley lies at the foot of a gale in a sealed pit; Fire and Water are its counterweight, they can get onto it only by dropping in from above and off it only by being blown out, and Earth, whom no wind lifts, rides the other platform.
+  - ideas: counterweight-leaves-only-by-the-wind, twist-backwards, twist-order
+  - features: ent:box ent:button ent:door ent:fan ent:plate ent:pulley opt:button-timed opt:button:timed opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:seesaw-range opt:wide-door tile:one-way
 
 ## 3 players — campaign (30)
 

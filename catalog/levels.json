@@ -9306,6 +9306,44 @@
   ]
  },
  {
+  "id": "windage",
+  "name": "Windage",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-counterweight-can-only-leave-the-scale-by-the-wind",
+  "ideas": [
+   "counterweight-leaves-only-by-the-wind",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 265,
+  "line": "a counterweight that can leave the scale only by the wind. One platform of a pulley lies at the foot of a gale in a sealed pit; Fire and Water are its counterweight, they can get onto it only by dropping in from above and off it only by being blown out, and Earth, whom no wind lifts, rides the other platform.",
+  "tokens": [
+   "ent:box",
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:seesaw-range",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "windfall_quartet",
   "name": "Windfall Quartet",
   "source": "mine",

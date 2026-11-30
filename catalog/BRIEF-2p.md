@@ -36,6 +36,7 @@ together. `twist-undo`×38, `twist-order`×11, `machine-strands-operator`×10, `
 - `rope-trapdoor-held-by-the-party` — The only floor over a gap under a one-tile roof is one platform of a pulley, and its partner platform lies flush in the floor of one bank, so the trapdoor holds a walker exactly while the partner's load (bodies standing on it plus its own ballast) is at least the walker plus the trapdoor's own weight; too heavy a walker rides it four tiles down into a pit that tunnels back. Which bank the partner is on decides who holds it: on the near bank, whoever is still behind, so the party must cross heaviest first and lightest last; on the far bank, whoever is already across, so lightest first and heaviest last. Each arrival or departure changes the counterweight for the next, so the order is the puzzle, and crossing the same ropes back reverses both orders again. With trapdoor 1/2 and ballast 1, Air's half weight on a rope makes every crossing an exact balance: only Air is light enough for the bare ballast, and Earth needs Water and Air together, which a plank or a plate would have counted differently.
 - `loader-and-load-take-turns` — The one weight that has to end at the top (a boulder only Earth can push) and the one player who can move it are, together, heavier than anything that can be put in the other cage, and each is the only counterweight heavy enough to lift the other. So they take turns on the rope: the loader rides up to the load, rides down with it, steps off to send it up alone, and rides up the other side against it. Stepping off a cage is what makes it rise.
 - `flying-stack-dealt-from-the-top` — Air glides exactly the same whatever stands on its head (measured: alone, with Earth, with three partners stacked), so the whole party can make one flight as a tower. In flight any rider can jump off, but takes everyone above them along, so the stack comes apart like a deck dealt from the top: the first to get off has to be the last to climb on. Perches the stack passes under (one-way ledges) are reached only by jumping up through them from the tower, so who stands how high on the launch decides who can be put down where; and Earth, who cannot climb onto a three-high stack from the floor, can only be on top by climbing last from a step.
+- `counterweight-leaves-only-by-the-wind` — The counterweight platform of a pulley lies at the foot of a gale in a sealed pit, so the light players who are the counterweight can be put on it only by dropping in from above and taken off it only by the wind, while Earth, whom no wind lifts, rides the other platform. The rope goes on counting a flier until it lands somewhere else, so the counterweight leaves the scale only once it has been blown out of the pit and has landed: that is the one way to send Earth back down. And because equal sides stay where they are, the counterweight first has to ride the OTHER platform, two light bodies against the cargo left in the pit, to fetch Earth's lift down before Earth can board it at all.
 
 ## Pairings not yet seen at this count
 
@@ -46,13 +47,13 @@ target.
 - drawbridge-eaten-back-to-the-mark + hop-beats-belt
 - lock-per-element + twist-backwards
 - lock-per-element + two-stage-piston-handoff
+- counterweight-leaves-only-by-the-wind + head-stack
 - hold-switch + plank-sums-plate-maxes
 - drawbridge-eaten-back-to-the-mark + freeze-bridge
 - drawbridge-eaten-back-to-the-mark + twist-undo
 - lock-per-element + trip-plate-in-the-shaft
 - belt-plate-held-only-by-a-jam + lock-per-element
 - freeze-bridge + lift-sorts-by-weight
-- lock-per-element + unload-the-pan-you-ride
 
 ## This repo's 2-player levels
 
