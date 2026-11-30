@@ -1,6 +1,6 @@
 // Manhole: a lid over a pit is a bridge for whoever walks over it and a roof for whoever
 // stands on the plate under it. See NOTES.md.
-import { IN_RIGHT, go, leap, interact, until } from '../../kit.mjs';
+import { go, leap, interact, until, runJump } from '../../kit.mjs';
 
 const shut = (c, id) => c.ent(id).s.open === 0;
 const opened = (c, id) => c.ent(id).s.open >= 120;
@@ -66,13 +66,46 @@ const water = function* (c) {
   yield* go(c, 35);
 };
 
+// Shortcuts. In both, Earth is the pier of the first pit so the other two reach the middle pit.
+const earthPiersFirst = function* (c) {
+  yield* go(c, 11);
+  yield* until(c, () => false, 0, 6000, 'nothing');
+};
+/** Water takes a running jump at the four-tile middle pit instead of waiting for a lid. */
+const waterJumpsPit2 = function* (c) {
+  yield* until(c, () => shut(c, 'lid1'), 0, 1800, 'lid 1');
+  yield* runJump(c, 13, 17, 23);
+  yield* go(c, 35);
+};
+const fireWaits = function* (c) {
+  yield* until(c, () => shut(c, 'lid1') && past(c, 'water', 13.05), 0, 1800, 'lid 1');
+  yield* go(c, 15);
+  yield* until(c, () => shut(c, 'lid2'), 0, 6000, 'the middle lid');
+  yield* go(c, 36);
+};
+/** Fire stands on the heavy middle plate in Earth's place, so Water can cross. */
+const fireHoldsHeavy = function* (c) {
+  yield* until(c, () => shut(c, 'lid1'), 0, 1800, 'lid 1');
+  yield* go(c, 20);
+  yield* until(c, () => false, 0, 6000, 'nothing');
+};
+const waterWaitsForLid2 = function* (c) {
+  yield* until(c, () => shut(c, 'lid1') && past(c, 'fire', 18), 0, 1800, 'lid 1');
+  yield* go(c, 16);
+  yield* until(c, () => shut(c, 'lid2'), 0, 6000, 'the middle lid');
+  yield* go(c, 35);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Water jumps the four-tile middle pit', scripts: { fire: fireWaits, water: waterJumpsPit2, earth: earthPiersFirst } },
+        { name: 'Fire holds the heavy middle plate instead of Earth', scripts: { fire: fireHoldsHeavy, water: waterWaitsForLid2, earth: earthPiersFirst } },
+      ],
     },
   ],
   roles: {
