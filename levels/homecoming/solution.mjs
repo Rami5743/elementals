@@ -1,55 +1,80 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Homecoming: every exit stands on a plate, so going home is a switch.
+//   Fire's door  opens while Water is home, or while Air hovers on the plate under the roof.
+//   Water's door opens while Fire is home.
+//   Earth's door shuts while Water is home.
+//   Air's door   shuts while Fire or Earth is home.
+// The intended order (ten moves): Air hovers; Fire home; Water home; Fire comes out again;
+// Air leaves the draught and goes home; Fire home for good; Water comes out again; Earth home;
+// Water home for good.
+import { IN_RIGHT, go, jump, until, holdAt, waitFlag } from '../../kit.mjs';
+
+const open = (c, id) => c.ent(id).s.open >= 60;
+const shut = (c, id) => c.ent(id).s.open <= 0;
+const home = (c, el) => c.player(el).inDoor === 1;
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+  yield* until(c, () => open(c, 'doorFire'), 0, 1500, "Fire's door (Air in the draught)");
+  yield* go(c, 4); // through the lava, past the gem, home
+  c.flag('fireHome1');
+  yield* until(c, () => home(c, 'water'), 0, 1500, 'Water to get home');
+  yield* go(c, 10); // out again: Water's plate holds Fire's door
+  c.flag('fireOut');
+  yield* until(c, () => home(c, 'air'), 0, 2000, 'Air to get home');
+  yield* go(c, 4); // and home for good
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
+  yield* until(c, () => open(c, 'doorWater'), 0, 1500, "Water's door (Fire home)");
+  yield* go(c, 35);
+  yield* until(c, () => home(c, 'fire') && c.has('fireOut'), 0, 3000, 'Fire home the second time');
+  yield* go(c, 29); // out again, so that Earth's door opens
+  c.flag('waterOut');
+  yield* until(c, () => home(c, 'earth'), 0, 2000, 'Earth to get home');
+  yield* go(c, 35);
 };
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const earth = function* (c) {
+  yield* waitFlag(c, 'waterOut');
+  yield* until(c, () => open(c, 'doorEarth'), 0, 600, "Earth's door");
+  yield* go(c, 14.6);
+  yield* jump(c, -1, { steerUntil: 13.2 }); // onto the ledge
+  yield* go(c, 12.6, { noHop: true });
+  yield* jump(c, -1, { steerUntil: 10.5 }); // onto the shelf
+  yield* go(c, 4);
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const air = function* (c) {
+  yield* go(c, 20);
+  yield* holdAt(c, 20, () => c.has('fireOut')); // up the draught to the plate under the roof
+  yield* until(c, () => c.tx >= 22.5, IN_RIGHT, 300, 'out of the draught');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
+  yield* until(c, () => open(c, 'doorAir'), 0, 600, "Air's door");
+  yield* go(c, 25.4);
+  yield* jump(c, 1, { steerUntil: 26.8 });
+  yield* go(c, 27, { noHop: true });
+  yield* jump(c, 1, { delay: 12, steerUntil: 29.5 });
+  yield* go(c, 35);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth,air': {
+      fire: "Goes home to open Water's door, comes out again so that Air's door opens, and goes home last but one.",
+      water: "Goes home to keep Fire's door open, then comes out again so that Earth's door opens.",
+      earth: 'Must not go home until Air is in: being home shuts Air out. Goes home while Water is out.',
+      air: "Stands in for Water: hovering on the plate under the roof opens Fire's door before anyone is home.",
     },
   },
 };

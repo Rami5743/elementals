@@ -1,8 +1,7 @@
-# RESUME — homecoming (work in progress, branch claude/levels-4p-c)
+# RESUME — homecoming (WIP, branch claude/levels-4p-c)
 
-State: skeleton from `kit.mjs new`; design being settled. Not yet passing for 4 players.
-
-Plan (draft): 4-player, motor off, order 363. Core idea to coin: each player's exit stands
-on a plate ("home is a switch"), so going home early holds or shuts a door someone else needs,
-and the win condition (all four home at once) is also the final state of the circuit.
-Generator lives in the agent scratchpad (homecoming/gen.mjs), not in the repo.
+State: 4-player level passes `kit.mjs check` (16.2 s). Core: every exit stands on a plate.
+Wiring: Fire's door <- Water home OR Air hovering on the roof plate; Water's door <- Fire home;
+Earth's door shut while Water home; Air's door shut while Fire or Earth home. Ten moves, two
+players leave home again. Next: lengthen to 30 s+, shortcuts, NOTES, meta, ideas.mjs, build.
+Generator: agent scratchpad homecoming/gen.mjs.
