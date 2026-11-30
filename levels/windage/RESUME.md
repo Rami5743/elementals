@@ -1,17 +1,26 @@
 # Windage — resume notes
 
-**Design (two sentences).** One pan of a seesaw sits at the foot of a gale (strength 2.0) that lifts
-Fire and Water but never Earth, so whoever stands on that pan weighs on the beam only while the wind
-is off: the wind's switch (a heavy plate up top, which only Earth can hold) decides whether the two
-light players are counterweight or passengers. The one crate is wanted first as ballast on the windy
-pan (to send Earth up on the other pan) and then as cargo on the other pan (to go up itself), and the
-wind must be off while the light players weigh and on when they leave.
+**Design (two sentences).** A seesaw's left pan sits at the foot of a gale (2.0) in a sealed pit, so
+Fire and Water standing on it can only ever leave the scale by being blown off it, and the plank
+forgets anybody airborne at once; its right pan is Earth's only lift between the bottom hall, a
+middle ledge and the deck. Earth rides up only when crate + Fire + Water (3) outweigh it (crate
+first, then Fire walks on to make the plank exactly level, then Water drops in), latches the heavy
+plate on the deck that opens its own door downstairs, and can come back down only when Fire and
+Water press the pit's timed button and are blown off the scale.
 
 Group: Fire + Water + Earth. Motor off. order 265. Proposed idea key (invented):
 `wind-takes-you-off-the-scale`.
 
+Layout (seesaw x14 w8 y13 range 8: pans at rows 9 / 13 / 17):
+- L pan x14-17 under the gale column (to row 1); loft floor row 9 flush with L-up; F/W exits in loft.
+- plug door (no inputs) x18-19 rows 9-17 between the pans; R pan usable x20-21.
+- deck floor row 9 (R-up), heavy latch plate H, Earth gem; MID ledge row 13 (R-level);
+  BOT floor row 17 (R-down) with Earth's exit behind gate GB (wired to H).
+- recovery routes for F/W only: top corridor rows 1-3, `=` hatch down to the deck, gale 2.0
+  updraft from BOT back up to the top corridor (Earth never rises in 2.0).
+
 ## Status
-- Design only; no level.json yet.
+- level.json validates (kit check: valid, spawns safe). Solution draft fails: fire could not reach x=13 (Fire levels the plank while pushing the crate in).
 
 ## Next
-- Probe: seesaw range/positions, does a 2.0 gale lift Fire off a seesaw pan, is the pan unweighted.
+- Write the generator in the scratchpad (windage/gen.mjs), validate, probe the plug door/seesaw.
