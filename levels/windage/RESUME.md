@@ -20,7 +20,7 @@ Layout (seesaw x14 w8 y13 range 8: pans at rows 9 / 13 / 17):
   updraft from BOT back up to the top corridor (Earth never rises in 2.0).
 
 ## Status
-- level.json validates (kit check: valid, spawns safe). Solution draft fails: fire could not reach x=13 (Fire levels the plank while pushing the crate in).
+- check: solved in 32.5 s, 3/3 gems, all three co-op checks pass. Only NOTES.md missing. Phase 1 added: crate starts in the pit, Fire rides the gale to the deck and stands on Earth's pan (1 v 1, level) so Earth can board.
 
 ## Next
-- Write the generator in the scratchpad (windage/gen.mjs), validate, probe the plug door/seesaw.
+- Shortcut scripts, NOTES.md, meta.json, ideas.mjs key, novelty, build, catalog.
