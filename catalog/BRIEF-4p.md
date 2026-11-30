@@ -41,6 +41,7 @@ together. `twist-undo`×37, `quorum`×33, `twist-order`×11, `timed-window`×8, 
 - `brake-sets-the-throw` — A rolling stone that runs off a ledge flies as far as its speed carries it, and on a slope it reaches full speed within two tiles, so wherever it is let go up the slope it lands in the same far place. The only way to throw it short is to stop it right at the bottom (somebody standing on the one-tile lip at the foot) and let it go from there: from rest on the last slope cell it crosses the lip slowly and drops close in. One body standing in one spot is the whole difference between two landing places, and the brake has to get out of the way backwards, hopping uphill over the stone (stepping off forward lets it fly far after all). A stone that stops on a flat lip can never move again without Earth, so the lip's far edge carries a sliver of updraft: nobody can brake so far out that the stone ends up resting on the lip instead of falling.
 - `rope-trapdoor-held-by-the-party` — The only floor over a gap under a one-tile roof is one platform of a pulley, and its partner platform lies flush in the floor of one bank, so the trapdoor holds a walker exactly while the partner's load (bodies standing on it plus its own ballast) is at least the walker plus the trapdoor's own weight; too heavy a walker rides it four tiles down into a pit that tunnels back. Which bank the partner is on decides who holds it: on the near bank, whoever is still behind, so the party must cross heaviest first and lightest last; on the far bank, whoever is already across, so lightest first and heaviest last. Each arrival or departure changes the counterweight for the next, so the order is the puzzle, and crossing the same ropes back reverses both orders again. With trapdoor 1/2 and ballast 1, Air's half weight on a rope makes every crossing an exact balance: only Air is light enough for the bare ballast, and Earth needs Water and Air together, which a plank or a plate would have counted differently.
 - `counterweight-leaves-only-by-the-wind` — The counterweight platform of a pulley lies at the foot of a gale in a sealed pit, so the light players who are the counterweight can be put on it only by dropping in from above and taken off it only by the wind, while Earth, whom no wind lifts, rides the other platform. The rope goes on counting a flier until it lands somewhere else, so the counterweight leaves the scale only once it has been blown out of the pit and has landed: that is the one way to send Earth back down. And because equal sides stay where they are, the counterweight first has to ride the OTHER platform, two light bodies against the cargo left in the pit, to fetch Earth's lift down before Earth can board it at all.
+- `ladder-then-passenger` — The clock that opens the only way across hangs where Air reaches it only from Earth's head, and the gap it opens is one Earth crosses only on Air's head, so inside a single run-down the stack has to turn over: Air climbs Earth to start it, then Earth climbs Air to beat it. Neither can be both the ladder and the passenger, so the run is one coordinated move, and every crossing has to begin with both of them back under the clock. Anything else that has to cross on Air's head (a stone only Earth can load) has to go while Earth is still there to be the ladder, so the cargo goes first and the ladder last.
 
 ## Pairings not yet seen at this count
 
@@ -50,11 +51,11 @@ target.
 - counterweight-leaves-only-by-the-wind + invert-door
 - fan-band + stone-held-from-below
 - fan-band + liquid-lane
+- ladder-then-passenger + turbine-out-of-reach
 - boulder-float + door-pushes-you-through
 - belt-filter + mass-adds-on-the-beam
 - glide-dismount + shared-switch-two-gates
 - belt-filter + glide-dismount
-- liquid-lane + timed-window
 - glide-dismount + hoist-one-way-for-cargo
 - door-pushes-you-through + fan-band
 - flying-stack-dealt-from-the-top + glide-dismount

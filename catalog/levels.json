@@ -8922,6 +8922,46 @@
   }
  },
  {
+  "id": "turnover",
+  "name": "Turnover",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "motor",
+  "core": "stand-on-earth-to-start-the-clock-carry-earth-to-beat-it",
+  "ideas": [
+   "ladder-then-passenger",
+   "turbine-self-timer",
+   "twist-order",
+   "glide-passenger"
+  ],
+  "order": 164,
+  "line": "the stack has to turn over against the clock. Air reaches the clock turbine only from Earth's head, and the gate the clock opens is across a pit Earth crosses only on Air's head, so every crossing starts with Air on top and has to end with Earth on top before the clock runs down.",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "two_deposits",
   "name": "Two Deposits",
   "source": "mine",

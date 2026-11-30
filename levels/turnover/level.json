@@ -1,0 +1,160 @@
+{
+  "id": "turnover",
+  "name": "Turnover",
+  "order": 164,
+  "description": "Air needs Earth to reach the clock; Earth needs Air to beat it.",
+  "supports": [
+    [
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4500,
+  "hints": [
+    "Only Air can spin a turbine, and the one in the roof is out of reach from the floor.",
+    "Air can glide with something on its head. Earth cannot cross the pit any other way.",
+    "The hatch only opens while the clock runs, and whatever is on it lands on the head of whoever presses the button under it.",
+    "The stone goes over first: once Earth has left, nobody is left to load it or to stand under the clock."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "####...............................#####",
+    "####...............................#####",
+    "####.#############################.#####",
+    "####.#############################.#####",
+    "#.##.#############################.#####",
+    "#.##.#######.........#############.#####",
+    "#........##..........#############.#####",
+    "#....................#############.#####",
+    "#....#VVV###.........#############.#####",
+    "#..........#...............#######.#####",
+    "##==######.#...............#######.#####",
+    "##..######.......................#.#####",
+    "##==######.........................#####",
+    "##..######VVVV.....######.####VV########",
+    "##==##########.....####.......##########",
+    "##..##########.....####.......##########",
+    "##==##########.....#####################",
+    "##.................#####################",
+    "##MMMMMMMMMMMMMMMMM#####################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      2,
+      11
+    ],
+    "air": [
+      5,
+      9
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 6,
+      "y": 11
+    },
+    {
+      "id": "clock",
+      "type": "turbine",
+      "x": 1,
+      "y": 6,
+      "duration": 480,
+      "targets": [
+        "gate",
+        "hatch"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 21,
+      "y": 11,
+      "h": 4
+    },
+    {
+      "id": "chute",
+      "type": "button",
+      "x": 10,
+      "y": 14,
+      "mode": "timed",
+      "duration": 60,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 10,
+      "y": 12,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "lift",
+      "type": "fan",
+      "x": 13,
+      "y": 8,
+      "w": 1,
+      "h": 7,
+      "strength": 0.9
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 32,
+      "y": 14,
+      "w": 3,
+      "weight": "heavy",
+      "targets": [
+        "trap"
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "door",
+      "x": 25,
+      "y": 15,
+      "h": 1
+    },
+    {
+      "id": "fan",
+      "type": "fan",
+      "x": 34,
+      "y": 2,
+      "w": 1,
+      "h": 13,
+      "strength": 0.9
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 24,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 28,
+      "y": 16
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 3,
+      "y": 15
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 20,
+      "y": 3
+    }
+  ]
+}

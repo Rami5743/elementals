@@ -319,3 +319,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'counterweight-leaves-only-by-the-wind': { kind: 'spine', note: "The counterweight platform of a pulley lies at the foot of a gale in a sealed pit, so the light players who are the counterweight can be put on it only by dropping in from above and taken off it only by the wind, while Earth, whom no wind lifts, rides the other platform. The rope goes on counting a flier until it lands somewhere else, so the counterweight leaves the scale only once it has been blown out of the pit and has landed: that is the one way to send Earth back down. And because equal sides stay where they are, the counterweight first has to ride the OTHER platform, two light bodies against the cargo left in the pit, to fetch Earth's lift down before Earth can board it at all." },
 });
+
+// Coined while building Turnover (2026-11-30).
+Object.assign(IDEAS, {
+  'ladder-then-passenger': { kind: 'spine', note: "The clock that opens the only way across hangs where Air reaches it only from Earth's head, and the gap it opens is one Earth crosses only on Air's head, so inside a single run-down the stack has to turn over: Air climbs Earth to start it, then Earth climbs Air to beat it. Neither can be both the ladder and the passenger, so the run is one coordinated move, and every crossing has to begin with both of them back under the clock. Anything else that has to cross on Air's head (a stone only Earth can load) has to go while Earth is still there to be the ladder, so the cargo goes first and the ladder last." },
+});

@@ -3461,6 +3461,53 @@ Entities:
   "  sign_brake   sign       at (9,8)  "brake"
 ```
 
+## Turnover (`turnover`) — 2p, core `stand-on-earth-to-start-the-clock-carry-earth-to-beat-it`
+
+```
+Turnover (turnover) for earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ####..............................^#####
+ 3  ####................*.............^#####
+ 4  ####.#############################^#####
+ 5  ####.#############################^#####
+ 6  #T##.#############################^#####
+ 7  #.##.#######.........#############^#####
+ 8  #........##..^.......#############^#####
+ 9  #....@.......^.......#############^#####
+10  #....#VVV###.^.......#############^#####
+11  #.@...O....#.^.......D.....#######^#####
+12  ##==######D#.^.......D.....#######^#####
+13  ##..######...^.......D...........#^#####
+14  ##==######b..^.......D..........pp^#####
+15  ##.*######VVVV.....######D####VV########
+16  ##==##########.....####.X...X.##########
+17  ##..##########.....####.X...X.##########
+18  ##==##########.....#####################
+19  ##.................#####################
+20  ##MMMMMMMMMMMMMMMMM#####################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (2,11)  air (5,9)
+Entities:
+  O  stone        boulder    at (6,11)
+  T  clock        turbine    at (1,6)  -> gate, hatch  duration 480
+  D  gate         door       at (21,11)  1x4  <- clock
+  b  chute        button     at (10,14)  -> hatch  mode timed  duration 60
+  D  hatch        door       at (10,12)  <- clock, chute (needs 2)
+  ^  lift         fan        at (13,8)  1x7  strength 0.9
+  p  scale        plate      at (32,14)  3x1  -> trap  weight heavy
+  D  trap         door       at (25,15)  <- scale
+  ^  fan          fan        at (34,2)  1x13  strength 0.9
+  X  exit_9       exit       at (24,16)  earth
+  X  exit_10      exit       at (28,16)  air
+  *  gem_earth    gem        at (3,15)  earth
+  *  gem_air      gem        at (20,3)  air
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
