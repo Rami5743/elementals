@@ -120,7 +120,7 @@ target.
 - **Commitment Bureau** `commitment_bureau` core=`withdrawal-permit-before-second-descent` mind — one-way-drop, twist-sacrifice, twist-undo
 - **Mass Arithmetic** `mass_arithmetic` core=`dual-rider-hold-and-empty-reversal` mind — three-load-rope-control, quorum, machine-strands-operator
 - **Phase Rendezvous** `phase_rendezvous` core=`unequal-speed-spatial-clock-rendezvous` motor — spatial-clock-phase-rendezvous, timed-window, quorum, twist-undo
-- **Ballast** `ballast` core=`airborne-weight-holds-the-rope` motor — rope-keeps-the-jumper, twist-backwards, hold-switch, invert-door
+- **Hang Time** `ballast` core=`airborne-weight-holds-the-rope` motor — rope-keeps-the-jumper, twist-backwards, hold-switch, invert-door
 - **Causeway Embargo** `causeway_embargo` core=`floating-causeway-embargo-certificate` mind — causeway-as-veto, boulder-float, twist-undo
 - **Falling Ledger** `falling_ledger` core=`fall-rewires-cargo-permissions` mind — drop-reconfigures-circuit, belt-reverse, twist-undo
 - **Veto Dispatch** `veto_dispatch` core=`one-dispatcher-phases-negative-cargo-window` motor — moving-veto-silence, spatial-clock-phase-rendezvous, timed-window, invert-door

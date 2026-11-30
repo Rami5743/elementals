@@ -3044,7 +3044,7 @@
  },
  {
   "id": "ballast",
-  "name": "Ballast",
+  "name": "Hang Time",
   "source": "mine",
   "sizes": [
    2
@@ -4819,7 +4819,7 @@
  },
  {
   "id": "dumbwaiter",
-  "name": "Dumbwaiter",
+  "name": "One-Way Hoist",
   "source": "mine",
   "sizes": [
    3
@@ -7311,7 +7311,7 @@
  },
  {
   "id": "portcullis",
-  "name": "Portcullis",
+  "name": "Changeover",
   "source": "mine",
   "sizes": [
    4
@@ -9215,7 +9215,7 @@
  },
  {
   "id": "thin_ice",
-  "name": "Thin Ice",
+  "name": "No Passing",
   "source": "mine",
   "sizes": [
    4
@@ -9954,7 +9954,7 @@
  },
  {
   "id": "weighbridge",
-  "name": "Weighbridge",
+  "name": "Carried Across",
   "source": "mine",
   "sizes": [
    4

@@ -10,6 +10,15 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+// A level sharing its name with a published campaign level shows up twice under one name in a
+// player's level list; the game's author has shipped levels from here, so the clash is real.
+const CAMPAIGN_NAMES = (() => {
+  try {
+    const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog', 'campaign.json'), 'utf8'));
+    const list = Array.isArray(c) ? c : (c.levels ?? Object.values(c));
+    return new Set(list.filter((l) => !l.ours).map((l) => String(l.name).toLowerCase()));
+  } catch { return new Set(); }
+})();
 const fast = process.argv.includes('--fast');
 const BARRIER = new Set(['ice', 'firewall', 'cracked', 'turbine']);
 const rows = [];
@@ -36,6 +45,7 @@ for (const id of fs.readdirSync(path.join(ROOT, 'levels')).sort()) {
   const gemless = level.supports[0].filter((e) => !gems.has(e));
   const fails = [];
   if (gemless.length) fails.push(`no gem for ${gemless.join(', ')}`);
+  if (CAMPAIGN_NAMES.has(level.name.toLowerCase())) fails.push(`name "${level.name}" is a campaign level's`);
   if (secs !== null && secs < 20) fails.push(`${secs}s`);
   if (barriers > 1) fails.push(`${barriers} barriers`);
   if (!interlock) fails.push('no interlock');
@@ -49,4 +59,4 @@ for (const r of rows) {
   console.log(`${mark} ${r.id.padEnd(15)} ${r.players}p ${String(r.secs ?? '?').padStart(5)}s  ${String(r.barriers).padStart(2)} barrier(s)  ${r.interlock ? 'interlock' : '         '}  ${r.fails.join(', ')}`);
 }
 console.log(`\n${rows.filter((r) => r.fails.length >= 3).length} to rebuild, ${rows.filter((r) => r.fails.length === 2).length} weak, ${rows.filter((r) => r.fails.length === 1).length} thin, ${rows.filter((r) => !r.fails.length).length} clear.`);
-console.log('A level fails on: no gem for one of its players, a solution under 20 s, more than one element\nbarrier, no interlock recorded, or a single idea.');
+console.log('A level fails on: no gem for one of its players, a campaign name, a solution under 20 s, more than one element\nbarrier, no interlock recorded, or a single idea.');

@@ -176,6 +176,10 @@ landed, say in NOTES.md what you tried to invent first and why it did not work.
    Order numbering: 1xx for two players, 2xx for three, 3xx for four; take the next free number.
 3. Regenerate and commit:
 
+**Do not reuse a campaign level's name.** The game's own levels sit in the same list as these, so
+a second "Thin Ice" is two levels a player cannot tell apart. `catalog/LEVELS.md` lists every
+campaign name, and `node tools/audit.mjs --fast` fails a clash — five slipped through before it did.
+
 **Every player needs a gem.** Three stars are finish, finish within par, and take every gem, so a
 player with no gem of their own can never earn the third however well they play. `kit.mjs check`
 does not catch this — it only insists that the solution takes the gems that exist — but

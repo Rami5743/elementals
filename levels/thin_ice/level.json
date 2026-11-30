@@ -1,6 +1,6 @@
 {
   "id": "thin_ice",
-  "name": "Thin Ice",
+  "name": "No Passing",
   "order": 359,
   "description": "One file, no passing. Each pool is ice only while the door off it is shut.",
   "supports": [

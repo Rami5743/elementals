@@ -1,6 +1,6 @@
 {
   "id": "portcullis",
-  "name": "Portcullis",
+  "name": "Changeover",
   "order": 365,
   "description": "Every gate is a portcullis and a shutter on one key: you only get through while the slow one is still on its way.",
   "supports": [

@@ -139,14 +139,14 @@ target.
 - **Stone Ferry** `stone_ferry` core=`downhill-one-seat-stone-ferry-air-rows-last` motor — stone-ferry, turbine-self-timer, machine-strands-operator
 - **Air Freight** `air_freight` core=`the-ferryman-parks-as-the-third-key` mind — ferryman-is-a-key, glide-passenger, object-as-permanent-switch
 - **Updraft Relay** `updraft_relay` core=`the-one-no-wind-lifts-has-to-go-up-first` mind — fan-passenger, moat-picks-the-carrier, hold-switch, twist-order
-- **Thin Ice** `thin_ice` core=`the-ice-holds-only-while-the-way-off-is-shut` motor — ice-while-the-way-off-is-shut, stand-aside-is-the-switch, no-overtaking, freeze-bridge, twist-order
+- **No Passing** `thin_ice` core=`the-ice-holds-only-while-the-way-off-is-shut` motor — ice-while-the-way-off-is-shut, stand-aside-is-the-switch, no-overtaking, freeze-bridge, twist-order
 - **Holdfast** `holdfast` core=`whatever-a-lift-carries-up-holds-it-there` mind — cargo-seals-its-own-lift, head-stack, twist-backwards, twist-order
 - **Hoistway** `hoistway` core=`earth-and-the-boulder-take-turns-as-each-others-counterweight` mind — loader-and-load-take-turns, twist-undo, belt-filter
 - **House of Cards** `house_of_cards` core=`deck-dealt-from-the-glider` motor — flying-stack-dealt-from-the-top, glide-passenger, machine-strands-operator, twist-undo
 - **Homecoming** `homecoming` core=`every-doorstep-is-a-switch` mind — home-plate-circuit, twist-undo
 - **Upper Hand** `upper_hand` core=`the-lighter-side-holds-the-key-and-a-crate-replaces-the-weight` mind — outweighed-holds-the-key, object-as-permanent-switch, twist-backwards
-- **Portcullis** `portcullis` core=`two-speed-doors-pass-only-in-the-changeover` motor — slow-door-outlives-its-signal, timed-window, machine-strands-operator
-- **Weighbridge** `weighbridge` core=`the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls` mind — weighbridge-weighs-only-the-feet, twist-backwards, twist-order
+- **Changeover** `portcullis` core=`two-speed-doors-pass-only-in-the-changeover` motor — slow-door-outlives-its-signal, timed-window, machine-strands-operator
+- **Carried Across** `weighbridge` core=`the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls` mind — weighbridge-weighs-only-the-feet, twist-backwards, twist-order
 - **Pass the Torch** `pass_the_torch` core=`every-lever-is-one-wells-key-and-anothers-lock` mind — key-over-lock-hatches, twist-undo, twist-order
 - **Under the Ice** `under_the_ice` core=`the-bridge-maker-is-stranded-under-her-own-bridge` motor — bridge-maker-stranded-below, scale-under-the-landing, machine-strands-operator, timed-window
 

@@ -90,7 +90,7 @@ target.
 - **Letterbox** `letterbox` core=`closing-door-presses-through-a-grating` mind — one-way-press, twist-backwards
 - **Jackshaft** `jackshaft` core=`a-lift-that-presses-instead-of-carrying` mind — lift-press, twist-order
 - **Thermal Stair** `thermal_stair` core=`one-seat-lift-only-goes-up-so-ride-it-twice` motor — climb-then-steer, fan-passenger, glide-dismount, one-way-drop, timed-window, twist-order
-- **Dumbwaiter** `dumbwaiter` core=`the-hoist-only-ever-delivers-upward` mind — hoist-one-way-for-cargo, machine-strands-operator, hold-switch, twist-order
+- **One-Way Hoist** `dumbwaiter` core=`the-hoist-only-ever-delivers-upward` mind — hoist-one-way-for-cargo, machine-strands-operator, hold-switch, twist-order
 - **Backshunt** `backshunt` core=`one-stone-feeds-one-end-at-a-time` mind — two-stops-no-middle, no-hands-for-cargo, twist-undo, freeze-bridge
 - **Headlong** `headlong` core=`the-only-way-in-front-of-the-stone-is-to-dive-after-it` motor — dive-ahead-of-the-runaway, shared-switch-two-gates, twist-setup, object-as-permanent-switch
 - **Threshold** `threshold` core=`standing-in-your-own-door-is-the-switch` mind — threshold-is-a-switch, fan-passenger, hold-switch, machine-strands-operator, twist-order

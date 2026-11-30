@@ -223,7 +223,7 @@ Totals: 79 campaign levels, 219 in this repo, of which 11 now ship in the campai
   - idea: Two independent moving cargo contacts with different physical travel times; the relative launch phase, rather than either clock's absolute expiry, is the key.
   - ideas: spatial-clock-phase-rendezvous, timed-window, quorum, twist-undo
   - features: ent:boulder ent:button ent:door ent:elevator ent:lever ent:plate opt:button-timed opt:button:timed opt:heavy-plate opt:latch opt:required:2 opt:required:4
-- **Ballast** `ballast` (2p: water+earth) core=`airborne-weight-holds-the-rope` challenge=motor par=4200
+- **Hang Time** `ballast` (2p: water+earth) core=`airborne-weight-holds-the-rope` challenge=motor par=4200
   - idea: A pulley goes on counting the weight of whoever jumped off it until they land somewhere else — so a draught that stops you landing keeps the rope loaded with nobody aboard, and the way to hold the pan down while you leave it is to never touch the ground.
   - ideas: rope-keeps-the-jumper, twist-backwards, hold-switch, invert-door
   - features: ent:boulder ent:door ent:fan ent:plate ent:pulley opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:seesaw-range
@@ -515,7 +515,7 @@ Totals: 79 campaign levels, 219 in this repo, of which 11 now ship in the campai
   - idea: a draught that only goes up, a lift that carries exactly one passenger, and two switches on two floors that two different elements have to work — so the ride has to be made twice, in the right order, with a nine-second clock at the end.
   - ideas: climb-then-steer, fan-passenger, glide-dismount, one-way-drop, timed-window, twist-order
   - features: ent:button ent:door ent:fan ent:firewall ent:torch opt:button-timed opt:button:timed opt:fan:lifts-air opt:latch
-- **Dumbwaiter** `dumbwaiter` (3p: fire+earth+air) core=`the-hoist-only-ever-delivers-upward` challenge=mind par=7200
+- **One-Way Hoist** `dumbwaiter` (3p: fire+earth+air) core=`the-hoist-only-ever-delivers-upward` challenge=mind par=7200
   - idea: a hoist that runs up through a one-way grating, so whatever it carries is scraped off on the grating when it goes back down — it delivers upward and only upward, and people can drop back through after their cargo but the cargo can never follow them down.
   - ideas: hoist-one-way-for-cargo, machine-strands-operator, hold-switch, twist-order
   - features: ent:boulder ent:door ent:elevator ent:plate ent:torch ent:turbine opt:elevator:powered opt:heavy-plate opt:latch tile:one-way
@@ -1124,7 +1124,7 @@ Totals: 79 campaign levels, 219 in this repo, of which 11 now ship in the campai
   - idea: the moat picks the carrier. An updraft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool; the wind decides who may ride along. Nothing lifts Earth from below, so Earth only ever goes up as a passenger, and here it has to go first, because it is the only weight that can hold the plate that switches on the shaft everybody else needs.
   - ideas: fan-passenger, moat-picks-the-carrier, hold-switch, twist-order
   - features: ent:fan ent:plate opt:fan:hang-time opt:fan:lifts-all opt:heavy-plate tile:lava tile:mist tile:one-way
-- **Thin Ice** `thin_ice` (4p: fire+water+earth+air) core=`the-ice-holds-only-while-the-way-off-is-shut` challenge=motor par=5400
+- **No Passing** `thin_ice` (4p: fire+water+earth+air) core=`the-ice-holds-only-while-the-way-off-is-shut` challenge=motor par=5400
   - idea: the ice that holds only while the way off it is shut. Each pool's freeze pad and the door off its far shore stand in the same nook, wired inverted. Water can freeze the pool, but while she stands there to keep it frozen the door at the far shore is shut, so she can never hold a crossing open for anybody. The party walks out onto the ice and queues at the shut door. Then Water steps aside off the pad, the door opens, and the ice starts to thaw under the queue.
   - ideas: ice-while-the-way-off-is-shut, stand-aside-is-the-switch, no-overtaking, freeze-bridge, twist-order
   - features: ent:door ent:freezepad ent:ice ent:plate ent:pool ent:turbine opt:heavy-plate opt:invert:door opt:pool-timed opt:wide-door tile:one-way tile:water
@@ -1148,11 +1148,11 @@ Totals: 79 campaign levels, 219 in this repo, of which 11 now ship in the campai
   - idea: the key is held by whoever is outweighed. Two plates hang over the *raised* positions of a rope's two platforms, a body's height above where anybody can stand, so a plate is pressed only by what rides up into it, and what rides up is always the lighter side. The weight never holds the key; it holds up whoever does. And because a rope with equal sides stays wherever it is, a tip set by a heavy body is kept by anything that weighs the same as what it is holding up: at the end two crates hold the vault door open between them with nobody aboard.
   - ideas: outweighed-holds-the-key, object-as-permanent-switch, twist-backwards
   - features: ent:box ent:door ent:plate ent:pulley opt:heavy-plate opt:seesaw-range tile:lava tile:one-way tile:water
-- **Portcullis** `portcullis` (4p: fire+water+earth+air) core=`two-speed-doors-pass-only-in-the-changeover` challenge=motor par=6000
+- **Changeover** `portcullis` (4p: fire+water+earth+air) core=`two-speed-doors-pass-only-in-the-changeover` challenge=motor par=6000
   - idea: a gate that opens only while one of its doors is still on its way. Every gate here is a fourteen-tile portcullis and a three-tile shutter in the same doorway, on the same key, one of them inverted. Whichever way the key is set, one of the two is shut, so the doorway looks impassable. But a door moves 4 px a tick: the shutter changes in under half a second, the portcullis takes nearly two. For about a second and a half after a key changes, both are up, and that is the only way through. Whoever turns a key is always too far away to use the window it makes.
   - ideas: slow-door-outlives-its-signal, timed-window, machine-strands-operator
   - features: ent:door ent:elevator ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:door tile:lava tile:mud tile:one-way tile:water
-- **Weighbridge** `weighbridge` (4p: fire+water+earth+air) core=`the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls` challenge=mind par=4800
+- **Carried Across** `weighbridge` (4p: fire+water+earth+air) core=`the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls` challenge=mind par=4800
   - idea: a floor that weighs only the feet on it. The bridge between the two halls is a trapdoor over a chute, and it opens under anything heavy that stands on it, but a heavy plate reads what overlaps it and a rider is a body higher up. So Earth on a partner's head crosses as if it weighed nothing, Earth on its own feet drops straight through, and the boulder, which nobody can carry, can never cross at all: its only way past is *down*. Behind the bridge stands a rope that weighs the other way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.
   - ideas: weighbridge-weighs-only-the-feet, twist-backwards, twist-order
   - features: ent:belt ent:boulder ent:door ent:lever ent:plate ent:pulley opt:belt:blocks-earth opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:latch opt:seesaw-range opt:wide-door tile:one-way

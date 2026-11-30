@@ -2698,10 +2698,10 @@ Entities:
   D  cue_gate     door       at (38,11)  1x3  <- cue
 ```
 
-## Ballast (`ballast`) — 2p, core `airborne-weight-holds-the-rope`
+## Hang Time (`ballast`) — 2p, core `airborne-weight-holds-the-rope`
 
 ```
-Ballast (ballast) for water+earth
+Hang Time (ballast) for water+earth
     0         1         2         3         
     0123456789012345678901234567890123456789
  0  ########################################
@@ -4561,10 +4561,10 @@ Entities:
   X  exit_a       exit       at (31,16)  air
 ```
 
-## Dumbwaiter (`dumbwaiter`) — 3p, core `the-hoist-only-ever-delivers-upward`
+## One-Way Hoist (`dumbwaiter`) — 3p, core `the-hoist-only-ever-delivers-upward`
 
 ```
-Dumbwaiter (dumbwaiter) for fire+earth+air
+One-Way Hoist (dumbwaiter) for fire+earth+air
     0         1         2         3         
     0123456789012345678901234567890123456789
  0  ########################################
@@ -12281,10 +12281,10 @@ Entities:
   X  exit_13      exit       at (32,3)  air
 ```
 
-## Thin Ice (`thin_ice`) — 4p, core `the-ice-holds-only-while-the-way-off-is-shut`
+## No Passing (`thin_ice`) — 4p, core `the-ice-holds-only-while-the-way-off-is-shut`
 
 ```
-Thin Ice (thin_ice) for fire+water+earth+air
+No Passing (thin_ice) for fire+water+earth+air
     0         1         2         3         
     0123456789012345678901234567890123456789
  0  ########################################
@@ -12599,10 +12599,10 @@ Entities:
   "  sign_17      sign       at (15,11)  "Heavier side goes down. Equal sides stay put."
 ```
 
-## Portcullis (`portcullis`) — 4p, core `two-speed-doors-pass-only-in-the-changeover`
+## Changeover (`portcullis`) — 4p, core `two-speed-doors-pass-only-in-the-changeover`
 
 ```
-Portcullis (portcullis) for fire+water+earth+air
+Changeover (portcullis) for fire+water+earth+air
     0         1         2         3         
     0123456789012345678901234567890123456789
  0  ########################################
@@ -12653,10 +12653,10 @@ Entities:
   X  exit_19      exit       at (38,13)  water
 ```
 
-## Weighbridge (`weighbridge`) — 4p, core `the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls`
+## Carried Across (`weighbridge`) — 4p, core `the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls`
 
 ```
-Weighbridge (weighbridge) for fire+water+earth+air
+Carried Across (weighbridge) for fire+water+earth+air
     0         1         2         3         
     0123456789012345678901234567890123456789
  0  ########################################

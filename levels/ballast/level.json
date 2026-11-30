@@ -1,6 +1,6 @@
 {
   "id": "ballast",
-  "name": "Ballast",
+  "name": "Hang Time",
   "order": 150,
   "description": "The rope keeps counting you until you land. So do not land.",
   "supports": [
