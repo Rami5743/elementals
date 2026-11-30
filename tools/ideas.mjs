@@ -389,3 +389,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'throw-off-a-jumping-partner': { kind: 'spine', note: "A rider carried up by a partner's own jump, and jumping off near the top of it, goes far higher than any standing boost (measured, Fire and Water: alone 2.69 tiles, off a partner standing still 3.63, off a partner who jumped 6-26 ticks earlier 5 tiles or more, best 6.31 at about 16 ticks). So a ledge four or five tiles up is a place only a pair jumping together reaches: five tiles is a timed throw, four a forgiving one. The thrower always stays on the ground, so every throw leaves somebody below who needs a machine, an open door or a throw back from the one who went up; and a shelf whose surface is one element's own liquid decides who may be thrown there and who has to be the base." },
 });
+
+// Coined while building Burning Bridges (2026-11-30).
+Object.assign(IDEAS, {
+  'firewall-is-fires-floor': { kind: 'spine', note: "A firewall is solid to everybody, Fire included, so a block of flames set into a floor is a floor Fire can stand on, walk across and push a crate over, and Water erases it the moment she touches it: from above (it goes out under her feet and drops her through) or from below (a jump into it from the room underneath). The same block is Fire's footing and Water's door. A stair of flames is a way up only Fire can ever use, so it must lie where Water cannot reach it; a roof of flames is a trapdoor only Water can spring, from underneath; and a crate standing on one comes down exactly where and when Water burns it. Beside a players' one-way hatch (which holds a crate) the only way to post the crate down a storey is a hole Water burns, and the one who can open a floor is never the one standing on it." },
+});

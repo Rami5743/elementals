@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 210 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 211 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (71)
+## 2 players — this repo (72)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -311,6 +311,10 @@ Totals: 79 campaign levels, 210 in this repo, of which 11 now ship in the campai
   - idea: the throw. Stand on your partner's head while they jump, and jump off near the top of their jump: you go far higher than anyone can jump, or climb from a partner who is standing still. Measured for Fire and Water: alone 2.69 tiles; off a standing partner 3.63; off a partner who jumped 6-26 ticks before you, 5 tiles or more (best 6.31, at about 16 ticks). Every shelf in this level is four or five tiles up, so only a pair jumping together ever reaches one, and the one who threw always stays on the ground.
   - ideas: throw-off-a-jumping-partner, twist-undo, hold-switch
   - features: ent:door ent:elevator ent:lever ent:plate opt:elevator:powered opt:invert:door opt:latch opt:required:2 tile:lava tile:one-way tile:water
+- **Burning Bridges** `burning_bridges` (2p: fire+water) core=`the-floor-under-fire-is-waters-door` challenge=mind par=6000
+  - idea: flames as a floor. A firewall is solid to Fire as well as everyone else, so a block of flames set into a floor holds Fire (and a crate) up, while Water puts it out the moment she touches it, from above (it goes out under her feet and she drops through) or from below (she jumps into it from the room underneath). The same block is Fire's footing and Water's door.
+  - ideas: firewall-is-fires-floor, twist-backwards, twist-stranding
+  - features: ent:box ent:door ent:firewall ent:plate tile:lava tile:one-way
 
 ## 2 players — campaign (34)
 
