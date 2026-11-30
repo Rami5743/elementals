@@ -1,0 +1,10 @@
+{
+  "order": 272,
+  "challenge": "motor",
+  "core": "ferry-halts-under-standing-feet",
+  "ideas": [
+    "ferry-runs-only-while-you-hop",
+    "quorum",
+    "twist-order"
+  ]
+}

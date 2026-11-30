@@ -47,13 +47,13 @@ together. `twist-undo`×41, `twist-order`×13, `machine-strands-operator`×12, `
 - `weighbridge-weighs-only-the-feet` — A floor that gives way under anything heavy (a wide door wired to a heavy plate lying on it, over a chute) weighs only the bodies whose feet are on it, because a plate reads what overlaps it and a rider is a body higher: Earth on a partner's head is weightless to it, Earth on its own feet drops straight through, and a boulder, which nobody can carry, can never cross at all. So the heavy player crosses only as a passenger and needs a carrier every time; the stone's only way past is DOWN, the bridge being the only door to the cellar beneath it; and the trap that keeps Earth out is also Earth's only way home, walked onto on purpose. A rope behind it weighs the opposite way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.
 - `holder-corks-the-other-road` — The plate that opens the gate lies in a one-tile crawlway that is the only other road between the two halves, so whatever holds the gate open is also a cork in the crawlway: there is never more than one way through. Players can take turns being the cork, but the last one through the gate needs a stand-in, and the only stand-in is a stone only Earth can push. Pushed onto the plate from the far end it corks Earth in behind it, so the stone has to be pushed all the way through the crawlway, out past the plate the wrong way, and up a slope on the near side, where letting go of it sends it rolling back onto the plate by itself with its pusher on the right side of it. Whoever is still beyond the crawlway when the stone comes through is corked in too, until it is pushed out again.
 - `key-over-lock-hatches` — Every way down is a one-way shaft with two one-tile hatches stacked in it: the upper one opens on its key, the lower one is inverted and shuts on its lock, so a shaft is open only while one particular switch is on and another is off. The switches are levers at the bottom of the shafts, each wired as the key to one hatch and the lock on another, so whoever has just been let down is the only one who can let the next one down, and the help they give is, one step later, the lock on somebody else: every helper has to throw their lever back the moment its job is done, and anyone who keeps helping shuts the party out. Nobody can come back up, so the switches the relay needs sink with the players, the relay goes round the party once per storey, and the order of the descents is forced by the wiring and invisible in the map. Unlike a lock that counts held plates or a home that is a switch, the key and the lock are always two different partners' levers, and the one who started the relay (from the one pad in the hall) has to step off it, because the start is somebody else's lock too.
+- `ferry-runs-only-while-you-hop` — A loop ferry wired inverted to a plate hung at rider height along its whole path, so it halts the instant anybody stands on it and runs only while every rider is in the air. Nobody can ride it by standing: it is crossed by hopping, steering each jump back over the moving deck (in the air you keep only your own speed), and a missed landing drops you into a trench whose belt washes you back to the start. Standing still on it is therefore a switch with a price: plates on the deck's two ends at the far dock make the parked ferry a two-body key, but while anybody stands on it the ferry cannot fetch anyone else, so the key can only be turned once the whole party has crossed, and whoever holds it is the last one home.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - crate-worn-as-a-hat + lock-per-element
-- freeze-invert + plank-sums-plate-maxes
 - flying-stack-dealt-from-the-top + liquid-lane
 - low-roof-no-jump + tower-presses-a-column
 - head-stack + stone-ferry
@@ -64,6 +64,7 @@ target.
 - lock-per-element + quorum
 - twist-undo + two-is-not-heavy
 - counterweight-you-must-remove + lock-per-element
+- direction-qualified-transit-contact + lock-per-element
 
 ## This repo's 2-player levels
 

@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 215 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 216 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (72)
@@ -457,7 +457,7 @@ Totals: 79 campaign levels, 215 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (73)
+## 3 players — this repo (74)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -748,6 +748,10 @@ Totals: 79 campaign levels, 215 in this repo, of which 11 now ship in the campai
   - idea: a cork. The plate that opens the gate lies in the one-tile crawlway, and the crawlway is the only other road between the two halves, so whatever holds the gate open blocks the crawlway. There is never more than one way through, and the last one through the gate needs a stand-in.
   - ideas: holder-corks-the-other-road, twist-backwards, twist-order
   - features: ent:boulder ent:door ent:firewall ent:plate opt:rolling-boulder tile:slope
+- **Footloose** `footloose` (3p: fire+water+earth) core=`ferry-halts-under-standing-feet` challenge=motor par=6000
+  - idea: a ferry that halts the instant anybody stands on it. It is wired inverted to a plate hung at rider height along its whole path, so it runs only while every rider is in the air: you cross it by hopping. And because standing still on it is a switch, the parked ferry is also a key, one that strands everyone not yet aboard.
+  - ideas: ferry-runs-only-while-you-hop, quorum, twist-order
+  - features: ent:belt ent:door ent:elevator ent:plate opt:belt:blocks-all opt:elevator:loop opt:heavy-plate opt:invert:elevator opt:required:2 tile:one-way
 
 ## 3 players — campaign (30)
 
