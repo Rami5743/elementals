@@ -121,9 +121,19 @@ the session was doing hours ago.
 of the week is gone and 96% is there for tonight. Read it at every heartbeat and log the weekly
 figure at the start and the end of the night in `ops/night-log.tsv`.
 
-`allowed_warning` is a **hard** stop for spawning, not a soft one: this account reads
-`overageStatus: "rejected"`, `overageDisabledReason: "org_level_disabled"`, so there is no overage
-cushion on the far side of the cap — work in flight when it hits simply stops.
+**Stop spawning when `seven_day.utilization` reaches 0.95 — not when the status reads
+`allowed_warning`.** That status flips at a fixed 0.75, which is a quarter of the week from the cap,
+not near it: on 2026-11-29 it stopped a routine night that still had a surplus of +0.083, and on
+Monday 2026-11-30 it would have cancelled the one night whose whole point is to spend the week down
+before the 23:00 reset. The cap itself is hard — this account reads `overageStatus: "rejected"`,
+`overageDisabledReason: "org_level_disabled"`, so work in flight when it hits simply stops — which is
+why the margin is 0.05 and not zero. One night of thirteen levels has measured at about 0.10, so
+0.05 is several levels' worth, and every agent commits at each milestone, so a cap reached anyway
+costs at most one unfinished level per chain.
+
+So the two kinds of night stop for different reasons. **Monday** spawns until 0.95 or 23:00,
+whichever comes first. **A routine night** stops a chain when its surplus goes negative, as below,
+and never later than 0.95.
 
 Measured on 2026-11-24: 05:50 seven_day 0.01, 14:40 seven_day 0.04 / five_hour 0.11.
 
@@ -385,9 +395,11 @@ seeing it coming. An interruption at any instant should cost **minutes, not hour
 rate_limit_info: { rateLimitType: "seven_day", status: "allowed" | "allowed_warning", resetsAt }
 ```
 
-Read it at every heartbeat (`get_session` with no session_id describes you). Once it reads
-`allowed_warning`, stop spawning new levels and let what is in flight have the rest — you cannot
-interrupt an agent mid-build, but you can stop adding to the queue.
+Read it at every heartbeat (`get_session` with no session_id describes you). The status alone
+is too coarse to act on — it reads `allowed_warning` from 0.75, a long way short of the cap — so take
+the number from the newest `rate_limit_event` as described above, and once `seven_day.utilization`
+reaches 0.95 stop spawning new levels and let what is in flight have the rest. You cannot interrupt
+an agent mid-build, but you can stop adding to the queue.
 
 **Every agent** is told, in its prompt, to commit and push at each of these milestones, not at the
 end — and to update `RESUME.md` in the same commit, because the files survive an interruption and
