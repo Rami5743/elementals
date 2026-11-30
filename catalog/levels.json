@@ -6215,6 +6215,36 @@
   ]
  },
  {
+  "id": "linked_rings",
+  "name": "Linked Rings",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-lever-moves-only-when-the-one-before-is-on-and-the-rest-are-off",
+  "ideas": [
+   "chinese-rings-lock",
+   "liquid-lane",
+   "twist-undo"
+  ],
+  "order": 168,
+  "line": "the Chinese rings puzzle (baguenaudier) as a lock. Four levers, and each one can be reached only while the lever before it is ON and every lever before that is OFF. Lever 1 is always in reach, and lever 4 opens the way home, so the only route is the Gray-code sequence **1, 2, 1, 3, 1, 2, 1, 4**: eight throws, and lever 1 alone is thrown four times, twice back off.",
+  "tokens": [
+   "ent:door",
+   "ent:lever",
+   "opt:invert:door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "live_counterweight",
   "name": "Live Counterweight",
   "source": "mine",

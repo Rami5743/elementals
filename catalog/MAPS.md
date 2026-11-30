@@ -3673,6 +3673,60 @@ Entities:
   X  exit_water   exit       at (22,18)  water
 ```
 
+## Linked Rings (`linked_rings`) — 2p, core `each-lever-moves-only-when-the-one-before-is-on-and-the-rest-are-off`
+
+```
+Linked Rings (linked_rings) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###############..........###############
+ 2  ###############..........###############
+ 3  ###############..........D............##
+ 4  ###############..........D....X..X....##
+ 5  ###############..........D....X..X....##
+ 6  ###############==========###############
+ 7  ###############..........###############
+ 8  ###############.....=====###############
+ 9  #.....D.D.#####..........#####.D.D.D...#
+10  #.....D.D.#####=====.....#####.D.D.D...#
+11  #.l.*.D.D......................D.D.D*.l#
+12  ###==#####LLLL#==========#WWWW######==##
+13  ###..##########..........###########..##
+14  ###..##########.....=====###########..##
+15  #.........#####..........#####..D......#
+16  #.........#####=====.....#####..D......#
+17  #.....l..........@....@.........D....l.#
+18  ##########LLLL############WWWW##########
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (17,17)  water (22,17)
+Entities:
+  l  ring1        lever      at (6,17)  -> a2_on1, a3_off1, a4_off1
+  l  ring2        lever      at (37,17)  -> a3_on2, a4_off2
+  l  ring3        lever      at (2,11)  -> a4_on3
+  l  ring4        lever      at (38,11)  -> exit_gate
+  D  a2_on1       door       at (32,15)  1x3  <- ring1
+  D  a3_on2       door       at (8,9)  1x3  <- ring2
+  D  a3_off1      door       at (6,9)  1x3  <- ring1  invert
+  D  a4_on3       door       at (31,9)  1x3  <- ring3
+  D  a4_off1      door       at (33,9)  1x3  <- ring1  invert
+  D  a4_off2      door       at (35,9)  1x3  <- ring2  invert
+  D  exit_gate    door       at (25,3)  1x3  <- ring4
+  *  gem_11       gem        at (4,11)  fire
+  *  gem_12       gem        at (36,11)  water
+  X  exit_13      exit       at (30,4)  fire
+  X  exit_14      exit       at (33,4)  water
+  "  sign_15      sign       at (5,15)  "Ring 1"
+  "  sign_16      sign       at (36,15)  "Ring 2"
+  "  sign_17      sign       at (1,9)  "Ring 3"
+  "  sign_18      sign       at (37,9)  "Ring 4"
+  "  sign_19      sign       at (15,2)  "A ring moves: the one before ON, all below OFF"
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

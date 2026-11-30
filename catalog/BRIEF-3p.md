@@ -46,6 +46,7 @@ together. `twist-undo`×37, `quorum`×28, `twist-order`×17, `timed-window`×9, 
 - `home-plate-circuit` — Every exit stands on a plate that covers the whole bay behind its door (the door sits in the owner's own moat, and the plate runs a tile past it), and only the owner can enter the bay, so being home IS a switch, and propping your own door is being home too. The doors into the bays are wired to each other's home plates. The win needs all four plates held at once, but the way there does not: a door can be open only while some home is empty, or only while two others are full, so players who start at home have to come out first, and players who got in have to come out again to let someone else in. The one input that is not a home is a plate under the roof that only Air, hovering in a draught, can hold: the doorman for a door that opens for nothing else, in or out.
 - `roof-reads-the-load-height` — A powered lift never stops at a floor: it climbs until the top of whatever it carries meets the roof of the shaft, and stalls there for as long as the load stays (measured: the platform runs through rock, only its load collides). So the height of the load, not a button, decides where it parks: a crate alone parks a storey higher than a crate with somebody standing on it, and plates hung in the shaft read which rows the parked load fills. The lower plate needs the TALLER load, which is backwards from how a lift looks. A hatch door in the shaft is a roof that can be lowered a notch, after which the same load parks one row lower and the crate alone does the job that needed a rider before. With the lift lever out of reach of anyone aboard, at most one player can be part of a load, so every rider is stranded in the shaft until the partner comes back to bring it down.
 - `fence-opens-under-the-escort` — A fence of one-tile doors across one lane, each door wired to a plate in a parallel lane that only the partner can walk (the liquid on each lane's floor decides who walks which), so at every moment the only gap in the fence is the one the partner's position names: the escort carries the hole along and the walker can only ever be where the escort lets them. Wired straight, the hole is under the escort and the pair walk side by side; wired mirror-wise, the first door belongs to the far end of the escort's lane, so the escort must go to the far end first and walk BACK while the walker goes forward, which nobody expects of an escort. Laid on a belt running toward the far end, the escort's lane is a free ride out and a treadmill back: every pause carries the escort off the plate and shuts the door in front of the walker. And with two fenced lanes, each one's doors keyed by the other's plates and travelled in opposite directions, nobody can lead: the pair leapfrog, each standing still as the other's key in turn.
+- `chinese-rings-lock` — The Chinese rings (baguenaudier) built out of levers and gates: lever 1 is always in reach, and lever k stands behind a gate that is open only while lever k-1 is ON and behind inverted gates that are open only while every earlier lever is OFF. The levers then count in a Gray code with one legal path through it, so reaching the last lever takes 2^(n-1) throws in an order nobody reads off the map (1, 2, 1, 3, 1, 2, 1, 4 for four), and lever 1, the one that looks finished after the first throw, is thrown four times, half of them OFF. Split the levers between two players behind their own liquids and the rings alternate hands, and whoever is inside a room when the partner throws the lever that rules its gate is shut in until the partner throws it back, so the order of leaving rooms is part of the puzzle. Every throw can be undone and every upper room has a one-way chute out, so no mistake is fatal; it only costs throws.
 
 ## Pairings not yet seen at this count
 
@@ -56,13 +57,13 @@ target.
 - direction-qualified-transit-contact + glide-passenger
 - cap-plate-stills-its-own-draught + twist-stranding
 - airlock-with-no-room + timed-window
-- cap-plate-stills-its-own-draught + head-stack
 - freeze-bridge + trigger-from-above
 - ladder-then-passenger + twist-two-clocks
 - glide-passenger + lift-lands-on-its-caller
 - glide-passenger + twist-setup
 - glide-passenger + grating-memory-with-erase
 - fence-opens-under-the-escort + twist-self-block
+- home-plate-circuit + lift-corner-path
 
 ## This repo's 3-player levels
 
