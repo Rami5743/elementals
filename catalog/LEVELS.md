@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 198 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 199 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (66)
+## 2 players — this repo (67)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -291,6 +291,10 @@ Totals: 79 campaign levels, 198 in this repo, of which 11 now ship in the campai
   - idea: a crate worn as a hat. A crate lying on a grating (a one-way ledge) is lifted onto the head of whoever jumps up under it, and from then on it fills the tile above its wearer's head. The plates in the upper gallery hang at exactly that height. Nobody can hold one with their own body. A jump only taps it, and standing on your partner's head ties up both of you. Only the wearer of the crate can stand under one and keep it pressed. The hat comes off only by dropping through a grating, where it stays lying, and it goes on only from directly underneath a grating. So handing it to your partner means dropping through the floor and letting them climb in under it.
   - ideas: crate-worn-as-a-hat, machine-strands-operator, twist-order
   - features: ent:box ent:door ent:plate tile:lava tile:one-way
+- **Clearance** `clearance` (2p: fire+water) core=`lower-the-roof-until-the-crate-alone-reaches-the-bottom-plate` challenge=mind par=7200
+  - idea: a lift that reads the height of its load. The lift in the shaft has no floors to stop at. While its lever is on it climbs until the top of whatever it carries touches the roof of the shaft, and it waits there for as long as the load stays. (Measured: the platform itself runs through rock; only what stands on it collides.) So the load's height decides where it parks. A crate alone parks one storey higher than a crate with somebody standing on it. Three plates hang in the shaft, and a parked load holds the rows it fills. The low plate needs the *tall* load, which is backwards from how a lift looks. Two hatches in the shaft lower the roof one notch each. After each notch, the same load parks a row lower.
+  - ideas: roof-reads-the-load-height, liquid-lane, machine-strands-operator, twist-backwards
+  - features: ent:box ent:door ent:elevator ent:lever ent:plate opt:elevator:powered opt:invert:door opt:required:2 opt:required:3 tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

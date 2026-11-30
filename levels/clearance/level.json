@@ -9,7 +9,7 @@
       "water"
     ]
   ],
-  "parTicks": 9000,
+  "parTicks": 7200,
   "hints": [
     "The lift never stops at a floor: it goes up until whatever it carries touches the roof.",
     "A taller load stops lower in the shaft, so it reaches the lower plates.",
@@ -80,7 +80,7 @@
     {
       "id": "lift_lever",
       "type": "lever",
-      "x": 24,
+      "x": 25,
       "y": 18,
       "targets": [
         "lift"

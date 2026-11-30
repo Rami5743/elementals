@@ -3555,6 +3555,57 @@ Entities:
   X  exit_12      exit       at (38,16)  fire
 ```
 
+## Clearance (`clearance`) — 2p, core `lower-the-roof-until-the-crate-alone-reaches-the-bottom-plate`
+
+```
+Clearance (clearance) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ####################p###################
+ 5  ####################p###################
+ 6  ####################p###################
+ 7  ####################.###################
+ 8  ####################.###################
+ 9  ####################.###################
+10  ###########.......##.##############....#
+11  #..########.......##.######..######....#
+12  #.........D..*..l.##.######.......D.*l.#
+13  #==##WWW############.######==#LLL#######
+14  #..############...........#..###########
+15  #==############...........#==###########
+16  #..............................D.......#
+17  #==........................==..D..X.X..#
+18  #...............@..#x#.@.l.....D..X.X..#
+19  ####################=###################
+20  ####################E###################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (16,18)  water (23,18)
+Entities:
+  E  lift         elevator   at (20,20)  <- lift_lever  mode powered  speed 2  path (20,20)-(20,4)
+  x  crate        box        at (20,18)
+  l  lift_lever   lever      at (25,18)  -> lift
+  D  hatch1       door       at (20,4)  <- lever1  invert
+  D  hatch2       door       at (20,5)  <- lever2  invert
+  p  p4           plate      at (20,4)  -> gate_w
+  p  p5           plate      at (20,5)  -> gate_w, gate_f
+  p  p6           plate      at (20,6)  -> gate_f, exit_gate
+  D  gate_w       door       at (10,12)  <- p4, p5 (needs 2)
+  D  gate_f       door       at (34,12)  <- p5, p6, lever1 (needs 3)
+  D  exit_gate    door       at (31,16)  1x3  <- p6, lever2 (needs 2)
+  l  lever1       lever      at (16,12)  -> hatch1, gate_f
+  l  lever2       lever      at (37,12)  -> hatch2, exit_gate
+  *  gem_w        gem        at (13,12)  water
+  *  gem_f        gem        at (36,12)  fire
+  X  exit_water   exit       at (34,17)  water
+  X  exit_fire    exit       at (36,17)  fire
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
