@@ -1,22 +1,21 @@
-# RESUME — Hot Foot (`hot_foot`), 3 players, motor on, order 266
+# RESUME — Hot Foot (`hot_foot`), 3 players (fire+water+earth), motor on, order 266
 
-State: skeleton only (the kit's scaffold). Nothing designed in level.json yet.
+State: level.json + solution.mjs pass `node kit.mjs check hot_foot` (30.5 s, 3/3 gems).
+Generator: agent scratchpad `lvl266/gen.mjs` (not in repo; level.json is the source of truth now).
 
-## Plan
+## Design (v2)
+- Core: every ice block bears 20 ticks of Fire contact in all, ever; a full run over one-tile
+  blocks costs 17. So Fire crosses each ice run once and can never stop on it.
+- Lower run A (west->east, door at its EAST end, needs boulder on scale + timed button 112 in the
+  east hall on a trapdoor). Upper run B (east->west, door at its WEST end, timed button 104 at the
+  top of the west tower on a trapdoor). Each timer is shorter than the run: Fire starts first.
+- A's west mouth is a 2-tile pit under a one-way lid: nobody climbs out, so A is one-way.
+- Trap: Fire out by B eastward (door behind = easy) leaves no way home (B spent, A one-way).
+- Water: freeze pad for Earth's high road (pool + mud), presses B twice (Fire, then Earth).
+- Earth: high road, pushes boulder along the loft into the hole onto the scale, presses A,
+  comes home over B (Earth can wait on ice). Fire melts the ice wall so Earth reaches the shelf.
 
-- Core idea to coin in tools/ideas.mjs: **ice is a contact budget for Fire** — every ice block
-  bears 20 ticks of Fire contact in all, ever, never reset. A bridge of one-tile ice blocks over
-  sludge therefore carries Fire across at a full run exactly once (each block takes ~17 ticks of
-  the 20); stopping, slowing or a second crossing melts the block under him and he dies (a reset,
-  never a soft-lock). Partners walk the ice freely.
-- Group: fire + water + earth.
-- Puzzle: Fire's crossings are the scarce resource; the others' jobs decide which bridge Fire
-  can spend when, and nobody slower may be in front of Fire on the ice.
-- Probe/generator scripts live in the agent scratchpad (lvl266/), not in the repo.
-
-## Next steps
-
-1. Probe Fire's per-block contact at full run on 1-wide ice blocks.
-2. Write the generator, level.json, solution.mjs, NOTES.md, meta.json (order 266).
-3. Coin the key in tools/ideas.mjs; novelty must say PASS (invented).
-4. check / build / catalog, final commit (delete this file).
+## Remaining
+1. Shortcut scripts (Fire waits for the door; Fire takes the high road; Fire out by B).
+2. NOTES.md, meta.json, coin key in tools/ideas.mjs, novelty PASS (invented).
+3. build.mjs + catalog.mjs, final commit (delete this file), push.
