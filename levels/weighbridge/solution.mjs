@@ -1,4 +1,4 @@
-import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, leap, interact, until, wait, waitFlag } from '../../kit.mjs';
 
 const ST = (c) => c.ent('stone').s;
 const vaultOpen = (c) => c.ent('vault').s.open >= 4 * TILE;
@@ -29,7 +29,7 @@ function* climbToHall(c) {
 
 // Off the sunk pan, up the basin steps and through the vault to the door at `exit`.
 function* home(c, exit) {
-  yield* until(c, () => vaultOpen(c), 0, 1500, 'the vault to open');
+  yield* until(c, () => vaultOpen(c), 0, 5000, 'the vault to open');
   yield* bound(c, 29);
   yield* go(c, exit);
 }
@@ -47,8 +47,10 @@ const earth = function* (c) {
   // Home the only way Earth can go alone: onto the bridge, which drops Earth into the cellar.
   yield* go(c, 15, { max: 600 });
   yield* until(c, () => c.bottom > 16 * TILE, 0, 120, 'the fall into the cellar');
-  // The belt runs towards the shaft; walk against it and up the step into the passage.
+  // The belt runs back towards the passage: it carries Earth to the step.
   yield* bound(c, 12); // the earth gem
+  yield* go(c, 11);
+  yield* interact(c); // turn the belt round: from now on it runs to the shaft, for the stone
   yield* go(c, 9);
   yield* climbToHall(c); // up the gratings and through the hatch into the hall
   c.flag('earth-back');
@@ -60,9 +62,8 @@ const earth = function* (c) {
   c.flag('dropped');
   yield* go(c, 10);
   c.flag('earth-ready-2');
-  // Trip 2: Water carries Earth straight onto the big pan. Earth stays aboard: the pan's own
-  // scale would set the brake under a heavy body standing on its own feet.
-  yield* waitFlag(c, 'water-ready');
+  // Trip 2: Air carries Earth over the bridge and straight onto the big pan.
+  yield* waitFlag(c, 'air-ready');
   yield* leap(c, 11);
   c.flag('aboard-2');
   yield* home(c, 38);
@@ -83,13 +84,10 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* waitFlag(c, 'earth-ready-2');
+  yield* waitFlag(c, 'dropped');
+  yield* until(c, () => c.player('earth').x < 11 * TILE, 0, 300, 'Earth to come back');
   yield* go(c, 12); // hops over Earth to the water gem, under the low roof
-  yield* go(c, 11);
-  c.flag('water-ready');
-  yield* waitFlag(c, 'aboard-2');
-  yield* wait(c, 20);
-  yield* go(c, 23); // across the bridge and onto the pan with Earth aboard: 1 + 1 + 2 = 4, a tie
+  yield* go(c, 22); // across the bridge onto the pan: Fire and Water, 2 against 4
   c.flag('water-on-pan');
   yield* home(c, 36);
 };
@@ -100,8 +98,48 @@ const air = function* (c) {
   yield* go(c, 7);
   yield* jump(c, 0); // the gem up under the roof
   yield* waitFlag(c, 'water-on-pan');
-  yield* go(c, 21); // Air's half tips the rope: 4.5 against 4
+  yield* go(c, 11);
+  c.flag('air-ready');
+  yield* waitFlag(c, 'aboard-2');
+  yield* wait(c, 20);
+  // The lightest carries the heaviest: Earth on Air's head is weightless to the bridge.
+  yield* go(c, 21); // onto the pan with Earth aboard: Air's half tips the rope, 4.5 against 4
   yield* home(c, 32);
+};
+
+const waterEarly = function* (c) {
+  yield* waitFlag(c, 'earth-back');
+  yield* until(c, () => cageOpen(c), 0, 300, 'cage');
+  yield* go(c, 22); // early onto the pan: the empty small pan rises
+  yield* waitFlag(c, 'dropped');
+  yield* until(c, () => c.ent('stone').s.y > 15 * TILE, 0, 300, 'stone in the cellar');
+  yield* wait(c, 200); // the belt holds the stone back at the step while the small pan is up
+  c.flag('water-off');
+  yield* waitFlag(c, 'fire-off');
+  yield* bound(c, 27); // off again, east up the basin
+  yield* until(c, () => c.ent('rope').s.y >= 17 * TILE - 1, 0, 600, 'the small pan back down');
+  yield* bound(c, 22); // back west over the gratings onto the pan
+  c.flag('water-on-pan');
+  yield* home(c, 36);
+};
+
+const fireRecover = function* (c) {
+  yield* go(c, 11);
+  c.flag('fire-ready');
+  yield* waitFlag(c, 'aboard-1');
+  yield* wait(c, 20);
+  yield* go(c, 19);
+  yield* until(c, () => cageOpen(c), 0, 300, 'the cage to open');
+  yield* go(c, 24);
+  c.flag('fire-clear');
+  yield* waitFlag(c, 'water-off');
+  yield* bound(c, 29); // everyone off: the big pan rises, the small pan comes down under the stone
+  c.flag('fire-off');
+  yield* until(c, () => c.ent('rope').s.y >= 17 * TILE - 1, 0, 600, 'the small pan back down');
+  yield* wait(c, 90);
+  yield* bound(c, 24);
+  yield* go(c, 23.8);
+  yield* home(c, 34);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
