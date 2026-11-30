@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 203 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 204 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (68)
+## 2 players — this repo (69)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -299,6 +299,10 @@ Totals: 79 campaign levels, 203 in this repo, of which 11 now ship in the campai
   - idea: a fence that opens only where your partner says. Every door in a fenced corridor is wired to a plate in a parallel lane that only the partner can walk, so at any moment the one gap in the fence is the one the partner's position names. The escort carries the hole along, and the walker can only be where the escort lets them. The level plays that idea three ways: wired straight, wired as a mirror on a belt, and wired both ways at once.
   - ideas: fence-opens-under-the-escort, liquid-lane, twist-backwards
   - features: ent:belt ent:door ent:plate opt:belt:blocks-earth tile:lava tile:one-way tile:water
+- **Linked Rings** `linked_rings` (2p: fire+water) core=`each-lever-moves-only-when-the-one-before-is-on-and-the-rest-are-off` challenge=mind par=6000
+  - idea: the Chinese rings puzzle (baguenaudier) as a lock. Four levers, and each one can be reached only while the lever before it is ON and every lever before that is OFF. Lever 1 is always in reach, and lever 4 opens the way home, so the only route is the Gray-code sequence **1, 2, 1, 3, 1, 2, 1, 4**: eight throws, and lever 1 alone is thrown four times, twice back off.
+  - ideas: chinese-rings-lock, liquid-lane, twist-undo
+  - features: ent:door ent:lever opt:invert:door tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

@@ -1,0 +1,199 @@
+{
+  "id": "linked_rings",
+  "name": "Linked Rings",
+  "order": 168,
+  "description": "Four levers on four rings. Each one moves only while the one before it is on and all the earlier ones are off.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Lever 1 is always in reach. Every other lever needs the lever just before it ON and all the earlier ones OFF.",
+    "The exit gate is lever 4. Count backwards: to throw 4 you need 3 on and 1, 2 off. To throw 3 you need 2 on and 1 off.",
+    "Leave a room before your partner shuts its door on you. If you are shut in, your partner can let you out."
+  ],
+  "tiles": [
+    "########################################",
+    "###############..........###############",
+    "###############..........###############",
+    "###############.......................##",
+    "###############.......................##",
+    "###############.......................##",
+    "###############==========###############",
+    "###############..........###############",
+    "###############.....=====###############",
+    "#.........#####..........#####.........#",
+    "#.........#####=====.....#####.........#",
+    "#......................................#",
+    "###==#####LLLL#==========#WWWW######==##",
+    "###..##########..........###########..##",
+    "###..##########.....=====###########..##",
+    "#.........#####..........#####.........#",
+    "#.........#####=====.....#####.........#",
+    "#......................................#",
+    "##########LLLL############WWWW##########",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      17,
+      17
+    ],
+    "water": [
+      22,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "ring1",
+      "type": "lever",
+      "x": 6,
+      "y": 17,
+      "targets": [
+        "a2_on1",
+        "a3_off1",
+        "a4_off1"
+      ]
+    },
+    {
+      "id": "ring2",
+      "type": "lever",
+      "x": 37,
+      "y": 17,
+      "targets": [
+        "a3_on2",
+        "a4_off2"
+      ]
+    },
+    {
+      "id": "ring3",
+      "type": "lever",
+      "x": 2,
+      "y": 11,
+      "targets": [
+        "a4_on3"
+      ]
+    },
+    {
+      "id": "ring4",
+      "type": "lever",
+      "x": 38,
+      "y": 11,
+      "targets": [
+        "exit_gate"
+      ]
+    },
+    {
+      "id": "a2_on1",
+      "type": "door",
+      "x": 32,
+      "y": 15,
+      "h": 3
+    },
+    {
+      "id": "a3_on2",
+      "type": "door",
+      "x": 8,
+      "y": 9,
+      "h": 3
+    },
+    {
+      "id": "a3_off1",
+      "type": "door",
+      "x": 6,
+      "y": 9,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "a4_on3",
+      "type": "door",
+      "x": 31,
+      "y": 9,
+      "h": 3
+    },
+    {
+      "id": "a4_off1",
+      "type": "door",
+      "x": 33,
+      "y": 9,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "a4_off2",
+      "type": "door",
+      "x": 35,
+      "y": 9,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "exit_gate",
+      "type": "door",
+      "x": 25,
+      "y": 3,
+      "h": 3
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 36,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 30,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 33,
+      "y": 4
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 15,
+      "text": "Ring 1"
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 15,
+      "text": "Ring 2"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 9,
+      "text": "Ring 3"
+    },
+    {
+      "type": "sign",
+      "x": 37,
+      "y": 9,
+      "text": "Ring 4"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 2,
+      "text": "A ring moves: the one before ON, all below OFF"
+    }
+  ]
+}
