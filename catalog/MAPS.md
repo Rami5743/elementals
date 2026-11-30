@@ -12625,3 +12625,53 @@ Entities:
   *  gem_31       gem        at (5,16)  air
   X  exit_32      exit       at (6,15)  air
 ```
+
+## Under the Ice (`under_the_ice`) — 4p, core `the-bridge-maker-is-stranded-under-her-own-bridge`
+
+```
+Under the Ice (under_the_ice) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  #####.......###############............#
+10  #####..............................XXXX#
+11  #.....@@@.@.........*............*tXXXX#
+12  #.WWW#######WWWWWWWWWWWWWWW#DEEEEE######
+13  #.##########################......######
+14  #.##########################......######
+15  #.########################............T#
+16  #.########################............*#
+17  #........................D.............#
+18  #........................D.............#
+19  #...f....................D....*p.......#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (10,11)  fire (8,11)  earth (7,11)  air (6,11)
+Entities:
+  W  lake         pool       at (12,12)  15x1  <- pad  duration 120
+  f  pad          freezepad  at (4,19)  -> lake
+  D  cell_door    door       at (25,17)  1x3  <- scale
+  p  scale        plate      at (31,19)  -> cell_door  weight heavy
+  D  hatch        door       at (28,12)  <- torch
+  t  torch        torch      at (34,11)  -> hatch
+  E  lift         elevator   at (29,12)  5x1  <- turbine  speed 1.5  path (29,12)-(29,19)
+  T  turbine      turbine    at (38,15)  -> lift  duration 300
+  *  gem_8        gem        at (20,11)  water
+  *  gem_9        gem        at (33,11)  fire
+  *  gem_10       gem        at (30,19)  earth
+  *  gem_11       gem        at (38,16)  air
+  X  exit_12      exit       at (38,10)  air
+  X  exit_13      exit       at (36,10)  fire
+  X  exit_14      exit       at (37,10)  earth
+  X  exit_15      exit       at (35,10)  water
+```

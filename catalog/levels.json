@@ -9571,6 +9571,42 @@
   ]
  },
  {
+  "id": "under_the_ice",
+  "name": "Under the Ice",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-bridge-maker-is-stranded-under-her-own-bridge",
+  "ideas": [
+   "bridge-maker-stranded-below",
+   "scale-under-the-landing",
+   "machine-strands-operator",
+   "timed-window"
+  ],
+  "order": 368,
+  "line": "a bridge whose maker is stranded under it. The lake can be frozen only from a pit that Water alone can reach, down a water-floored crawlway she cannot climb back out of. The ice the others walk on exists only while she is shut in beneath it, and the half of the level they reach by crossing is the half from which she can be let out.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:turbine-timed",
+   "tile:water"
+  ]
+ },
+ {
   "id": "undermine",
   "name": "Undermine",
   "source": "mine",

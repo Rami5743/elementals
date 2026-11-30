@@ -6,6 +6,7 @@
   "hints": [
     "Only Water can walk on water. Where does her crawlway lead?",
     "The ice lasts only while Water is in the pit. Cross while she holds it, then go and get her.",
+    "Fire's torch opens the trapdoor into the cellar.",
     "The cell opens from the cellar under the far bank. What there is heavy enough?",
     "The lift lands where the scale is. Step off before Air calls it."
   ],
@@ -47,15 +48,15 @@
       10,
       11
     ],
-    "earth": [
+    "fire": [
       8,
       11
     ],
-    "air": [
+    "earth": [
       7,
       11
     ],
-    "fire": [
+    "air": [
       6,
       11
     ]
@@ -97,9 +98,18 @@
     },
     {
       "id": "hatch",
-      "type": "ice",
+      "type": "door",
       "x": 28,
       "y": 12
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 34,
+      "y": 11,
+      "targets": [
+        "hatch"
+      ]
     },
     {
       "id": "lift",

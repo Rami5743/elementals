@@ -38,9 +38,10 @@ const water = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   yield* waitFlag(c, 'frozen');
-  yield* until(c, () => c.player('air').x > 22 * TILE, 0, 600, 'Air ahead');
-  yield* go(c, 28);                                   // stand on the ice hatch until it melts
-  yield* until(c, () => T(c, 'hatch').gone === 1, 0, 300, 'the hatch to melt');
+  yield* go(c, 34);                                   // over the trapdoor and the lift; light the torch
+  yield* until(c, () => T(c, 'torch').on === 1, 0, 60, 'the torch');
+  yield* until(c, () => inCellar(c, 'air'), 0, 1200, 'Earth and Air down');
+  yield* go(c, 28, { tol: 4 });                       // last through the trapdoor
   yield* until(c, () => inCellar(c, 'fire'), 0, 300, 'landing');
   yield* go(c, 27);
   c.flag('fireDown');
@@ -56,9 +57,7 @@ const fire = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* waitFlag(c, 'frozen');
-  yield* until(c, () => c.player('earth').x > 20 * TILE, 0, 600, 'Earth ahead');
-  yield* go(c, 31);
-  yield* waitFlag(c, 'fireDown');
+  yield* until(c, () => inCellar(c, 'earth') && c.player('earth').x > 30 * TILE, 0, 1200, 'Earth down and clear');
   yield* go(c, 28, { tol: 4 });
   yield* until(c, () => inCellar(c, 'air'), 0, 300, 'landing');
   c.flag('airDown');
@@ -74,9 +73,7 @@ const air = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
   yield* waitFlag(c, 'frozen');
-  yield* go(c, 34);
-  yield* waitFlag(c, 'airDown');
-  yield* until(c, () => c.player('air').x > 33 * TILE, 0, 600, 'Air clear of the hatch');
+  yield* until(c, () => T(c, 'hatch').open >= 30, 0, 1200, 'Fire to open the trapdoor');
   yield* go(c, 28, { tol: 4 });
   yield* until(c, () => inCellar(c, 'earth'), 0, 300, 'landing');
   yield* go(c, 31);                                   // the scale, under the lift's landing: the cell opens
@@ -116,11 +113,12 @@ const waterDives = function* (c) {
   yield* go(c, 1, { tol: 4 });
   yield* wait(c, 6000);
 };
-/** Fire crosses, melts the hatch, and stands on the scale himself. */
+/** Fire crosses, opens the trapdoor, and stands on the scale himself. */
 const fireOnScale = function* (c) {
   yield* waitFlag(c, 'frozen');
-  yield* go(c, 28);
-  yield* until(c, () => T(c, 'hatch').gone === 1, 0, 300, 'the hatch to melt');
+  yield* go(c, 34);
+  yield* until(c, () => c.player('air').x > 33 * TILE, 0, 900, 'Air across');
+  yield* go(c, 28, { tol: 4 });
   yield* until(c, () => inCellar(c, 'fire'), 0, 300, 'landing');
   yield* go(c, 31);
   yield* wait(c, 5000);
@@ -128,7 +126,7 @@ const fireOnScale = function* (c) {
 const airFollowsDown = function* (c) {
   yield* waitFlag(c, 'frozen');
   yield* until(c, () => c.player('fire').x > 20 * TILE, 0, 600, 'Fire ahead');
-  yield* go(c, 33);
+  yield* go(c, 36);
   yield* until(c, () => inCellar(c, 'fire'), 0, 900, 'Fire down');
   yield* go(c, 28, { tol: 4 });
   yield* wait(c, 60);
@@ -136,10 +134,10 @@ const airFollowsDown = function* (c) {
   yield* jump(c, 0);
   yield* wait(c, 5000);
 };
-/** Without the lift: Earth stands under the hatch and Fire climbs up the shaft from his head. */
+/** Without the lift: Earth stands under the trapdoor and Fire climbs up the shaft from his head. */
 const earthLadder = function* (c) {
   yield* waitFlag(c, 'frozen');
-  yield* go(c, 34);
+  yield* go(c, 36);
   yield* until(c, () => inCellar(c, 'fire') && c.player('fire').x < 27 * TILE, 0, 900, 'Fire down');
   yield* go(c, 28, { tol: 4 });
   yield* until(c, () => inCellar(c, 'earth'), 0, 300, 'landing');
@@ -148,8 +146,8 @@ const earthLadder = function* (c) {
 };
 const fireClimbs = function* (c) {
   yield* waitFlag(c, 'frozen');
-  yield* go(c, 28);
-  yield* until(c, () => T(c, 'hatch').gone === 1, 0, 300, 'the hatch to melt');
+  yield* go(c, 34);
+  yield* go(c, 28, { tol: 4 });
   yield* until(c, () => inCellar(c, 'fire'), 0, 300, 'landing');
   yield* go(c, 26);
   yield* until(c, () => inCellar(c, 'earth') && Math.abs(c.player('earth').x + 13 - 28.5 * TILE) < 6, 0, 900, 'Earth under the shaft');
@@ -177,7 +175,7 @@ export const solutions = {
   roles: {
     'fire,water,earth,air': {
       water: 'Walks her own water into the pit under the bank and freezes the lake from there, stranding herself under the bridge.',
-      fire: 'Melts the ice hatch into the cellar under the far bank.',
+      fire: 'Lights the torch that opens the trapdoor into the cellar under the far bank.',
       earth: 'Weighs down the scale that opens Water\'s cell, then gives the spot up to the lift.',
       air: 'Spins the turbine that brings the lift down for everyone, and rides it last.',
     },

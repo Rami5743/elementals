@@ -47,13 +47,14 @@ together. `twist-undo`×41, `twist-order`×13, `machine-strands-operator`×12, `
 - `weighbridge-weighs-only-the-feet` — A floor that gives way under anything heavy (a wide door wired to a heavy plate lying on it, over a chute) weighs only the bodies whose feet are on it, because a plate reads what overlaps it and a rider is a body higher: Earth on a partner's head is weightless to it, Earth on its own feet drops straight through, and a boulder, which nobody can carry, can never cross at all. So the heavy player crosses only as a passenger and needs a carrier every time; the stone's only way past is DOWN, the bridge being the only door to the cellar beneath it; and the trap that keeps Earth out is also Earth's only way home, walked onto on purpose. A rope behind it weighs the opposite way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.
 - `holder-corks-the-other-road` — The plate that opens the gate lies in a one-tile crawlway that is the only other road between the two halves, so whatever holds the gate open is also a cork in the crawlway: there is never more than one way through. Players can take turns being the cork, but the last one through the gate needs a stand-in, and the only stand-in is a stone only Earth can push. Pushed onto the plate from the far end it corks Earth in behind it, so the stone has to be pushed all the way through the crawlway, out past the plate the wrong way, and up a slope on the near side, where letting go of it sends it rolling back onto the plate by itself with its pusher on the right side of it. Whoever is still beyond the crawlway when the stone comes through is corked in too, until it is pushed out again.
 - `key-over-lock-hatches` — Every way down is a one-way shaft with two one-tile hatches stacked in it: the upper one opens on its key, the lower one is inverted and shuts on its lock, so a shaft is open only while one particular switch is on and another is off. The switches are levers at the bottom of the shafts, each wired as the key to one hatch and the lock on another, so whoever has just been let down is the only one who can let the next one down, and the help they give is, one step later, the lock on somebody else: every helper has to throw their lever back the moment its job is done, and anyone who keeps helping shuts the party out. Nobody can come back up, so the switches the relay needs sink with the players, the relay goes round the party once per storey, and the order of the descents is forced by the wiring and invisible in the map. Unlike a lock that counts held plates or a home that is a switch, the key and the lock are always two different partners' levers, and the one who started the relay (from the one pad in the hall) has to step off it, because the start is somebody else's lock too.
+- `bridge-maker-stranded-below` — A liquid is a floor to its own element and death to everyone else, so a crawlway one tile high, floored with water, is a road only Water can walk; at its end is a drop she cannot climb back up, into the pit where the level's only freeze pad lies. The bridge everyone else needs (the frozen lake overhead) therefore exists only while its maker is stranded underneath it: she pays for the crossing with her own way out, and the party she let across has to come round under the far bank to fetch her, because only from that side can the pit be opened. Freezing is not the help: the help is going down and staying down, and the rescue is the second half of the level, which the others can only reach because she stayed.
+- `scale-under-the-landing` — The heavy plate that holds a door open lies on the floor exactly where a lift comes down, and a lift never crushes: while the weight stands on the plate the lift stalls on its head, and while the lift is down the plate is covered. The weight has to give up its post (shutting the door) before the ride can arrive, so whoever the door was holding for must already be through, and the order of release and boarding is forced by one tile of floor with two claims on it.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - crate-worn-as-a-hat + lock-per-element
-- freeze-invert + plank-sums-plate-maxes
 - flying-stack-dealt-from-the-top + liquid-lane
 - low-roof-no-jump + tower-presses-a-column
 - head-stack + stone-ferry
@@ -62,6 +63,7 @@ target.
 - counterweight-leaves-only-by-the-wind + hop-beats-belt
 - ice-while-the-way-off-is-shut + low-roof-no-jump
 - lock-per-element + quorum
+- bridge-maker-stranded-below + head-stack
 - twist-undo + two-is-not-heavy
 - counterweight-you-must-remove + lock-per-element
 
