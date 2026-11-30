@@ -2,7 +2,7 @@
  "id": "homecoming",
  "name": "Homecoming",
  "order": 363,
- "description": "Every doorstep is a switch. Getting everyone home means some of you have to leave home again.",
+ "description": "Every doorstep is a switch. Getting all four of you home means nearly everyone has to leave home first.",
  "supports": [
   [
    "fire",
@@ -13,9 +13,9 @@
  ],
  "parTicks": 6000,
  "hints": [
-  "Every exit stands on a plate. Being home is what opens (or shuts) somebody else's door.",
-  "Fire and Water each hold the other's door. Only Air, up in the draught, can stand in for Water.",
-  "Somebody who is already home will have to come out again."
+  "Every exit stands on a plate that fills its bay. Being home is what opens, or shuts, somebody else's door.",
+  "Fire's door opens only while Air rides the draught up to the plate under the roof, in or out.",
+  "Water and Earth start at home, and both have to come out. So does Air, once it has got in."
  ],
  "tiles": [
   "########################################",
@@ -47,7 +47,7 @@
    17
   ],
   "water": [
-   21,
+   35,
    17
   ],
   "earth": [
@@ -68,7 +68,7 @@
    "w": 8,
    "targets": [
     "doorWater",
-    "doorAir"
+    "doorEarth"
    ]
   },
   {
@@ -78,8 +78,7 @@
    "y": 17,
    "w": 8,
    "targets": [
-    "doorFire",
-    "doorEarth"
+    "doorAir"
    ]
   },
   {
@@ -91,6 +90,16 @@
    "weight": "heavy",
    "targets": [
     "doorAir"
+   ]
+  },
+  {
+   "id": "homeAir",
+   "type": "plate",
+   "x": 28,
+   "y": 13,
+   "w": 8,
+   "targets": [
+    "doorEarth"
    ]
   },
   {
@@ -124,7 +133,8 @@
    "type": "door",
    "x": 28,
    "y": 16,
-   "h": 2
+   "h": 2,
+   "invert": true
   },
   {
    "id": "doorEarth",
@@ -132,7 +142,7 @@
    "x": 11,
    "y": 12,
    "h": 2,
-   "invert": true
+   "required": 2
   },
   {
    "id": "doorAir",
@@ -140,6 +150,7 @@
    "x": 28,
    "y": 12,
    "h": 2,
+   "required": 2,
    "invert": true
   },
   {

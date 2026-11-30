@@ -1,6 +1,6 @@
 # RESUME — homecoming (WIP, branch claude/levels-4p-c)
 
-State at the 80-minute limit:
+State (milestone 3): 14-move wiring, Air is the doorman for Fire; check passes at 23.9 s.
 - `node kit.mjs check homecoming` reports "No problems. Ready to pack." (4 players, 15.5 s, 4/4 gems,
   all four pass the idle-at-exit necessity test).
 - `node tools/novelty.mjs homecoming` prints `PASS (invented): home-plate-circuit` (idea coined at the
