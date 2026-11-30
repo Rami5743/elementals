@@ -339,3 +339,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'exact-count-gate': { kind: 'spine', note: "Two doors in the same doorway, wired to the same plates: one opens at k held plates (required k), the other is inverted at k + 1, so the way is open for exactly k and one more pair of feet shuts it again. A plate counts once however many stand on it, so crowding onto one does nothing, and help that arrives early is what locks everyone in. A flight of such gates with alternating numbers (2, 1, 2, 1, 2) is a canal lock: the gate in front of a climber and the gate behind never open together, so somebody has to step off and on again for every chamber, and whoever keeps the lock (a plate high in the flight) is the first one up and the last one home. Who can hold which plate decides the order the party climbs in." },
 });
+
+// Coined while building Homecoming (2026-11-30).
+Object.assign(IDEAS, {
+  'home-plate-circuit': { kind: 'spine', note: "Every exit stands on a plate that covers the whole bay behind its door (the door sits in the owner's own moat, and the plate runs a tile past it), and only the owner can enter the bay, so being home IS a switch, and propping your own door is being home too. The doors into the bays are wired to each other's home plates. The win needs all four plates held at once, but the way there does not: a door can be open only while some home is empty, or only while two others are full, so players who start at home have to come out first, and players who got in have to come out again to let someone else in. The one input that is not a home is a plate under the roof that only Air, hovering in a draught, can hold: the doorman for a door that opens for nothing else, in or out." },
+});

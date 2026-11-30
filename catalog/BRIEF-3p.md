@@ -43,6 +43,7 @@ together. `twist-undo`×37, `quorum`×28, `twist-order`×17, `timed-window`×9, 
 - `flying-stack-dealt-from-the-top` — Air glides exactly the same whatever stands on its head (measured: alone, with Earth, with three partners stacked), so the whole party can make one flight as a tower. In flight any rider can jump off, but takes everyone above them along, so the stack comes apart like a deck dealt from the top: the first to get off has to be the last to climb on. Perches the stack passes under (one-way ledges) are reached only by jumping up through them from the tower, so who stands how high on the launch decides who can be put down where; and Earth, who cannot climb onto a three-high stack from the floor, can only be on top by climbing last from a step.
 - `ladder-then-passenger` — The clock that opens the only way across hangs where Air reaches it only from Earth's head, and the gap it opens is one Earth crosses only on Air's head, so inside a single run-down the stack has to turn over: Air climbs Earth to start it, then Earth climbs Air to beat it. Neither can be both the ladder and the passenger, so the run is one coordinated move, and every crossing has to begin with both of them back under the clock. Anything else that has to cross on Air's head (a stone only Earth can load) has to go while Earth is still there to be the ladder, so the cargo goes first and the ladder last.
 - `crate-worn-as-a-hat` — A crate standing on a grating (a one-way ledge) is lifted onto the head of whoever jumps up under it and rides there, so it fills the tile above its wearer's head: in a two-tall gallery it holds plates hung at head height that nobody else can hold (a jump only taps them, and a partner on your head ties up both of you). The hat is the one way for a single player to hold such a plate while the other moves. It comes off only by dropping through a grating, where it stays lying, and goes on only from directly underneath that grating, so handing it to your partner means dropping through the floor and letting them climb in under it. Where the space under a grating is one element's liquid, only that element can put the hat on there; and where the plate that opens a door is on the far side from the only player who can stand on the other plate, the hat has to change heads on the way.
+- `home-plate-circuit` — Every exit stands on a plate that covers the whole bay behind its door (the door sits in the owner's own moat, and the plate runs a tile past it), and only the owner can enter the bay, so being home IS a switch, and propping your own door is being home too. The doors into the bays are wired to each other's home plates. The win needs all four plates held at once, but the way there does not: a door can be open only while some home is empty, or only while two others are full, so players who start at home have to come out first, and players who got in have to come out again to let someone else in. The one input that is not a home is a plate under the roof that only Air, hovering in a draught, can hold: the doorman for a door that opens for nothing else, in or out.
 
 ## Pairings not yet seen at this count
 
@@ -50,7 +51,6 @@ Candidates only, and a rolled sample — inventing something the vocabulary cann
 target. 
 - counterweight-you-must-remove + loader-and-load-take-turns
 - ladder-then-passenger + twist-stranding
-- crate-worn-as-a-hat + torch-bridge
 - direction-qualified-transit-contact + glide-passenger
 - torch-bridge + turbine-self-timer
 - cap-plate-stills-its-own-draught + twist-stranding
@@ -60,6 +60,7 @@ target.
 - freeze-bridge + trigger-from-above
 - ladder-then-passenger + twist-two-clocks
 - glide-passenger + lift-lands-on-its-caller
+- glide-passenger + twist-setup
 
 ## This repo's 3-player levels
 

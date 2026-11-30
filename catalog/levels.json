@@ -5817,6 +5817,41 @@
   ]
  },
  {
+  "id": "homecoming",
+  "name": "Homecoming",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "every-doorstep-is-a-switch",
+  "ideas": [
+   "home-plate-circuit",
+   "twist-undo"
+  ],
+  "order": 363,
+  "line": "every exit stands on a plate that fills its bay, so being home is a switch. The doors into the four bays are wired to each other's home plates, and getting all four of you home at once means nearly everyone has to leave home first.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "hot_foot",
   "name": "Hot Foot",
   "source": "mine",

@@ -1,0 +1,214 @@
+{
+ "id": "homecoming",
+ "name": "Homecoming",
+ "order": 363,
+ "description": "Every doorstep is a switch. Getting all four of you home means nearly everyone has to leave home first.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 6000,
+ "hints": [
+  "Every exit stands on a plate that fills its bay. Being home is what opens, or shuts, somebody else's door.",
+  "Fire's door opens only while Air rides the draught up to the plate under the roof, in or out.",
+  "Water and Earth start at home, and both have to come out. So does Air, once it has got in."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "############................############",
+  "############................############",
+  "############................############",
+  "############................############",
+  "####.######..................######.####",
+  "####................................####",
+  "#####MMMMMM####..........####VVVVVV#####",
+  "############................############",
+  "####.######....==......==....######.####",
+  "####................................####",
+  "#####LLLLLL##################WWWWWW#####",
+  "########################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   15,
+   17
+  ],
+  "water": [
+   35,
+   17
+  ],
+  "earth": [
+   4,
+   13
+  ],
+  "air": [
+   17,
+   17
+  ]
+ },
+ "entities": [
+  {
+   "id": "homeFire",
+   "type": "plate",
+   "x": 4,
+   "y": 17,
+   "w": 6,
+   "targets": [
+    "doorWater",
+    "doorEarth"
+   ]
+  },
+  {
+   "id": "homeWater",
+   "type": "plate",
+   "x": 30,
+   "y": 17,
+   "w": 6,
+   "targets": [
+    "doorAir"
+   ]
+  },
+  {
+   "id": "homeEarth",
+   "type": "plate",
+   "x": 4,
+   "y": 13,
+   "w": 6,
+   "weight": "heavy",
+   "targets": [
+    "doorAir"
+   ]
+  },
+  {
+   "id": "homeAir",
+   "type": "plate",
+   "x": 30,
+   "y": 13,
+   "w": 6,
+   "targets": [
+    "doorEarth"
+   ]
+  },
+  {
+   "id": "hover",
+   "type": "plate",
+   "x": 19,
+   "y": 8,
+   "w": 2,
+   "targets": [
+    "doorFire"
+   ]
+  },
+  {
+   "id": "draught",
+   "type": "fan",
+   "x": 19,
+   "y": 8,
+   "w": 2,
+   "h": 10,
+   "strength": 0.9
+  },
+  {
+   "id": "doorFire",
+   "type": "door",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "id": "doorWater",
+   "type": "door",
+   "x": 31,
+   "y": 17,
+   "invert": true
+  },
+  {
+   "id": "doorEarth",
+   "type": "door",
+   "x": 8,
+   "y": 13,
+   "required": 2
+  },
+  {
+   "id": "doorAir",
+   "type": "door",
+   "x": 31,
+   "y": 13,
+   "required": 2,
+   "invert": true
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 4,
+   "y": 16,
+   "h": 2
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 35,
+   "y": 16,
+   "h": 2
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 4,
+   "y": 12,
+   "h": 2
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 35,
+   "y": 12,
+   "h": 2
+  },
+  {
+   "id": "gemFire",
+   "type": "gem",
+   "element": "fire",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "id": "gemWater",
+   "type": "gem",
+   "element": "water",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "id": "gemEarth",
+   "type": "gem",
+   "element": "earth",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "id": "gemAir",
+   "type": "gem",
+   "element": "air",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "checkpoint",
+   "x": 20,
+   "y": 16
+  }
+ ]
+}

@@ -11822,3 +11822,56 @@ Entities:
   !  checkpoint_18 checkpoint at (6,7)
   !  checkpoint_19 checkpoint at (14,18)
 ```
+
+## Homecoming (`homecoming`) — 4p, core `every-doorstep-is-a-switch`
+
+```
+Homecoming (homecoming) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ############.......^^.......############
+ 9  ############.......^*.......############
+10  ############.......^^.......############
+11  ############.......^^.......############
+12  ####X######........^^........######X####
+13  ####@p*pDp.........^^.........pDpppX####
+14  #####MMMMMM####....^^....####VVVVVV#####
+15  ############.......^^.......############
+16  ####X######....==..^!..==....######X####
+17  ####Xpp*Dp.....@.@.^!.........pDp*p@####
+18  #####LLLLLL##################WWWWWW#####
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (15,17)  water (35,17)  earth (4,13)  air (17,17)
+Entities:
+  p  homeFire     plate      at (4,17)  6x1  -> doorWater, doorEarth
+  p  homeWater    plate      at (30,17)  6x1  -> doorAir
+  p  homeEarth    plate      at (4,13)  6x1  -> doorAir  weight heavy
+  p  homeAir      plate      at (30,13)  6x1  -> doorEarth
+  p  hover        plate      at (19,8)  2x1  -> doorFire
+  ^  draught      fan        at (19,8)  2x10  strength 0.9
+  D  doorFire     door       at (8,17)  <- hover
+  D  doorWater    door       at (31,17)  <- homeFire  invert
+  D  doorEarth    door       at (8,13)  <- homeFire, homeAir (needs 2)
+  D  doorAir      door       at (31,13)  <- homeWater, homeEarth (needs 2)  invert
+  X  exit_10      exit       at (4,16)  1x2  fire
+  X  exit_11      exit       at (35,16)  1x2  water
+  X  exit_12      exit       at (4,12)  1x2  earth
+  X  exit_13      exit       at (35,12)  1x2  air
+  *  gemFire      gem        at (7,17)  fire
+  *  gemWater     gem        at (33,17)  water
+  *  gemEarth     gem        at (6,13)  earth
+  *  gemAir       gem        at (20,9)  air
+  !  checkpoint_18 checkpoint at (20,16)
+```
