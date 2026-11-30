@@ -9374,6 +9374,39 @@
   ]
  },
  {
+  "id": "upper_hand",
+  "name": "Upper Hand",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-lighter-side-holds-the-key-and-a-crate-replaces-the-weight",
+  "ideas": [
+   "outweighed-holds-the-key",
+   "object-as-permanent-switch",
+   "twist-backwards"
+  ],
+  "order": 364,
+  "line": "the key is held by whoever is outweighed. Two plates hang over the *raised* positions of a rope's two platforms, a body's height above where anybody can stand, so a plate is pressed only by what rides up into it, and what rides up is always the lighter side. The weight never holds the key; it holds up whoever does. And because a rope with equal sides stays wherever it is, a tip set by a heavy body is kept by anything that weighs the same as what it is holding up: at the end two crates hold the vault door open between them with nobody aboard.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:plate",
+   "ent:pulley",
+   "opt:heavy-plate",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "upstream",
   "name": "Upstream",
   "source": "mine",

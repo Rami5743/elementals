@@ -1,0 +1,194 @@
+{
+  "id": "upper_hand",
+  "name": "Upper Hand",
+  "order": 364,
+  "description": "The switch hangs over the pan that rises, so it is always held by the lighter side. A balanced rope never forgets which way it tipped.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "The plates hang where only a RAISED platform puts you. Whoever presses one is the lighter side.",
+    "On a rope Air weighs half. Equal sides stay where they are: tip it with someone heavy, then swap them for something that weighs the same.",
+    "Two crates weigh the same. Nobody has to stay on the rope at the end."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##############...............###########",
+    "##############...............###########",
+    "##############...............###########",
+    "#......................................#",
+    "#......................................#",
+    "#................=========.............#",
+    "#........##....==.........==...........#",
+    "#......................................#",
+    "#LLL###############......############WW#",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      14,
+      17
+    ],
+    "fire": [
+      16,
+      17
+    ],
+    "water": [
+      18,
+      17
+    ],
+    "air": [
+      26,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "beam",
+      "type": "pulley",
+      "x": 19,
+      "y": 17,
+      "w": 3,
+      "to": [
+        22,
+        18
+      ],
+      "range": 1,
+      "speed": 0.6
+    },
+    {
+      "id": "westKey",
+      "type": "plate",
+      "x": 22,
+      "y": 16,
+      "w": 3,
+      "targets": [
+        "westDoor"
+      ]
+    },
+    {
+      "id": "eastKey",
+      "type": "plate",
+      "x": 19,
+      "y": 16,
+      "w": 3,
+      "targets": [
+        "eastDoor"
+      ]
+    },
+    {
+      "id": "westDoor",
+      "type": "door",
+      "x": 13,
+      "y": 13,
+      "h": 5
+    },
+    {
+      "id": "eastDoor",
+      "type": "door",
+      "x": 29,
+      "y": 13,
+      "h": 5
+    },
+    {
+      "id": "shelfPlate",
+      "type": "plate",
+      "x": 9,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "innerDoor"
+      ]
+    },
+    {
+      "id": "innerDoor",
+      "type": "door",
+      "x": 4,
+      "y": 13,
+      "h": 5
+    },
+    {
+      "id": "crateA",
+      "type": "box",
+      "x": 2,
+      "y": 17
+    },
+    {
+      "id": "crateB",
+      "type": "box",
+      "x": 37,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 1,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 10,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 38,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 21,
+      "y": 12
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 36,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 35,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 33,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 34,
+      "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 11,
+      "text": "Heavier side goes down. Equal sides stay put."
+    }
+  ]
+}

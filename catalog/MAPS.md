@@ -12047,3 +12047,55 @@ Entities:
   *  gemAir       gem        at (20,9)  air
   !  checkpoint_18 checkpoint at (20,16)
 ```
+
+## Upper Hand (`upper_hand`) — 4p, core `the-lighter-side-holds-the-key-and-a-crate-replaces-the-weight`
+
+```
+Upper Hand (upper_hand) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ##############...............###########
+11  ##############...............###########
+12  ##############.......*.......###########
+13  #...D........D...............D.........#
+14  #...D........D...............D.........#
+15  #...D....p*..D...=========...D.........#
+16  #*..D....##..D.==..pppppp.==.D...XXXX.*#
+17  #.x.D........D@.@.@uuu....@..D...XXXXx.#
+18  #LLL###############...uuu############WW#
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (14,17)  fire (16,17)  water (18,17)  air (26,17)
+Entities:
+  u  beam         pulley     at (19,17)  3x1  speed 0.6  range 1  second platform at (22,18)
+  p  westKey      plate      at (22,16)  3x1  -> westDoor
+  p  eastKey      plate      at (19,16)  3x1  -> eastDoor
+  D  westDoor     door       at (13,13)  1x5  <- westKey
+  D  eastDoor     door       at (29,13)  1x5  <- eastKey
+  p  shelfPlate   plate      at (9,15)  -> innerDoor  weight heavy
+  D  innerDoor    door       at (4,13)  1x5  <- shelfPlate
+  x  crateA       box        at (2,17)
+  x  crateB       box        at (37,17)
+  *  gem_9        gem        at (1,16)  fire
+  *  gem_10       gem        at (10,15)  earth
+  *  gem_11       gem        at (38,16)  water
+  *  gem_12       gem        at (21,12)  air
+  X  exit_13      exit       at (36,16)  air
+  X  exit_14      exit       at (35,16)  fire
+  X  exit_15      exit       at (33,16)  earth
+  X  exit_16      exit       at (34,16)  water
+  "  sign_17      sign       at (15,11)  "Heavier side goes down. Equal sides stay put."
+```
