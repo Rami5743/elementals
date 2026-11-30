@@ -1,70 +1,126 @@
-// Stair Switch: three doors, three levers, and every lever flips two of the doors.
-// So the number of open doors is always even: the three are never open together.
+// Stair Switch: five doors, five levers, and every lever flips exactly two doors.
+//   Fire, room 0:  doors 0 and 4      Fire, room 1:  doors 0 and 1
+//   Water, room 1: doors 2 and 4      Air, room 2:   doors 1 and 3
+//   Air, room 4:   doors 2 and 3
+// Rooms 0-2 are downstairs (left to right), a ladder climbs room 2, rooms 3-5 are upstairs (right
+// to left) and the exits are in room 5. The doors and levers make one ring, so the number of open
+// doors is always even: never all five.
 import { IN_DOWN, IN_INTERACT, IN_JUMP, TILE, go, until, wait } from '../_lib.mjs';
 
 const open = (c, p) => c.ent(`p${p}a`).s.open >= 90 && c.ent(`p${p}b`).s.open >= 90;
-const shut = (c, p) => !open(c, p);
+const upstairs = (p) => p.y + 30 <= 10 * TILE;
 
 /** Drop through the hatch you are standing on, into your nook. */
 function* drop(c) {
-  for (let t = 0; t < 40 && c.bottom <= 18 * TILE; t++) yield IN_DOWN;
+  const floor = c.bottom;
+  for (let t = 0; t < 40 && c.bottom <= floor; t++) yield IN_DOWN;
   yield* until(c, () => c.me.grounded === 1, 0, 120, `${c.me.element} to land in the nook`);
 }
 /** Jump back up through the hatch overhead. */
 function* climbOut(c) {
+  const floor = c.bottom - 2 * TILE;
   for (let t = 0; t < 20; t++) yield IN_JUMP;
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 18 * TILE, 0, 120, `${c.me.element} to climb out`);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === floor, 0, 120, `${c.me.element} to climb out`);
 }
 function* pull(c) { yield IN_INTERACT; yield 0; yield* wait(c, 30); }
-/** Down the hatch at x, along the nook to the lever three tiles right, pull, and back up. */
-function* nookPull(c, hx) {
+function* intoNook(c, hx, dir) {
   yield* go(c, hx);
   yield* drop(c);
-  yield* go(c, hx + 3);
-  yield* pull(c);
+  yield* go(c, hx + 3 * dir);
+}
+function* outOfNook(c, hx) {
   yield* go(c, hx);
   yield* climbOut(c);
 }
+/** Up the ladder in room 2, one ledge at a time, onto the upstairs landing. */
+function* climbLadder(c) {
+  yield* go(c, 37);
+  for (let n = 0; n < 6 && c.bottom > 10 * TILE; n++) {
+    for (let t = 0; t < 20; t++) yield IN_JUMP;
+    yield* until(c, () => c.me.grounded === 1, 0, 120, `${c.me.element} to land on a ledge`);
+  }
+  if (c.bottom !== 10 * TILE) throw new Error(`${c.me.element} did not reach the landing`);
+}
 
-// 1. Fire's lever is the only one anybody can reach at the start: doors 0 and 2 open.
-// 3. Later Fire waits in room 2 and walks home when the last door opens.
 const fire = function* (c) {
-  yield* nookPull(c, 5);
-  c.flag('fire-pulled');
-  yield* until(c, () => open(c, 0), 0, 300, 'door 0');
-  yield* go(c, 23);
-  yield* until(c, () => open(c, 2) && c.has('air-again'), 0, 3000, 'the last door');
-  yield* go(c, 34);
-};
-
-// 2. Air's lever (room 1) opens door 1 and shuts door 2 again.
-// 4. After Water has shut doors 0 and 1, Air pulls again: doors 1 and 2 open together.
-const air = function* (c) {
-  yield* until(c, () => c.has('fire-pulled') && open(c, 0), 0, 1200, 'door 0');
-  yield* go(c, 14);
-  yield* drop(c);
-  yield* go(c, 17);
+  // 1. Fire's lever in room 0: doors 0 and 4 open (door 4 is far away upstairs).
+  yield* intoNook(c, 6, -1);
   yield* pull(c);
-  c.flag('air-pulled');
-  yield* until(c, () => c.has('water-pulled'), 0, 3000, 'Water to pull');
+  c.flag('f0');
+  yield* outOfNook(c, 6);
+  // 3. Into room 1 and down to Fire's second lever: door 1 opens, door 0 shuts.
+  yield* until(c, () => c.has('w1') && c.player('water').y > 18 * TILE, 0, 1200, 'Water in her nook');
+  yield* intoNook(c, 16, -1);
+  yield* until(c, () => c.player('air').x > 19.5 * TILE, 0, 1200, 'Air in room 1');
   yield* pull(c);
-  c.flag('air-again');
-  yield* go(c, 14);
-  yield* climbOut(c);
-  yield* go(c, 38);
-};
-
-// 3. Water crosses into room 2 and pulls her lever: doors 0 and 1 shut, Air is cut off.
-const water = function* (c) {
-  yield* until(c, () => open(c, 0) && c.has('fire-pulled'), 0, 1200, 'door 0');
+  c.flag('f1');
+  // 4. Once Air is through door 1, pull again: door 1 shuts behind Air (door 0 reopens).
+  yield* until(c, () => c.player('air').x > 25 * TILE, 0, 1200, 'Air through door 1');
+  yield* pull(c);
+  c.flag('f2');
+  // 5. Air's lever opens doors 1 and 3: through room 2, up the ladder, on to room 4.
+  yield* until(c, () => c.has('a1') && open(c, 1), 0, 1200, 'door 1');
+  yield* outOfNook(c, 16);
+  yield* go(c, 30);
+  yield* until(c, () => c.player('air').x > 31 * TILE || upstairs(c.player('air')), 0, 1200, 'Air out of the way');
+  yield* climbLadder(c);
   yield* go(c, 12);
-  yield* until(c, () => open(c, 1), 0, 1200, 'door 1');
-  yield* nookPull(c, 24);
-  c.flag('water-pulled');
-  yield* go(c, 26);
-  yield* until(c, () => open(c, 2) && c.has('air-again'), 0, 3000, 'the last door');
-  yield* until(c, () => c.player('fire').x > 31 * TILE, 0, 600, 'Fire ahead');
-  yield* go(c, 36);
+  c.flag('fire-in-4');
+  // 6. Water's second pull opens door 4: home.
+  yield* until(c, () => c.has('w2') && open(c, 4), 0, 1800, 'door 4');
+  yield* go(c, 2);
+};
+
+const water = function* (c) {
+  yield* until(c, () => c.has('f0') && open(c, 0), 0, 600, 'door 0');
+  // 2. Water's lever in room 1: door 2 opens (upstairs), door 4 shuts again.
+  yield* intoNook(c, 18, 1);
+  yield* pull(c);
+  c.flag('w1');
+  // 6. Once Fire and Air are both upstairs past door 2, pull again: door 2 shuts on them, door 4 opens.
+  yield* until(c, () => c.has('fire-in-4') && c.has('air-in-4'), 0, 3000, 'Fire and Air in room 4');
+  yield* pull(c);
+  c.flag('w2');
+  // Now the way through door 2 has shut behind the others: Air has to let her in from room 4.
+  yield* outOfNook(c, 18);
+  yield* until(c, () => open(c, 1), 0, 600, 'door 1');
+  yield* climbLadder(c);
+  yield* go(c, 34);
+  yield* until(c, () => c.has('a2') && open(c, 2), 0, 1800, 'door 2');
+  yield* go(c, 25);
+  c.flag('water-in-3');
+  yield* until(c, () => c.has('a3') && open(c, 3), 0, 1800, 'door 3');
+  yield* go(c, 4);
+};
+
+const air = function* (c) {
+  yield* until(c, () => c.has('w1') && open(c, 0), 0, 1200, 'door 0');
+  yield* go(c, 20);
+  // Through door 1 as soon as Fire opens it, and down to Air's lever in room 2.
+  yield* until(c, () => c.has('f1') && open(c, 1), 0, 1200, 'door 1');
+  yield* intoNook(c, 27, 1);
+  // 5. After Fire has shut door 1 again: doors 1 and 3 open together.
+  yield* until(c, () => c.has('f2'), 0, 1200, 'Fire to shut door 1');
+  yield* wait(c, 20);
+  yield* pull(c);
+  c.flag('a1');
+  yield* outOfNook(c, 27);
+  yield* climbLadder(c);
+  yield* until(c, () => open(c, 2) && open(c, 3), 0, 1200, 'doors 2 and 3');
+  yield* until(c, () => c.has('fire-in-4'), 0, 1200, 'Fire ahead in room 4');
+  yield* intoNook(c, 15, 1);
+  c.flag('air-in-4');
+  // 7. Water's pull has shut door 2 behind us: Air opens it for her, which shuts door 3...
+  yield* until(c, () => c.has('w2'), 0, 1800, 'Water to pull');
+  yield* pull(c);
+  c.flag('a2');
+  // 8. ...and once she is in room 3, pull again: door 2 shuts behind her, door 3 opens.
+  yield* until(c, () => c.has('water-in-3'), 0, 1800, 'Water in room 3');
+  yield* pull(c);
+  c.flag('a3');
+  yield* until(c, () => c.player('water').x < 14 * TILE, 0, 1800, 'Water past the hatch');
+  yield* outOfNook(c, 15);
+  yield* go(c, 6);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -78,9 +134,9 @@ export const solutions = {
   ],
   roles: {
     'fire,water,air': {
-      fire: 'Pulls the only lever anyone can reach at the start, which opens the first and last doors.',
-      water: 'Pulls her lever in the third room, shutting both doors around her and cutting Air off, so that Air\'s second pull opens the way home.',
-      air: 'Pulls twice: once to open the middle door, and again after Water, which opens the middle and last doors together.',
+      fire: 'Pulls the first lever, then works the lever in room 1 twice: once to let Air through the second door, once to shut it behind Air so that Air\'s lever can open it again.',
+      water: 'Stays behind in room 1 and, once the others are upstairs, shuts the way after them to open the way home; then Air lets her through.',
+      air: 'Opens the second and fourth doors together from room 2, and from room 4 opens the third door for Water and shuts it behind her.',
     },
   },
 };
