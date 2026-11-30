@@ -45,6 +45,7 @@ together. `twist-undo`×37, `quorum`×28, `twist-order`×17, `timed-window`×9, 
 - `crate-worn-as-a-hat` — A crate standing on a grating (a one-way ledge) is lifted onto the head of whoever jumps up under it and rides there, so it fills the tile above its wearer's head: in a two-tall gallery it holds plates hung at head height that nobody else can hold (a jump only taps them, and a partner on your head ties up both of you). The hat is the one way for a single player to hold such a plate while the other moves. It comes off only by dropping through a grating, where it stays lying, and goes on only from directly underneath that grating, so handing it to your partner means dropping through the floor and letting them climb in under it. Where the space under a grating is one element's liquid, only that element can put the hat on there; and where the plate that opens a door is on the far side from the only player who can stand on the other plate, the hat has to change heads on the way.
 - `home-plate-circuit` — Every exit stands on a plate that covers the whole bay behind its door (the door sits in the owner's own moat, and the plate runs a tile past it), and only the owner can enter the bay, so being home IS a switch, and propping your own door is being home too. The doors into the bays are wired to each other's home plates. The win needs all four plates held at once, but the way there does not: a door can be open only while some home is empty, or only while two others are full, so players who start at home have to come out first, and players who got in have to come out again to let someone else in. The one input that is not a home is a plate under the roof that only Air, hovering in a draught, can hold: the doorman for a door that opens for nothing else, in or out.
 - `roof-reads-the-load-height` — A powered lift never stops at a floor: it climbs until the top of whatever it carries meets the roof of the shaft, and stalls there for as long as the load stays (measured: the platform runs through rock, only its load collides). So the height of the load, not a button, decides where it parks: a crate alone parks a storey higher than a crate with somebody standing on it, and plates hung in the shaft read which rows the parked load fills. The lower plate needs the TALLER load, which is backwards from how a lift looks. A hatch door in the shaft is a roof that can be lowered a notch, after which the same load parks one row lower and the crate alone does the job that needed a rider before. With the lift lever out of reach of anyone aboard, at most one player can be part of a load, so every rider is stranded in the shaft until the partner comes back to bring it down.
+- `fence-opens-under-the-escort` — A fence of one-tile doors across one lane, each door wired to a plate in a parallel lane that only the partner can walk (the liquid on each lane's floor decides who walks which), so at every moment the only gap in the fence is the one the partner's position names: the escort carries the hole along and the walker can only ever be where the escort lets them. Wired straight, the hole is under the escort and the pair walk side by side; wired mirror-wise, the first door belongs to the far end of the escort's lane, so the escort must go to the far end first and walk BACK while the walker goes forward, which nobody expects of an escort. Laid on a belt running toward the far end, the escort's lane is a free ride out and a treadmill back: every pause carries the escort off the plate and shuts the door in front of the walker. And with two fenced lanes, each one's doors keyed by the other's plates and travelled in opposite directions, nobody can lead: the pair leapfrog, each standing still as the other's key in turn.
 
 ## Pairings not yet seen at this count
 
@@ -56,12 +57,12 @@ target.
 - cap-plate-stills-its-own-draught + twist-stranding
 - airlock-with-no-room + timed-window
 - cap-plate-stills-its-own-draught + head-stack
-- feed-the-engine-mid-ride + torch-bridge
 - freeze-bridge + trigger-from-above
 - ladder-then-passenger + twist-two-clocks
 - glide-passenger + lift-lands-on-its-caller
 - glide-passenger + twist-setup
 - glide-passenger + grating-memory-with-erase
+- fence-opens-under-the-escort + twist-self-block
 
 ## This repo's 3-player levels
 

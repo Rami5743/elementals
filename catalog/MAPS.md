@@ -3606,6 +3606,73 @@ Entities:
   X  exit_fire    exit       at (36,17)  fire
 ```
 
+## Escort (`escort`) — 2p, core `the-gap-in-the-fence-travels-with-the-escort`
+
+```
+Escort (escort) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #......................................#
+ 4  #......................................#
+ 5  #.@..p..p..p..p.......ppp.ppp..ppp..ppp#
+ 6  ##################....>>>>>>>>>>>>>>>>##
+ 7  ##################....##################
+ 8  ##################====##################
+ 9  ##################....##################
+10  #....D..D..D..D...====...D..D..D..D....#
+11  #.@..D..D..D..D.*........D..D..D..D.*..#
+12  ###LLLLLLLLLLLLLL#====#WWWWWWWWWWWWWWW.#
+13  ##################....################.#
+14  ##################......D...D....D..X#.#
+15  ##################......D.p.D..p.D.pX#.#
+16  #######################LLLLLLLLLLLLL##.#
+17  ######################################.#
+18  ######################X....D....D...D..#
+19  ######################X....D..p.D.p.D.p#
+20  #######################WWWWWWWWWWWWWWW##
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,11)  water (2,5)
+Entities:
+  D  a_door_5     door       at (5,10)  1x2  <- a_plate_5
+  p  a_plate_5    plate      at (5,5)  -> a_door_5
+  D  a_door_8     door       at (8,10)  1x2  <- a_plate_8
+  p  a_plate_8    plate      at (8,5)  -> a_door_8
+  D  a_door_11    door       at (11,10)  1x2  <- a_plate_11
+  p  a_plate_11   plate      at (11,5)  -> a_door_11
+  D  a_door_14    door       at (14,10)  1x2  <- a_plate_14
+  p  a_plate_14   plate      at (14,5)  -> a_door_14
+  D  b_door_25    door       at (25,10)  1x2  <- b_plate_36
+  p  b_plate_36   plate      at (36,5)  3x1  -> b_door_25
+  D  b_door_28    door       at (28,10)  1x2  <- b_plate_31
+  p  b_plate_31   plate      at (31,5)  3x1  -> b_door_28
+  D  b_door_31    door       at (31,10)  1x2  <- b_plate_26
+  p  b_plate_26   plate      at (26,5)  3x1  -> b_door_31
+  D  b_door_34    door       at (34,10)  1x2  <- b_plate_22
+  p  b_plate_22   plate      at (22,5)  3x1  -> b_door_34
+  >  belt         belt       at (22,6)  16x1  speed 2.6
+  *  gem_fire     gem        at (16,11)  fire
+  *  gem_water    gem        at (36,11)  water
+  D  c_door_f24   door       at (24,14)  1x2  <- c_plate_w38
+  p  c_plate_w38  plate      at (38,19)  -> c_door_f24
+  D  c_door_w36   door       at (36,18)  1x2  <- c_plate_f26
+  p  c_plate_f26  plate      at (26,15)  -> c_door_w36
+  D  c_door_f28   door       at (28,14)  1x2  <- c_plate_w34
+  p  c_plate_w34  plate      at (34,19)  -> c_door_f28
+  D  c_door_w32   door       at (32,18)  1x2  <- c_plate_f31
+  p  c_plate_f31  plate      at (31,15)  -> c_door_w32
+  D  c_door_f33   door       at (33,14)  1x2  <- c_plate_w30
+  p  c_plate_w30  plate      at (30,19)  -> c_door_f33
+  D  c_door_w27   door       at (27,18)  1x2  <- c_plate_f35
+  p  c_plate_f35  plate      at (35,15)  -> c_door_w27
+  X  exit_fire    exit       at (36,14)  fire
+  X  exit_water   exit       at (22,18)  water
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

@@ -4939,6 +4939,37 @@
   ]
  },
  {
+  "id": "escort",
+  "name": "Escort",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 4000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-gap-in-the-fence-travels-with-the-escort",
+  "ideas": [
+   "fence-opens-under-the-escort",
+   "liquid-lane",
+   "twist-backwards"
+  ],
+  "order": 167,
+  "line": "a fence that opens only where your partner says. Every door in a fenced corridor is wired to a plate in a parallel lane that only the partner can walk, so at any moment the one gap in the fence is the one the partner's position names. The escort carries the hole along, and the walker can only be where the escort lets them. The level plays that idea three ways: wired straight, wired as a mirror on a belt, and wired both ways at once.",
+  "tokens": [
+   "ent:belt",
+   "ent:door",
+   "ent:plate",
+   "opt:belt:blocks-earth",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "expiration_quartet",
   "name": "Expiration Quartet",
   "source": "mine",
