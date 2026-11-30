@@ -45,6 +45,7 @@ together. `twist-undo`×38, `quorum`×33, `twist-order`×11, `timed-window`×8, 
 - `crate-worn-as-a-hat` — A crate standing on a grating (a one-way ledge) is lifted onto the head of whoever jumps up under it and rides there, so it fills the tile above its wearer's head: in a two-tall gallery it holds plates hung at head height that nobody else can hold (a jump only taps them, and a partner on your head ties up both of you). The hat is the one way for a single player to hold such a plate while the other moves. It comes off only by dropping through a grating, where it stays lying, and goes on only from directly underneath that grating, so handing it to your partner means dropping through the floor and letting them climb in under it. Where the space under a grating is one element's liquid, only that element can put the hat on there; and where the plate that opens a door is on the far side from the only player who can stand on the other plate, the hat has to change heads on the way.
 - `ice-holds-fire-once` — Ice counts Fire's touch per block, 20 ticks in all, ever, and never forgets it, so a run of one-tile ice blocks over sludge is a floor that bears Fire exactly once: a full-speed crossing costs 17 ticks of every block, a second crossing melts the first block under him, and he can never stop on it (three ticks later he is in the sludge). Everyone else walks it, waits on it and crosses it as often as they like. So a door at the far end of a run has to open while Fire is already on the ice: wired to a timed button on the far side that runs out before a full run is over, it makes him set off before his partner presses it, and the partner must press on his word. And because a run takes Fire only once, the way out and the way home are two different runs; taking the easy one out (its door behind you) spends the only one that leads back.
 - `exact-count-gate` — Two doors in the same doorway, wired to the same plates: one opens at k held plates (required k), the other is inverted at k + 1, so the way is open for exactly k and one more pair of feet shuts it again. A plate counts once however many stand on it, so crowding onto one does nothing, and help that arrives early is what locks everyone in. A flight of such gates with alternating numbers (2, 1, 2, 1, 2) is a canal lock: the gate in front of a climber and the gate behind never open together, so somebody has to step off and on again for every chamber, and whoever keeps the lock (a plate high in the flight) is the first one up and the last one home. Who can hold which plate decides the order the party climbs in.
+- `roof-reads-the-load-height` — A powered lift never stops at a floor: it climbs until the top of whatever it carries meets the roof of the shaft, and stalls there for as long as the load stays (measured: the platform runs through rock, only its load collides). So the height of the load, not a button, decides where it parks: a crate alone parks a storey higher than a crate with somebody standing on it, and plates hung in the shaft read which rows the parked load fills. The lower plate needs the TALLER load, which is backwards from how a lift looks. A hatch door in the shaft is a roof that can be lowered a notch, after which the same load parks one row lower and the crate alone does the job that needed a rider before. With the lift lever out of reach of anyone aboard, at most one player can be part of a load, so every rider is stranded in the shaft until the partner comes back to bring it down.
 
 ## Pairings not yet seen at this count
 
@@ -53,15 +54,15 @@ target.
 - low-roof-no-jump + partner-builds-your-landing
 - freeze-bridge + single-file-stone
 - float-moves-only-for-its-wader + turbine-out-of-reach
+- reversible-switch-maze + roof-reads-the-load-height
 - crate-step + glide-dismount
 - belt-filter + door-pushes-you-through
 - low-roof-no-jump + seam-is-two-keys
 - brake-sets-the-throw + turbine-out-of-reach
 - invert-door + liquid-lane
 - cap-plate-stills-its-own-draught + freeze-bridge
+- belt-filter + roof-reads-the-load-height
 - boulder-carry + exact-count-gate
-- boulder-float + rope-trapdoor-held-by-the-party
-- counterweight-leaves-only-by-the-wind + fan-band
 
 ## This repo's 4-player levels
 

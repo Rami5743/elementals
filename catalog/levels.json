@@ -3733,6 +3733,43 @@
   ]
  },
  {
+  "id": "clearance",
+  "name": "Clearance",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "lower-the-roof-until-the-crate-alone-reaches-the-bottom-plate",
+  "ideas": [
+   "roof-reads-the-load-height",
+   "liquid-lane",
+   "machine-strands-operator",
+   "twist-backwards"
+  ],
+  "order": 166,
+  "line": "a lift that reads the height of its load. The lift in the shaft has no floors to stop at. While its lever is on it climbs until the top of whatever it carries touches the roof of the shaft, and it waits there for as long as the load stays. (Measured: the platform itself runs through rock; only what stands on it collides.) So the load's height decides where it parks. A crate alone parks one storey higher than a crate with somebody standing on it. Three plates hang in the shaft, and a parked load holds the rows it fills. The low plate needs the *tall* load, which is backwards from how a lift looks. Two hatches in the shaft lower the roof one notch each. After each notch, the same load parks a row lower.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "opt:elevator:powered",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:required:3",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "commitment_bureau",
   "name": "Commitment Bureau",
   "source": "mine",

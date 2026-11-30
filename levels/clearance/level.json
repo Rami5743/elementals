@@ -1,0 +1,212 @@
+{
+  "id": "clearance",
+  "name": "Clearance",
+  "order": 166,
+  "description": "The lift stops where its load meets the roof. Stack higher and it stops lower.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "The lift never stops at a floor: it goes up until whatever it carries touches the roof.",
+    "A taller load stops lower in the shaft, so it reaches the lower plates.",
+    "Somebody has to stay in the hall to work the lift lever.",
+    "The levers in the two rooms lower the roof of the shaft, one notch each.",
+    "At the end nobody can ride: the crate has to reach the lowest plate on its own."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "###########.......##.##############....#",
+    "#..########.......##.######..######....#",
+    "#.................##.######............#",
+    "#==##WWW############.######==#LLL#######",
+    "#..############...........#..###########",
+    "#==############...........#==###########",
+    "#......................................#",
+    "#==........................==..........#",
+    "#..................#.#.................#",
+    "####################=###################",
+    "####################.###################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      16,
+      18
+    ],
+    "water": [
+      23,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 20,
+      "y": 20,
+      "w": 1,
+      "path": [
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          4
+        ]
+      ],
+      "mode": "powered",
+      "speed": 2
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 20,
+      "y": 18
+    },
+    {
+      "id": "lift_lever",
+      "type": "lever",
+      "x": 25,
+      "y": 18,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "hatch1",
+      "type": "door",
+      "x": 20,
+      "y": 4,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "hatch2",
+      "type": "door",
+      "x": 20,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "p4",
+      "type": "plate",
+      "x": 20,
+      "y": 4,
+      "targets": [
+        "gate_w"
+      ]
+    },
+    {
+      "id": "p5",
+      "type": "plate",
+      "x": 20,
+      "y": 5,
+      "targets": [
+        "gate_w",
+        "gate_f"
+      ]
+    },
+    {
+      "id": "p6",
+      "type": "plate",
+      "x": 20,
+      "y": 6,
+      "targets": [
+        "gate_f",
+        "exit_gate"
+      ]
+    },
+    {
+      "id": "gate_w",
+      "type": "door",
+      "x": 10,
+      "y": 12,
+      "w": 1,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "gate_f",
+      "type": "door",
+      "x": 34,
+      "y": 12,
+      "w": 1,
+      "h": 1,
+      "required": 3
+    },
+    {
+      "id": "exit_gate",
+      "type": "door",
+      "x": 31,
+      "y": 16,
+      "w": 1,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "id": "lever1",
+      "type": "lever",
+      "x": 16,
+      "y": 12,
+      "targets": [
+        "hatch1",
+        "gate_f"
+      ]
+    },
+    {
+      "id": "lever2",
+      "type": "lever",
+      "x": 37,
+      "y": 12,
+      "targets": [
+        "hatch2",
+        "exit_gate"
+      ]
+    },
+    {
+      "id": "gem_w",
+      "type": "gem",
+      "element": "water",
+      "x": 13,
+      "y": 12
+    },
+    {
+      "id": "gem_f",
+      "type": "gem",
+      "element": "fire",
+      "x": 36,
+      "y": 12
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 34,
+      "y": 17
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 36,
+      "y": 17
+    }
+  ]
+}
