@@ -5494,6 +5494,35 @@
   ]
  },
  {
+  "id": "half_measure",
+  "name": "Half Measure",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 12000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "air-climbs-free-and-weighs-a-whole-body",
+  "ideas": [
+   "air-pumps-the-plank",
+   "seesaw-balance",
+   "twist-undo"
+  ],
+  "order": 268,
+  "line": "Air as the pump of a three-storey seesaw. The draughts lift Air and nobody else, so Air's climbs are the only height anyone gets for free, and the plank weighs Air as a whole body: every climb that ends on the high pan is one more body there.",
+  "tokens": [
+   "ent:box",
+   "ent:fan",
+   "ent:seesaw",
+   "opt:fan:lifts-air",
+   "opt:seesaw-range"
+  ]
+ },
+ {
   "id": "half_unit_escrow",
   "name": "Half-Unit Escrow",
   "source": "mine",

@@ -39,6 +39,7 @@ together. `twist-undo`×38, `twist-order`×13, `machine-strands-operator`×12, `
 - `ice-holds-fire-once` — Ice counts Fire's touch per block, 20 ticks in all, ever, and never forgets it, so a run of one-tile ice blocks over sludge is a floor that bears Fire exactly once: a full-speed crossing costs 17 ticks of every block, a second crossing melts the first block under him, and he can never stop on it (three ticks later he is in the sludge). Everyone else walks it, waits on it and crosses it as often as they like. So a door at the far end of a run has to open while Fire is already on the ice: wired to a timed button on the far side that runs out before a full run is over, it makes him set off before his partner presses it, and the partner must press on his word. And because a run takes Fire only once, the way out and the way home are two different runs; taking the easy one out (its door behind you) spends the only one that leads back.
 - `exact-count-gate` — Two doors in the same doorway, wired to the same plates: one opens at k held plates (required k), the other is inverted at k + 1, so the way is open for exactly k and one more pair of feet shuts it again. A plate counts once however many stand on it, so crowding onto one does nothing, and help that arrives early is what locks everyone in. A flight of such gates with alternating numbers (2, 1, 2, 1, 2) is a canal lock: the gate in front of a climber and the gate behind never open together, so somebody has to step off and on again for every chamber, and whoever keeps the lock (a plate high in the flight) is the first one up and the last one home. Who can hold which plate decides the order the party climbs in.
 - `home-plate-circuit` — Every exit stands on a plate that covers the whole bay behind its door (the door sits in the owner's own moat, and the plate runs a tile past it), and only the owner can enter the bay, so being home IS a switch, and propping your own door is being home too. The doors into the bays are wired to each other's home plates. The win needs all four plates held at once, but the way there does not: a door can be open only while some home is empty, or only while two others are full, so players who start at home have to come out first, and players who got in have to come out again to let someone else in. The one input that is not a home is a plate under the roof that only Air, hovering in a draught, can hold: the doorman for a door that opens for nothing else, in or out.
+- `air-pumps-the-plank` — A seesaw between three storeys (floor, landings at its level position, galleries at its top) where nobody can climb but Air, whom a gentle draught lifts alone: so the only height anybody ever gains for free is Air's, and the plank is the only machine that turns it into somebody else's. Air weighs a whole body on the plank (on a rope only half, where this would not work), so every time Air rides a draught up and steps onto the high pan it is one more body there: against one partner it ties the plank and parks them on a landing half a storey up; with the crate or a second rider beside it, it outweighs and lifts. Each pump spends the climb, because Air rides down again with the pan. The party therefore rises half a storey per climb, the crate is loaded once and becomes a standing counterweight that Air tops up, and the partners have to keep stepping off onto the landings and back on, giving up the height they hold so the next tie can carry someone else.
 
 ## Pairings not yet seen at this count
 
@@ -49,13 +50,13 @@ target.
 - counterweight-leaves-only-by-the-wind + shared-switch-two-gates
 - lift-sorts-by-weight + twist-order
 - loader-and-load-take-turns + pound-to-move
-- moat-picks-the-carrier + no-hands-for-cargo
 - glide-dismount + lintel-unloads-the-glider
 - head-stack + home-plate-circuit
 - float-moves-only-for-its-wader + liquid-lane
 - ice-holds-fire-once + invert-door
 - ferryman-is-a-key + pound-to-move
 - exact-count-gate + low-roof-no-jump
+- flying-stack-dealt-from-the-top + glide-dismount
 
 ## This repo's 2-player levels
 

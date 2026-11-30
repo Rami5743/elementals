@@ -13,8 +13,8 @@ const level = (c) => Math.abs(d(c)) < 2;
 function* fly(c, side) {
   const fx = side === 'left' ? 1 : 38;
   yield* bound(c, fx, 14, 1200, true);
-  yield* holdAt(c, fx, () => c.bottom < 5.5 * T);
-  const out = side === 'left' ? 5 : 34;
+  yield* holdAt(c, fx, () => c.bottom < 7 * T);
+  const out = side === 'left' ? 6 : 33;
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 7 * T, side === 'left' ? IN_RIGHT : IN_LEFT, 300, 'Air to land on the gallery');
   yield* go(c, out);
 }
@@ -85,6 +85,7 @@ const air = function* (c) {
   yield* until(c, () => c.player('fire').inDoor === 1, 0, 2000, 'Fire to get home');
   yield* go(c, 26);
   yield* fly(c, 'right');
+  yield* go(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -110,7 +111,7 @@ const fire = function* (c) {
   c.flag('fire-on-left-2');
   // 16. Air and the crate outweigh me: I rise to the gallery and go home.
   yield* until(c, () => c.has('fire-lifted') && c.bottom === 7 * T, 0, 2000, 'the left pan to rise');
-  yield* go(c, 7);
+  yield* go(c, 11);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -129,8 +130,40 @@ const water = function* (c) {
   c.flag('water-on-left');
   // 11-12. Ride up when Fire steps off, and go home.
   yield* until(c, () => c.bottom === 7 * T && leftDown(c) === false && d(c) <= -190, 0, 4000, 'the left pan to rise');
-  yield* go(c, 4);
+  yield* go(c, 8);
 };
+
+// ---- Shortcuts that must fail ----
+// 1. Fire rides up the left draught on Air's head (a 0.9 draught lifts Air alone, not Air with a rider).
+const airCarries = function* (c) {
+  yield* go(c, 3);
+  yield* until(c, () => c.has('fire-aboard'), 0, 900, 'Fire to climb on');
+  yield* until(c, () => c.tx <= 1.6, IN_LEFT, 300, 'Air to walk into the draught');
+  yield* wait(c, 600);
+};
+const fireRidesAir = function* (c) {
+  yield* go(c, 5);
+  yield* leap(c, 3);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Fire to land on Air');
+  c.flag('fire-aboard');
+  yield* until(c, () => c.bottom === 7 * T && c.me.grounded === 1 && c.tx > 3, IN_RIGHT, 900, 'Fire to be carried through the slot onto the gallery');
+  yield* go(c, 11);
+};
+const waterWaits = function* (c) { yield* wait(c, 10); };
+// 2. Fire jumps for the left landing from Water's head (the landing is six tiles above the hall).
+const waterLadder = function* (c) {
+  yield* bound(c, 14, 14, 1500);
+  c.flag('ladder');
+  yield* wait(c, 900);
+};
+const fireClimbsWater = function* (c) {
+  yield* until(c, () => c.has('ladder'), 0, 1500, 'Water to stand under the landing');
+  yield* go(c, 12);
+  yield* leap(c, 14);
+  for (let i = 0; i < 4; i++) yield* jump(c, 1, { steerUntil: 15 });
+  yield* until(c, () => c.bottom <= 13 * T, 0, 300, 'Fire to reach the left landing');
+};
+const airIdle = function* (c) { yield* wait(c, 10); };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
@@ -138,7 +171,10 @@ export const solutions = {
     {
       elements: ['fire', 'water', 'air'],
       scripts: { fire, water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire rides up a draught on Air\'s head', scripts: { fire: fireRidesAir, water: waterWaits, air: airCarries }, maxTicks: 2400 },
+        { name: 'Fire jumps for the landing from Water\'s head', scripts: { fire: fireClimbsWater, water: waterLadder, air: airIdle }, maxTicks: 2400 },
+      ],
     },
   ],
   roles: {
