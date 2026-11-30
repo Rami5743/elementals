@@ -1,5 +1,5 @@
 # RESUME (work in progress, deleted in the final commit)
 
-Core idea: a firewall is solid to Fire, so it is a floor only he can stand on, while Water erases it by touching it (from below too).
-Status 19:48: check passes (23.5 s). Next: second phase (one-way hatch for players, crate must go through a second firewall floor T2), lengthen to 30 s+, NOTES, ideas.mjs, build+catalog.
-Generator: scratchpad culvert/gen.mjs (not in repo).
+Core idea: a firewall is solid to Fire, so it is a floor only he can stand on, while Water erases it by touching it, from above or below.
+Status 19:58: check passes, 33.8 s, 2/2 gems, 4 shortcuts fail for the right reasons. Next: coin the idea in tools/ideas.mjs, NOTES.md, novelty, build, catalog, final commit (delete this file).
+Generator: scratchpad culvert/gen3.mjs (not in repo).
