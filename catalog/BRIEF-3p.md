@@ -52,6 +52,7 @@ together. `twist-undo`×39, `quorum`×28, `twist-order`×19, `timed-window`×10,
 - `slow-door-outlives-its-signal` — Every door moves 4 px a tick, so a fourteen-tile portcullis takes nearly two seconds to go right up or come right down, while a three-tile shutter takes under half a second. Hang both in one doorway on one key, one of them inverted, and the doorway looks impassable: while the key is held one door is shut, while it is free the other is. It opens only in the second and a half after the key CHANGES, while the slow door is still on its way, and only if the key stayed put long enough beforehand for the slow door to go all the way (let go too soon and the window is short or never comes). With the shutter inverted the way opens after a key is let go; with the portcullis inverted, after a key is pressed; so one key can work two gates in opposite phase. Whoever turns a key is always too far away to use the window it makes, so every crossing strands somebody, and the far-side key that fetches them can be any number of gates ahead. The doorway sits over a pit, so nobody can stand under a door and prop it.
 - `throw-off-a-jumping-partner` — A rider carried up by a partner's own jump, and jumping off near the top of it, goes far higher than any standing boost (measured, Fire and Water: alone 2.69 tiles, off a partner standing still 3.63, off a partner who jumped 6-26 ticks earlier 5 tiles or more, best 6.31 at about 16 ticks). So a ledge four or five tiles up is a place only a pair jumping together reaches: five tiles is a timed throw, four a forgiving one. The thrower always stays on the ground, so every throw leaves somebody below who needs a machine, an open door or a throw back from the one who went up; and a shelf whose surface is one element's own liquid decides who may be thrown there and who has to be the base.
 - `weighbridge-weighs-only-the-feet` — A floor that gives way under anything heavy (a wide door wired to a heavy plate lying on it, over a chute) weighs only the bodies whose feet are on it, because a plate reads what overlaps it and a rider is a body higher: Earth on a partner's head is weightless to it, Earth on its own feet drops straight through, and a boulder, which nobody can carry, can never cross at all. So the heavy player crosses only as a passenger and needs a carrier every time; the stone's only way past is DOWN, the bridge being the only door to the cellar beneath it; and the trap that keeps Earth out is also Earth's only way home, walked onto on purpose. A rope behind it weighs the opposite way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.
+- `firewall-is-fires-floor` — A firewall is solid to everybody, Fire included, so a block of flames set into a floor is a floor Fire can stand on, walk across and push a crate over, and Water erases it the moment she touches it: from above (it goes out under her feet and drops her through) or from below (a jump into it from the room underneath). The same block is Fire's footing and Water's door. A stair of flames is a way up only Fire can ever use, so it must lie where Water cannot reach it; a roof of flames is a trapdoor only Water can spring, from underneath; and a crate standing on one comes down exactly where and when Water burns it. Beside a players' one-way hatch (which holds a crate) the only way to post the crate down a storey is a hole Water burns, and the one who can open a floor is never the one standing on it.
 
 ## Pairings not yet seen at this count
 
@@ -61,6 +62,7 @@ target.
 - chinese-rings-lock + twist-stranding
 - glide-passenger + twist-order
 - boost-strands-the-springboard + object-as-permanent-switch
+- firewall-is-fires-floor + machine-strands-operator
 - counterweight-you-must-remove + roof-reads-the-load-height
 - roof-reads-the-load-height + twist-order
 - invert-door + stone-ferry
@@ -68,7 +70,6 @@ target.
 - fence-opens-under-the-escort + invert-door
 - lift-corner-path + roof-reads-the-load-height
 - lock-per-element + machine-strands-operator
-- loader-and-load-take-turns + timed-window
 
 ## This repo's 3-player levels
 

@@ -3247,6 +3247,36 @@
   ]
  },
  {
+  "id": "burning_bridges",
+  "name": "Burning Bridges",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-floor-under-fire-is-waters-door",
+  "ideas": [
+   "firewall-is-fires-floor",
+   "twist-backwards",
+   "twist-stranding"
+  ],
+  "order": 171,
+  "line": "flames as a floor. A firewall is solid to Fire as well as everyone else, so a block of flames set into a floor holds Fire (and a crate) up, while Water puts it out the moment she touches it, from above (it goes out under her feet and she drops through) or from below (she jumps into it from the room underneath). The same block is Fire's footing and Water's door.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:firewall",
+   "ent:plate",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "cargo",
   "name": "Cargo",
   "source": "mine",
