@@ -1,7 +1,6 @@
-# RESUME — Manhole (3p, motor off, order 270)
+# RESUME: Manhole (3p, motor off, order 270)
 
-Core: a wide door laid flush over a pit is a bridge for the walkers above and a lid for whoever
-is in the pit below; a plate on the pit floor holds it shut, so whoever builds the bridge is
-sealed under it. Generator lives in the agent scratchpad (manhole/gen.mjs).
-
-Status: skeleton scaffolded; layout and scripts in progress.
+Three pits with lids (wide doors, inverted, shut while the floor plate is held). Pit 2 plate heavy.
+Lever A (mid2) shuts lids 1+2, lever B (far) shuts lid 3 and bars the exits (inverted).
+check passes at 18.2 s. Next: shortcuts, meta.json, NOTES.md, ideas.mjs key, novelty, build, catalog.
+Generator: scratchpad manhole/gen.mjs.
