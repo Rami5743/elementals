@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 212 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 213 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (71)
@@ -453,7 +453,7 @@ Totals: 79 campaign levels, 212 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (72)
+## 3 players — this repo (73)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -740,6 +740,10 @@ Totals: 79 campaign levels, 212 in this repo, of which 11 now ship in the campai
   - idea: a lid. A wide door laid flush over a pit is a bridge for everyone walking over it and a roof for whoever is in the pit underneath, and it is shut only while somebody stands on the plate at the bottom of the pit. The one person who can build a bridge is the one person who cannot use it.
   - ideas: lid-roofs-its-pier, machine-strands-operator, twist-undo, twist-order
   - features: ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door
+- **Either Road** `either_road` (3p: fire+water+earth) core=`the-gate-key-corks-the-only-other-road` challenge=mind par=4800
+  - idea: a cork. The plate that opens the gate lies in the one-tile crawlway, and the crawlway is the only other road between the two halves, so whatever holds the gate open blocks the crawlway. There is never more than one way through, and the last one through the gate needs a stand-in.
+  - ideas: holder-corks-the-other-road, twist-backwards, twist-order
+  - features: ent:boulder ent:door ent:firewall ent:plate opt:rolling-boulder tile:slope
 
 ## 3 players — campaign (30)
 

@@ -4823,6 +4823,36 @@
   ]
  },
  {
+  "id": "either_road",
+  "name": "Either Road",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-gate-key-corks-the-only-other-road",
+  "ideas": [
+   "holder-corks-the-other-road",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 271,
+  "line": "a cork. The plate that opens the gate lies in the one-tile crawlway, and the crawlway is the only other road between the two halves, so whatever holds the gate open blocks the crawlway. There is never more than one way through, and the last one through the gate needs a stand-in.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:firewall",
+   "ent:plate",
+   "opt:rolling-boulder",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "elbow_recall",
   "name": "Elbow Recall",
   "source": "mine",
