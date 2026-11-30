@@ -121,8 +121,8 @@ the session was doing hours ago.
 of the week is gone and 96% is there for tonight. Read it at every heartbeat and log the weekly
 figure at the start and the end of the night in `ops/night-log.tsv`.
 
-**Stop spawning when `seven_day.utilization` reaches 0.95 — not when the status reads
-`allowed_warning`.** That status flips at a fixed 0.75, which is a quarter of the week from the cap,
+**On a routine night, stop spawning when `seven_day.utilization` reaches 0.95 — not when the status
+reads `allowed_warning`.** Monday does not stop for the allowance at all; see below. That status flips at a fixed 0.75, which is a quarter of the week from the cap,
 not near it: on 2026-11-29 it stopped a routine night that still had a surplus of +0.083, and on
 Monday 2026-11-30 it would have cancelled the one night whose whole point is to spend the week down
 before the 23:00 reset. The cap itself is hard — this account reads `overageStatus: "rejected"`,
@@ -131,9 +131,11 @@ why the margin is 0.05 and not zero. One night of thirteen levels has measured a
 0.05 is several levels' worth, and every agent commits at each milestone, so a cap reached anyway
 costs at most one unfinished level per chain.
 
-So the two kinds of night stop for different reasons. **Monday** spawns until 0.95 or 23:00,
-whichever comes first. **A routine night** stops a chain when its surplus goes negative, as below,
-and never later than 0.95.
+So the two kinds of night stop for different reasons. **Monday never stops for the allowance** —
+the owner's words, 2026-11-30: run to the end, or until 23:00. It spawns until 23:00, and if the
+allowance runs out first, it runs out: whatever is in flight is saved at its last milestone, and the
+reset at 23:00 is what Monday is timed against. **A routine night** stops a chain when its surplus
+goes negative, as below, and never later than 0.95.
 
 Measured on 2026-11-24: 05:50 seven_day 0.01, 14:40 seven_day 0.04 / five_hour 0.11.
 
@@ -398,8 +400,9 @@ rate_limit_info: { rateLimitType: "seven_day", status: "allowed" | "allowed_warn
 Read it at every heartbeat (`get_session` with no session_id describes you). The status alone
 is too coarse to act on — it reads `allowed_warning` from 0.75, a long way short of the cap — so take
 the number from the newest `rate_limit_event` as described above, and once `seven_day.utilization`
-reaches 0.95 stop spawning new levels and let what is in flight have the rest. You cannot interrupt
-an agent mid-build, but you can stop adding to the queue.
+reaches 0.95 on a routine night, stop spawning new levels and let what is in flight have the rest.
+You cannot interrupt an agent mid-build, but you can stop adding to the queue. On Monday, read it and
+log it, but do not stop for it: Monday runs until 23:00 whatever the number says.
 
 **Every agent** is told, in its prompt, to commit and push at each of these milestones, not at the
 end — and to update `RESUME.md` in the same commit, because the files survive an interruption and
