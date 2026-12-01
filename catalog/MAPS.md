@@ -8313,6 +8313,51 @@ Entities:
   X  exit_20      exit       at (6,8)  air
 ```
 
+## Plumb Line (`plumb_line`) — 3p, core `the-rope-stops-where-the-riders-own-liquid-catches-him`
+
+```
+Plumb Line (plumb_line) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ##############################.........#
+ 4  #.############################.........#
+ 5  #O############################.........#
+ 6  #D############################.........#
+ 7  #..........#.......................p...#
+ 8  #..........#...................#########
+ 9  #..........#............XXX....#########
+10  #..@@@.....#............XXX....#########
+11  #uu#####=###.....#######################
+12  #..###...........#######################
+13  #..###..#........#######################
+14  #..#....#........#######################
+15  #..#...###.......#######################
+16  #.....#####......#######################
+17  #...*.#####.*.p.*#######################
+18  #MMMMM######uuuuu#######################
+19  #MMMMM##################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (3,10)  fire (4,10)  water (5,10)
+Entities:
+  u  rope         pulley     at (1,11)  2x1  speed 0.8  range 7  second platform at (12,18)  platforms weigh 0 and 0.5
+  O  stone        boulder    at (1,5)
+  D  hatch        door       at (1,6)  <- shelf_plate, pit_plate (needs 2)
+  p  shelf_plate  plate      at (35,7)  -> hatch
+  p  pit_plate    plate      at (14,17)  -> hatch  weight heavy
+  *  gem_5        gem        at (4,17)  earth
+  *  gem_6        gem        at (16,17)  water
+  *  gem_7        gem        at (12,17)  fire
+  X  exit_8       exit       at (24,9)  earth
+  X  exit_9       exit       at (25,9)  water
+  X  exit_10      exit       at (26,9)  fire
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

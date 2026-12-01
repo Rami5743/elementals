@@ -7273,6 +7273,40 @@
   ]
  },
  {
+  "id": "plumb_line",
+  "name": "Plumb Line",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-rope-stops-where-the-riders-own-liquid-catches-him",
+  "ideas": [
+   "own-liquid-floats-the-rope",
+   "head-stack",
+   "twist-undo",
+   "twist-order"
+  ],
+  "order": 274,
+  "line": "the rope stops where the rider's own liquid catches him. A pulley pan that sinks into Earth's mud sets Earth down on the surface, and a rider standing on the mud no longer weighs on the rope; with half a weight of ballast on the other pan, the rope bobs at that depth, so the far pan (the bridge over the pit) stays up for exactly as long as Earth stands in his well. Earth weighs 2, the bridge 0.5, a light partner 1: the float bears one partner, never two, and never Earth himself.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:plate",
+   "ent:pulley",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "tile:mud",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "pontoon",
   "name": "Pontoon",
   "source": "mine",

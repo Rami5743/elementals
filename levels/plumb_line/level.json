@@ -14,7 +14,7 @@
   "hints": [
     "The pan under the stone drops into mud. Only Earth can ride it down there, and he stays standing on the mud.",
     "While Earth stands in the mud, the pan over the pit stays up. It bears one of you, not two.",
-    "The stone falls only while the shelf plate and the plate at the bottom of the pit are both held.",
+    "The stone falls only while the shelf plate and the heavy plate at the bottom of the pit are both held.",
     "Earth cannot hold the bridge and cross it. Let it down, and be the one at the bottom of the pit."
   ],
   "tiles": [
@@ -25,10 +25,10 @@
     "#.############################.........#",
     "#.############################.........#",
     "#.############################.........#",
-    "#......................................#",
-    "#..............................#########",
-    "#..............................#########",
-    "#..............................#########",
+    "#..........#...........................#",
+    "#..........#...................#########",
+    "#..........#...................#########",
+    "#..........#...................#########",
     "#..#####=###.....#######################",
     "#..###...........#######################",
     "#..###..#........#######################",
@@ -103,6 +103,7 @@
       "id": "pit_plate",
       "x": 14,
       "y": 17,
+      "weight": "heavy",
       "targets": [
         "hatch"
       ]
