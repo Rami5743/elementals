@@ -1,7 +1,7 @@
-// Lamplighter: one freeze pad, hung in Water's drop shaft, freezes two lakes of short pools whose
-// thaw times step along the lake, so the ice goes out like a fuse and each lake can be crossed only
-// in the direction it burns. See NOTES.md.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, run, leap, until, wait } from '../../kit.mjs';
+// Lamplighter: one freeze pad, hung in a drop shaft, freezes two lakes of short pools whose thaw
+// times step along the lake, so the ice goes out like a fuse and each lake can be crossed only in
+// the direction it burns. Water walks the lakes as they are; Fire only crosses them on the fuse.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, run, leap, until, wait, interact } from '../../kit.mjs';
 
 const frozen = (c, id) => c.ent(id).s.on === 1;
 
@@ -10,45 +10,48 @@ function* hopTo(c, x, row) {
   yield* leap(c, x);
   yield* until(c, () => c.me.grounded === 1 && Math.abs(c.bottom - row * TILE) < 2, 0, 120, `land on row ${row} at ${x}`);
 }
+function* climbStack(c, x, rows) { for (const row of rows) yield* hopTo(c, x, row); }
+const pitFloor = (c) => c.me.grounded === 1 && c.bottom >= 15 * TILE - 1;
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  // first drop: wait until Fire is on the west shore, then fall through the pad
-  yield* go(c, 10);
-  yield* until(c, () => c.has('fire-ready-low'), 0, 2000, 'Fire at the west shore');
+  // the long way round, on foot through both lakes: they are only water to her
+  yield* go(c, 35);
+  yield* climbStack(c, 35, [17, 15, 13, 11, 9]);
+  // first drop: stand on the hatch over the shaft until Fire opens it
   yield* go(c, 11, { tol: 4 });
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 15 * TILE - 1, 0, 200, 'the pit floor');
-  yield* go(c, 16); // the gem
-  // climb back out of the pit
-  yield* go(c, 21);
-  yield* hopTo(c, 21, 13);
-  yield* hopTo(c, 21, 11);
-  yield* hopTo(c, 21, 9);
-  yield* go(c, 12);
-  // second drop: when Fire is standing at the east end of the upper lake
-  yield* until(c, () => c.has('fire-ready-high'), 0, 4000, 'Fire at the upper landing');
+  c.flag('water-on-hatch');
+  yield* until(c, () => pitFloor(c), 0, 3000, 'the pit floor');
+  yield* go(c, 14); // the gem
+  yield* go(c, 17);
+  yield* climbStack(c, 17, [13, 11, 9]);
+  // second drop: back on the hatch, until Fire opens it from the landing
   yield* go(c, 11, { tol: 4 });
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 15 * TILE - 1, 0, 200, 'the pit floor');
-  yield* go(c, 21);
-  yield* hopTo(c, 21, 13);
-  yield* hopTo(c, 21, 11);
-  yield* hopTo(c, 21, 9);
-  yield* go(c, 14);
+  c.flag('water-on-hatch-2');
+  yield* until(c, () => pitFloor(c), 0, 4000, 'the pit floor');
+  yield* go(c, 17);
+  yield* climbStack(c, 17, [13, 11, 9]);
+  yield* go(c, 4);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 7);
-  c.flag('fire-ready-low');
-  yield* until(c, () => frozen(c, 'ice0'), 0, 3000, 'the lower lake to freeze');
-  yield* run(c, 27.5); // across the lake, ahead of the thaw
+  yield* until(c, () => c.player('water').x > 9 * TILE, 0, 600, 'Water into the tunnel');
+  yield* go(c, 2);
+  yield* until(c, () => c.has('water-on-hatch'), 0, 4000, 'Water on the hatch');
+  yield* interact(c); // the hatch opens, and the lake's mouth shuts
+  yield* until(c, () => frozen(c, 'ice0'), 0, 300, 'the lower lake to freeze');
+  yield* interact(c); // switch it back off: the mouth opens
+  yield* run(c, 28.5); // across the lake, ahead of the thaw
   yield* go(c, 35);
-  for (const row of [17, 15, 13, 11, 9]) yield* hopTo(c, 35, row);
-  // wait for the lake to have thawed from the first drop, then ask for the second
-  yield* until(c, () => !frozen(c, 'rime3'), 0, 2000, 'the upper lake to thaw');
-  c.flag('fire-ready-high');
-  yield* until(c, () => frozen(c, 'rime0'), 0, 3000, 'the upper lake to freeze');
-  yield* go(c, 17);
+  yield* climbStack(c, 35, [17, 15, 13, 11, 9]);
+  yield* go(c, 38);
+  // the upper lake froze on the first drop too, and has long since thawed: ask for a second
+  yield* until(c, () => !frozen(c, 'rime5') && c.has('water-on-hatch-2'), 0, 4000, 'the upper lake thawed and Water on the hatch');
+  yield* interact(c);
+  yield* until(c, () => frozen(c, 'rime0'), 0, 300, 'the upper lake to freeze');
+  yield* interact(c);
+  yield* go(c, 8);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -62,8 +65,8 @@ export const solutions = {
   ],
   roles: {
     'fire,water': {
-      fire: 'Runs both lakes ahead of the thaw.',
-      water: 'Drops through the freeze pad in the shaft, twice, on Fire\'s word.',
+      fire: 'Runs both lakes on the ice, ahead of the thaw, each in the one direction it burns.',
+      water: 'Walks both lakes as water to reach the shaft, and drops through the freeze pad twice, on Fire\'s word.',
     },
   },
 };
