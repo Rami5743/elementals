@@ -1,0 +1,148 @@
+{
+  "id": "plumb_line",
+  "name": "Plumb Line",
+  "order": 274,
+  "description": "A pan sinks only as far as its rider's own mud, and stays down only while he stands in it.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 4800,
+  "hints": [
+    "The pan under the stone drops into mud. Only Earth can ride it down there, and he stays standing on the mud.",
+    "While Earth stands in the mud, the pan over the pit stays up. It bears one of you, not two.",
+    "The stone falls only while the shelf plate and the heavy plate at the bottom of the pit are both held.",
+    "Earth cannot hold the bridge and cross it. Let it down, and be the one at the bottom of the pit."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "##############################.........#",
+    "#.############################.........#",
+    "#.############################.........#",
+    "#.############################.........#",
+    "#..........#...........................#",
+    "#..........#...................#########",
+    "#..........#...................#########",
+    "#..........#...................#########",
+    "#..#####=###.....#######################",
+    "#..###...........#######################",
+    "#..###..#........#######################",
+    "#..#....#........#######################",
+    "#..#...###.......#######################",
+    "#.....#####......#######################",
+    "#.....#####......#######################",
+    "#MMMMM######.....#######################",
+    "#MMMMM##################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      3,
+      10
+    ],
+    "fire": [
+      4,
+      10
+    ],
+    "water": [
+      5,
+      10
+    ]
+  },
+  "entities": [
+    {
+      "type": "pulley",
+      "id": "rope",
+      "x": 1,
+      "y": 11,
+      "w": 2,
+      "to": [
+        12,
+        18,
+        5
+      ],
+      "range": 7,
+      "weights": [
+        0,
+        0.5
+      ],
+      "speed": 0.8
+    },
+    {
+      "type": "boulder",
+      "id": "stone",
+      "x": 1,
+      "y": 5
+    },
+    {
+      "type": "door",
+      "id": "hatch",
+      "x": 1,
+      "y": 6,
+      "w": 1,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "type": "plate",
+      "id": "shelf_plate",
+      "x": 35,
+      "y": 7,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "pit_plate",
+      "x": 14,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 4,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 16,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 12,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 24,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 25,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 26,
+      "y": 9
+    }
+  ]
+}
