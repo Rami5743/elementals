@@ -39,16 +39,21 @@ const gateOpen = (c) => c.ent('gate').s.open > 60;
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  yield* go(c, 4.5);                         // onto the anvil: one of the wind's keys
+  yield* until(c, () => gateOpen(c), 0, 600, 'the gate to open');
+  yield* go(c, 24.5);                        // out of the bay
+  c.flag('earth-out');
+  yield* waitFlag(c, 'fire-off-mat');
+  yield* wait(c, 30);
+  yield* go(c, 2.5);                         // all the way back, through the door from the bare side, onto the anvil
   c.flag('anvil');
   yield* waitFlag(c, 'torch');               // the torch takes over from the anvil
   yield* waitFlag(c, 'air-ready');
-  yield* go(c, 9.5);                         // past her gem, to where Air waits
+  yield* go(c, 5.4);                         // to where Air waits
   yield* mount(c, 'air');
   c.flag('mounted');
   yield* waitFlag(c, 'parked');
   yield* until(c, () => onFloor(c), IN_LEFT, 60, 'earth to step off Air');
-  yield* go(c, 23.5);
+  yield* go(c, 24.6);
   c.flag('earth-off');
   yield* waitFlag(c, 'on-mat');
   yield* until(c, () => gateOpen(c), 0, 300, 'the gate to open');
@@ -60,12 +65,12 @@ const earth = function* (c) {
 const fire = function* (c) {
   yield* go(c, 14.5);                        // onto the mat: the door shuts, the gate opens
   yield* waitFlag(c, 'out');                 // Water and Air are out of the bay
-  yield* go(c, 10.5);                        // off the mat: the gate shuts, the door opens
+  yield* go(c, 11.5);                        // off the mat: the gate shuts, the door opens
   c.flag('fire-off-mat');
   yield* waitFlag(c, 'bell');
   yield* waitFlag(c, 'anvil');
-  yield* flyTo(c, 22, 1);                    // into the wind on the mat, out through the open door
-  yield* go(c, 26.2);                        // lights the torch on the way past, takes his gem
+  yield* flyTo(c, 24, 1);                    // into the wind on the mat, out through the open door
+  yield* go(c, 27.2);                        // lights the torch on the way past, takes his gem
   if (c.ent('torch').s.on !== 1) throw new Error('the torch is not lit');
   c.flag('torch');
   yield* waitFlag(c, 'on-mat');
@@ -76,31 +81,35 @@ const fire = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* until(c, () => gateOpen(c), 0, 600, 'the gate to open');
-  yield* go(c, 24);                          // out of the bay, past her gem
+  yield* go(c, 23.0);                        // out of the bay, past her gem
   c.flag('water-out');
   yield* waitFlag(c, 'fire-off-mat');
   yield* go(c, 1.5);                         // through the door from the bare side, over to the bell
+  for (let t = 0; t < 2 || !grounded(c); t++) yield t < 14 ? IN_JUMP : 0;   // straight up for her gem
   c.flag('bell');
   yield* waitFlag(c, 'earth-off');
   yield* go(c, 14.5);                        // off the bell (the wind dies) and onto the mat
   c.flag('on-mat');
   yield* until(c, () => allIn(c), 0, 1200, 'the others to get home');
-  yield* home(c, 11.5);
+  yield* home(c, 5.5);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* until(c, () => gateOpen(c), 0, 600, 'the gate to open');
-  yield* go(c, 25.2);
+  yield* go(c, 26);
   yield* waitFlag(c, 'water-out');
+  yield* waitFlag(c, 'earth-out');
   c.flag('out');
   yield* waitFlag(c, 'torch');
-  yield* go(c, 11);                          // from the bare side the door lets Air through; the wind carries her over the mat
+  yield* go(c, 4.5);                         // from the bare side the door lets Air through; the wind carries her over the mat
+  for (let t = 0; t < 70; t++) yield t < 20 ? IN_JUMP : 0;   // straight up for her gem
+  yield* go(c, 7);
   c.flag('air-ready');
   yield* waitFlag(c, 'mounted');
   yield* wait(c, 10);
-  yield* flyTo(c, 22, 1);                    // with Earth on her head: in at the mat, out past the door
-  yield* go(c, 25.2);
+  yield* flyTo(c, 24, 1);                    // with Earth on her head: in at the mat, out past the door
+  yield* go(c, 26.2);
   c.flag('parked');
   yield* waitFlag(c, 'on-mat');
   yield* until(c, () => gateOpen(c), 0, 300, 'the gate to open');
