@@ -1,87 +1,253 @@
 {
   "id": "meltwater_stair",
   "name": "Meltwater Stair",
-  "order": 1000,
-  "description": "Each of you opens the other one's way home.",
+  "order": 275,
+  "description": "The ice in the shaft sinks under Fire, and only where he stands on it.",
   "supports": [
     [
       "fire",
-      "water"
+      "water",
+      "earth"
     ]
   ],
-  "parTicks": 1800,
+  "parTicks": 6000,
+  "hints": [
+    "Earth: push the stone into the hole at the top of the shaft. It holds the gate home open.",
+    "Fire: walk into the ice from the side. Only the block you touch melts; what is above stays up.",
+    "Fire: stand on the ice and it sinks under you, a block at a time.",
+    "Fire: the button opens the gate for a few seconds. The lever behind it opens the chute.",
+    "Water: stand on the pad so the others can cross the frozen pool."
+  ],
   "tiles": [
     "########################################",
+    "#....................#.................#",
+    "#....................#.................#",
+    "#....................#.................#",
+    "#....................#.................#",
+    "#....................#.................#",
+    "#################=##.################.##",
+    "#################.##.################.##",
+    "#################.##.################.##",
+    "#################.##.################.##",
+    "#################.##.################.##",
+    "#################.##..................##",
+    "#################.##..................##",
+    "#################.##.###################",
+    "#################.##.###################",
     "#......................................#",
     "#......................................#",
     "#......................................#",
     "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "######............................######",
-    "#......................................#",
-    "#......................................#",
-    "##########################LL############",
+    "########WWWWWW##########################",
+    "########################################",
     "########################################"
   ],
   "spawns": {
-    "fire": [
-      9,
-      19
-    ],
     "water": [
-      11,
-      19
+      4,
+      5
+    ],
+    "earth": [
+      10,
+      5
+    ],
+    "fire": [
+      27,
+      5
     ]
   },
   "entities": [
     {
-      "id": "ice",
+      "id": "ice7",
       "type": "ice",
-      "x": 5,
-      "y": 18,
-      "h": 2
+      "x": 20,
+      "y": 7
     },
     {
-      "id": "flames",
-      "type": "firewall",
-      "x": 34,
-      "y": 18,
-      "h": 2
+      "id": "ice8",
+      "type": "ice",
+      "x": 20,
+      "y": 8
     },
     {
-      "type": "exit",
-      "element": "water",
-      "x": 2,
-      "y": 18
+      "id": "ice9",
+      "type": "ice",
+      "x": 20,
+      "y": 9
     },
     {
-      "type": "exit",
-      "element": "fire",
-      "x": 37,
-      "y": 18
+      "id": "ice10",
+      "type": "ice",
+      "x": 20,
+      "y": 10
     },
     {
-      "type": "gem",
-      "element": "neutral",
+      "id": "ice11",
+      "type": "ice",
+      "x": 20,
+      "y": 11
+    },
+    {
+      "id": "ice12",
+      "type": "ice",
+      "x": 20,
+      "y": 12
+    },
+    {
+      "id": "ice13",
+      "type": "ice",
+      "x": 20,
+      "y": 13
+    },
+    {
+      "id": "ice14",
+      "type": "ice",
+      "x": 20,
+      "y": 14
+    },
+    {
+      "id": "ice15",
+      "type": "ice",
+      "x": 20,
+      "y": 15
+    },
+    {
+      "id": "ice16",
+      "type": "ice",
+      "x": 20,
+      "y": 16
+    },
+    {
+      "id": "ice17",
+      "type": "ice",
+      "x": 20,
+      "y": 17
+    },
+    {
+      "id": "ice18",
+      "type": "ice",
       "x": 20,
       "y": 18
     },
     {
+      "id": "stone",
+      "type": "boulder",
+      "x": 13,
+      "y": 5
+    },
+    {
+      "id": "cork",
+      "type": "plate",
+      "x": 20,
+      "y": 6,
+      "weight": "heavy",
+      "targets": [
+        "homegate"
+      ]
+    },
+    {
+      "id": "homegate",
+      "type": "door",
+      "x": 7,
+      "y": 15,
+      "h": 4
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 17,
+      "y": 9,
+      "h": 1
+    },
+    {
+      "id": "clock",
+      "type": "button",
+      "x": 23,
+      "y": 18,
+      "mode": "timed",
+      "duration": 150,
+      "targets": [
+        "rungate"
+      ]
+    },
+    {
+      "id": "rungate",
+      "type": "door",
+      "x": 31,
+      "y": 15,
+      "h": 4
+    },
+    {
+      "id": "hatchlever",
+      "type": "lever",
+      "x": 37,
+      "y": 18,
+      "targets": [
+        "hatch",
+        "rungate"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 16,
+      "y": 18,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 8,
+      "y": 19,
+      "w": 6,
+      "duration": 240
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 37,
+      "y": 8
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 17,
+      "y": 12
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 10,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 2,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 4,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 6,
+      "y": 17
+    },
+    {
       "type": "sign",
-      "x": 14,
-      "y": 12,
-      "text": "Fire melts ice. Water puts out flames."
+      "x": 23,
+      "y": 2,
+      "text": "Ice only melts where Fire touches it."
     }
   ]
 }
