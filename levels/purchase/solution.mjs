@@ -1,5 +1,5 @@
 // Solution scripts for Purchase: one generator per player, yielding input bits once a tick.
-import { IN_RIGHT, TILE, go, interact, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_RIGHT, TILE, go, interact, jump, until, wait, waitFlag } from '../../kit.mjs';
 
 const A_BOTTOM = 12 * TILE;       // the counterweight platform's full drop
 const CAGE_REST = 15 * TILE;      // the cage at the foot of its sealed shaft
@@ -11,8 +11,8 @@ const bridgeDone = (c, id) => c.ent(id).s.open === 0;  // an inverted door: shut
 function* liftUp(c) {
   yield* go(c, 9.6, { noHop: true });
   // the lift only runs while the crate is home at the foot of its shaft
-  yield* until(c, () => c.ent('lift').s.y === 16 * TILE, 0, 1200, 'the lift to come down');
-  yield* go(c, 8);
+  yield* until(c, () => c.ent('lift').s.y === 15 * TILE, 0, 1200, 'the lift to come down');
+  yield* jump(c, -1, { hold: 12, steerUntil: 8 }); // a one-tile step up onto it
   yield* until(c, () => c.ent('lift').s.y === 4 * TILE, 0, 900, 'the lift to reach the loft');
   yield* go(c, 10);
 }

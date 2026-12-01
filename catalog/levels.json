@@ -7458,6 +7458,43 @@
   ]
  },
  {
+  "id": "purchase",
+  "name": "Purchase",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-snatch-block-picks-the-stop-but-only-for-the-next-ride",
+  "ideas": [
+   "gear-is-read-only-while-the-rope-runs",
+   "bridge-outlasts-a-passing-load",
+   "machine-strands-operator",
+   "twist-backwards"
+  ],
+  "order": 174,
+  "line": "a lever-wired snatch block that decides *where the cage stops* rather than which way the rope turns, read by the rope only while it is running, so the lever is always a setting for the next ride (`gear-is-read-only-while-the-rope-runs`, coined here). Also coined: long inverted bridges that only a crate that *stops* at their plate can finish (`bridge-outlasts-a-passing-load`).",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "ent:pulley",
+   "opt:elevator:loop",
+   "opt:invert:door",
+   "opt:latch",
+   "opt:seesaw-range",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "quartet",
   "name": "Quartet",
   "source": "mine",
