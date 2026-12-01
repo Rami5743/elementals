@@ -435,3 +435,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'every-lever-flips-two-doors': { kind: 'spine', note: "A doorway built as a two-way stair switch (an ordinary door beside an inverted door that needs both inputs, both wired to the same two levers) is open exactly while one of its two levers is thrown, so either lever flips it from wherever that lever stands. Give every lever two such doorways and levers and doors close into one ring, and the ring keeps a parity: every pull flips two doors, so the number of open doors is always even, and an odd ring can never be open all at once. No lever opens a door by itself; the door ahead is always paid for by flipping another somewhere else, so the party cannot cross together: somebody has to shut a door behind the others, or on themselves, so that a partner's lever, pulled again from far away, opens two at once." },
 });
+
+// Coined while building Doormat (2026-12-01).
+Object.assign(IDEAS, {
+  'door-shut-by-its-own-doormat': { kind: 'spine', note: "A door wired inverted to a plate that paves its approach on one side only: anybody standing on the mat shuts it, so from the mat side nobody ever reaches it on foot, while from the bare side anybody walks straight through and shuts it behind them by stepping onto the mat. It is a one-way door built out of a lock, crossed the wrong way only in the air (a wind over the mat, a glide), and the same mat wired to a second, distant gate makes standing at the shut door the key to somewhere else: whoever holds that gate open is stuck on the mat side of the door they are shutting, so the keeper has to be the one who lives there." },
+});

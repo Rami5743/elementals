@@ -117,13 +117,90 @@ const air = function* (c) {
   yield* home(c, 32.5);
 };
 
+// ---------------------------------------------------------------------------------------------
+// Shortcuts that must fail. They share the opening: Fire opens the gate from the mat, the other
+// three come out of the bay, Fire steps off the mat.
+
+function* fireOpens(c) {
+  yield* go(c, 14.5);
+  yield* waitFlag(c, 'out');
+  yield* go(c, 11.5);
+  c.flag('fire-off-mat');
+}
+const comesOut = (x, flag) => function* (c) {
+  yield* until(c, () => gateOpen(c), 0, 600, 'the gate to open');
+  yield* go(c, x);
+  c.flag(flag);
+};
+function* airComesOut(c) {
+  yield* comesOut(26, 'air-out')(c);
+  yield* waitFlag(c, 'water-out');
+  yield* waitFlag(c, 'earth-out');
+  c.flag('out');
+}
+/** Air, with somebody on her head, takes a running jump over the mat and glides for it. */
+function* airGlidesOver(c) {
+  yield* airComesOut(c);
+  yield* waitFlag(c, 'fire-off-mat');
+  yield* go(c, 7);
+  c.flag('air-ready');
+  yield* waitFlag(c, 'mounted');
+  yield* wait(c, 10);
+  yield* go(c, 3);
+  for (let t = 0; !(t > 5 && grounded(c)); t++) {
+    if (t > 600) throw new Error('air never landed');
+    yield IN_RIGHT | (c.tx > 11 && t < 400 ? IN_JUMP : 0);
+  }
+  yield* home(c, 32.5);
+}
+function* ridesAir(c, homeX) {
+  yield* waitFlag(c, 'air-ready');
+  yield* go(c, 5.4);
+  yield* mount(c, 'air');
+  c.flag('mounted');
+  yield* until(c, () => c.player('air').grounded === 1 && c.player('air').x > 21 * TILE, 0, 900, 'Air to land past the door');
+  yield* home(c, homeX);
+}
+
+/** Earth needs no wind: she walks back over the mat. */
+const earthWalksOver = function* (c) {
+  yield* comesOut(24.5, 'earth-out')(c);
+  yield* waitFlag(c, 'fire-off-mat');
+  yield* go(c, 2.5);
+  yield* home(c, 30.5);
+};
+/** Earth rides Air's glide with the wind off. */
+const earthRidesAir = function* (c) {
+  yield* comesOut(24.5, 'earth-out')(c);
+  yield* waitFlag(c, 'fire-off-mat');
+  yield* ridesAir(c, 30.5);
+};
+/** Fire rides Air's glide instead of waiting for the anvil and the bell. */
+const fireRidesAir = function* (c) {
+  yield* fireOpens(c);
+  yield* ridesAir(c, 34.5);
+};
+const waterOut = comesOut(23, 'water-out');
+const waterToBell = function* (c) {
+  yield* waterOut(c);
+  yield* waitFlag(c, 'fire-off-mat');
+  yield* go(c, 1.5);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth walks back over the mat to the door', maxTicks: 3000,
+          scripts: { fire: fireOpens, water: waterToBell, earth: earthWalksOver, air: airComesOut } },
+        { name: 'Air glides Earth over the mat with the wind off', maxTicks: 3000,
+          scripts: { fire: fireOpens, water: waterOut, earth: earthRidesAir, air: airGlidesOver } },
+        { name: 'Air glides Fire over the mat, so nobody needs the anvil', maxTicks: 3000,
+          scripts: { fire: fireRidesAir, water: waterToBell, earth: comesOut(24.5, 'earth-out'), air: airGlidesOver } },
+      ],
     },
   ],
   roles: {
