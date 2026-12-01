@@ -1,0 +1,261 @@
+{
+  "id": "meltwater_stair",
+  "name": "Meltwater Stair",
+  "order": 275,
+  "description": "The ice in the shaft sinks under Fire, and melts only where he touches it.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 4800,
+  "hints": [
+    "Earth: push the stone into the hole at the top of the shaft. It holds the wall door and the gate home open.",
+    "Fire: walk into the ice from the side. Only the block you touch melts; what is above stays up, stone and all.",
+    "Fire: stand on the ice below the cut and it sinks under you, a block at a time. The others can follow you down.",
+    "The button at the far end opens the gate by the shaft for five seconds: Fire and Earth have to be through by then.",
+    "Water: the pad is on the wrong side of the gate. Hold it while the others cross, then beat the clock yourself."
+  ],
+  "tiles": [
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "####################.################.##",
+    "####################.################.##",
+    "####################..................##",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#######WWWWWW###########################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      4,
+      5
+    ],
+    "earth": [
+      10,
+      5
+    ],
+    "fire": [
+      28,
+      5
+    ]
+  },
+  "entities": [
+    {
+      "id": "ice7",
+      "type": "ice",
+      "x": 20,
+      "y": 7
+    },
+    {
+      "id": "ice8",
+      "type": "ice",
+      "x": 20,
+      "y": 8
+    },
+    {
+      "id": "ice9",
+      "type": "ice",
+      "x": 20,
+      "y": 9
+    },
+    {
+      "id": "ice10",
+      "type": "ice",
+      "x": 20,
+      "y": 10
+    },
+    {
+      "id": "ice11",
+      "type": "ice",
+      "x": 20,
+      "y": 11
+    },
+    {
+      "id": "ice12",
+      "type": "ice",
+      "x": 20,
+      "y": 12
+    },
+    {
+      "id": "ice13",
+      "type": "ice",
+      "x": 20,
+      "y": 13
+    },
+    {
+      "id": "ice14",
+      "type": "ice",
+      "x": 20,
+      "y": 14
+    },
+    {
+      "id": "ice15",
+      "type": "ice",
+      "x": 20,
+      "y": 15
+    },
+    {
+      "id": "ice16",
+      "type": "ice",
+      "x": 20,
+      "y": 16
+    },
+    {
+      "id": "ice17",
+      "type": "ice",
+      "x": 20,
+      "y": 17
+    },
+    {
+      "id": "ice18",
+      "type": "ice",
+      "x": 20,
+      "y": 18
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 12,
+      "y": 5
+    },
+    {
+      "id": "cork",
+      "type": "plate",
+      "x": 20,
+      "y": 6,
+      "weight": "heavy",
+      "targets": [
+        "walldoor",
+        "homegate"
+      ]
+    },
+    {
+      "id": "walldoor",
+      "type": "door",
+      "x": 26,
+      "y": 1,
+      "h": 5
+    },
+    {
+      "id": "homegate",
+      "type": "door",
+      "x": 6,
+      "y": 15,
+      "h": 4
+    },
+    {
+      "id": "clock",
+      "type": "button",
+      "x": 37,
+      "y": 18,
+      "mode": "timed",
+      "duration": 300,
+      "targets": [
+        "rungate"
+      ]
+    },
+    {
+      "id": "rungate",
+      "type": "door",
+      "x": 17,
+      "y": 15,
+      "h": 4
+    },
+    {
+      "id": "backclock",
+      "type": "button",
+      "x": 16,
+      "y": 18,
+      "mode": "timed",
+      "duration": 300,
+      "targets": [
+        "rungate"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 23,
+      "y": 18,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 7,
+      "y": 19,
+      "w": 6,
+      "duration": 240
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 37,
+      "y": 7
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 28,
+      "y": 8
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 9,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 1,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 3,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 5,
+      "y": 17
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 2,
+      "text": "Ice melts only where"
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 3,
+      "text": "Fire touches it."
+    }
+  ]
+}

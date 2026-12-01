@@ -6821,6 +6821,43 @@
   ]
  },
  {
+  "id": "meltwater_stair",
+  "name": "Meltwater Stair",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "motor",
+  "core": "cut-the-ice-at-the-waist-so-the-stone-on-top-stays-up",
+  "ideas": [
+   "ice-sinks-only-under-fire",
+   "object-as-permanent-switch",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 275,
+  "line": "a shaft packed with ice is a lift that only goes down and only Fire drives: each block under his feet melts after a third of a second and he drops onto the next, while a block he walks into from the side melts alone and everything above it stays hanging (`ice-sinks-only-under-fire`, coined here).",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:plate",
+   "ent:pool",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "tile:water"
+  ]
+ },
+ {
   "id": "memory_loom",
   "name": "Memory Loom",
   "source": "mine",
