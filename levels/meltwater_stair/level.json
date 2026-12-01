@@ -10,35 +10,35 @@
       "earth"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 4800,
   "hints": [
-    "Earth: push the stone into the hole at the top of the shaft. It holds the gate home open.",
-    "Fire: walk into the ice from the side. Only the block you touch melts; what is above stays up.",
-    "Fire: stand on the ice and it sinks under you, a block at a time.",
-    "Fire: the button opens the gate for a few seconds. The lever behind it opens the chute.",
-    "Water: stand on the pad so the others can cross the frozen pool."
+    "Earth: push the stone into the hole at the top of the shaft. It holds the wall door and the gate home open.",
+    "Fire: walk into the ice from the side. Only the block you touch melts; what is above stays up, stone and all.",
+    "Fire: stand on the ice below the cut and it sinks under you, a block at a time. The others can follow you down.",
+    "The button at the far end opens the gate by the shaft for five seconds: all three of you have to be through by then.",
+    "Water: the pad is on the wrong side of the gate. Hold it while the others cross, then beat the clock yourself."
   ],
   "tiles": [
     "########################################",
-    "#....................#.................#",
-    "#....................#.................#",
-    "#....................#.................#",
-    "#....................#.................#",
-    "#....................#.................#",
-    "#################=##.################.##",
-    "#################.##.################.##",
-    "#################.##.################.##",
-    "#################.##.################.##",
-    "#################.##.################.##",
-    "#################.##..................##",
-    "#################.##..................##",
-    "#################.##.###################",
-    "#################.##.###################",
     "#......................................#",
     "#......................................#",
     "#......................................#",
     "#......................................#",
-    "########WWWWWW##########################",
+    "#......................................#",
+    "####################.################.##",
+    "####################.################.##",
+    "####################..................##",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "####################.###################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#######WWWWWW###########################",
     "########################################",
     "########################################"
   ],
@@ -52,7 +52,7 @@
       5
     ],
     "fire": [
-      27,
+      28,
       5
     ]
   },
@@ -132,7 +132,7 @@
     {
       "id": "stone",
       "type": "boulder",
-      "x": 13,
+      "x": 12,
       "y": 5
     },
     {
@@ -142,30 +142,31 @@
       "y": 6,
       "weight": "heavy",
       "targets": [
+        "walldoor",
         "homegate"
       ]
     },
     {
+      "id": "walldoor",
+      "type": "door",
+      "x": 26,
+      "y": 1,
+      "h": 5
+    },
+    {
       "id": "homegate",
       "type": "door",
-      "x": 7,
+      "x": 6,
       "y": 15,
       "h": 4
     },
     {
-      "id": "hatch",
-      "type": "door",
-      "x": 17,
-      "y": 9,
-      "h": 1
-    },
-    {
       "id": "clock",
       "type": "button",
-      "x": 23,
+      "x": 37,
       "y": 18,
       "mode": "timed",
-      "duration": 150,
+      "duration": 300,
       "targets": [
         "rungate"
       ]
@@ -173,24 +174,14 @@
     {
       "id": "rungate",
       "type": "door",
-      "x": 31,
+      "x": 17,
       "y": 15,
       "h": 4
     },
     {
-      "id": "hatchlever",
-      "type": "lever",
-      "x": 37,
-      "y": 18,
-      "targets": [
-        "hatch",
-        "rungate"
-      ]
-    },
-    {
       "id": "pad",
       "type": "freezepad",
-      "x": 16,
+      "x": 23,
       "y": 18,
       "targets": [
         "lake"
@@ -199,7 +190,7 @@
     {
       "id": "lake",
       "type": "pool",
-      "x": 8,
+      "x": 7,
       "y": 19,
       "w": 6,
       "duration": 240
@@ -209,45 +200,51 @@
       "type": "gem",
       "element": "fire",
       "x": 37,
-      "y": 8
+      "y": 7
     },
     {
       "id": "gem_earth",
       "type": "gem",
       "element": "earth",
-      "x": 17,
-      "y": 12
+      "x": 28,
+      "y": 8
     },
     {
       "id": "gem_water",
       "type": "gem",
       "element": "water",
-      "x": 10,
+      "x": 9,
       "y": 18
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 2,
+      "x": 1,
       "y": 17
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 4,
+      "x": 3,
       "y": 17
     },
     {
       "type": "exit",
       "element": "water",
-      "x": 6,
+      "x": 5,
       "y": 17
     },
     {
       "type": "sign",
-      "x": 23,
+      "x": 28,
       "y": 2,
-      "text": "Ice only melts where Fire touches it."
+      "text": "Ice melts only where"
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 3,
+      "text": "Fire touches it."
     }
   ]
 }
