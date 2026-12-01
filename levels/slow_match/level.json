@@ -1,16 +1,21 @@
 {
-  "id": "lamplighter",
-  "name": "Lamplighter",
+  "id": "slow_match",
+  "name": "Slow Match",
   "order": 173,
-  "description": "The ice goes out like a fuse: run ahead of it.",
+  "description": "One freeze pad, two lakes, and the ice goes out behind you like a fuse.",
   "supports": [
     [
       "fire",
       "water"
     ]
   ],
-  "parTicks": 4000,
-  "hints": [],
+  "parTicks": 5400,
+  "hints": [
+    "Water can walk both lakes as they are. That is her way round to the shaft.",
+    "The freeze pad hangs in the shaft: only falling past it freezes the lakes.",
+    "The ice goes out from one end of each lake. Cross in the direction it burns, and do not stop.",
+    "The lever that opens the hatch also shuts your tunnel. Throw it back after the splash, then run."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -37,7 +42,7 @@
   ],
   "spawns": {
     "fire": [
-      3,
+      4,
       18
     ],
     "water": [
@@ -195,7 +200,7 @@
     {
       "id": "lever_low",
       "type": "lever",
-      "x": 2,
+      "x": 3,
       "y": 18,
       "targets": [
         "hatch",
@@ -210,6 +215,24 @@
       "targets": [
         "hatch",
         "mouth_high"
+      ]
+    },
+    {
+      "id": "porch",
+      "type": "door",
+      "x": 2,
+      "y": 16,
+      "w": 1,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "id": "lamp",
+      "type": "torch",
+      "x": 19,
+      "y": 8,
+      "targets": [
+        "porch"
       ]
     },
     {
@@ -265,14 +288,14 @@
       "id": "exit_water",
       "type": "exit",
       "element": "water",
-      "x": 4,
-      "y": 7
+      "x": 1,
+      "y": 17
     },
     {
       "id": "exit_fire",
       "type": "exit",
       "element": "fire",
-      "x": 8,
+      "x": 4,
       "y": 7
     }
   ]
