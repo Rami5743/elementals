@@ -3984,6 +3984,55 @@ Entities:
   X  exit_fire    exit       at (4,7)  fire
 ```
 
+## Purchase (`purchase`) — 2p, core `the-snatch-block-picks-the-stop-but-only-for-the-next-ride`
+
+```
+Purchase (purchase) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##............##########################
+ 2  ##............#pp#######################
+ 3  ##........@...#..#######################
+ 4  ########.###uu#..#######################
+ 5  ########.###..#..#######################
+ 6  ########.###..#..#######################
+ 7  ########.###..#..#######################
+ 8  ########.###..#pp#######################
+ 9  ########.###..#..#######################
+10  ########.###..#..#######################
+11  ########.###..#..#######################
+12  ########.###..#..#.....................#
+13  ##...D........#..#....................X#
+14  ##.X.D........#pp#.*p........l@.......X#
+15  ##.X*D..E.....#uu####DDDDDDDD##DDDDDDD##
+16  ############==#######........##.......##
+17  #####################.......####......##
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (10,3)  fire (30,14)
+Entities:
+  u  rope         pulley     at (12,4)  2x1  <- gear  speed 3  range 12  ratio 2  second platform at (15,15)  platforms weigh 0 and 0.5
+  x  crate        box        at (15,14)
+  p  home_key     plate      at (15,14)  2x1  -> lift
+  p  mid_key      plate      at (15,8)  2x1  -> bridge_mid
+  p  top_key      plate      at (15,2)  2x1  -> bridge_top
+  l  gear         lever      at (29,14)  -> rope  on
+  p  island_key   plate      at (20,14)  -> cellar_door
+  D  bridge_top   door       at (21,15)  8x1  <- top_key  invert
+  D  bridge_mid   door       at (31,15)  7x1  <- mid_key  invert
+  D  cellar_door  door       at (5,13)  1x3  <- island_key  latch
+  E  lift         elevator   at (8,15)  <- home_key  mode loop  pause 60  path (8,15)-(8,4)
+  *  gem_11       gem        at (19,14)  fire
+  *  gem_12       gem        at (4,15)  earth
+  X  exit_13      exit       at (3,14)  earth
+  X  exit_14      exit       at (38,13)  fire
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
