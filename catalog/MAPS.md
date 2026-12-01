@@ -3921,6 +3921,69 @@ Entities:
   *  gem_earth    gem        at (8,11)  earth
 ```
 
+## Slow Match (`slow_match`) — 2p, core `the-ice-goes-out-like-a-fuse-so-each-lake-is-one-way`
+
+```
+Slow Match (slow_match) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  #..................###############.....#
+ 6  #..................###############.....#
+ 7  #...X..............###############...!.#
+ 8  #...X..............t.............D...!l#
+ 9  ###########D####===#WWWWWWWWWWWW##===###
+10  ###########f####...##############......#
+11  ###########.####===#########......===..#
+12  ###########.####...#########...........#
+13  ###########.....===#########......===..#
+14  ###########...*....#########.......*...#
+15  ############################......===..#
+16  #.D.....####################...........#
+17  #XD..!..####################......===..#
+18  #XDl@!@.D..............................#
+19  #########WWWWWWWWWWWWWWWWWW#############
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (4,18)  water (6,18)
+Entities:
+  W  ice0         pool       at (9,19)  2x1  <- pad  duration 200
+  W  ice1         pool       at (11,19)  2x1  <- pad  duration 230
+  W  ice2         pool       at (13,19)  2x1  <- pad  duration 260
+  W  ice3         pool       at (15,19)  2x1  <- pad  duration 290
+  W  ice4         pool       at (17,19)  2x1  <- pad  duration 320
+  W  ice5         pool       at (19,19)  2x1  <- pad  duration 350
+  W  ice6         pool       at (21,19)  2x1  <- pad  duration 380
+  W  ice7         pool       at (23,19)  2x1  <- pad  duration 410
+  W  ice8         pool       at (25,19)  2x1  <- pad  duration 440
+  W  rime0        pool       at (30,9)  2x1  <- pad  duration 200
+  W  rime1        pool       at (28,9)  2x1  <- pad  duration 230
+  W  rime2        pool       at (26,9)  2x1  <- pad  duration 260
+  W  rime3        pool       at (24,9)  2x1  <- pad  duration 290
+  W  rime4        pool       at (22,9)  2x1  <- pad  duration 320
+  W  rime5        pool       at (20,9)  2x1  <- pad  duration 350
+  D  hatch        door       at (11,9)  <- lever_low, lever_high
+  D  mouth_low    door       at (8,18)  <- lever_low  invert
+  D  mouth_high   door       at (33,8)  <- lever_high  invert
+  l  lever_low    lever      at (3,18)  -> hatch, mouth_low
+  l  lever_high   lever      at (38,8)  -> hatch, mouth_high
+  D  porch        door       at (2,16)  1x3  <- lamp  latch
+  t  lamp         torch      at (19,8)  -> porch
+  f  pad          freezepad  at (11,10)  -> ice0, ice1, ice2, ice3, ice4, ice5, ice6, ice7, ice8, rime0, rime1, rime2, rime3, rime4, rime5
+  *  gem_water    gem        at (14,14)  water
+  *  gem_fire     gem        at (35,14)  fire
+  !  cp_low       checkpoint at (5,17)
+  !  cp_high      checkpoint at (37,7)
+  X  exit_water   exit       at (1,17)  water
+  X  exit_fire    exit       at (4,7)  fire
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

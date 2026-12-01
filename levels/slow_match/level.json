@@ -1,0 +1,302 @@
+{
+  "id": "slow_match",
+  "name": "Slow Match",
+  "order": 173,
+  "description": "One freeze pad, two lakes, and the ice goes out behind you like a fuse.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Water can walk both lakes as they are. That is her way round to the shaft.",
+    "The freeze pad hangs in the shaft: only falling past it freezes the lakes.",
+    "The ice goes out from one end of each lake. Cross in the direction it burns, and do not stop.",
+    "The lever that opens the hatch also shuts your tunnel. Throw it back after the splash, then run."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#..................###############.....#",
+    "#..................###############.....#",
+    "#..................###############.....#",
+    "#......................................#",
+    "###########.####===#WWWWWWWWWWWW##===###",
+    "###########.####...##############......#",
+    "###########.####===#########......===..#",
+    "###########.####...#########...........#",
+    "###########.....===#########......===..#",
+    "###########........#########...........#",
+    "############################......===..#",
+    "#.......####################...........#",
+    "#.......####################......===..#",
+    "#......................................#",
+    "#########WWWWWWWWWWWWWWWWWW#############",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      4,
+      18
+    ],
+    "water": [
+      6,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "ice0",
+      "type": "pool",
+      "x": 9,
+      "y": 19,
+      "w": 2,
+      "duration": 200
+    },
+    {
+      "id": "ice1",
+      "type": "pool",
+      "x": 11,
+      "y": 19,
+      "w": 2,
+      "duration": 230
+    },
+    {
+      "id": "ice2",
+      "type": "pool",
+      "x": 13,
+      "y": 19,
+      "w": 2,
+      "duration": 260
+    },
+    {
+      "id": "ice3",
+      "type": "pool",
+      "x": 15,
+      "y": 19,
+      "w": 2,
+      "duration": 290
+    },
+    {
+      "id": "ice4",
+      "type": "pool",
+      "x": 17,
+      "y": 19,
+      "w": 2,
+      "duration": 320
+    },
+    {
+      "id": "ice5",
+      "type": "pool",
+      "x": 19,
+      "y": 19,
+      "w": 2,
+      "duration": 350
+    },
+    {
+      "id": "ice6",
+      "type": "pool",
+      "x": 21,
+      "y": 19,
+      "w": 2,
+      "duration": 380
+    },
+    {
+      "id": "ice7",
+      "type": "pool",
+      "x": 23,
+      "y": 19,
+      "w": 2,
+      "duration": 410
+    },
+    {
+      "id": "ice8",
+      "type": "pool",
+      "x": 25,
+      "y": 19,
+      "w": 2,
+      "duration": 440
+    },
+    {
+      "id": "rime0",
+      "type": "pool",
+      "x": 30,
+      "y": 9,
+      "w": 2,
+      "duration": 200
+    },
+    {
+      "id": "rime1",
+      "type": "pool",
+      "x": 28,
+      "y": 9,
+      "w": 2,
+      "duration": 230
+    },
+    {
+      "id": "rime2",
+      "type": "pool",
+      "x": 26,
+      "y": 9,
+      "w": 2,
+      "duration": 260
+    },
+    {
+      "id": "rime3",
+      "type": "pool",
+      "x": 24,
+      "y": 9,
+      "w": 2,
+      "duration": 290
+    },
+    {
+      "id": "rime4",
+      "type": "pool",
+      "x": 22,
+      "y": 9,
+      "w": 2,
+      "duration": 320
+    },
+    {
+      "id": "rime5",
+      "type": "pool",
+      "x": 20,
+      "y": 9,
+      "w": 2,
+      "duration": 350
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 11,
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mouth_low",
+      "type": "door",
+      "x": 8,
+      "y": 18,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "mouth_high",
+      "type": "door",
+      "x": 33,
+      "y": 8,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "lever_low",
+      "type": "lever",
+      "x": 3,
+      "y": 18,
+      "targets": [
+        "hatch",
+        "mouth_low"
+      ]
+    },
+    {
+      "id": "lever_high",
+      "type": "lever",
+      "x": 38,
+      "y": 8,
+      "targets": [
+        "hatch",
+        "mouth_high"
+      ]
+    },
+    {
+      "id": "porch",
+      "type": "door",
+      "x": 2,
+      "y": 16,
+      "w": 1,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "id": "lamp",
+      "type": "torch",
+      "x": 19,
+      "y": 8,
+      "targets": [
+        "porch"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 11,
+      "y": 10,
+      "targets": [
+        "ice0",
+        "ice1",
+        "ice2",
+        "ice3",
+        "ice4",
+        "ice5",
+        "ice6",
+        "ice7",
+        "ice8",
+        "rime0",
+        "rime1",
+        "rime2",
+        "rime3",
+        "rime4",
+        "rime5"
+      ]
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 14,
+      "y": 14
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 35,
+      "y": 14
+    },
+    {
+      "id": "cp_low",
+      "type": "checkpoint",
+      "x": 5,
+      "y": 17
+    },
+    {
+      "id": "cp_high",
+      "type": "checkpoint",
+      "x": 37,
+      "y": 7
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 1,
+      "y": 17
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 4,
+      "y": 7
+    }
+  ]
+}
