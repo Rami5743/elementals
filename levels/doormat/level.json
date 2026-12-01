@@ -2,7 +2,7 @@
   "id": "doormat",
   "name": "Doormat",
   "order": 369,
-  "description": "A door that shuts whenever somebody walks up to it. From the other side, it lets you out.",
+  "description": "A door that shuts whenever somebody walks up to it, and a gate that opens only while somebody does.",
   "supports": [
     [
       "fire",
@@ -30,7 +30,7 @@
     "#......................................#",
     "#......................................#",
     "#......................................#",
-    "########################################",
+    "#W######################################",
     "########################################",
     "########################################",
     "########################################",
@@ -46,11 +46,11 @@
       16
     ],
     "water": [
-      29,
+      36,
       16
     ],
     "air": [
-      31,
+      37,
       16
     ]
   },
@@ -62,7 +62,8 @@
       "y": 16,
       "w": 6,
       "targets": [
-        "door"
+        "door",
+        "gate"
       ]
     },
     {
@@ -72,6 +73,13 @@
       "y": 13,
       "h": 4,
       "invert": true
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 27,
+      "y": 13,
+      "h": 4
     },
     {
       "id": "wind",
@@ -84,9 +92,18 @@
       "required": 2
     },
     {
+      "id": "bell",
+      "type": "plate",
+      "x": 1,
+      "y": 16,
+      "targets": [
+        "wind"
+      ]
+    },
+    {
       "id": "anvil",
       "type": "plate",
-      "x": 3,
+      "x": 4,
       "y": 16,
       "weight": "heavy",
       "targets": [
@@ -94,18 +111,9 @@
       ]
     },
     {
-      "id": "bell",
-      "type": "plate",
-      "x": 27,
-      "y": 16,
-      "targets": [
-        "wind"
-      ]
-    },
-    {
       "id": "torch",
       "type": "torch",
-      "x": 30,
+      "x": 23,
       "y": 16,
       "targets": [
         "wind"
@@ -120,7 +128,7 @@
     {
       "type": "gem",
       "element": "water",
-      "x": 10,
+      "x": 35,
       "y": 16
     },
     {
@@ -138,37 +146,37 @@
     {
       "type": "exit",
       "element": "water",
-      "x": 1,
+      "x": 11,
       "y": 15
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 32,
-      "y": 15
-    },
-    {
-      "type": "exit",
-      "element": "air",
-      "x": 34,
+      "x": 30,
       "y": 15
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 36,
+      "x": 34,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 32,
       "y": 15
     },
     {
       "type": "sign",
-      "x": 2,
+      "x": 3,
       "y": 13,
       "text": "Wipe your feet."
     }
   ],
   "hints": [
-    "The door shuts while anybody stands on the mat in front of it. Walking up to it from the far side is another matter.",
-    "The wind needs two things at once. At first only Earth, on the anvil, and someone on the bell can give it that.",
-    "Nobody lifts Earth but Air. Fire's torch keeps the wind going once Earth has left the anvil."
+    "Anybody standing on the mat shuts the door in front of it and opens the gate at the far end. From the far side, the door lets you walk through.",
+    "The wind needs two keys at once: the anvil (Earth), the bell (only Water can stand there) or the torch (Fire). Nothing but the wind gets anybody over the mat, and nothing but Air lifts Earth.",
+    "Whoever opens the gate at the end has to be standing on the mat, on the wrong side of the door, so they had better live there."
   ]
 }
