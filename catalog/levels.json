@@ -8586,6 +8586,41 @@
   ]
  },
  {
+  "id": "slow_match",
+  "name": "Slow Match",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-ice-goes-out-like-a-fuse-so-each-lake-is-one-way",
+  "ideas": [
+   "thaw-runs-like-a-fuse",
+   "switch-in-mid-flight",
+   "invert-door",
+   "twist-undo"
+  ],
+  "order": 173,
+  "line": "a lake made of short pools on one freeze pad, with thaw times that step up along it, so the ice goes out from one end like a burning fuse and the lake can be crossed only in the direction it burns (`thaw-runs-like-a-fuse`, coined here).",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:pool",
+   "ent:torch",
+   "opt:invert:door",
+   "opt:latch",
+   "opt:pool-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "sluicegate",
   "name": "Sluicegate",
   "source": "mine",

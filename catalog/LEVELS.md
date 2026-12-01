@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 219 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 220 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (73)
+## 2 players — this repo (74)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -319,6 +319,10 @@ Totals: 79 campaign levels, 219 in this repo, of which 11 now ship in the campai
   - idea: a well that reads its keys by storey. The well is one tile wide and two storeys deep, and a heavy plate hangs at each storey (plates sense in mid-air). Whatever is dropped in lands on whatever was dropped before it, so each object presses the plate its place in the stack puts it at. The first thing in is the bottom key and the last thing in is the top key: the order of dropping is the combination. The **bottom** key opens the store that holds the crate. The **top** key opens the way home. The boulder is the only heavy object, so it has to go in first to open the store and has to end up on top to open the exit. The stack has to be turned over.
   - ideas: well-reads-the-stack-by-storey, object-as-permanent-switch, twist-undo, twist-order
   - features: ent:boulder ent:box ent:door ent:elevator ent:ice ent:lever ent:plate opt:heavy-plate opt:rolling-boulder tile:one-way tile:slope
+- **Slow Match** `slow_match` (2p: fire+water) core=`the-ice-goes-out-like-a-fuse-so-each-lake-is-one-way` challenge=motor par=5400
+  - idea: a lake made of short pools on one freeze pad, with thaw times that step up along it, so the ice goes out from one end like a burning fuse and the lake can be crossed only in the direction it burns (`thaw-runs-like-a-fuse`, coined here).
+  - ideas: thaw-runs-like-a-fuse, switch-in-mid-flight, invert-door, twist-undo
+  - features: ent:door ent:freezepad ent:lever ent:pool ent:torch opt:invert:door opt:latch opt:pool-timed tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

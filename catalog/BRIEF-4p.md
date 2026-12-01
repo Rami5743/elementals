@@ -58,6 +58,7 @@ together. `twist-undo`×39, `quorum`×33, `twist-order`×13, `timed-window`×10,
 - `ferry-runs-only-while-you-hop` — A loop ferry wired inverted to a plate hung at rider height along its whole path, so it halts the instant anybody stands on it and runs only while every rider is in the air. Nobody can ride it by standing: it is crossed by hopping, steering each jump back over the moving deck (in the air you keep only your own speed), and a missed landing drops you into a trench whose belt washes you back to the start. Standing still on it is therefore a switch with a price: plates on the deck's two ends at the far dock make the parked ferry a two-body key, but while anybody stands on it the ferry cannot fetch anyone else, so the key can only be turned once the whole party has crossed, and whoever holds it is the last one home.
 - `well-reads-the-stack-by-storey` — A one-wide well hangs a heavy plate at each storey (plates sense in mid-air), so whatever is dropped in presses the key at the height its place in the stack puts it: the first thing in is the bottom key, the last the top, and the order of dropping is the combination. A crate under a boulder and a boulder under a crate press different locks with the same two objects. Here the bottom key opens the store that holds the crate, so the boulder has to go in first, and the top key opens the way home, so the boulder has to end up last: the stack must be turned over, which means bringing the bottom one up and out from under the rest (a lift in the well's floor, and a lintel beside it that scrapes the crate off the boulder as Earth pushes it out).
 - `every-lever-flips-two-doors` — A doorway built as a two-way stair switch (an ordinary door beside an inverted door that needs both inputs, both wired to the same two levers) is open exactly while one of its two levers is thrown, so either lever flips it from wherever that lever stands. Give every lever two such doorways and levers and doors close into one ring, and the ring keeps a parity: every pull flips two doors, so the number of open doors is always even, and an odd ring can never be open all at once. No lever opens a door by itself; the door ahead is always paid for by flipping another somewhere else, so the party cannot cross together: somebody has to shut a door behind the others, or on themselves, so that a partner's lever, pulled again from far away, opens two at once.
+- `thaw-runs-like-a-fuse` — One freeze pad drives a whole lake of short pools whose thaw times step up along the lake (here 2-tile pools, 30 ticks apart, against Fire's 20 ticks to cross one), so once the pad is let go the ice goes out from one end like a burning fuse, at a speed just under a run. The lake can then be crossed only in the direction it burns: chased from behind, the runner gains a little on every pool, while starting from the far end means running into the front, which has already eaten the shore. Wire one pad to two such lakes laid in opposite directions and each lake is a one-way road pointing a different way, with the same freeze spent on both: the second lake freezes too and is gone long before the runner gets there, so the pad has to be pressed again for it. Hang the pad in a drop shaft (pads sense in mid-air) and nobody can stand on it: each freeze is one fall past it, so the presser can never hold the bridge, only light it.
 
 ## Pairings not yet seen at this count
 
@@ -67,7 +68,6 @@ target.
 - fan-band + roof-reads-the-load-height
 - airlock-with-no-room + fan-band
 - pound-chain + seam-is-two-keys
-- belt-filter + unload-the-pan-you-ride
 - glide-dismount + lift-sheds-its-load
 - glide-dismount + trip-plate-in-the-shaft
 - lock-per-element + partner-builds-your-landing
@@ -75,6 +75,7 @@ target.
 - boulder-float + drawbridge-eaten-back-to-the-mark
 - chinese-rings-lock + low-roof-no-jump
 - fan-band + lift-lands-on-its-caller
+- glide-dismount + pound-chain
 
 ## This repo's 4-player levels
 
