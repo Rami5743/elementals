@@ -2,7 +2,7 @@
   "id": "meltwater_stair",
   "name": "Meltwater Stair",
   "order": 275,
-  "description": "The ice in the shaft sinks under Fire, and only where he stands on it.",
+  "description": "The ice in the shaft sinks under Fire, and melts only where he touches it.",
   "supports": [
     [
       "fire",
@@ -15,7 +15,7 @@
     "Earth: push the stone into the hole at the top of the shaft. It holds the wall door and the gate home open.",
     "Fire: walk into the ice from the side. Only the block you touch melts; what is above stays up, stone and all.",
     "Fire: stand on the ice below the cut and it sinks under you, a block at a time. The others can follow you down.",
-    "The button at the far end opens the gate by the shaft for five seconds: all three of you have to be through by then.",
+    "The button at the far end opens the gate by the shaft for five seconds: Fire and Earth have to be through by then.",
     "Water: the pad is on the wrong side of the gate. Hold it while the others cross, then beat the clock yourself."
   ],
   "tiles": [
@@ -177,6 +177,17 @@
       "x": 17,
       "y": 15,
       "h": 4
+    },
+    {
+      "id": "backclock",
+      "type": "button",
+      "x": 16,
+      "y": 18,
+      "mode": "timed",
+      "duration": 300,
+      "targets": [
+        "rungate"
+      ]
     },
     {
       "id": "pad",

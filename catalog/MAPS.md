@@ -8421,6 +8421,69 @@ Entities:
   X  exit_10      exit       at (26,9)  fire
 ```
 
+## Meltwater Stair (`meltwater_stair`) — 3p, core `cut-the-ice-at-the-waist-so-the-stone-on-top-stays-up`
+
+```
+Meltwater Stair (meltwater_stair) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #.........................D............#
+ 2  #.........................D............#
+ 3  #.........................D............#
+ 4  #.........................D............#
+ 5  #...@.....@.O.............D.@..........#
+ 6  ####################p################.##
+ 7  ####################I################*##
+ 8  ####################I.......*.........##
+ 9  ####################I###################
+10  ####################I###################
+11  ####################I###################
+12  ####################I###################
+13  ####################I###################
+14  ####################I###################
+15  #.....D..........D..I..................#
+16  #.....D..........D..I..................#
+17  #X.X.XD..........D..I..................#
+18  #X.X.XD..*......bD..I..f.............b.#
+19  #######WWWWWW###########################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (4,5)  earth (10,5)  fire (28,5)
+Entities:
+  I  ice7         ice        at (20,7)
+  I  ice8         ice        at (20,8)
+  I  ice9         ice        at (20,9)
+  I  ice10        ice        at (20,10)
+  I  ice11        ice        at (20,11)
+  I  ice12        ice        at (20,12)
+  I  ice13        ice        at (20,13)
+  I  ice14        ice        at (20,14)
+  I  ice15        ice        at (20,15)
+  I  ice16        ice        at (20,16)
+  I  ice17        ice        at (20,17)
+  I  ice18        ice        at (20,18)
+  O  stone        boulder    at (12,5)
+  p  cork         plate      at (20,6)  -> walldoor, homegate  weight heavy
+  D  walldoor     door       at (26,1)  1x5  <- cork
+  D  homegate     door       at (6,15)  1x4  <- cork
+  b  clock        button     at (37,18)  -> rungate  mode timed  duration 300
+  D  rungate      door       at (17,15)  1x4  <- clock, backclock
+  b  backclock    button     at (16,18)  -> rungate  mode timed  duration 300
+  f  pad          freezepad  at (23,18)  -> lake
+  W  lake         pool       at (7,19)  6x1  <- pad  duration 240
+  *  gem_fire     gem        at (37,7)  fire
+  *  gem_earth    gem        at (28,8)  earth
+  *  gem_water    gem        at (9,18)  water
+  X  exit_24      exit       at (1,17)  earth
+  X  exit_25      exit       at (3,17)  fire
+  X  exit_26      exit       at (5,17)  water
+  "  sign_27      sign       at (28,2)  "Ice melts only where"
+  "  sign_28      sign       at (28,3)  "Fire touches it."
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

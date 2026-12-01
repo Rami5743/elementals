@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 221 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 222 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (74)
@@ -465,7 +465,7 @@ Totals: 79 campaign levels, 221 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (76)
+## 3 players — this repo (77)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -768,6 +768,10 @@ Totals: 79 campaign levels, 221 in this repo, of which 11 now ship in the campai
   - idea: the rope stops where the rider's own liquid catches him. A pulley pan that sinks into Earth's mud sets Earth down on the surface, and a rider standing on the mud no longer weighs on the rope; with half a weight of ballast on the other pan, the rope bobs at that depth, so the far pan (the bridge over the pit) stays up for exactly as long as Earth stands in his well. Earth weighs 2, the bridge 0.5, a light partner 1: the float bears one partner, never two, and never Earth himself.
   - ideas: own-liquid-floats-the-rope, head-stack, twist-undo, twist-order
   - features: ent:boulder ent:door ent:plate ent:pulley opt:heavy-plate opt:required:2 opt:seesaw-range tile:mud tile:one-way
+- **Meltwater Stair** `meltwater_stair` (3p: fire+water+earth) core=`cut-the-ice-at-the-waist-so-the-stone-on-top-stays-up` challenge=motor par=4800
+  - idea: a shaft packed with ice is a lift that only goes down and only Fire drives: each block under his feet melts after a third of a second and he drops onto the next, while a block he walks into from the side melts alone and everything above it stays hanging (`ice-sinks-only-under-fire`, coined here).
+  - ideas: ice-sinks-only-under-fire, object-as-permanent-switch, timed-window, twist-order
+  - features: ent:boulder ent:button ent:door ent:freezepad ent:ice ent:plate ent:pool opt:button-timed opt:button:timed opt:heavy-plate opt:pool-timed tile:water
 
 ## 3 players — campaign (30)
 

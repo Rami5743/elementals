@@ -73,20 +73,92 @@ const water = function* (c) {
   yield* go(c, 5);
 };
 
+// ---- Shortcuts that must fail ----
+
+// 1. Water runs the gate with the others instead of staying behind on the pad: the lake is water.
+/** @type {import('../../kit.mjs').Script} */
+const fireNoPad = function* (c) {
+  yield* go(c, 37);
+  yield* until(c, () => landedOn(c, 9), 0, 300, 'Fire to land in the waist corridor');
+  yield* go(c, 21, { noHop: true });
+  yield* until(c, () => c.ent('ice8').s.gone === 1, IN_LEFT, 300, 'the waist of the pillar to melt');
+  yield* go(c, 20, { noHop: true });
+  yield* until(c, () => landedOn(c, 19), 0, 900, 'the pillar to sink to the floor');
+  yield* go(c, 37);
+  yield* interact(c);
+  c.flag('clock');
+  yield* run(c, 16.5);
+  c.flag('firePast');
+  yield* until(c, () => c.has('earthTried'), 0, 900, 'Earth to try the lake');
+  yield* go(c, 3); // straight over the lake
+};
+/** @type {import('../../kit.mjs').Script} */
+const earthNoPad = function* (c) {
+  yield* until(c, () => c.ent('stone').s.y > ROW(5) + 16, IN_RIGHT, 600, 'the stone to drop into the notch');
+  yield* until(c, () => c.ent('walldoor').s.open >= 150, 0, 120, 'the wall door to open');
+  yield* jump(c, 1, { steerUntil: 21.5 });
+  c.flag('earthThrough');
+  yield* go(c, 37);
+  yield* until(c, () => landedOn(c, 9), 0, 300, 'Earth to land in the waist corridor');
+  yield* go(c, 23, { noHop: true });
+  yield* waitFlag(c, 'clock');
+  yield* go(c, 20, { noHop: true });
+  yield* until(c, () => landedOn(c, 19), 0, 300, 'Earth to drop to the foot of the shaft');
+  c.flag('earthDown');
+  yield* go(c, 14);
+  c.flag('earthTried');
+  yield* go(c, 1); // straight over the lake
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterWithThem = function* (c) {
+  yield* waitFlag(c, 'earthThrough');
+  yield* go(c, 18);
+  yield* jump(c, 1, { steerUntil: 21.5 });
+  yield* go(c, 37);
+  yield* until(c, () => landedOn(c, 9), 0, 300, 'Water to land in the waist corridor');
+  yield* go(c, 24, { noHop: true });
+  yield* waitFlag(c, 'earthDown');
+  yield* go(c, 20, { noHop: true });
+  yield* until(c, () => landedOn(c, 19), 0, 300, 'Water to drop to the foot of the shaft');
+  yield* go(c, 16); // through the gate with the others, leaving the pad behind
+  yield* go(c, 5);
+};
+
+// 2. Earth corks the notch with his own weight instead of the stone, to save the push.
+/** @type {import('../../kit.mjs').Script} */
+const earthIsTheCork = function* (c) {
+  yield* go(c, 20); // into the notch: Earth is heavy, the plate and the wall door take him
+  yield* until(c, () => c.has('waterThrough'), 0, 600, 'Water to get through the wall door');
+  yield* jump(c, 1, { steerUntil: 30 }); // then out, after her
+  yield* go(c, 37);
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterThroughOnEarth = function* (c) {
+  yield* until(c, () => c.ent('walldoor').s.open >= 150, 0, 600, 'the wall door to open');
+  yield* go(c, 18);
+  yield* jump(c, 1, { steerUntil: 22 });
+  yield* go(c, 28);
+  c.flag('waterThrough');
+  yield* go(c, 37);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Water runs the gate with the others, nobody holds the lake', scripts: { fire: fireNoPad, water: waterWithThem, earth: earthNoPad }, maxTicks: 3000 },
+        { name: 'Earth corks the notch himself instead of the stone', scripts: { fire, water: waterThroughOnEarth, earth: earthIsTheCork }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {
     'fire,water,earth': {
-      fire: 'Cuts the ice pillar at the waist so the stone stays up, rides the lower half down as it sinks, beats the clock to the lever.',
-      water: 'Freezes the lake in the bottom hall so Fire and Earth can cross to the exits.',
-      earth: 'Corks the shaft with the stone, which holds the wall door and half of the gate home.',
+      fire: 'Cuts the ice pillar at the waist so the stone stays up, rides the lower half down as it sinks, starts the gate clock and beats it.',
+      water: 'Stays behind on the pad, on the wrong side of the gate, so Fire and Earth can cross the lake; then beats the clock herself.',
+      earth: 'Corks the shaft with the stone, which holds the wall door and the gate home open to the end.',
     },
   },
 };
