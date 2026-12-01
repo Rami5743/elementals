@@ -5,3 +5,5 @@ Core idea being built: a pulley pan sinking into its rider's own liquid sets the
 Status: skeleton only (kit scaffold).
 
 Status 18:12: first playable draft passes check (19 s). Generator lives in my scratchpad (plumb_line/gen.mjs). Next: lengthen with a head-stack shelf for one plate and Earth riding the bridge up out of the pit; shortcuts; NOTES; ideas.mjs key; meta.json.
+
+Status 18:14: full design passes check at 32.8 s (two Earth floats, Fire and Water gems in the pit, shelf plate + pit plate drop the stone). Next: shortcut scripts, NOTES, meta.json, ideas.mjs key, novelty, build, catalog.

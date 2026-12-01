@@ -2,7 +2,7 @@
   "id": "plumb_line",
   "name": "Plumb Line",
   "order": 274,
-  "description": "A pan sinks only as far as its rider's own mud, and stays down only while he stands there.",
+  "description": "A pan sinks only as far as its rider's own mud, and stays down only while he stands in it.",
   "supports": [
     [
       "fire",
@@ -10,32 +10,33 @@
       "earth"
     ]
   ],
-  "parTicks": 7200,
+  "parTicks": 4800,
   "hints": [
-    "The pan by the boulder drops into mud. Only Earth can ride it down there.",
+    "The pan under the stone drops into mud. Only Earth can ride it down there, and he stays standing on the mud.",
     "While Earth stands in the mud, the pan over the pit stays up. It bears one of you, not two.",
-    "Earth cannot hold the bridge and cross it. Something heavier has to sink into the mud for him."
+    "The stone falls only while the shelf plate and the plate at the bottom of the pit are both held.",
+    "Earth cannot hold the bridge and cross it. Let it down, and be the one at the bottom of the pit."
   ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "#.######################################",
-    "#.######################################",
-    "#.######################################",
+    "##############################.........#",
+    "#.############################.........#",
+    "#.############################.........#",
+    "#.############################.........#",
     "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#..####=##.....#########################",
-    "#..#...........#########################",
-    "#..#...#.......#########################",
-    "#.....###......#########################",
-    "#.....###......#########################",
-    "#MMMMM####.....#########################",
+    "#..............................#########",
+    "#..............................#########",
+    "#..............................#########",
+    "#..#####=###.....#######################",
+    "#..###...........#######################",
+    "#..###..#........#######################",
+    "#..#....#........#######################",
+    "#..#...###.......#######################",
+    "#.....#####......#######################",
+    "#.....#####......#######################",
+    "#MMMMM######.....#######################",
     "#MMMMM##################################",
     "########################################",
     "########################################"
@@ -43,15 +44,15 @@
   "spawns": {
     "earth": [
       3,
-      12
+      10
     ],
     "fire": [
       4,
-      12
+      10
     ],
     "water": [
       5,
-      12
+      10
     ]
   },
   "entities": [
@@ -59,48 +60,49 @@
       "type": "pulley",
       "id": "rope",
       "x": 1,
-      "y": 13,
+      "y": 11,
       "w": 2,
       "to": [
-        10,
+        12,
         18,
         5
       ],
-      "range": 5,
+      "range": 7,
       "weights": [
         0,
         0.5
-      ]
+      ],
+      "speed": 0.8
     },
     {
       "type": "boulder",
       "id": "stone",
       "x": 1,
-      "y": 7
+      "y": 5
     },
     {
       "type": "door",
       "id": "hatch",
       "x": 1,
-      "y": 8,
+      "y": 6,
       "w": 1,
       "h": 1,
       "required": 2
     },
     {
       "type": "plate",
-      "id": "plate_a",
-      "x": 26,
-      "y": 12,
+      "id": "shelf_plate",
+      "x": 35,
+      "y": 7,
       "targets": [
         "hatch"
       ]
     },
     {
       "type": "plate",
-      "id": "plate_b",
-      "x": 31,
-      "y": 12,
+      "id": "pit_plate",
+      "x": 14,
+      "y": 17,
       "targets": [
         "hatch"
       ]
@@ -114,32 +116,32 @@
     {
       "type": "gem",
       "element": "water",
-      "x": 12,
+      "x": 16,
       "y": 17
     },
     {
       "type": "gem",
       "element": "fire",
-      "x": 29,
-      "y": 10
+      "x": 12,
+      "y": 17
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 36,
-      "y": 11
+      "x": 24,
+      "y": 9
     },
     {
       "type": "exit",
       "element": "water",
-      "x": 37,
-      "y": 11
+      "x": 25,
+      "y": 9
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 38,
-      "y": 11
+      "x": 26,
+      "y": 9
     }
   ]
 }
