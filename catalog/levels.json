@@ -4439,6 +4439,39 @@
   ]
  },
  {
+  "id": "doormat",
+  "name": "Doormat",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-doormat-shuts-its-own-door-and-opens-the-far-gate",
+  "ideas": [
+   "door-shut-by-its-own-doormat",
+   "fan-passenger",
+   "twist-backwards"
+  ],
+  "order": 369,
+  "line": "a door wired inverted to the mat in front of it, so whoever walks up to it shuts it, while from the far side it lets you walk straight out. The same mat opens the gate to the exits at the other end of the hall.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "tile:water"
+  ]
+ },
+ {
   "id": "doorstop",
   "name": "Doorstop",
   "source": "mine",

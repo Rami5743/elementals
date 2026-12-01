@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 221 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 222 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (74)
@@ -893,7 +893,7 @@ Totals: 79 campaign levels, 221 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (71)
+## 4 players — this repo (72)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1172,6 +1172,10 @@ Totals: 79 campaign levels, 221 in this repo, of which 11 now ship in the campai
   - idea: a bridge whose maker is stranded under it. The lake can be frozen only from a pit that Water alone can reach, down a water-floored crawlway she cannot climb back out of. The ice the others walk on exists only while she is shut in beneath it, and the half of the level they reach by crossing is the half from which she can be let out.
   - ideas: bridge-maker-stranded-below, scale-under-the-landing, machine-strands-operator, timed-window
   - features: ent:door ent:elevator ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:heavy-plate opt:pool-timed opt:turbine-timed tile:water
+- **Doormat** `doormat` (4p: fire+water+earth+air) core=`the-doormat-shuts-its-own-door-and-opens-the-far-gate` challenge=mind par=7200
+  - idea: a door wired inverted to the mat in front of it, so whoever walks up to it shuts it, while from the far side it lets you walk straight out. The same mat opens the gate to the exits at the other end of the hall.
+  - ideas: door-shut-by-its-own-doormat, fan-passenger, twist-backwards
+  - features: ent:door ent:fan ent:plate ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:required:2 tile:water
 
 ## 4 players — campaign (23)
 

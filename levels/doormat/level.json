@@ -1,0 +1,182 @@
+{
+  "id": "doormat",
+  "name": "Doormat",
+  "order": 369,
+  "description": "A door that shuts whenever somebody walks up to it, and a gate that opens only while somebody does.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 7200,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#W######################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      3,
+      16
+    ],
+    "water": [
+      36,
+      16
+    ],
+    "earth": [
+      37,
+      16
+    ],
+    "air": [
+      38,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "mat",
+      "type": "plate",
+      "x": 13,
+      "y": 16,
+      "w": 8,
+      "targets": [
+        "door",
+        "gate"
+      ]
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 21,
+      "y": 13,
+      "h": 4,
+      "invert": true
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 28,
+      "y": 13,
+      "h": 4
+    },
+    {
+      "id": "wind",
+      "type": "fan",
+      "x": 13,
+      "y": 13,
+      "w": 10,
+      "h": 4,
+      "strength": 2,
+      "required": 2
+    },
+    {
+      "id": "bell",
+      "type": "plate",
+      "x": 1,
+      "y": 16,
+      "targets": [
+        "wind"
+      ]
+    },
+    {
+      "id": "anvil",
+      "type": "plate",
+      "x": 2,
+      "y": 16,
+      "weight": "heavy",
+      "targets": [
+        "wind"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 24,
+      "y": 16,
+      "targets": [
+        "wind"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 16,
+      "y": 13
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 1,
+      "y": 13
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 4,
+      "y": 13
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 25,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 5,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 30,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 34,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 15
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 13,
+      "text": "Wipe your feet."
+    }
+  ],
+  "hints": [
+    "Anybody standing on the mat shuts the door in front of it and opens the gate at the far end. From the far side, the door lets you walk through.",
+    "The wind needs two keys at once: the anvil (Earth), the bell (only Water can stand there) or the torch (Fire). Nothing but the wind gets anybody over the mat, and nothing but Air lifts Earth.",
+    "Whoever opens the gate at the end has to be standing on the mat, on the wrong side of the door, so they had better live there."
+  ]
+}
