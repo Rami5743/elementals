@@ -1,0 +1,11 @@
+{
+  "order": 175,
+  "challenge": "mind",
+  "core": "the-middle-room-keys-both-gates",
+  "ideas": [
+    "middle-room-counts-for-both-gates",
+    "exact-count-gate",
+    "seam-is-two-keys",
+    "twist-backwards"
+  ]
+}
