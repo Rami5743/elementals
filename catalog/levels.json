@@ -9807,6 +9807,38 @@
   ]
  },
  {
+  "id": "top_hat",
+  "name": "Top Hat",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-crate-on-your-head-keeps-the-wind-from-taking-you",
+  "ideas": [
+   "hat-grounds-the-wearer",
+   "crate-worn-as-a-hat",
+   "twist-stranding",
+   "twist-order"
+  ],
+  "order": 178,
+  "line": "the crate worn as a hat grounds its wearer in the wind. Measured, Fire and Water climb a strength-2 updraft bareheaded and do not rise at all wearing the crate (not even at 2.7), so a windwell is a lift for the bareheaded, a floor only the wearer can stand on, and, walked into from the top in the hat, the way down.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:lifts-fire-water",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "trapdoor_row",
   "name": "Trapdoor Row",
   "source": "mine",

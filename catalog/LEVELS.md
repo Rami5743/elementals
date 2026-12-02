@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 231 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 232 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (78)
+## 2 players — this repo (79)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -339,6 +339,10 @@ Totals: 79 campaign levels, 231 in this repo, of which 11 now ship in the campai
   - idea: a stone on a reversing belt in a one-tile tunnel parks one body short of whoever stands at the end of the line, and only that parked position is a key; so to be the key you must first have the stone driven away from where it is wanted, and at a dead end the key is then shut in.
   - ideas: body-is-the-buffer-stop, machine-strands-operator, twist-backwards, twist-stranding
   - features: ent:belt ent:boulder ent:elevator ent:lever ent:plate opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:required:2
+- **Top Hat** `top_hat` (2p: fire+water) core=`the-crate-on-your-head-keeps-the-wind-from-taking-you` challenge=mind par=7200
+  - idea: the crate worn as a hat grounds its wearer in the wind. Measured, Fire and Water climb a strength-2 updraft bareheaded and do not rise at all wearing the crate (not even at 2.7), so a windwell is a lift for the bareheaded, a floor only the wearer can stand on, and, walked into from the top in the hat, the way down.
+  - ideas: hat-grounds-the-wearer, crate-worn-as-a-hat, twist-stranding, twist-order
+  - features: ent:box ent:door ent:fan ent:plate opt:fan:lifts-fire-water tile:one-way tile:water
 
 ## 2 players — campaign (34)
 
