@@ -4033,6 +4033,56 @@ Entities:
   X  exit_14      exit       at (38,13)  fire
 ```
 
+## Census (`census`) — 2p, core `the-middle-room-keys-both-gates`
+
+```
+Census (census) for water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ########################################
+13  #.......*.#..............#.............#
+14  #.........D..............D.............#
+15  #.........D..............D.............#
+16  #.........D..............D...........XX#
+17  #.@.pp....D....pp......@.D........p..XX#
+18  ##########S##############S###.x.p#######
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (23,17)  earth (2,17)
+Entities:
+  D  g0_low       door       at (10,14)  1x4  <- a1, a2, bh, bp (needs 2)
+  D  g0_high      door       at (10,14)  1x4  <- a1, a2, bh, bp (needs 3)  invert
+  D  g1_low       door       at (25,14)  1x4  <- bh, bp, cp, ch (needs 2)
+  D  g1_high      door       at (25,14)  1x4  <- bh, bp, cp, ch (needs 3)  invert
+  p  a1           plate      at (4,17)  -> g0_low, g0_high
+  p  a2           plate      at (5,17)  -> g0_low, g0_high
+  p  bh           plate      at (15,17)  -> g0_low, g0_high, g1_low, g1_high  weight heavy
+  p  bp           plate      at (16,17)  -> g0_low, g0_high, g1_low, g1_high
+  p  cp           plate      at (32,18)  -> g1_low, g1_high
+  p  ch           plate      at (34,17)  -> g1_low, g1_high  weight heavy
+  x  crate        box        at (30,18)
+  *  gem_water    gem        at (8,13)  water
+  *  gem_earth    gem        at (16,13.5)  earth
+  "  sign_13      sign       at (27,13)  "Each gate: exactly 2 plates"
+  X  exit_14      exit       at (37,16)  water
+  X  exit_15      exit       at (38,16)  earth
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

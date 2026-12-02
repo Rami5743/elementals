@@ -63,6 +63,7 @@ together. `twist-undo`×39, `quorum`×33, `twist-order`×13, `timed-window`×10,
 - `gear-is-read-only-while-the-rope-runs` — A lever wires a snatch block into a pulley, and the block decides how far the far platform travels without changing which way: with the block in, the counterweight's full drop lifts the cage only half as far, so the same ride ends at the middle stop instead of the top. And the rope reads the block only while it is running: throw the lever with the cage parked at a stop and nothing moves, so a cage parked at the top does not sink to the middle and one parked at the middle never climbs on to the top. Choosing the other stop therefore costs the whole round again: the counterweight steps off, the cage comes all the way home, and the counterweight climbs back to ride once more. The lever is a setting for the next ride, thrown while the last one is still standing, never a control for the cage in front of you.
 - `bridge-outlasts-a-passing-load` — A plate hung at a stop in a lift's shaft cannot tell a load that stops there from one that rides past, but a long wide door wired inverted to it can: it closes into a bridge at 4 px a tick, so a seven- or eight-tile bridge needs the plate held for about a second, longer than any load takes to pass. A crate that rides past half-builds the bridge and takes it away again; only a crate that stops at the plate completes it. The stops of a moving machine become keys while the stretch between them stays dead, and anyone who runs out along the half-built bridge drops into the trench under it.
 - `ice-sinks-only-under-fire` — Ice melts only where Fire touches it, and the blocks around the one he melts never fall (measured: a block under Fire's feet goes after 20 ticks of standing, he drops a tile onto the next, so a stack of ice in a one-wide shaft sinks under him a tile every 30 ticks and stops the moment he steps off; walked into from the side, only the block beside his body goes and everything above it stays hanging). So a shaft packed with ice is a lift that only goes down and only Fire drives, and Fire can cut it in two: a stone corked into a notch on top of the stack holds its plate for the whole level, because Fire takes the stack out from under it at the waist, from a one-tile corridor where he cannot jump and so touches nothing but that one block, and rides the lower half down while the top half and the stone stay where they were. Nobody else can lower the stack, nobody can stand on it while the stone is there, and once Fire has ridden it away the shaft below the cut is an open drop for the rest of the party.
+- `middle-room-counts-for-both-gates` — Two exact-count gates in a row (each an ordinary door that opens at k pressed plates beside an inverted door that shuts at k + 1, over a sludge sill nobody can stand on), and each gate counts only the plates of the two rooms beside it, so the plates of the room between them count for both. A key held in the middle room opens the way ahead and the way back at once, and a body leaving it takes its keys off both gates at the same moment, so nobody can hand the party through one gate without also deciding what the other one reads. A body on the join of two plates is two keys (only Earth on a heavy join), so one player can be a whole gate's worth of keys and has to stop being two at the right moment; a crate parked on a plate in the last room is a key that never moves again, so the last crossings are built around it: the one already across must ADD a key (and the gate shuts) so that the last one can step OFF theirs and open it. The party crosses by trading keys over three rooms, which sends the light player the wrong way first.
 
 ## Pairings not yet seen at this count
 
@@ -72,7 +73,6 @@ target.
 - holder-corks-the-other-road + lock-per-element
 - fan-band + glide-dismount
 - boost-strands-the-springboard + turbine-out-of-reach
-- fan-band + lift-lands-on-its-caller
 - ladder-then-passenger + lock-per-element
 - boulder-float + seam-is-two-keys
 - freeze-bridge + throw-off-a-jumping-partner
@@ -80,6 +80,7 @@ target.
 - fence-opens-under-the-escort + pound-chain
 - boulder-float + brake-sets-the-throw
 - boulder-carry + float-moves-only-for-its-wader
+- freeze-bridge + ice-holds-fire-once
 
 ## This repo's 4-player levels
 

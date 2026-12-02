@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 224 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 225 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (75)
+## 2 players — this repo (76)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -327,6 +327,10 @@ Totals: 79 campaign levels, 224 in this repo, of which 11 now ship in the campai
   - idea: a lever-wired snatch block that decides *where the cage stops* rather than which way the rope turns, read by the rope only while it is running, so the lever is always a setting for the next ride (`gear-is-read-only-while-the-rope-runs`, coined here). Also coined: long inverted bridges that only a crate that *stops* at their plate can finish (`bridge-outlasts-a-passing-load`).
   - ideas: gear-is-read-only-while-the-rope-runs, bridge-outlasts-a-passing-load, machine-strands-operator, twist-backwards
   - features: ent:box ent:door ent:elevator ent:lever ent:plate ent:pulley opt:elevator:loop opt:invert:door opt:latch opt:seesaw-range opt:wide-door tile:one-way
+- **Census** `census` (2p: water+earth) core=`the-middle-room-keys-both-gates` challenge=mind par=5400
+  - idea: two exact-count gates in a row, each counting only the plates in the two rooms beside it, so the plates of the middle room count for both gates at once.
+  - ideas: middle-room-counts-for-both-gates, exact-count-gate, seam-is-two-keys, twist-backwards
+  - features: ent:box ent:door ent:plate opt:heavy-plate opt:invert:door opt:required:2 opt:required:3 tile:sludge
 
 ## 2 players — campaign (34)
 
