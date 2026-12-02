@@ -6477,6 +6477,41 @@
   ]
  },
  {
+  "id": "leapfrog_ford",
+  "name": "Leapfrog Ford",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-stack-turns-over-at-every-seam-of-the-ford",
+  "ideas": [
+   "striped-ford-turns-the-stack",
+   "liquid-lane",
+   "machine-strands-operator"
+  ],
+  "order": 371,
+  "line": "a ford laid in stripes of two liquids, every stripe too wide for its owner to jump, so a pair crosses only as a stack whose bottom is always the owner of the stripe underneath, and the stack has to turn over in place at every seam: the rider steps down into its own liquid and the old carrier jumps onto its head. Two fords, two pairs of liquids, and the liquids deal out the partners.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:latch",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:water"
+  ]
+ },
+ {
   "id": "letterbox",
   "name": "Letterbox",
   "source": "mine",

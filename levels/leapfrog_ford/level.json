@@ -1,0 +1,187 @@
+{
+  "id": "leapfrog_ford",
+  "name": "Leapfrog Ford",
+  "order": 371,
+  "description": "Two fords striped with two liquids: whoever stands in their own carries the other, and you swap at every seam.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Every stripe is too wide to jump, and only its owner can stand in it.",
+    "Ride on your partner over their liquid; at each seam step down into yours and let them climb on.",
+    "The lever in the pit opens the lower ford. Earth's plate at its far end brings the lift up."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "######LLLLLWWWWWLLLLLWWWWWLLLLL#.......#",
+    "################################.......#",
+    "################################.......#",
+    "################################.......#",
+    "################################.......#",
+    "################################..######",
+    "########################################",
+    "########################################",
+    "#........#########################.....#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#########MMMMMVVVVVMMMMMVVVVVMMMMM######",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      4,
+      4
+    ],
+    "water": [
+      3,
+      4
+    ],
+    "earth": [
+      4,
+      16
+    ],
+    "air": [
+      3,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 1,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 2,
+      "y": 15
+    },
+    {
+      "id": "cp_up",
+      "type": "checkpoint",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "id": "cp_pit",
+      "type": "checkpoint",
+      "x": 37,
+      "y": 8
+    },
+    {
+      "id": "cp_low",
+      "type": "checkpoint",
+      "x": 6,
+      "y": 15
+    },
+    {
+      "id": "cp_far",
+      "type": "checkpoint",
+      "x": 37,
+      "y": 15
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 36,
+      "y": 9,
+      "targets": [
+        "lowgate"
+      ]
+    },
+    {
+      "id": "lowgate",
+      "type": "door",
+      "x": 8,
+      "y": 13,
+      "h": 4,
+      "latch": true
+    },
+    {
+      "id": "heavy",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 36,
+      "y": 16,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 32,
+      "y": 10,
+      "w": 2,
+      "path": [
+        [
+          32,
+          10
+        ],
+        [
+          32,
+          5
+        ]
+      ],
+      "mode": "powered"
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 13,
+      "y": 3
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 18,
+      "y": 3
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 16,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 21,
+      "y": 15
+    },
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 2,
+      "text": "Only Earth brings the lift up"
+    }
+  ]
+}
