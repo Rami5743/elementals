@@ -95,13 +95,107 @@ const fire = function* (c) {
   yield* go(c, 21);
 };
 
+// ---------------------------------------------------------------------------------------------
+// Shortcuts that must fail.
+
+// 1. Earth and Water alone weigh exactly the ballast: the cage will not go down for a tie, however
+//    much they jump on it. Fire waits beside the shaft for a cage that never comes.
+const idle = function* (c) { yield* until(c, () => false, 0, 99999, 'nothing'); };
+const earthTie = function* (c) {
+  yield* go(c, 2);
+  yield* climb(c);
+  yield* go(c, 15);
+  c.flag('E_on');
+  for (let i = 0; i < 40; i++) { yield* jump(c, 0); }
+  yield* until(c, () => cageDown(c), 0, 600, 'the cage to sink under Earth and Water (a tie)');
+};
+const waterTie = function* (c) {
+  yield* go(c, 35);
+  yield* climb(c);
+  yield* go(c, 29);
+  yield* jump(c, -1, { steerUntil: 25.5 });
+  yield* go(c, 20);
+  yield* waitFlag(c, 'E_on');
+  yield* go(c, 16);
+  for (let i = 0; i < 40; i++) { yield* jump(c, 0); }
+  yield* until(c, () => cageDown(c), 0, 600, 'the cage to sink under Earth and Water (a tie)');
+};
+const fireWaits = function* (c) {
+  yield* go(c, 21);
+  yield* until(c, () => cageDown(c), 0, 4000, 'the cage to come down for Fire');
+  yield* go(c, 17);
+  yield* until(c, () => cageUp(c), 0, 1500, 'the cage to carry Fire up');
+  yield* go(c, 21);
+};
+
+// 2. Fire takes the draught: it lifts only Air.
+const fireDraught = function* (c) {
+  yield* go(c, 27);
+  for (let i = 0; i < 20; i++) yield* jump(c, 0);
+  yield* until(c, () => c.me.y < 3 * TILE, 0, 600, 'Fire up the draught');
+  yield* until(c, () => c.tx >= 27.7, IN_RIGHT, 300, 'Fire out of the draught');
+  yield* go(c, 21);
+};
+
+// 3. Fire climbs Earth's well: the mud in front of it is Earth's alone.
+const fireWell = function* (c) {
+  yield* go(c, 2);
+  yield* climb(c);
+  yield* go(c, 21);
+};
+
+// 4. The wrong order at the bottom: Earth steps off before Air. Water and Air (1.5) are lighter
+//    than the ballast, so the cage goes straight back up with them and Fire is left below.
+const earthFirstOff = function* (c) {
+  yield* go(c, 2);
+  yield* climb(c);
+  yield* go(c, 15);
+  c.flag('E_on');
+  yield* until(c, () => cageDown(c), 0, 3000, 'the cage to reach the bottom');
+  yield* go(c, 12);
+  c.flag('E_off');
+  yield* go(c, 2);
+  yield* climb(c);
+  yield* go(c, 6);
+};
+const airLastOff = function* (c) {
+  yield* waitFlag(c, 'W_on');
+  yield* draught(c, -1);
+  yield* go(c, 17);
+  yield* until(c, () => cageDown(c), 0, 3000, 'the cage to reach the bottom');
+  yield* waitFlag(c, 'E_off');
+  yield* until(c, () => cageUp(c), 0, 1500, 'the cage to come back up');
+  yield* go(c, 20);
+  yield* go(c, 26);
+  yield* jump(c, 1, { steerUntil: 29.5 });
+  yield* go(c, 31);
+};
+const waterRidesBack = function* (c) {
+  yield* go(c, 35);
+  yield* climb(c);
+  yield* go(c, 29);
+  yield* jump(c, -1, { steerUntil: 25.5 });
+  yield* go(c, 20);
+  yield* waitFlag(c, 'E_on');
+  yield* go(c, 16);
+  c.flag('W_on');
+  yield* waitFlag(c, 'E_off');
+  yield* until(c, () => cageUp(c), 0, 1500, 'the cage to come back up');
+  yield* go(c, 12);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth and Water ride down without Air (a tie)', scripts: { earth: earthTie, water: waterTie, fire: fireWaits, air: idle }, maxTicks: 4000 },
+        { name: 'Fire takes the draught', scripts: { fire: fireDraught, water: idle, earth: idle, air: idle }, maxTicks: 1500 },
+        { name: "Fire climbs Earth's well", scripts: { fire: fireWell, water: idle, earth: idle, air: idle }, maxTicks: 1500 },
+        { name: 'Earth steps off before Air at the bottom', scripts: { earth: earthFirstOff, water: waterRidesBack, air: airLastOff, fire: fireWaits }, maxTicks: 6000 },
+      ],
     },
   ],
   roles: {

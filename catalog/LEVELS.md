@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 230 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 231 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (77)
@@ -913,7 +913,7 @@ Totals: 79 campaign levels, 230 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (75)
+## 4 players — this repo (76)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1208,6 +1208,10 @@ Totals: 79 campaign levels, 230 in this repo, of which 11 now ship in the campai
   - idea: every exit is at the bottom of a pit under a trapdoor that opens only while partners stand on its plates, three for the first, two for the next, one for the next, so going home is the one move that never helps anyone again, and the homes have to go in falling order of holders.
   - ideas: every-home-costs-a-holder, no-overtaking, twist-order
   - features: ent:button ent:door ent:elevator ent:lever ent:plate opt:button-timed opt:button:timed opt:elevator:loop opt:heavy-plate opt:required:1 opt:required:2 opt:required:3
+- **Ballast Band** `ballast_band` (4p: fire+water+earth+air) core=`climb-up-only-to-ride-down-as-the-passengers-ballast` challenge=mind par=5400
+  - idea: a rope cage against a fixed ballast that no rider can change, so it sinks only for more than the ballast, climbs only for less, and stays put on a tie; and a party in which everybody but the passenger can climb on their own, so the climbers' first job is to go up only to ride back down as weight.
+  - ideas: tie-holds-the-cage, climb-up-to-ride-down, twist-backwards
+  - features: ent:fan ent:pulley opt:fan:lifts-air opt:seesaw-range tile:mud tile:one-way tile:water
 
 ## 4 players — campaign (23)
 
