@@ -2,18 +2,19 @@
   "id": "top_hat",
   "name": "Top Hat",
   "order": 178,
-  "description": "The wind takes anyone bareheaded. The crate is the only hat.",
+  "description": "The wind takes anyone bareheaded. There is one hat, and Fire has to go home in it.",
   "supports": [
     [
       "fire",
       "water"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 7200,
   "hints": [
-    "Jump up under the crate on the grating: you are wearing it.",
-    "Nobody wearing the crate is lifted by the wind.",
-    "Drop through the floor of the well and the crate stays behind on it."
+    "Jump up under the crate on a grating and you are wearing it. Drop through the grating and it stays behind.",
+    "Nobody wearing the crate is lifted by the wind, so only the one in the hat can stand on the floor of the well.",
+    "Fire's door is at the foot of the well: he can only walk in wearing the crate.",
+    "The plate on the well floor holds Water's door. Whoever wears the hat can hold it too."
   ],
   "tiles": [
     "########################################",
@@ -24,29 +25,29 @@
     "#......................................#",
     "#......................................#",
     "#......................................#",
-    "#################...#####.##############",
-    "#################...#####.##############",
-    "#################...#####.##############",
-    "#################...#####.##############",
-    "#################...#####.##############",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#....=.................................#",
-    "#......................................#",
-    "##WWWWWWW########===#.##################",
-    "#################.....##################",
+    "################.....###.####..#########",
+    "################.....###.####..#########",
+    "################.....###.####..#########",
+    "################.....###.####..#########",
+    "#....................##................#",
+    "#....................##................#",
+    "#....................##................#",
+    "#....=................#................#",
+    "#.....................#................#",
+    "##WWWWWWW#########=######.##############",
+    "##################........##############",
+    "########################################",
     "########################################",
     "########################################"
   ],
   "spawns": {
     "fire": [
       14,
-      17
+      16
     ],
     "water": [
       11,
-      17
+      16
     ]
   },
   "entities": [
@@ -54,54 +55,63 @@
       "id": "hat",
       "type": "box",
       "x": 5,
-      "y": 15
+      "y": 14
     },
     {
-      "id": "wind",
+      "id": "well",
       "type": "fan",
-      "x": 17,
+      "x": 16,
       "y": 4,
-      "w": 3,
-      "h": 14,
+      "w": 5,
+      "h": 13,
+      "strength": 2
+    },
+    {
+      "id": "chimney",
+      "type": "fan",
+      "x": 29,
+      "y": 4,
+      "w": 2,
+      "h": 13,
       "strength": 2
     },
     {
       "id": "pg",
       "type": "plate",
       "x": 18,
-      "y": 17,
+      "y": 16,
       "targets": [
-        "du"
+        "dw"
       ]
     },
     {
       "id": "pu",
       "type": "plate",
-      "x": 8,
+      "x": 27,
       "y": 7,
       "targets": [
-        "dg"
+        "dp"
       ]
     },
     {
-      "id": "du",
+      "id": "dw",
       "type": "door",
-      "x": 33,
+      "x": 36,
       "y": 4,
       "h": 4
     },
     {
-      "id": "dg",
+      "id": "dp",
       "type": "door",
-      "x": 33,
-      "y": 13,
-      "h": 5
+      "x": 22,
+      "y": 18,
+      "h": 1
     },
     {
       "type": "gem",
       "element": "water",
       "x": 20,
-      "y": 19
+      "y": 18
     },
     {
       "type": "gem",
@@ -111,15 +121,15 @@
     },
     {
       "type": "exit",
-      "element": "fire",
-      "x": 37,
+      "element": "water",
+      "x": 38,
       "y": 6
     },
     {
       "type": "exit",
-      "element": "water",
-      "x": 37,
-      "y": 16
+      "element": "fire",
+      "x": 21,
+      "y": 15
     }
   ]
 }
