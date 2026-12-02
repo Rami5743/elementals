@@ -7,3 +7,5 @@ stamp is the keeper letting go, and every keeper is stranded on its storey until
 plate in the vault, holds every stamp door open for good (and the exit-room door, which Earth alone cannot hold).
 
 Status: design only. Next: generator in scratchpad/die_press/gen.mjs, then solution.
+
+Status 18:58: level.json validates; scripts run to stamp 1; fails: "earth timed out waiting for stamp 1" (one-tile press over grating does not yet push the stone through). Next: trace press1/stone.
