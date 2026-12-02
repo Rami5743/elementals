@@ -1,9 +1,16 @@
 # RESUME: still_aboard (3p, motor off)
 
-Design: a pulley counts a jumper on the pan it left until they land somewhere else, so a rider who
-leaves the counterweight pan by the gale beside it keeps holding Earth up while hovering on the
-plate that opens Earth's gallery door; walking off instead drops Earth.
+Design (current build): a pulley counts a flier on the pan they left until they land, so Fire leaves the
+counterweight pan by the gale and hovers on the cap plate that opens Earth's gallery door while still
+holding Earth up; later someone must really land to let Earth back down.
 
-Passes: check passes with no problems, 31.0 s, 3 shortcuts fail for the right reasons.
-Fails: nothing in check; NOTES.md, meta.json, ideas.mjs key, novelty, build and catalog not done.
-Next: NOTES.md, meta.json (order 277), coin hover-still-weighs-the-pan, novelty, build, catalog.
+Passes: `kit.mjs check` passes (31.0 s, 3/3 gems, 3 shortcuts fail for the right reasons).
+
+PROBLEM: this is not a new idea at 3 players. `rope-keeps-the-jumper` is already in tools/ideas.mjs
+(used by airborne_escrow, 3p), and Windage (`windage`, 3p, Fire+Water+Earth) is nearly the same level
+(Earth on the lift, light counterweights blown off the pan, landing lets Earth down). Do NOT publish
+as is; the coined key `hover-still-weighs-the-pan` was a duplicate and is not committed.
+
+Measured (probe): a seesaw forgets a rider the instant they leave it by the wind (tilt goes straight
+back), while the rope keeps them until they land. Next: rebuild the core around that contrast (two
+weighing machines at the foot of one gale that disagree about a flier), or give up and report.
