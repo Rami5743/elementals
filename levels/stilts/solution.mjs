@@ -1,55 +1,126 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Stilts: two sludge pits crossed on stilts, one-tile upright doors twelve tiles tall. Alternate stilts
+// are wired straight and inverted to the same keys, so a key raises half the causeway and lowers the
+// other half; but a door opens from the bottom with its top fixed, so a stilt that is going down keeps
+// bearing whoever stands on it until it has drawn its whole height up (about 1.5 s), while a stilt that
+// is coming up is a floor the instant the key turns. Every key is somebody's own: the near key and the
+// island key are heavy plates (Earth), the island's other key is at the end of a water crawlway (Water)
+// and the far key at the end of a lava crawlway (Fire). The relay order follows from that.
+import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, leap, until } from '../../kit.mjs';
 
-/** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+const FULL = 12 * TILE;
+const topThere = (c, id) => c.ent(id).s.open < FULL - 16; // a rising stilt's top is a floor at once
+const fullyUp = (c, id) => c.ent(id).s.open === 0;
+
+const C1 = [[7.5, 's1a'], [10.5, 's1b'], [13.5, 's1c'], [16.5, 's1d'], [19.5, null]];
+const C2 = [[26.5, 's2a'], [29.5, 's2b'], [32.5, 's2c'], [35.5, null]];
+
+/**
+ * A walker's crossing: onto the first stilt (it stands while the key is off), then one hop per change
+ * of the key, each as soon as the next stilt's top is there, and last onto the bank.
+ */
+function* cross(c, tag, steps) {
+  for (let i = 0; i < steps.length; i++) {
+    const [x, id] = steps[i];
+    if (i > 0 && id) yield* until(c, () => c.has(`${tag}:k${i}`) && topThere(c, id), 0, 6000, `${id} to come up`);
+    yield* leap(c, x);
+    if (id && c.bottom !== 8 * TILE || id && c.tx < x - 0.4 || c.tx > x + 1.4) throw new Error(`${c.me.element} missed ${x} (at ${c.tx.toFixed(2)})`);
+    c.flag(`${tag}:at${i}`);
+  }
+}
+
+/**
+ * The key-holder's side: switch the key once per hop, and only once the stilt the walker stands on is
+ * all the way up, so that it holds the walker for its whole height after the switch.
+ */
+function* operate(c, tag, steps, keyX, offX) {
+  let on = false;
+  for (let i = 1; i < steps.length; i++) {
+    const [, id] = steps[i];
+    const [, here] = steps[i - 1];
+    yield* until(c, () => c.has(`${tag}:at${i - 1}`) && (!here || fullyUp(c, here)), 0, 8000, `${tag} on ${here}`);
+    if (!id) break;
+    on = !on;
+    yield* go(c, on ? keyX : offX, { noHop: true });
+    c.flag(`${tag}:k${i}`);
+  }
+  yield* until(c, () => c.has(`${tag}:at${steps.length - 1}`), 0, 3000, `${tag} across`);
+  if (on) yield* go(c, offX, { noHop: true });
+}
+
+/** Into a crawlway: walk over the shaft at `shaftX`, drop in, stand beside the key at `keyX`. */
+function* intoCrawlway(c, shaftX, keyX) {
+  yield* go(c, shaftX, { noHop: true });
+  yield* until(c, () => c.bottom >= 10 * TILE && c.me.grounded === 1, IN_DOWN, 120, 'the crawlway floor');
+  yield* go(c, keyX + (keyX > shaftX ? -1 : 1), { noHop: true }); // beside the key, not on it
+}
+
+/** Out of a crawlway: back under the shaft and jump up out of it. */
+function* outOfCrawlway(c, shaftX, dir) {
+  yield* go(c, shaftX, { noHop: true });
+  yield* until(c, () => c.bottom <= 8 * TILE && c.me.grounded === 1, IN_JUMP | (c.bottom < 8.6 * TILE ? dir : 0), 120, 'out of the shaft');
+}
+
+// ---- The intended solution ----
+
+const earth = function* (c) {
+  yield* operate(c, 'water', C1, 1, 2);    // Earth sends Water over ...
+  yield* operate(c, 'fire', C1, 1, 2);     // ... and Fire after her
+  yield* until(c, () => c.has('waterKey'), 0, 4000, 'Water at her key');
+  yield* go(c, 5, { noHop: true });
+  yield* cross(c, 'earth', C1);            // Water brings Earth over
+  yield* go(c, 22, { noHop: true });
+  c.flag('earthKey');
+  yield* operate(c, 'fire2', C2, 23, 22);  // Earth sends Fire on
+  yield* go(c, 19, { noHop: true });       // out of Water's way
+  c.flag('earthClear');
+  yield* until(c, () => c.has('water2:at3'), 0, 6000, 'Water across');
+  yield* go(c, 24, { noHop: true });
+  yield* cross(c, 'earth2', C2);           // Fire brings Earth last
+  yield* go(c, 35, { noHop: true });
 };
 
-/** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
+  yield* go(c, 5, { noHop: true });
+  yield* cross(c, 'water', C1);
+  yield* intoCrawlway(c, 20, 23);          // her gem lies in the crawlway
+  c.flag('waterKey');
+  yield* operate(c, 'earth', C1, 23, 22);
+  yield* until(c, () => c.has('fireKey') && c.has('earthClear'), 0, 6000, 'Fire at the far key');
+  yield* outOfCrawlway(c, 20, IN_RIGHT);
+  yield* go(c, 24, { noHop: true });
+  yield* cross(c, 'water2', C2);
+  yield* go(c, 36, { noHop: true });
 };
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const fire = function* (c) {
+  yield* until(c, () => c.has('water:at1'), 0, 3000, 'Water on her way');
+  yield* go(c, 5, { noHop: true });
+  yield* until(c, () => c.has('water:at4'), 0, 3000, 'Water over');
+  yield* cross(c, 'fire', C1);
+  yield* go(c, 24, { noHop: true });
+  yield* until(c, () => c.has('earthKey'), 0, 6000, 'Earth at the island key');
+  yield* cross(c, 'fire2', C2);
+  yield* intoCrawlway(c, 38, 35);
+  c.flag('fireKey');
+  yield* operate(c, 'water2', C2, 35, 36);
+  yield* operate(c, 'earth2', C2, 35, 36);
+  yield* outOfCrawlway(c, 38, IN_LEFT);
+  yield* go(c, 37, { noHop: true });
 };
 
-/** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth'],
+      scripts: { fire, water, earth },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth': {
+      earth: 'The near key and the island key, both heavy: sends Water and Fire to the island, then Fire on.',
+      water: 'Crosses first and takes the island crawlway to the only light key of the first pit, to bring Earth over.',
+      fire: 'Goes on alone to the far bank and down the lava crawlway to the far key, to bring Water and Earth over.',
     },
   },
 };
