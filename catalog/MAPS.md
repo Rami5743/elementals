@@ -8533,6 +8533,55 @@ Entities:
   "  sign_28      sign       at (28,3)  "Fire touches it."
 ```
 
+## Chock and Block (`chock_and_block`) — 3p, core `only-the-smallest-can-unchock-the-geared-pan`
+
+```
+Chock and Block (chock_and_block) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  #########........................D....##
+ 6  #...#####........................D....##
+ 7  #....####........................D....##
+ 8  #................................D....##
+ 9  #...#LLLL##......................DXXX.##
+10  #..p#######..............@..@..@.DXXX.##
+11  ###.D*t..###==#########==###############
+12  ###p####.###..#....####..###############
+13  ###.####.###==.....####==###############
+14  ###.####.###.......####..###############
+15  ###.####.###==#.*..####==###############
+16  ###.####.###..####.####..###############
+17  ###.####.###==####.##..==###############
+18  ###..............#.......###############
+19  ###.........##.x..u..*.#################
+20  ###.##########>>>>#<<<<#################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (31,10)  earth (25,10)  air (28,10)
+Entities:
+  u  rope         pulley     at (3,10.9375)  range 9  ratio 3  second platform at (18,19)  platforms weigh 0 and 1
+  x  chock        box        at (15,19)
+  >  beltL        belt       at (14,20)  4x1  speed 1
+  >  beltR        belt       at (19,20)  4x1  speed -1
+  t  torch        torch      at (6,11)  -> gate
+  D  mouth        door       at (4,11)  <- above, below  invert
+  p  above        plate      at (3,10)  -> mouth
+  p  below        plate      at (3,12)  -> mouth
+  D  gate         door       at (33,5)  1x6  <- torch
+  *  gem_9        gem        at (5,11)  fire
+  *  gem_10       gem        at (16,15)  earth
+  *  gem_11       gem        at (21,19)  air
+  X  exit_12      exit       at (34,9)  fire
+  X  exit_13      exit       at (35,9)  earth
+  X  exit_14      exit       at (36,9)  air
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

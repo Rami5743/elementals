@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 224 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 225 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (75)
@@ -469,7 +469,7 @@ Totals: 79 campaign levels, 224 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (77)
+## 3 players — this repo (78)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -776,6 +776,10 @@ Totals: 79 campaign levels, 224 in this repo, of which 11 now ship in the campai
   - idea: a shaft packed with ice is a lift that only goes down and only Fire drives: each block under his feet melts after a third of a second and he drops onto the next, while a block he walks into from the side melts alone and everything above it stays hanging (`ice-sinks-only-under-fire`, coined here).
   - ideas: ice-sinks-only-under-fire, object-as-permanent-switch, timed-window, twist-order
   - features: ent:boulder ent:button ent:door ent:freezepad ent:ice ent:plate ent:pool opt:button-timed opt:button:timed opt:heavy-plate opt:pool-timed tile:water
+- **Chock and Block** `chock_and_block` (3p: fire+earth+air) core=`only-the-smallest-can-unchock-the-geared-pan` challenge=mind par=7200
+  - idea: a chock under the geared pan of a pulley. A crate under the pan that hangs from the snatch block stops the rope early, the gearing triples the shortfall, and the cage halts at a middle stop no weight can produce; once the pan sits on the crate, only Air (exactly a crate tall) fits under it to knock it out.
+  - ideas: chock-under-the-geared-pan, obstruction-as-third-state, machine-strands-operator, belt-cargo, twist-undo
+  - features: ent:belt ent:box ent:door ent:plate ent:pulley ent:torch opt:belt:walkable opt:invert:door opt:seesaw-range tile:lava tile:one-way
 
 ## 3 players — campaign (30)
 

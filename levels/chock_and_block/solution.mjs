@@ -163,6 +163,15 @@ const makeAir = ({ board = true, knockOut = true } = {}) => function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const idle = function* () {};
 
+/** Cheat: Air glides into the lava corridor to take the cage itself. */
+const airToTheCage = function* (c) {
+  yield* go(c, 11.5);
+  yield* jump(c, -1, { hold: 20, steerUntil: 9.6 }); // up the step
+  yield* jump(c, -1, { hold: 30, steerUntil: 3 }); // glide in under the low roof
+  yield* go(c, 3);
+  yield* until(c, () => c.ent('torch').s.on === 1, IN_RIGHT, 1500, 'the torch (Air on the cage)');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -174,6 +183,11 @@ export const solutions = {
           name: 'Fire leans into the torch corridor from the moving cage, with no chock and no counterweight',
           scripts: { fire: makeFire({ passBy: true }), earth: idle, air: idle },
           maxTicks: 3000,
+        },
+        {
+          name: 'Air glides through the lava corridor to ride the cage itself',
+          scripts: { fire: idle, earth: idle, air: airToTheCage },
+          maxTicks: 1500,
         },
         {
           name: 'Earth alone is the counterweight (Air never boards)',
