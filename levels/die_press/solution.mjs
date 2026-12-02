@@ -18,6 +18,12 @@ function* dropAt(c, x, press, what) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= (row + 2) * TILE, 0, 300, 'landing below');
 }
 
+/** Air: jump from the crawlway into the draught in the pocket above it. */
+function* rise(c) {
+  for (let i = 0; i < 14; i++) yield IN_JUMP;
+  yield* until(c, () => c.ent('turbine').s.on === 1, 0, 120, 'Air at the turbine');
+}
+
 /** The keepers' way home once the stone lies on the anvil. */
 function* homeFromTop(c, exitX) {
   yield* dropAt(c, 37, 'press1', 'press 1 open for good');
@@ -51,10 +57,14 @@ const air = function* (c) {
   yield* dropAt(c, 37, 'press1', 'press 1 for Air');
   c.flag('airM');
   yield* go(c, 12);
+  yield* rise(c);
   yield* holdAt(c, 12, () => c.has('stone2'), 6000, 'keeping press 2');
-  yield* until(c, () => c.tx >= 14.5 && c.me.grounded === 1, IN_RIGHT, 300, 'out of the draught');
+  yield* until(c, () => c.tx >= 13.2 && c.me.grounded === 1, IN_RIGHT, 300, 'out of the draught');
   yield* until(c, below(c, 11), 0, 600, 'the stone stamped through');
+  yield* go(c, 12);
+  yield* rise(c);
   yield* holdAt(c, 12, () => c.has('earthB'), 6000, 'keeping press 2 for Earth');
+  yield* until(c, () => c.tx >= 13.2 && c.me.grounded === 1, IN_RIGHT, 300, 'out of the draught');
   yield* until(c, () => anvil(c), 0, 9000, 'the stone on the anvil');
   yield* homeFromMiddle(c, 4);
 };
@@ -77,7 +87,8 @@ const water = function* (c) {
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+/** Earth from the start down to the vault, following the stone through all three presses. */
+function* earthDown(c) {
   yield* waitFlag(c, 'waterB');
   // top hall: push the stone into press 1's doorway
   yield* until(c, () => stoneX(c) >= 37 * TILE - 0.5, IN_RIGHT, 900, 'stone into press 1');
@@ -102,10 +113,48 @@ const earth = function* (c) {
   yield* until(c, below(c, 15), 0, 600, 'stamp 3');
   yield* dropAt(c, 37, 'press3', 'press 3 for Earth');
   c.flag('earthV');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* earthDown(c);
   // vault: step off to the left, push right onto the anvil
   yield* until(c, () => c.tx <= 36.3 && c.me.grounded === 1, IN_LEFT, 300, 'off the stone');
   yield* until(c, () => stoneX(c) >= 38 * TILE - 0.5, IN_RIGHT, 600, 'stone onto the anvil');
   yield* go(c, 2);
+};
+
+// ---- shortcuts that must fail ----
+
+/** @type {import('../../kit.mjs').Script} */
+const idle = function* () {};
+
+/** Earth stands on the anvil himself, lets everyone home, then runs for the vault door. */
+const earthHoldsTheAnvil = function* (c) {
+  yield* earthDown(c);
+  yield* jump(c, 1, { steerUntil: 38.5 }); // off the stone's top, onto the anvil beside it
+  yield* until(c, () => c.ent('anvil').s.on === 1, IN_RIGHT, 120, 'Earth on the anvil');
+  if (stoneX(c) >= 38 * TILE - 16) throw new Error('the stone went onto the anvil: not the cheat');
+  yield* until(c, () => ['fire', 'water', 'air'].every((e) => c.player(e).inDoor === 1), 0, 4000, 'the others home');
+  yield* go(c, 2);
+};
+
+/** Earth goes ahead of the stone to catch it below. */
+const earthGoesFirst = function* (c) {
+  yield* waitFlag(c, 'waterB');
+  yield* go(c, 37);
+  yield* drop(c);
+};
+
+/** Air touches the turbine and runs for the middle press before it shuts. */
+const airTapsAndRuns = function* (c) {
+  yield* dropAt(c, 37, 'press1', 'press 1 for Air');
+  c.flag('airM');
+  yield* go(c, 12);
+  yield* rise(c);
+  yield* until(c, () => c.tx >= 13.2 && c.me.grounded === 1, IN_RIGHT, 300, 'out of the draught');
+  yield* go(c, 5);
+  yield* dropAt(c, 4, 'press2', 'press 2 still open');
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -114,7 +163,11 @@ export const solutions = {
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth stands on the anvil instead of the stone', scripts: { fire, water, air, earth: earthHoldsTheAnvil } },
+        { name: 'Earth goes ahead of the stone to catch it below', scripts: { fire, water, air, earth: earthGoesFirst } },
+        { name: 'Air taps the turbine and runs for the middle press', scripts: { fire, water: idle, earth: idle, air: airTapsAndRuns } },
+      ],
     },
   ],
   roles: {
