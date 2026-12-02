@@ -1,40 +1,78 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Buffer Stop: the belt drives the stone to the end of the line unless somebody is standing there.
+// Fire works the belt from two lofts; Water is the buffer stop, first at the east end of the
+// tunnel (opening hatch A under Fire's first loft), then at the west end (opening hatch B, Fire's
+// way home).
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, interact, until, waitFlag } from '../../kit.mjs';
+
+const stoneX = (c) => c.ent('stone').s.x / TILE; // tile column of the stone's left edge
+
+/** Water climbs out of the tunnel through the manhole at column `col`, stepping off towards `dir`. */
+function* climbOut(c, col, dir) {
+  const goal = col * TILE + TILE / 2;
+  for (let t = 0; Math.abs(c.cx - goal) >= 4; t++) {
+    if (t > 300) throw new Error(`water could not line up under manhole ${col} (at ${c.tx.toFixed(2)})`);
+    yield c.cx < goal ? IN_RIGHT : IN_LEFT;
+  }
+  for (let t = 0; t < 14; t++) yield IN_JUMP;
+  yield* until(c, () => c.bottom <= 17 * TILE && c.me.grounded === 1, dir, 200, 'water to climb out of the manhole');
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+  // 1. Drive the stone west, away from the end where it is wanted, so Water can get behind it.
+  yield* go(c, 35);
+  yield* interact(c);
+  c.flag('west');
+  // 2. Water is at the east wall: drive the stone back east, onto her.
+  yield* waitFlag(c, 'buffered-east');
+  yield* interact(c);
+  yield* until(c, () => c.ent('hatch_a').s.d >= 30, 0, 900, 'hatch A to slide open');
+  // 3. Down through hatch A into the second loft. The first lever stays off.
+  yield* go(c, 22);
+  yield* until(c, () => c.bottom === 10 * TILE && c.me.grounded === 1, 0, 300, 'fire to land in loft 2');
+  yield* go(c, 17); // gem
+  yield* go(c, 13);
+  // 4. Lever 2 on: the stone runs west and lets Water out (hatch A shuts behind Fire).
+  yield* interact(c);
+  c.flag('freed');
+  // 5. Water is out: drive the stone east again, clear of the west manhole.
+  yield* waitFlag(c, 'out');
+  yield* interact(c);
+  // 6. Water is at the west end: the stone comes west and stops against her.
+  yield* waitFlag(c, 'buffered-west');
+  yield* interact(c);
+  yield* until(c, () => c.ent('hatch_b').s.d >= 30, 0, 900, 'hatch B to slide open');
+  yield* go(c, 28);
+  yield* until(c, () => c.bottom === 13 * TILE && c.me.grounded === 1, 0, 300, 'fire to drop home');
+  yield* go(c, 27);
+  c.flag('fire-home');
+  yield* until(c, () => false, 0, 1e9, 'the end');
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
-};
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+  yield* waitFlag(c, 'west');
+  yield* until(c, () => stoneX(c) < 16, 0, 900, 'the stone to pass the manhole');
+  // Down the manhole and east to the end of the line, against the belt.
+  yield* go(c, 18);
+  yield* until(c, () => c.bottom === 19 * TILE, 0, 120, 'water to land in the tunnel');
+  yield* until(c, () => c.tx >= 34.3, IN_RIGHT, 900, 'water to reach the east wall');
+  c.flag('buffered-east');
+  // Stand there. The stone comes back and stops against her.
+  yield* until(c, () => c.has('freed'), IN_RIGHT, 3000, 'Fire to free her');
+  yield* until(c, () => stoneX(c) < 16, IN_RIGHT, 900, 'the stone to clear the manhole');
+  yield* climbOut(c, 18, IN_LEFT);
+  c.flag('out');
+  // Fire sends the stone east again; down the west manhole behind it.
+  yield* go(c, 6);
+  yield* until(c, () => stoneX(c) > 8, 0, 900, 'the stone to leave the west end');
+  yield* go(c, 3);
+  yield* until(c, () => c.bottom === 19 * TILE && c.tx < 3.6, IN_LEFT, 300, 'water to drop in at the west end');
+  c.flag('buffered-west');
+  yield* until(c, () => c.has('fire-home'), IN_LEFT, 3000, 'Fire to get home');
+  yield* climbOut(c, 3, IN_RIGHT);
+  yield* go(c, 36);
+  yield* until(c, () => false, 0, 1e9, 'the end');
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -43,13 +81,13 @@ export const solutions = {
     {
       elements: ['fire', 'water'],
       scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      shortcuts: [],
     },
   ],
   roles: {
     'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+      fire: 'Works the belt from two lofts, driving the stone away from each end and back onto Water.',
+      water: 'The buffer stop: stands at the end of the line so the stone parks one body short, first at the east end, then at the west.',
     },
   },
 };
