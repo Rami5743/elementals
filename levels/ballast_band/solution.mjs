@@ -1,8 +1,9 @@
 // Ballast Band: one cage on a rope against a fixed ballast of 3. On the rope Air weighs 1/2,
 // Fire 1, Water 1, Earth 2. The cage sinks only for more than 3, climbs only for less than 3,
-// and stays put on a tie. Fire is the only one with no other way up; Water and Earth have no
-// other way down.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, waitFlag } from '../../kit.mjs';
+// and stays where it is on a tie. Everybody starts downstairs and every door is upstairs.
+// Earth (mud), Water (water) and Air (the draught) each have a way up of their own; Fire has
+// none, so the three of them climb up only to ride the cage back down and fetch him.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, waitFlag } from '../../kit.mjs';
 
 const RANGE = 12 * TILE;
 const cageDown = (c) => c.ent('cage').s.d >= RANGE - 1;
@@ -21,50 +22,77 @@ function* bound(c, x, hold = 14, max = 900) {
   throw new Error(`${c.me.element} could not bound to ${x} (at ${c.tx.toFixed(2)})`);
 }
 
-// Water: first aboard (1, the cage stays), first off at the bottom after Fire is on (a tie, it stays).
-const water = function* (c) {
-  yield* go(c, 12);                       // her gem, across the empty cage (1 < 3: it stays up)
-  yield* go(c, 15);                       // the far end of the cage
-  c.flag('W_on');
-  yield* until(c, () => cageDown(c), 0, 1500, 'the cage to reach the bottom');
+/** Straight up a ladder well, rung by rung, until standing on the upstairs floor (row 6). */
+function* climb(c, max = 1500) {
+  let h = 0, released = true;
+  for (let t = 0; t < max; t++) {
+    if (c.me.grounded === 1 && c.bottom === 6 * TILE) return;
+    if (c.me.grounded === 1 && released) { h = 14; released = false; }
+    if (h > 0) { h--; yield IN_JUMP; } else { released = true; yield 0; }
+  }
+  throw new Error(`${c.me.element} could not climb the well (at row ${(c.bottom / TILE).toFixed(2)})`);
+}
+
+/** Up the draught and out of it on side `dir` (-1 left, 1 right). */
+function* draught(c, dir) {
+  yield* go(c, 27);
+  yield* until(c, () => c.me.y < 3 * TILE, 0, 900, 'Air up the draught');
+  if (dir < 0) yield* until(c, () => c.tx <= 26.3, IN_LEFT, 300, 'Air out of the draught, left');
+  else yield* until(c, () => c.tx >= 27.7, IN_RIGHT, 300, 'Air out of the draught, right');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 6 * TILE, dir < 0 ? IN_LEFT : IN_RIGHT, 300, 'Air to land upstairs');
+}
+
+// Earth: up her well, first aboard (2), and at the bottom the anchor: last off, and her stepping
+// off is what sends Fire up. Then up her well a second time.
+const earth = function* (c) {
+  yield* go(c, 2);                        // through the mud and into her well
+  yield* climb(c);                        // her gem is half way up
+  yield* go(c, 15);
+  c.flag('E_on');
+  yield* until(c, () => cageDown(c), 0, 3000, 'the cage to reach the bottom');
   yield* waitFlag(c, 'F_on');
-  yield* until(c, () => c.tx <= 13.5, IN_LEFT, 300, 'Water off the cage');
-  c.flag('W_off');
-  yield* go(c, 10);
+  yield* go(c, 2);                        // off the cage: Fire and Water weigh 2 < 3 and go up
+  yield* climb(c);
+  yield* go(c, 6);
 };
 
-// Earth: second aboard (3, a tie: still it stays), last off: her stepping off is what sends Fire up.
-const earth = function* (c) {
-  yield* waitFlag(c, 'W_on');
+// Water: up her well, second aboard (3: a tie, it stays), and rides back up with Fire.
+const water = function* (c) {
+  yield* go(c, 35);                       // across her pool and into her well
+  yield* climb(c);
+  yield* go(c, 29);
+  yield* jump(c, -1, { steerUntil: 25.5 });  // over the draught's hole
+  yield* go(c, 20);
+  yield* waitFlag(c, 'E_on');
   yield* go(c, 16);
-  c.flag('E_on');
-  yield* waitFlag(c, 'W_off');
-  yield* until(c, () => c.player('water').x < 12 * TILE, 0, 600, 'Water to clear the way');
+  c.flag('W_on');
+  yield* waitFlag(c, 'F_on');
+  yield* until(c, () => c.ent('cage').s.d < RANGE - 8, 0, 1500, 'the cage to leave the bottom');
+  yield* until(c, () => cageUp(c), 0, 1500, 'the cage to reach the top');
   yield* go(c, 12);
 };
 
-// Air: the half that tips 3 into 3.5, first off at the bottom (back to a tie), then home on the draught.
+// Air: the half that tips 3 into 3.5; first off at the bottom (back to a tie), home on the draught.
 const air = function* (c) {
-  yield* waitFlag(c, 'E_on');
+  yield* waitFlag(c, 'W_on');
+  yield* draught(c, -1);                  // its gem is in the shaft
   yield* go(c, 17);                       // 3.5 > 3: down they go
-  yield* until(c, () => cageDown(c), 0, 1500, 'the cage to reach the bottom');
+  yield* until(c, () => cageDown(c), 0, 3000, 'the cage to reach the bottom');
   yield* bound(c, 24);                    // off to the right, over Fire
   c.flag('A_off');
-  yield* go(c, 27);                       // into the draught
-  yield* until(c, () => c.me.y < 3 * TILE, 0, 900, 'Air up the draught');
-  yield* until(c, () => c.tx >= 28.7, IN_RIGHT, 300, 'Air out of the draught');
+  yield* draught(c, 1);
   yield* go(c, 31);
 };
 
-// Fire: starts downstairs and is the only one who must end upstairs.
+// Fire: no way up but the cage.
 const fire = function* (c) {
-  yield* go(c, 29);                       // his gem
-  yield* go(c, 20);
+  yield* go(c, 21);
   yield* waitFlag(c, 'A_off');
   yield* go(c, 17);                       // onto the cage: 4, it stays down
   c.flag('F_on');
-  yield* until(c, () => cageUp(c), 0, 2000, 'the cage to carry Fire up');
-  yield* go(c, 6);
+  yield* until(c, () => c.ent('cage').s.d < RANGE - 8, 0, 1500, 'the cage to leave the bottom');
+  yield* until(c, () => cageUp(c), 0, 1500, 'the cage to carry Fire up');   // his gem is in the shaft
+  yield* go(c, 21);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -78,9 +106,9 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth,air': {
-      fire: 'The passenger: the only one with no way up but the cage, so the cage has to be brought down and then sent up with him alone.',
-      water: 'Weight 1 on the way down, and the one who steps off second so that the cage still ties at 3.',
-      earth: 'Weight 2: the anchor who holds the cage at the bottom on a tie and sends it up by stepping off last.',
+      fire: 'The passenger: the only one with no way up but the cage, so the cage has to be brought down and sent back up with him.',
+      water: 'Climbs her well only to ride back down as weight 1, then rides up again beside Fire.',
+      earth: 'Weight 2 and the anchor: holds the cage at the bottom on a tie and sends it up by stepping off last, then climbs a second time.',
       air: 'The half that tips Earth and Water (3) past the ballast; rides down as dead weight and flies home.',
     },
   },

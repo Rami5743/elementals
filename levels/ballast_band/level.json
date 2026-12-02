@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "description": "The cage climbs for anything lighter than its ballast and sinks for anything heavier. A tie holds it.",
+  "description": "Everyone has a way up but Fire. The cage climbs for less than its ballast, sinks for more, and a tie holds it.",
   "parTicks": 7200,
   "tiles": [
     "########################################",
@@ -37,20 +37,20 @@
     "########################################"
   ],
   "spawns": {
-    "water": [
-      19,
-      5
-    ],
     "earth": [
-      21,
-      5
-    ],
-    "air": [
-      23,
-      5
+      10,
+      17
     ],
     "fire": [
+      20,
+      17
+    ],
+    "air": [
       24,
+      17
+    ],
+    "water": [
+      29,
       17
     ]
   },
@@ -70,7 +70,8 @@
       "weights": [
         0,
         3
-      ]
+      ],
+      "speed": 1
     },
     {
       "type": "fan",
@@ -83,8 +84,20 @@
     },
     {
       "type": "exit",
-      "element": "fire",
+      "element": "earth",
       "x": 6,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 12,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 21,
       "y": 4
     },
     {
@@ -94,34 +107,22 @@
       "y": 4
     },
     {
-      "type": "exit",
-      "element": "water",
-      "x": 10,
-      "y": 16
-    },
-    {
-      "type": "exit",
-      "element": "earth",
-      "x": 12,
-      "y": 16
-    },
-    {
       "type": "gem",
       "element": "fire",
-      "x": 29,
-      "y": 17
+      "x": 17,
+      "y": 10
     },
     {
       "type": "gem",
       "element": "water",
-      "x": 12,
-      "y": 5
+      "x": 35,
+      "y": 11
     },
     {
       "type": "gem",
       "element": "earth",
-      "x": 13,
-      "y": 17
+      "x": 2,
+      "y": 11
     },
     {
       "type": "gem",
