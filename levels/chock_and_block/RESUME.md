@@ -1,13 +1,15 @@
 # RESUME — chock_and_block (3p, Fire + Earth + Air, motor off)
 
-**Design (two sentences).** A pulley whose counterweight pan hangs from a snatch block (ratio 2): a crate
-pushed under that geared pan ("the chock") stops it 44 px short, and the gearing doubles that, so the rider
-pan stops about three tiles below the top — a middle stop no weight can produce. Once the geared pan sits on
-the chock there is only 28 px under it, so only Air can crawl in and knock it out, and the rope then finishes
-its run (measured in a probe: Fire is blocked by the pan's edge, Air pushes the crate clean out and the pan
-drops the rest of the way).
+**Design (two sentences).** A pulley: Fire's cage (first platform, reached only through a low lava
+corridor) and a counterweight pan on a snatch block (ratio 3, own weight 1), on which Earth alone exactly
+balances Fire, so Earth needs Air on its head; a crate pushed under the raised geared pan stops it 11 px
+short, which the gearing turns into a 34 px stop for the cage, level with the torch corridor. Once the pan
+sits on the crate, Earth is trapped on it (walls; too high to jump out) and only Air, 28 px tall, fits under
+the pan to knock the crate out.
 
-**Passes:** nothing yet (no level.json).
-**Fails:** n/a.
-**Next:** fix the weights so the rider who stops at the middle has to continue to the top without coming
-back down, then write gen.mjs.
+**Passes:** `node kit.mjs check chock_and_block`: no problems, solved in 28.7 s, 3/3 gems.
+**Fails / missing:** solve is under the 30 s requirement; no shortcut scripts yet; NOTES.md, meta.json,
+ideas.mjs entry not written.
+**Next:** lengthen (another phase), write shortcuts (pass-by into the corridor; Air through the lava;
+Earth jumping off the propped pan; Fire/Earth pushing the propped crate), notes, meta, novelty, build.
+Generator: scratchpad `chock_and_block/gen.mjs`.
