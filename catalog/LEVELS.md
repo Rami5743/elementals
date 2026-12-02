@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 232 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 233 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (78)
@@ -481,7 +481,7 @@ Totals: 79 campaign levels, 232 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (79)
+## 3 players — this repo (80)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -796,6 +796,10 @@ Totals: 79 campaign levels, 232 in this repo, of which 11 now ship in the campai
   - idea: the plank forgets a flier, the rope remembers one. A seesaw lets go of a rider the instant their feet leave it; a pulley goes on counting whoever jumped off its pan until they land somewhere else. Both machines stand at the foot of one gale, and which one you take off from decides whether your weight stays behind.
   - ideas: plank-forgets-the-flier, rope-keeps-the-jumper, seesaw-balance, trigger-from-above, twist-order
   - features: ent:box ent:door ent:fan ent:plate ent:pulley ent:seesaw opt:fan:lifts-all opt:heavy-plate opt:required:2 opt:seesaw-range
+- **Stilts** `stilts` (3p: fire+water+earth) core=`a-stilt-holds-its-rider-as-long-as-it-is-tall` challenge=motor par=6000
+  - idea: a stilt stands as long as it is tall. Two sludge pits are crossed on stilts: two-wide upright doors standing twelve tiles up out of the sludge. A door opens from the bottom with its top edge fixed, so a stilt that has started down keeps bearing whoever stands on it until it has drawn its whole height up (about 1.5 s), while a stilt that is coming up is a floor the instant its key turns. Alternate stilts are wired straight and inverted to the same keys, so a key never gives you a whole causeway: every switch raises the half you are not on and starts lowering the half you are on, and the crossing is one hop per switch, inside that grace.
+  - ideas: stilt-stands-as-long-as-it-is-tall, liquid-lane, twist-stranding
+  - features: ent:door ent:plate opt:heavy-plate opt:invert:door tile:lava tile:one-way tile:sludge tile:water
 
 ## 3 players — campaign (30)
 

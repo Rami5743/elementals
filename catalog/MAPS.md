@@ -8778,6 +8778,61 @@ Entities:
   *  gem_14       gem        at (26,14)  earth
 ```
 
+## Stilts (`stilts`) — 3p, core `a-stilt-holds-its-rider-as-long-as-it-is-tall`
+
+```
+Stilts (stilts) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #......................................#
+ 2  #......................................#
+ 3  #......................................#
+ 4  #......................................#
+ 5  #......................................#
+ 6  #...!..............!...............XXX!#
+ 7  #p@@@..............!.........*.....XXX!#
+ 8  ######.DD.DD.DD.DD.####=#.DD.DD.DD.###=#
+ 9  ######.DD.DD.DD.DD.##p*.#.DD.DD.DD.p*..#
+10  ######.DD.DD.DD.DD.###W##.DD.DD.DD.#LL##
+11  ######.DD.DD.DD.DD.######.DD.DD.DD.#####
+12  ######.DD.DD.DD.DD.######.DD.DD.DD.#####
+13  ######.DD.DD.DD.DD.######.DD.DD.DD.#####
+14  ######.DD.DD.DD.DD.######.DD.DD.DD.#####
+15  ######.DD.DD.DD.DD.######.DD.DD.DD.#####
+16  ######.DD.DD.DD.DD.######.DD.DD.DD.#####
+17  ######.DD.DD.DD.DD.######.DD.DD.DD.#####
+18  ######.DD.DD.DD.DD.######.DD.DD.DD.#####
+19  ######.DD.DD.DD.DD.######.DD.DD.DD.#####
+20  ######SSSSSSSSSSSSS######SSSSSSSSSS#####
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (2,7)  fire (3,7)  water (4,7)
+Entities:
+  D  s1a          door       at (7,8)  2x12  <- near_key, water_key
+  D  s1b          door       at (10,8)  2x12  <- near_key, water_key  invert
+  D  s1c          door       at (13,8)  2x12  <- near_key, water_key
+  D  s1d          door       at (16,8)  2x12  <- near_key, water_key  invert
+  D  s2a          door       at (26,8)  2x12  <- island_key, lava_key
+  D  s2b          door       at (29,8)  2x12  <- island_key, lava_key  invert
+  D  s2c          door       at (32,8)  2x12  <- island_key, lava_key
+  p  near_key     plate      at (1,7)  -> s1a, s1b, s1c, s1d  weight heavy
+  p  water_key    plate      at (21,9)  -> s1a, s1b, s1c, s1d
+  p  island_key   plate      at (19,7)  -> s2a, s2b, s2c  weight heavy
+  p  lava_key     plate      at (35,9)  -> s2a, s2b, s2c
+  *  gem_water    gem        at (22,9)  water
+  *  gem_fire     gem        at (36,9)  fire
+  *  gem_earth    gem        at (29,7)  earth
+  !  checkpoint_14 checkpoint at (4,6)
+  !  checkpoint_15 checkpoint at (19,6)
+  !  checkpoint_16 checkpoint at (38,6)
+  X  exit_17      exit       at (35,6)  earth
+  X  exit_18      exit       at (36,6)  water
+  X  exit_19      exit       at (37,6)  fire
+  "  sign_20      sign       at (6,2)  "A stilt stands as long as it is tall."
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
