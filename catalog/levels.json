@@ -3077,6 +3077,37 @@
   ]
  },
  {
+  "id": "ballast_band",
+  "name": "Ballast Band",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "climb-up-only-to-ride-down-as-the-passengers-ballast",
+  "ideas": [
+   "tie-holds-the-cage",
+   "climb-up-to-ride-down",
+   "twist-backwards"
+  ],
+  "order": 373,
+  "line": "a rope cage against a fixed ballast that no rider can change, so it sinks only for more than the ballast, climbs only for less, and stays put on a tie; and a party in which everybody but the passenger can climb on their own, so the climbers' first job is to go up only to ride back down as weight.",
+  "tokens": [
+   "ent:fan",
+   "ent:pulley",
+   "opt:fan:lifts-air",
+   "opt:seesaw-range",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "beacon_chain",
   "name": "Beacon Chain",
   "source": "mine",
