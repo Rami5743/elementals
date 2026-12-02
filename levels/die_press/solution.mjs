@@ -26,6 +26,11 @@ function* rise(c) {
 
 /** The keepers' way home once the stone lies on the anvil. */
 function* homeFromTop(c, exitX) {
+  yield* go(c, 26);
+  yield* jump(c, 1, { steerUntil: 27.5 });  // onto the step
+  yield* jump(c, 1, { steerUntil: 31 });    // up into the high passage over the crawlway
+  yield* go(c, 37);                         // and down the press column
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 6 * TILE, 0, 120, 'Fire on the grating');
   yield* dropAt(c, 37, 'press1', 'press 1 open for good');
   yield* homeFromMiddle(c, exitX);
 }
@@ -146,6 +151,19 @@ const earthGoesFirst = function* (c) {
   yield* drop(c);
 };
 
+/** After the first stamp Earth climbs the press column to the hall, to keep the top plate himself. */
+const earthClimbsToTheHall = function* (c) {
+  yield* waitFlag(c, 'waterB');
+  yield* until(c, () => stoneX(c) >= 37 * TILE - 0.5, IN_RIGHT, 900, 'stone into press 1');
+  yield* go(c, 35);
+  c.flag('stone1');
+  yield* until(c, below(c, 7), 0, 600, 'stamp 1');
+  yield* until(c, () => open(c, 'press1'), 0, 600, 'press 1 open again');
+  yield* go(c, 37);
+  yield* jump(c, -1, { steerUntil: 30 });   // three tiles up to the high passage
+  yield* go(c, 20);
+};
+
 /** Air touches the turbine and runs for the middle press before it shuts. */
 const airTapsAndRuns = function* (c) {
   yield* dropAt(c, 37, 'press1', 'press 1 for Air');
@@ -166,6 +184,7 @@ export const solutions = {
       shortcuts: [
         { name: 'Earth stands on the anvil instead of the stone', scripts: { fire, water, air, earth: earthHoldsTheAnvil } },
         { name: 'Earth goes ahead of the stone to catch it below', scripts: { fire, water, air, earth: earthGoesFirst } },
+        { name: 'Earth climbs to the hall to keep the top plate', scripts: { fire, water, air, earth: earthClimbsToTheHall } },
         { name: 'Air taps the turbine and runs for the middle press', scripts: { fire, water: idle, earth: idle, air: airTapsAndRuns } },
       ],
     },

@@ -4369,6 +4369,39 @@
   ]
  },
  {
+  "id": "die_press",
+  "name": "Die Press",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 10000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "every-stamp-costs-a-keeper-on-its-floor",
+  "ideas": [
+   "press-cascade-strands-a-keeper-per-floor",
+   "single-file-stone",
+   "one-way-press",
+   "machine-strands-operator"
+  ],
+  "order": 370,
+  "line": "a cascade of presses down a stack of storeys, where every stamp costs a player. The stone goes down only when a one-tile door shuts on it and pushes it through the grating it lies on; each press is held open by a keeper on its own storey, so the stamp is the keeper *letting go*, and the keeper can never follow it. Three storeys, three stamps, three keepers left behind, and one pusher: the whole party.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "dismount",
   "name": "Dismount",
   "source": "mine",
