@@ -1,0 +1,152 @@
+{
+  "id": "top_hat",
+  "name": "Top Hat",
+  "order": 178,
+  "description": "The wind takes anyone bareheaded. There is one hat, and Fire has to go home in it.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "Jump up under the crate on a grating and you are wearing it. Drop through the grating and it stays behind.",
+    "Nobody wearing the crate is lifted by the wind, so only the one in the hat can stand on the floor of the well.",
+    "Fire's door is at the foot of the well: he can only walk in wearing the crate.",
+    "The plate on the well floor holds Water's door. Whoever wears the hat can hold it too."
+  ],
+  "tiles": [
+    "########################################",
+    "######.........#########################",
+    "######.........#########################",
+    "######.........#########################",
+    "#......................................#",
+    "#........#.#...........................#",
+    "#.........=............................#",
+    "#......................................#",
+    "########WWWWW###.....########..######.##",
+    "################.....########..######.##",
+    "################.....########..######.##",
+    "################.....########..######.##",
+    "#....................##................#",
+    "#....................##................#",
+    "#....................##................#",
+    "#.....................#................#",
+    "#................#....#................#",
+    "##################==#####.##############",
+    "##################........##############",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      4,
+      16
+    ],
+    "water": [
+      2,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "hat",
+      "type": "box",
+      "x": 10,
+      "y": 5
+    },
+    {
+      "id": "well",
+      "type": "fan",
+      "x": 17,
+      "y": 4,
+      "w": 4,
+      "h": 12,
+      "strength": 2
+    },
+    {
+      "id": "well_w",
+      "type": "fan",
+      "x": 16,
+      "y": 4,
+      "h": 13,
+      "strength": 2
+    },
+    {
+      "id": "well_foot",
+      "type": "fan",
+      "x": 18,
+      "y": 16,
+      "w": 3,
+      "strength": 2
+    },
+    {
+      "id": "chimney",
+      "type": "fan",
+      "x": 29,
+      "y": 4,
+      "w": 2,
+      "h": 13,
+      "strength": 2
+    },
+    {
+      "id": "pg",
+      "type": "plate",
+      "x": 18,
+      "y": 16,
+      "w": 2,
+      "targets": [
+        "dw"
+      ]
+    },
+    {
+      "id": "pu",
+      "type": "plate",
+      "x": 27,
+      "y": 7,
+      "targets": [
+        "dp"
+      ]
+    },
+    {
+      "id": "dw",
+      "type": "door",
+      "x": 4,
+      "y": 4,
+      "h": 4
+    },
+    {
+      "id": "dp",
+      "type": "door",
+      "x": 22,
+      "y": 18,
+      "h": 1
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 18
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 35,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 1,
+      "y": 6
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 21,
+      "y": 15
+    }
+  ]
+}
