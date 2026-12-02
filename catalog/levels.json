@@ -3616,6 +3616,39 @@
   ]
  },
  {
+  "id": "census",
+  "name": "Census",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+earth"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-middle-room-keys-both-gates",
+  "ideas": [
+   "middle-room-counts-for-both-gates",
+   "exact-count-gate",
+   "seam-is-two-keys",
+   "twist-backwards"
+  ],
+  "order": 175,
+  "line": "two exact-count gates in a row, each counting only the plates in the two rooms beside it, so the plates of the middle room count for both gates at once.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:required:3",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "chockstone",
   "name": "Chockstone",
   "source": "mine",

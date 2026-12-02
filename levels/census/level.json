@@ -1,0 +1,198 @@
+{
+  "id": "census",
+  "name": "Census",
+  "order": 175,
+  "description": "Both gates open for exactly two pressed plates. Not one fewer, and not one more.",
+  "supports": [
+    [
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Each gate counts the pressed plates in the two rooms beside it, and opens only at exactly two.",
+    "Somebody standing on the join of two plates presses both of them. Only Earth presses a heavy one.",
+    "Water has to go the wrong way first.",
+    "The crate can only ever go where Water pushes it in the last room, and it can never come back off that plate.",
+    "To let the last one through, the one already across has to add a plate, and the last one has to step off theirs."
+  ],
+  "spawns": {
+    "water": [
+      23,
+      17
+    ],
+    "earth": [
+      2,
+      17
+    ]
+  },
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.........#..............#.............#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "##########S##############S###....#######",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "entities": [
+    {
+      "id": "g0_low",
+      "type": "door",
+      "x": 10,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 2
+    },
+    {
+      "id": "g0_high",
+      "type": "door",
+      "x": 10,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 3,
+      "invert": true
+    },
+    {
+      "id": "g1_low",
+      "type": "door",
+      "x": 25,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 2
+    },
+    {
+      "id": "g1_high",
+      "type": "door",
+      "x": 25,
+      "y": 14,
+      "w": 1,
+      "h": 4,
+      "required": 3,
+      "invert": true
+    },
+    {
+      "id": "a1",
+      "type": "plate",
+      "x": 4,
+      "y": 17,
+      "targets": [
+        "g0_low",
+        "g0_high"
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "plate",
+      "x": 5,
+      "y": 17,
+      "targets": [
+        "g0_low",
+        "g0_high"
+      ]
+    },
+    {
+      "id": "bh",
+      "type": "plate",
+      "x": 15,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "g0_low",
+        "g0_high",
+        "g1_low",
+        "g1_high"
+      ]
+    },
+    {
+      "id": "bp",
+      "type": "plate",
+      "x": 16,
+      "y": 17,
+      "targets": [
+        "g0_low",
+        "g0_high",
+        "g1_low",
+        "g1_high"
+      ]
+    },
+    {
+      "id": "cp",
+      "type": "plate",
+      "x": 32,
+      "y": 18,
+      "targets": [
+        "g1_low",
+        "g1_high"
+      ]
+    },
+    {
+      "id": "ch",
+      "type": "plate",
+      "x": 34,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "g1_low",
+        "g1_high"
+      ]
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 30,
+      "y": 18
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 8,
+      "y": 13
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 16,
+      "y": 13.5
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 13,
+      "text": "Each gate: exactly 2 plates"
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
+      "y": 16
+    }
+  ]
+}
