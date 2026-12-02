@@ -22,21 +22,17 @@ function* climbOut(c, dir, what) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  // 1. Bareheaded up the well; the gem at the west end of the gallery.
-  yield* rideUp(c, IN_RIGHT, 16.7, IN_LEFT, 'Fire up the well');
-  yield* go(c, 2);
-  // 2. Back east over the top of the well to the gallery plate: the crawlway door opens.
-  yield* go(c, 15);
-  yield* until(c, () => standsOn(c, 8) && c.tx > 21.5, IN_RIGHT, 600, 'Fire to cross the top of the well');
-  yield* go(c, 22.6);
-  yield* jump(c, 1, { steerUntil: 25.6 });
+  // 1. Bareheaded up the well, off to the east, to the gallery plate: the crawlway door opens.
+  yield* rideUp(c, IN_RIGHT, 16.7, IN_RIGHT, 'Fire up the well');
   yield* go(c, 27);
   c.flag('fire-on-pu');
   // 3. Water has dropped the hat on the well floor, come out of the crawlway and up the chimney.
   //    Give her the plate, and go down the hole into the east hall.
-  yield* until(c, () => c.has('water-up'), 0, 4000, 'Water to come up the chimney');
-  yield* go(c, 24);
-  yield* until(c, () => standsOn(c, 17), IN_LEFT, 200, 'Fire to drop into the east hall');
+  yield* until(c, () => c.has('water-waiting'), 0, 4000, 'Water to come back with her gem');
+  yield* until(c, () => standsOn(c, 8) && c.tx > 31.3, IN_RIGHT, 600, 'Fire to cross the top of the chimney');
+  yield* go(c, 37);
+  yield* until(c, () => standsOn(c, 17), 0, 200, 'Fire to drop into the east hall');
+  yield* until(c, () => standsOn(c, 17) && c.tx < 28.3, IN_LEFT, 600, 'Fire to cross the foot of the chimney');
   // 4. Down the hole in the hall floor and west along the crawlway (Water holds its door) to the
   //    cell under the well floor.
   yield* go(c, 25);
@@ -54,31 +50,41 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  // 1. Into the pool, under the grating, and up through it: Water is wearing the crate.
-  yield* go(c, 5);
+  // 1. Bareheaded up the well behind Fire, off to the west.
+  yield* until(c, () => c.player('fire').y < 11 * TILE, 0, 600, 'Fire to go up the well');
+  yield* rideUp(c, IN_RIGHT, 16.7, IN_LEFT, 'Water up the well');
+  // 2. Into the pool in the gallery floor, under the grating, and up through it: she wears the crate.
+  yield* go(c, 10);
   yield* jump(c, 0);
-  yield* until(c, () => standsOn(c, 15), 0, 120, 'Water to land on the hat stand');
-  yield* until(c, () => standsOn(c, 17), IN_RIGHT, 120, 'Water to come down off the stand');
-  // 2. Out onto the floor of the well: the hat keeps her on the ground.
+  yield* until(c, () => standsOn(c, 6), 0, 120, 'Water to land on the hat stand');
+  yield* until(c, () => standsOn(c, 8), IN_RIGHT, 120, 'Water to come down off the stand');
+  // 3. Into the well wearing it: the wind cannot hold her, and she falls to the well floor.
   yield* until(c, () => c.has('fire-on-pu'), 0, 3000, 'Fire to hold the crawlway door');
+  yield* until(c, () => c.tx > 16.6, IN_RIGHT, 300, 'Water to walk into the well');
+  yield* until(c, () => standsOn(c, 17), 0, 300, 'Water to fall to the well floor');
   yield* go(c, 18);
-  // 3. Drop through the grating: the crate stays on the plate. Out along the crawlway.
+  // 4. Drop through the grating: the crate stays on the plate. Out along the crawlway.
   yield* drop(c);
   yield* until(c, () => standsOn(c, 19), 0, 120, 'Water to land under the well floor');
   yield* climbOut(c, IN_RIGHT, 'Water to climb into the east hall');
-  // 4. Bareheaded up the chimney, off to the east of it.
+  // 5. Bareheaded up the chimney, off to the east of it.
   yield* rideUp(c, IN_RIGHT, 28.8, IN_RIGHT, 'Water up the chimney');
-  yield* go(c, 33);
-  c.flag('water-up');
-  // 5. Fire goes down the hole: take the plate, so that he can get into the crawlway.
-  yield* until(c, () => c.player('fire').y > 9 * TILE, 0, 600, 'Fire to drop down the hole');
-  yield* go(c, 31);
-  yield* until(c, () => standsOn(c, 8) && c.tx < 28.3, IN_LEFT, 600, 'Water to cross the top of the chimney');
+  // 6. While Fire holds the crawlway, her gem at the east end, then over his head to wait.
+  yield* go(c, 35);
+  yield* until(c, () => standsOn(c, 8) && c.tx < 28.4, IN_LEFT, 600, 'Water to cross the top of the chimney');
+  yield* go(c, 28.6);
+  yield* jump(c, -1, { steerUntil: 25.4 });
+  yield* go(c, 25);
+  c.flag('water-waiting');
+  // 7. Fire goes down the hole: take the plate, so that he can get into the crawlway.
+  yield* until(c, () => c.player('fire').y > 9 * TILE, 0, 900, 'Fire to drop down the hole');
   yield* go(c, 27);
-  // 6. Fire wears the hat on the well floor plate: her door is open. Back over the chimney, home.
-  yield* until(c, () => c.has('fire-on-pg') && c.ent('dw').s.open >= 128, 0, 3000, 'Fire to hold the well plate');
-  yield* until(c, () => standsOn(c, 8) && c.tx > 31.5, IN_RIGHT, 600, 'Water to cross the chimney again');
-  yield* go(c, 38);
+  // 8. Fire wears the hat on the well floor plate: her door is open. West over the well, home.
+  yield* until(c, () => c.has('fire-on-pg'), 0, 3000, 'Fire to hold the well plate');
+  yield* go(c, 21.2);
+  yield* until(c, () => standsOn(c, 8) && c.tx < 15.3, IN_LEFT, 600, 'Water to cross the top of the well');
+  yield* until(c, () => c.ent('dw').s.open >= 128, 0, 600, 'her door');
+  yield* go(c, 1);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
