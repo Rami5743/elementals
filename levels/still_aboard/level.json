@@ -2,7 +2,7 @@
   "id": "still_aboard",
   "name": "Still Aboard",
   "order": 277,
-  "description": "You can leave the pan without getting off it.",
+  "description": "The rope remembers whoever jumped off it. The plank does not.",
   "supports": [
     [
       "fire",
@@ -12,9 +12,9 @@
   ],
   "parTicks": 5400,
   "hints": [
-    "Earth only goes up on the right-hand pan, and only both of you together outweigh it.",
-    "The plate at the top of the gale opens the gallery door.",
-    "Until you land somewhere else, the rope still counts you on the pan you jumped from."
+    "The gallery door needs the plate at the top of the gale and the plank held level, both at once.",
+    "Only one of you on the near end holds the plank level.",
+    "Until you land somewhere else, the rope still counts you on the pan you jumped from. The plank does not."
   ],
   "tiles": [
     "########################################",
@@ -32,25 +32,25 @@
     "########....##############.............#",
     "########....##############.............#",
     "########....##############.............#",
-    "########....##############..############",
-    "########....................############",
-    "########....................############",
-    "########....................############",
+    "########....###.##########..############",
+    "########......#.#...........############",
+    "########......#.#...........############",
+    "########........#...........############",
     "########..################..############",
     "########################################",
     "########################################"
   ],
   "spawns": {
     "fire": [
-      20,
+      11,
       18
     ],
     "water": [
-      22,
+      10,
       18
     ],
     "earth": [
-      24,
+      18,
       18
     ]
   },
@@ -59,20 +59,20 @@
       "id": "rope",
       "type": "pulley",
       "x": 8,
-      "y": 11,
+      "y": 7,
       "w": 2,
       "to": [
         26,
         19,
         2
       ],
-      "range": 8,
-      "ratio": 2,
+      "range": 12,
+      "ratio": 3,
       "weights": [
         0,
         0.5
       ],
-      "speed": 1.2
+      "speed": 0.4
     },
     {
       "id": "gale",
@@ -94,11 +94,35 @@
       ]
     },
     {
+      "id": "plank",
+      "type": "seesaw",
+      "x": 12,
+      "y": 18,
+      "w": 4,
+      "range": 2
+    },
+    {
+      "id": "weight",
+      "type": "box",
+      "x": 15,
+      "y": 17
+    },
+    {
+      "id": "level_plate",
+      "type": "plate",
+      "x": 15,
+      "y": 17,
+      "targets": [
+        "gallery_door"
+      ]
+    },
+    {
       "id": "gallery_door",
       "type": "door",
       "x": 28,
       "y": 12,
-      "h": 3
+      "h": 3,
+      "required": 2
     },
     {
       "id": "scale",
@@ -115,19 +139,18 @@
       "type": "door",
       "x": 22,
       "y": 3,
-      "h": 3,
-      "latch": true
+      "h": 3
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 13,
-      "y": 17
+      "x": 29,
+      "y": 13
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 31,
+      "x": 32,
       "y": 4
     },
     {
@@ -138,15 +161,15 @@
     },
     {
       "type": "gem",
-      "element": "water",
-      "x": 8,
-      "y": 10
+      "element": "fire",
+      "x": 12,
+      "y": 17
     },
     {
       "type": "gem",
-      "element": "fire",
-      "x": 17,
-      "y": 5
+      "element": "water",
+      "x": 9,
+      "y": 6
     },
     {
       "type": "gem",
