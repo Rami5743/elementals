@@ -26,3 +26,5 @@ on a boulder resting on `=`, varying: door y one row above vs. overlapping the `
 platform at the `=` row instead of on the tile. If no geometry stamps, the core idea is dead and the level
 needs a different spine. NOTES.md, meta.json, the coined idea in tools/ideas.mjs and shortcut scripts are
 not written yet.
+
+Status 18:2x: check PASSES (64.3 s, 4/4 gems, all four necessary). Fix was: Earth must step clear of the press column (a body overlapping it is a doorstop), and the anvil moved to the vault wall. Still to do: early-drop recovery (Earth dropping ahead of the stone strands it), shortcut scripts, NOTES, meta, ideas key, build+catalog.

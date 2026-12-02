@@ -18,12 +18,6 @@ function* dropAt(c, x, press, what) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= (row + 2) * TILE, 0, 300, 'landing below');
 }
 
-/** Hop left over the parked stone and the step beside it. */
-function* hopLeft(c, toX) {
-  yield* jump(c, -1, { steerUntil: toX });
-  yield* go(c, toX);
-}
-
 /** The keepers' way home once the stone lies on the anvil. */
 function* homeFromTop(c, exitX) {
   yield* dropAt(c, 37, 'press1', 'press 1 open for good');
@@ -35,8 +29,6 @@ function* homeFromMiddle(c, exitX) {
 }
 function* homeFromBottom(c, exitX) {
   yield* dropAt(c, 37, 'press3', 'press 3 open for good');
-  yield* go(c, 22);
-  yield* hopLeft(c, 17);
   yield* go(c, exitX);
 }
 
@@ -89,6 +81,7 @@ const earth = function* (c) {
   yield* waitFlag(c, 'waterB');
   // top hall: push the stone into press 1's doorway
   yield* until(c, () => stoneX(c) >= 37 * TILE - 0.5, IN_RIGHT, 900, 'stone into press 1');
+  yield* go(c, 35);                       // stand clear: a body under the press holds it up
   c.flag('stone1');
   yield* until(c, below(c, 7), 0, 600, 'stamp 1');
   yield* dropAt(c, 37, 'press1', 'press 1 for Earth');
@@ -96,6 +89,7 @@ const earth = function* (c) {
   // middle: step off to the right, push left into press 2
   yield* until(c, () => c.tx >= 38.2 && c.me.grounded === 1, IN_RIGHT, 300, 'off the stone');
   yield* until(c, () => stoneX(c) <= 4 * TILE + 0.5, IN_LEFT, 1500, 'stone into press 2');
+  yield* go(c, 6);
   c.flag('stone2');
   yield* until(c, below(c, 11), 0, 600, 'stamp 2');
   yield* dropAt(c, 4, 'press2', 'press 2 for Earth');
@@ -103,14 +97,14 @@ const earth = function* (c) {
   // bottom: step off to the left, push right into press 3
   yield* until(c, () => c.tx <= 3.3 && c.me.grounded === 1, IN_LEFT, 300, 'off the stone');
   yield* until(c, () => stoneX(c) >= 37 * TILE - 0.5, IN_RIGHT, 1500, 'stone into press 3');
+  yield* go(c, 35);
   c.flag('stone3');
   yield* until(c, below(c, 15), 0, 600, 'stamp 3');
   yield* dropAt(c, 37, 'press3', 'press 3 for Earth');
   c.flag('earthV');
-  // vault: step off to the right, push left onto the anvil
-  yield* until(c, () => c.tx >= 38.2 && c.me.grounded === 1, IN_RIGHT, 300, 'off the stone');
-  yield* until(c, () => stoneX(c) <= 20 * TILE + 0.5, IN_LEFT, 1500, 'stone onto the anvil');
-  yield* hopLeft(c, 17);
+  // vault: step off to the left, push right onto the anvil
+  yield* until(c, () => c.tx <= 36.3 && c.me.grounded === 1, IN_LEFT, 300, 'off the stone');
+  yield* until(c, () => stoneX(c) >= 38 * TILE - 0.5, IN_RIGHT, 600, 'stone onto the anvil');
   yield* go(c, 2);
 };
 
