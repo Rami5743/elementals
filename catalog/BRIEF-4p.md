@@ -63,6 +63,7 @@ together. `twist-undo`×39, `quorum`×33, `twist-order`×13, `timed-window`×10,
 - `bridge-outlasts-a-passing-load` — A plate hung at a stop in a lift's shaft cannot tell a load that stops there from one that rides past, but a long wide door wired inverted to it can: it closes into a bridge at 4 px a tick, so a seven- or eight-tile bridge needs the plate held for about a second, longer than any load takes to pass. A crate that rides past half-builds the bridge and takes it away again; only a crate that stops at the plate completes it. The stops of a moving machine become keys while the stretch between them stays dead, and anyone who runs out along the half-built bridge drops into the trench under it.
 - `ice-sinks-only-under-fire` — Ice melts only where Fire touches it, and the blocks around the one he melts never fall (measured: a block under Fire's feet goes after 20 ticks of standing, he drops a tile onto the next, so a stack of ice in a one-wide shaft sinks under him a tile every 30 ticks and stops the moment he steps off; walked into from the side, only the block beside his body goes and everything above it stays hanging). So a shaft packed with ice is a lift that only goes down and only Fire drives, and Fire can cut it in two: a stone corked into a notch on top of the stack holds its plate for the whole level, because Fire takes the stack out from under it at the waist, from a one-tile corridor where he cannot jump and so touches nothing but that one block, and rides the lower half down while the top half and the stone stay where they were. Nobody else can lower the stack, nobody can stand on it while the stone is there, and once Fire has ridden it away the shaft below the cut is an open drop for the rest of the party.
 - `middle-room-counts-for-both-gates` — Two exact-count gates in a row (each an ordinary door that opens at k pressed plates beside an inverted door that shuts at k + 1, over a sludge sill nobody can stand on), and each gate counts only the plates of the two rooms beside it, so the plates of the room between them count for both. A key held in the middle room opens the way ahead and the way back at once, and a body leaving it takes its keys off both gates at the same moment, so nobody can hand the party through one gate without also deciding what the other one reads. A body on the join of two plates is two keys (only Earth on a heavy join), so one player can be a whole gate's worth of keys and has to stop being two at the right moment; a crate parked on a plate in the last room is a key that never moves again, so the last crossings are built around it: the one already across must ADD a key (and the gate shuts) so that the last one can step OFF theirs and open it. The party crosses by trading keys over three rooms, which sends the light player the wrong way first.
+- `dial-stops-where-you-let-go` — A crate riding a slow loop shuttle in a sealed slot is the hand of a dial, and plates hung along the slot are its marks: each mark is one door, open exactly while the hand stands on it. The shuttle runs only while somebody holds a button, so the dial is set by letting go on the mark (a one-tile mark at 0.5 px a tick is a window of about 100 ticks; overshoot and the hand has to go to the end and come back). Every button is at the bottom of a well whose only way out is a fan wired to one mark, so whoever turns the dial is shut in until it points at their own well, and only one way through the level is open at a time: two players free each other by turns, each setting the dial for the other from the bottom of a hole.
 
 ## Pairings not yet seen at this count
 
@@ -72,6 +73,7 @@ target.
 - belt-plate-held-only-by-a-jam + pound-chain
 - airlock-with-no-room + turbine-out-of-reach
 - boost-strands-the-springboard + boulder-float
+- dial-stops-where-you-let-go + freeze-bridge
 - boulder-float + lid-roofs-its-pier
 - holder-corks-the-other-road + pound-chain
 - ferry-runs-only-while-you-hop + lock-per-element
@@ -79,7 +81,6 @@ target.
 - boulder-float + ice-sinks-only-under-fire
 - firewall-is-fires-floor + lock-per-element
 - ice-sinks-only-under-fire + low-roof-no-jump
-- glide-dismount + turbine-out-of-reach
 
 ## This repo's 4-player levels
 

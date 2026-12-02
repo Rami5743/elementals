@@ -60,13 +60,79 @@ const water = function* (c) {
   yield* go(c, 35);
 };
 
+// ---- Shortcuts that must fail ----
+
+/** Fire runs the dial alone, stops it on B and tries to climb out of the well to the open hatch. */
+const fireStopsOnBAndClimbs = function* (c) {
+  yield* go(c, 1.6);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 13 * TILE, 0, 200, 'to land in the well');
+  yield* go(c, 4);
+  yield* runDial(c, () => on(c, 'markB'), 'the hand to reach B');
+  for (let i = 0; i < 6; i++) {
+    yield* go(c, 2);
+    yield* jump(c, 1, { steerUntil: 4 });
+  }
+  yield* go(c, 18); // the hatch is open, if only he could get there
+};
+const waterWaitsOnTheHatch = function* (c) {
+  yield* go(c, 12);
+  yield* wait(c, 5000);
+};
+
+/** Both go down the left well; Fire jumps out from Water's head. */
+const waterIsTheStep = function* (c) {
+  yield* go(c, 1.6);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 13 * TILE, 0, 200, 'to land in the well');
+  yield* go(c, 1.5);
+  c.flag('stepReady');
+  yield* wait(c, 5000);
+};
+const fireJumpsFromHerHead = function* (c) {
+  yield* until(c, () => c.has('stepReady'), 0, 600, 'Water in the well');
+  yield* go(c, 1.6);
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'to land on Water');
+  for (let i = 0; i < 6; i++) {
+    yield* jump(c, 0, { hold: 30 });
+    yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'to land');
+    yield* go(c, 1.5);
+    yield* until(c, () => c.me.grounded === 1, 0, 200, 'to land');
+  }
+  yield* go(c, 5); // out on the hall floor, if the step worked
+};
+
+/** Water takes the open gate home as soon as Fire's run of the dial reaches C; Fire is left upstairs. */
+const fireHoldsUntilWaterIsHome = function* (c) {
+  yield* go(c, 1.6);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 13 * TILE, 0, 200, 'to land in the well');
+  yield* go(c, 4);
+  yield* runDial(c, () => c.has('waterHome') && on(c, 'markA'), 'Water home and the hand on A', 5000);
+  yield* until(c, () => c.bottom < 7 * TILE - 40, IN_LEFT, 600, 'fan 1 to lift me out');
+  yield* until(c, () => c.tx > 3.5 && c.me.grounded === 1, IN_RIGHT, 300, 'to step out onto the hall floor');
+  yield* go(c, 18);
+  yield* until(c, () => c.bottom >= 13 * TILE, 0, 3000, 'the hatch to open with nobody at a button');
+  yield* go(c, 37);
+};
+const waterGoesHomeFirst = function* (c) {
+  yield* go(c, 18);
+  yield* until(c, () => c.bottom >= 13 * TILE && c.me.grounded === 1, 0, 3000, 'the hatch to drop me');
+  yield* go(c, 29);
+  yield* until(c, () => c.ent('gateR').s.open >= 64, 0, 3000, 'the gate to R');
+  yield* go(c, 35);
+  c.flag('waterHome');
+  yield* wait(c, 5000);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water'],
       scripts: { fire, water },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire stops the hand on B himself and climbs out to the open hatch', scripts: { fire: fireStopsOnBAndClimbs, water: waterWaitsOnTheHatch } },
+        { name: 'Fire jumps out of the well from Water\'s head', scripts: { fire: fireJumpsFromHerHead, water: waterIsTheStep } },
+        { name: 'Water goes home through the gate on C, leaving Fire upstairs', scripts: { fire: fireHoldsUntilWaterIsHome, water: waterGoesHomeFirst } },
+      ],
     },
   ],
   roles: {
