@@ -2,7 +2,7 @@
 // Fire works the belt from two lofts; Water is the buffer stop, first at the east end of the
 // tunnel (opening hatch A under Fire's first loft), then at the west end (opening hatch B, Fire's
 // way home).
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, interact, until, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, interact, until, wait, waitFlag } from '../../kit.mjs';
 
 const stoneX = (c) => c.ent('stone').s.x / TILE; // tile column of the stone's left edge
 
@@ -78,13 +78,84 @@ const water = function* (c) {
   yield* until(c, () => false, 0, 1e9, 'the end');
 };
 
+// ---- Shortcuts that must fail ----
+
+/** Fire sends the bare stone east and waits on hatch A for it to pass the plates: a transit
+ *  presses both east plates together for about 13 ticks, and the hatch slides 0.4 px a tick. */
+const fireRidesTheTransitA = function* (c) {
+  for (let round = 0; round < 3; round++) {
+    yield* go(c, 35);
+    yield* interact(c); // on: west
+    yield* until(c, () => stoneX(c) < 5, 0, 900, 'the stone to reach the west end');
+    yield* interact(c); // off: east, past both east plates
+    yield* go(c, 22);
+    yield* until(c, () => stoneX(c) > 33.9, 0, 900, 'the stone to reach the east wall');
+    yield* wait(c, 60);
+  }
+  yield* until(c, () => c.bottom >= 10 * TILE, 0, 300, 'fire to fall through hatch A with no buffer');
+  yield* go(c, 13);
+};
+
+/** Water stays in the hall and never goes near the tunnel. */
+const waterIdles = function* (c) {
+  yield* go(c, 30);
+  yield* until(c, () => false, 0, 1e9, 'nothing');
+};
+
+/** Fire gets into loft 2 honestly, frees Water, then tries hatch B on a bare transit west. */
+const fireRidesTheTransitB = function* (c) {
+  yield* go(c, 35);
+  yield* interact(c);
+  c.flag('west');
+  yield* waitFlag(c, 'buffered-east');
+  yield* interact(c);
+  yield* until(c, () => c.ent('hatch_a').s.d >= 30, 0, 900, 'hatch A to slide open');
+  yield* go(c, 22);
+  yield* until(c, () => c.bottom === 10 * TILE && c.me.grounded === 1, 0, 300, 'fire to land in loft 2');
+  yield* go(c, 17);
+  yield* go(c, 13);
+  yield* interact(c); // on: west, Water is let out
+  c.flag('freed');
+  yield* waitFlag(c, 'out');
+  for (let round = 0; round < 3; round++) {
+    yield* go(c, 13);
+    yield* interact(c); // off: east
+    yield* until(c, () => stoneX(c) > 33.9, 0, 900, 'the stone to reach the east wall');
+    yield* interact(c); // on: west, past both west plates
+    yield* go(c, 28);
+    yield* until(c, () => stoneX(c) < 3.2, 0, 900, 'the stone to reach the west wall');
+    yield* wait(c, 60);
+  }
+  yield* until(c, () => c.bottom >= 13 * TILE, 0, 300, 'fire to fall through hatch B with no buffer');
+  yield* go(c, 27);
+};
+
+/** Water does the east end honestly, then goes home and stays there instead of buffering west. */
+const waterSkipsTheWest = function* (c) {
+  yield* waitFlag(c, 'west');
+  yield* until(c, () => stoneX(c) < 16, 0, 900, 'the stone to pass the manhole');
+  yield* go(c, 18);
+  yield* until(c, () => c.bottom === 19 * TILE, 0, 120, 'water to land in the tunnel');
+  yield* until(c, () => c.tx >= 34.3, IN_RIGHT, 900, 'water to reach the east wall');
+  c.flag('buffered-east');
+  yield* until(c, () => c.has('freed'), IN_RIGHT, 3000, 'Fire to free her');
+  yield* until(c, () => stoneX(c) < 16, IN_RIGHT, 900, 'the stone to clear the manhole');
+  yield* climbOut(c, 18, IN_LEFT);
+  c.flag('out');
+  yield* go(c, 8);
+  yield* until(c, () => false, 0, 1e9, 'nothing');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water'],
       scripts: { fire, water },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire drops through hatch A as the bare stone passes the east plates', scripts: { fire: fireRidesTheTransitA, water: waterIdles }, maxTicks: 6000 },
+        { name: 'Fire drops through hatch B as the bare stone passes the west plates', scripts: { fire: fireRidesTheTransitB, water: waterSkipsTheWest }, maxTicks: 6000 },
+      ],
     },
   ],
   roles: {
