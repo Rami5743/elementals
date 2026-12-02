@@ -9145,6 +9145,42 @@
   ]
  },
  {
+  "id": "still_aboard",
+  "name": "Still Aboard",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "take-off-from-the-rope-not-the-plank",
+  "ideas": [
+   "plank-forgets-the-flier",
+   "rope-keeps-the-jumper",
+   "seesaw-balance",
+   "trigger-from-above",
+   "twist-order"
+  ],
+  "order": 277,
+  "line": "the plank forgets a flier, the rope remembers one. A seesaw lets go of a rider the instant their feet leave it; a pulley goes on counting whoever jumped off its pan until they land somewhere else. Both machines stand at the foot of one gale, and which one you take off from decides whether your weight stays behind.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "ent:seesaw",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "opt:seesaw-range"
+  ]
+ },
+ {
   "id": "stone_causeway",
   "name": "Stone Causeway",
   "source": "mine",

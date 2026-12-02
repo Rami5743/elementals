@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 228 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 229 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (76)
@@ -473,7 +473,7 @@ Totals: 79 campaign levels, 228 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (78)
+## 3 players — this repo (79)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -784,6 +784,10 @@ Totals: 79 campaign levels, 228 in this repo, of which 11 now ship in the campai
   - idea: a chock under the geared pan of a pulley. A crate under the pan that hangs from the snatch block stops the rope early, the gearing triples the shortfall, and the cage halts at a middle stop no weight can produce; once the pan sits on the crate, only Air (exactly a crate tall) fits under it to knock it out.
   - ideas: chock-under-the-geared-pan, obstruction-as-third-state, machine-strands-operator, belt-cargo, twist-undo
   - features: ent:belt ent:box ent:door ent:plate ent:pulley ent:torch opt:belt:walkable opt:invert:door opt:seesaw-range tile:lava tile:one-way
+- **Still Aboard** `still_aboard` (3p: fire+water+earth) core=`take-off-from-the-rope-not-the-plank` challenge=mind par=5400
+  - idea: the plank forgets a flier, the rope remembers one. A seesaw lets go of a rider the instant their feet leave it; a pulley goes on counting whoever jumped off its pan until they land somewhere else. Both machines stand at the foot of one gale, and which one you take off from decides whether your weight stays behind.
+  - ideas: plank-forgets-the-flier, rope-keeps-the-jumper, seesaw-balance, trigger-from-above, twist-order
+  - features: ent:box ent:door ent:fan ent:plate ent:pulley ent:seesaw opt:fan:lifts-all opt:heavy-plate opt:required:2 opt:seesaw-range
 
 ## 3 players — campaign (30)
 

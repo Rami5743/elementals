@@ -8632,6 +8632,55 @@ Entities:
   X  exit_14      exit       at (36,9)  air
 ```
 
+## Still Aboard (`still_aboard`) — 3p, core `take-off-from-the-rope-not-the-plank`
+
+```
+Still Aboard (still_aboard) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########..pp..........D.............####
+ 4  ########..^^..........D.........X..X####
+ 5  ########..^^..........D.........X..X####
+ 6  ########.*^^############################
+ 7  ########uu^^############################
+ 8  ########..^^############################
+ 9  ########..^^############################
+10  ########..^^############################
+11  ########..^^############################
+12  ########..^^##############..D..........#
+13  ########..^^##############..DX.........#
+14  ########..^^##############*.DX.......p.#
+15  ########..^^###.##########..############
+16  ########......#.#...........############
+17  ########....*.#p#...........############
+18  ########..@@zzzz#.@.........############
+19  ########..################uu############
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (11,18)  water (10,18)  earth (18,18)
+Entities:
+  u  rope         pulley     at (8,7)  2x1  speed 0.4  range 12  ratio 3  second platform at (26,19)  platforms weigh 0 and 0.5
+  ^  gale         fan        at (10,3)  2x13  strength 2.7
+  p  cap          plate      at (10,3)  2x1  -> gallery_door
+  z  plank        seesaw     at (12,18)  4x1  range 2
+  x  weight       box        at (15,17)
+  p  level_plate  plate      at (15,17)  -> gallery_door
+  D  gallery_door door       at (28,12)  1x3  <- cap, level_plate (needs 2)
+  p  scale        plate      at (37,14)  -> top_door  weight heavy
+  D  top_door     door       at (22,3)  1x3  <- scale
+  X  exit_9       exit       at (29,13)  earth
+  X  exit_10      exit       at (32,4)  fire
+  X  exit_11      exit       at (35,4)  water
+  *  gem_12       gem        at (12,17)  fire
+  *  gem_13       gem        at (9,6)  water
+  *  gem_14       gem        at (26,14)  earth
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
