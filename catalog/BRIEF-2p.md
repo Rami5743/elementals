@@ -59,6 +59,7 @@ together. `twist-undo`×43, `twist-order`×15, `machine-strands-operator`×15, `
 - `plank-forgets-the-flier` — The game's two balances disagree about a rider who leaves by the wind. A pulley goes on counting whoever jumped off its pan until they land somewhere else (rope-keeps-the-jumper), but a seesaw lets go the instant their feet leave the plank (measured: Fire jumping off a tipped plank into a 2.7 gale, the plank swings back while Fire is still rising). Put both at the foot of one updraft, with a plate at the top of it, and the same take-off is a weight that stays or a weight that vanishes depending only on which machine you stand on. So when one light body has to be a weight below and a hand above at once, it has to be the rope's weight, never the plank's: the plank's job can only be done by somebody who stays standing on it, and the rope's job is the only one that can be done from the air. With a plank that reads exactly one light body (it balances a crate, and two bodies or Earth tip it past level), two light players have three jobs and the order of who stands where is forced by which balance remembers.
 - `tie-holds-the-cage` — A rope cage hung against a fixed ballast moves only when it is out of balance: down for more than the ballast, up for less, and not at all on a tie. So a cage that has come down stays down only while what is still aboard weighs at least the ballast, and the riders have to change places through that tie: whoever steps off while the rest still tie it costs nothing, and whoever steps off when that breaks the tie sends everyone still aboard straight back up. Three riders worth 3.5 against a ballast of 3 come down; the half steps off first (a tie, it stays), the passenger steps on, and the anchor stepping off last is the one move that carries the passenger up. Step off in any other order and the cage leaves with the wrong people.
 - `climb-up-to-ride-down` — Everyone but one player has a private way up (a ladder well behind a strip of their own liquid, or a draught that lifts only Air), and the only thing that can carry the last one up is a cage that comes down only under more than its ballast. So the climbers' first job is to climb up for no reason of their own, ride straight back down as weight, give the passenger their place, and climb again: going up is the step that looks done and has to be undone. Because every climber can always climb again, no mistake on the rope is ever final.
+- `stilt-stands-as-long-as-it-is-tall` — An upright door opens from the bottom with its top edge fixed, so whoever stands ON a door standing up out of a pit keeps their footing until the whole door has drawn up: a stilt goes on holding its rider for its height x 8 ticks after its key turns (twelve tiles: about 1.5 s, measured), while a stilt that is coming up is a floor the instant its key turns, because its top is there first. Wire alternate stilts straight and inverted to one key and the causeway is never whole and never gone: each switch of the key raises the half you are not on and starts lowering the half you are on, and for one stilt-height of time both halves stand, so a crossing is one hop per switch, made inside that grace. The grace is only as long as the stilt had risen: a key switched back before the stilt under you is all the way up gives less time, so the key-holder has to wait for the rider's stilt to top out before switching again. A key on a bank is therefore a ferry for somebody else: by the time its holder has stepped off it and reached the first stilt, the grace has run out.
 
 ## Pairings not yet seen at this count
 
@@ -70,12 +71,12 @@ target.
 - expiry-order-is-key + lock-per-element
 - cargo-seals-its-own-lift + object-as-permanent-switch
 - liquid-lane + slow-door-outlives-its-signal
-- hold-switch + tower-presses-a-column
 - lid-roofs-its-pier + twist-undo
 - head-stack + lift-lands-on-its-caller
 - air-pumps-the-plank + invert-door
 - ice-sinks-only-under-fire + invert-door
 - ice-holds-fire-once + low-roof-no-jump
+- lock-per-element + no-hands-for-cargo
 
 ## This repo's 2-player levels
 

@@ -9246,6 +9246,38 @@
   ]
  },
  {
+  "id": "stilts",
+  "name": "Stilts",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "a-stilt-holds-its-rider-as-long-as-it-is-tall",
+  "ideas": [
+   "stilt-stands-as-long-as-it-is-tall",
+   "liquid-lane",
+   "twist-stranding"
+  ],
+  "order": 278,
+  "line": "a stilt stands as long as it is tall. Two sludge pits are crossed on stilts: two-wide upright doors standing twelve tiles up out of the sludge. A door opens from the bottom with its top edge fixed, so a stilt that has started down keeps bearing whoever stands on it until it has drawn its whole height up (about 1.5 s), while a stilt that is coming up is a floor the instant its key turns. Alternate stilts are wired straight and inverted to the same keys, so a key never gives you a whole causeway: every switch raises the half you are not on and starts lowering the half you are on, and the crossing is one hop per switch, inside that grace.",
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "stone_causeway",
   "name": "Stone Causeway",
   "source": "mine",

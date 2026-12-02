@@ -1,0 +1,226 @@
+{
+  "id": "stilts",
+  "name": "Stilts",
+  "order": 278,
+  "description": "Every tap of a key raises half the causeway and drops the other half - slowly.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Every stilt is a door. Your key raises half of them and lowers the other half.",
+    "A door opens from the bottom, so a stilt goes on holding you up for a moment after it starts to open. Tap the key and, for that moment, the whole causeway stands.",
+    "Each key is somebody's own. Who has to be on the island first?"
+  ],
+  "tiles": [
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "######.............####=#..........###=#",
+    "######.............##...#..............#",
+    "######.............###W##..........#LL##",
+    "######.............######..........#####",
+    "######.............######..........#####",
+    "######.............######..........#####",
+    "######.............######..........#####",
+    "######.............######..........#####",
+    "######.............######..........#####",
+    "######.............######..........#####",
+    "######.............######..........#####",
+    "######.............######..........#####",
+    "######SSSSSSSSSSSSS######SSSSSSSSSS#####",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      2,
+      7
+    ],
+    "fire": [
+      3,
+      7
+    ],
+    "water": [
+      4,
+      7
+    ]
+  },
+  "entities": [
+    {
+      "id": "s1a",
+      "type": "door",
+      "x": 7,
+      "y": 8,
+      "w": 2,
+      "h": 12
+    },
+    {
+      "id": "s1b",
+      "type": "door",
+      "x": 10,
+      "y": 8,
+      "w": 2,
+      "h": 12,
+      "invert": true
+    },
+    {
+      "id": "s1c",
+      "type": "door",
+      "x": 13,
+      "y": 8,
+      "w": 2,
+      "h": 12
+    },
+    {
+      "id": "s1d",
+      "type": "door",
+      "x": 16,
+      "y": 8,
+      "w": 2,
+      "h": 12,
+      "invert": true
+    },
+    {
+      "id": "s2a",
+      "type": "door",
+      "x": 26,
+      "y": 8,
+      "w": 2,
+      "h": 12
+    },
+    {
+      "id": "s2b",
+      "type": "door",
+      "x": 29,
+      "y": 8,
+      "w": 2,
+      "h": 12,
+      "invert": true
+    },
+    {
+      "id": "s2c",
+      "type": "door",
+      "x": 32,
+      "y": 8,
+      "w": 2,
+      "h": 12
+    },
+    {
+      "id": "near_key",
+      "type": "plate",
+      "x": 1,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d"
+      ]
+    },
+    {
+      "id": "water_key",
+      "type": "plate",
+      "x": 21,
+      "y": 9,
+      "targets": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d"
+      ]
+    },
+    {
+      "id": "island_key",
+      "type": "plate",
+      "x": 19,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "s2a",
+        "s2b",
+        "s2c"
+      ]
+    },
+    {
+      "id": "lava_key",
+      "type": "plate",
+      "x": 35,
+      "y": 9,
+      "targets": [
+        "s2a",
+        "s2b",
+        "s2c"
+      ]
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 22,
+      "y": 9
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 36,
+      "y": 9
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 29,
+      "y": 7
+    },
+    {
+      "type": "checkpoint",
+      "x": 4,
+      "y": 6
+    },
+    {
+      "type": "checkpoint",
+      "x": 19,
+      "y": 6
+    },
+    {
+      "type": "checkpoint",
+      "x": 38,
+      "y": 6
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 6
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 36,
+      "y": 6
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 6
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 2,
+      "text": "A stilt stands as long as it is tall."
+    }
+  ]
+}
