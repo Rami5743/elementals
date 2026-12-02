@@ -1,7 +1,7 @@
 // Census: two exact-count gates (open at exactly two pressed plates). Gate 0 counts the plates of
 // rooms A and B, gate 1 those of rooms B and C, so every plate in the middle room counts for both.
 // A body on the join of two plates presses both; only Earth presses a heavy one.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, wait } from '../../kit.mjs';
 
 const GATE = [10, 22];
 const FULL = 4 * TILE;
@@ -21,9 +21,9 @@ function* cross(c, n, dir, to) {
 
 /** Room C: down into the crate's dip on the left, or up out of it on either side. */
 function* overTheDip(c) {
-  // From the gate-1 landing (23) to the far floor (28+), over the crate parked on its plate.
-  yield* go(c, 24.5);
-  yield* jump(c, 1, { hold: 14, steerUntil: 28.5 });
+  // From the gate-1 landing (23..25) down into the dip and up over the crate onto the far floor (30+).
+  yield* go(c, 27.5);
+  yield* jump(c, 1, { hold: 14, steerUntil: 31 });
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -31,8 +31,9 @@ const earth = function* (c) {
   // 1. Earth stands on the join of A's two plates: two keys, so gate 0 opens for Water.
   yield* go(c, 4.5, SEAM);
   c.flag('e-seam-a');
-  // 2. Water comes the wrong way, past Earth to its gem. Earth steps off to the doorway side.
-  yield* flagged(c, 'w-gem');
+  // 2. Water comes the wrong way, past Earth. Earth steps off to the doorway side and is
+  //    Water's step up to its gem, which hangs out of reach of a jump from the floor.
+  yield* flagged(c, 'w-in-a');
   yield* go(c, 8);
   c.flag('e-off-a');
   // 3. Water now holds A's join (2): Earth crosses into B and stands on B's heavy|light join.
@@ -54,21 +55,26 @@ const earth = function* (c) {
   yield* cross(c, 1, 1, 23);
   // 7. In C Earth ADDS a key, the heavy plate (3: the gate shuts), so Water can step off and make it 2.
   yield* overTheDip(c);
-  yield* go(c, 31);
+  yield* go(c, 32);
   c.flag('e-heavy-c');
   yield* flagged(c, 'w-over-dip');
-  yield* go(c, 34);
+  yield* go(c, 35);
   yield* go(c, 38);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  // 1. Back into A through gate 0, held by Earth's join; past Earth to the gem.
+  // 1. Back into A through gate 0, held by Earth's join; past Earth.
   yield* flagged(c, 'e-seam-a');
-  yield* cross(c, 0, -1, 1);
-  c.flag('w-gem');
-  // 2. Water takes A's join from Earth.
+  yield* cross(c, 0, -1, 2);
+  c.flag('w-in-a');
+  // 2. Up on Earth's head for the gem, then Water takes A's join from Earth.
   yield* flagged(c, 'e-off-a');
+  yield* go(c, 6.5);
+  yield* leap(c, 8, 16);
+  if (c.bottom > 17.5 * TILE) throw new Error('water missed Earth\'s head');
+  yield* jump(c, 0, { hold: 20 });
+  if (!c.ent('gem_water').s.gone) throw new Error('water could not reach its gem from Earth\'s head');
   yield* go(c, 4.5, SEAM);
   c.flag('w-seam-a');
   // 3. Once Earth is on B's join, Water steps off A's (4 -> 2), crosses into B, hops Earth, crosses gate 1.
@@ -79,12 +85,12 @@ const water = function* (c) {
   c.flag('w-in-c');
   // 4. The crate goes into the dip's corner, onto C's plate, and can never come off it again.
   yield* flagged(c, 'e-heavy-b');
-  yield* go(c, 24);
-  yield* until(c, () => c.ent('crate').s.x >= 27 * TILE + 3, IN_RIGHT, 600, 'the crate onto its plate');
+  yield* go(c, 26);
+  yield* until(c, () => c.ent('crate').s.x >= 29 * TILE + 3, IN_RIGHT, 600, 'the crate onto its plate');
   yield* wait(c, 5);
   // Out of the dip on the left and back into B (Earth's heavy plate + the crate = 2).
-  yield* go(c, 24.5);
-  yield* jump(c, -1, { hold: 12, steerUntil: 23 });
+  yield* go(c, 26.5);
+  yield* jump(c, -1, { hold: 12, steerUntil: 24.5 });
   yield* cross(c, 1, -1, 21);
   c.flag('w-back-b');
   // 5. Earth steps off; Water takes B's light plate: the crate + Water = 2, and Earth goes through.
@@ -136,7 +142,7 @@ const earthSlipsUnder = function* (c) {
 const earthNoCrate = function* (c) {
   yield* go(c, 4.5, SEAM);
   c.flag('e-seam-a');
-  yield* flagged(c, 'w-gem');
+  yield* flagged(c, 'w-in-a');
   yield* go(c, 8);
   c.flag('e-off-a');
   yield* flagged(c, 'w-seam-a');
@@ -149,8 +155,8 @@ const earthNoCrate = function* (c) {
 };
 const waterNoCrate = function* (c) {
   yield* flagged(c, 'e-seam-a');
-  yield* cross(c, 0, -1, 1);
-  c.flag('w-gem');
+  yield* cross(c, 0, -1, 2);
+  c.flag('w-in-a');
   yield* flagged(c, 'e-off-a');
   yield* go(c, 4.5, SEAM);
   c.flag('w-seam-a');
