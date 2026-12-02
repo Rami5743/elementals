@@ -10,6 +10,12 @@
  ],
  "description": "The belt drives the stone to the end of the line. Unless somebody is standing there.",
  "parTicks": 9000,
+ "hints": [
+  "The plates only feel the stone when it stops one step short of the wall.",
+  "What stops the stone short? Somebody standing at the end of the line.",
+  "To stand behind the stone, it first has to go the other way.",
+  "Hatch A first: hatch B is no use to Fire until he is in the lower loft."
+ ],
  "tiles": [
   "########################################",
   "########################################",
