@@ -3247,6 +3247,40 @@
   ]
  },
  {
+  "id": "buffer_stop",
+  "name": "Buffer Stop",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 9000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-stone-parks-one-body-short-of-whoever-stands-at-the-end",
+  "ideas": [
+   "body-is-the-buffer-stop",
+   "machine-strands-operator",
+   "twist-backwards",
+   "twist-stranding"
+  ],
+  "order": 177,
+  "line": "a stone on a reversing belt in a one-tile tunnel parks one body short of whoever stands at the end of the line, and only that parked position is a key; so to be the key you must first have the stone driven away from where it is wanted, and at a dead end the key is then shut in.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "opt:belt:reverse",
+   "opt:belt:walkable",
+   "opt:heavy-plate",
+   "opt:required:2"
+  ]
+ },
+ {
   "id": "burning_bridges",
   "name": "Burning Bridges",
   "source": "mine",

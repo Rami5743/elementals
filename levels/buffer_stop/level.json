@@ -1,0 +1,191 @@
+{
+ "id": "buffer_stop",
+ "name": "Buffer Stop",
+ "order": 177,
+ "supports": [
+  [
+   "fire",
+   "water"
+  ]
+ ],
+ "description": "The belt drives the stone to the end of the line. Unless somebody is standing there.",
+ "parTicks": 9000,
+ "hints": [
+  "The plates only feel the stone when it stops one step short of the wall.",
+  "What stops the stone short? Somebody standing at the end of the line.",
+  "To stand behind the stone, it first has to go the other way.",
+  "Hatch A first: hatch B is no use to Fire until he is in the lower loft."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "######################................##",
+  "######################................##",
+  "######################................##",
+  "#####################..#################",
+  "######################.#################",
+  "############.................###########",
+  "############.................###########",
+  "############.................###########",
+  "############################..##########",
+  "##########################.....#########",
+  "##########################.....#########",
+  "########################################",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "###.##############.#####################",
+  "###................................#####",
+  "###................................#####",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   25,
+   4
+  ],
+  "water": [
+   33,
+   16
+  ]
+ },
+ "entities": [
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 34,
+   "y": 18
+  },
+  {
+   "id": "belt",
+   "type": "belt",
+   "x": 3,
+   "y": 19,
+   "w": 32,
+   "h": 1,
+   "speed": 2,
+   "mode": "reverse"
+  },
+  {
+   "id": "lever1",
+   "type": "lever",
+   "x": 35,
+   "y": 4,
+   "targets": [
+    "belt"
+   ]
+  },
+  {
+   "id": "lever2",
+   "type": "lever",
+   "x": 13,
+   "y": 9,
+   "targets": [
+    "belt"
+   ]
+  },
+  {
+   "id": "east_in",
+   "type": "plate",
+   "weight": "heavy",
+   "x": 33,
+   "y": 18,
+   "targets": [
+    "hatch_a"
+   ]
+  },
+  {
+   "id": "east_end",
+   "type": "plate",
+   "weight": "heavy",
+   "x": 34,
+   "y": 18,
+   "targets": [
+    "hatch_a"
+   ]
+  },
+  {
+   "id": "west_in",
+   "type": "plate",
+   "weight": "heavy",
+   "x": 4,
+   "y": 18,
+   "targets": [
+    "hatch_b"
+   ]
+  },
+  {
+   "id": "west_end",
+   "type": "plate",
+   "weight": "heavy",
+   "x": 3,
+   "y": 18,
+   "targets": [
+    "hatch_b"
+   ]
+  },
+  {
+   "id": "hatch_a",
+   "type": "elevator",
+   "x": 22,
+   "y": 5,
+   "w": 1,
+   "path": [
+    [
+     22,
+     5
+    ],
+    [
+     21,
+     5
+    ]
+   ],
+   "speed": 0.4,
+   "required": 2
+  },
+  {
+   "id": "hatch_b",
+   "type": "elevator",
+   "x": 28,
+   "y": 10,
+   "w": 1,
+   "path": [
+    [
+     28,
+     10
+    ],
+    [
+     29,
+     10
+    ]
+   ],
+   "speed": 0.4,
+   "required": 2
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 26,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 27,
+   "y": 11
+  }
+ ]
+}

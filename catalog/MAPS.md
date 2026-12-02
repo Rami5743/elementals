@@ -4132,6 +4132,54 @@ Entities:
   X  exitW        exit       at (35,11)  water
 ```
 
+## Buffer Stop (`buffer_stop`) — 2p, core `the-stone-parks-one-body-short-of-whoever-stands-at-the-end`
+
+```
+Buffer Stop (buffer_stop) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ######################................##
+ 3  ######################................##
+ 4  ######################...@.........l..##
+ 5  #####################.E#################
+ 6  ######################.#################
+ 7  ############.................###########
+ 8  ############.................###########
+ 9  ############.l...*...........###########
+10  ############################E.##########
+11  ##########################.X...#########
+12  ##########################.X...#########
+13  ########################################
+14  ##....................................##
+15  ##X...................................##
+16  ##X..............................@....##
+17  ###.##############.#####################
+18  ###pp.....................*......pp#####
+19  ###>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>#####
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (25,4)  water (33,16)
+Entities:
+  O  stone        boulder    at (34,18)
+  >  belt         belt       at (3,19)  32x1  <- lever1, lever2  mode reverse  speed 2
+  l  lever1       lever      at (35,4)  -> belt
+  l  lever2       lever      at (13,9)  -> belt
+  p  east_in      plate      at (33,18)  -> hatch_a  weight heavy
+  p  east_end     plate      at (34,18)  -> hatch_a  weight heavy
+  p  west_in      plate      at (4,18)  -> hatch_b  weight heavy
+  p  west_end     plate      at (3,18)  -> hatch_b  weight heavy
+  E  hatch_a      elevator   at (22,5)  <- east_in, east_end (needs 2)  speed 0.4  path (22,5)-(21,5)
+  E  hatch_b      elevator   at (28,10)  <- west_in, west_end (needs 2)  speed 0.4  path (28,10)-(29,10)
+  *  gem_10       gem        at (17,9)  fire
+  *  gem_11       gem        at (26,18)  water
+  X  exit_12      exit       at (2,15)  water
+  X  exit_13      exit       at (27,11)  fire
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
