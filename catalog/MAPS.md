@@ -13250,3 +13250,66 @@ Entities:
   *  gem_15       gem        at (21,15)  air
   "  sign_16      sign       at (33,2)  "Only Earth brings the lift up"
 ```
+
+## Trapdoor Row (`trapdoor_row`) — 4p, core `every-home-is-one-holder-fewer`
+
+```
+Trapdoor Row (trapdoor_row) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #......................................#
+ 3  #......................................#
+ 4  #......................................#
+ 5  #.@.@.@.@..............................#
+ 6  ############.#########################.#
+ 7  ############.#########################.#
+ 8  ############.#########################.#
+ 9  ############.#########################.#
+10  ############.#########################.#
+11  ############.#########################.#
+12  ############.......p....p*..*pp*..p.p..#
+13  #################D####D####D####D#####.#
+14  #################X####X####X####X#####.#
+15  #################bD###bD###bD###lD####*#
+16  ##################.####.####.####.####.#
+17  ##################.####.####.####.####.#
+18  ##################.####.####.####.####.#
+19  #############..........................#
+20  ######################################E#
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (2,5)  fire (4,5)  water (6,5)  air (8,5)
+Entities:
+  D  hatch17      door       at (17,13)  <- lever
+  X  exit_1       exit       at (17,14)  air
+  D  side17       door       at (18,15)  <- btn17
+  b  btn17        button     at (17,15)  -> side17  mode timed  duration 300
+  D  hatch22      door       at (22,13)  <- p19
+  X  exit_5       exit       at (22,14)  earth
+  D  side22       door       at (23,15)  <- btn22
+  b  btn22        button     at (22,15)  -> side22  mode timed  duration 300
+  D  hatch27      door       at (27,13)  <- p24, p29 (needs 2)
+  X  exit_9       exit       at (27,14)  water
+  D  side27       door       at (28,15)  <- btn27
+  b  btn27        button     at (27,15)  -> side27  mode timed  duration 300
+  D  hatch32      door       at (32,13)  <- p30, p34, p36 (needs 3)
+  X  exit_13      exit       at (32,14)  fire
+  D  side32       door       at (33,15)  <- lever
+  p  p19          plate      at (19,12)  -> hatch22
+  p  p24          plate      at (24,12)  -> hatch27  weight heavy
+  p  p29          plate      at (29,12)  -> hatch27
+  p  p30          plate      at (30,12)  -> hatch32
+  p  p34          plate      at (34,12)  -> hatch32
+  p  p36          plate      at (36,12)  -> hatch32
+  l  lever        lever      at (32,15)  -> hatch17, side32
+  D  sill         door       at (38,20)
+  E  lift         elevator   at (38,20)  mode loop  pause 90  path (38,20)-(38,6)
+  *  gem_24       gem        at (31,12)  fire
+  *  gem_25       gem        at (28,12)  water
+  *  gem_26       gem        at (25,12)  earth
+  *  gem_27       gem        at (38,15)  air
+  "  sign_28      sign       at (2,2)  "Each trapdoor opens for as many as its plates."
+```

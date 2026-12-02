@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 227 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 228 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (76)
@@ -905,7 +905,7 @@ Totals: 79 campaign levels, 227 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (74)
+## 4 players — this repo (75)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1196,6 +1196,10 @@ Totals: 79 campaign levels, 227 in this repo, of which 11 now ship in the campai
   - idea: a ford laid in stripes of two liquids, every stripe too wide for its owner to jump, so a pair crosses only as a stack whose bottom is always the owner of the stripe underneath, and the stack has to turn over in place at every seam: the rider steps down into its own liquid and the old carrier jumps onto its head. Two fords, two pairs of liquids, and the liquids deal out the partners.
   - ideas: striped-ford-turns-the-stack, liquid-lane, machine-strands-operator
   - features: ent:door ent:elevator ent:lever ent:plate opt:elevator:powered opt:heavy-plate opt:latch tile:lava tile:mist tile:mud tile:water
+- **Trapdoor Row** `trapdoor_row` (4p: fire+water+earth+air) core=`every-home-is-one-holder-fewer` challenge=mind par=6000
+  - idea: every exit is at the bottom of a pit under a trapdoor that opens only while partners stand on its plates, three for the first, two for the next, one for the next, so going home is the one move that never helps anyone again, and the homes have to go in falling order of holders.
+  - ideas: every-home-costs-a-holder, no-overtaking, twist-order
+  - features: ent:button ent:door ent:elevator ent:lever ent:plate opt:button-timed opt:button:timed opt:elevator:loop opt:heavy-plate opt:required:1 opt:required:2 opt:required:3
 
 ## 4 players — campaign (23)
 
