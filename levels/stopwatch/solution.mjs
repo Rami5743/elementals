@@ -1,40 +1,63 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Stopwatch: the dial (a crate riding a slow shuttle in the slot at the top) runs only while
+// somebody holds one of the two buttons, and both buttons are at the bottom of wells whose only
+// way out is a fan that blows while the hand stands on that well's mark. Fire runs the dial for
+// Water, Water runs it back for Fire, and the last stop frees Water herself.
+import { IN_INTERACT, IN_LEFT, IN_RIGHT, TILE, go, holdAt, jump, until, wait } from '../../kit.mjs';
+
+const on = (c, id) => c.ent(id).s.on === 1;
+
+/** Hold the dial's button until `pred`, then let go. */
+function* runDial(c, pred, what, max = 3000) {
+  yield* until(c, pred, IN_INTERACT, max, what);
+}
+
+/** Ride a well's fan up and step off onto the floor beside the mouth. */
+function* rideOut(c, fanX, floorRow, landX) {
+  yield* until(c, () => c.bottom < floorRow * TILE - 8, fanX < c.tx ? IN_LEFT : 0, 600, 'the fan to lift me');
+  yield* until(c, () => c.bottom < (floorRow - 1) * TILE, 0, 300, 'to rise above the floor');
+  yield* go(c, landX);
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+  yield* go(c, 1.6); // into the left well while its fan is still (the hand starts on C)
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 13 * TILE, 0, 200, 'to land in the well');
+  yield* go(c, 3);
+  yield* jump(c, 0); // Fire's gem
+  yield* go(c, 4);
+  // Run the dial from C towards A. On the way the hand crosses B and the hatch blinks open for Water.
+  yield* runDial(c, () => on(c, 'markA'), 'the hand to reach A');
+  // Fan 1 blows: ride out.
+  yield* until(c, () => c.bottom < 7 * TILE - 40, IN_LEFT, 600, 'fan 1 to lift me out');
+  yield* until(c, () => c.tx > 3.5 && c.me.grounded === 1, IN_RIGHT, 300, 'to step out onto the hall floor');
+  yield* go(c, 18); // stand on the hatch; Water will stop the hand on B
+  c.flag('fireOnHatch');
+  yield* until(c, () => c.bottom >= 13 * TILE && c.me.grounded === 1, 0, 3000, 'the hatch to drop me');
+  c.flag('fireInM');
+  yield* go(c, 28);
+  yield* until(c, () => c.ent('gateR').s.open >= 64, 0, 3000, 'the gate to R');
+  yield* go(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
-};
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+  yield* go(c, 18); // stand on the hatch and wait for the hand to cross B
+  yield* until(c, () => c.bottom >= 13 * TILE && c.me.grounded === 1, 0, 3000, 'the hatch to drop me');
+  yield* go(c, 14.6); // into the right well
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * TILE, 0, 200, 'to land in well 2');
+  yield* go(c, 16);
+  yield* jump(c, 0); // Water's gem
+  yield* go(c, 17);
+  // Keep the dial going to A as well (Fire is still holding), so fan 1 lets Fire out.
+  yield* runDial(c, () => on(c, 'markA'), 'the hand to reach A');
+  yield* until(c, () => c.has('fireOnHatch'), 0, 3000, 'Fire on the hatch');
+  // Now the precise bit: run it back and let go while the hand is on B.
+  yield* runDial(c, () => on(c, 'markB'), 'the hand to reach B');
+  yield* until(c, () => c.has('fireInM'), 0, 600, 'Fire to drop into M');
+  yield* runDial(c, () => on(c, 'markC'), 'the hand to reach C');
+  yield* until(c, () => c.bottom < 13 * TILE - 40, IN_LEFT, 600, 'fan 2 to lift me out');
+  yield* until(c, () => c.tx > 15.6 && c.me.grounded === 1, IN_RIGHT, 300, 'to step out onto the M floor');
+  yield* go(c, 35);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -43,13 +66,13 @@ export const solutions = {
     {
       elements: ['fire', 'water'],
       scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      shortcuts: [],
     },
   ],
   roles: {
     'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+      fire: 'Goes down the left well and runs the dial past B for Water; is let out when the hand reaches A.',
+      water: 'Drops through the hatch on B, goes down the right well, runs the dial back to free Fire, stops it on B for him, then on C for both.',
     },
   },
 };

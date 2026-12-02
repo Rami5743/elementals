@@ -170,14 +170,14 @@
       "id": "exitF",
       "type": "exit",
       "element": "fire",
-      "x": 35,
+      "x": 37,
       "y": 11
     },
     {
       "id": "exitW",
       "type": "exit",
       "element": "water",
-      "x": 37,
+      "x": 35,
       "y": 11
     }
   ]
