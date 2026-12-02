@@ -9,6 +9,6 @@ its own stripe and the old carrier jumps onto its head (new idea key `leapfrog-f
 throws the lever opening the lower ford's gate; Earth then holds a heavy plate at the lower ford's
 end that opens the upper pair's last gate.
 
-**Passes:** nothing yet (scaffold only).
-**Fails:** —
-**Next:** generator in scratchpad/c371/gen.mjs, probe that Air cannot hop a mud stripe under the roof.
+**Passes:** level.json validates; upper ford leapfrog (4 swaps) and lever run in the script.
+**Fails:** `earth died at tick 708 (x=13.34)`: Earth overshoots the last mud tile into mist.
+**Next:** stop Earth short of the seam; then lower swaps under the 2-tile roof; then shortcuts (Air hopping mud alone).
