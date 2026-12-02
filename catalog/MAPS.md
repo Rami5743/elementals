@@ -13096,3 +13096,56 @@ Entities:
   X  exit_14      exit       at (32,15)  air
   "  sign_15      sign       at (8,13)  "Wipe your feet."
 ```
+
+## Die Press (`die_press`) — 4p, core `every-stamp-costs-a-keeper-on-its-floor`
+
+```
+Die Press (die_press) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ###...................................##
+ 3  ###..........................########.##
+ 4  ###..........................########.##
+ 5  ###............*....p.@....###.@.O.@@D##
+ 6  #####################################=##
+ 7  ############T.#######################..#
+ 8  ############*.#######################..#
+ 9  ####D..................................#
+10  ####=###################################
+11  ##...###################################
+12  ##...###################################
+13  ##p*.................................D##
+14  #####################################=##
+15  #......D...............................#
+16  #.XXXX.D...............................#
+17  #.XXXX.D....................*.........p#
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (22,5)  earth (31,5)  water (35,5)  air (36,5)
+Entities:
+  O  stone        boulder    at (33,5)
+  D  press1       door       at (37,5)  <- p1, anvil
+  p  p1           plate      at (20,5)  -> press1
+  D  press2       door       at (4,9)  <- turbine, anvil
+  ^  draught      fan        at (12,7)  1x2  strength 0.9
+  T  turbine      turbine    at (12,7)  -> press2
+  D  press3       door       at (37,13)  <- p3, anvil
+  p  p3           plate      at (2,13)  -> press3
+  p  anvil        plate      at (38,17)  -> press1, press2, press3, vaultdoor  weight heavy
+  D  vaultdoor    door       at (7,15)  1x3  <- anvil
+  X  exit_10      exit       at (2,16)  earth
+  X  exit_11      exit       at (3,16)  water
+  X  exit_12      exit       at (4,16)  air
+  X  exit_13      exit       at (5,16)  fire
+  *  gem_14       gem        at (15,5)  fire
+  *  gem_15       gem        at (12,8)  air
+  *  gem_16       gem        at (3,13)  water
+  *  gem_17       gem        at (28,17)  earth
+  "  sign_18      sign       at (3,3)  "A shutting door presses what lies under it."
+```
