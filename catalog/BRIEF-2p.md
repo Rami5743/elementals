@@ -54,6 +54,7 @@ together. `twist-undo`×43, `twist-order`×14, `machine-strands-operator`×13, `
 - `ice-sinks-only-under-fire` — Ice melts only where Fire touches it, and the blocks around the one he melts never fall (measured: a block under Fire's feet goes after 20 ticks of standing, he drops a tile onto the next, so a stack of ice in a one-wide shaft sinks under him a tile every 30 ticks and stops the moment he steps off; walked into from the side, only the block beside his body goes and everything above it stays hanging). So a shaft packed with ice is a lift that only goes down and only Fire drives, and Fire can cut it in two: a stone corked into a notch on top of the stack holds its plate for the whole level, because Fire takes the stack out from under it at the waist, from a one-tile corridor where he cannot jump and so touches nothing but that one block, and rides the lower half down while the top half and the stone stay where they were. Nobody else can lower the stack, nobody can stand on it while the stone is there, and once Fire has ridden it away the shaft below the cut is an open drop for the rest of the party.
 - `press-cascade-strands-a-keeper-per-floor` — A stone goes down a stack of storeys only by being stamped: a one-tile door shutting on it pushes it through the grating it lies on. Each press is held open by a keeper standing on its own storey, so the stamp is the keeper letting go, and the press opening again is what lets the stone's pusher follow it down. The keeper can never follow (the press is shut long before they reach it), so every storey the stone falls through costs one player, left behind on that storey until the stone, home on a heavy plate at the bottom, holds every press open at once. A party affords exactly as many stamps as it has players besides the pusher, so who goes down when is forced: the keepers of the lower presses have to be sent down through the upper ones before the stone is, and the top keeper is the last one home. A body overlapping the press column by a single pixel holds it up as a doorstop, so the pusher has to step clear before the keeper lets go.
 - `striped-ford-turns-the-stack` — A ford laid in stripes of two liquids, each stripe wider than either owner jumps (five tiles, against Fire and Water's three and Earth's two), under a three-tile roof that keeps Air's hop to about four tiles alone and three with a rider. A liquid is a floor only to its owner, and a rider on somebody's head never touches it, so a pair crosses only as a stack whose bottom is always the owner of the stripe underneath: at every seam the stack has to turn over in place, the rider stepping down into its own liquid and the old carrier jumping onto its head from the last tile of its own. Nobody can stand on the seam or wait anywhere but in their own stripe, and a missed jump onto the head lands in the other liquid. Two fords in different pairs of liquids also deal out the partners: lava and water make Fire and Water a pair, mud and mist make Earth and Air one, and neither pair can ever help the other across.
+- `chock-under-the-geared-pan` — A pulley never crushes: a pan coming down stops on whatever is under it. Put a crate (28 px) under the pan that hangs from the snatch block and the rope stops early, and the gearing multiplies the shortfall, so the other platform halts part-way, at a stop no arithmetic of weights can produce (measured with ratio 3: the geared pan stops 11 px up, the cage 34 px short of its top, level with a side corridor). The chock is set by letting the pan rise and sliding the crate under it, and it holds only one way: it stops the cage on its way UP, never on the way down. Once the pan sits on it there are exactly 28 px left beneath, so only Air, 28 px tall, can crawl in and knock it out (Fire and Earth are stopped by the pan's edge two pixels before they touch the crate), and the rope then finishes its run. Whoever rode the geared pan down onto the chock is held on it in its shaft until then, so the counterweight is the prisoner and the smallest player is the key.
 
 ## Pairings not yet seen at this count
 
@@ -63,6 +64,7 @@ target.
 - cargo-seals-its-own-lift + hold-switch
 - lock-per-element + turbine-out-of-reach
 - liquid-lane + loader-and-load-take-turns
+- chock-under-the-geared-pan + twist-undo
 - low-roof-no-jump + two-is-not-heavy
 - lift-lands-on-its-caller + low-roof-no-jump
 - hold-switch + ice-while-the-way-off-is-shut
@@ -70,7 +72,6 @@ target.
 - lock-per-element + position-as-volatile-key
 - air-pumps-the-plank + low-roof-no-jump
 - glide-dismount + lift-sorts-by-weight
-- head-stack + holder-corks-the-other-road
 
 ## This repo's 2-player levels
 

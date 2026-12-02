@@ -3649,6 +3649,43 @@
   ]
  },
  {
+  "id": "chock_and_block",
+  "name": "Chock and Block",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "only-the-smallest-can-unchock-the-geared-pan",
+  "ideas": [
+   "chock-under-the-geared-pan",
+   "obstruction-as-third-state",
+   "machine-strands-operator",
+   "belt-cargo",
+   "twist-undo"
+  ],
+  "order": 276,
+  "line": "a chock under the geared pan of a pulley. A crate under the pan that hangs from the snatch block stops the rope early, the gearing triples the shortfall, and the cage halts at a middle stop no weight can produce; once the pan sits on the crate, only Air (exactly a crate tall) fits under it to knock it out.",
+  "tokens": [
+   "ent:belt",
+   "ent:box",
+   "ent:door",
+   "ent:plate",
+   "ent:pulley",
+   "ent:torch",
+   "opt:belt:walkable",
+   "opt:invert:door",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "chockstone",
   "name": "Chockstone",
   "source": "mine",
