@@ -4,6 +4,6 @@ Design: a pulley counts a jumper on the pan it left until they land somewhere el
 leaves the counterweight pan by the gale beside it keeps holding Earth up while hovering on the
 plate that opens Earth's gallery door; walking off instead drops Earth.
 
-Passes: level.json validates (probe confirmed: Fire hovering in a 2.7 gale keeps the pan down; walking off lets it rise).
-Fails: solution.mjs is still the scaffold (no scripts for fire+water+earth).
-Next: write the scripts (Earth on right pan; Fire, Water up the gale, drop onto left pan at row 11; ride down; Fire jumps into gale, hovers on the cap plate; Earth into gallery onto the scale; all exit).
+Passes: check passes, solved in 22.0 s, 3/3 gems, every player necessary.
+Fails: too short (need 30 s+), no shortcut scripts yet, no NOTES/meta.
+Next: add a second phase that reuses the hover rule, then shortcuts, NOTES.md, meta.json, ideas.mjs key.
