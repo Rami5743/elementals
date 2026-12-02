@@ -1,38 +1,39 @@
-// Leapfrog Ford: each pair crosses its striped ford by swapping carrier and rider at every seam.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, interact, wait, waitFlag } from '../../kit.mjs';
+// Leapfrog Ford: each pair crosses its striped ford by swapping carrier and rider at every seam,
+// once out and once back.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, interact, wait } from '../../kit.mjs';
 
-const UP_FLOOR = 8 * TILE; // feet of somebody standing on the upper ford
-const LOW_FLOOR = 16 * TILE; // feet of somebody standing on the lower ford
+const UP_FLOOR = 5 * TILE; // feet of somebody standing on the upper ford
+const LOW_FLOOR = 17 * TILE; // feet of somebody standing on the lower ford
+const W = { fire: 22, water: 22, earth: 26, air: 20 };
+const H = { fire: 30, water: 30, earth: 30, air: 28 };
+const pcx = (c, e) => c.player(e).x + W[e] / 2;
+const at = (c, e, x) => Math.abs(pcx(c, e) - (x * TILE + TILE / 2)) < 5 && c.player(e).vx === 0 && c.player(e).grounded === 1;
 
-/** Jump onto the head of the partner standing at tile x (steer to its centre). */
+/** Jump onto the head of the partner standing at tile x (steer only once above its head). */
 function* mount(c, x, floor, hold = 30) {
   const goal = x * TILE + TILE / 2;
-  let t = 0;
   let left = false;
-  for (; t < 300; t++) {
+  for (let t = 0; t < 300; t++) {
     const d = goal - c.cx;
     const steer = Math.abs(d) < 3 || c.bottom > floor - 31 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+    const bits = steer | (t < hold ? IN_JUMP : 0);
     if (!left) {
       if (c.me.grounded === 0) left = true;
-      yield steer | (t < hold ? IN_JUMP : 0);
+      yield bits;
       continue;
     }
     if (c.me.grounded === 1 && c.bottom < floor - 20) return;
     if (c.me.grounded === 1 && c.bottom >= floor - 1) throw new Error(`${c.me.element} missed the head at ${x} (at ${c.tx.toFixed(2)})`);
-    yield steer | (t < hold ? IN_JUMP : 0);
+    yield bits;
   }
   throw new Error(`${c.me.element} could not mount at ${x}`);
 }
 
-/** Step forward off the carrier's head and walk to tile x on the floor. */
-function* dismount(c, x, floor) {
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= floor - 1, IN_RIGHT, 200, `${c.me.element} to step down`);
+/** Step off the carrier's head in direction dir and walk to tile x on the floor. */
+function* dismount(c, x, floor, dir) {
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= floor - 1, dir > 0 ? IN_RIGHT : IN_LEFT, 200, `${c.me.element} to step down`);
   yield* go(c, x, { noHop: true });
 }
-
-const W = { fire: 22, water: 22, earth: 26, air: 20 };
-const H = { fire: 30, water: 30, earth: 30, air: 28 };
-const pcx = (c, e) => c.player(e).x + W[e] / 2;
 
 /** Stand still (as a carrier) until the partner is on my head. */
 function* carry(c, partner) {
@@ -42,126 +43,93 @@ function* carry(c, partner) {
   }, 0, 400, `${partner} on ${c.me.element}'s head`);
 }
 
-/** Ride until the carrier reaches tile x. */
-function* ride(c, carrier, x) {
-  yield* until(c, () => {
-    const p = c.player(carrier);
-    return Math.abs(pcx(c, carrier) - (x * TILE + TILE / 2)) < 4 && p.vx === 0;
-  }, 0, 600, `${carrier} to carry ${c.me.element} to ${x}`);
+/**
+ * Cross a striped ford as one of a pair. `stripes` lists [owner, firstTile, lastTile] in the order
+ * they are crossed; `bank` is the tile the first carrier waits on, `dir` +1 right / -1 left.
+ * The last carrier walks on to `end` with the rider still on its head.
+ */
+function* cross(c, tag, partner, stripes, dir, bank, end, floor) {
+  const me = c.me.element;
+  for (let i = 0; i < stripes.length; i++) {
+    const [owner, first, last] = stripes[i];
+    if (owner === me) {
+      if (i === 0) {
+        yield* go(c, bank, { noHop: true });
+        c.flag(`${tag}s`);
+      } else {
+        yield* until(c, () => c.has(`${tag}e${i - 1}`), 0, 900, `${tag}: ${partner} at seam ${i}`);
+        yield* dismount(c, first, floor, dir);
+        c.flag(`${tag}d${i}`);
+      }
+      yield* carry(c, partner);
+      yield* go(c, i === stripes.length - 1 ? end : last, { noHop: true });
+      c.flag(`${tag}e${i}`);
+    } else {
+      if (i === 0) {
+        yield* go(c, bank - dir, { noHop: true });
+        yield* until(c, () => c.has(`${tag}s`) && at(c, partner, bank), 0, 900, `${tag}: ${partner} at the bank`);
+        yield* mount(c, bank, floor);
+      } else {
+        yield* until(c, () => c.has(`${tag}d${i}`), 0, 900, `${tag}: ${partner} down at seam ${i}`);
+        yield* mount(c, first, floor);
+      }
+      yield* until(c, () => c.has(`${tag}e${i}`), 0, 900, `${tag}: ${partner} across stripe ${i}`);
+    }
+  }
 }
 
-// Upper ford, x6..30: lava 6-10, water 11-15, lava 16-20, water 21-25, lava 26-30.
+// Upper ford x6..30: lava 6-10, water 11-15, lava 16-20, water 21-25, lava 26-30.
+const UP_OUT = [['fire', 6, 10], ['water', 11, 15], ['fire', 16, 20], ['water', 21, 25], ['fire', 26, 30]];
+const UP_BACK = [['fire', 30, 26], ['water', 25, 21], ['fire', 20, 16], ['water', 15, 11], ['fire', 10, 6]];
+// Lower ford x9..33: mud 9-13, mist 14-18, mud 19-23, mist 24-28, mud 29-33.
+const LOW_OUT = [['earth', 9, 13], ['air', 14, 18], ['earth', 19, 23], ['air', 24, 28], ['earth', 29, 33]];
+const LOW_BACK = [['earth', 33, 29], ['air', 28, 24], ['earth', 23, 19], ['air', 18, 14], ['earth', 13, 9]];
+
 const fire = function* (c) {
-  yield* go(c, 5, { noHop: true });
-  yield* carry(c, 'water');
-  yield* go(c, 10, { noHop: true }); // over lava 6-10 carrying Water
-  c.flag('f1');
-  yield* until(c, () => c.has('w1'), 0, 400, 'Water down in the water');
-  yield* mount(c, 11, UP_FLOOR); // onto Water's head, over the water 11-15 (gem)
-  c.flag('f1m');
-  yield* until(c, () => c.has('w2'), 0, 600, 'Water at the second seam');
-  yield* dismount(c, 16, UP_FLOOR);
-  yield* carry(c, 'water');
-  yield* go(c, 20, { noHop: true });
-  c.flag('f3');
-  yield* until(c, () => c.has('w3'), 0, 400, 'Water down again');
-  yield* mount(c, 21, UP_FLOOR);
-  c.flag('f3m');
-  yield* until(c, () => c.has('w4'), 0, 600, 'Water at the fourth seam');
-  yield* dismount(c, 26, UP_FLOOR);
-  yield* carry(c, 'water');
-  yield* go(c, 31, { noHop: true });
-  yield* until(c, () => c.has('w5'), 0, 400, 'Water off onto the bank');
-  yield* go(c, 34, { noHop: true });
-  yield* until(c, () => c.ent('upgate').s.open >= 96, 0, 6000, 'the upper gate');
-  yield* go(c, 37, { noHop: true });
+  yield* cross(c, 'uo', 'water', UP_OUT, 1, 5, 31, UP_FLOOR);
+  yield* until(c, () => c.has('w-pit'), 0, 300, 'Water off into the pit');
+  yield* go(c, 35, { noHop: true }); // drop into the pit
+  yield* go(c, 36, { noHop: true });
+  yield* interact(c); // the lever opens the lower ford for good
+  c.flag('lever');
+  yield* go(c, 32, { noHop: true }); // onto the lift, left half
+  yield* until(c, () => c.ent('lift').s.d >= 5 * TILE - 1, 0, 6000, 'the lift at the top');
+  yield* cross(c, 'ub', 'water', UP_BACK, -1, 31, 1, UP_FLOOR);
+  c.flag('fire-home');
 };
 
 const water = function* (c) {
-  yield* go(c, 4, { noHop: true });
-  yield* until(c, () => c.player('fire').vx === 0 && Math.abs(pcx(c, 'fire') - 5.5 * TILE) < 4, 0, 300, 'Fire at the lip');
-  yield* mount(c, 5, UP_FLOOR);
-  yield* until(c, () => c.has('f1'), 0, 600, 'Fire at the first seam');
-  yield* dismount(c, 11, UP_FLOOR);
-  c.flag('w1');
-  yield* carry(c, 'fire');
-  yield* until(c, () => c.has('f1m'), 0, 100, 'fire mounted');
-  yield* go(c, 15, { noHop: true });
-  c.flag('w2');
-  yield* until(c, () => c.has('fire_down2') || (c.player('fire').grounded === 1 && c.player('fire').y + 30 >= UP_FLOOR - 1), 0, 300, 'Fire down in the lava');
-  yield* mount(c, 16, UP_FLOOR);
-  yield* until(c, () => c.has('f3'), 0, 600, 'Fire at the third seam');
-  yield* dismount(c, 21, UP_FLOOR);
-  c.flag('w3');
-  yield* carry(c, 'fire');
-  yield* until(c, () => c.has('f3m'), 0, 100, 'fire mounted');
-  yield* go(c, 25, { noHop: true });
-  c.flag('w4');
-  yield* until(c, () => c.player('fire').grounded === 1 && c.player('fire').y + 30 >= UP_FLOOR - 1, 0, 300, 'Fire down in the lava');
-  yield* mount(c, 26, UP_FLOOR);
-  yield* ride(c, 'fire', 31);
-  yield* dismount(c, 32, UP_FLOOR);
-  c.flag('w5');
-  yield* interact(c); // the lever opens the lower ford
-  c.flag('lever');
-  yield* go(c, 33, { noHop: true });
-  yield* until(c, () => c.ent('upgate').s.open >= 96 && c.player('fire').x > 36 * TILE, 0, 6000, 'Fire through the gate');
+  yield* cross(c, 'uo', 'fire', UP_OUT, 1, 5, 31, UP_FLOOR);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 10 * TILE - 1, IN_RIGHT, 300, 'Water down in the pit');
   yield* go(c, 38, { noHop: true });
+  c.flag('w-pit');
+  yield* until(c, () => c.has('lever') && at(c, 'fire', 32), 0, 900, 'Fire on the lift');
+  yield* go(c, 33, { noHop: true });
+  c.flag('on-lift');
+  yield* until(c, () => c.ent('lift').s.d >= 5 * TILE - 1, 0, 6000, 'the lift at the top');
+  yield* cross(c, 'ub', 'fire', UP_BACK, -1, 31, 1, UP_FLOOR);
+  yield* dismount(c, 2, UP_FLOOR, 1);
+  c.flag('water-home');
 };
 
-// Lower ford, x9..33 under a two-tile roof: mud 9-13, mist 14-18, mud 19-23, mist 24-28, mud 29-33.
 const earth = function* (c) {
   yield* go(c, 7, { noHop: true });
-  yield* carry(c, 'air');
-  yield* until(c, () => c.ent('lowgate').s.open >= 128, 0, 6000, 'the lower gate');
-  yield* go(c, 13, { noHop: true });
-  c.flag('e1');
-  yield* until(c, () => c.has('a1'), 0, 400, 'Air down in the mist');
-  yield* mount(c, 14, LOW_FLOOR, 10);
-  c.flag('e1m');
-  yield* until(c, () => c.has('a2'), 0, 600, 'Air at the second seam');
-  yield* dismount(c, 19, LOW_FLOOR);
-  yield* carry(c, 'air');
-  yield* go(c, 23, { noHop: true });
-  c.flag('e3');
-  yield* until(c, () => c.has('a3'), 0, 400, 'Air down again');
-  yield* mount(c, 24, LOW_FLOOR, 10);
-  c.flag('e3m');
-  yield* until(c, () => c.has('a4'), 0, 600, 'Air at the fourth seam');
-  yield* dismount(c, 29, LOW_FLOOR);
-  yield* carry(c, 'air');
-  yield* go(c, 34, { noHop: true });
-  yield* until(c, () => c.has('a5'), 0, 400, 'Air off onto the bank');
-  yield* go(c, 35, { noHop: true }); // the heavy plate opens the upper gate
-  yield* until(c, () => c.player('fire').inDoor === 1 && c.player('water').inDoor === 1, 0, 6000, 'Fire and Water home');
-  yield* go(c, 37, { noHop: true });
+  yield* until(c, () => c.ent('lowgate').s.open >= 4 * TILE, 0, 6000, 'the lower gate');
+  yield* cross(c, 'lo', 'air', LOW_OUT, 1, 7, 34, LOW_FLOOR);
+  yield* until(c, () => c.has('a-far'), 0, 300, 'Air off onto the far bank');
+  yield* go(c, 36, { noHop: true }); // the heavy plate brings the lift up
+  yield* until(c, () => c.has('on-lift') && c.has('ubs') && c.player('water').y + 30 < UP_FLOOR - 20, 0, 6000, 'Fire and Water off the lift');
+  yield* cross(c, 'lb', 'air', LOW_BACK, -1, 34, 1, LOW_FLOOR);
 };
 
 const air = function* (c) {
-  yield* go(c, 6, { noHop: true });
-  yield* until(c, () => c.player('earth').vx === 0 && Math.abs(pcx(c, 'earth') - 7.5 * TILE) < 4, 0, 300, 'Earth at the gate');
-  yield* mount(c, 7, LOW_FLOOR);
-  yield* until(c, () => c.has('e1'), 0, 6000, 'Earth at the first seam');
-  yield* dismount(c, 14, LOW_FLOOR);
-  c.flag('a1');
-  yield* carry(c, 'earth');
-  yield* until(c, () => c.has('e1m'), 0, 100, 'earth mounted');
-  yield* go(c, 18, { noHop: true });
-  c.flag('a2');
-  yield* until(c, () => c.player('earth').grounded === 1 && c.player('earth').y + 30 >= LOW_FLOOR - 1, 0, 300, 'Earth down in the mud');
-  yield* mount(c, 19, LOW_FLOOR, 10);
-  yield* until(c, () => c.has('e3'), 0, 600, 'Earth at the third seam');
-  yield* dismount(c, 24, LOW_FLOOR);
-  c.flag('a3');
-  yield* carry(c, 'earth');
-  yield* until(c, () => c.has('e3m'), 0, 100, 'earth mounted');
-  yield* go(c, 28, { noHop: true });
-  c.flag('a4');
-  yield* until(c, () => c.player('earth').grounded === 1 && c.player('earth').y + 30 >= LOW_FLOOR - 1, 0, 300, 'Earth down in the mud');
-  yield* mount(c, 29, LOW_FLOOR, 10);
-  yield* ride(c, 'earth', 34);
-  yield* go(c, 38, { noHop: true });
-  c.flag('a5');
+  yield* until(c, () => c.ent('lowgate').s.open >= 4 * TILE, 0, 6000, 'the lower gate');
+  yield* cross(c, 'lo', 'earth', LOW_OUT, 1, 7, 34, LOW_FLOOR);
+  yield* dismount(c, 38, LOW_FLOOR, 1);
+  c.flag('a-far');
+  yield* until(c, () => c.has('lbs'), 0, 6000, 'Earth back at the bank');
+  yield* cross(c, 'lb', 'earth', LOW_BACK, -1, 34, 1, LOW_FLOOR);
+  yield* dismount(c, 2, LOW_FLOOR, 1);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -175,10 +143,10 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth,air': {
-      fire: 'Carries Water over the lava stripes and rides her over the water ones.',
-      water: 'Carries Fire over the water stripes, rides him over the lava, and throws the lever for the lower ford.',
-      earth: 'Carries Air over the mud stripes, rides it over the mist, and holds the heavy plate under the upper gate.',
-      air: 'Carries Earth over the mist stripes and rides it over the mud.',
+      fire: 'Carries Water over the lava stripes, rides her over the water ones, and throws the lever in the pit.',
+      water: 'Carries Fire over the water stripes and rides him over the lava, out and back.',
+      earth: 'Carries Air over the mud stripes, rides it over the mist, and stands on the plate that brings the lift up.',
+      air: 'Carries Earth over the mist stripes and rides it over the mud, out and back.',
     },
   },
 };

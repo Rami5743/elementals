@@ -9,6 +9,10 @@ its own stripe and the old carrier jumps onto its head (new idea key `leapfrog-f
 throws the lever opening the lower ford's gate; Earth then holds a heavy plate at the lower ford's
 end that opens the upper pair's last gate.
 
-**Passes:** level.json validates; upper ford leapfrog (4 swaps) and lever run in the script.
-**Fails:** `earth died at tick 708 (x=13.34)`: Earth overshoots the last mud tile into mist.
-**Next:** stop Earth short of the seam; then lower swaps under the 2-tile roof; then shortcuts (Air hopping mud alone).
+**Layout now:** exits on the left; Fire and Water cross out, drop into a pit and throw the lever
+(latched lower gate); Earth and Air cross out, Earth holds the heavy plate that powers the pit lift;
+both pairs cross back. Generator: scratchpad/c371/gen.mjs.
+
+**Passes:** check passes, 37.7 s, 4/4 gems, no warnings.
+**Fails:** nothing yet; shortcuts, NOTES, meta, ideas key, build/catalog still to do.
+**Next:** shortcut scripts (Air hops mud alone, Water jumps lava alone, head-stack out of the pit).
