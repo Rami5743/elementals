@@ -4,5 +4,5 @@ Design: a one-tile-high corridor (nobody jumps, nobody passes) runs over four ho
 Pits have a timed button that opens a side door into a drain and return tunnel to the lift, so a wrong drop is recoverable.
 
 Passes: check, 37.7 s, all four necessary.
-Fails: nothing yet; no shortcut scripts, NOTES.md, meta.json, ideas key.
-Next: fix the pocket under the lift's bottom stop, shortcuts, notes, meta, novelty, build, catalog.
+Fails: nothing; shortcuts 1-3 fail for the right reasons.
+Next: meta.json, ideas key, NOTES.md, novelty, build, catalog.

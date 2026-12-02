@@ -246,6 +246,12 @@
       ]
     },
     {
+      "id": "sill",
+      "type": "door",
+      "x": 38,
+      "y": 20
+    },
+    {
       "id": "lift",
       "type": "elevator",
       "x": 38,
