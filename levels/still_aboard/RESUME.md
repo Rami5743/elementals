@@ -1,9 +1,9 @@
 # RESUME: still_aboard (3p, motor off)
 
-Design: a pulley counts a jumper on the pan it left "until they land somewhere else", so a player
-who leaves a pan by an updraft and hovers keeps weighing on it; the puzzle is a rope where the
-counterweight has to go somewhere else (up the draught) without unloading the pan.
+Design: a pulley counts a jumper on the pan it left until they land somewhere else, so a rider who
+leaves the counterweight pan by the gale beside it keeps holding Earth up while hovering on the
+plate that opens Earth's gallery door; walking off instead drops Earth.
 
-Status: idea only; probing whether a hovering rider still counts on the rope.
-Passes: nothing yet. Fails: nothing yet.
-Next: probe, then lay out level.json with a generator in the scratchpad.
+Passes: level.json validates (probe confirmed: Fire hovering in a 2.7 gale keeps the pan down; walking off lets it rise).
+Fails: solution.mjs is still the scaffold (no scripts for fire+water+earth).
+Next: write the scripts (Earth on right pan; Fire, Water up the gale, drop onto left pan at row 11; ride down; Fire jumps into gale, hovers on the cap plate; Earth into gallery onto the scale; all exit).
