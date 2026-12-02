@@ -161,7 +161,7 @@
    "type": "gem",
    "element": "fire",
    "x": 17,
-   "y": 8
+   "y": 9
   },
   {
    "type": "gem",
@@ -172,7 +172,7 @@
   {
    "type": "exit",
    "element": "water",
-   "x": 36,
+   "x": 2,
    "y": 15
   },
   {

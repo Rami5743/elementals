@@ -9,7 +9,7 @@ const stoneX = (c) => c.ent('stone').s.x / TILE; // tile column of the stone's l
 /** Water climbs out of the tunnel through the manhole at column `col`, stepping off towards `dir`. */
 function* climbOut(c, col, dir) {
   const goal = col * TILE + TILE / 2;
-  for (let t = 0; Math.abs(c.cx - goal) >= 4; t++) {
+  for (let t = 0; Math.abs(c.cx - goal) >= 6; t++) {
     if (t > 300) throw new Error(`water could not line up under manhole ${col} (at ${c.tx.toFixed(2)})`);
     yield c.cx < goal ? IN_RIGHT : IN_LEFT;
   }
@@ -66,12 +66,15 @@ const water = function* (c) {
   // Fire sends the stone east again; down the west manhole behind it.
   yield* go(c, 6);
   yield* until(c, () => stoneX(c) > 8, 0, 900, 'the stone to leave the west end');
-  yield* go(c, 3);
-  yield* until(c, () => c.bottom === 19 * TILE && c.tx < 3.6, IN_LEFT, 300, 'water to drop in at the west end');
+  // over the west manhole (column 3) and down it; the belt runs east under her, so lean west
+  for (let t = 0; !(c.bottom === 19 * TILE && c.me.grounded === 1); t++) {
+    if (t > 300) throw new Error(`water could not drop in at the west end (at ${c.tx.toFixed(2)})`);
+    yield c.bottom > 17 * TILE || c.cx > 3.5 * TILE + 3 ? IN_LEFT : 0;
+  }
   c.flag('buffered-west');
   yield* until(c, () => c.has('fire-home'), IN_LEFT, 3000, 'Fire to get home');
-  yield* climbOut(c, 3, IN_RIGHT);
-  yield* go(c, 36);
+  yield* climbOut(c, 3, IN_LEFT);
+  yield* go(c, 2);
   yield* until(c, () => false, 0, 1e9, 'the end');
 };
 
