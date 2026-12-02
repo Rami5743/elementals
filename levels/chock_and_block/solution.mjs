@@ -37,22 +37,30 @@ function* ropeStill(c, what, max = 3000) {
   throw new Error(`rope never settled (${what})`);
 }
 
+const chockIn = (c) => rope(c).d > 0 && Math.abs(c.ent('chock').s.x - (18 * TILE + 2)) <= 2;
+
+/** Hop up a one-tile step to the side and walk on to tile x. */
+function* stepUp(c, dir, x) {
+  yield* jump(c, dir, { hold: 14, steerUntil: x });
+  yield* go(c, x);
+}
+
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
+  yield* until(c, () => c.has('earthDown'), 0, 900, 'the others on their way down');
   yield* go(c, 11.5);
   yield* jump(c, -1, { hold: 20, steerUntil: 9.6 }); // up the step to the lava corridor
   yield* go(c, 3); // through the lava, and down onto the cage
   yield* until(c, () => rope(c).d >= 9 * TILE - 1, 0, 900, 'the cage to reach the bottom');
-  c.flag('raised');
   // ride back up when the counterweight boards; the chock stops the cage at the torch corridor
   yield* until(c, () => rope(c).d < 9 * TILE - 4, 0, 4000, 'the cage to start up');
   yield* ropeStill(c, 'cage at the middle');
   if (Math.abs(cageTop(c) - T(12)) > 1) throw new Error(`cage stopped at ${(cageTop(c) / TILE).toFixed(3)}, not the corridor`);
   yield* go(c, 6.5); // gem, torch
   yield* until(c, () => c.ent('torch').s.on === 1, IN_RIGHT, 120, 'the torch');
-  c.flag('torch');
   yield* until(c, () => c.bottom >= T(20) - 1 && c.me.grounded === 1, IN_RIGHT, 300, 'the drop out of the corridor');
-  yield* go(c, 12);
+  yield* until(c, () => c.tx >= 11.2, IN_RIGHT, 300, 'the foot of the ladder well');
+  yield* stepUp(c, 1, 12.5);
   yield* climbTo(c, 11);
   c.flag('fireUp');
   yield* go(c, 26);
@@ -63,15 +71,17 @@ const fire = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
   yield* go(c, 13);
-  yield* dropTo(c, 14); // ledge 12, then ledge 14
+  yield* dropTo(c, 15); // ledge 13, then ledge 15
+  c.flag('earthDown');
   yield* go(c, 15.5); // through the doorway, down onto the balcony
   yield* go(c, 16.5);
-  yield* until(c, () => c.has('chocked'), 0, 3000, 'the chock');
+  yield* until(c, () => chockIn(c) && rope(c).d >= 9 * TILE - 1, 0, 3000, 'the chock under the raised pan');
   yield* go(c, 18); // onto the geared pan: alone, Earth only balances Fire
   c.flag('earthOn');
   yield* until(c, () => rope(c).d === 0, 0, 6000, 'the pan to reach the bottom');
   yield* until(c, () => c.has('airUp'), 0, 2000, 'Air out of the right well');
-  yield* until(c, () => c.tx >= 23.2, IN_RIGHT, 600, 'the right well'); // off the pan to the right
+  yield* until(c, () => c.tx >= 22.3, IN_RIGHT, 600, 'the foot of the right well'); // off the pan, over the crate, against the belt
+  yield* stepUp(c, 1, 23.5);
   yield* climbTo(c, 11);
   yield* go(c, 26);
   yield* until(c, () => c.ent('gate').s.open >= 6 * TILE - 2, 0, 600, 'the gate');
@@ -80,17 +90,11 @@ const earth = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* go(c, 12);
-  yield* dropTo(c, 20); // down the ladder well
-  yield* go(c, 14.4);
-  yield* until(c, () => c.has('raised'), 0, 2000, 'the geared pan to rise');
-  // push the crate under the raised pan
-  yield* until(c, () => c.ent('chock').s.x >= 18 * TILE + 1, IN_RIGHT, 400, 'the crate under the pan');
-  c.flag('chocked');
+  yield* until(c, () => c.has('earthDown'), 0, 900, 'Earth down the well');
   yield* go(c, 13);
-  yield* climbTo(c, 14);
+  yield* dropTo(c, 15);
   yield* go(c, 15.5);
-  yield* until(c, () => c.has('earthOn'), 0, 1200, 'Earth on the pan');
+  yield* until(c, () => c.has('earthOn'), 0, 3000, 'Earth on the pan');
   yield* wait(c, 10);
   yield* jump(c, 1, { hold: 20, steerUntil: 18.5 }); // onto Earth's head
   yield* until(c, () => c.me.grounded === 1, 0, 60, 'landing on Earth');
@@ -101,10 +105,11 @@ const air = function* (c) {
   yield* go(c, 15.4);
   yield* jump(c, -1, { hold: 20, steerUntil: 14.5 }); // up the lip into the doorway
   yield* go(c, 13);
-  yield* dropTo(c, 20);
-  yield* go(c, 17);
-  // crawl under the pan and knock the chock out
-  yield* until(c, () => c.tx >= 23.3, IN_RIGHT, 600, 'the chock out from under the pan and into the well');
+  yield* dropTo(c, 19);
+  // crawl under the pan and knock the chock out, on along the belt that wants it back
+  yield* until(c, () => c.tx >= 21.3, IN_RIGHT, 600, 'the chock out from under the pan');
+  yield* jump(c, 1, { hold: 20, steerUntil: 22.4 }); // onto the crate
+  yield* stepUp(c, 1, 23.5);
   yield* climbTo(c, 11);
   c.flag('airUp');
   yield* go(c, 26);
