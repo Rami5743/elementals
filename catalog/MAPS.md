@@ -4083,6 +4083,55 @@ Entities:
   X  exit_15      exit       at (38,16)  earth
 ```
 
+## Stopwatch (`stopwatch`) — 2p, core `the-dial-is-set-from-the-bottom-of-a-well`
+
+```
+Stopwatch (stopwatch) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##############p....p....p###############
+ 2  ##############..........E###############
+ 3  ########################################
+ 4  #^^..................###################
+ 5  #^^..................###################
+ 6  #^^.....@.@..........###################
+ 7  #^^###############D#####################
+ 8  #^^###############.#####################
+ 9  #^^..#############.#####################
+10  #^^*.#########^^..............D........#
+11  #^^..#########^^..............D....X.X.#
+12  #^^.b#########^^..............D....X.X.#
+13  ##############^^########################
+14  ##############^^########################
+15  ##############^^..######################
+16  ##############^^*.######################
+17  ##############^^..######################
+18  ##############^^.b######################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (8,6)  water (10,6)
+Entities:
+  E  dial         elevator   at (24,2)  <- hold1, hold2  mode loop  speed 0.5  pause 60  path (24,2)-(14,2)
+  x  hand         box        at (24,1)
+  p  markA        plate      at (14,1)  -> fan1
+  p  markB        plate      at (19,1)  -> hatch
+  p  markC        plate      at (24,1)  -> fan2, gateR
+  b  hold1        button     at (4,12)  -> dial  mode hold
+  b  hold2        button     at (17,18)  -> dial  mode hold
+  ^  fan1         fan        at (1,4)  2x9  <- markA  strength 2.7
+  ^  fan2         fan        at (14,10)  2x9  <- markC  strength 2.7
+  D  hatch        door       at (18,7)  <- markB
+  D  gateR        door       at (30,10)  1x3  <- markC
+  *  gemF         gem        at (3,10)  fire
+  *  gemW         gem        at (16,16)  water
+  X  exitF        exit       at (37,11)  fire
+  X  exitW        exit       at (35,11)  water
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

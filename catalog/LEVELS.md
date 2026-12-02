@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 228 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 229 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (76)
+## 2 players — this repo (77)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -331,6 +331,10 @@ Totals: 79 campaign levels, 228 in this repo, of which 11 now ship in the campai
   - idea: two exact-count gates in a row, each counting only the plates in the two rooms beside it, so the plates of the middle room count for both gates at once.
   - ideas: middle-room-counts-for-both-gates, exact-count-gate, seam-is-two-keys, twist-backwards
   - features: ent:box ent:door ent:plate opt:heavy-plate opt:invert:door opt:required:2 opt:required:3 tile:sludge
+- **Stopwatch** `stopwatch` (2p: fire+water) core=`the-dial-is-set-from-the-bottom-of-a-well` challenge=motor par=6000
+  - idea: a dial — a crate riding a slow shuttle past three hanging plates — that runs only while somebody holds a button, so the dial is set by letting go on a mark; and both buttons are at the bottom of wells that open only when the hand points at them.
+  - ideas: dial-stops-where-you-let-go, machine-strands-operator, hold-switch, twist-stranding
+  - features: ent:box ent:button ent:door ent:elevator ent:fan ent:plate opt:button:hold opt:elevator:loop opt:fan:lifts-all
 
 ## 2 players — campaign (34)
 

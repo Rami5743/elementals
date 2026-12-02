@@ -9218,6 +9218,40 @@
   ]
  },
  {
+  "id": "stopwatch",
+  "name": "Stopwatch",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-dial-is-set-from-the-bottom-of-a-well",
+  "ideas": [
+   "dial-stops-where-you-let-go",
+   "machine-strands-operator",
+   "hold-switch",
+   "twist-stranding"
+  ],
+  "order": 176,
+  "line": "a dial — a crate riding a slow shuttle past three hanging plates — that runs only while somebody holds a button, so the dial is set by letting go on a mark; and both buttons are at the bottom of wells that open only when the hand points at them.",
+  "tokens": [
+   "ent:box",
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "opt:button:hold",
+   "opt:elevator:loop",
+   "opt:fan:lifts-all"
+  ]
+ },
+ {
   "id": "straddle",
   "name": "Straddle",
   "source": "mine",
