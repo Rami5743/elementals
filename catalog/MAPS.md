@@ -13149,3 +13149,54 @@ Entities:
   *  gem_17       gem        at (28,17)  earth
   "  sign_18      sign       at (3,3)  "A shutting door presses what lies under it."
 ```
+
+## Leapfrog Ford (`leapfrog_ford`) — 4p, core `the-stack-turns-over-at-every-seam-of-the-ford`
+
+```
+Leapfrog Ford (leapfrog_ford) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #......................................#
+ 3  #XX..!.......*....*....................#
+ 4  #XX@@!.................................#
+ 5  ######LLLLLWWWWWLLLLLWWWWWLLLLL#.......#
+ 6  ################################.......#
+ 7  ################################.......#
+ 8  ################################.....!.#
+ 9  ################################....l!.#
+10  ################################EE######
+11  ########################################
+12  ########################################
+13  #.......D#########################.....#
+14  #.......D..............................#
+15  #XX...!.D.......*....*...............!.#
+16  #XX@@.!.D...........................p!.#
+17  #########MMMMMVVVVVMMMMMVVVVVMMMMM######
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (4,4)  water (3,4)  earth (4,16)  air (3,16)
+Entities:
+  X  exit_0       exit       at (1,3)  fire
+  X  exit_1       exit       at (2,3)  water
+  X  exit_2       exit       at (1,15)  earth
+  X  exit_3       exit       at (2,15)  air
+  !  cp_up        checkpoint at (5,3)
+  !  cp_pit       checkpoint at (37,8)
+  !  cp_low       checkpoint at (6,15)
+  !  cp_far       checkpoint at (37,15)
+  l  lever        lever      at (36,9)  -> lowgate
+  D  lowgate      door       at (8,13)  1x4  <- lever  latch
+  p  heavy        plate      at (36,16)  -> lift  weight heavy
+  E  lift         elevator   at (32,10)  2x1  <- heavy  mode powered  path (32,10)-(32,5)
+  *  gem_12       gem        at (13,3)  fire
+  *  gem_13       gem        at (18,3)  water
+  *  gem_14       gem        at (16,15)  earth
+  *  gem_15       gem        at (21,15)  air
+  "  sign_16      sign       at (33,2)  "Only Earth brings the lift up"
+```

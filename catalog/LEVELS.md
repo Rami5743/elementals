@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 225 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 226 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (75)
@@ -901,7 +901,7 @@ Totals: 79 campaign levels, 225 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (73)
+## 4 players — this repo (74)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1188,6 +1188,10 @@ Totals: 79 campaign levels, 225 in this repo, of which 11 now ship in the campai
   - idea: a cascade of presses down a stack of storeys, where every stamp costs a player. The stone goes down only when a one-tile door shuts on it and pushes it through the grating it lies on; each press is held open by a keeper on its own storey, so the stamp is the keeper *letting go*, and the keeper can never follow it. Three storeys, three stamps, three keepers left behind, and one pusher: the whole party.
   - ideas: press-cascade-strands-a-keeper-per-floor, single-file-stone, one-way-press, machine-strands-operator
   - features: ent:boulder ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate tile:one-way
+- **Leapfrog Ford** `leapfrog_ford` (4p: fire+water+earth+air) core=`the-stack-turns-over-at-every-seam-of-the-ford` challenge=motor par=5400
+  - idea: a ford laid in stripes of two liquids, every stripe too wide for its owner to jump, so a pair crosses only as a stack whose bottom is always the owner of the stripe underneath, and the stack has to turn over in place at every seam: the rider steps down into its own liquid and the old carrier jumps onto its head. Two fords, two pairs of liquids, and the liquids deal out the partners.
+  - ideas: striped-ford-turns-the-stack, liquid-lane, machine-strands-operator
+  - features: ent:door ent:elevator ent:lever ent:plate opt:elevator:powered opt:heavy-plate opt:latch tile:lava tile:mist tile:mud tile:water
 
 ## 4 players — campaign (23)
 
