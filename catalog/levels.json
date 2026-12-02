@@ -9773,6 +9773,42 @@
   ]
  },
  {
+  "id": "trapdoor_row",
+  "name": "Trapdoor Row",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "every-home-is-one-holder-fewer",
+  "ideas": [
+   "every-home-costs-a-holder",
+   "no-overtaking",
+   "twist-order"
+  ],
+  "order": 372,
+  "line": "every exit is at the bottom of a pit under a trapdoor that opens only while partners stand on its plates, three for the first, two for the next, one for the next, so going home is the one move that never helps anyone again, and the homes have to go in falling order of holders.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "opt:required:1",
+   "opt:required:2",
+   "opt:required:3"
+  ]
+ },
+ {
   "id": "travelling_jack",
   "name": "Travelling Jack",
   "source": "mine",
