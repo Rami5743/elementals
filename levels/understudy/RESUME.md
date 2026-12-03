@@ -1,12 +1,10 @@
 # Understudy: resume
 
-**Design.** Four rooms in a row, three gates over sludge sills, each opened by plates hung over
-pools (lava + water in the start room, mud in the third room); Water's plate opens the FIRST and
-the LAST gate, so Water is the doorman and can only leave by leaving the one crate floating in her
-pool in her place, and the crate starts at the far end, so it has to be carried back to the start
-through gates the others hold open. Wiring: g1 = water; g2 = lava OR mud; g3 = water OR mud
-(20-move shortest solution in the abstract model, no dead-end state, every player needed).
+**Design.** Four rooms in a row; gates 1-3 open on plates over pools (water at the start, lava and
+mud in plank-covered trenches); Water's key opens the first and the last gate, so Water is the
+doorman and can leave only by leaving the one floating crate on her key, and the crate starts at
+the far end, so Earth (mud sill) and Fire (lava sill) have to carry it back to her.
 
-**Passes:** design only (abstract state search in scratchpad/proxy/bfs3.mjs).
-**Fails:** nothing built yet.
-**Next:** probe crate-in-flush-pool physics, write level.json via generator.
+**Passes:** `node kit.mjs check understudy`: No problems, solved in 31.2 s, 3/3 gems.
+**Fails:** nothing yet; no shortcuts scripted, no meta.json/NOTES.md, solve under the 40 s aim.
+**Next:** deepen/lengthen, shortcut scripts, NOTES.md, meta.json, ideas.mjs key, novelty, build.
