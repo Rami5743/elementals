@@ -10988,6 +10988,38 @@
   ]
  },
  {
+  "id": "wick",
+  "name": "Wick",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "motor",
+  "core": "torch-lit-by-a-passenger-on-the-glide-home",
+  "ideas": [
+   "wick-is-the-passenger",
+   "glide-passenger",
+   "turbine-self-timer"
+  ],
+  "order": 182,
+  "line": "a torch only a passenger can light: Fire rides Air's head through a glide, and the only glide that passes high enough is the one flown home from the top of the far bank.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:turbine-timed",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "wind_cap",
   "name": "Wind Cap",
   "source": "mine",
