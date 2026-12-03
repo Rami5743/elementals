@@ -1,7 +1,7 @@
 # RESUME
 
-Design: a moat of four liquid strips (lava, water, mud, mist) under a two-tile roof; each owner wades their own strip and everyone crosses the other three riding on owners heads, stepping head to head at each seam. Whoever leaves their strip first makes it uncrossable, so the order of entering and leaving is the puzzle.
+Design: two moats of four liquid strips (A: lava water mud mist | island | B: mist lava water mud) under a two-tile roof; owners wade their own strip, everyone else rides heads across and steps head to head at seams. Fire must be fetched from the left bank across A before moat B (which needs his lava) can be built for Earth; Water and Air start home but must wade out into both moats.
 
-Passes: kit check, No problems, 25.4 s solve.
-Fails: nothing; too short (bar 30-40 s), no twist yet.
-Next: add a twist (a strip in the wrong order, or someone starting on the far side), NOTES, shortcuts, novelty, build, catalog.
+Passes: kit check No problems, 35.4 s.
+Fails: nothing yet; shortcuts not scripted.
+Next: shortcut scripts (hop over a strip, B before A), NOTES.md, ideas.mjs key, novelty, build, catalog.

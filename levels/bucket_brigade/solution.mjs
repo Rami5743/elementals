@@ -1,18 +1,26 @@
-// Bucket Brigade: four liquid strips under a two-tile roof (lava 8-13, water 14-19, mud 20-25,
-// mist 26-31). Each owner wades their own strip; everyone else crosses it standing on the owner's
-// head, and steps from head to head at every seam.
+// Bucket Brigade. Two moats of four liquid strips under a two-tile roof, either side of an island:
+//   moat A (x 3-14): lava, water, mud, mist      island (x 15-22)      moat B (x 23-34): mist, lava, water, mud
+// Only a strip's owner can stand in it; everyone else crosses it on the owner's head, stepping from
+// head to head at the seams. Fire starts on the far left bank and lives on the island; Earth starts
+// on the island and lives on the far right; Water and Air start and end on the island.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, until, wait, waitFlag } from '../../kit.mjs';
 
-const FLOOR = 18 * TILE; // feet of anyone standing on the bank or on their own liquid
+const FLOOR = 18 * TILE; // feet of anyone on a bank, the island, or their own liquid
+const W = { fire: 22, water: 22, earth: 26, air: 20 };
+const H = { fire: 30, water: 30, earth: 30, air: 28 };
 
-// Seams between strips, in px.
-const SEAM = { lw: 14 * TILE, wm: 20 * TILE, mv: 26 * TILE, out: 32 * TILE };
-// Where a wader stands to meet a partner across a seam: centre 16 px from it.
-const LEFT_OF = (s) => s - 16;
-const RIGHT_OF = (s) => s + 16;
+// Wader stations (centre x, px): 16 px either side of each seam.
+const A = { lw: 192, wm: 288, mv: 384, vi: 480 };
+const B = { iv: 736, vl: 832, lw: 928, wm: 1024, out: 1120 };
+const L_ = (s) => s - 16;
+const R_ = (s) => s + 16;
+
+const cxOf = (c, el) => c.player(el).x + W[el] / 2;
+const on = (c, el) => c.me.grounded === 1 && Math.abs(c.bottom - c.player(el).y) < 3 && Math.abs(c.cx - cxOf(c, el)) < 16;
+const still = (c, el) => Math.abs(c.player(el).vx) < 0.5;
 
 /** Walk until the centre is within `tol` px of `px`, then stand still. */
-function* to(c, px, tol = 2, max = 1500) {
+function* to(c, px, tol = 2, max = 2000) {
   for (let t = 0; t < max; t++) {
     const d = px - c.cx;
     if (Math.abs(d) <= tol && Math.abs(c.me.vx) < 0.5) return;
@@ -21,13 +29,9 @@ function* to(c, px, tol = 2, max = 1500) {
   throw new Error(`${c.me.element} could not reach ${(px / TILE).toFixed(2)} (at ${c.tx.toFixed(2)})`);
 }
 
-const W = { fire: 22, water: 22, earth: 26, air: 20 };
-const H = { fire: 30, water: 30, earth: 30, air: 28 };
-const cxOf = (c, el) => c.player(el).x + W[el] / 2;
-const on = (c, el) => c.me.grounded === 1 && Math.abs(c.bottom - c.player(el).y) < 3 && Math.abs(c.cx - cxOf(c, el)) < 16;
-
 /** Hop onto a partner's head from beside them. */
 function* mount(c, el, hold = 6) {
+  yield* until(c, () => still(c, el), 0, 600, `${el} to stand still`);
   for (let tries = 0; tries < 6; tries++) {
     for (let t = 0; t < hold; t++) yield IN_JUMP | (cxOf(c, el) > c.cx ? IN_RIGHT : IN_LEFT);
     for (let t = 0; t < 80; t++) {
@@ -35,21 +39,14 @@ function* mount(c, el, hold = 6) {
       const d = cxOf(c, el) - c.cx;
       yield Math.abs(d) < 3 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
     }
-    if (on(c, el)) { yield* wait(c, 4); return; }
+    if (on(c, el)) { yield* settle(c, el); return; }
     yield* wait(c, 4);
   }
   throw new Error(`${c.me.element} could not get onto ${el}`);
 }
 
-/** Ride a partner's head until they are at `px` (centre) and standing still. */
-function* ride(c, el, px) {
-  yield* until(c, () => Math.abs(cxOf(c, el) - px) < 3 && Math.abs(c.player(el).vx) < 0.5, 0, 3000, `${el} to carry ${c.me.element} to ${(px / TILE).toFixed(2)}`);
-}
-
-/** From one head, step across onto the next one. */
-function* step(c, el) {
-  const dir = cxOf(c, el) > c.cx ? IN_RIGHT : IN_LEFT;
-  yield* until(c, () => on(c, el) && Math.abs(cxOf(c, el) - c.cx) < 8, dir, 300, `${c.me.element} to step onto ${el}`);
+/** Stand centred on a partner's head. */
+function* settle(c, el) {
   for (let t = 0; t < 120; t++) {
     const d = cxOf(c, el) - c.cx;
     if (on(c, el) && Math.abs(d) < 3 && Math.abs(c.me.vx) < 0.5) break;
@@ -59,140 +56,243 @@ function* step(c, el) {
   yield* wait(c, 4);
 }
 
-/** Step off a head forward, down onto the strip (own liquid) or the bank. */
+/** From one head, step across onto the next one (a tap of jump if the next head is 2 px higher). */
+function* step(c, el) {
+  yield* until(c, () => still(c, el), 0, 600, `${el} to stand still`);
+  const dir = cxOf(c, el) > c.cx ? IN_RIGHT : IN_LEFT;
+  let stuck = 0, last = c.cx;
+  for (let t = 0; t < 300; t++) {
+    if (on(c, el) && Math.abs(cxOf(c, el) - c.cx) < 8) break;
+    stuck = Math.abs(c.cx - last) < 0.1 ? stuck + 1 : 0;
+    last = c.cx;
+    yield dir | (stuck > 3 && c.me.grounded === 1 ? IN_JUMP : 0);
+    if (stuck > 3) stuck = 0;
+  }
+  yield* settle(c, el);
+}
+
+/** Walk off a head forward, down onto the strip (own liquid) or the island, then to `px`. */
 function* stepDown(c, px) {
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR && c.cx >= px - 4, IN_RIGHT, 300, `${c.me.element} to step down`);
+  const dir = px > c.cx ? IN_RIGHT : IN_LEFT;
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, dir, 300, `${c.me.element} to step down`);
   yield* to(c, px);
 }
 
-// ---- the crossing ---------------------------------------------------------------------------
-// In: Fire ferries Water, then Earth, then Air across the lava; Water passes Earth and Air on;
-// Earth passes Air on. Out: in the same order as in, Fire first (his strip is the first one
-// nobody needs any more), Air last.
+// ---------------------------------------------------------------------------------------------
 
 const fire = function* (c) {
-  for (const who of ['water', 'earth', 'air']) {
-    yield* to(c, 8 * TILE + 16);
-    c.flag(`fire-ready-${who}`);
-    yield* waitFlag(c, `${who}-on-fire`);
-    yield* to(c, LEFT_OF(SEAM.lw));
-    c.flag(`fire-at-seam-${who}`);
-    yield* waitFlag(c, `${who}-off-fire`);
-  }
-  // Out: everyone is in place.
-  yield* waitFlag(c, 'air-in-place');
-  yield* waitFlag(c, 'water-in-place');
-  yield* to(c, LEFT_OF(SEAM.lw));
+  // Moat A: walk the lava to the seam and wait for Water.
+  yield* to(c, L_(A.lw));
+  yield* waitFlag(c, 'water-at-lw');
   yield* mount(c, 'water');
   c.flag('fire-on-water');
-  yield* ride(c, 'water', LEFT_OF(SEAM.wm));
+  yield* waitFlag(c, 'water-at-wm-f');
   yield* step(c, 'earth');
   c.flag('fire-on-earth');
-  yield* ride(c, 'earth', LEFT_OF(SEAM.mv));
+  yield* waitFlag(c, 'earth-at-mv-f');
   yield* step(c, 'air');
   c.flag('fire-on-air');
-  yield* ride(c, 'air', LEFT_OF(SEAM.out));
-  yield* stepDown(c, 38 * TILE + 16);
-  c.flag('fire-home');
+  yield* waitFlag(c, 'air-at-vi-f');
+  yield* stepDown(c, 22 * TILE + 16);
+  c.flag('fire-on-island');
+  // Moat B: straight back out to work, first in after Air.
+  yield* waitFlag(c, 'airB-ready-fire');
+  yield* mount(c, 'air');
+  c.flag('fire-on-airB');
+  yield* waitFlag(c, 'airB-at-vl');
+  yield* stepDown(c, R_(B.vl));
+  c.flag('fire-in-B');
+  yield* waitFlag(c, 'water-on-fireB');
+  yield* to(c, L_(B.lw));
+  c.flag('fire-at-lw2');
+  yield* waitFlag(c, 'water-in-B');
+  yield* to(c, R_(B.vl));
+  c.flag('fire-back-vl');
+  yield* waitFlag(c, 'earth-on-fireB');
+  yield* to(c, L_(B.lw));
+  c.flag('fire-at-lw2-e');
+  // Take Water home, then go home on Air.
+  yield* waitFlag(c, 'earth-home');
+  yield* waitFlag(c, 'water-on-fire-home');
+  yield* to(c, R_(B.vl));
+  c.flag('fire-at-vl-home');
+  yield* waitFlag(c, 'water-on-island');
+  yield* waitFlag(c, 'air-at-vl-for-fire');
+  yield* mount(c, 'air');
+  c.flag('fire-on-air-home');
+  yield* waitFlag(c, 'air-at-iv-fire');
+  yield* stepDown(c, 19 * TILE + 16);
 };
 
 const water = function* (c) {
-  yield* waitFlag(c, 'fire-ready-water');
-  yield* to(c, 7 * TILE + 16);
-  yield* mount(c, 'fire');
-  c.flag('water-on-fire');
-  yield* waitFlag(c, 'fire-at-seam-water');
-  yield* stepDown(c, RIGHT_OF(SEAM.lw));
-  c.flag('water-off-fire');
-  for (const who of ['earth', 'air']) {
-    yield* waitFlag(c, `${who}-on-fire`);
-    yield* to(c, RIGHT_OF(SEAM.lw));
-    yield* waitFlag(c, `${who}-on-water`);
-    yield* to(c, LEFT_OF(SEAM.wm));
-    c.flag(`water-at-seam-${who}`);
-    yield* waitFlag(c, `${who}-off-water`);
-  }
-  // Out: carry Fire across first.
-  yield* to(c, RIGHT_OF(SEAM.lw));
-  c.flag('water-in-place');
-  yield* waitFlag(c, 'fire-on-water');
-  yield* to(c, LEFT_OF(SEAM.wm));
-  yield* waitFlag(c, 'fire-on-earth');
-  // Then go herself, once Earth is back at the seam.
-  yield* waitFlag(c, 'earth-ready-water');
-  yield* mount(c, 'earth');
-  c.flag('water-on-earth');
-  yield* ride(c, 'earth', LEFT_OF(SEAM.mv));
-  yield* step(c, 'air');
+  // Moat A: out on Air, across on Earth, into the water.
+  yield* waitFlag(c, 'airA-ready-water');
+  yield* to(c, R_(A.vi));
+  yield* mount(c, 'air');
   c.flag('water-on-air');
-  yield* ride(c, 'air', LEFT_OF(SEAM.out));
-  yield* stepDown(c, 36 * TILE + 16);
+  yield* waitFlag(c, 'air-at-mv-w');
+  yield* step(c, 'earth');
+  c.flag('water-on-earth');
+  yield* waitFlag(c, 'earth-at-wm');
+  yield* stepDown(c, R_(A.lw));
+  c.flag('water-at-lw');
+  yield* waitFlag(c, 'fire-on-water');
+  yield* to(c, L_(A.wm));
+  c.flag('water-at-wm-f');
+  // Home again first: she went out last.
+  yield* waitFlag(c, 'fire-on-island');
+  yield* waitFlag(c, 'earth-back-wm');
+  yield* mount(c, 'earth');
+  c.flag('water-on-earth2');
+  yield* waitFlag(c, 'earth-at-mv-w2');
+  yield* waitFlag(c, 'air-back-mv');
+  yield* step(c, 'air');
+  c.flag('water-on-air2');
+  yield* waitFlag(c, 'air-at-vi-w');
+  yield* stepDown(c, 20 * TILE + 16);
+  c.flag('water-island-a');
+  // Moat B: out on Air, across on Fire, into the water.
+  yield* waitFlag(c, 'airB-ready-water');
+  yield* to(c, 22 * TILE + 16);
+  yield* mount(c, 'air');
+  c.flag('water-on-airB');
+  yield* waitFlag(c, 'airB-at-vl-w');
+  yield* step(c, 'fire');
+  c.flag('water-on-fireB');
+  yield* waitFlag(c, 'fire-at-lw2');
+  yield* stepDown(c, R_(B.lw));
+  c.flag('water-in-B');
+  yield* waitFlag(c, 'earth-on-waterB');
+  yield* to(c, L_(B.wm));
+  c.flag('water-at-wm2');
+  // Home: first out of moat B, on Fire and then Air.
+  yield* waitFlag(c, 'earth-home');
+  yield* to(c, R_(B.lw));
+  yield* mount(c, 'fire');
+  c.flag('water-on-fire-home');
+  yield* waitFlag(c, 'fire-at-vl-home');
+  yield* waitFlag(c, 'air-at-vl-home');
+  yield* step(c, 'air');
+  c.flag('water-on-air-home');
+  yield* waitFlag(c, 'air-at-iv-water');
+  yield* stepDown(c, 17 * TILE + 16);
+  c.flag('water-on-island');
 };
 
 const earth = function* (c) {
-  yield* waitFlag(c, 'water-off-fire');
-  yield* waitFlag(c, 'fire-ready-earth');
-  yield* to(c, 7 * TILE + 16);
-  yield* mount(c, 'fire');
-  c.flag('earth-on-fire');
-  yield* waitFlag(c, 'fire-at-seam-earth');
-  yield* step(c, 'water');
-  c.flag('earth-off-fire');
-  c.flag('earth-on-water');
-  yield* waitFlag(c, 'water-at-seam-earth');
-  yield* stepDown(c, RIGHT_OF(SEAM.wm));
-  c.flag('earth-off-water');
-  // Pass Air on.
-  yield* waitFlag(c, 'air-on-water');
-  yield* to(c, RIGHT_OF(SEAM.wm));
-  yield* waitFlag(c, 'air-on-earth');
-  yield* to(c, LEFT_OF(SEAM.mv));
-  c.flag('earth-at-seam-air');
-  yield* waitFlag(c, 'air-off-earth');
-  // Out: carry Fire, then Water, then go.
-  yield* to(c, RIGHT_OF(SEAM.wm));
-  yield* waitFlag(c, 'fire-on-earth');
-  yield* to(c, LEFT_OF(SEAM.mv));
-  yield* waitFlag(c, 'fire-on-air');
-  yield* to(c, RIGHT_OF(SEAM.wm));
-  c.flag('earth-ready-water');
-  yield* waitFlag(c, 'water-on-earth');
-  yield* to(c, LEFT_OF(SEAM.mv));
-  yield* waitFlag(c, 'water-on-air');
-  yield* waitFlag(c, 'air-ready-earth');
+  // Moat A: out on Air into the mud.
+  yield* to(c, R_(A.vi));
+  yield* waitFlag(c, 'airA-ready-earth');
   yield* mount(c, 'air');
   c.flag('earth-on-air');
-  yield* ride(c, 'air', LEFT_OF(SEAM.out));
-  yield* stepDown(c, 34 * TILE + 16);
+  yield* waitFlag(c, 'air-at-mv');
+  yield* stepDown(c, L_(A.mv));
+  c.flag('earth-in-A');
+  yield* waitFlag(c, 'water-on-earth');
+  yield* to(c, R_(A.wm));
+  c.flag('earth-at-wm');
+  yield* waitFlag(c, 'water-at-lw');
+  yield* waitFlag(c, 'fire-on-earth');
+  yield* to(c, L_(A.mv));
+  c.flag('earth-at-mv-f');
+  // Take Water home, then go home on Air.
+  yield* waitFlag(c, 'fire-on-island');
+  yield* to(c, R_(A.wm));
+  c.flag('earth-back-wm');
+  yield* waitFlag(c, 'water-on-earth2');
+  yield* to(c, L_(A.mv));
+  c.flag('earth-at-mv-w2');
+  yield* waitFlag(c, 'water-island-a');
+  yield* waitFlag(c, 'air-back-mv2');
+  yield* mount(c, 'air');
+  c.flag('earth-on-air2');
+  yield* waitFlag(c, 'air-at-vi-e');
+  yield* stepDown(c, 18 * TILE + 16);
+  c.flag('earth-island-a');
+  // Moat B: the crossing everybody came out for.
+  yield* waitFlag(c, 'airB-ready-earth');
+  yield* to(c, 22 * TILE + 16);
+  yield* mount(c, 'air');
+  c.flag('earth-on-airB');
+  yield* waitFlag(c, 'airB-at-vl-e');
+  yield* step(c, 'fire');
+  c.flag('earth-on-fireB');
+  yield* waitFlag(c, 'fire-at-lw2-e');
+  yield* step(c, 'water');
+  c.flag('earth-on-waterB');
+  yield* waitFlag(c, 'water-at-wm2');
+  yield* stepDown(c, 37 * TILE + 16);
+  c.flag('earth-home');
 };
 
 const air = function* (c) {
-  yield* waitFlag(c, 'earth-off-fire');
-  yield* waitFlag(c, 'fire-ready-air');
-  yield* to(c, 7 * TILE + 16);
-  yield* mount(c, 'fire', 4);
-  c.flag('air-on-fire');
-  yield* waitFlag(c, 'fire-at-seam-air');
-  yield* step(c, 'water');
-  c.flag('air-off-fire');
-  c.flag('air-on-water');
-  yield* waitFlag(c, 'water-at-seam-air');
-  yield* step(c, 'earth');
-  c.flag('air-off-water');
-  c.flag('air-on-earth');
-  yield* waitFlag(c, 'earth-at-seam-air');
-  yield* stepDown(c, RIGHT_OF(SEAM.mv));
-  c.flag('air-off-earth');
-  c.flag('air-in-place');
-  // Out: ferry Fire, Water, Earth across the mist.
-  for (const who of ['fire', 'water', 'earth']) {
-    yield* to(c, RIGHT_OF(SEAM.mv));
-    c.flag(`air-ready-${who}`);
-    yield* waitFlag(c, `${who}-on-air`);
-    yield* to(c, LEFT_OF(SEAM.out));
-    yield* until(c, () => c.player(who).y + H[who] >= FLOOR - 1 && c.player(who).x > SEAM.out - 4, 0, 600, `${who} off Air`);
-  }
-  yield* to(c, 32 * TILE + 16);
+  // Moat A: ferry Earth out, then Water, then wait for Fire.
+  yield* to(c, L_(A.vi));
+  c.flag('airA-ready-earth');
+  yield* waitFlag(c, 'earth-on-air');
+  yield* to(c, R_(A.mv));
+  c.flag('air-at-mv');
+  yield* waitFlag(c, 'earth-in-A');
+  yield* to(c, L_(A.vi));
+  c.flag('airA-ready-water');
+  yield* waitFlag(c, 'water-on-air');
+  yield* to(c, R_(A.mv));
+  c.flag('air-at-mv-w');
+  yield* waitFlag(c, 'fire-on-air');
+  yield* to(c, L_(A.vi));
+  c.flag('air-at-vi-f');
+  // Bring Water home, then Earth.
+  yield* waitFlag(c, 'fire-on-island');
+  yield* to(c, R_(A.mv));
+  c.flag('air-back-mv');
+  yield* waitFlag(c, 'water-on-air2');
+  yield* to(c, L_(A.vi));
+  c.flag('air-at-vi-w');
+  yield* waitFlag(c, 'water-island-a');
+  yield* to(c, R_(A.mv));
+  c.flag('air-back-mv2');
+  yield* waitFlag(c, 'earth-on-air2');
+  yield* to(c, L_(A.vi));
+  c.flag('air-at-vi-e');
+  yield* waitFlag(c, 'earth-island-a');
+  // Over everybody's heads to moat B: jump and glide, stop over the mist and drop.
+  yield* to(c, 15 * TILE + 16);
+  for (let t = 0; t < 30; t++) yield IN_JUMP | (t > 6 ? IN_RIGHT : 0);
+  for (let t = 0; t < 400 && c.me.grounded !== 1; t++) yield c.cx < R_(B.iv) - 4 ? IN_RIGHT | IN_JUMP : 0;
+  yield* until(c, () => c.me.grounded === 1, 0, 400, 'air to land in moat B');
+  yield* to(c, R_(B.iv));
+  // Moat B: ferry Fire, Water, Earth out.
+  c.flag('airB-ready-fire');
+  yield* waitFlag(c, 'fire-on-airB');
+  yield* to(c, L_(B.vl));
+  c.flag('airB-at-vl');
+  yield* waitFlag(c, 'fire-in-B');
+  yield* to(c, R_(B.iv));
+  c.flag('airB-ready-water');
+  yield* waitFlag(c, 'water-on-airB');
+  yield* to(c, L_(B.vl));
+  c.flag('airB-at-vl-w');
+  yield* waitFlag(c, 'water-on-fireB');
+  yield* to(c, R_(B.iv));
+  yield* waitFlag(c, 'fire-back-vl');
+  c.flag('airB-ready-earth');
+  yield* waitFlag(c, 'earth-on-airB');
+  yield* to(c, L_(B.vl));
+  c.flag('airB-at-vl-e');
+  // Home: Water, then Fire, then Air.
+  yield* waitFlag(c, 'earth-home');
+  c.flag('air-at-vl-home');
+  yield* waitFlag(c, 'water-on-air-home');
+  yield* to(c, R_(B.iv));
+  c.flag('air-at-iv-water');
+  yield* waitFlag(c, 'water-on-island');
+  yield* to(c, L_(B.vl));
+  c.flag('air-at-vl-for-fire');
+  yield* waitFlag(c, 'fire-on-air-home');
+  yield* to(c, R_(B.iv));
+  c.flag('air-at-iv-fire');
+  yield* until(c, () => c.player('fire').y + H.fire === FLOOR && cxOf(c, 'fire') < B.iv, 0, 600, 'fire off Air');
+  yield* to(c, 21 * TILE + 16);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -206,10 +306,10 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth,air': {
-      fire: 'Wades the lava: ferries the other three over it, and is the first to leave.',
-      water: 'Wades the water: passes Earth and Air on, carries Fire out, then rides out.',
-      earth: 'Wades the mud: passes Air on, carries Fire and Water out, then rides out.',
-      air: 'Wades the mist, the last strip: is ferried in last and carries everyone out.',
+      fire: 'Is fetched across moat A, then goes straight back out to wade the lava of moat B for Earth.',
+      water: 'Already home, but wades out into both moats: the last one out in each, so the first one back.',
+      earth: 'Wades the mud of moat A for Fire, comes home, then crosses moat B to his own door.',
+      air: 'Wades the mist next to the island on both sides: first out, last home, and the ferry for everyone.',
     },
   },
 };
