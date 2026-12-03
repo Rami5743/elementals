@@ -6609,6 +6609,45 @@
   }
  },
  {
+  "id": "last_aboard",
+  "name": "Last Aboard",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-stone-lifts-earth-and-earth-lifts-the-rest",
+  "ideas": [
+   "heaviest-rider-lets-his-own-stone-go",
+   "freeze-bridge",
+   "twist-order",
+   "trigger-from-above"
+  ],
+  "order": 282,
+  "line": "a rope lift that only Earth can drive and that only the stone can drive for Earth. The rider pan carries half a body of its own, so Earth on the counterweight pan lifts either light player, but Fire and Water together (1 + 1) never lift Earth (2 + ½). The only thing heavier than Earth is the stone, and only Earth can push it, so it is staged on a shelf above the counterweight pan behind a gate, and the gate opens when Earth steps onto the rider pan himself (a heavy plate on the pan) and both light players stand on the two plates in the loft. The heaviest player lets his own counterweight go by getting aboard.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:required:3",
+   "opt:rolling-boulder",
+   "opt:seesaw-range",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "last_in_first_out",
   "name": "Last In First Out",
   "source": "mine",

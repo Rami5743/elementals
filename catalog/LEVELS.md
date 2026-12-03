@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 245 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 246 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (82)
@@ -497,7 +497,7 @@ Totals: 79 campaign levels, 245 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (83)
+## 3 players — this repo (84)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -828,6 +828,10 @@ Totals: 79 campaign levels, 245 in this repo, of which 11 now ship in the campai
   - idea: a rope that is a sand timer: the time you stand on the pan is the time the doors stay open after you step off, and a bank big enough to open anything leaves you at the bottom of a pit you cannot climb out of (`rope-banks-the-time-you-stood`, coined for this level).
   - ideas: rope-banks-the-time-you-stood, quorum, twist-stranding
   - features: ent:box ent:door ent:fan ent:plate ent:pulley opt:fan:lifts-all opt:required:2 opt:seesaw-range tile:one-way tile:sludge
+- **Last Aboard** `last_aboard` (3p: fire+water+earth) core=`the-stone-lifts-earth-and-earth-lifts-the-rest` challenge=mind par=7200
+  - idea: a rope lift that only Earth can drive and that only the stone can drive for Earth. The rider pan carries half a body of its own, so Earth on the counterweight pan lifts either light player, but Fire and Water together (1 + 1) never lift Earth (2 + ½). The only thing heavier than Earth is the stone, and only Earth can push it, so it is staged on a shelf above the counterweight pan behind a gate, and the gate opens when Earth steps onto the rider pan himself (a heavy plate on the pan) and both light players stand on the two plates in the loft. The heaviest player lets his own counterweight go by getting aboard.
+  - ideas: heaviest-rider-lets-his-own-stone-go, freeze-bridge, twist-order, trigger-from-above
+  - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:pulley opt:heavy-plate opt:pool-timed opt:required:3 opt:rolling-boulder opt:seesaw-range tile:one-way tile:slope tile:water
 
 ## 3 players — campaign (30)
 

@@ -9174,6 +9174,54 @@ Entities:
   X  exit_16      exit       at (27,18)  earth
 ```
 
+## Last Aboard (`last_aboard`) — 3p, core `the-stone-lifts-earth-and-earth-lifts-the-rest`
+
+```
+Last Aboard (last_aboard) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #................#######################
+ 3  #....X.X..X......#######################
+ 4  #*p..X.X..X......#######################
+ 5  ###.####################################
+ 6  ###.####################################
+ 7  ###.#####...D...................########
+ 8  ###.#####...D...................########
+ 9  ###.#####...D...................########
+10  #...........D..........O...f#...########
+11  #...........D./#WWW##########===########
+12  #.@p.@.@.#..D/###############...########
+13  ###u##===#uu#################===########
+14  ######...#..#################...########
+15  ######===#..#################===########
+16  ######...#..#################...########
+17  ######===#..#################===########
+18  #..................................#####
+19  #.....===....................===...#####
+20  #...................*....*.........#####
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,12)  water (7,12)  earth (5,12)
+Entities:
+  u  rope         pulley     at (10,13)  2x1  range 8  second platform at (3,13)  platforms weigh 0 and 0.5
+  p  scale        plate      at (3,12)  -> gate  weight heavy
+  D  gate         door       at (12,7)  1x6  <- scale, fire_plate, water_plate (needs 3)
+  O  stone        boulder    at (23,10)
+  W  pool         pool       at (16,11)  3x1  <- pad  duration 300
+  f  pad          freezepad  at (27,10)  -> pool
+  p  fire_plate   plate      at (1,4)  -> gate
+  p  water_plate  plate      at (2,4)  -> gate
+  X  exit_8       exit       at (10,3)  earth
+  X  exit_9       exit       at (7,3)  water
+  X  exit_10      exit       at (5,3)  fire
+  *  gem_11       gem        at (1,4)  fire
+  *  gem_12       gem        at (20,20)  earth
+  *  gem_13       gem        at (25,20)  water
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
