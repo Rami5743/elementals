@@ -14098,3 +14098,54 @@ Entities:
   X  exit_7       exit       at (37,16)  earth
   "  sign_8       sign       at (15,11)  "One each."
 ```
+
+## Out of Step (`out_of_step`) — 4p, core `the-middle-car-serves-one-side-at-a-time`
+
+```
+Out of Step (out_of_step) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ####.....#####################...*..####
+10  ####.....#####################......####
+11  ####.....#####################......####
+12  ####...!.#####################!.XXXX####
+13  #p*.@p@@@..........*..........!TXXXX.*p#
+14  ##LL#####EE.....EE..........EE######WW##
+15  #########SSSSSSSSSSSSSSSSSSSSS##########
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (4,13)  earth (6,13)  air (7,13)  water (8,13)
+Entities:
+  E  carA         elevator   at (9,14)  2x1  mode loop  speed 1.5  pause 210  path (9,14)-(14,14)
+  E  carB         elevator   at (16,14)  2x1  <- keyEarth, keyFire, keyAir, keyWater (needs 2)  mode loop  speed 1.5  pause 210  invert  path (16,14)-(21,14)
+  E  carC         elevator   at (28,14)  2x1  mode loop  speed 1.5  pause 210  path (28,14)-(23,14)
+  p  keyEarth     plate      at (5,13)  -> carB  weight heavy
+  p  keyFire      plate      at (1,13)  -> carB
+  T  keyAir       turbine    at (31,13)  -> carB
+  p  keyWater     plate      at (38,13)  -> carB
+  *  gemFire      gem        at (2,13)  fire
+  *  gemWater     gem        at (37,13)  water
+  *  gemEarth     gem        at (19,13)  earth
+  *  gemAir       gem        at (33,9)  air
+  X  exit_11      exit       at (32,12)  fire
+  X  exit_12      exit       at (33,12)  earth
+  X  exit_13      exit       at (34,12)  air
+  X  exit_14      exit       at (35,12)  water
+  !  checkpoint_15 checkpoint at (7,12)
+  !  checkpoint_16 checkpoint at (30,12)
+```
