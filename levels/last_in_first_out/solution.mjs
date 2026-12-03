@@ -106,13 +106,124 @@ const fire = function* (c) {
   yield* walk(c, 31);
 };
 
+// ---- Shortcuts that must fail ----
+
+// Earth never goes behind the stone: once every door is held it walks the open line to the berth
+// and stands on it itself. The berth is over lava.
+/** @type {import('../../kit.mjs').Script} */
+const earthStandsOnTheBerth = function* (c) {
+  yield* walk(c, 12);
+  yield* hatchUp(c);
+  yield* walk(c, 13);
+  c.flag('earthAside');
+  yield* until(c, () => c.player('fire').x > 15.5 * TILE && c.player('air').x > 19.5 * TILE
+    && c.player('water').y > 15 * TILE, 0, 1500, 'the party to go by');
+  yield* walk(c, 12);
+  yield* hatchDown(c, M_FLOOR);
+  yield* walk(c, 9);
+  yield* until(c, () => c.ent('d1').s.open >= 30 && c.ent('d2').s.open >= 30 && c.ent('d3').s.open >= 30,
+    0, 2500, 'all three doors to be held');
+  yield* walk(c, 37);
+  yield* wait(c, 300);
+};
+
+// After the stone is berthed, everybody goes home in the order they arrive: Air, already at the
+// head of the gated siding, takes the first door it comes to.
+/** @type {import('../../kit.mjs').Script} */
+const airKeepsItsPlace = function* (c) {
+  yield* until(c, () => c.has('earthAside'), 0, 600, 'Earth to step aside');
+  yield* walk(c, 20);
+  yield* until(c, () => c.ent('d1').s.open >= 30, 0, 2500, 'the first door');
+  yield* walk(c, 24);
+  yield* hatchUp(c);
+  yield* walk(c, 26);
+  yield* until(c, () => c.has('berthed') && c.ent('gate').s.open >= 30, 0, 4000, 'the gate');
+  yield* walk(c, 29);
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterStraightHome = function* (c) {
+  yield* until(c, () => c.has('earthAside'), 0, 600, 'Earth to step aside');
+  yield* until(c, () => c.player('air').x > 17 * TILE, 0, 600, 'Air to go ahead');
+  yield* walk(c, 18);
+  yield* hatchDown(c, 17 * TILE);
+  yield* until(c, () => c.has('berthed'), 0, 4000, 'the stone');
+  yield* wait(c, 120);
+  yield* hatchUp(c, M_FLOOR);
+  yield* walk(c, 24);
+  yield* hatchUp(c);
+  yield* walk(c, 32);
+};
+
+// Fire comes out of the dead end as soon as the stone is berthed and goes home before Water.
+/** @type {import('../../kit.mjs').Script} */
+const fireFirstHome = function* (c) {
+  yield* until(c, () => c.has('earthAside') && c.player('water').x > 15 * TILE, 0, 900, 'the others to move up');
+  yield* walk(c, 16);
+  yield* until(c, () => onLine(c.player('earth')) && c.player('earth').x < 10 * TILE, 0, 1500, 'Earth to leave the siding');
+  yield* walk(c, 12);
+  yield* hatchUp(c);
+  yield* walk(c, 15);
+  yield* until(c, () => c.has('berthed') && onLine(c.player('air')) && c.player('air').x < 11.5 * TILE,
+    0, 4000, 'the stone, and Air out of the way');
+  yield* walk(c, 12);
+  yield* hatchDown(c, M_FLOOR);
+  yield* walk(c, 24);
+  yield* hatchUp(c);
+  yield* walk(c, 31);
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterAfterFire = function* (c) {
+  yield* until(c, () => c.has('earthAside'), 0, 600, 'Earth to step aside');
+  yield* until(c, () => c.player('air').x > 17 * TILE, 0, 600, 'Air to go ahead');
+  yield* walk(c, 18);
+  yield* hatchDown(c, 17 * TILE);
+  yield* until(c, () => c.has('berthed') && upstairs(c.player('fire')) && c.player('fire').x > 25 * TILE
+    && onLine(c.player('air')) && c.player('air').x < 11.5 * TILE, 0, 5000, 'Fire to go up');
+  yield* hatchUp(c, M_FLOOR);
+  yield* walk(c, 24);
+  yield* hatchUp(c);
+  yield* walk(c, 32);
+};
+/** @type {import('../../kit.mjs').Script} */
+const earthAfterFire = function* (c) {
+  // the intended Earth, but it goes up as soon as Fire is up (Water is still below)
+  yield* walk(c, 12);
+  yield* hatchUp(c);
+  yield* walk(c, 13);
+  c.flag('earthAside');
+  yield* until(c, () => c.player('fire').x > 15.5 * TILE && c.player('air').x > 19.5 * TILE
+    && c.player('water').y > 15 * TILE, 0, 1500, 'the party to go by');
+  yield* walk(c, 12);
+  yield* hatchDown(c, M_FLOOR);
+  yield* walk(c, 5);
+  yield* hatchUp(c);
+  yield* walk(c, 1);
+  yield* hatchDown(c, M_FLOOR);
+  yield* until(c, () => c.ent('d1').s.open >= 30 && c.ent('d2').s.open >= 30 && c.ent('d3').s.open >= 30,
+    0, 2500, 'all three doors to be held');
+  yield* until(c, () => c.ent('stone').s.x >= 37 * TILE - 1 || c.tx > 36.3, IN_RIGHT, 2500, 'the stone to its berth');
+  yield* until(c, () => c.ent('berth').s.on === 1, 0, 120, 'the berth');
+  c.flag('berthed');
+  yield* until(c, () => upstairs(c.player('water')) && c.player('water').x > 25 * TILE, 0, 3000, 'Water to go up');
+  yield* walk(c, 24);
+  yield* hatchUp(c);
+  yield* walk(c, 30);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth stands on the berth itself instead of fetching the stone',
+          scripts: { fire, water, air, earth: earthStandsOnTheBerth } },
+        { name: 'Air keeps its place at the head of the gated siding and goes home first',
+          scripts: { fire, earth, air: airKeepsItsPlace, water: waterStraightHome } },
+        { name: 'Fire comes out of the dead end and goes home before Water',
+          scripts: { fire: fireFirstHome, water: waterAfterFire, earth: earthAfterFire, air } },
+      ],
     },
   ],
   roles: {

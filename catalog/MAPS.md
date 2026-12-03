@@ -13760,3 +13760,56 @@ Entities:
   !  checkpoint_16 checkpoint at (14,6)
   !  checkpoint_17 checkpoint at (26,15)
 ```
+
+## Last In First Out (`last_in_first_out`) — 4p, core `stone-overtakes-the-party-through-a-stack-and-a-queue`
+
+```
+Last In First Out (last_in_first_out) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  #############################XXXX#######
+12  #..*..######..*p########.*TD.XXXX.######
+13  #=###=######=##L########=###############
+14  #p.OD.@@@@.......*...D...DD..........p##
+15  #MM###############=##################L##
+16  ##################p#####################
+17  ##################W#####################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,14)  water (7,14)  air (8,14)  earth (9,14)
+Entities:
+  O  stone        boulder    at (3,14)
+  p  pocket       plate      at (1,14)  -> d0
+  D  d0           door       at (4,14)  <- pocket  latch
+  p  berth        plate      at (37,14)  -> d1, d2, d3, gate  weight heavy
+  p  hearth       plate      at (15,12)  -> d1
+  p  well         plate      at (18,16)  -> d2
+  T  vane         turbine    at (26,12)  -> d3
+  D  d1           door       at (21,14)  <- berth, hearth
+  D  d2           door       at (25,14)  <- berth, well
+  D  d3           door       at (26,14)  <- berth, vane
+  D  gate         door       at (27,12)  <- berth
+  X  exit_11      exit       at (32,11)  water
+  X  exit_12      exit       at (31,11)  fire
+  X  exit_13      exit       at (30,11)  earth
+  X  exit_14      exit       at (29,11)  air
+  *  gem_15       gem        at (3,12)  earth
+  *  gem_16       gem        at (14,12)  fire
+  *  gem_17       gem        at (17,14)  water
+  *  gem_18       gem        at (25,12)  air
+```

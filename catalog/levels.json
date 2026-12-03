@@ -6576,6 +6576,41 @@
   }
  },
  {
+  "id": "last_in_first_out",
+  "name": "Last In First Out",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "stone-overtakes-the-party-through-a-stack-and-a-queue",
+  "ideas": [
+   "siding-is-a-stack",
+   "single-file-stone",
+   "lock-per-element",
+   "twist-order"
+  ],
+  "order": 375,
+  "line": "sidings as a stack and a queue. In a one-tile tunnel nobody passes anybody, so the order of the party can only be changed by stepping off the line through a hatch, and a dead-end siding gives its occupants back in the opposite order while a gated one lets them out in the same order.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:plate",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:latch",
+   "tile:lava",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "leapfrog",
   "name": "Leapfrog",
   "source": "mine",
