@@ -4325,6 +4325,39 @@
   ]
  },
  {
+  "id": "crosswind_hoist",
+  "name": "Crosswind Hoist",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-ride-runs-on-the-others-key",
+  "ideas": [
+   "rides-powered-crosswise",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 181,
+  "line": "two rides powered crosswise: Air's turbine runs Earth's lift, and the load Earth's lift carries up runs Air's wind.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:turbine-timed"
+  ]
+ },
+ {
   "id": "crosswire",
   "name": "Crosswire",
   "source": "mine",
