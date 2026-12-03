@@ -111,13 +111,95 @@ const earth = function* (c) {
   yield* go(c, 10);
 };
 
+// ---- shortcuts that must fail -------------------------------------------------------------
+// 1. The two light players together on the counterweight pan try to lift Earth: 1 + 1 against
+//    Earth's 2 and the rider pan's own half, so the rope does not move.
+const earthWaitsOnTheLift = function* (c) {
+  yield* go(c, 3);
+  c.flag('earth_on_lift');
+  yield* until(c, () => onFloor(c, LOFT), 0, 2400, 'the two light players to lift Earth');
+};
+const fireOntoTheCounterweight = function* (c) {
+  yield* waitFlag(c, 'earth_on_lift');
+  yield* bound(c, 10.2);
+  yield* until(c, () => onFloor(c, CELLAR), 0, 2400, 'the pan to sink');
+};
+const waterOntoTheCounterweight = function* (c) {
+  yield* waitFlag(c, 'earth_on_lift');
+  yield* wait(c, 90);
+  yield* go(c, 8);
+  yield* bound(c, 11);
+  yield* until(c, () => onFloor(c, CELLAR), 0, 2400, 'the pan to sink');
+};
+
+// 2. Earth rides on the stone while only Fire is up: the gate wants both loft plates, so the
+//    stone stays behind it and Water would have been stranded below.
+const waterFreezesAndStaysBelow = function* (c) {
+  yield* dropTo(c, CELLAR);
+  yield* go(c, 33);
+  yield* waitFlag(c, 'earth_on_bank');
+  yield* go(c, 30);
+  yield* climb(c, BANK);
+  yield* bound(c, 27);
+  yield* until(c, () => c.ent('pool').s.on === 1, 0, 60, 'the pool to freeze');
+  c.flag('frozen');
+  yield* waitFlag(c, 'staged');
+  yield* wait(c, 3000);
+};
+const earthRidesWithoutWater = function* (c) {
+  yield* waitFlag(c, 'fire_on_lift');
+  yield* bound(c, 10.5);
+  yield* until(c, () => onFloor(c, CELLAR), 0, 900, 'the pan to sink to the cellar');
+  yield* waitFlag(c, 'fire_up');
+  yield* go(c, 30);
+  yield* climb(c, BANK);
+  yield* bound(c, 24.4);
+  c.flag('earth_on_bank');
+  yield* waitFlag(c, 'frozen');
+  yield* until(c, () => c.ent('stone').s.x < 14 * TILE || c.tx <= 15.3, IN_LEFT, 1200, 'the stone onto the slope');
+  yield* until(c, () => c.ent('stone').s.x < 13.6 * TILE, 0, 240, 'the stone to roll down against the gate');
+  c.flag('staged');
+  yield* go(c, 26);
+  yield* bound(c, 30);
+  yield* dropTo(c, CELLAR);
+  yield* go(c, 7);
+  yield* climb(c, HALL);
+  yield* go(c, 3);
+  yield* until(c, () => onFloor(c, LOFT), 0, 1800, 'the stone to lift Earth with only Fire up');
+};
+const fireUpAndOnHerPlate = function* (c) {
+  yield* go(c, 3);
+  c.flag('fire_on_lift');
+  yield* until(c, () => onFloor(c, LOFT), 0, 900, 'the rope to lift Fire');
+  yield* go(c, 1);
+  c.flag('fire_up');
+  yield* wait(c, 5000);
+};
+
+// 3. No ice: Earth shoves the stone into the pool and follows it. Water is no floor for Earth.
+const earthWadesAfterTheStone = function* (c) {
+  yield* waitFlag(c, 'fire_on_lift');
+  yield* bound(c, 10.5);
+  yield* until(c, () => onFloor(c, CELLAR), 0, 900, 'the pan to sink to the cellar');
+  yield* waitFlag(c, 'fire_up');
+  yield* go(c, 30);
+  yield* climb(c, BANK);
+  yield* bound(c, 24.4);
+  yield* until(c, () => c.ent('stone').s.x < 14 * TILE || c.tx <= 15.3, IN_LEFT, 1200, 'the stone across the unfrozen pool');
+};
+const waterStaysHome = function* (c) { yield* wait(c, 5000); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire and Water together lift Earth', scripts: { fire: fireOntoTheCounterweight, water: waterOntoTheCounterweight, earth: earthWaitsOnTheLift }, maxTicks: 3000 },
+        { name: 'Earth rides the stone with only Fire up', scripts: { fire: fireUpAndOnHerPlate, water: waterFreezesAndStaysBelow, earth: earthRidesWithoutWater } },
+        { name: 'Earth pushes the stone over the unfrozen pool', scripts: { fire: fireUpAndOnHerPlate, water: waterStaysHome, earth: earthWadesAfterTheStone }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {
