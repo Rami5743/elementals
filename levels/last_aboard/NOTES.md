@@ -1,4 +1,4 @@
-# Rope Prop: design notes
+# Last Aboard: design notes
 
 **Introduces:** a rope lift that only Earth can drive and that only the stone can drive for Earth.
 The rider pan carries half a body of its own, so Earth on the counterweight pan lifts either light

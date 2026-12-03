@@ -73,6 +73,7 @@ together. `twist-undo`×39, `quorum`×33, `twist-order`×15, `machine-strands-op
 - `stand-in-carried-back-to-the-doorman` — The last gate is keyed by a plate in the FIRST room, over the doorman's own pool, so the doorman can never leave by holding it: she can only leave by leaving a stand-in on her key, and the one stand-in (a crate that floats, which only a pool's owner can wade out onto a key or fetch back) starts at the far end. So the party's first job is to carry the crate back, against its own direction of travel, through the gates it will later go through, and each gate's sill is a different element's liquid, so the crate changes hands at every sill: only the sill's owner can stand in it to push the crate out the other side. Whoever pushes the crate through a sill cannot also be holding the key that keeps that gate open, so holders and pushers have to trade keys on the way (Fire hands his lava key over to Earth's mud to fetch the crate, and comes back to take it again so that Earth can push it on), and the doorman is the last to touch it.
 - `brake-fires-the-ferry` — A rolling stone carries a rider only if the rider is already aboard when it starts, and a stone that starts from rest on a slope starts only when the body standing in its path moves. So nobody can launch themselves: the heavy player who pushes the stone over the crest is behind it, and the only way aboard is for a partner to stand downhill as its brake while the loader climbs on. The brake then decides the moment of departure by getting out of the way, and out of the way is only ever up (downhill is the sludge the stone is about to cross), so the release is a jump clear up a shaft beside the stone. Measured: from rest the stone needs about two tiles of slope to reach 4 px a tick, and a one-tile flat in front of the brake stops it dead; a rider who overhangs the brake's head is lifted off with him, so the rider has to sit on the uphill half; a stone with one rider clears a roof one tile above its float line by 3 px, while a player standing on a partner's head cannot jump under it.
 - `bridge-there-only-under-a-load` — The only floor over a pit is a wide door wired inverted to plates filling the air above it, so the bridge is there exactly while something rests on it or is in the air over it: nobody ever finds it waiting, and it vanishes the moment the last body or crate leaves. It grows from its hinge at 4 px a tick, so it builds itself under anyone (or any crate) coming out over the pit from the hinge side, and never catches someone stepping off the far lip: from one bank the pit is a bridge, from the other a shaft down. Wire the same load to the doors beyond it and whatever holds the bridge holds them too, so a player holding it is stuck there until a crate is brought BACK to take over; and the crate that keeps the bridge and its doors up also seals that pit as a way down, so the party has to go down through another pit, from its far side.
+- `heaviest-rider-lets-his-own-stone-go` — A rope lift whose rider pan carries half a body of its own: Earth on the counterweight pan lifts either light player, but the two light players together (1 + 1) cannot lift Earth (2 + the half), so the only thing that outweighs him is the stone, and the stone can only be put on the counterweight pan by Earth, who cannot be on both pans at once. So the stone is staged on a shelf above the pan behind a gate, and the gate is wired to a heavy plate on the rider pan itself: the heaviest player lets his own counterweight go by stepping aboard, the one ride in the level that needs no partner below. That makes Earth the last to leave and the lift's only engine for everyone else, and the gate also wants both light players standing up top, so it cannot fire while anybody is still below to be stranded.
 
 ## Pairings not yet seen at this count
 
@@ -80,6 +81,7 @@ Candidates only, and a rolled sample — inventing something the vocabulary cann
 target. 
 - brake-sets-the-throw + pound-chain
 - brake-lets-the-loader-ride + head-stack
+- head-stack + heaviest-rider-lets-his-own-stone-go
 - air-pumps-the-plank + pound-chain
 - bridge-there-only-under-a-load + head-stack
 - glide-dismount + grating-memory-with-erase
@@ -89,7 +91,6 @@ target.
 - head-stack + tower-presses-a-column
 - low-roof-no-jump + plank-forgets-the-flier
 - ice-sinks-only-under-fire + turbine-out-of-reach
-- dark + head-stack
 
 ## This repo's 4-player levels
 

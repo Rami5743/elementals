@@ -1,4 +1,4 @@
-// Rope Prop: solution scripts. See NOTES.md for the design.
+// Last Aboard: solution scripts. See NOTES.md for the design.
 import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 
 const LOFT = 5, HALL = 13, BANK = 11, CELLAR = 21;
