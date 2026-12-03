@@ -13656,3 +13656,55 @@ Entities:
   "  sign_10      sign       at (19,14)  "Rope: Air 1/2  Fire 1  Water 1  Earth 2"
   "  sign_11      sign       at (19,3)  "Ballast: 3"
 ```
+
+## Still Air (`still_air`) — 4p, core `only-stone-falls-through-the-gale`
+
+```
+Still Air (still_air) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ##########.........^^........D........##
+ 6  ##########....!....^^........D........##
+ 7  ##.b.*.......@!@.@.^^....@...D...*...T##
+ 8  ####LLLL###########^^###################
+ 9  ###################^^###################
+10  ###################^^###################
+11  ###################^^....###############
+12  ###################^^.f..###############
+13  ###################^^###..............##
+14  ###################^^###..............##
+15  ###################^^###..!...........##
+16  ###################^^.....!...........##
+17  ###################DDDD##############.##
+18  ##XXXX.############SSSS##############=##
+19  ##XXXX.......*........p.......*.......##
+20  ############WWWW########################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (13,7)  water (15,7)  earth (17,7)  air (25,7)
+Entities:
+  ^  gale         fan        at (19,5)  2x12  <- turbine, clock (needs 2)  strength 2  invert
+  T  turbine      turbine    at (37,7)  -> gale  duration 400
+  b  clock        button     at (3,7)  -> gale  mode timed  duration 400
+  p  scale        plate      at (22,19)  -> g1, landing  weight heavy
+  D  g1           door       at (29,5)  1x3  <- scale
+  D  landing      door       at (19,17)  4x1  <- scale
+  f  pad          freezepad  at (22,12)  -> pool
+  W  pool         pool       at (12,20)  4x1  <- pad  duration 1800
+  *  gem_fire     gem        at (5,7)  fire
+  *  gem_air      gem        at (33,7)  air
+  *  gem_earth    gem        at (30,19)  earth
+  *  gem_water    gem        at (13,19)  water
+  X  exit_12      exit       at (2,18)  earth
+  X  exit_13      exit       at (3,18)  air
+  X  exit_14      exit       at (4,18)  fire
+  X  exit_15      exit       at (5,18)  water
+  !  checkpoint_16 checkpoint at (14,6)
+  !  checkpoint_17 checkpoint at (26,15)
+```

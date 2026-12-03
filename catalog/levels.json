@@ -9246,6 +9246,51 @@
   ]
  },
  {
+  "id": "still_air",
+  "name": "Still Air",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "motor",
+  "core": "only-stone-falls-through-the-gale",
+  "ideas": [
+   "gale-is-one-way-by-weight",
+   "one-plate-opens-the-room-and-takes-the-floor",
+   "wind-off-enables-descent",
+   "twist-two-clocks"
+  ],
+  "order": 374,
+  "line": "a gale that is a one-way street by weight. A 2.0 updraft fills the only shaft from the upper hall down to the lower one. It holds Fire, Water and Air at its top, so they can never go down it, and Earth falls straight through it as if it were not there (measured: ten tiles in about 40 ticks; at 2.7 he hangs instead). From the foot, the same gale carries the light three back up and never Earth.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:fan",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "stilts",
   "name": "Stilts",
   "source": "mine",
