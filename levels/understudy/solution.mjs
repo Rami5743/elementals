@@ -84,8 +84,9 @@ const water = function* (c) {
   c.flag('waterHome');
 };
 
-/** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+// Earth's part. `pushTo` is where Earth stops pushing the crate home (7.7: on the floor beside
+// Water's pool); `flagName` is what he tells Water when it is there.
+const makeEarth = (pushTo = 7.7, flagName = 'crateHome') => function* (c) {
   yield* waitFlag(c, 'waterOnKey');
   yield* waitFlag(c, 'fireOnKey');
   yield* until(c, () => open(c, 'gate1'), 0, 300, 'gate 1');
@@ -100,10 +101,10 @@ const earth = function* (c) {
   yield* climbOut(c);
   yield* hop(c, 21, -1);
   // push the crate the rest of the way: through the mud sill to the floor beside Water's pool
-  yield* until(c, () => c.tx <= 7.7, IN_LEFT, 1500, 'pushing the crate through gate 1');
+  yield* until(c, () => c.tx <= pushTo, IN_LEFT, 1500, 'pushing the crate through gate 1');
   // straight back to the mud: gate 1 is still open on Water's key, gate 2 on Fire's
   yield* go(c, 13);
-  c.flag('crateHome');
+  c.flag(flagName);
   yield* until(c, () => open(c, 'gate2'), 0, 300, 'gate 2');
   yield* hop(c, 21, 1);
   yield* intoTrench(c, 26);
@@ -116,6 +117,79 @@ const earth = function* (c) {
   yield* hop(c, 32, 1);
   yield* go(c, 34);
 };
+/** @type {import('../../kit.mjs').Script} */
+const earth = makeEarth();
+
+// ---- Shortcuts that must fail -------------------------------------------------------------
+
+// (a) Earth props gate 1 from the mud sill and Water rides through on his head, so the crate
+// is never needed. The door comes down on Earth before Water can get from her pool to him.
+const waterRunsForTheProp = function* (c) {
+  yield* go(c, 3);
+  c.flag('waterOnKey');
+  yield* waitFlag(c, 'earthInSill');
+  yield* go(c, 12);
+  yield* jump(c, 1, { steerUntil: 13 }); // onto Earth's head, under the door
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+  c.flag('waterAboard');
+  yield* until(c, () => false, 0, 6000, 'riding through gate 1');
+};
+const earthPropsGate1 = function* (c) {
+  yield* waitFlag(c, 'waterOnKey');
+  yield* until(c, () => open(c, 'gate1'), 0, 300, 'gate 1');
+  yield* go(c, 13); // standing in the mud sill, under the door
+  c.flag('earthInSill');
+  yield* waitFlag(c, 'waterAboard');
+  yield* go(c, 20); // carry her into room 1
+  yield* until(c, () => c.player('water').x > 14 * TILE, 0, 600, 'Water through gate 1 without the crate');
+};
+const fireIdle = function* (c) { yield* waitFlag(c, 'never'); };
+
+// (b) Fire skips Earth's leg: he pushes the crate on through the mud sill himself. It sticks
+// in the sill: nobody but Earth can stand in the mud behind it.
+const fireDoesBothLegs = function* (c) {
+  yield* intoTrench(c, 8);
+  yield* go(c, 8);
+  c.flag('fireOnKey');
+  yield* waitFlag(c, 'earthOnKey');
+  yield* climbOut(c);
+  yield* hop(c, 13, 1);
+  yield* go(c, 21);
+  yield* go(c, 26);
+  yield* jump(c, 1, { steerUntil: 29.7 });
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing past the crate');
+  // he pushes until his own feet reach the mud, as far as anybody but Earth can follow it
+  for (let t = 0; c.tx > 7.6; t++) {
+    if (t > 2000) throw new Error(`fire could not push the crate through the mud sill (crate stuck at x=${(c.ent('crate').s.x / TILE).toFixed(2)})`);
+    yield c.me.x > 14 * TILE + 1 ? IN_LEFT : 0;
+  }
+  c.flag('crateHome');
+};
+const earthHoldsMud = function* (c) {
+  yield* waitFlag(c, 'waterOnKey');
+  yield* waitFlag(c, 'fireOnKey');
+  yield* go(c, 13);
+  yield* until(c, () => open(c, 'gate2'), 0, 300, 'gate 2');
+  yield* hop(c, 21, 1);
+  yield* intoTrench(c, 26);
+  c.flag('earthOnKey');
+};
+
+// (c) Earth, having brought the crate home, shoves it on toward Water's key from the bank so
+// that Water can simply walk off. A non-owner can only push it onto the pool's first tile, which
+// is not the key, so gate 1 shuts the moment Water steps off.
+const earthShovesItOn = makeEarth(5.6, 'crateShoved'); // Earth's feet stay on the bank
+const waterWalksOff = function* (c) {
+  yield* go(c, 3);
+  c.flag('waterOnKey');
+  yield* waitFlag(c, 'crateShoved');
+  yield* jump(c, 1, { steerUntil: 6.5 }); // off the key and over the crate
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+  yield* go(c, 12);
+  yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate 1 with the crate shoved on from the bank');
+  yield* hop(c, 13, 1);
+  yield* go(c, 38);
+};
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
@@ -123,7 +197,11 @@ export const solutions = {
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth props gate 1 from the mud sill and carries Water through', scripts: { fire: fireIdle, water: waterRunsForTheProp, earth: earthPropsGate1 }, maxTicks: 2400 },
+        { name: 'Fire pushes the crate home through both sills himself', scripts: { fire: fireDoesBothLegs, water: waterRunsForTheProp, earth: earthHoldsMud }, maxTicks: 4000 },
+        { name: 'Earth shoves the crate onto Water\'s key from the bank', scripts: { fire, water: waterWalksOff, earth: earthShovesItOn }, maxTicks: 6000 },
+      ],
     },
   ],
   roles: {
