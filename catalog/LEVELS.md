@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 247 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 248 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (83)
@@ -961,7 +961,7 @@ Totals: 79 campaign levels, 247 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (80)
+## 4 players — this repo (81)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1276,6 +1276,10 @@ Totals: 79 campaign levels, 247 in this repo, of which 11 now ship in the campai
   - idea: a middle car that can keep step with only one neighbour. Three loop cars on one beat carry riders through a sealed tunnel, handing them on only where two cars' ends meet at the same moment. The outer cars are fixed half a beat apart, so the middle car is always in step with exactly one of them, and stopping it for half a beat swaps which one.
   - ideas: middle-car-keeps-step-with-one-side, quorum, low-roof-no-jump, twist-order
   - features: ent:elevator ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:elevator opt:required:2 tile:lava tile:sludge tile:water
+- **Round Robin** `round_robin` (4p: fire+water+earth+air) core=`a-ring-of-cells-empties-only-from-the-key-that-outlasts-its-holder` challenge=mind par=6000
+  - idea: a ring of seats in which every cell's door is held by the next seat, so sitting down frees the one behind you and standing up locks them in (`ring-of-seats-each-holds-the-last-ones-door`).
+  - ideas: ring-of-seats-each-holds-the-last-ones-door, turbine-self-timer, twist-order, machine-strands-operator
+  - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-all opt:heavy-plate opt:turbine-timed tile:lava tile:mist tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

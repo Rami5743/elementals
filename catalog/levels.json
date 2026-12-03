@@ -8625,6 +8625,42 @@
   ]
  },
  {
+  "id": "round_robin",
+  "name": "Round Robin",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-ring-of-cells-empties-only-from-the-key-that-outlasts-its-holder",
+  "ideas": [
+   "ring-of-seats-each-holds-the-last-ones-door",
+   "turbine-self-timer",
+   "twist-order",
+   "machine-strands-operator"
+  ],
+  "order": 378,
+  "line": "a ring of seats in which every cell's door is held by the next seat, so sitting down frees the one behind you and standing up locks them in (`ring-of-seats-each-holds-the-last-ones-door`).",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "sand_rope",
   "name": "Sand Rope",
   "source": "mine",
