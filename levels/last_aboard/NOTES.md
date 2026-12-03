@@ -140,3 +140,10 @@ gate, not over it, and it is the route the solution uses.
 - **What I tried to invent first:** a door that comes down onto a raised pulley pan and is propped
   by it (measured: a closing door passes straight through a pan, so it cannot be propped) and a
   wedge under a door that only the element of its height can push through (Doorstop already has it).
+
+## A warning that is not a hole
+
+`check` warns that every player "can jump over door `gate` from the left". It cannot happen: the two
+rows straight above the gate (rows 5 and 6) are solid rock, and the open space higher in that column
+is the loft, a separate room. The warning looks only at the door's column up to the ceiling, not at
+whether the open part is reachable from the door's side.

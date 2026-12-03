@@ -219,6 +219,13 @@ jump.
   gem, or a level that can still be finished while one player idles in its own door.
 - It runs every script in a group's `shortcuts` list and **fails if one of them finishes the
   level** — that is how a blocked cheat is proved blocked rather than asserted in NOTES.md.
+- Its **"can jump over door … needs rock above it up to the ceiling"** warning looks only at the
+  door's own column, all the way up to row 0. Any open tile anywhere above the door sets it off —
+  including a separate room above several rows of solid rock, which nobody can reach from the
+  door's side. Measured twice, `top_hat` and `last_aboard`: both had a solid lid of two to ten
+  rows straight above the door and a loft higher up. So read the map before believing it: if the
+  rows directly above the door are rock and the open space beyond is another room, it is a false
+  positive — say so in NOTES.md. If the space above *is* reachable, it is the real thing.
 - It warns when a door stands open **less than about 0.75 s** even with everyone else waiting:
   people miss a window that short even when the scripted solution makes it. Lengthen it, or say in
   NOTES.md that the tightness is the point.
