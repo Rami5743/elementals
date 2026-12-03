@@ -1,0 +1,123 @@
+{
+  "id": "one_plank_each",
+  "name": "One Plank Each",
+  "order": 376,
+  "description": "Two moats of four liquids under a low roof. You each wade your own and ride across the rest, and you only have one each.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Only a liquid's owner can stand in it, and under the roof there is room for one rider on a head.",
+    "At a seam, step from one head to the next. To get off a head onto a liquid, walk off it.",
+    "Nobody can be in both moats at once. Fire has to be fetched before anyone can be sent the other way.",
+    "Whoever wades out first has to come home last."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#..############........############....#",
+    "#..############........############....#",
+    "#..############........############....#",
+    "#..############........############....#",
+    "#..############........############....#",
+    "#..############........############....#",
+    "#......................................#",
+    "#......................................#",
+    "###LLLWWWMMMVVV########VVVLLLWWWMMM#####",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      1,
+      17
+    ],
+    "air": [
+      15,
+      17
+    ],
+    "earth": [
+      17,
+      17
+    ],
+    "water": [
+      19,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 7,
+      "y": 16
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 10,
+      "y": 16
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 24,
+      "y": 17
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 30,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 17,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 19,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 21,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 37,
+      "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 11,
+      "text": "One each."
+    }
+  ]
+}
