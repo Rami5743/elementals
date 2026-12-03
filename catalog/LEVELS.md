@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 240 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 241 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (80)
+## 2 players — this repo (81)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -347,6 +347,10 @@ Totals: 79 campaign levels, 240 in this repo, of which 11 now ship in the campai
   - idea: the brake fires the ferry. A rolling stone only carries someone who is already aboard when it starts, and a stone held on a slope only starts when the body in its way moves, so the one who lets go is the one who launches the rider.
   - ideas: brake-fires-the-ferry, stone-ferry, twist-stranding, twist-backwards
   - features: ent:boulder ent:door ent:fan ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate opt:rolling-boulder tile:one-way tile:slope tile:sludge
+- **Load-Bearing** `load_bearing` (2p: fire+water) core=`bridge-held-up-by-what-rests-on-it` challenge=mind par=6000
+  - idea: a bridge that is there only while something rests on it. It builds itself under whoever leaps out over the pit from the west, and is never there for someone stepping off its east lip.
+  - ideas: bridge-there-only-under-a-load, object-as-permanent-switch, twist-backwards
+  - features: ent:box ent:door ent:fan ent:plate opt:fan:lifts-all opt:invert:door opt:wide-door tile:one-way
 
 ## 2 players — campaign (34)
 

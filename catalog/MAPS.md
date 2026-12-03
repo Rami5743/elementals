@@ -4275,6 +4275,57 @@ Entities:
   X  exit_13      exit       at (37,18)  earth
 ```
 
+## Load-Bearing (`load_bearing`) — 2p, core `bridge-held-up-by-what-rests-on-it`
+
+```
+Load-Bearing (load_bearing) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  #################################......#
+ 9  #.......pp*pp.....D.........ppppp......#
+10  #.......ppppp.....D.........ppppp......#
+11  #.@.@...pppppDD...D.......x.ppppp#######
+12  ######^#DDDDD###############DDDDD#######
+13  ######^#.....###############.....#######
+14  ######^#.....###############.....#######
+15  #..D...................................#
+16  #XXD...................................#
+17  #XXD..................................*#
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,11)  water (4,11)
+Entities:
+  D  bridgeA      door       at (8,12)  5x1  <- loadA9, loadA10, loadA11  invert
+  p  loadA9       plate      at (8,9)  5x1  -> bridgeA, lipGate, gate, exitGate
+  p  loadA10      plate      at (8,10)  5x1  -> bridgeA, lipGate, gate, exitGate
+  p  loadA11      plate      at (8,11)  5x1  -> bridgeA, lipGate, gate, exitGate
+  D  lipGate      door       at (13,11)  2x1  <- loadA9, loadA10, loadA11
+  D  gate         door       at (18,9)  1x3  <- loadA9, loadA10, loadA11
+  x  crate        box        at (26,11)
+  D  bridgeB      door       at (28,12)  5x1  <- loadB9, loadB10, loadB11  invert
+  p  loadB9       plate      at (28,9)  5x1  -> bridgeB
+  p  loadB10      plate      at (28,10)  5x1  -> bridgeB
+  p  loadB11      plate      at (28,11)  5x1  -> bridgeB
+  ^  updraft      fan        at (6,12)  1x3  strength 2.7
+  D  exitGate     door       at (3,15)  1x3  <- loadA9, loadA10, loadA11
+  *  gem_13       gem        at (10,9)  fire
+  *  gem_14       gem        at (38,17)  water
+  X  exit_15      exit       at (1,16)  fire
+  X  exit_16      exit       at (2,16)  water
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
