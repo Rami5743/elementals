@@ -1,7 +1,7 @@
 # RESUME — out_of_step (4p, motor on, order 377)
 
-Design: two loop shuttles in a one-tile tunnel over sludge share one beat, so they only ever hand a rider across if their ends meet; Earth puts them in step by halting one of them (a heavy plate wired inverted) for exactly half a beat, and the beat never drifts afterwards. New idea key `pause-puts-the-shuttles-in-step` (to be coined in tools/ideas.mjs).
+Design: three loop cars on one beat (516 ticks) in a sealed one-tile tunnel over sludge; the outer two are fixed half a beat apart, so the middle car keeps step with only one neighbour, and halting it for half a beat (any two of four keys: Earth heavy plate + Fire lava-pocket plate near, Air turbine + Water pool-pocket plate far) swaps which. Earth+Fire tune the first crossing and strand themselves; Air+Water must cross first and tune them over.
 
-Passes: nothing yet (scaffold only).
-Fails: not built.
-Next: probe whether a wired loop elevator halts in place when its signal goes off, then lay out tiles and roles for all four.
+Passes: `node kit.mjs check out_of_step` — No problems, solved in 50.0 s, 4/4 gems, every player needed.
+Fails: nothing yet; shortcuts list is empty.
+Next: shortcut scripts (Air/Earth first, wrong pair), NOTES.md, meta.json, coin idea key, novelty, build + catalog.
