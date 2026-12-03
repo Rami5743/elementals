@@ -28,15 +28,15 @@ function* intoGallery(c) {
 const earth = function* (c) {
   yield* go(c, 18);
   yield* dropDown(c, IN_RIGHT);                 // the gale does not hold Earth
-  yield* go(c, 31);                             // his gem
-  yield* go(c, 34);                             // the scale: room opens, landing goes
+  yield* intoGallery(c);
+  yield* go(c, 30);                             // his gem
+  yield* go(c, 22);                             // the scale: room opens, landing goes
   c.flag('scale');
   yield* waitFlag(c, 'airOut');
-  yield* go(c, 32);                             // let go: room shuts, landing comes back
-  yield* until(c, () => c.has('fireGallery'), 0, 2400, 'Fire into the gallery');
-  yield* intoGallery(c);
-  c.flag('earthGallery');
-  yield* go(c, 4);
+  yield* go(c, 20.6);                           // let go: room shuts, landing comes back
+  yield* until(c, () => c.ent('pool').s.on === 1, 0, 2400, 'the pool to freeze');
+  c.flag('earthGo');
+  yield* go(c, 2);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -53,10 +53,11 @@ const air = function* (c) {
   yield* go(c, 22);
   yield* dropWhenClear(c, IN_LEFT);
   c.flag('airDown');
-  yield* go(c, 26);
+  yield* go(c, 30);
+  yield* waitFlag(c, 'earthGo');
   yield* intoGallery(c);
   c.flag('airGallery');
-  yield* go(c, 2);
+  yield* go(c, 3);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -65,26 +66,32 @@ const fire = function* (c) {
   c.flag('fireReady');
   yield* waitFlag(c, 'airReady');
   yield* interact(c);                           // start the clock
-  yield* run(c, 17.5);
-  yield* go(c, 18);
+  yield* go(c, 18);                             // hopping Water on the way
   yield* dropWhenClear(c, IN_RIGHT);
   c.flag('fireDown');
-  yield* go(c, 25);
-  yield* until(c, () => c.has('airGallery'), 0, 1200, 'Air into the gallery');
+  yield* go(c, 28);
+  yield* until(c, () => c.has('airGallery') && c.player('air').x < 34 * TILE, 0, 2400, 'Air into the gallery');
   yield* intoGallery(c);
   c.flag('fireGallery');
-  yield* go(c, 3);
+  yield* go(c, 4);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* go(c, 16);
-  yield* until(c, () => c.has('airReady'), 0, 4000, 'Air at the turbine');
+  yield* go(c, 14);
+  yield* until(c, () => c.has('fireDown') && c.has('airDown'), 0, 4000, 'Fire and Air down');
+  yield* until(c, () => c.player('fire').x > 21.5 * TILE && c.player('air').x > 21.5 * TILE, 0, 600, 'the foot clear');
   yield* go(c, 18);
-  yield* dropWhenClear(c, IN_RIGHT);
+  yield* dropWhenClear(c, IN_RIGHT);            // last one down
   c.flag('waterDown');
-  yield* go(c, 28);                             // the freeze pad
-  yield* until(c, () => c.has('earthGallery'), 0, 2400, 'Earth into the gallery');
+  yield* go(c, 20);                             // and stay at the foot: the gale comes back
+  yield* until(c, () => c.bottom < 13 * TILE - 2, 0, 900, 'the gale to lift her');
+  yield* until(c, () => c.tx > 21.6, IN_RIGHT, 120, 'into the alcove');
+  yield* go(c, 22);                             // the freeze pad
+  yield* wait(c, 10);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 17 * TILE - 1, IN_RIGHT, 300, 'down into the hall');
+  yield* go(c, 25);
+  yield* until(c, () => c.has('fireGallery') && c.player('fire').x < 34 * TILE, 0, 2400, 'Fire into the gallery');
   yield* intoGallery(c);
   yield* go(c, 5);                              // her gem over the pool
 };
@@ -103,7 +110,7 @@ export const solutions = {
       earth: 'Falls through the gale first, holds the turbine room open from the scale below, and lets go in time to put the landing back.',
       air: 'Spins the turbine, one of the two clocks that still the gale, and races out of the room before Earth lets go.',
       fire: 'Wades the lava tunnel and starts the other clock, then races back to the shaft.',
-      water: 'Freezes the pool in the gallery that nobody else can cross.',
+      water: 'Goes down last, then rides the returning gale up to the freeze pad in the alcove, and freezes the pool in the gallery that nobody else can cross.',
     },
   },
 };
