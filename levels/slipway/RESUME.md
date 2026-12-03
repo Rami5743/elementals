@@ -1,16 +1,14 @@
 # RESUME — slipway (2p, Fire + Earth, motor on, order 179)
 
-**Design.** Earth hauls the one rolling stone through a one-tile crawl to the crest of a long
-slope, where Fire, standing on the slope, is the only brake; Earth boards it, and Fire's jump
-clear onto a ledge above is what fires it, so the brake chooses the moment the ferry carries Earth
-over a sludge lake nobody can jump. A lintel past the lake scrapes Earth off and the stone runs
-back down a chute to the haul start, so a misfire costs a trip, never the level; across, Earth
-works a timed button that opens Fire's way home for a short window.
+**Design.** Earth pushes the one rolling stone over a crest (the crest door opens only while
+someone stands at the brake halfway down the slope), Fire stands in its path as the brake, Earth
+boards it, and Fire's jump clear up a one-tile shaft is what fires the ferry across a 4-wide sludge
+lake that neither can jump. Across, Earth's scale opens Fire's gallery door.
 
-**Passes.** Nothing yet: scaffold only. Probe: from a 3-tile slope the stone reaches 4 px/tick and
-carries about 3 tiles of flat, liquid included.
+**Passes.** `node kit.mjs check slipway`: No problems, solved in 9.2 s, 2/2 gems.
 
-**Fails.** No level.json yet.
+**Fails.** Too short (bar is 30 s). No shortcuts scripted yet. No NOTES.md / meta.json yet.
 
-**Next.** Generator in scratchpad `ferry/gen.mjs`; probe the brake on the slope and the stone's
-run over a 3-wide sludge lake into a down chute.
+**Next.** Add a haul phase (stone starts at the foot of a ramp) and a far-side hand-off; write
+shortcuts (Earth pushes alone, Earth stands on the brake, Fire jumps the lake); NOTES, meta,
+ideas.mjs key, build, catalog. Generator: scratchpad `ferry/gen.mjs`.
