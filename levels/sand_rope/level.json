@@ -82,7 +82,8 @@
       "targets": [
         "gate",
         "lock",
-        "flue"
+        "flue",
+        "flue_top"
       ]
     },
     {
@@ -93,7 +94,8 @@
       "targets": [
         "gate",
         "lock",
-        "flue"
+        "flue",
+        "flue_top"
       ]
     },
     {
@@ -119,6 +121,16 @@
       "y": 13,
       "w": 1,
       "h": 4,
+      "strength": 2.7,
+      "invert": true
+    },
+    {
+      "id": "flue_top",
+      "type": "fan",
+      "x": 5,
+      "y": 9,
+      "w": 1,
+      "h": 3,
       "strength": 2.7,
       "invert": true
     },

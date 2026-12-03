@@ -36,13 +36,51 @@ const fire = function* (c) {
   yield* go(c, 30);
 };
 
+// --- shortcuts that must fail ---------------------------------------------------------------
+
+// A shallow bank: Earth rides the pan only as deep as he can still jump out of, then runs for
+// the gate himself. The gate opens only past 3.16 tiles of depth, deeper than Earth can jump.
+/** @type {import('../../kit.mjs').Script} */
+const earthShallowBank = function* (c) {
+  yield* go(c, 2.5);
+  yield* until(c, () => c.bottom >= 12 * TILE + 60, 0, 1200, 'the pan to sink two tiles');
+  yield* jump(c, 1, { steerUntil: 5 });
+  yield* go(c, 25, { max: 900 });
+  yield* go(c, 27, { max: 900 });
+};
+
+// Fire and Water wait at the gate for the shallow banker.
+/** @type {import('../../kit.mjs').Script} */
+const waitAtGate = function* (c) {
+  yield* go(c, c.me.element === 'fire' ? 17 : 19);
+  yield* until(c, () => gateOpen(c), 0, 3000, 'the gate');
+  yield* go(c, c.me.element === 'fire' ? 30 : 32);
+};
+
+// After a full bank, Earth tries to climb out of the bottom by the flue instead of the tunnel.
+/** @type {import('../../kit.mjs').Script} */
+const earthClimbsTheFlue = function* (c) {
+  yield* go(c, 2.5);
+  yield* until(c, () => c.has('held_a') && c.has('held_b') && boxTop(c) < 1.2, 0, 3000, 'a full glass');
+  yield* go(c, 5, { max: 300 });
+  for (let i = 0; i < 6; i++) {
+    yield* jump(c, 0);
+    yield* wait(c, 5);
+  }
+  yield* until(c, () => c.bottom <= 12 * TILE, IN_JUMP, 600, 'out of the flue');
+  yield* go(c, 25, { max: 900 });
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth banks a shallow glass and runs for the gate', scripts: { fire: waitAtGate, water: waitAtGate, earth: earthShallowBank } },
+        { name: 'Earth climbs the escape flue after a full bank', scripts: { fire, water, earth: earthClimbsTheFlue } },
+      ],
     },
   ],
   roles: {
