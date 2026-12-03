@@ -6773,6 +6773,38 @@
   ]
  },
  {
+  "id": "load_bearing",
+  "name": "Load-Bearing",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "bridge-held-up-by-what-rests-on-it",
+  "ideas": [
+   "bridge-there-only-under-a-load",
+   "object-as-permanent-switch",
+   "twist-backwards"
+  ],
+  "order": 180,
+  "line": "a bridge that is there only while something rests on it. It builds itself under whoever leaps out over the pit from the west, and is never there for someone stepping off its east lip.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:lifts-all",
+   "opt:invert:door",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "loading_inspector",
   "name": "Loading Inspector",
   "source": "mine",
