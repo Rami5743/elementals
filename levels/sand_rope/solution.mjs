@@ -10,6 +10,12 @@ const full = (c) => boxTop(c) < 1.2;
 const gateOpen = (c) => c.ent('gate').s.open >= 96;
 const earthThrough = (c) => c.player('earth').x / TILE > 34.6;
 
+// Over the sludge sill under the gate (nobody can stand in the doorway, so nobody can prop it).
+function* hopTheSill(c) {
+  yield* go(c, 19);
+  yield* jump(c, 1, { steerUntil: 21.5 });
+}
+
 // Up the flue from the foot of the pit, out onto the floor beside it, over the pit and through
 // the gate before the sand runs back.
 function* flueAndRace(c, home) {
@@ -18,6 +24,7 @@ function* flueAndRace(c, home) {
   yield* until(c, () => c.tx > 2.6 && c.me.grounded === 1, IN_RIGHT, 300, 'out of the flue');
   yield* go(c, 3);
   yield* jump(c, 1, { steerUntil: 7 });
+  yield* hopTheSill(c);
   yield* go(c, home, { max: 900 });
 }
 
@@ -53,6 +60,7 @@ const water = function* (c) {
 const fire = function* (c) {
   yield* go(c, 18);
   yield* until(c, () => gateOpen(c), 0, 2000, 'the gate');
+  yield* hopTheSill(c);
   yield* go(c, 24);
   c.flag('held_a');
   yield* until(c, () => earthThrough(c), 0, 4000, 'Earth past the bar');
@@ -89,15 +97,19 @@ const earthShallowBank = function* (c) {
   yield* go(c, 4.8);
   yield* until(c, () => c.bottom >= 12 * TILE + 60, 0, 1200, 'the pan to sink two tiles');
   yield* jump(c, 1, { steerUntil: 7 });
-  yield* go(c, 25, { max: 900 });
+  yield* go(c, 19, { max: 900 });
+  yield* until(c, () => gateOpen(c), 0, 600, 'the gate to open for him');
+  yield* hopTheSill(c);
   yield* go(c, 27, { max: 900 });
 };
 
 // Fire and Water wait at the gate for the shallow banker.
 /** @type {import('../../kit.mjs').Script} */
 const waitAtGate = function* (c) {
-  yield* go(c, c.me.element === 'fire' ? 17 : 19);
+  yield* go(c, c.me.element === 'fire' ? 17 : 18);
   yield* until(c, () => gateOpen(c), 0, 3000, 'the gate');
+  if (c.me.element === 'fire') yield* until(c, () => c.player('water').x / TILE > 21, 0, 300, 'Water across');
+  yield* hopTheSill(c);
   yield* go(c, c.me.element === 'fire' ? 30 : 32);
 };
 
@@ -126,7 +138,41 @@ const waterRunsTheTail = function* (c) {
   yield* until(c, () => c.player('earth').x / TILE > 34.2, 0, 4000, 'Earth at the bar');
   yield* go(c, 3);
   yield* jump(c, 1, { steerUntil: 7 });
-  yield* go(c, 25, { max: 600 });
+  yield* go(c, 19, { max: 600 });
+  yield* until(c, () => gateOpen(c), 0, 300, 'the gate still open');
+  yield* hopTheSill(c);
+  yield* go(c, 32, { max: 600 });
+};
+
+// Fire lets go of the far key once Earth is through and runs back to stand in the gateway, to
+// prop the gate for Water. The doorway is a sludge sill.
+/** @type {import('../../kit.mjs').Script} */
+const firePropsTheGate = function* (c) {
+  yield* go(c, 18);
+  yield* until(c, () => gateOpen(c), 0, 2000, 'the gate');
+  yield* hopTheSill(c);
+  yield* go(c, 24);
+  c.flag('held_a');
+  yield* until(c, () => earthThrough(c), 0, 4000, 'Earth past the bar');
+  // Stand on the far lip of the sill with a few pixels under the door, so it rests on him.
+  yield* go(c, 21.5);
+  yield* until(c, () => c.me.x <= 21 * TILE - 8, IN_LEFT, 120, 'onto the lip');
+  yield* until(c, () => c.player('water').x / TILE > 21.9, 0, 900, 'Water past the propped gate');
+  yield* go(c, 30);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const waterUnderThePropped = function* (c) {
+  yield* until(c, () => c.player('fire').x / TILE > 11.5, 0, 300, 'Fire past');
+  yield* go(c, 2);
+  c.flag('w_on_key');
+  yield* until(c, () => earthThrough(c), 0, 4000, 'Earth past the bar');
+  yield* go(c, 3);
+  yield* jump(c, 1, { steerUntil: 7 });
+  yield* go(c, 19, { max: 600 });
+  yield* until(c, () => c.player('fire').x <= 21 * TILE - 7, 0, 600, 'Fire on the lip');
+  yield* wait(c, 40);
+  yield* jump(c, 1, { hold: 6, steerUntil: 22 });
   yield* go(c, 32, { max: 600 });
 };
 
@@ -134,6 +180,7 @@ const waterRunsTheTail = function* (c) {
 const fireWaitsForWater = function* (c) {
   yield* go(c, 18);
   yield* until(c, () => gateOpen(c), 0, 2000, 'the gate');
+  yield* hopTheSill(c);
   yield* go(c, 24);
   c.flag('held_a');
   yield* until(c, () => c.player('water').x / TILE > 22, 0, 4000, 'Water through the gate');
@@ -150,6 +197,7 @@ export const solutions = {
         { name: 'Earth banks a shallow glass and runs for the gate', scripts: { fire: waitAtGate, water: waitAtGate, earth: earthShallowBank } },
         { name: 'Earth climbs the escape flue after a full bank', scripts: { fire, water, earth: earthClimbsTheFlue } },
         { name: "Water runs for the gate on the tail of Earth's glass", scripts: { fire: fireWaitsForWater, water: waterRunsTheTail, earth } },
+        { name: 'Fire props the gate open for Water', scripts: { fire: firePropsTheGate, water: waterUnderThePropped, earth } },
       ],
     },
   ],

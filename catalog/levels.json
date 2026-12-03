@@ -8424,6 +8424,40 @@
   ]
  },
  {
+  "id": "sand_rope",
+  "name": "Sand Rope",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 10800,
+  "dark": false,
+  "challenge": "motor",
+  "core": "slow-rope-is-a-sand-timer-that-strands-its-banker",
+  "ideas": [
+   "rope-banks-the-time-you-stood",
+   "quorum",
+   "twist-stranding"
+  ],
+  "order": 281,
+  "line": "a rope that is a sand timer: the time you stand on the pan is the time the doors stay open after you step off, and a bank big enough to open anything leaves you at the bottom of a pit you cannot climb out of (`rope-banks-the-time-you-stood`, coined for this level).",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "opt:fan:lifts-all",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "sash_weights",
   "name": "Sash Weights",
   "source": "mine",
