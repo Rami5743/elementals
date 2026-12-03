@@ -1,0 +1,208 @@
+{
+  "id": "last_in_first_out",
+  "name": "Last In First Out",
+  "order": 1000,
+  "description": "Nobody passes anybody down here. The stone has to pass everybody.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "In a tunnel one tile high nobody gets past anybody. The only places to change places are the sidings through the hatches.",
+    "A siding with one way in gives you back in the opposite order. The one with the gate at the far end lets you out in the same order.",
+    "The stone only ever goes forward. Anybody it passes on the line is behind it for good, so if it gets past someone it still needs, start again."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#############################....#######",
+    "#.....######....########..........######",
+    "#=###=######=##L########=###############",
+    "#.....................................##",
+    "#MM###############=##################L##",
+    "##################.#####################",
+    "##################W#####################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      14
+    ],
+    "water": [
+      7,
+      14
+    ],
+    "air": [
+      8,
+      14
+    ],
+    "earth": [
+      9,
+      14
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 3,
+      "y": 14
+    },
+    {
+      "id": "pocket",
+      "type": "plate",
+      "x": 1,
+      "y": 14,
+      "targets": [
+        "d0"
+      ]
+    },
+    {
+      "id": "d0",
+      "type": "door",
+      "x": 4,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "latch": true
+    },
+    {
+      "id": "berth",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 37,
+      "y": 14,
+      "targets": [
+        "d1",
+        "d2",
+        "d3",
+        "gate"
+      ]
+    },
+    {
+      "id": "hearth",
+      "type": "plate",
+      "x": 15,
+      "y": 12,
+      "targets": [
+        "d1"
+      ]
+    },
+    {
+      "id": "well",
+      "type": "plate",
+      "x": 18,
+      "y": 16,
+      "targets": [
+        "d2"
+      ]
+    },
+    {
+      "id": "vane",
+      "type": "turbine",
+      "x": 26,
+      "y": 12,
+      "targets": [
+        "d3"
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "door",
+      "x": 21,
+      "y": 14,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "d2",
+      "type": "door",
+      "x": 25,
+      "y": 14,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "d3",
+      "type": "door",
+      "x": 26,
+      "y": 14,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 27,
+      "y": 12,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 32,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 31,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 30,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 29,
+      "y": 11
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 3,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 14,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 17,
+      "y": 14
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 25,
+      "y": 12
+    }
+  ]
+}

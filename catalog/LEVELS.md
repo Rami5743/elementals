@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 239 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 240 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (80)
@@ -941,7 +941,7 @@ Totals: 79 campaign levels, 239 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (77)
+## 4 players — this repo (78)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1244,6 +1244,10 @@ Totals: 79 campaign levels, 239 in this repo, of which 11 now ship in the campai
   - idea: a gale that is a one-way street by weight. A 2.0 updraft fills the only shaft from the upper hall down to the lower one. It holds Fire, Water and Air at its top, so they can never go down it, and Earth falls straight through it as if it were not there (measured: ten tiles in about 40 ticks; at 2.7 he hangs instead). From the foot, the same gale carries the light three back up and never Earth.
   - ideas: gale-is-one-way-by-weight, one-plate-opens-the-room-and-takes-the-floor, wind-off-enables-descent, twist-two-clocks
   - features: ent:button ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan opt:pool-timed opt:required:2 opt:turbine-timed opt:wide-door tile:lava tile:one-way tile:sludge tile:water
+- **Last In First Out** `last_in_first_out` (4p: fire+water+earth+air) core=`stone-overtakes-the-party-through-a-stack-and-a-queue` challenge=mind par=6000
+  - idea: sidings as a stack and a queue. In a one-tile tunnel nobody passes anybody, so the order of the party can only be changed by stepping off the line through a hatch, and a dead-end siding gives its occupants back in the opposite order while a gated one lets them out in the same order.
+  - ideas: siding-is-a-stack, single-file-stone, lock-per-element, twist-order
+  - features: ent:boulder ent:door ent:plate ent:turbine opt:heavy-plate opt:latch tile:lava tile:mud tile:one-way tile:water
 
 ## 4 players — campaign (23)
 
