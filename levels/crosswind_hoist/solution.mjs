@@ -1,55 +1,68 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Crosswind Hoist: Earth + Air.
+// Air's turbine (downstairs, far left) runs the one-tile lift; the only draught up is powered by a
+// heavy plate at the lift's top stop. Earth rides up standing on the stone, and leaves it on the
+// lift until Air has flown; then pushes it onto the key plate that opens the exit room below.
+import { IN_LEFT, IN_RIGHT, IN_DOWN, TILE, go, jump, until, wait } from '../../kit.mjs';
+
+const liftTop = (c) => c.ent('lift').s.d >= 11 * TILE - 1;
+const liftBottom = (c) => c.ent('lift').s.d <= 0.5;
 
 /** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+const earth = function* (c) {
+  yield* go(c, 26.6); // behind the stone (it is at 25)
+  // push it left until it drops into the lift's notch
+  yield* until(c, () => c.ent('stone').s.y > 18 * TILE + 4, IN_LEFT, 900, 'the stone to drop onto the lift');
+  yield* until(c, () => c.ent('stone').s.y >= 19 * TILE - 1 && Math.abs(c.ent('stone').s.vy ?? 0) < 0.01, 0, 120, 'the stone to settle');
+  // walk onto the stone, stand in the middle of it
+  yield* go(c, 20, { tol: 2, noHop: true });
+  c.flag('loaded');
+  yield* until(c, () => liftTop(c), 0, 1200, 'the lift to reach the top');
+  // stay on the stone until Air is up: the stone on the top plate is what blows the wind
+  yield* until(c, () => c.has('air-up'), 0, 1200, 'Air to fly up');
+  yield* go(c, 18.5); // step off to the left, taking the gem
+  yield* go(c, 19.2, { noHop: true });
+  yield* until(c, () => c.tx >= 27.2, IN_RIGHT, 900, 'pushing the stone to the key');
+  yield* until(c, () => c.ent('gate').s.open >= 120, 0, 600, 'the gate below to open');
+  // back down the draught's shaft: it is still now, and it never lifts Earth anyway
+  yield* go(c, 10, { tol: 6 });
+  yield* until(c, () => c.bottom >= 19 * TILE && c.me.grounded === 1, 0, 300, 'landing below');
+  yield* go(c, 16);
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
-};
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const air = function* (c) {
+  yield* go(c, 5); // near the turbine
+  yield* until(c, () => c.has('loaded'), 0, 1200, 'Earth on the stone');
+  yield* go(c, 2.3, { tol: 4 }); // touch the turbine
+  yield* until(c, () => liftTop(c), 0, 900, 'the lift to reach the top');
+  yield* go(c, 10, { tol: 4 }); // into the wind
+  yield* until(c, () => c.bottom <= 5 * TILE, 0, 600, 'the wind to lift Air');
+  yield* until(c, () => c.tx >= 11.6 && c.me.grounded === 1, IN_RIGHT, 300, 'landing upstairs');
+  c.flag('air-up');
+  yield* go(c, 15);
+  yield* jump(c, 0); // the gem in the rafters
+  yield* go(c, 13);
+  yield* until(c, () => c.ent('gate').s.open >= 120, 0, 900, 'the gate to open');
+  // down the draught's shaft, after Earth (it is still once the stone has left the lift)
+  yield* until(c, () => c.player('earth').y > 15 * TILE, 0, 1500, 'Earth to be down');
+  yield* go(c, 10, { tol: 6 });
+  yield* until(c, () => c.bottom >= 19 * TILE && c.me.grounded === 1, 0, 300, 'landing');
+  yield* go(c, 14);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['earth', 'air'],
+      scripts: { earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'earth,air': {
+      earth: 'Pushes the stone onto the lift, rides up standing on it, and pushes it onto the key once Air has flown.',
+      air: 'Works the turbine that sends the lift up, then rides the draught the stone on the lift switches on.',
     },
   },
 };
