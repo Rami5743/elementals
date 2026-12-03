@@ -9078,6 +9078,57 @@ Entities:
   X  exit_water   exit       at (38,16)  water
 ```
 
+## Sand Rope (`sand_rope`) — 3p, core `slow-rope-is-a-sand-timer-that-strands-its-banker`
+
+```
+Sand Rope (sand_rope) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##########p#############################
+ 2  ##########p#############################
+ 3  ##########.#############################
+ 4  ##########.#############################
+ 5  ##########.#############################
+ 6  ##########x##..........................#
+ 7  ##########u##.................*........#
+ 8  #############=#######################..#
+ 9  #^..................D..................#
+10  #^..................D.........X.X....###
+11  #^p....@.@@.........D...p.....X.X....###
+12  #=##uu##############S###################
+13  #^##..##################################
+14  #*##..##################################
+15  #^....##################################
+16  #^..................*...........D.D.####
+17  ###################################.####
+18  ###########################X.######.####
+19  ###########################X........####
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (7,11)  fire (9,11)  water (10,11)
+Entities:
+  u  rope         pulley     at (4,12)  2x1  speed 0.12  range 5  second platform at (10,7)  platforms weigh 0 and 0.5
+  x  sand         box        at (10,6)
+  p  mark         plate      at (10,2)  -> gate, lock
+  p  mark_top     plate      at (10,1)  -> gate, lock
+  D  gate         door       at (20,9)  1x3  <- mark, mark_top
+  D  lock         door       at (32,16)  <- mark, mark_top
+  D  bar          door       at (34,16)  <- key_a, key_n (needs 2)
+  p  key_a        plate      at (24,11)  -> bar
+  p  key_n        plate      at (2,11)  -> bar
+  ^  flue         fan        at (1,13)  1x4  strength 2.7
+  ^  flue_top     fan        at (1,9)  1x3  strength 2.7
+  *  gem_f        gem        at (30,7)  fire
+  *  gem_w        gem        at (1,14)  water
+  *  gem_e        gem        at (20,16)  earth
+  X  exit_14      exit       at (30,10)  fire
+  X  exit_15      exit       at (32,10)  water
+  X  exit_16      exit       at (27,18)  earth
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
