@@ -14,11 +14,20 @@ const riderOn = (c) => {
 
 /** Fire climbs onto Air's head from the floor beside it. */
 function* mount(c, max = 400) {
+  let held = false;
   for (let t = 0; t < max; t++) {
     if (onHead(c) && c.me.grounded === 1) return;
     const a = c.player('air');
     const d = a.x + 10 - (c.me.x + 11);
-    yield (Math.abs(d) > 4 ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0) | IN_JUMP;
+    const dir = Math.abs(d) > 3 ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0;
+    if (c.me.grounded === 1) {
+      if (Math.abs(d) > 40) { held = false; yield dir; continue; } // walk up to Air first
+      held = !held;
+      yield held ? IN_JUMP : 0;
+      continue;
+    }
+    // airborne: only steer over the head once above it
+    yield IN_JUMP | (c.bottom < a.y - 2 ? dir : 0);
   }
   throw new Error('fire could not climb onto air');
 }
@@ -55,7 +64,16 @@ function* crossAndClimb(c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
+  // Fire climbs on in the cellar; out of it and over the sludge, away from the gale
   yield* until(c, () => riderOn(c) && c.player('fire').grounded === 1, 0, 600, 'fire on my head');
+  yield* go(c, 22.5);
+  yield* until(c, () => c.me.grounded === 0, IN_LEFT | IN_JUMP, 20, 'take-off');
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT | IN_JUMP, 400, 'the start bank');
+  yield* go(c, 9);
+  c.flag('landed');
+  // Fire melts the ice in front of the turbine, then climbs back on
+  yield* until(c, () => c.ent('ice').s.gone === 1, 0, 900, 'the ice to melt');
+  yield* until(c, () => riderOn(c) && c.player('fire').grounded === 1, 0, 600, 'fire back on my head');
   yield* crossAndClimb(c);
   yield* go(c, 29);
   c.flag('perch');
@@ -66,9 +84,12 @@ const air = function* (c) {
   yield* until(c, () => c.tx <= 25.5, IN_LEFT, 200, 'the lip of the perch');
   yield* until(c, () => c.me.grounded === 0, IN_LEFT | IN_JUMP, 20, 'take-off');
   yield* until(c, () => c.ent('torch').s.on === 1, IN_LEFT | IN_JUMP, 300, 'the torch to light');
-  yield* until(c, () => c.me.grounded === 1, IN_LEFT | IN_JUMP, 400, 'landing on the start bank');
-  yield* go(c, 4);
-  c.flag('home');
+  yield* steer(c, () => c.me.grounded === 1, () => IN_JUMP | (c.tx > 9 ? IN_LEFT : 0), 400, 'landing on the start bank');
+  // a jump with Fire aboard: Fire's gem hangs where only the pair of them reach
+  yield* go(c, 9);
+  yield* wait(c, 2);
+  yield* until(c, () => c.me.grounded === 0, IN_JUMP, 10, 'jump');
+  yield* until(c, () => c.me.grounded === 1, IN_JUMP, 120, 'landing');
   yield* until(c, () => riderOn(c) && c.player('fire').grounded === 1, 0, 600, 'fire on my head, last time');
   yield* crossAndClimb(c);
   yield* until(c, () => c.ent('door').s.open >= 120, 0, 200, 'the door');
@@ -85,8 +106,13 @@ function* fireCross(c) {
 const fire = function* (c) {
   yield* wait(c, 10);
   yield* mount(c);
+  yield* waitFlag(c, 'landed');
+  yield* go(c, 5); // off Air's head, to the ice
+  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 300, 'the ice to melt');
+  yield* go(c, 7);
+  yield* mount(c);
   yield* fireCross(c);
-  yield* go(c, 27); // the gem
+  yield* go(c, 27);
   yield* waitFlag(c, 'perch');
   yield* mount(c);
   // ride the lighting run and back over the sludge, never getting off
