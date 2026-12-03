@@ -8880,6 +8880,58 @@ Entities:
   "  sign_20      sign       at (6,2)  "A stilt stands as long as it is tall."
 ```
 
+## Changing of the Guard (`changing_of_the_guard`) — 3p, core `holder-ladder-and-lighter-at-every-gate`
+
+```
+Changing of the Guard (changing_of_the_guard) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  #^^......*......######^^.........#######
+10  #^^VVVVVVVVVVVV.######^^VVVVVVVV.#######
+11  #^^############.######^^########.#######
+12  #^^############.######^^########.#######
+13  #^^........D........D.^^......D........#
+14  #^^........D.....t..D.^^..t...D....t...#
+15  #^^........D........D.^^......D........#
+16  #^^........D........D.^^......D........#
+17  #^^........D........D.^^......D.....XXX#
+18  #^^@p@T@p*.D..*.....D.^^......D.....XXX#
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (3,18)  fire (5,18)  earth (7,18)
+Entities:
+  D  gate_a       door       at (11,13)  1x6  <- post_a, torch_a
+  D  gate_b       door       at (20,13)  1x6  <- post_b, torch_b
+  D  gate_c       door       at (30,13)  1x6  <- post_c, torch_c
+  p  post_a       plate      at (4,18)  -> gate_a  weight heavy
+  T  post_b       turbine    at (6,18)  -> gate_b
+  p  post_c       plate      at (8,18)  -> gate_c  weight heavy
+  t  torch_a      torch      at (17,14)  -> gate_a
+  t  torch_b      torch      at (26,14)  -> gate_b
+  t  torch_c      torch      at (35,14)  -> gate_c
+  ^  draught_1    fan        at (1,9)  2x10  strength 0.9
+  ^  draught_2    fan        at (22,9)  2x10  strength 0.9
+  *  gem_11       gem        at (9,9)  air
+  *  gem_12       gem        at (9,18)  earth
+  *  gem_13       gem        at (14,18)  fire
+  X  exit_14      exit       at (36,17)  earth
+  X  exit_15      exit       at (37,17)  fire
+  X  exit_16      exit       at (38,17)  air
+  "  sign_17      sign       at (3,14)  "Leave a post only when its torch is lit"
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

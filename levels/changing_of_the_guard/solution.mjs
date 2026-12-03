@@ -95,13 +95,61 @@ const fire = function* (c) {
   c.flag('fire_home');
 };
 
+// ---- Shortcuts that must fail ----
+const idle = function* (c) { yield* wait(c, 6000); };
+
+// Earth holds gate A and Fire tries torch A straight from the floor, with no ladder.
+const earthHoldsA = function* (c) {
+  yield* until(c, () => c.player('fire').x > 9 * TILE, 0, 600, 'fire to move off');
+  yield* go(c, 4);
+  yield* wait(c, 6000);
+};
+const fireJumpsAlone = function* (c) {
+  yield* go(c, 10);
+  yield* until(c, () => c.ent('gate_a').s.open >= 6 * TILE, 0, 900, 'gate A to open');
+  yield* go(c, 17);
+  for (let i = 0; i < 40; i++) {
+    yield* jump(c, 0, { hold: 14 });
+    yield* until(c, grounded(c), 0, 200);
+    yield* wait(c, 3);
+  }
+};
+
+// Air stands on Earth's heavy post instead, so Earth could be the ladder.
+const airOnPostA = function* (c) {
+  yield* go(c, 4);
+  yield* wait(c, 6000);
+};
+const fireThroughA = function* (c) {
+  yield* go(c, 13, { max: 3000 });
+};
+
+// Fire rides on Air's head up the draught, to cross the corridor over gate A.
+const airLiftsFire = function* (c) {
+  yield* go(c, 1.5, { noHop: true });
+  yield* wait(c, 120);
+  yield* until(c, () => c.me.y <= 9 * TILE + 3, 0, 600, 'air to reach the corridor');
+  yield* go(c, 15, { noHop: true });
+  yield* wait(c, 3000);
+};
+const fireRidesAir = function* (c) {
+  yield* wait(c, 20);
+  yield* leap(c, 1.5);
+  yield* wait(c, 200);
+  yield* go(c, 15, { max: 2000 });
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'earth', 'air'],
       scripts: { fire, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire jumps for torch A from the floor while Earth holds the gate', scripts: { fire: fireJumpsAlone, earth: earthHoldsA, air: idle } },
+        { name: 'Air stands on Earth\'s heavy post A instead', scripts: { fire: fireThroughA, earth: idle, air: airOnPostA }, maxTicks: 3000 },
+        { name: 'Fire rides Air\'s head up the draught and along the corridor', scripts: { fire: fireRidesAir, earth: idle, air: airLiftsFire }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {
