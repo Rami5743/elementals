@@ -33,10 +33,10 @@ const earth = function* (c) {
   // Out again (Fire's cell is the deepest, so Earth has to be gone before Fire can get in).
   yield* walk(c, 12);
   yield* hatchDown(c, M_FLOOR);
-  yield* walk(c, 4);
+  yield* walk(c, 5);
   yield* hatchUp(c);
   yield* walk(c, 1);                  // the gem on the way
-  yield* hatchDown(c, M_FLOOR);       // into the mud behind the stone
+  yield* hatchDown(c, M_FLOOR);       // into the mud behind the stone: its plate unbars the stone for good
   c.flag('earthBehind');
   // Every door on the line is held by somebody standing aside.
   yield* until(c, () => c.ent('d1').s.open >= 30 && c.ent('d2').s.open >= 30 && c.ent('d3').s.open >= 30,
@@ -45,11 +45,11 @@ const earth = function* (c) {
   yield* until(c, () => c.ent('stone').s.x >= 37 * TILE - 1 || c.tx > 36.3, IN_RIGHT, 2500, 'the stone to its berth');
   yield* until(c, () => c.ent('berth').s.on === 1, 0, 120, 'the berth');
   c.flag('berthed');
-  // Home last: the shallowest door is Earth's.
-  yield* until(c, () => upstairs(c.player('water')) && c.player('water').x > 25 * TILE, 0, 2500, 'Water to go up');
+  // Third home: Water and Fire are deeper, Air is shallower.
+  yield* until(c, () => upstairs(c.player('fire')) && c.player('fire').x > 25 * TILE, 0, 3000, 'Fire to go up');
   yield* walk(c, 24);
   yield* hatchUp(c);
-  yield* walk(c, 29);
+  yield* walk(c, 30);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -58,13 +58,13 @@ const water = function* (c) {
   yield* until(c, () => c.player('air').x > 17 * TILE, 0, 600, 'Air to go ahead');
   yield* walk(c, 18);                 // the gem on the way
   yield* hatchDown(c, 17 * TILE);     // into the well: the plate holds the middle door
-  // Wait down here until Fire has gone over and up: the gated siding is first in, first out.
-  yield* until(c, () => c.has('berthed') && upstairs(c.player('fire')) && c.player('fire').x > 25 * TILE,
-    0, 4000, 'Fire to pass overhead');
+  // The deepest door is Water's: first into the gated siding, once Air has gone back past.
+  yield* until(c, () => c.has('berthed') && onLine(c.player('air')) && c.player('air').x < 11.5 * TILE,
+    0, 4000, 'Air to go back past');
   yield* hatchUp(c, M_FLOOR);
   yield* walk(c, 24);
   yield* hatchUp(c);
-  yield* walk(c, 30);
+  yield* walk(c, 32);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -76,7 +76,15 @@ const air = function* (c) {
   yield* hatchUp(c);
   yield* walk(c, 26);                 // stand in the turbine: it holds the last door
   yield* until(c, () => c.has('berthed') && c.ent('gate').s.open >= 30, 0, 4000, 'the gate');
-  yield* walk(c, 32);
+  // The gate is open and Air is at the head of the queue, but Air's door is the shallowest:
+  // give up the place, go back down and all the way past the dead end, out of everybody's road.
+  yield* walk(c, 24);
+  yield* hatchDown(c, M_FLOOR);
+  yield* walk(c, 11);
+  yield* until(c, () => upstairs(c.player('earth')) && c.player('earth').x > 25 * TILE, 0, 4000, 'Earth to go up');
+  yield* walk(c, 24);
+  yield* hatchUp(c);
+  yield* walk(c, 29);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -88,7 +96,9 @@ const fire = function* (c) {
   yield* walk(c, 12);
   yield* hatchUp(c);
   yield* walk(c, 15);                 // stand in the lava over the plate: it holds the first door
-  yield* until(c, () => c.has('berthed'), 0, 4000, 'the stone');
+  // Out of the dead end, but not home before Water: hers is the deepest door.
+  yield* until(c, () => c.has('berthed') && upstairs(c.player('water')) && c.player('water').x > 25 * TILE,
+    0, 5000, 'Water to go up');
   yield* walk(c, 12);
   yield* hatchDown(c, M_FLOOR);
   yield* walk(c, 24);                 // over Water's well
