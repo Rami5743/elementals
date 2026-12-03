@@ -1,55 +1,115 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Wick: Fire + Air. The torch hangs out over the sludge, too high for anyone to reach from the
+// ground; Fire lights it only on Air's head, gliding down from the perch the gale leads to, and the
+// gale only blows for a few seconds after Air spins the turbine back on the starting bank.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
+
+const onHead = (c) => {
+  const a = c.player('air');
+  return Math.abs(c.me.y + 30 - a.y) < 3 && Math.abs(c.me.x + 11 - (a.x + 10)) < 14;
+};
+const riderOn = (c) => {
+  const f = c.player('fire');
+  return Math.abs(f.y + 30 - c.me.y) < 3 && Math.abs(f.x + 11 - (c.me.x + 10)) < 14;
+};
+
+/** Fire climbs onto Air's head from the floor beside it. */
+function* mount(c, max = 400) {
+  for (let t = 0; t < max; t++) {
+    if (onHead(c) && c.me.grounded === 1) return;
+    const a = c.player('air');
+    const d = a.x + 10 - (c.me.x + 11);
+    yield (Math.abs(d) > 4 ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0) | IN_JUMP;
+  }
+  throw new Error('fire could not climb onto air');
+}
+
+/** Per-tick steering: yield f() until pred(). */
+function* steer(c, pred, f, max, what) {
+  for (let t = 0; t < max; t++) {
+    if (pred()) return;
+    yield f();
+  }
+  throw new Error(`${c.me.element} timed out waiting for ${what} (at ${c.tx.toFixed(2)}, ${(c.me.y / TILE).toFixed(2)})`);
+}
+const inGale = (c) => c.me.x + 22 > 23 * TILE && c.me.x < 25 * TILE && c.me.y < 16.5 * TILE && c.me.y > 5 * TILE;
+const holdColumn = (c, extra = 0) => () => {
+  const d = 24 * TILE - c.cx;
+  return extra | (Math.abs(d) > 5 ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0);
+};
+
+/** Ride the gale to its top and step off onto the perch. */
+function* climb(c, extra = 0) {
+  yield* steer(c, () => c.me.y < 5.3 * TILE, holdColumn(c, extra), 600, 'the top of the gale');
+  yield* steer(c, () => c.me.grounded === 1 && c.tx >= 25.6, () => IN_RIGHT, 300, 'the perch');
+}
+
+/** Air: spin the turbine, carry Fire over the sludge into the gale, and climb. */
+function* crossAndClimb(c) {
+  yield* go(c, 2); // the turbine: the gale starts blowing
+  yield* until(c, () => c.ent('gale').s.on === 1, 0, 30, 'the gale');
+  yield* until(c, () => c.tx >= 13.2, IN_RIGHT, 400, 'the lip of the start bank');
+  // glide over the sludge into the gale's column
+  yield* until(c, () => c.tx >= 23.4, IN_RIGHT | IN_JUMP, 400, 'the gale');
+  yield* climb(c, IN_JUMP);
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const air = function* (c) {
+  yield* until(c, () => riderOn(c) && c.player('fire').grounded === 1, 0, 600, 'fire on my head');
+  yield* crossAndClimb(c);
+  yield* go(c, 29);
+  c.flag('perch');
+  yield* until(c, () => riderOn(c) && c.player('fire').grounded === 1, 0, 600, 'fire on my head again');
+  // the gale would tear Fire off my head: wait for it to die down
+  yield* until(c, () => c.ent('gale').s.on === 0, 0, 600, 'the gale to stop');
+  // off the lip at full speed: the line from the lip is the only one high enough
+  yield* until(c, () => c.tx <= 25.5, IN_LEFT, 200, 'the lip of the perch');
+  yield* until(c, () => c.me.grounded === 0, IN_LEFT | IN_JUMP, 20, 'take-off');
+  yield* until(c, () => c.ent('torch').s.on === 1, IN_LEFT | IN_JUMP, 300, 'the torch to light');
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT | IN_JUMP, 400, 'landing on the start bank');
+  yield* go(c, 4);
+  c.flag('home');
+  yield* until(c, () => riderOn(c) && c.player('fire').grounded === 1, 0, 600, 'fire on my head, last time');
+  yield* crossAndClimb(c);
+  yield* until(c, () => c.ent('door').s.open >= 120, 0, 200, 'the door');
+  yield* go(c, 37);
+};
+
+/** Fire: ride Air over the sludge, then climb the gale on its own. */
+function* fireCross(c) {
+  yield* until(c, () => inGale(c), 0, 900, 'the gale');
+  yield* climb(c);
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
-};
-
-/** @type {import('../../kit.mjs').Script} */
-const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
-};
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+  yield* wait(c, 10);
+  yield* mount(c);
+  yield* fireCross(c);
+  yield* go(c, 27); // the gem
+  yield* waitFlag(c, 'perch');
+  yield* mount(c);
+  // ride the lighting run and back over the sludge, never getting off
+  yield* until(c, () => c.ent('torch').s.on === 1, 0, 900, 'the torch');
+  yield* fireCross(c);
+  yield* until(c, () => c.ent('door').s.open >= 120, 0, 300, 'the door');
+  yield* until(c, () => c.player('air').x > 33 * TILE, 0, 300, 'air to go by');
+  yield* go(c, 35);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'air'],
+      scripts: { fire, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,air': {
+      fire: 'The wick: rides on Air\'s head and lights the torch out over the sludge in mid-glide.',
+      air: 'The carrier and the engine: spins the turbine for the gale, flies Fire over the sludge and up, and flies the lighting run.',
     },
   },
 };
