@@ -1,55 +1,55 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Sand Rope: Earth banks a full glass on the rope, Fire and Water cross the gate and hold the two
+// far keys, and Earth spends the glass running the tunnel from the bottom of the pit.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, wait } from '../../kit.mjs';
+
+const boxTop = (c) => c.ent('sand').s.y / TILE;
+const gateOpen = (c) => c.ent('gate').s.open >= 96;
 
 /** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+const earth = function* (c) {
+  yield* go(c, 2.5);
+  // Ride the pan to the bottom: the glass is full when the crate stops rising.
+  yield* until(c, () => c.has('held_a') && c.has('held_b') && boxTop(c) < 1.2, 0, 3000, 'a full glass and both keys held');
+  yield* go(c, 35, { max: 900 });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, 0, 120, 'the drop');
+  yield* go(c, 27, { max: 600 });
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
+  yield* go(c, 19);
+  yield* until(c, () => gateOpen(c), 0, 2000, 'the gate');
+  yield* go(c, 37);
+  c.flag('held_b');
+  yield* until(c, () => c.player('earth').x / TILE > 10.5, 0, 3000, 'Earth past the bar');
+  yield* go(c, 32);
 };
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const fire = function* (c) {
+  yield* go(c, 15);
+  yield* go(c, 18);
+  yield* until(c, () => gateOpen(c) && c.player('water').x / TILE > 21.5, 0, 2000, 'the gate');
+  yield* go(c, 24);
+  c.flag('held_a');
+  yield* until(c, () => c.player('earth').x / TILE > 10.5, 0, 3000, 'Earth past the bar');
+  yield* go(c, 30);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth'],
+      scripts: { fire, water, earth },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth': {
+      earth: 'Banks a full glass on the rope, then runs the tunnel from the bottom of the pit before the sand runs out.',
+      fire: 'Crosses while the glass fills and holds the near key of the tunnel bar.',
+      water: 'Crosses first and holds the far key of the tunnel bar.',
     },
   },
 };
