@@ -75,13 +75,54 @@ const air = function* (c) {
   c.flag('air_out');
 };
 
+// --- Shortcuts that must fail -----------------------------------------------------------------
+// 1. Fire just walks out of Earth's seat: nobody sits in Water's seat, so its door never opens,
+//    while the others go home through whatever is open.
+const fireWalksOut = function* (c) { yield* leave(c, 'door_earth', 36); };
+const goHome = (x) => function* (c) { yield* go(c, x); };
+const earthStraightIn = function* (c) { yield* waitFlag(c, 'fire_out'); yield* seat(c, 29); };
+
+// 2. Everyone seated as intended, but the ring is emptied from Fire (nearest the exits is not
+//    the point): Fire's leaving shuts Air's door, and nothing can open it again.
+const fireFirst = function* (c) {
+  yield* leave(c, 'door_earth', 3);
+  c.flag('fire_out');
+  yield* waitFlag(c, 'earth_seated');
+  yield* waitFlag(c, 'air_seated');
+  yield* rideGale(c);
+  yield* seat(c, 15);
+  c.flag('fire_seated');
+  yield* leave(c, 'door_fire', 36); // out first, without waiting for Air
+  c.flag('fire_home');
+};
+const airAfterFire = function* (c) {
+  yield* waitFlag(c, 'water_seated');
+  yield* rideGale(c);
+  yield* seat(c, 22);
+  c.flag('air_seated');
+  yield* waitFlag(c, 'fire_home');
+  yield* leave(c, 'door_air', 37);
+  c.flag('air_out');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        {
+          name: "Fire walks out of Earth's seat before Water sits",
+          scripts: { fire: fireWalksOut, water: goHome(34), earth: earthStraightIn, air: goHome(37) },
+          maxTicks: 3000,
+        },
+        {
+          name: 'the ring is emptied from Fire instead of Air',
+          scripts: { fire: fireFirst, water, earth, air: airAfterFire },
+          maxTicks: 6000,
+        },
+      ],
     },
   ],
   roles: {

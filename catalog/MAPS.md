@@ -14149,3 +14149,55 @@ Entities:
   !  checkpoint_15 checkpoint at (7,12)
   !  checkpoint_16 checkpoint at (30,12)
 ```
+
+## Round Robin (`round_robin`) — 4p, core `a-ring-of-cells-empties-only-from-the-key-that-outlasts-its-holder`
+
+```
+Round Robin (round_robin) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #^.....................................#
+ 2  #^##...................................#
+ 3  #^##...................................#
+ 4  #^##...................................#
+ 5  #^##........@..........................#
+ 6  #^######=######=######=######=##########
+ 7  #^######.######.######.######.##########
+ 8  #^######.######.######.######.##########
+ 9  #^######.######.######.######.##########
+10  #^######*D.####*D.####*D.####*D.########
+11  #^######pD.####pD.####TD.####@D.########
+12  #^######W#.####L#.####V#.######.########
+13  #^########.######.######.######.########
+14  #^########.######.######.######.########
+15  #^.....................................#
+16  #^................................XXXX.#
+17  #^...@.@..........................XXXX.#
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (29,11)  water (5,17)  air (7,17)  earth (12,5)
+Entities:
+  D  door_water   door       at (9,10)  1x2  <- seat_air
+  D  door_fire    door       at (16,10)  1x2  <- seat_earth
+  D  door_air     door       at (23,10)  1x2  <- seat_fire
+  D  door_earth   door       at (30,10)  1x2  <- seat_water
+  p  seat_fire    plate      at (15,11)  -> door_air
+  p  seat_water   plate      at (8,11)  -> door_earth
+  p  seat_earth   plate      at (29,11)  -> door_fire  weight heavy
+  T  seat_air     turbine    at (22,11)  -> door_water  duration 1500
+  ^  gale         fan        at (1,1)  1x17  strength 2.7
+  *  gem_water    gem        at (8,10)  water
+  *  gem_fire     gem        at (15,10)  fire
+  *  gem_air      gem        at (22,10)  air
+  *  gem_earth    gem        at (29,10)  earth
+  X  exit_water   exit       at (34,16)  water
+  X  exit_earth   exit       at (35,16)  earth
+  X  exit_fire    exit       at (36,16)  fire
+  X  exit_air     exit       at (37,16)  air
+  "  sign_earth   sign       at (5,3)  "Earth never comes back up."
+```
