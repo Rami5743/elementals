@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 235 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 236 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (79)
+## 2 players — this repo (80)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -343,6 +343,10 @@ Totals: 79 campaign levels, 235 in this repo, of which 11 now ship in the campai
   - idea: the crate worn as a hat grounds its wearer in the wind. Measured, Fire and Water climb a strength-2 updraft bareheaded and do not rise at all wearing the crate (not even at 2.7), so a windwell is a lift for the bareheaded, a floor only the wearer can stand on, and, walked into from the top in the hat, the way down.
   - ideas: hat-grounds-the-wearer, crate-worn-as-a-hat, twist-stranding, twist-order
   - features: ent:box ent:door ent:fan ent:plate opt:fan:lifts-fire-water tile:one-way tile:water
+- **Slipway** `slipway` (2p: fire+earth) core=`the-brake-lets-go-to-launch-the-ferry` challenge=motor par=4000
+  - idea: the brake fires the ferry. A rolling stone only carries someone who is already aboard when it starts, and a stone held on a slope only starts when the body in its way moves, so the one who lets go is the one who launches the rider.
+  - ideas: brake-fires-the-ferry, stone-ferry, twist-stranding, twist-backwards
+  - features: ent:boulder ent:door ent:fan ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate opt:rolling-boulder tile:one-way tile:slope tile:sludge
 
 ## 2 players — campaign (34)
 

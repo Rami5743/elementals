@@ -68,6 +68,7 @@ together. `twist-undo`×42, `quorum`×29, `twist-order`×24, `timed-window`×11,
 - `tie-holds-the-cage` — A rope cage hung against a fixed ballast moves only when it is out of balance: down for more than the ballast, up for less, and not at all on a tie. So a cage that has come down stays down only while what is still aboard weighs at least the ballast, and the riders have to change places through that tie: whoever steps off while the rest still tie it costs nothing, and whoever steps off when that breaks the tie sends everyone still aboard straight back up. Three riders worth 3.5 against a ballast of 3 come down; the half steps off first (a tie, it stays), the passenger steps on, and the anchor stepping off last is the one move that carries the passenger up. Step off in any other order and the cage leaves with the wrong people.
 - `climb-up-to-ride-down` — Everyone but one player has a private way up (a ladder well behind a strip of their own liquid, or a draught that lifts only Air), and the only thing that can carry the last one up is a cage that comes down only under more than its ballast. So the climbers' first job is to climb up for no reason of their own, ride straight back down as weight, give the passenger their place, and climb again: going up is the step that looks done and has to be undone. Because every climber can always climb again, no mistake on the rope is ever final.
 - `hat-grounds-the-wearer` — Measured: a player wearing the crate as a hat is not lifted by an updraft at all (Fire and Water climb bareheaded at strength 2, and do not rise wearing it even at 2.7), so a windwell is a lift for the bareheaded, a floor only the wearer can stand on, and, walked into from the top in the hat, a way DOWN. The hat goes on only from under a grating and comes off only by dropping through one, so a grating with a plate on it in the floor of the well is both the one place the crate can be left to hold a door and the one place it can be fetched back from, from a cell underneath; and a door at the foot of the well can only be walked into by whoever is wearing it.
+- `brake-fires-the-ferry` — A rolling stone carries a rider only if the rider is already aboard when it starts, and a stone that starts from rest on a slope starts only when the body standing in its path moves. So nobody can launch themselves: the heavy player who pushes the stone over the crest is behind it, and the only way aboard is for a partner to stand downhill as its brake while the loader climbs on. The brake then decides the moment of departure by getting out of the way, and out of the way is only ever up (downhill is the sludge the stone is about to cross), so the release is a jump clear up a shaft beside the stone. Measured: from rest the stone needs about two tiles of slope to reach 4 px a tick, and a one-tile flat in front of the brake stops it dead; a rider who overhangs the brake's head is lifted off with him, so the rider has to sit on the uphill half; a stone with one rider clears a roof one tile above its float line by 3 px, while a player standing on a partner's head cannot jump under it.
 
 ## Pairings not yet seen at this count
 
@@ -77,6 +78,7 @@ target.
 - ice-while-the-way-off-is-shut + object-as-permanent-switch
 - glide-passenger + two-stage-piston-handoff
 - key-over-lock-hatches + twist-self-block
+- brake-fires-the-ferry + lift-corner-path
 - counterweight-you-must-remove + ice-while-the-way-off-is-shut
 - machine-strands-operator + weighbridge-weighs-only-the-feet
 - glide-passenger + twist-backwards
@@ -84,7 +86,6 @@ target.
 - glide-passenger + tower-presses-a-column
 - glide-passenger + hoist-one-way-for-cargo
 - glide-passenger + single-file-stone
-- expiry-order-is-key + glide-passenger
 
 ## This repo's 3-player levels
 

@@ -68,13 +68,13 @@ together. `twist-undo`×39, `quorum`×33, `twist-order`×14, `machine-strands-op
 - `plank-forgets-the-flier` — The game's two balances disagree about a rider who leaves by the wind. A pulley goes on counting whoever jumped off its pan until they land somewhere else (rope-keeps-the-jumper), but a seesaw lets go the instant their feet leave the plank (measured: Fire jumping off a tipped plank into a 2.7 gale, the plank swings back while Fire is still rising). Put both at the foot of one updraft, with a plate at the top of it, and the same take-off is a weight that stays or a weight that vanishes depending only on which machine you stand on. So when one light body has to be a weight below and a hand above at once, it has to be the rope's weight, never the plank's: the plank's job can only be done by somebody who stays standing on it, and the rope's job is the only one that can be done from the air. With a plank that reads exactly one light body (it balances a crate, and two bodies or Earth tip it past level), two light players have three jobs and the order of who stands where is forced by which balance remembers.
 - `hat-grounds-the-wearer` — Measured: a player wearing the crate as a hat is not lifted by an updraft at all (Fire and Water climb bareheaded at strength 2, and do not rise wearing it even at 2.7), so a windwell is a lift for the bareheaded, a floor only the wearer can stand on, and, walked into from the top in the hat, a way DOWN. The hat goes on only from under a grating and comes off only by dropping through one, so a grating with a plate on it in the floor of the well is both the one place the crate can be left to hold a door and the one place it can be fetched back from, from a cell underneath; and a door at the foot of the well can only be walked into by whoever is wearing it.
 - `stilt-stands-as-long-as-it-is-tall` — An upright door opens from the bottom with its top edge fixed, so whoever stands ON a door standing up out of a pit keeps their footing until the whole door has drawn up: a stilt goes on holding its rider for its height x 8 ticks after its key turns (twelve tiles: about 1.5 s, measured), while a stilt that is coming up is a floor the instant its key turns, because its top is there first. Wire alternate stilts straight and inverted to one key and the causeway is never whole and never gone: each switch of the key raises the half you are not on and starts lowering the half you are on, and for one stilt-height of time both halves stand, so a crossing is one hop per switch, made inside that grace. The grace is only as long as the stilt had risen: a key switched back before the stilt under you is all the way up gives less time, so the key-holder has to wait for the rider's stilt to top out before switching again. A key on a bank is therefore a ferry for somebody else: by the time its holder has stepped off it and reached the first stilt, the grace has run out.
+- `brake-fires-the-ferry` — A rolling stone carries a rider only if the rider is already aboard when it starts, and a stone that starts from rest on a slope starts only when the body standing in its path moves. So nobody can launch themselves: the heavy player who pushes the stone over the crest is behind it, and the only way aboard is for a partner to stand downhill as its brake while the loader climbs on. The brake then decides the moment of departure by getting out of the way, and out of the way is only ever up (downhill is the sludge the stone is about to cross), so the release is a jump clear up a shaft beside the stone. Measured: from rest the stone needs about two tiles of slope to reach 4 px a tick, and a one-tile flat in front of the brake stops it dead; a rider who overhangs the brake's head is lifted off with him, so the rider has to sit on the uphill half; a stone with one rider clears a roof one tile above its float line by 3 px, while a player standing on a partner's head cannot jump under it.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - glide-dismount + twist-sacrifice
-- boulder-float + exact-count-gate
 - convergent-belt-seam + glide-dismount
 - dark + freeze-bridge
 - turbine-out-of-reach + unload-the-pan-you-ride
@@ -85,6 +85,7 @@ target.
 - counterweight-you-must-remove + glide-dismount
 - ladder-then-passenger + low-roof-no-jump
 - glide-dismount + liquid-lane
+- boulder-carry + chinese-rings-lock
 
 ## This repo's 4-player levels
 
