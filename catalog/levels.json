@@ -3714,6 +3714,38 @@
   ]
  },
  {
+  "id": "changing_of_the_guard",
+  "name": "Changing of the Guard",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "holder-ladder-and-lighter-at-every-gate",
+  "ideas": [
+   "torch-relieves-the-post",
+   "head-stack",
+   "twist-backwards"
+  ],
+  "order": 279,
+  "line": "a torch behind every held gate that relieves the post holding it, so at each gate the holder, the ladder and the lighter must be three different players (`torch-relieves-the-post`, coined here).",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "tile:mist"
+  ]
+ },
+ {
   "id": "chock_and_block",
   "name": "Chock and Block",
   "source": "mine",
