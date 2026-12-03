@@ -17,8 +17,13 @@ function* flyOver(c, x, hole) {
 
 /** Fire hops onto the ladder's head (standing at column x) and jumps from it into the torch. */
 function* lightFrom(c, x, id) {
-  yield* leap(c, x + 0.5);
+  const goal = (x + 0.5) * TILE;
+  yield* leap(c, x);
   yield* until(c, grounded(c), 0, 200, 'fire to land on the head');
+  if (c.me.y > 17.5 * TILE) throw new Error(`fire missed the head at ${c.tx.toFixed(2)}`);
+  for (let t = 0; t < 60 && Math.abs(c.cx - goal) > 2; t++) {
+    yield (t % 3 === 0) ? (c.cx < goal ? IN_RIGHT : IN_LEFT) : 0;
+  }
   yield* wait(c, 4);
   yield* jump(c, 0, { hold: 14 });
   yield* until(c, lit(c, id), 0, 120, `${id} to light`);
