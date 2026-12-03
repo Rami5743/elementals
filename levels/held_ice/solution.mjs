@@ -1,18 +1,11 @@
-// Held Ice: each lake is ice only while something rests on it.
+// Held Ice: a bridge is there only while something rests on it.
+// Water leaps out over the first pit and holds its bridge (and with it the gate) while Fire fetches
+// the crate and brings it BACK to the first bridge. The crate then holds the gate and the exit gate
+// below, but also seals the first pit, so the way down to the exits is through the second pit,
+// stepping off its far lip, where a bridge that grows from its west end cannot catch anybody.
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 
-const frozen = (c, id) => c.ent(id).s.open === 0; // a bridge is down
-
-// Run from the lip and leap out over the empty pit: the bridge builds itself under the jumper.
-function* leapOut(c, lip, land) {
-  yield* go(c, lip);
-  for (let t = 0; t < 14; t++) yield IN_JUMP | IN_RIGHT;
-  for (let t = 0; t < 120; t++) {
-    if (c.me.grounded === 1) break;
-    yield c.tx < land ? IN_RIGHT : 0;
-  }
-  yield* go(c, land);
-}
+const down = (c, id) => c.ent(id).s.open === 0; // a bridge (or door) that is fully shut
 const open = (c, id) => c.ent(id).s.open >= 90;
 
 // A hopping walk to the centre of tile x (hops partners and crates).
@@ -28,44 +21,89 @@ function* bound(c, x, hold = 14, max = 900) {
   throw new Error(`${c.me.element} could not bound to ${x} (at ${c.tx.toFixed(1)})`);
 }
 
+// Run to the west lip and leap out over the empty pit: the bridge builds itself under the jumper.
+function* leapOut(c, lip, land) {
+  yield* go(c, lip);
+  for (let t = 0; t < 14; t++) yield IN_JUMP | IN_RIGHT;
+  for (let t = 0; t < 120; t++) {
+    if (c.me.grounded === 1) break;
+    yield c.tx < land ? IN_RIGHT : 0;
+  }
+  if (c.bottom > 12 * TILE) throw new Error(`${c.me.element} fell through the bridge`);
+  yield* go(c, land);
+}
+
+// A full jump straight up (for a gem over a bridge).
+function* hopUp(c) {
+  for (let t = 0; t < 14; t++) yield IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'land');
+}
+
+// Step west off the east lip of a pit and fall to the lower hall.
+function* stepOffWest(c, lip) {
+  yield* go(c, lip);
+  yield* until(c, () => c.bottom >= 18 * TILE && c.me.grounded === 1, IN_LEFT, 240, 'fall to the lower hall');
+}
+
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 3);
-  yield* until(c, () => frozen(c, 'bridgeA'), 0, 900, 'bridge A down');
+  yield* go(c, 5);
+  yield* until(c, () => down(c, 'bridgeA'), 0, 900, 'bridge A down');
+  yield* go(c, 10);
+  yield* hopUp(c); // his gem hangs over the first bridge
   yield* bound(c, 14);
+  c.flag('fireAcross');
   yield* until(c, () => open(c, 'gate'), 0, 600, 'gate');
   yield* go(c, 24);
   yield* bound(c, 27);
-  // push the crate all the way back to the first lake
-  yield* until(c, () => c.tx <= 11.2, IN_LEFT, 1500, 'push crate to lake A');
+  // push the crate all the way back to the first bridge
+  yield* until(c, () => c.tx <= 12.4, IN_LEFT, 1500, 'push crate onto bridge A');
   c.flag('crateIn');
-  yield* go(c, 24);
+  yield* go(c, 25);
   c.flag('fireAtB');
-  yield* waitFlag(c, 'waterInB');
-  yield* until(c, () => frozen(c, 'bridgeB'), 0, 600, 'lake B frozen');
-  yield* go(c, 30);
-  c.flag('fireOnB');
-  yield* waitFlag(c, 'waterOut');
-  yield* go(c, 36);
+  yield* waitFlag(c, 'waterOnB');
+  yield* until(c, () => down(c, 'bridgeB'), 0, 600, 'bridge B down');
+  yield* go(c, 29);
+  yield* bound(c, 35);
+  c.flag('fireEast');
+  yield* waitFlag(c, 'waterEast');
+  yield* until(c, () => !down(c, 'bridgeB'), 0, 300, 'bridge B gone');
+  yield* wait(c, 40);
+  yield* stepOffWest(c, 33);
+  c.flag('fireDown');
+  yield* go(c, 1);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* leapOut(c, 5, 7);
-  yield* go(c, 6);
+  yield* leapOut(c, 7, 12);
+  yield* waitFlag(c, 'fireAcross');
+  yield* go(c, 8);
   yield* waitFlag(c, 'crateIn');
-  yield* wait(c, 30);
   yield* waitFlag(c, 'fireAtB');
-  yield* bound(c, 20);
+  yield* bound(c, 15);
+  yield* go(c, 22);
+  c.flag('waterAtB');
+  yield* leapOut(c, 27, 30);
+  yield* hopUp(c); // her gem hangs over the second bridge
   yield* go(c, 32);
-  c.flag('waterInB');
-  yield* waitFlag(c, 'fireOnB');
-  yield* go(c, 38);
-  c.flag('waterOut');
+  c.flag('waterOnB');
+  yield* waitFlag(c, 'fireEast');
+  yield* go(c, 37);
+  c.flag('waterEast');
+  yield* waitFlag(c, 'fireDown');
+  yield* wait(c, 30);
+  yield* stepOffWest(c, 33);
+  yield* go(c, 2);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{ elements: ['fire', 'water'], scripts: { fire, water }, shortcuts: [] }],
-  roles: { 'fire,water': { fire: 'Fetches the crate and brings it back to the first lake.', water: 'Holds the first lake frozen with her own body while Fire is away.' } },
+  roles: {
+    'fire,water': {
+      fire: 'Fetches the crate from behind the gate and pushes it back onto the first bridge.',
+      water: 'Leaps out over the first pit and holds its bridge (and the gate) while Fire is away.',
+    },
+  },
 };
