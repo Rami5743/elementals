@@ -11,7 +11,7 @@ const earth = function* (c) {
   // Ride the pan to the bottom: the glass is full when the crate stops rising.
   yield* until(c, () => c.has('held_a') && c.has('held_b') && boxTop(c) < 1.2, 0, 3000, 'a full glass and both keys held');
   yield* go(c, 35, { max: 900 });
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, 0, 120, 'the drop');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'the drop');
   yield* go(c, 27, { max: 600 });
 };
 
@@ -19,9 +19,18 @@ const earth = function* (c) {
 const water = function* (c) {
   yield* go(c, 19);
   yield* until(c, () => gateOpen(c), 0, 2000, 'the gate');
-  yield* go(c, 37);
+  // Her gem is in the return corridor: up the step at the end of the far hall and back.
+  yield* go(c, 36);
+  yield* jump(c, 1, { steerUntil: 37.5 });
+  yield* go(c, 38);
+  yield* jump(c, -1, { steerUntil: 35.5 });
+  yield* until(c, () => c.bottom <= 8 * TILE && c.me.grounded === 1, 0, 120, 'the corridor');
+  yield* go(c, 30);
+  yield* go(c, 37.5);
+  yield* until(c, () => c.bottom >= 10 * TILE && c.me.grounded === 1, 0, 120, 'back on the step');
+  yield* go(c, 36);
   c.flag('held_b');
-  yield* until(c, () => c.player('earth').x / TILE > 10.5, 0, 3000, 'Earth past the bar');
+  yield* until(c, () => c.player('earth').x / TILE > 34.6, 0, 3000, 'Earth past the bar');
   yield* go(c, 32);
 };
 
@@ -32,7 +41,7 @@ const fire = function* (c) {
   yield* until(c, () => gateOpen(c) && c.player('water').x / TILE > 21.5, 0, 2000, 'the gate');
   yield* go(c, 24);
   c.flag('held_a');
-  yield* until(c, () => c.player('earth').x / TILE > 10.5, 0, 3000, 'Earth past the bar');
+  yield* until(c, () => c.player('earth').x / TILE > 34.6, 0, 3000, 'Earth past the bar');
   yield* go(c, 30);
 };
 
@@ -62,7 +71,7 @@ const waitAtGate = function* (c) {
 const earthClimbsTheFlue = function* (c) {
   yield* go(c, 2.5);
   yield* until(c, () => c.has('held_a') && c.has('held_b') && boxTop(c) < 1.2, 0, 3000, 'a full glass');
-  yield* go(c, 5, { max: 300 });
+  yield* go(c, 1, { max: 300 });
   for (let i = 0; i < 6; i++) {
     yield* jump(c, 0);
     yield* wait(c, 5);
