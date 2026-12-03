@@ -33,10 +33,11 @@ const fire = function* (c) {
   // up the draught (it lifts Fire, not Earth), along the top tunnel past the gem, down into the gallery
   yield* wait(c, 12, IN_JUMP);
   yield* until(c, () => c.bottom <= 4 * TILE + 1, 0, 400, 'the draught to lift fire');
-  yield* until(c, () => c.tx > 13.9, IN_RIGHT, 600, 'the top tunnel');
-  yield* until(c, () => c.tx > 14.45 || c.me.grounded !== 1, IN_RIGHT, 60, 'the drop');
+  yield* until(c, () => c.tx > 23.9, IN_RIGHT, 600, 'the top tunnel');
+  yield* until(c, () => c.tx > 24.45 || c.me.grounded !== 1, IN_RIGHT, 60, 'the drop');
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 10 * TILE, 0, 200, 'landing in the gallery');
-  // down through the one-way ledge, then up the slope onto the brake
+  // back along the gallery to the one-way ledge, down through it, then up the slope onto the brake
+  yield* go(c, 13.5);
   yield* drop(c);
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing on slope B');
   yield* go(c, +(process.env.FX ?? 12.4), { noHop: true, tol: 2 });
@@ -47,7 +48,7 @@ const fire = function* (c) {
   // the release: a full jump up and right through the lid's doorway onto the ledge
   yield* escape(c);
   if (c.bottom > 10 * TILE + 1) throw new Error(`fire missed the ledge (bottom ${c.bottom / TILE})`);
-  yield* go(c, 16);
+  yield* go(c, 23);
   // wait for Earth on the scale, then home through the gallery door
   yield* until(c, () => c.ent('gallery').s.open >= 96, 0, 3000, 'the gallery door');
   // on along the gallery and down the shaft onto the second slope: the second brake
@@ -63,7 +64,7 @@ const fire = function* (c) {
   yield* go(c, 29);
   yield* interact(c);
   yield* until(c, () => c.ent('porch').s.open >= 96, 0, 3000, 'the porch door');
-  yield* go(c, 31);
+  yield* go(c, 33);
   c.flag('fireIn');
 };
 
@@ -99,13 +100,64 @@ const earth = function* (c) {
   yield* go(c, 37);
 };
 
+// ---- shortcuts that must fail ----
+
+/** @type {import('../../kit.mjs').Script} */
+const fireStaysHome = function* (c) {
+  yield* wait(c, 3000);
+};
+/** @type {import('../../kit.mjs').Script} */
+const earthHaulsAlone = function* (c) {
+  // nobody at the brake: the crest door stays shut and the stone cannot leave the ramp
+  yield* until(c, () => stone(c).x > 8.2 * TILE, IN_RIGHT, 1500, 'hauling the stone over the crest alone');
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const fireCarriesEarth = function* (c) {
+  // as the solution up to the brake, then carry Earth on his head and jump the first lake
+  yield* wait(c, 12, IN_JUMP);
+  yield* until(c, () => c.bottom <= 4 * TILE + 1, 0, 400, 'the draught');
+  yield* until(c, () => c.tx > 23.9, IN_RIGHT, 600, 'the top tunnel');
+  yield* until(c, () => c.tx > 24.45 || c.me.grounded !== 1, IN_RIGHT, 60, 'the drop');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 10 * TILE, 0, 200, 'the gallery');
+  yield* go(c, 13.5);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'slope');
+  yield* go(c, 12.4, { noHop: true, tol: 2 });
+  c.flag('braking');
+  yield* waitFlag(c, 'onHead');
+  let held = 0;
+  for (let t = 0; t < 240; t++) {
+    if (c.tx > 13.6 || held > 0) held++;
+    yield IN_RIGHT | (held > 0 && held < 30 ? IN_JUMP : 0);
+  }
+  yield* wait(c, 600);
+};
+/** @type {import('../../kit.mjs').Script} */
+const earthRidesFire = function* (c) {
+  yield* waitFlag(c, 'braking');
+  yield* until(c, () => stone(c).x > 8.2 * TILE, IN_RIGHT, 900, 'hauling');
+  yield* until(c, () => Math.abs(stone(c).vx) < 0.01 && stone(c).x > 9 * TILE, 0, 400, 'the stone to stop');
+  yield* go(c, 10.1, { noHop: true });
+  yield* board(c);
+  // step off the stone onto Fire's head
+  const fire = () => c.player('fire');
+  yield* until(c, () => c.tx > fire().x / TILE + 0.5 && c.me.grounded === 1, IN_RIGHT, 200, 'onto Fire\'s head');
+  c.flag('onHead');
+  for (let t = 0; t < 200; t++) yield c.tx < fire().x / TILE + 0.3 ? IN_RIGHT : c.tx > fire().x / TILE + 0.5 ? IN_LEFT : 0;
+  yield* wait(c, 600);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'earth'],
       scripts: { fire, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth hauls the stone over the crest with nobody at the brake', scripts: { fire: fireStaysHome, earth: earthHaulsAlone } },
+        { name: 'Fire jumps the first lake with Earth on his head', scripts: { fire: fireCarriesEarth, earth: earthRidesFire } },
+      ],
     },
   ],
   roles: {
