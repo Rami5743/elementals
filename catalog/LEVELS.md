@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 237 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 238 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (79)
@@ -485,7 +485,7 @@ Totals: 79 campaign levels, 237 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (81)
+## 3 players — this repo (82)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -808,6 +808,10 @@ Totals: 79 campaign levels, 237 in this repo, of which 11 now ship in the campai
   - idea: a torch behind every held gate that relieves the post holding it, so at each gate the holder, the ladder and the lighter must be three different players (`torch-relieves-the-post`, coined here).
   - ideas: torch-relieves-the-post, head-stack, twist-backwards
   - features: ent:door ent:fan ent:plate ent:torch ent:turbine opt:fan:lifts-air opt:heavy-plate tile:mist
+- **Understudy** `understudy` (3p: fire+water+earth) core=`the-last-gate-is-keyed-in-the-first-room-so-the-stand-in-goes-back` challenge=mind par=6600
+  - idea: the last gate is keyed in the first room. Water's pool, where everybody starts, holds the key to the first gate and to the last one, so Water can only leave by leaving a stand-in on her key, and the only stand-in (a crate that floats) starts at the far end of the level. The whole party has to carry it back, through two gates whose sills are other people's liquids, before anyone can go home.
+  - ideas: stand-in-carried-back-to-the-doorman, float-moves-only-for-its-wader, shared-switch-two-gates, twist-order
+  - features: ent:box ent:door ent:plate tile:lava tile:mud tile:one-way tile:sludge tile:water
 
 ## 3 players — campaign (30)
 

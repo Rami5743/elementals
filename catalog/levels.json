@@ -10364,6 +10364,39 @@
   ]
  },
  {
+  "id": "understudy",
+  "name": "Understudy",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 6600,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-last-gate-is-keyed-in-the-first-room-so-the-stand-in-goes-back",
+  "ideas": [
+   "stand-in-carried-back-to-the-doorman",
+   "float-moves-only-for-its-wader",
+   "shared-switch-two-gates",
+   "twist-order"
+  ],
+  "order": 280,
+  "line": "the last gate is keyed in the first room. Water's pool, where everybody starts, holds the key to the first gate and to the last one, so Water can only leave by leaving a stand-in on her key, and the only stand-in (a crate that floats) starts at the far end of the level. The whole party has to carry it back, through two gates whose sills are other people's liquids, before anyone can go home.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:plate",
+   "tile:lava",
+   "tile:mud",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "updraft_duet",
   "name": "Updraft Duet",
   "source": "mine",

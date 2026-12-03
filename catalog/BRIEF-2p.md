@@ -63,6 +63,7 @@ together. `twist-undo`×43, `twist-order`×15, `machine-strands-operator`×15, `
 - `torch-relieves-the-post` — Every gate is held open by a body standing at its post (a heavy plate only Earth holds, a turbine only Air holds), and is wired in parallel to a torch hung behind it, a body's height too high for Fire to touch from the floor: lit, the torch holds the gate for good and the post is relieved. So a post can be left only after Fire has gone through the gate it holds and been lifted to the torch on somebody's head on the far side, and at every gate the holder, the ladder and the lighter are three different players. Which of the other two can be which is fixed by the post's kind and by who can get ahead by another road (a draught over the gate that only Air rides), so the posts are dealt out in turns: the one who flew ahead to be a ladder has to walk back to the first room to hold the next gate, and the one who was the ladder there walks all the way back to hold the last.
 - `gale-is-one-way-by-weight` — A 2.0 updraft filling a drop shaft from roof to foot is a one-way street running opposite ways for opposite bodies: Fire, Water and Air are held at its top and can never go down it, while Earth falls straight through (measured: ten tiles in about 40 ticks, as if there were no wind; at 2.7 he hangs instead); and from the foot the same gale carries the light three up and never Earth. So Earth is always the first one below and can never come back, the others go down only in a pause of the gale (wired inverted, needing two clocks at opposite ends of the upper hall at once), and once below, the gale coming back is the only lift to anything halfway up the shaft: the machine they had to stop is the one they then need running.
 - `one-plate-opens-the-room-and-takes-the-floor` — A single heavy plate drives two doors in opposite senses: it opens the room where a partner works the machine, and the same press removes the landing that partner will need on the way out (a trapdoor over sludge at the foot of the drop). The holder cannot keep both, so they hold the room open until the partner is out of it and let go before anyone drops: too early and the partner is shut in (step back on to free them), too late and there is nothing to land on.
+- `stand-in-carried-back-to-the-doorman` — The last gate is keyed by a plate in the FIRST room, over the doorman's own pool, so the doorman can never leave by holding it: she can only leave by leaving a stand-in on her key, and the one stand-in (a crate that floats, which only a pool's owner can wade out onto a key or fetch back) starts at the far end. So the party's first job is to carry the crate back, against its own direction of travel, through the gates it will later go through, and each gate's sill is a different element's liquid, so the crate changes hands at every sill: only the sill's owner can stand in it to push the crate out the other side. Whoever pushes the crate through a sill cannot also be holding the key that keeps that gate open, so holders and pushers have to trade keys on the way (Fire hands his lava key over to Earth's mud to fetch the crate, and comes back to take it again so that Earth can push it on), and the doorman is the last to touch it.
 
 ## Pairings not yet seen at this count
 
@@ -72,7 +73,6 @@ target.
 - grating-memory-with-erase + lock-per-element
 - invert-door + own-liquid-floats-the-rope
 - expiry-order-is-key + lock-per-element
-- cargo-seals-its-own-lift + object-as-permanent-switch
 - liquid-lane + slow-door-outlives-its-signal
 - glide-dismount + one-plate-opens-the-room-and-takes-the-floor
 - lid-roofs-its-pier + twist-undo
@@ -80,6 +80,7 @@ target.
 - air-pumps-the-plank + invert-door
 - ice-sinks-only-under-fire + invert-door
 - ice-holds-fire-once + low-roof-no-jump
+- lock-per-element + no-hands-for-cargo
 
 ## This repo's 2-player levels
 

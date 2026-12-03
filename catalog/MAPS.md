@@ -8932,6 +8932,53 @@ Entities:
   "  sign_17      sign       at (3,14)  "Leave a post only when its torch is lit"
 ```
 
+## Understudy (`understudy`) — 3p, core `the-last-gate-is-keyed-in-the-first-room-so-the-stand-in-goes-back`
+
+```
+Understudy (understudy) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ########################################
+13  ########################################
+14  #............D.......D..........D......#
+15  #............D...*...D..........D......#
+16  #............D.......D..........D.X.X.X#
+17  #..p......@@@D.......D......x...D.X.X.X#
+18  ##WWW##===###M#######L###===####S#######
+19  #######.p*###############.p*############
+20  #######LLL###############MMM############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (10,17)  fire (11,17)  earth (12,17)
+Entities:
+  D  gate1        door       at (13,14)  1x4  <- key_water
+  D  gate2        door       at (21,14)  1x4  <- key_lava, key_mud
+  D  gate3        door       at (32,14)  1x4  <- key_lava, key_water
+  p  key_lava     plate      at (8,19)  -> gate2, gate3
+  p  key_water    plate      at (3,17)  -> gate1, gate3
+  p  key_mud      plate      at (26,19)  -> gate2
+  x  crate        box        at (28,17)
+  *  gem_fire     gem        at (9,19)  fire
+  *  gem_water    gem        at (17,15)  water
+  *  gem_earth    gem        at (27,19)  earth
+  X  exit_earth   exit       at (34,16)  earth
+  X  exit_fire    exit       at (36,16)  fire
+  X  exit_water   exit       at (38,16)  water
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
