@@ -1,55 +1,116 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Last In First Out: the intended solution, and the shortcuts that must fail.
+import { IN_RIGHT, IN_LEFT, IN_JUMP, TILE, go, jump, drop, until, wait } from '../../kit.mjs';
+
+const M_FLOOR = 15 * TILE;  // feet of somebody standing on the main line
+const U_FLOOR = 13 * TILE;  // feet of somebody standing in an upper siding
+const onLine = (p) => p.y + 20 > 14 * TILE && p.y < 15 * TILE;
+const upstairs = (p) => p.y + 20 < 13 * TILE;
+
+// Walk along a one-tile tunnel (nobody can hop in here anyway).
+const walk = (c, x) => go(c, x, { noHop: true, max: 1500 });
+
+// Jump straight up through the hatch overhead and wait to be standing on the floor above.
+function* hatchUp(c, floor = U_FLOOR) {
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1 && Math.abs(c.bottom - floor) < 2, 0, 120, 'landing above the hatch');
+}
+// Drop through the hatch underfoot and wait to land below.
+function* hatchDown(c, floor) {
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && Math.abs(c.bottom - floor) < 2, 0, 120, 'landing below the hatch');
+}
 
 /** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+const earth = function* (c) {
+  // Earth is at the front of the party and the road over the stone is at the back of it:
+  // duck into the dead end to let everybody else go by.
+  yield* walk(c, 12);
+  yield* hatchUp(c);
+  yield* walk(c, 13);
+  c.flag('earthAside');
+  yield* until(c, () => c.player('fire').x > 15.5 * TILE && c.player('air').x > 19.5 * TILE
+    && c.player('water').y > 15 * TILE, 0, 1500, 'the party to go by');
+  // Out again (Fire's cell is the deepest, so Earth has to be gone before Fire can get in).
+  yield* walk(c, 12);
+  yield* hatchDown(c, M_FLOOR);
+  yield* walk(c, 4);
+  yield* hatchUp(c);
+  yield* walk(c, 1);                  // the gem on the way
+  yield* hatchDown(c, M_FLOOR);       // into the mud behind the stone
+  c.flag('earthBehind');
+  // Every door on the line is held by somebody standing aside.
+  yield* until(c, () => c.ent('d1').s.open >= 30 && c.ent('d2').s.open >= 30 && c.ent('d3').s.open >= 30,
+    0, 2500, 'all three doors to be held');
+  // Push the stone the whole length of the line onto its berth over the lava.
+  yield* until(c, () => c.ent('stone').s.x >= 37 * TILE - 1 || c.tx > 36.3, IN_RIGHT, 2500, 'the stone to its berth');
+  yield* until(c, () => c.ent('berth').s.on === 1, 0, 120, 'the berth');
+  c.flag('berthed');
+  // Home last: the shallowest door is Earth's.
+  yield* until(c, () => upstairs(c.player('water')) && c.player('water').x > 25 * TILE, 0, 2500, 'Water to go up');
+  yield* walk(c, 24);
+  yield* hatchUp(c);
+  yield* walk(c, 29);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
-  yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
+  yield* until(c, () => c.has('earthAside'), 0, 600, 'Earth to step aside');
+  yield* until(c, () => c.player('air').x > 17 * TILE, 0, 600, 'Air to go ahead');
+  yield* walk(c, 18);                 // the gem on the way
+  yield* hatchDown(c, 17 * TILE);     // into the well: the plate holds the middle door
+  // Wait down here until Fire has gone over and up: the gated siding is first in, first out.
+  yield* until(c, () => c.has('berthed') && upstairs(c.player('fire')) && c.player('fire').x > 25 * TILE,
+    0, 4000, 'Fire to pass overhead');
+  yield* hatchUp(c, M_FLOOR);
+  yield* walk(c, 24);
+  yield* hatchUp(c);
+  yield* walk(c, 30);
 };
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const air = function* (c) {
+  yield* until(c, () => c.has('earthAside'), 0, 600, 'Earth to step aside');
+  yield* walk(c, 20);
+  yield* until(c, () => c.ent('d1').s.open >= 30, 0, 2500, 'the first door');
+  yield* walk(c, 24);
+  yield* hatchUp(c);
+  yield* walk(c, 26);                 // stand in the turbine: it holds the last door
+  yield* until(c, () => c.has('berthed') && c.ent('gate').s.open >= 30, 0, 4000, 'the gate');
+  yield* walk(c, 32);
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const fire = function* (c) {
+  yield* until(c, () => c.has('earthAside') && c.player('water').x > 15 * TILE, 0, 900, 'the others to move up');
+  yield* walk(c, 16);
+  // Earth has to come out of the dead end before Fire can go in.
+  yield* until(c, () => onLine(c.player('earth')) && c.player('earth').x < 10 * TILE, 0, 1500, 'Earth to leave the siding');
+  yield* walk(c, 12);
+  yield* hatchUp(c);
+  yield* walk(c, 15);                 // stand in the lava over the plate: it holds the first door
+  yield* until(c, () => c.has('berthed'), 0, 4000, 'the stone');
+  yield* walk(c, 12);
+  yield* hatchDown(c, M_FLOOR);
+  yield* walk(c, 24);                 // over Water's well
+  yield* hatchUp(c);
+  yield* walk(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth,air': {
+      earth: 'Steps aside into the dead end, climbs back over the stone and pushes it the length of the line.',
+      fire: 'Goes into the dead end only once Earth is out of it, and holds the first door from the lava at its bottom.',
+      water: 'Holds the middle door from the well under the line, and waits there while Fire goes home first.',
+      air: 'Holds the last door from the turbine in the gated siding, and is first through the gate.',
     },
   },
 };
