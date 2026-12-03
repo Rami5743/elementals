@@ -1,4 +1,4 @@
-// Held Ice: a bridge is there only while something rests on it.
+// Load-Bearing: a bridge is there only while something rests on it.
 // Water leaps out over the first pit and holds its bridge (and with it the gate) while Fire fetches
 // the crate and brings it BACK to the first bridge. The crate then holds the gate and the exit gate
 // below, but also seals the first pit, so the way down to the exits is through the second pit,
@@ -71,18 +71,16 @@ function* waterHolds(c) {
   yield* bound(c, 15);
 }
 
-// ---- phase 2 (intended): cross the second pit, then step back off its EAST lip ----
+// ---- phase 2 (intended): each crosses the second pit alone, then both step back off its EAST lip ----
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   yield* fireFetches(c);
-  yield* waitFlag(c, 'waterOnB');
-  yield* until(c, () => down(c, 'bridgeB'), 0, 600, 'bridge B down');
-  yield* go(c, 29);
-  yield* bound(c, 35);
-  c.flag('fireEast');
   yield* waitFlag(c, 'waterEast');
   yield* until(c, () => !down(c, 'bridgeB'), 0, 300, 'bridge B gone');
-  yield* wait(c, 40);
+  yield* leapOut(c, 27, 31);
+  yield* bound(c, 34); // up the step onto the east bank
+  c.flag('fireEast');
+  yield* until(c, () => !down(c, 'bridgeB'), 0, 300, 'bridge B gone');
   yield* stepOffWest(c, 33);
   c.flag('fireDown');
   yield* go(c, 1);
@@ -92,11 +90,8 @@ const fire = function* (c) {
 const water = function* (c) {
   yield* waterHolds(c);
   yield* go(c, 22);
-  yield* leapOut(c, 27, 30);
-  yield* go(c, 32);
-  c.flag('waterOnB');
-  yield* waitFlag(c, 'fireEast');
-  yield* go(c, 37);
+  yield* leapOut(c, 27, 31);
+  yield* bound(c, 36); // up the step onto the east bank
   c.flag('waterEast');
   yield* waitFlag(c, 'fireDown');
   yield* wait(c, 30);
@@ -136,7 +131,8 @@ const fireOnlyCrosses = function* (c) {
 const waterHole = function* (c) {
   yield* waterHolds(c);
   yield* bound(c, 6);
-  yield* until(c, () => c.bottom >= 18 * TILE && c.me.grounded === 1, IN_DOWN, 300, 'get down the updraft hole');
+  yield* go(c, 6);
+  yield* until(c, () => c.bottom >= 18 * TILE && c.me.grounded === 1, IN_DOWN, 300, `get down the updraft hole (from x=${c.tx.toFixed(2)})`);
   c.flag('waterDown');
   yield* go(c, 2);
 };
