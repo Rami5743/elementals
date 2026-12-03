@@ -10,7 +10,7 @@
       "earth"
     ]
   ],
-  "parTicks": 7200,
+  "parTicks": 6600,
   "hints": [
     "A crate floats, and a floating crate holds the plate above its pool.",
     "Only the owner of a pool can wade out to leave the crate on its plate, or fetch it back.",
@@ -35,7 +35,7 @@
     "#......................................#",
     "#......................................#",
     "#......................................#",
-    "##WWW##===###L#######M###===####S#######",
+    "##WWW##===###M#######L###===####S#######",
     "#######...###############...############",
     "#######LLL###############MMM############",
     "########################################"
@@ -82,7 +82,8 @@
       "x": 8,
       "y": 19,
       "targets": [
-        "gate2"
+        "gate2",
+        "gate3"
       ]
     },
     {
@@ -101,14 +102,13 @@
       "x": 26,
       "y": 19,
       "targets": [
-        "gate2",
-        "gate3"
+        "gate2"
       ]
     },
     {
       "id": "crate",
       "type": "box",
-      "x": 23,
+      "x": 28,
       "y": 17
     },
     {
@@ -143,14 +143,14 @@
       "id": "exit_fire",
       "type": "exit",
       "element": "fire",
-      "x": 38,
+      "x": 36,
       "y": 16
     },
     {
       "id": "exit_water",
       "type": "exit",
       "element": "water",
-      "x": 36,
+      "x": 38,
       "y": 16
     }
   ]
