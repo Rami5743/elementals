@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 9000,
+  "parTicks": 10800,
   "hints": [
     "A car hands you on only where its end meets the next car's end, at the same moment.",
     "Any two keys held together stop the middle car. Earth and Fire hold the near ones; Air and Water the far ones.",
@@ -78,7 +78,7 @@
         ]
       ],
       "mode": "loop",
-      "pause": 150,
+      "pause": 210,
       "speed": 1.5
     },
     {
@@ -98,7 +98,7 @@
         ]
       ],
       "mode": "loop",
-      "pause": 150,
+      "pause": 210,
       "speed": 1.5,
       "invert": true,
       "required": 2
@@ -120,7 +120,7 @@
         ]
       ],
       "mode": "loop",
-      "pause": 150,
+      "pause": 210,
       "speed": 1.5
     },
     {

@@ -1,9 +1,9 @@
 // Out of Step: three cars on one beat in a sealed tunnel. The middle car (B) keeps step with
 // only one neighbour at a time; any two keys held together stop it, and stopping it for half a
 // beat swaps which neighbour it serves. Earth + Fire hold the near keys, Air + Water the far ones.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait } from '../../kit.mjs';
+import { TILE, go, jump, until } from '../../kit.mjs';
 
-const BEAT = 516; // measured: one full cycle of every car (two runs of 107 ticks, two pauses of 150)
+const BEAT = 636; // measured: one full cycle of every car (two runs of 107 ticks, two pauses of 211)
 const HALF = BEAT / 2;
 
 const car = (c, id) => c.ent(id).s;
@@ -16,7 +16,8 @@ const atM2 = (c) => parkedAt(c, 'carB', 21) && parkedAt(c, 'carC', 23);
 function* retime(c, keyX, offX, flag) {
   yield* go(c, keyX);
   let n = 0;
-  for (let t = 0; n < HALF; t++) {
+  const want = HALF;
+  for (let t = 0; n < want; t++) {
     yield 0;
     if (car(c, 'carB').on === 0) n++;
     if (t > 3000) throw new Error(`${c.me.element}: the middle car never stopped for ${flag}`);
@@ -102,13 +103,58 @@ const air = function* (c) {
   yield* retime(c, 31, 34, 'r4');
 };
 
+// --- shortcuts that must fail -------------------------------------------------------------------
+const idle = function* () { for (;;) yield 0; };
+
+/** Nobody stops the middle car: Water rides A out and steps off at the meeting anyway. */
+const waterStepsOutUntuned = function* (c) {
+  yield* board(c, true);
+  yield* until(c, () => parkedAt(c, 'carA', 14), 0, 3000, 'car A at the meeting');
+  yield* go(c, 18, { noHop: true });
+  yield* idle();
+};
+
+/** Air goes home instead of taking the turbine: Water alone holds the far keys for the last crossing. */
+const airSkipsTheTurbine = function* (c) {
+  yield* until(c, () => c.has('r1'), 0, 3000, 'the first retune');
+  yield* board(c, false, 'water');
+  yield* transfer(c, false, 'water', () => atM1(c), 16, 'A and B to meet');
+  c.flag('onB-air');
+  yield* transfer(c, false, 'water', () => atM2(c), 23, 'B and C to meet');
+  c.flag('onC-air');
+  yield* until(c, () => parkedAt(c, 'carC', 28) && c.player('water').x > 30 * TILE, 0, 3000, 'Water off car C');
+  yield* go(c, 34);
+  yield* idle();
+};
+const waterHoldsAlone = function* (c) {
+  yield* until(c, () => c.has('r1'), 0, 3000, 'the first retune');
+  yield* board(c, true);
+  yield* transfer(c, true, null, () => atM1(c), 17, 'A and B to meet');
+  c.flag('onB-water');
+  yield* transfer(c, true, null, () => atM2(c), 24, 'B and C to meet');
+  c.flag('onC-water');
+  yield* until(c, () => parkedAt(c, 'carC', 28), 0, 3000, 'car C at the far dock');
+  yield* go(c, 38); // stands on her key and never leaves
+  yield* idle();
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        {
+          name: 'nobody stops the middle car; Water steps off car A at the meeting anyway',
+          scripts: { fire: idle, water: waterStepsOutUntuned, earth: idle, air: idle },
+          maxTicks: 2000,
+        },
+        {
+          name: 'Air goes home; Water alone holds the far keys for the last crossing',
+          scripts: { fire, water: waterHoldsAlone, earth, air: airSkipsTheTurbine },
+        },
+      ],
     },
   ],
   roles: {
