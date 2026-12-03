@@ -10,16 +10,15 @@
    "air"
   ]
  ],
- "description": "A gale fills the only way down. It drops for nobody but Earth, and stills only while two clocks run at once.",
+ "description": "A gale fills the only way down. It lets nobody fall but Earth, and stills only while two clocks run at once.",
  "parTicks": 9000,
  "hints": [
   "Only Earth is heavy enough to fall through the gale.",
-  "The turbine room opens from below.",
+  "The scale below opens the turbine room, and takes away the floor at the foot of the shaft.",
   "The gale stills only while the turbine AND the button in the lava tunnel are both running.",
-  "Start both clocks together, then run: the pause lasts five seconds."
+  "Earth holds the room open until Air is out, then lets go so there is something to land on."
  ],
  "tiles": [
-  "########################################",
   "########################################",
   "########################################",
   "########################################",
@@ -33,31 +32,32 @@
   "###################..###################",
   "###################..###################",
   "###################..###################",
-  "###################..###################",
-  "###################..###################",
-  "##.......................#######......##",
-  "##.......................#######......##",
+  "###################..###..............##",
+  "###################..###..............##",
+  "###################..###..............##",
+  "###################...................##",
+  "###################....##############.##",
+  "##.....############SSSS##############.##",
   "##....................................##",
-  "###########################WWWW#########",
-  "########################################",
+  "############WWWW########################",
   "########################################"
  ],
  "spawns": {
   "fire": [
    13,
-   8
+   7
   ],
   "water": [
    15,
-   8
+   7
   ],
   "earth": [
    17,
-   8
+   7
   ],
   "air": [
-   24,
-   8
+   25,
+   7
   ]
  },
  "entities": [
@@ -65,9 +65,9 @@
    "id": "gale",
    "type": "fan",
    "x": 19,
-   "y": 6,
+   "y": 5,
    "w": 2,
-   "h": 10,
+   "h": 12,
    "strength": 2,
    "invert": true,
    "required": 2
@@ -76,7 +76,7 @@
    "id": "turbine",
    "type": "turbine",
    "x": 37,
-   "y": 8,
+   "y": 7,
    "duration": 300,
    "targets": [
     "gale"
@@ -88,7 +88,7 @@
    "mode": "timed",
    "duration": 300,
    "x": 3,
-   "y": 8,
+   "y": 7,
    "targets": [
     "gale"
    ]
@@ -97,24 +97,33 @@
    "id": "scale",
    "type": "plate",
    "weight": "heavy",
-   "x": 3,
-   "y": 18,
+   "x": 34,
+   "y": 16,
    "targets": [
-    "g1"
+    "g1",
+    "landing"
    ]
   },
   {
    "id": "g1",
    "type": "door",
    "x": 29,
-   "y": 6,
+   "y": 5,
    "h": 3
+  },
+  {
+   "id": "landing",
+   "type": "door",
+   "x": 19,
+   "y": 17,
+   "w": 4,
+   "h": 1
   },
   {
    "id": "pad",
    "type": "freezepad",
-   "x": 12,
-   "y": 18,
+   "x": 28,
+   "y": 16,
    "targets": [
     "pool"
    ]
@@ -122,72 +131,72 @@
   {
    "id": "pool",
    "type": "pool",
-   "x": 27,
-   "y": 19,
+   "x": 12,
+   "y": 20,
    "w": 4,
-   "duration": 360
+   "duration": 600
   },
   {
    "id": "gem_fire",
    "type": "gem",
    "element": "fire",
    "x": 5,
-   "y": 8
+   "y": 7
   },
   {
    "id": "gem_air",
    "type": "gem",
    "element": "air",
    "x": 33,
-   "y": 8
+   "y": 7
   },
   {
    "id": "gem_earth",
    "type": "gem",
    "element": "earth",
-   "x": 6,
-   "y": 18
+   "x": 31,
+   "y": 16
   },
   {
    "id": "gem_water",
    "type": "gem",
    "element": "water",
-   "x": 29,
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 3,
    "y": 18
   },
   {
    "type": "exit",
    "element": "earth",
-   "x": 34,
-   "y": 17
+   "x": 4,
+   "y": 18
   },
   {
    "type": "exit",
    "element": "water",
-   "x": 35,
-   "y": 17
-  },
-  {
-   "type": "exit",
-   "element": "fire",
-   "x": 36,
-   "y": 17
-  },
-  {
-   "type": "exit",
-   "element": "air",
-   "x": 37,
-   "y": 17
+   "x": 5,
+   "y": 18
   },
   {
    "type": "checkpoint",
-   "x": 15,
-   "y": 7
+   "x": 14,
+   "y": 6
   },
   {
    "type": "checkpoint",
-   "x": 22,
-   "y": 17
+   "x": 26,
+   "y": 15
   }
  ]
 }
