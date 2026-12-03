@@ -7369,6 +7369,41 @@
   ]
  },
  {
+  "id": "out_of_step",
+  "name": "Out of Step",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 10800,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-middle-car-serves-one-side-at-a-time",
+  "ideas": [
+   "middle-car-keeps-step-with-one-side",
+   "quorum",
+   "low-roof-no-jump",
+   "twist-order"
+  ],
+  "order": 377,
+  "line": "a middle car that can keep step with only one neighbour. Three loop cars on one beat carry riders through a sealed tunnel, handing them on only where two cars' ends meet at the same moment. The outer cars are fixed half a beat apart, so the middle car is always in step with exactly one of them, and stopping it for half a beat swaps which one.",
+  "tokens": [
+   "ent:elevator",
+   "ent:plate",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "opt:invert:elevator",
+   "opt:required:2",
+   "tile:lava",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "pantograph",
   "name": "Pantograph",
   "source": "mine",

@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 243 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 244 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (81)
@@ -949,7 +949,7 @@ Totals: 79 campaign levels, 243 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (79)
+## 4 players — this repo (80)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1260,6 +1260,10 @@ Totals: 79 campaign levels, 243 in this repo, of which 11 now ship in the campai
   - idea: a moat built from one strip of each player's own liquid, where every owner standing in their strip is one plank of the bridge, and nobody can be a plank in two moats at once.
   - ideas: one-body-bridges-two-moats, twist-order
   - features: tile:lava tile:mist tile:mud tile:water
+- **Out of Step** `out_of_step` (4p: fire+water+earth+air) core=`the-middle-car-serves-one-side-at-a-time` challenge=motor par=10800
+  - idea: a middle car that can keep step with only one neighbour. Three loop cars on one beat carry riders through a sealed tunnel, handing them on only where two cars' ends meet at the same moment. The outer cars are fixed half a beat apart, so the middle car is always in step with exactly one of them, and stopping it for half a beat swaps which one.
+  - ideas: middle-car-keeps-step-with-one-side, quorum, low-roof-no-jump, twist-order
+  - features: ent:elevator ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:elevator opt:required:2 tile:lava tile:sludge tile:water
 
 ## 4 players — campaign (23)
 
