@@ -3,7 +3,7 @@
 // Only a strip's owner can stand in it; everyone else crosses it on the owner's head, stepping from
 // head to head at the seams. Fire starts on the far left bank and lives on the island; Earth starts
 // on the island and lives on the far right; Water and Air start and end on the island.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 
 const FLOOR = 18 * TILE; // feet of anyone on a bank, the island, or their own liquid
 const W = { fire: 22, water: 22, earth: 26, air: 20 };
@@ -295,13 +295,95 @@ const air = function* (c) {
   yield* to(c, 21 * TILE + 16);
 };
 
+// ---- shortcuts that must fail ----------------------------------------------------------------
+
+const idle = function* (c) { yield* wait(c, 10); };
+
+/** Air: jump from the island's left end and glide over everybody's heads, dropping at `px`. */
+function* glideOver(c, px) {
+  yield* to(c, 15 * TILE + 16);
+  for (let t = 0; t < 30; t++) yield IN_JUMP | (t > 6 ? IN_RIGHT : 0);
+  for (let t = 0; t < 400 && c.me.grounded !== 1; t++) yield c.cx < px - 4 ? IN_RIGHT | IN_JUMP : 0;
+  yield* until(c, () => c.me.grounded === 1, 0, 400, 'air to land');
+  yield* to(c, px);
+}
+
+// (a) Moat B first: Air carries Earth out over its mist, and Earth walks on towards the lava,
+// whose owner is still stranded on the far left bank.
+const airFerriesEarthIntoB = function* (c) {
+  yield* glideOver(c, R_(B.iv));
+  c.flag('x-air-ready');
+  yield* waitFlag(c, 'x-earth-on');
+  yield* to(c, L_(B.vl));
+  c.flag('x-air-at-seam');
+};
+const earthTriesBFirst = function* (c) {
+  yield* waitFlag(c, 'x-air-ready');
+  yield* go(c, 21.6, { tol: 0.3 }); // hops over Water
+  yield* to(c, 22 * TILE + 16);
+  yield* mount(c, 'air');
+  c.flag('x-earth-on');
+  yield* waitFlag(c, 'x-air-at-seam');
+  yield* to(c, 37 * TILE + 16);
+};
+
+// (b) Fire skips Water: Earth stands in moat A's mud at the water's edge, and Fire takes a run
+// along the lava and leaps the water strip for Earth's head.
+const airTakesEarthToMud = function* (c) {
+  yield* to(c, L_(A.vi));
+  c.flag('x-air-ready');
+  yield* waitFlag(c, 'x-earth-on');
+  yield* to(c, R_(A.mv));
+  c.flag('x-air-at-seam');
+};
+const earthWaitsAtTheWater = function* (c) {
+  yield* to(c, R_(A.vi));
+  yield* waitFlag(c, 'x-air-ready');
+  yield* mount(c, 'air');
+  c.flag('x-earth-on');
+  yield* waitFlag(c, 'x-air-at-seam');
+  yield* stepDown(c, R_(A.wm));
+  c.flag('x-earth-waiting');
+};
+const fireLeapsTheWater = function* (c) {
+  yield* to(c, 3 * TILE + 16);
+  yield* waitFlag(c, 'x-earth-waiting');
+  // Full run, jump held, steering for Earth's head the whole way.
+  yield* until(c, () => c.cx >= L_(A.lw) - 4, IN_RIGHT, 300, 'fire to reach the seam');
+  for (let t = 0; t < 120; t++) yield IN_RIGHT | (t < 30 ? IN_JUMP : 0);
+  yield* until(c, () => on(c, 'earth'), 0, 120, 'fire to land on Earth');
+  yield* wait(c, 600);
+};
+
+// (c) Air glides Earth over moat B on its head, launching from the island.
+const airGlidesEarth = function* (c) {
+  yield* glideOver(c, 21 * TILE + 16);
+  c.flag('x-air-ready');
+  yield* waitFlag(c, 'x-earth-on');
+  for (let t = 0; t < 30; t++) yield IN_RIGHT | IN_JUMP;
+  for (let t = 0; t < 600; t++) yield IN_RIGHT | (c.me.grounded === 1 ? 0 : IN_JUMP);
+};
+const earthRidesTheGlide = function* (c) {
+  yield* waitFlag(c, 'x-air-ready');
+  yield* go(c, 19.9, { tol: 0.3 }); // hops over Water
+  yield* to(c, 20 * TILE + 16);
+  yield* mount(c, 'air');
+  c.flag('x-earth-on');
+  yield* wait(c, 600);
+  yield* to(c, 37 * TILE + 16);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth crosses moat B before Fire has been fetched', scripts: { fire: idle, water: idle, earth: earthTriesBFirst, air: airFerriesEarthIntoB }, maxTicks: 1500 },
+        { name: 'Fire leaps moat A\'s water onto Earth\'s head', scripts: { fire: fireLeapsTheWater, water: idle, earth: earthWaitsAtTheWater, air: airTakesEarthToMud }, maxTicks: 1500 },
+        { name: 'Air glides Earth over moat B', scripts: { fire: idle, water: idle, earth: earthRidesTheGlide, air: airGlidesEarth }, maxTicks: 1500 },
+      ],
     },
   ],
   roles: {
