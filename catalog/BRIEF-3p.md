@@ -70,6 +70,7 @@ together. `twist-undo`×42, `quorum`×29, `twist-order`×25, `timed-window`×11,
 - `hat-grounds-the-wearer` — Measured: a player wearing the crate as a hat is not lifted by an updraft at all (Fire and Water climb bareheaded at strength 2, and do not rise wearing it even at 2.7), so a windwell is a lift for the bareheaded, a floor only the wearer can stand on, and, walked into from the top in the hat, a way DOWN. The hat goes on only from under a grating and comes off only by dropping through one, so a grating with a plate on it in the floor of the well is both the one place the crate can be left to hold a door and the one place it can be fetched back from, from a cell underneath; and a door at the foot of the well can only be walked into by whoever is wearing it.
 - `gale-is-one-way-by-weight` — A 2.0 updraft filling a drop shaft from roof to foot is a one-way street running opposite ways for opposite bodies: Fire, Water and Air are held at its top and can never go down it, while Earth falls straight through (measured: ten tiles in about 40 ticks, as if there were no wind; at 2.7 he hangs instead); and from the foot the same gale carries the light three up and never Earth. So Earth is always the first one below and can never come back, the others go down only in a pause of the gale (wired inverted, needing two clocks at opposite ends of the upper hall at once), and once below, the gale coming back is the only lift to anything halfway up the shaft: the machine they had to stop is the one they then need running.
 - `one-plate-opens-the-room-and-takes-the-floor` — A single heavy plate drives two doors in opposite senses: it opens the room where a partner works the machine, and the same press removes the landing that partner will need on the way out (a trapdoor over sludge at the foot of the drop). The holder cannot keep both, so they hold the room open until the partner is out of it and let go before anyone drops: too early and the partner is shut in (step back on to free them), too late and there is nothing to land on.
+- `brake-fires-the-ferry` — A rolling stone carries a rider only if the rider is already aboard when it starts, and a stone that starts from rest on a slope starts only when the body standing in its path moves. So nobody can launch themselves: the heavy player who pushes the stone over the crest is behind it, and the only way aboard is for a partner to stand downhill as its brake while the loader climbs on. The brake then decides the moment of departure by getting out of the way, and out of the way is only ever up (downhill is the sludge the stone is about to cross), so the release is a jump clear up a shaft beside the stone. Measured: from rest the stone needs about two tiles of slope to reach 4 px a tick, and a one-tile flat in front of the brake stops it dead; a rider who overhangs the brake's head is lifted off with him, so the rider has to sit on the uphill half; a stone with one rider clears a roof one tile above its float line by 3 px, while a player standing on a partner's head cannot jump under it.
 
 ## Pairings not yet seen at this count
 
@@ -83,10 +84,10 @@ target.
 - twist-stranding + wader-is-the-ladder
 - ice-while-the-way-off-is-shut + twist-stranding
 - glide-passenger + two-stage-piston-handoff
-- airlock-with-no-room + invert-door
 - direction-qualified-transit-contact + glide-passenger
 - low-roof-no-jump + machine-strands-operator
 - turbine-self-timer + twist-stranding
+- counterweight-you-must-remove + wide-door
 
 ## This repo's 3-player levels
 

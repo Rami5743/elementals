@@ -4227,6 +4227,54 @@ Entities:
   X  exit_12      exit       at (21,15)  fire
 ```
 
+## Slipway (`slipway`) — 2p, core `the-brake-lets-go-to-launch-the-ferry`
+
+```
+Slipway (slipway) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #^.................*.....###############
+ 4  #^######################.###############
+ 5  #^######################.###############
+ 6  #^######################.###############
+ 7  #^####..D..##............D.#############
+ 8  #^###../\................D.#############
+ 9  #...../##\...............D.#############
+10  #..../####\..==###########=#############
+11  #@@O/######\p...##.######..#############
+12  ############\...##.######......D..######
+13  #############\.................D.X######
+14  ##############\..............l.D.X######
+15  ###############.....*p.....==###########
+16  ###############SSS#######\...###########
+17  ##########################\...##....D.##
+18  ###########################\........DX##
+19  ############################\.....p.DX##
+20  #############################SSS########
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (1,11)  earth (2,11)
+Entities:
+  O  stone        boulder    at (3,11)
+  p  brake        plate      at (12,11)  -> crest
+  D  crest        door       at (8,7)  <- brake
+  ^  draught      fan        at (1,3)  1x6  strength 2
+  p  scale        plate      at (21,15)  -> gallery  weight heavy
+  p  scale2       plate      at (34,19)  -> porch  weight heavy
+  D  porch        door       at (31,12)  1x3  <- scale2
+  D  gallery      door       at (25,7)  1x3  <- scale
+  *  gem_8        gem        at (19,3)  fire
+  l  key          lever      at (29,14)  -> wicket
+  D  wicket       door       at (36,17)  1x3  <- key
+  *  gem_11       gem        at (20,15)  earth
+  X  exit_12      exit       at (33,13)  fire
+  X  exit_13      exit       at (37,18)  earth
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

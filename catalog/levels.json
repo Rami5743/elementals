@@ -8962,6 +8962,42 @@
   ]
  },
  {
+  "id": "slipway",
+  "name": "Slipway",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 4000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-brake-lets-go-to-launch-the-ferry",
+  "ideas": [
+   "brake-fires-the-ferry",
+   "stone-ferry",
+   "twist-stranding",
+   "twist-backwards"
+  ],
+  "order": 179,
+  "line": "the brake fires the ferry. A rolling stone only carries someone who is already aboard when it starts, and a stone held on a slope only starts when the body in its way moves, so the one who lets go is the one who launches the rider.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:lever",
+   "ent:plate",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:rolling-boulder",
+   "tile:one-way",
+   "tile:slope",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "slow_match",
   "name": "Slow Match",
   "source": "mine",

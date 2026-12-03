@@ -1,0 +1,159 @@
+{
+ "id": "slipway",
+ "name": "Slipway",
+ "order": 179,
+ "description": "One stone, one rider, and a brake who has to choose the moment to let go.",
+ "supports": [
+  [
+   "fire",
+   "earth"
+  ]
+ ],
+ "parTicks": 4000,
+ "hints": [
+  "Only a rolling stone crosses the sludge, and it only carries someone who is already sitting on it.",
+  "Something has to hold the stone on the slope while Earth climbs aboard. Fire is the right shape for it.",
+  "The stone makes the crossing once. Sit in the middle of it, and let go only from under the shaft."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "#........................###############",
+  "#.######################.###############",
+  "#.######################.###############",
+  "#.######################.###############",
+  "#.####.....##..............#############",
+  "#.###../\\..................#############",
+  "#...../##\\.................#############",
+  "#..../####\\..==###########=#############",
+  "#.../######\\....##.######..#############",
+  "############\\...##.######.........######",
+  "#############\\....................######",
+  "##############\\...................######",
+  "###############............==###########",
+  "###############SSS#######\\...###########",
+  "##########################\\...##......##",
+  "###########################\\..........##",
+  "############################\\.........##",
+  "#############################SSS########",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   1,
+   11
+  ],
+  "earth": [
+   2,
+   11
+  ]
+ },
+ "entities": [
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 3,
+   "y": 11,
+   "rolls": true
+  },
+  {
+   "id": "brake",
+   "type": "plate",
+   "x": 12,
+   "y": 11,
+   "targets": [
+    "crest"
+   ]
+  },
+  {
+   "id": "crest",
+   "type": "door",
+   "x": 8,
+   "y": 7,
+   "h": 1
+  },
+  {
+   "id": "draught",
+   "type": "fan",
+   "x": 1,
+   "y": 3,
+   "h": 6,
+   "strength": 2
+  },
+  {
+   "id": "scale",
+   "type": "plate",
+   "x": 21,
+   "y": 15,
+   "weight": "heavy",
+   "targets": [
+    "gallery"
+   ]
+  },
+  {
+   "id": "scale2",
+   "type": "plate",
+   "x": 34,
+   "y": 19,
+   "weight": "heavy",
+   "targets": [
+    "porch"
+   ]
+  },
+  {
+   "id": "porch",
+   "type": "door",
+   "x": 31,
+   "y": 12,
+   "h": 3
+  },
+  {
+   "id": "gallery",
+   "type": "door",
+   "x": 25,
+   "y": 7,
+   "h": 3
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "id": "key",
+   "type": "lever",
+   "x": 29,
+   "y": 14,
+   "targets": [
+    "wicket"
+   ]
+  },
+  {
+   "id": "wicket",
+   "type": "door",
+   "x": 36,
+   "y": 17,
+   "h": 3
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 33,
+   "y": 13
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 37,
+   "y": 18
+  }
+ ]
+}
