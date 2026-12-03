@@ -61,6 +61,8 @@ together. `twist-undo`×43, `twist-order`×15, `machine-strands-operator`×15, `
 - `climb-up-to-ride-down` — Everyone but one player has a private way up (a ladder well behind a strip of their own liquid, or a draught that lifts only Air), and the only thing that can carry the last one up is a cage that comes down only under more than its ballast. So the climbers' first job is to climb up for no reason of their own, ride straight back down as weight, give the passenger their place, and climb again: going up is the step that looks done and has to be undone. Because every climber can always climb again, no mistake on the rope is ever final.
 - `stilt-stands-as-long-as-it-is-tall` — An upright door opens from the bottom with its top edge fixed, so whoever stands ON a door standing up out of a pit keeps their footing until the whole door has drawn up: a stilt goes on holding its rider for its height x 8 ticks after its key turns (twelve tiles: about 1.5 s, measured), while a stilt that is coming up is a floor the instant its key turns, because its top is there first. Wire alternate stilts straight and inverted to one key and the causeway is never whole and never gone: each switch of the key raises the half you are not on and starts lowering the half you are on, and for one stilt-height of time both halves stand, so a crossing is one hop per switch, made inside that grace. The grace is only as long as the stilt had risen: a key switched back before the stilt under you is all the way up gives less time, so the key-holder has to wait for the rider's stilt to top out before switching again. A key on a bank is therefore a ferry for somebody else: by the time its holder has stepped off it and reached the first stilt, the grace has run out.
 - `torch-relieves-the-post` — Every gate is held open by a body standing at its post (a heavy plate only Earth holds, a turbine only Air holds), and is wired in parallel to a torch hung behind it, a body's height too high for Fire to touch from the floor: lit, the torch holds the gate for good and the post is relieved. So a post can be left only after Fire has gone through the gate it holds and been lifted to the torch on somebody's head on the far side, and at every gate the holder, the ladder and the lighter are three different players. Which of the other two can be which is fixed by the post's kind and by who can get ahead by another road (a draught over the gate that only Air rides), so the posts are dealt out in turns: the one who flew ahead to be a ladder has to walk back to the first room to hold the next gate, and the one who was the ladder there walks all the way back to hold the last.
+- `gale-is-one-way-by-weight` — A 2.0 updraft filling a drop shaft from roof to foot is a one-way street running opposite ways for opposite bodies: Fire, Water and Air are held at its top and can never go down it, while Earth falls straight through (measured: ten tiles in about 40 ticks, as if there were no wind; at 2.7 he hangs instead); and from the foot the same gale carries the light three up and never Earth. So Earth is always the first one below and can never come back, the others go down only in a pause of the gale (wired inverted, needing two clocks at opposite ends of the upper hall at once), and once below, the gale coming back is the only lift to anything halfway up the shaft: the machine they had to stop is the one they then need running.
+- `one-plate-opens-the-room-and-takes-the-floor` — A single heavy plate drives two doors in opposite senses: it opens the room where a partner works the machine, and the same press removes the landing that partner will need on the way out (a trapdoor over sludge at the foot of the drop). The holder cannot keep both, so they hold the room open until the partner is out of it and let go before anyone drops: too early and the partner is shut in (step back on to free them), too late and there is nothing to land on.
 
 ## Pairings not yet seen at this count
 
@@ -72,12 +74,12 @@ target.
 - expiry-order-is-key + lock-per-element
 - cargo-seals-its-own-lift + object-as-permanent-switch
 - liquid-lane + slow-door-outlives-its-signal
+- glide-dismount + one-plate-opens-the-room-and-takes-the-floor
 - lid-roofs-its-pier + twist-undo
 - head-stack + lift-lands-on-its-caller
 - air-pumps-the-plank + invert-door
 - ice-sinks-only-under-fire + invert-door
 - ice-holds-fire-once + low-roof-no-jump
-- lock-per-element + no-hands-for-cargo
 
 ## This repo's 2-player levels
 
