@@ -73,6 +73,7 @@ together. `twist-undo`×42, `quorum`×30, `twist-order`×25, `timed-window`×11,
 - `brake-fires-the-ferry` — A rolling stone carries a rider only if the rider is already aboard when it starts, and a stone that starts from rest on a slope starts only when the body standing in its path moves. So nobody can launch themselves: the heavy player who pushes the stone over the crest is behind it, and the only way aboard is for a partner to stand downhill as its brake while the loader climbs on. The brake then decides the moment of departure by getting out of the way, and out of the way is only ever up (downhill is the sludge the stone is about to cross), so the release is a jump clear up a shaft beside the stone. Measured: from rest the stone needs about two tiles of slope to reach 4 px a tick, and a one-tile flat in front of the brake stops it dead; a rider who overhangs the brake's head is lifted off with him, so the rider has to sit on the uphill half; a stone with one rider clears a roof one tile above its float line by 3 px, while a player standing on a partner's head cannot jump under it.
 - `siding-is-a-stack` — In a tunnel one tile high nobody passes anybody, so the party is a train and the only places its order can change are sidings off the line through one-way hatches: a siding with one way in is a stack and hands its occupants back last in, first out, while a siding entered at one end and left through a gate at the other is a queue and lets them out first in, first out. A stone that only Earth can push, only forwards, and that cannot climb a hatch has to be run past the whole party, so everyone else must be off the line when it comes, and each holding cell is the deepest cell of its siding (floored with the holder's own liquid, or a turbine): whoever ducks into a stack to let somebody by must be out again before its owner can get to the bottom, and whoever reaches the head of the queue first is the one who must give the place up when the exits want the opposite order.
 - `bridge-there-only-under-a-load` — The only floor over a pit is a wide door wired inverted to plates filling the air above it, so the bridge is there exactly while something rests on it or is in the air over it: nobody ever finds it waiting, and it vanishes the moment the last body or crate leaves. It grows from its hinge at 4 px a tick, so it builds itself under anyone (or any crate) coming out over the pit from the hinge side, and never catches someone stepping off the far lip: from one bank the pit is a bridge, from the other a shaft down. Wire the same load to the doors beyond it and whatever holds the bridge holds them too, so a player holding it is stuck there until a crate is brought BACK to take over; and the crate that keeps the bridge and its doors up also seals that pit as a way down, so the party has to go down through another pit, from its far side.
+- `rides-powered-crosswise` — Two rides, each powered from the other's end: the one-tile lift that is Earth's only way up runs on a turbine at the far end of the ground floor (Air only, so Air is always below and far behind when it leaves), and the draught that is Air's only way up blows only while a heavy plate hung at the lift's top stop is held, that is while something heavy has been carried up and is still standing on the lift. The lift has to arrive loaded before Air may fly, and whatever is on it has to stay there until she has. The stone that must end on the key upstairs can only get there with Earth riding along, which a one-tile lift forbids side by side, so Earth rides standing on the stone; and the counter-intuitive step is to sit on the load at the top instead of pushing it to the key, until the partner who sent the lift has used the wind it switched on.
 
 ## Pairings not yet seen at this count
 
@@ -83,13 +84,13 @@ target.
 - counterweight-you-must-remove + ice-while-the-way-off-is-shut
 - machine-strands-operator + scale-under-the-landing
 - flying-stack-dealt-from-the-top + twist-stranding
-- body-is-the-buffer-stop + counterweight-you-must-remove
 - glide-passenger + rope-keeps-the-jumper
 - door-pushes-you-through + twist-self-block
 - ladder-then-passenger + machine-strands-operator
 - boulder-float + glide-passenger
 - float-moves-only-for-its-wader + glide-passenger
 - fence-opens-under-the-escort + twist-stranding
+- every-home-costs-a-holder + twist-stranding
 
 ## This repo's 3-player levels
 

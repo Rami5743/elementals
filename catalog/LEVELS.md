@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 242 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 243 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (81)
+## 2 players — this repo (82)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -351,6 +351,10 @@ Totals: 79 campaign levels, 242 in this repo, of which 11 now ship in the campai
   - idea: a bridge that is there only while something rests on it. It builds itself under whoever leaps out over the pit from the west, and is never there for someone stepping off its east lip.
   - ideas: bridge-there-only-under-a-load, object-as-permanent-switch, twist-backwards
   - features: ent:box ent:door ent:fan ent:plate opt:fan:lifts-all opt:invert:door opt:wide-door tile:one-way
+- **Crosswind Hoist** `crosswind_hoist` (2p: earth+air) core=`each-ride-runs-on-the-others-key` challenge=mind par=6000
+  - idea: two rides powered crosswise: Air's turbine runs Earth's lift, and the load Earth's lift carries up runs Air's wind.
+  - ideas: rides-powered-crosswise, machine-strands-operator, twist-order
+  - features: ent:boulder ent:door ent:elevator ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:turbine-timed
 
 ## 2 players — campaign (34)
 
