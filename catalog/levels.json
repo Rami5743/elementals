@@ -7202,6 +7202,33 @@
   ]
  },
  {
+  "id": "one_plank_each",
+  "name": "One Plank Each",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "owners-are-the-planks-of-two-moats",
+  "ideas": [
+   "one-body-bridges-two-moats",
+   "twist-order"
+  ],
+  "order": 376,
+  "line": "a moat built from one strip of each player's own liquid, where every owner standing in their strip is one plank of the bridge, and nobody can be a plank in two moats at once.",
+  "tokens": [
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:water"
+  ]
+ },
+ {
   "id": "one_through",
   "name": "One Through",
   "source": "mine",

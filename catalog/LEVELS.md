@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 240 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 241 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (80)
@@ -941,7 +941,7 @@ Totals: 79 campaign levels, 240 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (78)
+## 4 players — this repo (79)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1248,6 +1248,10 @@ Totals: 79 campaign levels, 240 in this repo, of which 11 now ship in the campai
   - idea: sidings as a stack and a queue. In a one-tile tunnel nobody passes anybody, so the order of the party can only be changed by stepping off the line through a hatch, and a dead-end siding gives its occupants back in the opposite order while a gated one lets them out in the same order.
   - ideas: siding-is-a-stack, single-file-stone, lock-per-element, twist-order
   - features: ent:boulder ent:door ent:plate ent:turbine opt:heavy-plate opt:latch tile:lava tile:mud tile:one-way tile:water
+- **One Plank Each** `one_plank_each` (4p: fire+water+earth+air) core=`owners-are-the-planks-of-two-moats` challenge=mind par=6000
+  - idea: a moat built from one strip of each player's own liquid, where every owner standing in their strip is one plank of the bridge, and nobody can be a plank in two moats at once.
+  - ideas: one-body-bridges-two-moats, twist-order
+  - features: tile:lava tile:mist tile:mud tile:water
 
 ## 4 players — campaign (23)
 

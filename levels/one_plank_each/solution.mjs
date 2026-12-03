@@ -1,4 +1,4 @@
-// Bucket Brigade. Two moats of four liquid strips under a two-tile roof, either side of an island:
+// One Plank Each. Two moats of four liquid strips under a two-tile roof, either side of an island:
 //   moat A (x 3-14): lava, water, mud, mist      island (x 15-22)      moat B (x 23-34): mist, lava, water, mud
 // Only a strip's owner can stand in it; everyone else crosses it on the owner's head, stepping from
 // head to head at the seams. Fire starts on the far left bank and lives on the island; Earth starts

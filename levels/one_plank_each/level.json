@@ -1,6 +1,6 @@
 {
-  "id": "bucket_brigade",
-  "name": "Bucket Brigade",
+  "id": "one_plank_each",
+  "name": "One Plank Each",
   "order": 376,
   "description": "Two moats of four liquids under a low roof. You each wade your own and ride across the rest, and you only have one each.",
   "supports": [
