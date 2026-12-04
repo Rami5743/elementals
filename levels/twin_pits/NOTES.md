@@ -1,4 +1,4 @@
-# Counterpoise
+# Twin Pits
 
 **Groups:** Fire + Water
 
