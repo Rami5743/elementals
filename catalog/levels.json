@@ -3967,6 +3967,42 @@
   ]
  },
  {
+  "id": "cold_front",
+  "name": "Cold Front",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-tile-that-stills-the-wind-only-freezes-for-water",
+  "ideas": [
+   "whoever-stills-the-wind-decides-who-may-land",
+   "twist-order",
+   "twist-stranding",
+   "freeze-bridge"
+  ],
+  "order": 285,
+  "line": "a frost pad and a wind switch on one tile. Whoever stands on it stills the gale; only Water standing on it also freezes the pool at the gale's foot. So the person on the tile decides whose landing is safe, and the last one upstairs has no way down the shaft at all.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "opt:fan:lifts-all",
+   "opt:invert:fan",
+   "tile:lava",
+   "tile:mist",
+   "tile:water"
+  ]
+ },
+ {
   "id": "commitment_bureau",
   "name": "Commitment Bureau",
   "source": "mine",
