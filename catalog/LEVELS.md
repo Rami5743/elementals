@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 256 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 257 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (86)
+## 2 players — this repo (87)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -371,6 +371,10 @@ Totals: 79 campaign levels, 256 in this repo, of which 11 now ship in the campai
   - idea: a span whose wind is a passport that is on for one player and off for the other. A rock curtain hangs into each sludge span from its roof to the level of the near bank, under a 1.54 thermal. Wind on, Fire floats under the curtain and Air is blown up behind it; wind off, Air glides under and Fire falls. Fire + Air, motor on.
   - ideas: curtain-sorts-by-the-wind, timed-window, twist-order
   - features: ent:button ent:fan ent:torch opt:button-timed opt:button:timed opt:fan:hang-time opt:fan:lifts-air opt:required:2 tile:sludge
+- **Well Buckets** `well_buckets` (2p: earth+water) core=`stone-and-pusher-climb-on-opposite-throws-of-one-lever` challenge=mind par=7800
+  - idea: lifts that hang on one lever like the two buckets of a well. Half of them are wired inverted, so whenever one is up its partner is down, and the stone and the only player who can push it can never climb on the same throw.
+  - ideas: stone-and-carrier-climb-on-alternate-throws, lift-sheds-its-load, machine-strands-operator, twist-stranding, twist-backwards
+  - features: ent:boulder ent:door ent:elevator ent:lever ent:plate opt:heavy-plate opt:invert:door opt:invert:elevator opt:wide-door tile:one-way
 
 ## 2 players — campaign (34)
 

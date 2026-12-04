@@ -11262,6 +11262,42 @@
   ]
  },
  {
+  "id": "well_buckets",
+  "name": "Well Buckets",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+water"
+  ],
+  "parTicks": 7800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "stone-and-pusher-climb-on-opposite-throws-of-one-lever",
+  "ideas": [
+   "stone-and-carrier-climb-on-alternate-throws",
+   "lift-sheds-its-load",
+   "machine-strands-operator",
+   "twist-stranding",
+   "twist-backwards"
+  ],
+  "order": 186,
+  "line": "lifts that hang on one lever like the two buckets of a well. Half of them are wired inverted, so whenever one is up its partner is down, and the stone and the only player who can push it can never climb on the same throw.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:invert:elevator",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "wellspring",
   "name": "Wellspring",
   "source": "mine",

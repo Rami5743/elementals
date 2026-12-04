@@ -4576,6 +4576,58 @@ Entities:
   X  exit_20      exit       at (30,1)  air
 ```
 
+## Well Buckets (`well_buckets`) — 2p, core `stone-and-pusher-climb-on-opposite-throws-of-one-lever`
+
+```
+Well Buckets (well_buckets) for earth+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #..................................D...#
+ 3  #..................................D.X.#
+ 4  #...........*.................p....D.X.#
+ 5  #####=####################=#############
+ 6  #####.####################.#############
+ 7  #####.####################.#############
+ 8  #......###################.#############
+ 9  #........#################.#############
+10  #....E...#################.#############
+11  ##=####..................D.#############
+12  ##.#############=#########E#############
+13  ##.#############.#######################
+14  ##.#############.#######################
+15  #..........DX###.#######################
+16  #..........DX###.#######################
+17  #.E@.@.....#####.#######################
+18  ###DD##..O.....Dp#######################
+19  #l*....#########E#######################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (3,17)  water (5,17)
+Entities:
+  O  stone        boulder    at (9,18)
+  l  lever        lever      at (1,19)  -> liftA, liftB, liftC, liftD, guard0, guard1
+  E  liftA        elevator   at (16,19)  <- lever  path (16,19)-(16,12)
+  E  liftC        elevator   at (26,12)  <- lever  path (26,12)-(26,5)
+  E  liftB        elevator   at (2,17)  <- lever  invert  path (2,17)-(2,11)
+  E  liftD        elevator   at (5,10)  <- lever  invert  path (5,10)-(5,5)
+  D  guard0       door       at (15,18)  <- lever  invert
+  D  guard1       door       at (25,11)  <- lever  invert
+  p  loading      plate      at (16,18)  -> hatch  weight heavy
+  D  hatch        door       at (3,18)  2x1  <- loading, scale
+  p  scale        plate      at (30,4)  -> hatch, home, gate  weight heavy
+  D  home         door       at (35,2)  1x3  <- scale
+  D  gate         door       at (11,15)  1x2  <- scale
+  *  gem_13       gem        at (12,4)  earth
+  *  gem_14       gem        at (2,19)  water
+  X  exit_15      exit       at (12,15)  earth
+  X  exit_16      exit       at (37,3)  water
+  "  sign_17      sign       at (7,2)  "One lever, four lifts: when one is up, its partner is down."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
