@@ -624,3 +624,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'stone-and-carrier-climb-on-alternate-throws': { kind: 'spine', note: "Lifts on one lever, half of them wired inverted, are the two buckets of a well: whenever one is up its partner is down. The stone (which only Earth can push) can only be put on the flush lifts and Earth only fits the hanging ones, which are the inverted half, so the stone and its pusher can never climb on the same throw: every storey costs two throws, the stone's then Earth's, and Earth always arrives a storey behind the stone. That only works because each of the stone's lifts rises through a grate, so the throw that brings Earth up takes the stone's lift back down without it. The same grates are floors Earth can drop through, so the wells that took the stone up are the only way back down, and the lever's keeper and the stone's pusher swap jobs at the bottom for the return trip." },
 });
+
+// Coined while building Low Lintel (2026-12-04).
+Object.assign(IDEAS, {
+  'door-sinks-to-the-shortest': { kind: 'spine', note: "A door whose plate is let go comes down onto whatever stands in its doorway and waits there at that height, and it only ever comes down, never up again until its plate is pressed. Water, Earth and the stone are 30 px, Air and the crate 28 px, so a doorway held by a body is a single-file gate that closes for good to anything taller than the shortest thing that has gone under it: anybody may follow a 30 px doorstop, but only Air (or the crate) may follow Air or the crate. A crate leaving the plate it holds therefore has to be pushed by Air and go last, a stone can be parked in a doorway as a doorstop of its own, and who stands under which door when the plate is let go is the whole plan." },
+});

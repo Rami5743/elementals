@@ -7196,6 +7196,41 @@
   ]
  },
  {
+  "id": "low_lintel",
+  "name": "Low Lintel",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-held-door-sinks-to-the-shortest-thing-under-it",
+  "ideas": [
+   "door-sinks-to-the-shortest",
+   "twist-undo",
+   "twist-order"
+  ],
+  "order": 286,
+  "line": "a door that comes down onto somebody stays at their height, and only ever comes down. Water, Earth and the stone are 30 px tall; Air and the crate are 28 px. So a doorway held open by a body lets anybody follow a tall doorstop, but nothing taller can follow Air or the crate.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:required:2",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "makeweight",
   "name": "Makeweight",
   "source": "mine",

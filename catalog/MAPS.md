@@ -9652,6 +9652,57 @@ Entities:
   *  ga           gem        at (13,7)  air
 ```
 
+## Low Lintel (`low_lintel`) — 3p, core `a-held-door-sinks-to-the-shortest-thing-under-it`
+
+```
+Low Lintel (low_lintel) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ########################################
+13  #########################.........######
+14  #########################.........######
+15  #########################.....*...######
+16  #.........#####...D.....D..........D...#
+17  #.........#####...D.....D..........DXXX#
+18  #..x.p.@.@..*.....D..@..D.*.pp.....DXXX#
+19  ##########WWWWW################f.##S####
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (21,18)  earth (7,18)  water (9,18)
+Entities:
+  p  plate        plate      at (5,18)  -> lintel, inner
+  D  lintel       door       at (18,16)  1x3  <- plate
+  D  inner        door       at (24,16)  1x3  <- plate
+  W  lake         pool       at (10,19)  5x1  <- pad  duration 30
+  f  pad          freezepad  at (31,19)  -> lake
+  x  crate        box        at (3,18)
+  O  stone        boulder    at (29,18)
+  p  light        plate      at (28,18)  -> gate
+  p  heavy        plate      at (29,18)  -> gate  weight heavy
+  D  gate         door       at (35,16)  1x3  <- light, heavy (needs 2)
+  *  gem_10       gem        at (12,18)  water
+  *  gem_11       gem        at (26,18)  earth
+  *  gem_12       gem        at (30,15)  air
+  X  exit_13      exit       at (36,17)  air
+  X  exit_14      exit       at (37,17)  water
+  X  exit_15      exit       at (38,17)  earth
+  "  sign_16      sign       at (27,13)  "Mind your head"
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
