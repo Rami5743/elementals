@@ -6,5 +6,5 @@ on the spot stills the wind, but only Water also makes ice, so Fire and Air ride
 after Water steps off, and come down only while Water herself holds the spot (Air leaves last by mist).
 
 - Passes: check, no problems, solved in 35.5 s.
-- Fails: nothing; shortcuts not yet scripted.
+- Fails: nothing; four shortcuts scripted and failing for the right reasons.
 - Next: shortcuts, NOTES.md, meta.json, novelty key, build + catalog.
