@@ -63,12 +63,34 @@ const earth = function* (c) {
   yield* wait(c, 99999);
 };
 
+/** Shortcut: Earth walks the road on its own feet from the first moment of a window. */
+const earthWalks = function* (c) {
+  yield* wait(c, 30);
+  yield* go(c, 7.5, { noHop: false });
+  yield* waitFlag(c, 'clock-kept');
+  yield* until(c, () => !clockUp(c), 0, 3000, 'clock down');
+  yield* until(c, () => roadUp(c), 0, 3000, 'road up');
+  yield* run(c, 35.9, 900);
+  yield* until(c, () => c.me.grounded === 1 && c.me.y > 11 * 32, IN_RIGHT, 200, 'earth down the drop');
+  yield* until(c, () => c.tx <= 3, IN_LEFT, 900, 'earth back along the lower road');
+  c.flag('scale');
+  yield* wait(c, 99999);
+};
+const fireStays = function* (c) {
+  yield* go(c, 3.4);
+  yield* waitFlag(c, 'scale');
+  yield* until(c, () => c.tx <= 2.5, IN_LEFT, 600, 'fire to the hatch');
+  yield* wait(c, 99999);
+};
+
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'earth', 'air'],
       scripts: { fire, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth walks the road on its own feet', scripts: { fire: fireStays, earth: earthWalks, air } },
+      ],
     },
   ],
   roles: {

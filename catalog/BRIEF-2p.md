@@ -71,19 +71,20 @@ together. `twist-undo`×44, `machine-strands-operator`×17, `twist-order`×16, `
 - `heaviest-rider-lets-his-own-stone-go` — A rope lift whose rider pan carries half a body of its own: Earth on the counterweight pan lifts either light player, but the two light players together (1 + 1) cannot lift Earth (2 + the half), so the only thing that outweighs him is the stone, and the stone can only be put on the counterweight pan by Earth, who cannot be on both pans at once. So the stone is staged on a shelf above the pan behind a gate, and the gate is wired to a heavy plate on the rider pan itself: the heaviest player lets his own counterweight go by stepping aboard, the one ride in the level that needs no partner below. That makes Earth the last to leave and the lift's only engine for everyone else, and the gate also wants both light players standing up top, so it cannot fire while anybody is still below to be stranded.
 - `post-on-the-trapdoor` — Earth's posts (heavy plates) stand on two-tile cracked trapdoors stacked in one chute, so the keeper can only go down by pounding through the very post it is holding: every descent ends that post for good, and the pound breaks the whole panel, so whatever stands on its other half (the stone, a partner) falls with Earth and lands in the same column one storey down (measured: a boulder on the far half of a two-wide panel drops with Earth onto the plate below it). Whether the stone keeps a post upstairs or goes down with the keeper is decided by where it stands when Earth pounds, and which half each of them stands on decides which side of the stone Earth lands, and so which way Earth can still push it. Nothing climbs back, so the stone has to be on the trapdoor for one pound and off it (berthed on solid floor) for the next.
 - `bridges-hang-from-one-rope` — The two platforms of one pulley are the only two bridges, over two pits either side of an island, so whichever bridge is down the other is up, and a bridge carries a walker only while the far end of the rope weighs at least as much as everything on it: a bridge is held up by whoever is standing at the bottom of the other pit. The heavier side always sinks, so a walker who outweighs the other pit rides the bridge down instead of crossing it, and that ride is the only thing that brings the other bridge (and whoever is on it) up. So the party crosses by taking turns at the bottom: Fire sinks the far bridge to raise the near one, Water rides the near one down on purpose to bring Fire back, Fire loads a crate onto the far one to fetch Water, Water goes down into the far pit so that the near bridge will bear Earth, and Earth's stone, pushed onto the near bridge from the island side, lifts both of them out and holds the far bridge for the last crossings while sinking the near one behind the party for good. A one-tile roof over each bridge and a fast rope stop anyone outrunning a bridge as it sinks.
+- `slow-legs-ride-at-the-carriers-pace` — A rider goes exactly as fast as whoever it stands on, so a timed run measured between Earth's legs (2.6 px a tick) and Fire's (3.2) is a race Earth wins only as a passenger: measured, the same window that Fire runs with Earth aboard and a second to spare leaves Earth on foot five tiles short. To stop the slow one simply waiting at the far end, the whole road is the clock: a chain of wide doors over a pit that exist only while a sealed crate-on-a-shuttle presses its plate AND Air stands at a turbine, so nobody can stand on any part of the road between windows and nobody can hold a window open. The one fast enough to carry Earth without effort, Air, is the one who has to keep the clock, so it is never the carrier, and it is stranded on the start side until Earth, carried over, stands on the scale that opens its hatch.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
+- head-stack + slow-legs-ride-at-the-carriers-pace
 - glide-dismount + plank-sums-plate-maxes
 - head-stack + one-body-bridges-two-moats
 - head-stack + stilt-stands-as-long-as-it-is-tall
 - lock-per-element + obstruction-as-third-state
-- lift-lands-on-its-caller + low-roof-no-jump
+- invert-door + slow-legs-ride-at-the-carriers-pace
 - bridges-hang-from-one-rope + twist-undo
 - boulder-float + lock-per-element
-- lift-sorts-by-weight + low-roof-no-jump
 - tie-holds-the-cage + twist-undo
 - glide-dismount + ice-holds-fire-once
 - float-moves-only-for-its-wader + shared-switch-two-gates

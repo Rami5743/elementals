@@ -9368,6 +9368,83 @@ Entities:
   "  sign_10      sign       at (29,7)  "Two bridges, one rope."
 ```
 
+## Piggyback (`piggyback`) — 3p, core `slow-one-crosses-as-a-passenger`
+
+```
+Piggyback (piggyback) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #......................................#
+ 3  #^.T..........................*........#
+ 4  #^##.#################################.#
+ 5  #^...#################################.#
+ 6  #....................................#.#
+ 7  #.@@@...............*................#.#
+ 8  #D#######DDDDDDDDDDDDDDDDDDDDDDDDDDD.#.#
+ 9  #....####^^^^^^^^^^^^^^^^^^^^^^^^^^^^#.#
+10  #....####^^^^^^^^^^^^^^^^^^^^^^^^^^^^#.#
+11  #XXX.....^^^^^^^^^^^*^^^^^^^^^^^^^^^^#.#
+12  #XXX.....^^^^^^^^^^^^^^^^^^^^^^^^^^^^#.#
+13  #########DDDDDDDDDDDDDDDDDDDDDDDDDDDD#.#
+14  #####..................................#
+15  #p###..................................#
+16  #.###..................................#
+17  #x###..................................#
+18  #E###..................................#
+19  #####..................................#
+20  ######################################E#
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (2,7)  fire (3,7)  earth (4,7)
+Entities:
+  D  up9          door       at (9,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up11         door       at (11,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up13         door       at (13,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up15         door       at (15,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up17         door       at (17,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up19         door       at (19,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up21         door       at (21,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up23         door       at (23,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up25         door       at (25,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up27         door       at (27,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up29         door       at (29,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up31         door       at (31,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up33         door       at (33,8)  2x1  <- tick, turbine (needs 2)  invert
+  D  up35         door       at (35,8)  <- tick, turbine (needs 2)  invert
+  D  lo9          door       at (9,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo11         door       at (11,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo13         door       at (13,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo15         door       at (15,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo17         door       at (17,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo19         door       at (19,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo21         door       at (21,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo23         door       at (23,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo25         door       at (25,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo27         door       at (27,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo29         door       at (29,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo31         door       at (31,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo33         door       at (33,13)  2x1  <- tick, turbine (needs 2)  invert
+  D  lo35         door       at (35,13)  2x1  <- tick, turbine (needs 2)  invert
+  E  clock        elevator   at (1,18)  mode loop  speed 1  pause 620  path (1,18)-(1,16)
+  x  weight       box        at (1,17)
+  p  tick         plate      at (1,15)  -> up9, up11, up13, up15, up17, up19, up21, up23, up25, up27, up29, up31, up33, up35, lo9, lo11, lo13, lo15, lo17, lo19, lo21, lo23, lo25, lo27, lo29, lo31, lo33, lo35
+  T  turbine      turbine    at (3,3)  -> up9, up11, up13, up15, up17, up19, up21, up23, up25, up27, up29, up31, up33, up35, lo9, lo11, lo13, lo15, lo17, lo19, lo21, lo23, lo25, lo27, lo29, lo31, lo33, lo35
+  ^  lid          fan        at (9,9)  28x4
+  ^  updraft      fan        at (1,3)  1x3
+  E  ride         elevator   at (38,20)  mode loop  speed 2  pause 60  path (38,20)-(38,4)
+  D  hatch        door       at (1,8)  <- scale
+  p  scale        plate      at (3,12)  -> hatch  weight heavy
+  X  exit_37      exit       at (1,11)  air
+  X  exit_38      exit       at (2,11)  fire
+  X  exit_39      exit       at (3,11)  earth
+  *  gem_40       gem        at (30,3)  air
+  *  gem_41       gem        at (20,7)  fire
+  *  gem_42       gem        at (20,11)  earth
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
