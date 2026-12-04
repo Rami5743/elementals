@@ -11,11 +11,12 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 7200,
   "hints": [
-    "The gate wants somebody held up on the rope and somebody held up on the plank, at once.",
+    "Only somebody held up on the rope opens the hatch over the crate.",
     "On the rope Air weighs half of anybody else. On the plank she weighs a whole body.",
     "The crate lifts Air on the rope. Put Air aboard the small pan before the crate goes on the big one.",
+    "The gate wants somebody held up on the rope and somebody held up on the plank at once, and one of you still free.",
     "The lever behind the gate opens a trapdoor for the ones who held it."
   ],
   "tiles": [
@@ -28,15 +29,15 @@
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
-    "###############..........###############",
-    "####.##########.......................##",
+    "##################........##############",
+    "############.####.....................##",
+    "####.#######.####.....................##",
     "#..#...#..............................##",
-    "#..###.#..............................##",
-    "#..............###..#..###########..####",
-    "######.##..#######..#..................#",
-    "#########..#######==#..................#",
-    "#########..##########..................#",
+    "#..###.#..........#..#..###########..###",
+    "#................##..#..###########..###",
+    "######.##..########==#.................#",
+    "#########..###########.................#",
+    "#########..###########.................#",
     "########################################",
     "########################################",
     "########################################",
@@ -48,16 +49,16 @@
       14
     ],
     "fire": [
-      13,
+      14,
       14
     ],
     "earth": [
-      15,
-      13
+      18,
+      12
     ],
     "water": [
-      23,
-      13
+      24,
+      12
     ]
   },
   "entities": [
@@ -77,8 +78,8 @@
     {
       "id": "crate",
       "type": "box",
-      "x": 11,
-      "y": 14
+      "x": 12,
+      "y": 10
     },
     {
       "id": "rope_key",
@@ -87,7 +88,8 @@
       "y": 12,
       "targets": [
         "gate",
-        "alcove"
+        "alcove",
+        "hatch"
       ]
     },
     {
@@ -98,18 +100,25 @@
       "h": 1
     },
     {
+      "id": "hatch",
+      "type": "door",
+      "x": 12,
+      "y": 11,
+      "h": 1
+    },
+    {
       "id": "plank",
       "type": "seesaw",
-      "x": 18,
-      "y": 14,
+      "x": 19,
+      "y": 13,
       "w": 2,
       "range": 4
     },
     {
       "id": "plank_key",
       "type": "plate",
-      "x": 19,
-      "y": 11,
+      "x": 20,
+      "y": 10,
       "targets": [
         "gate"
       ]
@@ -117,16 +126,16 @@
     {
       "id": "gate",
       "type": "door",
-      "x": 24,
-      "y": 10,
+      "x": 25,
+      "y": 9,
       "h": 4,
       "required": 2
     },
     {
       "id": "lever",
       "type": "lever",
-      "x": 32,
-      "y": 13,
+      "x": 33,
+      "y": 12,
       "targets": [
         "trapdoor"
       ]
@@ -134,8 +143,8 @@
     {
       "id": "trapdoor",
       "type": "door",
-      "x": 21,
-      "y": 14,
+      "x": 22,
+      "y": 13,
       "w": 2,
       "h": 1
     },
@@ -150,22 +159,22 @@
       "id": "gem_earth",
       "type": "gem",
       "element": "earth",
-      "x": 18,
-      "y": 15
+      "x": 19,
+      "y": 14
     },
     {
       "id": "gem_fire",
       "type": "gem",
       "element": "fire",
-      "x": 14,
+      "x": 15,
       "y": 14
     },
     {
       "id": "gem_water",
       "type": "gem",
       "element": "water",
-      "x": 29,
-      "y": 13
+      "x": 30,
+      "y": 12
     },
     {
       "id": "exit_air",
@@ -178,21 +187,21 @@
       "id": "exit_fire",
       "type": "exit",
       "element": "fire",
-      "x": 26,
+      "x": 27,
       "y": 16
     },
     {
       "id": "exit_earth",
       "type": "exit",
       "element": "earth",
-      "x": 16,
+      "x": 17,
       "y": 12
     },
     {
       "id": "exit_water",
       "type": "exit",
       "element": "water",
-      "x": 37,
+      "x": 38,
       "y": 16
     },
     {
@@ -205,8 +214,8 @@
     {
       "id": "sign_2",
       "type": "sign",
-      "x": 15,
-      "y": 11,
+      "x": 18,
+      "y": 9,
       "text": "The plank"
     }
   ]
