@@ -619,3 +619,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'whoever-stills-the-wind-decides-who-may-land': { kind: 'spine', note: "A gale is the only way between two floors, its foot is a pool, and a light plate wired to it INVERTED lies on the same tile as the freeze pad for that pool: anybody standing there stills the wind, only Water standing there also makes ice. Going up needs wind, and for anyone but Water also ice, so Fire and Air can only ride in the thaw lag after Water steps off. Coming down needs still air, and for anyone but Water also ice, so Fire and Air can only come down while Water herself holds the tile, and Water only while somebody else does. So whoever holds the tile decides whose landing is safe, and the last one upstairs can never come down the shaft at all: the party has to send up, for no errand of its own, the one player with a private way down (Air, through its own mist) to be that last holder. A second gale with the same tile at its foot instead of its head runs the other way round: there the holder is below, so Water rides last and needs nobody." },
 });
+
+// Coined while building Twin Scales (2026-12-04).
+Object.assign(IDEAS, {
+  'air-is-half-on-the-rope-whole-on-the-plank': { kind: 'spine', note: "The game's two balances weigh Air differently: on a pulley she pulls with half a body (Fire, Water or a crate lift her), on a seesaw she weighs a whole one (only Earth lifts her; Fire or Water against her only swing the plank level). Built as two balances that look alike, each with a key over its raised pan and doors that want both keys at once, the sort is forced: Air must ride the rope and Earth must anchor the plank, and a crate can stand in for the rope's anchor only because the rider it has to outweigh is Air." },
+});

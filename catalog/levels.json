@@ -10807,6 +10807,41 @@
   ]
  },
  {
+  "id": "twin_scales",
+  "name": "Twin Scales",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "air-weighs-half-on-the-rope-and-whole-on-the-plank",
+  "ideas": [
+   "air-is-half-on-the-rope-whole-on-the-plank",
+   "quorum",
+   "machine-strands-operator",
+   "twist-undo"
+  ],
+  "order": 381,
+  "line": "two balances that look alike, a rope (pulley) on the left and a plank (seesaw) on the right, that weigh Air differently. On the rope Air pulls with half a body, so Fire, Water or the crate can lift her. On the plank she weighs a whole body, so only Earth can lift her, and anybody light set against her only swings the plank level. Each balance has a key: a plate over its raised pan. The hatch over the crate and the gate in the landing floor both want **both keys at once**.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "ent:pulley",
+   "ent:seesaw",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "opt:wide-door"
+  ]
+ },
+ {
   "id": "two_deposits",
   "name": "Two Deposits",
   "source": "mine",

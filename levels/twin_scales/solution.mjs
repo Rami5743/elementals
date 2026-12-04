@@ -5,6 +5,7 @@ const ropeUp = (c) => c.ent('rope').s.d >= 2 * TILE - 1;      // big pan down, A
 const ropeDown = (c) => c.ent('rope').s.d <= 0;
 const plankLeftDown = (c) => c.ent('plank').s.d >= 2 * TILE - 1;
 const onSmallPan = (c) => { const a = c.player('air'); return Math.abs(a.x + 10 - (6 * TILE + 16)) < 6 && a.grounded === 1; };
+const onPan = (c, el) => { const p = c.player(el); return Math.abs(p.x + (el === 'earth' ? 13 : 11) - (6 * TILE + 16)) < 8 && p.grounded === 1 && Math.abs(p.y + 30 - 15 * TILE) < 3; };
 const crateDown = (c) => c.ent('crate').s.y >= 15 * TILE - 30;
 const gateOpen = (c) => c.ent('gate').s.open >= TILE - 1;
 
@@ -82,13 +83,36 @@ const water = function* (c) {
   yield* go(c, 24);
 };
 
+// --- Shortcuts that must fail ---------------------------------------------------------------
+// A: "Air is the lightest, so she rides the plank over Earth; Water rides the rope over Fire."
+//    On the rope Water ties with Fire, and a tied rope stays where it is: no rope key, ever.
+const aEarth = function* (c) { yield* go(c, 19); yield* wait(c, 3000); };
+const aAir = function* (c) {
+  yield* until(c, () => plankLeftDown(c), 0, 600, 'Earth on the plank');
+  yield* go(c, 21.5);
+  yield* jump(c, -1, { delay: 3, steerUntil: 20 });       // onto the raised half
+  yield* wait(c, 3000);
+};
+const aWater = function* (c) {
+  yield* go(c, 7.6, { noHop: true });
+  yield* jump(c, 1, { hold: 4, steerUntil: 6.5 });        // onto the small pan from the nook side
+  yield* go(c, 6, { noHop: true });
+  yield* wait(c, 3000);
+};
+const aFire = function* (c) {
+  yield* until(c, () => { const w = c.player('water'); return Math.abs(w.x + 11 - (6 * TILE + 16)) < 8 && w.grounded === 1 && Math.abs(w.y + 30 - 15 * TILE) < 3; }, 0, 900, 'Water aboard');
+  yield* go(c, 9.6);                                      // onto the big pan: 1 against 1, nothing moves
+  yield* wait(c, 3000);
+};
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air rides the plank, Water rides the rope over Fire', scripts: { fire: aFire, water: aWater, earth: aEarth, air: aAir }, maxTicks: 2400 },
+      ],
     },
   ],
   roles: {
