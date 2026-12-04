@@ -16,7 +16,7 @@
     "The hatch over the crate and the gate in the landing both want somebody held up on the rope and somebody held up on the plank, at once.",
     "On the rope Air weighs half of anybody else. On the plank she weighs a whole body.",
     "The crate can stand in for one of you on the rope. Air has to be on the small pan, at the bottom, when it goes on.",
-    "The lever under the gate opens a trapdoor for the ones still holding."
+    "The lever under the gate opens a trapdoor, and holds the gate for whoever keeps the rope."
   ],
   "tiles": [
     "########################################",
@@ -29,8 +29,8 @@
     "########################################",
     "########################################",
     "##################.......###############",
-    "############.####........###############",
-    "####.#######.####........###############",
+    "###############.#........###############",
+    "####.##########.#........###############",
     "#..#...#.................###############",
     "#..###............#..#..################",
     "#.................#..#..################",
@@ -72,12 +72,13 @@
         15,
         1
       ],
-      "range": 2
+      "range": 2,
+      "speed": 0.4
     },
     {
       "id": "crate",
       "type": "box",
-      "x": 12,
+      "x": 15,
       "y": 10
     },
     {
@@ -101,7 +102,7 @@
     {
       "id": "hatch",
       "type": "door",
-      "x": 12,
+      "x": 15,
       "y": 11,
       "h": 1,
       "required": 2
@@ -121,7 +122,8 @@
       "y": 10,
       "targets": [
         "gate",
-        "hatch"
+        "hatch",
+        "gate_under"
       ]
     },
     {
@@ -133,12 +135,21 @@
       "required": 2
     },
     {
+      "id": "gate_under",
+      "type": "door",
+      "x": 17,
+      "y": 16,
+      "h": 1,
+      "invert": true
+    },
+    {
       "id": "lever",
       "type": "lever",
-      "x": 20,
+      "x": 38,
       "y": 17,
       "targets": [
-        "trapdoor"
+        "trapdoor",
+        "gate"
       ]
     },
     {
@@ -167,7 +178,7 @@
       "id": "gem_fire",
       "type": "gem",
       "element": "fire",
-      "x": 15,
+      "x": 14,
       "y": 14
     },
     {
@@ -188,21 +199,21 @@
       "id": "exit_fire",
       "type": "exit",
       "element": "fire",
-      "x": 27,
+      "x": 36,
       "y": 16
     },
     {
       "id": "exit_earth",
       "type": "exit",
       "element": "earth",
-      "x": 18,
-      "y": 11
+      "x": 20,
+      "y": 16
     },
     {
       "id": "exit_water",
       "type": "exit",
       "element": "water",
-      "x": 37,
+      "x": 26,
       "y": 16
     },
     {

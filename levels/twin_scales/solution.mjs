@@ -21,29 +21,32 @@ const air = function* (c) {
   yield* until(c, () => ropeUp(c), 0, 3000, 'Fire to lift Air');
   yield* until(c, () => ropeDown(c), 0, 3000, 'Fire to let Air down again');
   yield* until(c, () => ropeUp(c), 0, 3000, 'the crate to lift Air');
-  yield* waitFlag(c, 'lever');
+  yield* waitFlag(c, 'earth-out');                          // keep the rope's key until Earth is through the gate
   yield* go(c, 4, { noHop: true });                       // through the alcove door, into her own
 };
 
 /** Fire: the rope's counterweight, then the crate's pusher, then the one who goes through. */
 const fire = function* (c) {
-  yield* go(c, 15);                                       // the gem
+  yield* go(c, 14);                                       // the gem
   yield* until(c, () => onSmallPan(c), 0, 3000, 'Air to be aboard');
   yield* go(c, 9.6);                                      // onto the big pan: Air goes up
   yield* until(c, () => crateDown(c), 0, 3000, 'both keys, and the crate to drop');
   yield* jump(c, 1, { steerUntil: 11 });                  // out of the pit: Air comes down again
-  yield* until(c, () => ropeDown(c), 0, 600, 'Air to come down');
-  yield* leap(c, 13.5);                                   // over the crate
+  yield* until(c, () => ropeDown(c), 0, 900, 'Air to come down');
+  yield* go(c, 13.6);
+  yield* leap(c, 16.3);                                   // over the crate
   yield* until(c, () => c.ent('crate').s.x <= 10 * TILE - 2, IN_LEFT, 900, 'the crate onto the big pan');
-  yield* until(c, () => ropeUp(c), 0, 600, 'the crate to lift Air');
+  yield* until(c, () => ropeUp(c), 0, 900, 'the crate to lift Air');
   yield* until(c, () => gateOpen(c), 0, 600, 'the gate');
   yield* go(c, 16);
-  yield* leap(c, 17);                                     // into the open gate
-  yield* until(c, () => c.bottom >= 18 * TILE - 1, IN_RIGHT, 300, 'Fire to drop');
-  yield* go(c, 20);
+  yield* leap(c, 17);                                     // into the open gate, onto the door under it
+  yield* until(c, () => c.bottom >= 16 * TILE - 1, 0, 300, 'Fire to land on the lower door');
+  c.flag('in-shaft');
+  yield* until(c, () => c.bottom >= 18 * TILE - 1, 0, 900, 'the plank to let go');
+  yield* go(c, 38);
   yield* interact(c);                                     // the lever: the trapdoor opens
   c.flag('lever');
-  yield* go(c, 27);
+  yield* go(c, 36);
 };
 
 /** Earth: the plank's counterweight. */
@@ -53,7 +56,12 @@ const earth = function* (c) {
   yield* waitFlag(c, 'lever');
   yield* until(c, () => c.player('water').x > 21 * TILE, 0, 600, 'Water off the plank');
   for (let i = 0; i < 4 && c.bottom > 13 * TILE + 1; i++) yield* jump(c, -1, { steerUntil: 18 });
-  yield* go(c, 18);                                       // home
+  yield* until(c, () => gateOpen(c), 0, 600, 'the gate, held by the lever and the rope');
+  yield* go(c, 18);
+  yield* go(c, 17);
+  yield* until(c, () => c.bottom >= 18 * TILE - 1, 0, 300, 'Earth to drop through the gate');
+  c.flag('earth-out');
+  yield* go(c, 20);                                       // home, in the cellar
 };
 
 /** Water: from the nook to the plank, and up over Earth's head. */
@@ -66,11 +74,12 @@ const water = function* (c) {
   yield* leap(c, 18.2);                                   // up into the plank room
   yield* until(c, () => plankLeftDown(c), 0, 3000, 'Earth on the plank');
   yield* jump(c, 1, { delay: 3, steerUntil: 20 });        // onto the raised half, over Earth's head
+  yield* waitFlag(c, 'in-shaft');
+  yield* leap(c, 21.5);                                   // let go of the plank: the lower door opens
   yield* waitFlag(c, 'lever');
-  yield* leap(c, 21.5);
   yield* go(c, 22.5);                                     // through the trapdoor
   yield* until(c, () => c.bottom >= 18 * TILE - 1, IN_RIGHT, 300, 'Water to drop');
-  yield* go(c, 37);
+  yield* go(c, 26);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
