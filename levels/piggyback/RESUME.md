@@ -1,7 +1,7 @@
 # RESUME: piggyback
 
-**Design.** A turbine in a loft (Air only) runs a clock while which a long course of wide-door bridges exists over a recovery pit; the course is too long for Earth's legs (2.6 px/tick) but not for Fire's (3.2), and a rider goes at its carrier's speed, so Earth crosses only on Fire's head while Air keeps the clock. On the far side Earth's heavy plate opens the roof route Air flies over, and nobody can wait on the course because it is not there between runs.
+**Design.** A sealed crate-on-a-shuttle clock and Air at a turbine together hold a two-tier road of wide-door bridges over a recovery pit; Earth's legs are too slow for one window, a rider moves at its carrier's speed, and Air is pinned at the turbine, so Fire carries Earth. Across, Earth's heavy plate opens the hatch that brings Air down.
 
-- Passes: nothing yet (design commit).
-- Fails: no level yet.
-- Next: generator for level.json, probe rider speed and wide-door bridge behaviour, then solution.
+- Passes: check (38.4 s, 3/3 gems, all three needed).
+- Fails: nothing yet; shortcuts not scripted.
+- Next: shortcut scripts (Earth walks alone), NOTES.md, meta.json, idea key, novelty, build, catalog.
