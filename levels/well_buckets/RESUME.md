@@ -6,6 +6,6 @@ on opposite strokes, and grates at the top keep the stone upstairs when its lift
 Water works the lever from a gallery whose door opens only while Earth stands on his lift at the
 bottom (or the stone is home), so Earth stepping off to let the stone's lift come down seals her in.
 
-Passes: `kit.mjs check` -> No problems, solved in 29.0 s (v1: one stone trip up).
-Fails: nothing, but 29 s is under the 30 s bar and the puzzle is thin.
-Next: add a second phase (deepen), then shortcuts, NOTES.md, meta.json, ideas.mjs key, build+catalog.
+Passes: v2 (three storeys, four lifts, four throws) -> `kit.mjs check` No problems, 32.9 s.
+Fails: nothing; extending to ~40 s by moving Earth's exit down beside lift C's foot.
+Next: exit niche, shortcuts, NOTES.md, meta.json, ideas.mjs key, build + catalog.

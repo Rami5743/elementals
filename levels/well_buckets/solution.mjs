@@ -1,73 +1,86 @@
-// Well Buckets: two one-tile lifts on one lever, the left one wired inverted, so whenever one is
-// up the other is down. The stone has to go up the right-hand lift and Earth up the left-hand one,
-// on opposite strokes; the grate in the top floor keeps the stone upstairs when its lift goes down.
+// Well Buckets: four one-tile lifts on one lever. The stone's lifts (A from the bottom floor to the
+// middle, C from the middle to the top) go up when the lever is on; Earth's lifts (B and D, hanging
+// a tile above a raised floor so the stone can never be put on them) are wired inverted and go up
+// when it is off. So the stone and Earth climb on alternate throws, and the grate at the head of
+// each of the stone's lifts keeps the stone upstairs when its lift goes back down to fetch Earth's
+// stroke. Water works the lever from a gallery that only lets her in while something heavy stands on
+// lift A at the bottom, and lets her out only when the stone is on the scale at the top.
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, interact, jump, until, wait, waitFlag } from '../../kit.mjs';
 import { pushUntilStuck } from '../_lib.mjs';
 
-const B_TOP = 5 * TILE;       // feet of a rider on either lift at the top (flush with the top floor)
-const B_LOW = 10 * TILE;      // feet of a rider on the left lift at its bottom stop
-
-/** Earth: climb onto the left lift from the raised floor beside it (it hangs a tile up). */
-function* boardLiftB(c) {
-  yield* go(c, 3.6);
-  yield* until(c, () => c.ent('liftB').s.d === 0, 0, 900, 'the left lift to be down');
+/** Climb onto a hanging lift from the raised floor beside it and stand centred on it. */
+function* board(c, lift, x, feet) {
+  yield* go(c, x + 1.6);
+  yield* until(c, () => c.ent(lift).s.d === 0, 0, 1500, `${lift} to be down`);
+  let h = 0, rest = 2;
   for (let t = 0; ; t++) {
-    if (t > 240) throw new Error(`${c.me.element} never got onto the left lift (at ${c.tx.toFixed(2)})`);
-    const d = 2.5 * TILE - c.cx;
-    if (t > 20 && c.me.grounded && c.bottom === B_LOW && Math.abs(d) < 2 && Math.abs(c.me.vx) < 0.5) break;
-    yield (t < 14 ? IN_JUMP : 0) | (Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT);
+    if (t > 400) throw new Error(`${c.me.element} never got onto ${lift} (at ${c.tx.toFixed(2)})`);
+    const d = (x + 0.5) * TILE - c.cx;
+    const aboard = c.me.grounded && c.bottom === feet;
+    if (aboard && Math.abs(d) < 2 && Math.abs(c.me.vx) < 0.5) return;
+    if (c.me.grounded && !aboard && h <= 0) { if (rest > 0) rest--; else { h = 14; rest = 2; } }
+    yield (h-- > 0 ? IN_JUMP : 0) | (Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT);
   }
+}
+
+/** Earth: wait to be carried up until standing on the top stop at feet height `feet`. */
+function* rideTo(c, feet) {
+  yield* until(c, () => c.bottom === feet && c.me.grounded === 1, 0, 1500, `the ride up to row ${feet / TILE}`);
 }
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  // 1. Stand on the left lift (down at the start): the plate at rider height opens Water's hatch.
-  yield* boardLiftB(c);
-  c.flag('hatch_held');
-  yield* waitFlag(c, 'water_in');
-  // 2. Step off (the hatch shuts on Water) and push the stone up to the guard door.
-  yield* go(c, 8);
-  yield* go(c, 9);
+  // 1. Off the raised floor and behind the stone; push it along the bottom tunnel onto lift A.
+  //    Its weight on A's plate opens Water's hatch.
+  yield* go(c, 7.3);
   yield* pushUntilStuck(c, 'stone', IN_RIGHT);
-  c.flag('stone_at_guard');
-  // 3. Water throws the lever: the right lift comes down, the guard opens. Load the stone.
-  yield* until(c, () => c.ent('guard').s.open >= 32, 0, 1500, 'the guard to open');
-  yield* until(c, () => c.ent('liftA').s.d === 0, 0, 1500, 'the right lift to be down');
-  yield* pushUntilStuck(c, 'stone', IN_RIGHT);
+  yield* go(c, 13);                                  // out from under the guard
   c.flag('stone_loaded');
-  yield* wait(c, 150);
-  yield* go(c, 19);
-  // 4. The lever again: the stone goes up, the left lift comes down. Back to it, and aboard.
-  yield* until(c, () => c.ent('stone').s.y < 8 * TILE, 0, 1500, 'the stone to go up');
-  yield* go(c, 9.5);
-  yield* jump(c, -1, { steerUntil: 8 });
-  yield* boardLiftB(c);
-  c.flag('earth_aboard');
-  // 5. The third throw takes Earth up and the stone's lift down: the stone stays on its grate.
-  yield* until(c, () => c.bottom === B_TOP && c.me.grounded, 0, 1500, 'Earth to reach the top');
-  yield* go(c, 21);
+  // 2. First throw (on): the stone goes up A, Earth's lift B comes down. Aboard B.
+  yield* until(c, () => c.ent('stone').s.y < 15 * TILE, 0, 1500, 'the stone to go up');
+  yield* go(c, 7.5);
+  yield* jump(c, -1, { steerUntil: 5.5 });
+  yield* board(c, 'liftB', 2, 17 * TILE);
+  c.flag('earth_on_B');
+  // 3. Second throw (off): Earth up B, A down without the stone (its grate keeps it on the middle floor).
+  yield* rideTo(c, 11 * TILE);
+  yield* go(c, 15);
+  yield* pushUntilStuck(c, 'stone', IN_RIGHT);       // along the middle tunnel onto lift C
+  yield* go(c, 23);
+  c.flag('stone_on_C');
+  // 4. Third throw (on): the stone goes up C, Earth's lift D comes down. Back to it, aboard.
+  yield* until(c, () => c.ent('stone').s.y < 8 * TILE, 0, 1500, 'the stone to go up again');
+  yield* go(c, 7.5);
+  yield* jump(c, -1, { steerUntil: 6.2 });
+  yield* board(c, 'liftD', 5, 10 * TILE);
+  c.flag('earth_on_D');
+  // 5. Fourth throw (off): Earth up D, C down; the stone stays on the top floor. Onto the scale.
+  yield* rideTo(c, 5 * TILE);
+  yield* go(c, 12);                                  // Earth's gem
+  yield* go(c, 25);
   yield* until(c, () => c.ent('scale').s.on === 1, IN_RIGHT, 1500, 'the stone onto the scale');
   yield* until(c, () => c.ent('home').s.open >= 96, 0, 600, 'the home door');
-  yield* go(c, 35);
+  yield* go(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* until(c, () => c.ent('hatch').s.open >= 32, 0, 1500, 'the hatch to open');
-  yield* go(c, 6);
-  yield* until(c, () => c.bottom === 13 * TILE && c.me.grounded, 0, 120, 'Water to land in the gallery');
-  yield* go(c, 4);                                  // her gem
+  yield* until(c, () => c.ent('hatch').s.open >= 32, 0, 2000, 'the hatch to open');
+  yield* go(c, 4);
+  yield* until(c, () => c.bottom === 20 * TILE && c.me.grounded, 0, 120, 'Water to land in the gallery');
+  yield* go(c, 2);                                   // her gem
   yield* go(c, 1.5);
-  c.flag('water_in');
-  yield* waitFlag(c, 'stone_at_guard');
-  yield* interact(c);                               // right lift down, left lift up, guard open
   yield* waitFlag(c, 'stone_loaded');
-  yield* interact(c);                               // stone up, left lift down
-  yield* waitFlag(c, 'earth_aboard');
-  yield* interact(c);                               // Earth up, the empty right lift down
+  yield* interact(c);                                // on: stone up A, B down
+  yield* waitFlag(c, 'earth_on_B');
+  yield* interact(c);                                // off: Earth up B, A down
+  yield* waitFlag(c, 'stone_on_C');
+  yield* interact(c);                                // on: stone up C, D down
+  yield* waitFlag(c, 'earth_on_D');
+  yield* interact(c);                                // off: Earth up D, C down
   yield* until(c, () => c.ent('scale').s.on === 1 && c.ent('hatch').s.open >= 32, 0, 3000, 'the stone to free the hatch');
-  yield* go(c, 6);
-  yield* jump(c, 1, { delay: 14, steerUntil: 7 });
+  yield* go(c, 4);
+  yield* jump(c, 1, { delay: 14, steerUntil: 5.5 });
   yield* go(c, 11);
 };
 
@@ -82,8 +95,8 @@ export const solutions = {
   ],
   roles: {
     'earth,water': {
-      earth: 'Loads the stone onto the right-hand lift and rides the left-hand one up on the opposite stroke to push it onto the scale.',
-      water: 'Shut in the gallery with the lever, she times the three throws that send the stone up, bring the left lift down for Earth, and take Earth up.',
+      earth: 'Pushes the stone onto the lifts that go up when the lever is on, and rides the hanging lifts that go up when it is off, a floor behind the stone each time.',
+      water: 'Shut in the gallery with the lever from the moment the stone first rises, she throws it four times: stone up, Earth up, stone up, Earth up.',
     },
   },
 };
