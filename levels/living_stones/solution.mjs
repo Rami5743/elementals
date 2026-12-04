@@ -17,6 +17,15 @@ function* hover(c, x, pred, max = 3000, what = 'hovering') {
 /** Settled near the top of a column: not grounded, inside it, above the bank. */
 const floating = (p, x) => p.grounded === 0 && Math.abs(p.x / TILE - x) < 0.6 && p.y < 15.2 * TILE - 30;
 
+/** Hop rightwards over the boulder pen's one-tile stoppers until standing at about tile x. */
+function* hopTo(c, x) {
+  for (let i = 0; i < 6 && !(c.tx >= x - 0.4 && c.me.grounded === 1 && c.bottom >= 16 * TILE - 1); i++) {
+    yield* jump(c, 1, { steerUntil: x });
+    yield* until(c, () => c.me.grounded === 1, 0, 60, 'landing');
+  }
+  yield* go(c, x);
+}
+
 /** Jump from where you stand onto the head of whoever floats at column x. */
 function* boardStone(c, x) {
   yield* leap(c, x);
@@ -64,16 +73,15 @@ const earth = function* (c) {
   yield* waitFlag(c, 'airstone-earth');
   yield* go(c, 9);
   yield* boardStone(c, 10);
-  yield* jump(c, 1, { steerUntil: 14 });
+  yield* jump(c, 1, { steerUntil: 16 });
   c.flag('earth-over');
-  // 2. Over the boulder, and push it back onto the keel (the first tile of bank B).
-  yield* leap(c, 17.3);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 16 * TILE - 1, IN_RIGHT, 120, 'getting down past the boulder');
-  yield* go(c, 16.8);
-  yield* until(c, () => c.ent('stone').s.x <= 13 * TILE + 1 || c.tx < 14.3, IN_LEFT, 600, 'the boulder onto the keel');
+  // 2. Into the pen behind the boulder, and push it back onto the keel.
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 16 * TILE - 1, IN_RIGHT, 120, 'getting down beside the boulder');
+  yield* until(c, () => c.ent('stone').s.x <= 14 * TILE + 1 || c.tx < 15.3, IN_LEFT, 600, 'the boulder onto the keel');
   c.flag('keel');
-  yield* go(c, 14.6);
-  // 3. Third up the wall.
+  // 3. Third up the wall: out of the pen when Air calls.
+  yield* waitFlag(c, 'air-at-lip-earth');
+  yield* hopTo(c, 19);
   yield* climb(c, 34, 'earth-up');
   yield* waitFlag(c, 'air-up');
   yield* go(c, 28);
@@ -91,9 +99,10 @@ const air = function* (c) {
   c.flag('airstone-water');
   yield* hover(c, 10, () => c.has('w-over'), 3000, 'while Water crosses');
   yield* until(c, () => c.me.grounded === 1, IN_LEFT, 120, 'stepping back to bank A');
-  yield* go(c, 9.2);
+  yield* go(c, 8.6);
   yield* jump(c, 1, { steerUntil: 16.5 });
-  // Along bank B, over everybody, to the lip of the well.
+  // Along bank B, over the pen and everybody, to the lip of the well.
+  yield* hopTo(c, 17.8);
   yield* go(c, 22.9);
   // Each climber gets on Air's head here and Air carries them into the draught: nobody can get onto
   // a floating head from under the lip roof, and nobody else floats high enough to be the step.
@@ -123,8 +132,8 @@ const fire = function* (c) {
   yield* waitFlag(c, 'keel');
   yield* go(c, 9.1);
   yield* boardStone(c, 10);
-  yield* jump(c, 1, { steerUntil: 17.5 });
-  yield* go(c, 20.3);
+  yield* jump(c, 1, { steerUntil: 18 });
+  yield* hopTo(c, 20.3);
   c.flag('f-over');
   yield* climb(c, 38, 'fire-up');
   yield* waitFlag(c, 'water-home');
@@ -137,8 +146,8 @@ const water = function* (c) {
   yield* waitFlag(c, 'airstone-water');
   yield* go(c, 9.1);
   yield* boardStone(c, 10);
-  yield* jump(c, 1, { steerUntil: 17 });
-  yield* go(c, 18.6);
+  yield* jump(c, 1, { steerUntil: 18 });
+  yield* hopTo(c, 18.6);
   c.flag('w-over');
   yield* climb(c, 36, 'water-up');
   yield* waitFlag(c, 'earth-home');
@@ -159,54 +168,18 @@ function* fireOver(c, x) {
 /** Fire tries to hang in the gentle draught as Earth's stone: it holds up only Air. */
 const fireFloatsForEarth = function* (c) {
   yield* until(c, () => c.player('air').x > 13 * TILE, 0, 600, 'Air to clear the lip');
+  // Walk into the gentle draught and try to hang there (it holds up only Air).
   yield* go(c, 9.2);
   yield* hover(c, 10, () => floating(c.me, 10), 600, 'settling in the gentle draught');
   c.flag('firestone');
   yield* hover(c, 10, () => false, 5000, 'carrying Earth');
 };
 const earthBoardsFire = function* (c) {
-  yield* go(c, 8.6);
   yield* waitFlag(c, 'firestone');
+  yield* go(c, 9);
   yield* boardStone(c, 10);
   yield* jump(c, 1, { steerUntil: 14 });
   yield* go(c, 17);
-};
-
-/** Fire stands at the lip of moat 1 and Earth jumps the moat from his head. */
-const fireIsALadder = function* (c) {
-  yield* until(c, () => c.player('water').x > 13 * TILE, 0, 600, 'Water to clear the lip');
-  yield* go(c, 9.2);
-  c.flag('ladder');
-  yield* wait(c, 3000);
-};
-const earthJumpsFromAHead = function* (c) {
-  yield* go(c, 7.6);
-  yield* waitFlag(c, 'ladder');
-  yield* leap(c, 9);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom < 15.5 * TILE, 0, 120, 'standing on Fire');
-  yield* jump(c, 1, { steerUntil: 15 });
-  yield* go(c, 17);
-};
-
-/** Water is the step up the wall instead of Air: she carries Fire into the well. */
-const waterIsTheStep = function* (c) {
-  yield* waterOver(c, 22.9);
-  c.flag('water-at-lip');
-  yield* until(c, () => { const p = c.player('fire'); return p.grounded === 1 && Math.abs(p.y + 30 - c.me.y) < 3; }, 0, 900, 'Fire on Water\'s head');
-  yield* hover(c, 24, () => false, 1500, 'carrying Fire');
-};
-const fireRidesWater = function* (c) {
-  yield* fireOver(c, 20.3);
-  yield* waitFlag(c, 'water-at-lip');
-  yield* go(c, 21.6);
-  yield* boardStone(c, 22.9);
-  yield* until(c, () => c.me.x >= 24.05 * TILE && c.me.grounded === 1, IN_RIGHT, 600, 'riding Water into the well');
-  // Jump at the very top of Water's bob: learn its highest point, then wait for it.
-  let top = Infinity;
-  for (let t = 0; t < 120; t++) { top = Math.min(top, c.player('water').y); yield IN_RIGHT; }
-  yield* until(c, () => c.player('water').y <= top + 4 && c.me.grounded === 1, IN_RIGHT, 300, 'the top of the bob');
-  yield* upTheWall(c, 26.5);
-  yield* go(c, 30);
 };
 
 /** Air jumps for bank C from a partner's head at the lip. */
@@ -217,7 +190,7 @@ const waterLadderAtLip = function* (c) {
 };
 const airFromWatersHead = function* (c) {
   yield* until(c, () => c.player('fire').x > 13 * TILE && c.player('water').x > 13 * TILE, 0, 900, 'the others over moat 1');
-  yield* go(c, 9.2);
+  yield* go(c, 8.6);
   yield* jump(c, 1, { steerUntil: 16.5 });
   yield* waitFlag(c, 'ladder2');
   yield* go(c, 21.6);
@@ -234,7 +207,7 @@ const fireLadderShort = function* (c) {
 };
 const airFromFiresHead = function* (c) {
   yield* until(c, () => c.player('fire').x > 13 * TILE && c.player('water').x > 13 * TILE, 0, 900, 'the others over moat 1');
-  yield* go(c, 9.2);
+  yield* go(c, 8.6);
   yield* jump(c, 1, { steerUntil: 16.5 });
   yield* waitFlag(c, 'ladder3');
   yield* go(c, 18.6);
@@ -246,7 +219,7 @@ const airFromFiresHead = function* (c) {
 /** Air alone: a running jump at the wall. */
 const airJumpsTheWall = function* (c) {
   yield* until(c, () => c.player('fire').x > 13 * TILE && c.player('water').x > 13 * TILE, 0, 900, 'the others over moat 1');
-  yield* go(c, 9.2);
+  yield* go(c, 8.6);
   yield* jump(c, 1, { steerUntil: 16.5 });
   yield* go(c, 18);
   yield* run(c, 23.4);
@@ -262,7 +235,9 @@ const earthSkipsTheBoulder = function* (c) {
   yield* jump(c, 1, { steerUntil: 14 });
   c.flag('earth-over');
   c.flag('keel');
-  yield* go(c, 14.2);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on bank B');
+  yield* waitFlag(c, 'air-at-lip-earth');
+  yield* hopTo(c, 19);
   yield* climb(c, 34, 'earth-up');
 };
 
