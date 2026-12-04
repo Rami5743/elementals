@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 252 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 253 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (85)
@@ -509,7 +509,7 @@ Totals: 79 campaign levels, 252 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (85)
+## 3 players — this repo (86)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -848,6 +848,10 @@ Totals: 79 campaign levels, 252 in this repo, of which 11 now ship in the campai
   - idea: two bridges on one rope. The only two floors over the two pits are the two platforms of one pulley, so whichever bridge is down the other is up, and a bridge carries you only while the other side of the rope (whoever is standing at the bottom of the other pit) weighs at least as much as you. Outweigh it and you do not cross: you ride the bridge down, and that ride is the only thing that ever brings the other bridge up.
   - ideas: bridges-hang-from-one-rope, twist-backwards, twist-sacrifice
   - features: ent:boulder ent:box ent:elevator ent:pulley opt:elevator:loop opt:seesaw-range tile:lava
+- **Piggyback** `piggyback` (3p: fire+earth+air) core=`slow-one-crosses-as-a-passenger` challenge=motor par=7200
+  - idea: a rider moves at its carrier's pace, so the slowest player beats a clock only as a passenger, on a road that exists only while the clock runs.
+  - ideas: slow-legs-ride-at-the-carriers-pace, timed-window, machine-strands-operator
+  - features: ent:box ent:door ent:elevator ent:fan ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door
 
 ## 3 players — campaign (30)
 

@@ -1,0 +1,526 @@
+{
+  "id": "piggyback",
+  "name": "Piggyback",
+  "order": 284,
+  "description": "The road is there only while the clock runs, and Earth is too slow for it.",
+  "supports": [
+    [
+      "fire",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "The road over the pit is there only while the hidden crate is up AND Air is at the turbine.",
+    "Earth cannot walk the whole road before it goes. A rider moves as fast as whoever carries it.",
+    "Air cannot leave the turbine, so Air cannot cross. The heavy plate on the far side opens a hatch for Air.",
+    "Fall into the pit and the lift on the right takes you back to the start."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#.##.#################################.#",
+    "#....#################################.#",
+    "#....................................#.#",
+    "#....................................#.#",
+    "#.#######............................#.#",
+    "#....####............................#.#",
+    "#....####............................#.#",
+    "#....................................#.#",
+    "#....................................#.#",
+    "#########............................#.#",
+    "#####..................................#",
+    "#.###..................................#",
+    "#.###..................................#",
+    "#.###..................................#",
+    "#.###..................................#",
+    "#####..................................#",
+    "######################################.#",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      2,
+      7
+    ],
+    "fire": [
+      3,
+      7
+    ],
+    "earth": [
+      4,
+      7
+    ]
+  },
+  "entities": [
+    {
+      "id": "up9",
+      "type": "door",
+      "x": 9,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up11",
+      "type": "door",
+      "x": 11,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up13",
+      "type": "door",
+      "x": 13,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up15",
+      "type": "door",
+      "x": 15,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up17",
+      "type": "door",
+      "x": 17,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up19",
+      "type": "door",
+      "x": 19,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up21",
+      "type": "door",
+      "x": 21,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up23",
+      "type": "door",
+      "x": 23,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up25",
+      "type": "door",
+      "x": 25,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up27",
+      "type": "door",
+      "x": 27,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up29",
+      "type": "door",
+      "x": 29,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up31",
+      "type": "door",
+      "x": 31,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up33",
+      "type": "door",
+      "x": 33,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "up35",
+      "type": "door",
+      "x": 35,
+      "y": 8,
+      "w": 1,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo9",
+      "type": "door",
+      "x": 9,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo11",
+      "type": "door",
+      "x": 11,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo13",
+      "type": "door",
+      "x": 13,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo15",
+      "type": "door",
+      "x": 15,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo17",
+      "type": "door",
+      "x": 17,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo19",
+      "type": "door",
+      "x": 19,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo21",
+      "type": "door",
+      "x": 21,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo23",
+      "type": "door",
+      "x": 23,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo25",
+      "type": "door",
+      "x": 25,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo27",
+      "type": "door",
+      "x": 27,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo29",
+      "type": "door",
+      "x": 29,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo31",
+      "type": "door",
+      "x": 31,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo33",
+      "type": "door",
+      "x": 33,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "lo35",
+      "type": "door",
+      "x": 35,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "clock",
+      "type": "elevator",
+      "x": 1,
+      "y": 18,
+      "path": [
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          16
+        ]
+      ],
+      "mode": "loop",
+      "pause": 620,
+      "speed": 1
+    },
+    {
+      "id": "weight",
+      "type": "box",
+      "x": 1,
+      "y": 17
+    },
+    {
+      "id": "tick",
+      "type": "plate",
+      "x": 1,
+      "y": 15,
+      "targets": [
+        "up9",
+        "up11",
+        "up13",
+        "up15",
+        "up17",
+        "up19",
+        "up21",
+        "up23",
+        "up25",
+        "up27",
+        "up29",
+        "up31",
+        "up33",
+        "up35",
+        "lo9",
+        "lo11",
+        "lo13",
+        "lo15",
+        "lo17",
+        "lo19",
+        "lo21",
+        "lo23",
+        "lo25",
+        "lo27",
+        "lo29",
+        "lo31",
+        "lo33",
+        "lo35"
+      ]
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 3,
+      "y": 3,
+      "targets": [
+        "up9",
+        "up11",
+        "up13",
+        "up15",
+        "up17",
+        "up19",
+        "up21",
+        "up23",
+        "up25",
+        "up27",
+        "up29",
+        "up31",
+        "up33",
+        "up35",
+        "lo9",
+        "lo11",
+        "lo13",
+        "lo15",
+        "lo17",
+        "lo19",
+        "lo21",
+        "lo23",
+        "lo25",
+        "lo27",
+        "lo29",
+        "lo31",
+        "lo33",
+        "lo35"
+      ]
+    },
+    {
+      "id": "lid",
+      "type": "fan",
+      "x": 9,
+      "y": 9,
+      "w": 28,
+      "h": 4
+    },
+    {
+      "id": "updraft",
+      "type": "fan",
+      "x": 1,
+      "y": 3,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "ride",
+      "type": "elevator",
+      "x": 38,
+      "y": 20,
+      "path": [
+        [
+          38,
+          20
+        ],
+        [
+          38,
+          4
+        ]
+      ],
+      "mode": "loop",
+      "pause": 60,
+      "speed": 2
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 1,
+      "y": 8,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 3,
+      "y": 12,
+      "weight": "heavy",
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 2,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 3,
+      "y": 11
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 30,
+      "y": 3
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 7
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 20,
+      "y": 11
+    }
+  ]
+}

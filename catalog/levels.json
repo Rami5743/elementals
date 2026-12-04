@@ -7750,6 +7750,41 @@
   ]
  },
  {
+  "id": "piggyback",
+  "name": "Piggyback",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "motor",
+  "core": "slow-one-crosses-as-a-passenger",
+  "ideas": [
+   "slow-legs-ride-at-the-carriers-pace",
+   "timed-window",
+   "machine-strands-operator"
+  ],
+  "order": 284,
+  "line": "a rider moves at its carrier's pace, so the slowest player beats a clock only as a passenger, on a road that exists only while the clock runs.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:wide-door"
+  ]
+ },
+ {
   "id": "pillars",
   "name": "Pillars",
   "source": "mine",
