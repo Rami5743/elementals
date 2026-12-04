@@ -4415,6 +4415,63 @@ Entities:
   *  gem_9        gem        at (24,7)  air
 ```
 
+## Tug of War (`tug_of_war`) — 2p, core `send-the-crate-never-fetch-it`
+
+```
+Tug of War (tug_of_war) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  #....D.........##########.........D....#
+ 8  #....D.........##########.........D....#
+ 9  #....D........X##########X........D....#
+10  #*...D........X##########X.p......D...*#
+11  ###..D.......##############p......D..###
+12  ###..D.......##############p......D..###
+13  ###..D.......##############p......D..###
+14  ###E.D.....@E##############E@.....D.E###
+15  ########.#.##################.#.########
+16  ########pD....p..p.x..p..p....Dp########
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (11,14)  earth (28,14)
+Entities:
+  x  crate        box        at (19,16)
+  p  a            plate      at (14,16)  -> fireGemLift, earthGemLift, fireHomeLift
+  p  b            plate      at (17,16)  -> fireGemLift, westDoor  weight heavy
+  p  c            plate      at (22,16)  -> earthGemLift, eastDoor
+  p  d            plate      at (25,16)  -> fireHomeLift  weight heavy
+  p  leftStep     plate      at (8,16)  -> leftStop
+  p  rightStep    plate      at (31,16)  -> rightStop
+  D  leftStop     door       at (9,16)  <- leftStep
+  D  rightStop    door       at (30,16)  <- rightStep
+  D  westDoor     door       at (5,7)  1x8  <- b  invert
+  D  eastDoor     door       at (34,7)  1x8  <- c  invert
+  E  fireGemLift  elevator   at (3,14)  <- a, b (needs 2)  mode powered  path (3,14)-(3,11)
+  E  fireHomeLift elevator   at (12,14)  <- a, d (needs 2)  mode powered  path (12,14)-(12,11)
+  E  earthHomeLift elevator   at (27,14)  <- seat10, seat11, seat12, seat13  mode powered  path (27,14)-(27,11)
+  p  seat10       plate      at (27,10)  -> earthHomeLift
+  p  seat11       plate      at (27,11)  -> earthHomeLift
+  p  seat12       plate      at (27,12)  -> earthHomeLift
+  p  seat13       plate      at (27,13)  -> earthHomeLift
+  E  earthGemLift elevator   at (36,14)  <- a, c (needs 2)  mode powered  path (36,14)-(36,11)
+  *  gemFire      gem        at (1,10)  fire
+  *  gemEarth     gem        at (38,10)  earth
+  X  exitFire     exit       at (14,9)  fire
+  X  exitEarth    exit       at (25,9)  earth
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

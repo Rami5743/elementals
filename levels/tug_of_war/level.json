@@ -1,7 +1,7 @@
 {
   "id": "tug_of_war",
   "name": "Tug of War",
-  "order": 183,
+  "order": 1000,
   "description": "One crate in a pipe between you. You can only ever push it towards each other.",
   "supports": [
     [

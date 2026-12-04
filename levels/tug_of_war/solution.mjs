@@ -107,13 +107,55 @@ const earth = function* (c) {
   yield* until(c, () => false, 0, 6000, 'standing in the door');
 };
 
+// ---- shortcuts that must fail ----
+/** Fire stands on his parked home lift and jumps for the balcony, again and again. */
+const fireJumpsForTheBalcony = function* (c) {
+  yield* board(c, 12);
+  for (let i = 0; i < 20; i++) {
+    for (let t = 0; t < 14; t++) yield IN_JUMP | (c.bottom < 11 * TILE + 4 ? IN_RIGHT : 0);
+    yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'landing');
+    if (c.bottom <= 11 * TILE + 1) break;
+  }
+  yield* until(c, () => c.me.inDoor === 1, IN_RIGHT, 60, 'reaching the exit by jumping');
+};
+/** Earth holds the heavy mark d without ever sending the crate onto a. */
+const earthOnlyOnD = function* (c) {
+  yield* go(c, 29, { tol: 4 });
+  yield* until(c, () => c.bottom >= 17 * TILE - 1 && c.me.grounded === 1, 0, 120, 'falling into the pipe');
+  yield* go(c, 25);
+  yield* until(c, () => false, 0, 3000, 'holding d');
+};
+const fireWaitsOnHomeLift = function* (c) {
+  yield* board(c, 12);
+  yield* until(c, liftUp(c, 'fireHomeLift'), 0, 2400, 'the home lift to rise without the crate on a');
+  yield* go(c, 14);
+};
+/** Fire tries to get past the crate in the pipe by jumping at it from the hole. */
+const fireHopsTheCrate = function* (c) {
+  yield* go(c, 10, { tol: 4 });
+  yield* until(c, () => c.bottom >= 17 * TILE - 1 && c.me.grounded === 1, 0, 120, 'falling into the pipe');
+  yield* until(c, () => c.tx >= 17.6, IN_RIGHT, 600, 'reaching the crate');
+  for (let i = 0; i < 40; i++) {
+    for (let t = 0; t < 14; t++) yield IN_JUMP | IN_RIGHT;
+    yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'landing');
+  }
+  yield* until(c, () => c.tx > crateX(c) + 1, IN_RIGHT | IN_JUMP, 60, 'getting past the crate');
+};
+const earthIdle = function* (c) {
+  yield* until(c, () => false, 0, 3000, 'idling');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'earth'],
       scripts: { fire, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire jumps from his parked lift to the exit balcony', scripts: { fire: fireJumpsForTheBalcony, earth: earthIdle }, maxTicks: 2400 },
+        { name: 'Earth holds d but never sends the crate onto a', scripts: { fire: fireWaitsOnHomeLift, earth: earthOnlyOnD }, maxTicks: 2400 },
+        { name: 'Fire hops over the crate in the pipe', scripts: { fire: fireHopsTheCrate, earth: earthIdle }, maxTicks: 2400 },
+      ],
     },
   ],
   roles: {
