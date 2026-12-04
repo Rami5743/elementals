@@ -16,12 +16,28 @@ function* climbOut(c, dir) {
 }
 /** Hop onto a lift platform (one tile up) at tile x. */
 function* board(c, x) {
+  yield* walk(c, x + (c.tx > x ? 1 : -1));
+  let h = 0;
   for (let t = 0; t < 300; t++) {
     const d = x * TILE + TILE / 2 - c.cx;
     if (Math.abs(d) < 6 && c.me.grounded === 1 && c.bottom <= 14 * TILE + 1) return;
-    yield (d > 0 ? IN_RIGHT : IN_LEFT) | (c.me.grounded === 1 && c.bottom >= FLOOR - 1 && t % 20 < 12 ? IN_JUMP : 0);
+    if (c.me.grounded === 1 && c.bottom >= FLOOR - 1 && h <= -4) h = 12;
+    yield (d > 0 ? IN_RIGHT : IN_LEFT) | (h-- > 0 ? IN_JUMP : 0);
   }
   throw new Error(`${c.me.element} could not board the lift at ${x} (at ${c.tx.toFixed(1)})`);
+}
+const HOLES = [8, 10, 29, 31];
+/** Walk along a room floor to tile x, hopping the holes down into the pipe. */
+function* walk(c, x) {
+  for (let t = 0; t < 900; t++) {
+    const d = x * TILE + TILE / 2 - c.cx;
+    if (Math.abs(d) < 5 && c.me.grounded === 1) return;
+    const dir = d > 0 ? 1 : -1;
+    const ahead = Math.floor((c.cx + dir * 20) / TILE);
+    const hop = c.me.grounded === 1 && HOLES.includes(ahead) && ahead !== x;
+    yield (dir > 0 ? IN_RIGHT : IN_LEFT) | (hop || (c.me.grounded === 0 && c.me.vy < 0) ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element} could not walk to ${x} (at ${c.tx.toFixed(1)})`);
 }
 const liftUp = (c, id) => () => c.ent(id).s.d >= 3 * TILE - 1;
 
