@@ -14,9 +14,10 @@
   "parTicks": 7200,
   "hints": [
     "Fire, Water and Air hang at the top of a draught. Whoever hangs there is a step for the others.",
-    "Nobody climbs the wall alone. Only Air hangs high enough to be the step up it.",
-    "Stand on Air's head at the edge, and let Air walk you into the draught.",
-    "The stone never climbs. The strong draught brings Air up once the boulder is on its plate and all three plates up top are held."
+    "Only Air hangs in the gentle draught, and Air can carry Earth.",
+    "Nobody climbs the high wall alone. Stand on the step's head at the edge and let them walk you into the draught.",
+    "The step never climbs. The strong draught brings it up once the boulder is on its plate and all three plates up top are held.",
+    "The nearest plate up top switches off the draught in the well. Take it last."
   ],
   "tiles": [
     "########################################",
@@ -43,19 +44,19 @@
     "########################################"
   ],
   "spawns": {
-    "air": [
-      1,
-      15
-    ],
-    "earth": [
+    "water": [
       2,
       15
     ],
     "fire": [
-      8,
+      4,
       15
     ],
-    "water": [
+    "earth": [
+      7,
+      15
+    ],
+    "air": [
       9,
       15
     ]
@@ -93,7 +94,8 @@
       "y": 15,
       "w": 1,
       "h": 3,
-      "strength": 2
+      "strength": 2,
+      "invert": true
     },
     {
       "id": "updraft",
@@ -108,16 +110,17 @@
     {
       "id": "high1",
       "type": "plate",
-      "x": 32,
+      "x": 34,
       "y": 11,
       "targets": [
-        "updraft"
+        "updraft",
+        "well"
       ]
     },
     {
       "id": "high2",
       "type": "plate",
-      "x": 34,
+      "x": 36,
       "y": 11,
       "targets": [
         "updraft"
@@ -126,7 +129,7 @@
     {
       "id": "high3",
       "type": "plate",
-      "x": 36,
+      "x": 38,
       "y": 11,
       "targets": [
         "updraft"
@@ -147,8 +150,8 @@
     {
       "type": "gem",
       "element": "water",
-      "x": 25,
-      "y": 10
+      "x": 12,
+      "y": 11
     },
     {
       "type": "gem",
