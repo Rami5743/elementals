@@ -9,30 +9,31 @@
       "water"
     ]
   ],
-  "parTicks": 7200,
+  "parTicks": 5400,
   "hints": [
-    "On the rope Fire, Water and the crate each pull 1. The far pan carries 2 of its own.",
-    "Only the owner of a bath can step off a pan at the bottom of it.",
-    "Your doors are held from the other bath.",
-    "Water can climb out of her own bath. Nobody climbs out of the lava but by the rope."
+    "On a rope Fire, Water and the crate each pull 1. The far pan carries 2 of its own.",
+    "Only Water can float the crate out of the moat.",
+    "Each of your doors is held from the other one's bath.",
+    "Down in the lava, Water must ride on the pan itself, not on the crate or on Fire: whatever she stands on can leave the pan with her, and then she is stranded (restart).",
+    "Water can climb out of her own bath. Nothing climbs out of the lava but by the rope, and the rope only moves once."
   ],
   "tiles": [
     "########################################",
     "##################################.....#",
     "##################################.....#",
-    "##################################.#.###",
     "##################################.#=###",
-    "######.............................#.###",
+    "##################################.#.###",
     "######.............................#=###",
-    "######..........##.................#.###",
-    "######........................###.##=###",
-    "######..##################WWWW###.##.###",
-    "##.............#########............=###",
+    "######.............................#.###",
+    "######..........##.................#=###",
+    "######........................###.##.###",
+    "######..##################WWWW###.##=###",
     "##.............#########.............###",
     "##.............#########............=###",
     "##.............#########.............###",
     "##.............##########WWWWWWWW.######",
-    "##LLLL..LLLLL###########################",
+    "##.............#########################",
+    "##LLLLLLLLLLL###########################",
     "########################################",
     "########################################",
     "########################################",
@@ -59,10 +60,10 @@
       "w": 2,
       "to": [
         33,
-        14,
+        13,
         1
       ],
-      "range": 6,
+      "range": 5,
       "weights": [
         0,
         2
@@ -93,7 +94,7 @@
       "id": "waterplate",
       "type": "plate",
       "x": 30,
-      "y": 13,
+      "y": 12,
       "targets": [
         "firegate"
       ]
@@ -133,8 +134,8 @@
     {
       "type": "gem",
       "element": "water",
-      "x": 7,
-      "y": 14
+      "x": 25,
+      "y": 12
     }
   ]
 }

@@ -4628,6 +4628,51 @@ Entities:
   "  sign_17      sign       at (7,2)  "One lever, four lifts: when one is up, its partner is down."
 ```
 
+## Two Baths (`two_baths`) — 2p, core `water-rides-into-the-lava-as-ballast-and-unloading-the-key-lifts-her-out`
+
+```
+Two Baths (two_baths) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##################################...DX#
+ 2  ##################################...DX#
+ 3  ##################################.#=###
+ 4  ##################################.#.###
+ 5  ######.............................#=###
+ 6  ######.............................#.###
+ 7  ######..........##.................#=###
+ 8  ######.....@........@....I.x..###.##.###
+ 9  ######uu##################WWWW###.##=###
+10  ##..........D..#########.............###
+11  ##..........D..#########............=###
+12  ##..........D..#########.*....p......###
+13  ##..........DX.##########WWWWWWWWu######
+14  ##...p....*.DX.#########################
+15  ##LLLLLLLLLLL###########################
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (20,8)  water (11,8)
+Entities:
+  u  rope         pulley     at (6,9)  2x1  range 5  second platform at (33,13)  platforms weigh 0 and 2
+  x  crate        box        at (27,8)
+  I  pen          ice        at (25,8)
+  p  lavaplate    plate      at (5,14)  -> watergate
+  p  waterplate   plate      at (30,12)  -> firegate
+  D  firegate     door       at (12,10)  1x5  <- waterplate
+  X  exit_6       exit       at (13,13)  fire
+  D  watergate    door       at (37,1)  1x2  <- lavaplate
+  X  exit_8       exit       at (38,1)  water
+  *  gem_9        gem        at (10,14)  fire
+  *  gem_10       gem        at (25,12)  water
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
