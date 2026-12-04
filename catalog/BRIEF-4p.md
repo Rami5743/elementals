@@ -79,6 +79,7 @@ together. `twist-undo`×39, `quorum`×34, `twist-order`×19, `machine-strands-op
 - `crate-only-goes-toward-the-partner` — A crate sealed in a pipe one tile high can be pushed but never pulled or passed, and the two players come into the pipe from opposite ends of rooms that never meet, so each of them can only ever send the crate towards the other: never fetch it back. Wherever it stands it also splits the pipe's marks between them, since a body reaches only the marks on its own side of the crate. A mark on your own side is held for you by the crate only after your partner has sent it there, and a mark on your partner's side only after you have sent it yourself, so every placement is a turn handed over, and undoing one is always the other player's move.
 - `wick-is-the-passenger` — A torch hung high over a gap can only be touched by Fire's body, and Fire can only be up there as Air's passenger, so the torch is lit by Air flying a line for somebody else's head: the wick rides a body-height above the flier. Air's glide is a fixed shallow slope (about half a tile down per tile across, measured), so the only lines that pass high enough start from a high place on the far side, and the pair has to climb to that height first and then fly back the way they came to light it: the torch is out of reach on the way out and lies on the way home. Whatever lifted them to the launch (a gale) also tears the passenger off the flier's head, so the lighting run can only start once the ladder has died down; and since nothing but the gale climbs back, a miss costs a whole new trip, never the level.
 - `bridges-hang-from-one-rope` — The two platforms of one pulley are the only two bridges, over two pits either side of an island, so whichever bridge is down the other is up, and a bridge carries a walker only while the far end of the rope weighs at least as much as everything on it: a bridge is held up by whoever is standing at the bottom of the other pit. The heavier side always sinks, so a walker who outweighs the other pit rides the bridge down instead of crossing it, and that ride is the only thing that brings the other bridge (and whoever is on it) up. So the party crosses by taking turns at the bottom: Fire sinks the far bridge to raise the near one, Water rides the near one down on purpose to bring Fire back, Fire loads a crate onto the far one to fetch Water, Water goes down into the far pit so that the near bridge will bear Earth, and Earth's stone, pushed onto the near bridge from the island side, lifts both of them out and holds the far bridge for the last crossings while sinking the near one behind the party for good. A one-tile roof over each bridge and a fast rope stop anyone outrunning a bridge as it sinks.
+- `curtain-sorts-by-the-wind` — A rock curtain hangs into a sludge span from its roof down to the level of the near bank, under a 1.54 thermal that fills the span. The same draught does opposite things to the two light players: it blows Air straight up the moment it leaves the lip, so Air is pinned against the roof on the wrong side of the curtain until the wind dies, while Fire (whom 1.54 cannot lift) floats nearly level, slides down the curtain's face and drifts under it to the next bank, a step lower. With the wind off it is the other way round: Air glides under the curtain and lands, Fire drops into the sludge. So a span's wind is a passport, on for one player and off for the other, and a pair stacked on Air's head is too tall for the slot either way. Wire each span's wind to a timed button on a bank the floater cannot reach (ahead of him, above him, behind him) and the glider has to make every call, which is the whole route.
 
 ## Pairings not yet seen at this count
 
@@ -90,12 +91,12 @@ target.
 - pound-chain + tower-presses-a-column
 - head-stack + stilt-stands-as-long-as-it-is-tall
 - crate-worn-as-a-hat + turbine-out-of-reach
+- curtain-sorts-by-the-wind + lock-per-element
 - airlock-with-no-room + low-roof-no-jump
 - lift-lands-on-its-caller + low-roof-no-jump
 - bridge-there-only-under-a-load + turbine-out-of-reach
 - boulder-carry + drawbridge-eaten-back-to-the-mark
 - low-roof-no-jump + stand-in-carried-back-to-the-doorman
-- boulder-carry + tower-presses-a-column
 
 ## This repo's 4-player levels
 

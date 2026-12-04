@@ -4395,6 +4395,39 @@
   }
  },
  {
+  "id": "curtain_call",
+  "name": "Curtain Call",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "motor",
+  "core": "wind-on-fire-goes-under-wind-off-air-goes-under",
+  "ideas": [
+   "curtain-sorts-by-the-wind",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 185,
+  "line": "a span whose wind is a passport that is on for one player and off for the other. A rock curtain hangs into each sludge span from its roof to the level of the near bank, under a 1.54 thermal. Wind on, Fire floats under the curtain and Air is blown up behind it; wind off, Air glides under and Fire falls. Fire + Air, motor on.",
+  "tokens": [
+   "ent:button",
+   "ent:fan",
+   "ent:torch",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-air",
+   "opt:required:2",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "deadman_dock",
   "name": "Deadman Dock",
   "source": "mine",

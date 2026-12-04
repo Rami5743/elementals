@@ -147,7 +147,7 @@
       "x": 34,
       "y": 15,
       "mode": "timed",
-      "duration": 300,
+      "duration": 480,
       "targets": [
         "windA1",
         "windA2",
