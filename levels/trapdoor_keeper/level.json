@@ -1,0 +1,239 @@
+{
+  "id": "trapdoor_keeper",
+  "name": "Trapdoor Keeper",
+  "order": 379,
+  "description": "Earth's posts stand on trapdoors: the only way down is through the post you are holding.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "Earth can never come back up, and neither can the stone, and a stone pushed hard into the far corner of the attic stays there. Think before every pound: a wrong one means a restart.",
+    "A pound breaks the whole trapdoor, and whatever stands on the other half falls with Earth.",
+    "Whoever holds the plate in the hall wing can only get out through the hall gate, long after the last trapdoor is gone.",
+    "The stone has to ride the first trapdoor down, and must not ride the second."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#...........................############",
+    "#...........=====...........############",
+    "#...........................############",
+    "#########################..#############",
+    "#########################..#############",
+    "#..........................#############",
+    "#..........................#############",
+    "#..........................#############",
+    "#########################..#############",
+    "#########################..#############",
+    "#..............................#########",
+    "#..............................#########",
+    "#..............................#########",
+    "#..............................#########",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      12,
+      2
+    ],
+    "water": [
+      14,
+      2
+    ],
+    "fire": [
+      16,
+      2
+    ],
+    "earth": [
+      18,
+      4
+    ]
+  },
+  "entities": [
+    {
+      "id": "trap_attic",
+      "type": "cracked",
+      "x": 25,
+      "y": 5,
+      "w": 2
+    },
+    {
+      "id": "trap_hall",
+      "type": "cracked",
+      "x": 25,
+      "y": 10,
+      "w": 2
+    },
+    {
+      "id": "post_attic",
+      "type": "plate",
+      "x": 25,
+      "y": 4,
+      "weight": "heavy",
+      "targets": [
+        "gate_attic"
+      ]
+    },
+    {
+      "id": "post_hall",
+      "type": "plate",
+      "x": 25,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "gate_hall"
+      ]
+    },
+    {
+      "id": "post_cellar",
+      "type": "plate",
+      "x": 26,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "gate_home"
+      ]
+    },
+    {
+      "id": "berth",
+      "type": "plate",
+      "x": 22,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "gate_attic",
+        "gate_hall"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 5,
+      "y": 4
+    },
+    {
+      "id": "gate_attic",
+      "type": "door",
+      "x": 10,
+      "y": 2,
+      "h": 3
+    },
+    {
+      "id": "gate_hall",
+      "type": "door",
+      "x": 10,
+      "y": 7,
+      "h": 3
+    },
+    {
+      "id": "gate_home",
+      "type": "door",
+      "x": 10,
+      "y": 12,
+      "h": 4,
+      "required": 4,
+      "latch": true
+    },
+    {
+      "id": "vane",
+      "type": "turbine",
+      "x": 2,
+      "y": 4,
+      "targets": [
+        "gate_home",
+        "gate_attic"
+      ]
+    },
+    {
+      "id": "wing_plate",
+      "type": "plate",
+      "x": 6,
+      "y": 9,
+      "targets": [
+        "gate_home"
+      ]
+    },
+    {
+      "id": "cellar_plate",
+      "type": "plate",
+      "x": 19,
+      "y": 15,
+      "targets": [
+        "gate_home"
+      ]
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 8,
+      "y": 4
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 4,
+      "y": 9
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 23,
+      "y": 9
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 21,
+      "y": 15
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 6,
+      "y": 14
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 2,
+      "y": 14
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 8,
+      "y": 14
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 4,
+      "y": 14
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 2,
+      "text": "Earth only ever goes down."
+    }
+  ]
+}
