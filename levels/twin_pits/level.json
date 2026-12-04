@@ -10,12 +10,14 @@
       "earth"
     ]
   ],
-  "parTicks": 7200,
+  "parTicks": 5400,
   "hints": [
     "The two bridges hang on one rope. The heavier side sinks; equal sides stay put.",
     "A bridge holds you only while the other side of the rope weighs at least as much as you.",
     "Going down on a bridge on purpose is how you bring the other one up.",
-    "Stuck at the bottom of a pit? The hole in its wall leads back to the start."
+    "Once the stone is on a bridge it never comes back up: everyone must be past that bridge first.",
+    "Stuck at the bottom of a pit? The hole in its wall leads back to the start.",
+    "The stone and the crate never come back up out of an escape hole: if one goes down, restart."
   ],
   "tiles": [
     "########################################",
