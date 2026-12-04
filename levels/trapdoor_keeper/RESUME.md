@@ -1,12 +1,10 @@
 # Trapdoor Keeper — resume notes
 
-**Design (two sentences).** Earth's posts (heavy plates) lie on two-tile cracked trapdoors stacked
-in one shaft, so the only way the keeper goes down is to pound through the post it is holding, and
-the pound takes the whole panel's load (the stone, a partner) down with it; the stone has to be
-pushed off the trapdoor first if the gate above must stay held while Earth goes below. A lift
-powered by Air's turbine is the only way back up, so a wrong pound costs a ride, not the level.
+**Design.** Earth's heavy posts stand on two-tile cracked trapdoors stacked in one chute, so the keeper
+only goes down by pounding through the post it holds, and the panel's other half (the stone) falls too.
+The stone must ride the first trapdoor but be berthed in the hall before the second, because only the
+berth holds the hall gate the wing-plate holder needs after the four-key home gate latches.
 
-- Passes: nothing yet (design milestone). Probe confirmed: a pound breaks the whole 2-wide panel
-  and a boulder on the other half drops with Earth onto the plate below.
-- Fails: n/a.
-- Next: build level.json with a generator in the scratchpad, then the solution.
+- Passes: `kit.mjs check` no problems, solve 21.1 s (generator: scratchpad/trapdoor_keeper/gen.mjs).
+- Fails: solve under the 30 s bar; no shortcuts scripted yet; NOTES/meta/ideas not written.
+- Next: add a phase so the solve passes 30-40 s, script shortcuts, notes, novelty key.
