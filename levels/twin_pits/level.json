@@ -1,0 +1,151 @@
+{
+  "id": "twin_pits",
+  "name": "Twin Pits",
+  "order": 283,
+  "description": "One rope, two bridges: whichever one is down, the other is up.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "The two bridges hang on one rope. The heavier side sinks; equal sides stay put.",
+    "A bridge holds you only while the other side of the rope weighs at least as much as you.",
+    "Going down on a bridge on purpose is how you bring the other one up.",
+    "Once the stone is on a bridge it never comes back up: everyone must be past that bridge first.",
+    "Stuck at the bottom of a pit? The hole in its wall leads back to the start.",
+    "The stone and the crate never come back up out of an escape hole: if one goes down, restart."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "##.#####################################",
+    "##...................###################",
+    "##..LLLLLLLLLLLLLLLL.###################",
+    "#...################.###################",
+    "#.#.....######........######...........#",
+    "#.#.....######........######...........#",
+    "#.##....######.........................#",
+    "#.##................##......############",
+    "#.######......########......############",
+    "#.######......########......############",
+    "#.######......########......############",
+    "#.######......########......############",
+    "#.######......########.......###########",
+    "#.#####.......########.......###########",
+    "#.#####.......##############.###########",
+    "#...###.####################.###########",
+    "#............................###########",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      4,
+      10
+    ],
+    "water": [
+      5,
+      10
+    ],
+    "fire": [
+      6,
+      10
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 22,
+      "y": 10,
+      "w": 6,
+      "to": [
+        8,
+        17
+      ],
+      "range": 6,
+      "speed": 2.5,
+      "weights": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 1,
+      "y": 19,
+      "path": [
+        [
+          1,
+          19
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "mode": "loop",
+      "pause": 90
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 16,
+      "y": 10
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 37,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 30,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 32,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 34,
+      "y": 8
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 13,
+      "y": 4
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 23,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 18,
+      "y": 10
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 7,
+      "text": "Two bridges, one rope."
+    }
+  ]
+}

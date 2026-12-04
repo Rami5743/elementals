@@ -10602,6 +10602,37 @@
   ]
  },
  {
+  "id": "twin_pits",
+  "name": "Twin Pits",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-bridge-is-held-by-the-other-pit",
+  "ideas": [
+   "bridges-hang-from-one-rope",
+   "twist-backwards",
+   "twist-sacrifice"
+  ],
+  "order": 283,
+  "line": "two bridges on one rope. The only two floors over the two pits are the two platforms of one pulley, so whichever bridge is down the other is up, and a bridge carries you only while the other side of the rope (whoever is standing at the bottom of the other pit) weighs at least as much as you. Outweigh it and you do not cross: you ride the bridge down, and that ride is the only thing that ever brings the other bridge up.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:elevator",
+   "ent:pulley",
+   "opt:elevator:loop",
+   "opt:seesaw-range",
+   "tile:lava"
+  ]
+ },
+ {
   "id": "two_deposits",
   "name": "Two Deposits",
   "source": "mine",

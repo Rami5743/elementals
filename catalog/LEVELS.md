@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 250 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 251 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (84)
@@ -505,7 +505,7 @@ Totals: 79 campaign levels, 250 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (84)
+## 3 players — this repo (85)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -840,6 +840,10 @@ Totals: 79 campaign levels, 250 in this repo, of which 11 now ship in the campai
   - idea: a rope lift that only Earth can drive and that only the stone can drive for Earth. The rider pan carries half a body of its own, so Earth on the counterweight pan lifts either light player, but Fire and Water together (1 + 1) never lift Earth (2 + ½). The only thing heavier than Earth is the stone, and only Earth can push it, so it is staged on a shelf above the counterweight pan behind a gate, and the gate opens when Earth steps onto the rider pan himself (a heavy plate on the pan) and both light players stand on the two plates in the loft. The heaviest player lets his own counterweight go by getting aboard.
   - ideas: heaviest-rider-lets-his-own-stone-go, freeze-bridge, twist-order, trigger-from-above
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:pulley opt:heavy-plate opt:pool-timed opt:required:3 opt:rolling-boulder opt:seesaw-range tile:one-way tile:slope tile:water
+- **Twin Pits** `twin_pits` (3p: fire+water+earth) core=`each-bridge-is-held-by-the-other-pit` challenge=mind par=5400
+  - idea: two bridges on one rope. The only two floors over the two pits are the two platforms of one pulley, so whichever bridge is down the other is up, and a bridge carries you only while the other side of the rope (whoever is standing at the bottom of the other pit) weighs at least as much as you. Outweigh it and you do not cross: you ride the bridge down, and that ride is the only thing that ever brings the other bridge up.
+  - ideas: bridges-hang-from-one-rope, twist-backwards, twist-sacrifice
+  - features: ent:boulder ent:box ent:elevator ent:pulley opt:elevator:loop opt:seesaw-range tile:lava
 
 ## 3 players — campaign (30)
 
