@@ -1,0 +1,141 @@
+{
+  "id": "two_baths",
+  "name": "Two Baths",
+  "order": 187,
+  "description": "One rope, two baths, and more ballast on the far pan than either of you.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "On a rope Fire, Water and the crate each pull 1. The far pan carries 2 of its own.",
+    "Only Water can float the crate out of the moat.",
+    "Each of your doors is held from the other one's bath.",
+    "Down in the lava, Water must ride on the pan itself, not on the crate or on Fire: whatever she stands on can leave the pan with her, and then she is stranded (restart).",
+    "Water can climb out of her own bath. Nothing climbs out of the lava but by the rope, and the rope only moves once."
+  ],
+  "tiles": [
+    "########################################",
+    "##################################.....#",
+    "##################################.....#",
+    "##################################.#=###",
+    "##################################.#.###",
+    "######.............................#=###",
+    "######.............................#.###",
+    "######..........##.................#=###",
+    "######........................###.##.###",
+    "######..##################WWWW###.##=###",
+    "##.............#########.............###",
+    "##.............#########............=###",
+    "##.............#########.............###",
+    "##.............##########WWWWWWWW.######",
+    "##.............#########################",
+    "##LLLLLLLLLLL###########################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      20,
+      8
+    ],
+    "water": [
+      11,
+      8
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 6,
+      "y": 9,
+      "w": 2,
+      "to": [
+        33,
+        13,
+        1
+      ],
+      "range": 5,
+      "weights": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 27,
+      "y": 8
+    },
+    {
+      "id": "pen",
+      "type": "ice",
+      "x": 25,
+      "y": 8
+    },
+    {
+      "id": "lavaplate",
+      "type": "plate",
+      "x": 5,
+      "y": 14,
+      "targets": [
+        "watergate"
+      ]
+    },
+    {
+      "id": "waterplate",
+      "type": "plate",
+      "x": 30,
+      "y": 12,
+      "targets": [
+        "firegate"
+      ]
+    },
+    {
+      "id": "firegate",
+      "type": "door",
+      "x": 12,
+      "y": 10,
+      "h": 5
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 13,
+      "y": 13
+    },
+    {
+      "id": "watergate",
+      "type": "door",
+      "x": 37,
+      "y": 1,
+      "h": 2
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 38,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 10,
+      "y": 14
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 25,
+      "y": 12
+    }
+  ]
+}

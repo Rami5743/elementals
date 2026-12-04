@@ -10877,6 +10877,39 @@
   ]
  },
  {
+  "id": "two_baths",
+  "name": "Two Baths",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "water-rides-into-the-lava-as-ballast-and-unloading-the-key-lifts-her-out",
+  "ideas": [
+   "ballast-rides-into-the-wrong-bath",
+   "float-moves-only-for-its-wader",
+   "twist-sacrifice"
+  ],
+  "order": 187,
+  "line": "the ballast rides into the wrong bath. The far pan of the rope carries 2 of its own, and on a rope Fire, Water and the crate pull 1 each, so the near pan goes down only under all three at once, and its bottom stop hangs over the lava. Water has to ride down into Fire's bath as dead weight, unable to step off, and the one thing that brings her back up is pushing the crate off the pan into the lava, onto the plate that holds her own door. The ride down is the delivery, and the delivery is the ride up.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:ice",
+   "ent:plate",
+   "ent:pulley",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "two_deposits",
   "name": "Two Deposits",
   "source": "mine",
