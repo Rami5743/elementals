@@ -7813,6 +7813,42 @@
   ]
  },
  {
+  "id": "points",
+  "name": "Points",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "one-pad-two-pools-in-opposite-phase",
+  "ideas": [
+   "pad-is-a-points-switch",
+   "object-as-permanent-switch",
+   "twist-order"
+  ],
+  "order": 184,
+  "line": "one freezepad wired to a normal pool and an inverted pool, so the pad is a set of railway points: whichever way Water stands, exactly one of the two pools is ice.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:fan:lifts-air",
+   "opt:invert:pool",
+   "opt:latch",
+   "opt:pool-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "pontoon",
   "name": "Pontoon",
   "source": "mine",

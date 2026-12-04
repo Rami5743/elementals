@@ -1,12 +1,10 @@
 // Points: one freezepad, a normal pool east and an inverted pool west.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, waitFlag } from '../../kit.mjs';
 
 const frozen = (c, id) => c.ent(id).s.on === 1;
 
-// Air: west across the ice, up the breeze, crate onto the loft plate, down, home across the ice
-// before Water takes the pad; then east across the other pool once Water is on it.
 /** @type {import('../../kit.mjs').Script} */
-const air = function* (c) {
+const toLoftAndBack = function* (c, comeHome = true) {
   yield* go(c, 3, { noHop: true }); // across the west pool (ice while Water is off the pad)
   yield* go(c, 2); // into the breeze
   yield* until(c, () => c.bottom <= 7 * TILE, 0, 600, 'the breeze to lift Air into the loft');
@@ -14,68 +12,79 @@ const air = function* (c) {
   yield* until(c, () => c.ent('crate').s.x >= 11 * TILE - 0.5, IN_RIGHT, 900, 'the crate onto the loft plate');
   yield* until(c, () => c.tx <= 1.6, IN_LEFT, 600, 'Air back to the drop');
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, IN_LEFT, 600, 'Air down the drop');
-  yield* go(c, 16); // home across the west pool, still ice
+  if (comeHome) yield* go(c, 18); // home across the west pool, still ice
   c.flag('airHome');
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const air = function* (c) {
+  yield* toLoftAndBack(c);
   yield* until(c, () => frozen(c, 'east_pool'), 0, 3000, 'Water to take the pad');
-  yield* go(c, 34); // across the east pool and the gem
-  yield* go(c, 37);
-  c.flag('airAcross');
+  yield* go(c, 34); // across the east pool, over the plate (the shelf door latches) to the gem
+  yield* go(c, 14); // straight back while the pad is still held
+  yield* jump(c, 0); // up through the ledge
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Air on the ledge');
+  yield* until(c, () => c.ent('shelf_door').s.open >= 120, 0, 600, 'the shelf door');
+  yield* leap(c, 11); // onto the shelf and into Air's door
+  yield* go(c, 11);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const waterToPad = function* (c) {
+  yield* go(c, 14);
+  yield* jump(c, 0); // up through the ledge
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Water on the ledge');
+  yield* leap(c, 17); // onto the platform
+  yield* go(c, 23); // through the door, the gem, the pad
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* waitFlag(c, 'airHome');
   yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
-  yield* go(c, 14);
-  yield* jump(c, 0); // up through the ledge
-  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Water on the ledge');
-  yield* leap(c, 17); // onto the platform
-  yield* go(c, 23); // through the door, the gem, the pad
-  yield* waitFlag(c, 'airAcross');
-  yield* go(c, 17);
-  yield* go(c, 14);
-  yield* go(c, 12);
+  yield* waterToPad(c);
+  yield* until(c, () => c.player('air').x < 24 * TILE && c.player('air').x > 12 * TILE && c.ent('shelf_door').s.on === 1, 0, 3000, 'Air back from the east');
+  yield* go(c, 24); // into her door beside the pad
 };
 
 // --- shortcuts that must fail ---
-// Air stands on the loft plate itself instead of the crate: Water gets to the pad, but whichever
-// way she stands Air is cut off from the east pool.
-/** @type {import('../../kit.mjs').Script} */
-const airHoldsPlate = function* (c) {
-  yield* go(c, 3, { noHop: true });
-  yield* go(c, 2);
-  yield* until(c, () => c.bottom <= 7 * TILE, 0, 600, 'the breeze');
-  yield* until(c, () => c.tx >= 3.4 && c.me.grounded === 1, IN_RIGHT, 200, 'loft floor');
-  yield* until(c, () => c.ent('crate').s.x >= 10 * TILE, IN_RIGHT, 900, 'crate nearly there');
-  yield* until(c, () => c.tx >= 9.5, IN_RIGHT, 300, 'Air onto the plate');
-  c.flag('airHome');
-  yield* until(c, () => frozen(c, 'east_pool'), 0, 3000, 'pad');
-  yield* wait(c, 100);
-  yield* until(c, () => c.tx <= 1.6, IN_LEFT, 600, 'drop');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, IN_LEFT, 600, 'down');
-  yield* go(c, 34);
-  yield* go(c, 37);
-  c.flag('airAcross');
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterGoesHome = function* (c) {
-  yield* water(c);
-};
-
-// Water stands on Air's head to reach the loft, or Air never goes west at all: Water rushes to
-// the pad first — the door is shut.
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightToPad = function* (c) {
-  yield* go(c, 14);
-  yield* jump(c, 0);
-  yield* until(c, () => c.me.grounded === 1, 0, 120, 'ledge');
-  yield* leap(c, 17);
-  yield* go(c, 23);
-};
+// Water goes straight for the pad: the door to it is shut until the loft plate is held.
 /** @type {import('../../kit.mjs').Script} */
 const airWaitsEast = function* (c) {
-  yield* until(c, () => frozen(c, 'east_pool'), 0, 3000, 'pad');
-  yield* go(c, 37);
+  yield* until(c, () => frozen(c, 'east_pool'), 0, 3000, 'the east pool to freeze');
+  yield* go(c, 34);
+};
+// Water lets go of the pad as soon as Air is across east: the east pool thaws behind Air.
+/** @type {import('../../kit.mjs').Script} */
+const airGoesEastThenHome = function* (c) {
+  yield* toLoftAndBack(c);
+  yield* until(c, () => frozen(c, 'east_pool'), 0, 3000, 'the east pool to freeze');
+  yield* go(c, 34);
+  c.flag('airEast');
+  yield* until(c, () => !frozen(c, 'east_pool'), 0, 3000, 'the east pool to thaw');
+  yield* go(c, 14);
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterLetsGoEarly = function* (c) {
+  yield* waitFlag(c, 'airHome');
+  yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
+  yield* waterToPad(c);
+  yield* waitFlag(c, 'airEast');
+  yield* go(c, 24);
+};
+// Water takes the pad while Air is still west of the west pool after setting the crate.
+/** @type {import('../../kit.mjs').Script} */
+const airStaysWest = function* (c) {
+  yield* toLoftAndBack(c, false);
+  yield* until(c, () => frozen(c, 'east_pool'), 0, 3000, 'the east pool to freeze');
+  yield* until(c, () => !frozen(c, 'west_pool'), 0, 3000, 'the west pool to thaw');
+  yield* go(c, 34); // the west pool is water now
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterRushes = function* (c) {
+  yield* waitFlag(c, 'airHome');
+  yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
+  yield* waterToPad(c);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -85,15 +94,16 @@ export const solutions = {
       elements: ['water', 'air'],
       scripts: { water, air },
       shortcuts: [
-        { name: 'Air holds the loft plate itself', scripts: { water: waterGoesHome, air: airHoldsPlate }, maxTicks: 4000 },
-        { name: 'Water goes to the pad without the loft plate', scripts: { water: waterStraightToPad, air: airWaitsEast }, maxTicks: 3000 },
+        { name: 'Water goes to the pad before the loft plate is held', scripts: { water: waterToPad, air: airWaitsEast }, maxTicks: 3000 },
+        { name: 'Water lets go of the pad while Air is still east', scripts: { water: waterLetsGoEarly, air: airGoesEastThenHome }, maxTicks: 5000 },
+        { name: 'Water takes the pad before Air is home from the loft', scripts: { water: waterRushes, air: airStaysWest }, maxTicks: 4000 },
       ],
     },
   ],
   roles: {
     'water,air': {
-      water: 'Throws the points: on the freezepad the east pool is ice and the west one water; off it, the other way round.',
-      air: 'Crosses the west pool, rides the breeze to the loft, sets the crate on the plate that holds the pad door, and comes home before Water throws the points.',
+      water: 'Throws the points: on the freezepad the east pool is ice and the west one water; off it, the other way round. Takes the pad only once Air is home, and holds it until Air is back from the east.',
+      air: 'Crosses the west pool, rides the breeze to the loft, sets the crate on the plate that holds the pad door, comes home before Water throws the points, then crosses east for the plate that opens its own door and comes back.',
     },
   },
 };

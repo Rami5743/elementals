@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 249 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 250 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (84)
+## 2 players — this repo (85)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -363,6 +363,10 @@ Totals: 79 campaign levels, 249 in this repo, of which 11 now ship in the campai
   - idea: a crate sealed in a one-tile pipe between two rooms that never meet can be pushed but never pulled or passed, so each player can only ever *send* it towards the other, never fetch it back; every placement is a turn handed to your partner, and undoing it is always their move.
   - ideas: crate-only-goes-toward-the-partner, invert-door, twist-undo, machine-strands-operator
   - features: ent:box ent:door ent:elevator ent:plate opt:elevator:powered opt:heavy-plate opt:invert:door opt:required:1 opt:required:2
+- **Points** `points` (2p: water+air) core=`one-pad-two-pools-in-opposite-phase` challenge=mind par=6000
+  - idea: one freezepad wired to a normal pool and an inverted pool, so the pad is a set of railway points: whichever way Water stands, exactly one of the two pools is ice.
+  - ideas: pad-is-a-points-switch, object-as-permanent-switch, twist-order
+  - features: ent:box ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-air opt:invert:pool opt:latch opt:pool-timed tile:one-way tile:water
 
 ## 2 players — campaign (34)
 
