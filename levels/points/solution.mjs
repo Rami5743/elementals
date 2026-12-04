@@ -16,12 +16,31 @@ const toLoftAndBack = function* (c, comeHome = true) {
   c.flag('airHome');
 };
 
+// West again: across the west pool, up the breeze and off it through the west door onto the
+// shelf plate (the shelf door in the hall latches), then down and home across the west pool.
+/** @type {import('../../kit.mjs').Script} */
+const westShelf = function* (c) {
+  yield* go(c, 4, { noHop: true });
+  yield* go(c, 2);
+  yield* until(c, () => c.bottom <= 12.5 * TILE, 0, 600, 'the breeze to lift Air past the shelf');
+  yield* until(c, () => c.tx >= 4.3 && c.me.grounded === 1, IN_RIGHT, 300, 'Air onto the west shelf');
+  yield* go(c, 5); // the west plate
+  yield* until(c, () => c.ent('shelf_door').s.on === 1, 0, 60, 'the shelf door to latch');
+  yield* until(c, () => c.tx <= 1.6, IN_LEFT, 600, 'Air back over the drop');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, IN_LEFT, 600, 'Air down to the floor');
+  yield* go(c, 18);
+};
+
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* toLoftAndBack(c);
   yield* until(c, () => frozen(c, 'east_pool'), 0, 3000, 'Water to take the pad');
-  yield* go(c, 34); // across the east pool, over the plate (the shelf door latches) to the gem
-  yield* go(c, 14); // straight back while the pad is still held
+  yield* go(c, 34); // across the east pool, over the plate (the west door latches) to the gem
+  yield* go(c, 18); // straight back while the pad is still held
+  c.flag('airBackFromEast');
+  yield* until(c, () => frozen(c, 'west_pool'), 0, 3000, 'Water to step off the pad');
+  yield* westShelf(c);
+  yield* go(c, 14);
   yield* jump(c, 0); // up through the ledge
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'Air on the ledge');
   yield* until(c, () => c.ent('shelf_door').s.open >= 120, 0, 600, 'the shelf door');
@@ -43,8 +62,8 @@ const water = function* (c) {
   yield* waitFlag(c, 'airHome');
   yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
   yield* waterToPad(c);
-  yield* until(c, () => c.player('air').x < 24 * TILE && c.player('air').x > 12 * TILE && c.ent('shelf_door').s.on === 1, 0, 3000, 'Air back from the east');
-  yield* go(c, 24); // into her door beside the pad
+  yield* waitFlag(c, 'airBackFromEast');
+  yield* go(c, 24); // off the pad into her door: the west pool is ice again
 };
 
 // --- shortcuts that must fail ---
