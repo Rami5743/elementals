@@ -9,8 +9,8 @@ import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, interact, jump, until, w
 import { pushUntilStuck } from '../_lib.mjs';
 
 /** Climb onto a hanging lift from the raised floor beside it and stand centred on it. */
-function* board(c, lift, x, feet) {
-  yield* go(c, x + 1.6);
+function* board(c, lift, x, feet, side = 1) {
+  yield* go(c, x + 1.6 * side);
   yield* until(c, () => c.ent(lift).s.d === 0, 0, 1500, `${lift} to be down`);
   let h = 0, rest = 2;
   for (let t = 0; ; t++) {
@@ -126,13 +126,97 @@ const water = function* (c) {
   yield* go(c, 37);
 };
 
+// ---- cheats that must not work ------------------------------------------------------------------
+// 1. Earth stands on the scale himself. He can get upstairs without the stone (he stands on lift A
+//    to let Water in, then rides B and D on her throws), and while he stands on the scale every lock
+//    is open; but Water's way up is the lever she has to stay at, and the moment Earth steps off to
+//    go home the scale lets go of the gate on his ledge and the door on her landing.
+const earthIsTheWeight = function* (c) {
+  yield* go(c, 7.5);
+  yield* jump(c, 1, { steerUntil: 11 });            // over the stone in the tall lower hall
+  yield* go(c, 16);                                  // stand on lift A: the hatch opens
+  c.flag('hatch_held');
+  yield* waitFlag(c, 'water_in');
+  yield* go(c, 12.5);
+  yield* jump(c, -1, { steerUntil: 7.5 });          // back over the stone
+  c.flag('earth_off_A');
+  yield* until(c, () => c.ent('liftB').s.d === 0, 0, 900, 'B to come down');
+  yield* go(c, 7.5);
+  yield* jump(c, -1, { steerUntil: 5.5 });
+  yield* board(c, 'liftB', 2, 17 * TILE);
+  c.flag('earth_on_B');
+  yield* rideTo(c, 11 * TILE);
+  c.flag('earth_mid');
+  yield* until(c, () => c.ent('liftD').s.d === 0, 0, 900, 'D to come down');
+  yield* board(c, 'liftD', 5, 10 * TILE, -1);
+  c.flag('earth_on_D');
+  yield* rideTo(c, 5 * TILE);
+  yield* go(c, 30);                                  // on the scale: hatch, gate and landing door open
+  c.flag('earth_on_scale');
+  yield* until(c, () => c.player('water').inDoor === 1, 0, 1800, 'Water to get home while Earth holds the scale');
+};
+const waterThrowsForEarth = function* (c) {
+  yield* waitFlag(c, 'hatch_held');
+  yield* go(c, 3.5);
+  yield* until(c, () => c.bottom === 20 * TILE && c.me.grounded, 0, 120, 'Water to land in the gallery');
+  yield* go(c, 1.5);
+  c.flag('water_in');
+  yield* waitFlag(c, 'earth_off_A');
+  yield* interact(c);                                // on: B down
+  yield* waitFlag(c, 'earth_on_B');
+  yield* interact(c);                                // off: Earth up B
+  yield* waitFlag(c, 'earth_mid');
+  yield* interact(c);                                // on: D down
+  yield* waitFlag(c, 'earth_on_D');
+  yield* interact(c);                                // off: Earth up D
+  yield* waitFlag(c, 'earth_on_scale');
+  yield* climbOut(c);                                // the hatch is open while Earth holds the scale
+  yield* go(c, 8);
+  yield* jump(c, 1, { steerUntil: 11 });            // over the stone, which never left the hall
+  yield* go(c, 16);                                  // lift A is down, but nobody is at the lever
+  yield* until(c, () => c.bottom <= 12 * TILE, 0, 1800, 'lift A to carry Water up with nobody at the lever');
+};
+
+// 2. Put the stone on one of Earth's lifts instead. They hang a tile above a raised floor, so the
+//    stone stops against the step and never gets aboard.
+const stoneOntoB = function* (c) {
+  yield* go(c, 7.5);
+  yield* jump(c, 1, { steerUntil: 11 });            // round behind the stone
+  yield* until(c, () => c.ent('stone').s.x <= 3 * TILE, IN_LEFT, 900, 'the stone to reach lift B');
+};
+const waterWaits = function* (c) { yield* wait(c, 1000); };
+
+// 3. Ride up on top of the loaded stone. The bottom tunnel is one tile high, so nobody can jump
+//    there: Earth stays behind the stone, and the lift leaves without him.
+const earthRidesTheStone = function* (c) {
+  yield* go(c, 7.3);
+  yield* pushUntilStuck(c, 'stone', IN_RIGHT);
+  c.flag('stone_loaded');
+  for (let t = 0; t < 400; t++) yield IN_RIGHT | (t % 20 < 12 ? IN_JUMP : 0);
+  yield* until(c, () => c.bottom < 15 * TILE, IN_RIGHT, 600, 'Earth to ride up with the stone');
+};
+const waterThrowsOnce = function* (c) {
+  yield* until(c, () => c.ent('hatch').s.open >= 32, 0, 2000, 'the hatch to open');
+  yield* go(c, 3.5);
+  yield* until(c, () => c.bottom === 20 * TILE && c.me.grounded, 0, 120, 'Water to land in the gallery');
+  yield* go(c, 1.5);
+  yield* waitFlag(c, 'stone_loaded');
+  yield* wait(c, 300);
+  yield* interact(c);
+  yield* wait(c, 900);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['earth', 'water'],
       scripts: { earth, water },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth stands on the scale instead of the stone', scripts: { earth: earthIsTheWeight, water: waterThrowsForEarth } },
+        { name: "the stone is pushed onto Earth's hanging lift", scripts: { earth: stoneOntoB, water: waterWaits }, maxTicks: 1500 },
+        { name: 'Earth rides up on top of the loaded stone', scripts: { earth: earthRidesTheStone, water: waterThrowsOnce }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {
