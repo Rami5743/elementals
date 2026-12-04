@@ -5,7 +5,7 @@
 // each of the stone's lifts keeps the stone upstairs when its lift goes back down to fetch Earth's
 // stroke. Water works the lever from a gallery that only lets her in while something heavy stands on
 // lift A at the bottom, and lets her out only when the stone is on the scale at the top.
-import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, interact, jump, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, interact, jump, until, wait, waitFlag } from '../../kit.mjs';
 import { pushUntilStuck } from '../_lib.mjs';
 
 /** Climb onto a hanging lift from the raised floor beside it and stand centred on it. */
@@ -20,6 +20,16 @@ function* board(c, lift, x, feet) {
     if (aboard && Math.abs(d) < 2 && Math.abs(c.me.vx) < 0.5) return;
     if (c.me.grounded && !aboard && h <= 0) { if (rest > 0) rest--; else { h = 14; rest = 2; } }
     yield (h-- > 0 ? IN_JUMP : 0) | (Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT);
+  }
+}
+
+/** Out of the gallery: jump straight up through the hatch, and only step right once clear of it. */
+function* climbOut(c) {
+  yield* go(c, 3.5);
+  for (let t = 0; ; t++) {
+    if (t > 200) throw new Error(`${c.me.element} never climbed out of the gallery`);
+    if (c.me.grounded && c.bottom === 18 * TILE && t > 2) return;
+    yield (t < 30 ? IN_JUMP : 0) | (c.bottom < 18 * TILE - 1 || c.bottom === 18 * TILE ? IN_RIGHT : 0);
   }
 }
 
@@ -59,14 +69,35 @@ const earth = function* (c) {
   yield* go(c, 12);                                  // Earth's gem
   yield* go(c, 25);
   yield* until(c, () => c.ent('scale').s.on === 1, IN_RIGHT, 1500, 'the stone onto the scale');
-  yield* until(c, () => c.ent('home').s.open >= 96, 0, 600, 'the home door');
-  yield* go(c, 37);
+  // 6. Second half: Earth goes back down the stone's own wells (a grate is a floor until you press
+  //    Down, and the last throw left A and C down), takes over the lever, and sends Water up them.
+  yield* go(c, 26);
+  yield* until(c, () => c.bottom === 12 * TILE && c.me.grounded === 1, IN_DOWN, 300, 'the drop through C\'s grate');
+  yield* go(c, 16);
+  yield* until(c, () => c.bottom === 19 * TILE && c.me.grounded === 1, IN_DOWN, 400, 'the drop down A\'s shaft');
+  c.flag('earth_down');
+  yield* go(c, 8);                                   // over Water, who waits in the lower hall
+  yield* jump(c, -1, { steerUntil: 5.5 });
+  yield* go(c, 3.5);                                 // into the gallery through the open hatch
+  yield* until(c, () => c.bottom === 20 * TILE && c.me.grounded === 1, 0, 120, 'Earth to land in the gallery');
+  yield* go(c, 1.5);
+  c.flag('earth_at_lever');
+  yield* waitFlag(c, 'water_on_A');
+  yield* interact(c);                                // on: Water up A
+  yield* waitFlag(c, 'water_up1');
+  yield* interact(c);                                // off: A down without her, C down for her
+  yield* waitFlag(c, 'water_on_C');
+  yield* interact(c);                                // on: Water up C
+  yield* climbOut(c);
+  yield* go(c, 10);
+  yield* jump(c, 1, { delay: 12, steerUntil: 12 });   // up onto the ledge, through the open gate
+  yield* go(c, 12);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* until(c, () => c.ent('hatch').s.open >= 32, 0, 2000, 'the hatch to open');
-  yield* go(c, 4);
+  yield* go(c, 3.5);
   yield* until(c, () => c.bottom === 20 * TILE && c.me.grounded, 0, 120, 'Water to land in the gallery');
   yield* go(c, 2);                                   // her gem
   yield* go(c, 1.5);
@@ -79,9 +110,20 @@ const water = function* (c) {
   yield* waitFlag(c, 'earth_on_D');
   yield* interact(c);                                // off: Earth up D, C down
   yield* until(c, () => c.ent('scale').s.on === 1 && c.ent('hatch').s.open >= 32, 0, 3000, 'the stone to free the hatch');
-  yield* go(c, 4);
-  yield* jump(c, 1, { delay: 14, steerUntil: 5.5 });
-  yield* go(c, 11);
+  yield* climbOut(c);
+  yield* go(c, 10);                                  // wait up on Earth's ledge, out of the road
+  yield* jump(c, 1, { delay: 12, steerUntil: 12 });
+  yield* until(c, () => c.player('earth').x < 8 * TILE && c.has('earth_down'), 0, 3000, 'Earth to pass');
+  yield* go(c, 9.5);
+  yield* go(c, 16);                                  // onto lift A, through the open guard
+  c.flag('water_on_A');
+  yield* until(c, () => c.bottom === 12 * TILE && c.me.grounded === 1, 0, 600, 'the ride up A');
+  c.flag('water_up1');
+  yield* until(c, () => c.ent('liftC').s.d === 0 && c.ent('guard1').s.open >= 32, 0, 900, 'C to come down');
+  yield* go(c, 26);
+  c.flag('water_on_C');
+  yield* until(c, () => c.bottom === 5 * TILE && c.me.grounded === 1, 0, 900, 'the ride up C');
+  yield* go(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
