@@ -167,10 +167,10 @@
     {
       "type": "button",
       "id": "callB",
-      "x": 4,
-      "y": 6,
+      "x": 5,
+      "y": 2,
       "mode": "timed",
-      "duration": 220,
+      "duration": 300,
       "targets": [
         "windB1",
         "windB2",
@@ -180,10 +180,10 @@
     {
       "type": "button",
       "id": "callC",
-      "x": 14,
-      "y": 9,
+      "x": 4,
+      "y": 6,
       "mode": "timed",
-      "duration": 220,
+      "duration": 300,
       "targets": [
         "windC1",
         "windC2",
