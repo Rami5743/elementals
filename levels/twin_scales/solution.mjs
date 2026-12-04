@@ -18,10 +18,8 @@ const air = function* (c) {
   yield* go(c, 7.6, { noHop: true });
   yield* jump(c, -1, { hold: 4, steerUntil: 6.45 });     // a hop onto the small pan (it may stand a pixel proud)
   yield* until(c, () => onSmallPan(c), 0, 120, 'Air to settle on the small pan');
-  yield* until(c, () => ropeUp(c), 0, 3000, 'Fire to lift Air');
-  yield* until(c, () => ropeDown(c), 0, 3000, 'Fire to let Air down again');
-  yield* until(c, () => ropeUp(c), 0, 3000, 'the crate to lift Air');
-  yield* waitFlag(c, 'earth-out');                          // keep the rope's key until Earth is through the gate
+  // Fire lifts her, lets her down, and the crate lifts her again: she just stays aboard
+  yield* waitFlag(c, 'earth-out');                        // keep the rope's key until Earth is through the gate
   yield* go(c, 4, { noHop: true });                       // through the alcove door, into her own
 };
 
@@ -46,7 +44,8 @@ const fire = function* (c) {
   yield* go(c, 38);
   yield* interact(c);                                     // the lever: the trapdoor opens
   c.flag('lever');
-  yield* go(c, 36);
+  yield* until(c, () => c.ent('gem_water').s.gone === 1, 0, 1200, 'Water to fetch her gem');
+  yield* go(c, 19);                                       // all the way back, home
 };
 
 /** Earth: the plank's counterweight. */
@@ -61,14 +60,14 @@ const earth = function* (c) {
   yield* go(c, 17);
   yield* until(c, () => c.bottom >= 18 * TILE - 1, 0, 300, 'Earth to drop through the gate');
   c.flag('earth-out');
-  yield* go(c, 20);                                       // home, in the cellar
+  yield* go(c, 18);                                       // home, in the cellar
 };
 
 /** Water: from the nook to the plank, and up over Earth's head. */
 const water = function* (c) {
   yield* go(c, 8);
   yield* leap(c, 11.5);                                   // over the big pan (it sinks under anybody)
-  yield* go(c, 13);                                       // the gem
+  yield* go(c, 13);
   yield* go(c, 16);
   yield* leap(c, 17);                                     // onto the landing
   yield* leap(c, 18.2);                                   // up into the plank room
@@ -79,7 +78,8 @@ const water = function* (c) {
   yield* waitFlag(c, 'lever');
   yield* go(c, 22.5);                                     // through the trapdoor
   yield* until(c, () => c.bottom >= 18 * TILE - 1, IN_RIGHT, 300, 'Water to drop');
-  yield* go(c, 26);
+  yield* go(c, 36);                                       // the gem, at the far end
+  yield* go(c, 24);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
