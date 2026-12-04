@@ -18,6 +18,18 @@ function* hover(c, x, pred, max = 3000, what = 'hovering') {
 /** Settled near the top of the column: not falling, not grounded. */
 const floating = (p, x) => p.grounded === 0 && Math.abs(p.x / TILE - x) < 0.6 && p.y < 15.2 * TILE - 30;
 
+/** Jump and steer into the draught at column x, then float there until settled. */
+function* flyInto(c, x, max = 600) {
+  const goal = x * TILE + TILE / 2;
+  for (let t = 0; t < max; t++) {
+    if (t > 30 && floating(c.me, x)) return;
+    const d = goal - c.cx;
+    const steer = d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0;
+    yield steer | (t < 24 ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element} could not fly into column ${x} (at ${c.tx.toFixed(2)})`);
+}
+
 /** Jump from where you stand onto the head of whoever floats at column x, and stay there. */
 function* boardStone(c, x) {
   yield* leap(c, x);
@@ -46,8 +58,13 @@ const earth = function* (c) {
   // 3. The keel plate: draught 2 needs Earth here and somebody on the far plate.
   yield* go(c, 20);
   c.flag('keel');
-  yield* waitFlag(c, 'all-over');
-  yield* go(c, 15);
+  // 4. Home is back where he started: Air floats in the west draught, which only the far plate runs.
+  yield* waitFlag(c, 'airstone3');
+  yield* go(c, 13.4);
+  yield* boardStone(c, 12);
+  yield* jump(c, -1, { steerUntil: 8.6 });
+  c.flag('earth-home-side');
+  yield* go(c, 8);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -67,18 +84,26 @@ const air = function* (c) {
   // Over moat 2, through the gem, onto the far plate.
   yield* waitFlag(c, 'keel');
   yield* go(c, 21);
-  yield* runJump(c, 21, 23.4, 31);
-  yield* go(c, 31);
+  yield* runJump(c, 21, 23.4, 30);
+  yield* go(c, 30);
   c.flag('air-on-plate');
   // Fire takes over the plate, Air goes back to be Water's stone.
   yield* waitFlag(c, 'fire-on-plate');
-  yield* jump(c, -1, { steerUntil: 24.5 });
-  yield* hover(c, 24, () => floating(c.me, 24), 600, 'settling in draught 2');
+  yield* go(c, 28.4);
+  yield* flyInto(c, 24);
   c.flag('airstone2');
   yield* hover(c, 24, () => c.has('water-over'), 3000, 'while Water crosses');
   yield* until(c, () => c.me.grounded === 1, IN_LEFT, 120, 'stepping back to bank B');
-  yield* go(c, 22.5);
-  yield* runJump(c, 21.5, 23, 29);
+  // Back over Earth to the first moat: the far plate (Fire) runs the west draught.
+  yield* go(c, 21.5);
+  yield* jump(c, -1, { steerUntil: 14 });
+  yield* go(c, 13.3);
+  yield* hover(c, 12, () => floating(c.me, 12), 600, 'settling in the west draught');
+  c.flag('airstone3');
+  yield* hover(c, 12, () => c.has('earth-home-side'), 3000, 'while Earth goes home');
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 120, 'stepping out onto bank B');
+  yield* go(c, 21.2);
+  yield* runJump(c, 21.2, 23.1, 29);
   c.flag('all-over');
   yield* go(c, 33);
 };
@@ -93,7 +118,7 @@ const fire = function* (c) {
   yield* go(c, 22.6);
   yield* boardStone(c, 24);
   yield* offStone(c, 29);
-  yield* go(c, 30);
+  yield* go(c, 31);
   c.flag('fire-on-plate');
   yield* waitFlag(c, 'all-over');
   yield* go(c, 35);

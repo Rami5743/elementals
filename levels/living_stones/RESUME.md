@@ -6,10 +6,7 @@ sink under him); draught 2 needs Earth on the keel plate AND someone on the far 
 so the far-plate holder and the stones have to swap: Air holds, Water floats, Fire rides; Fire takes
 the plate, Air floats, Water rides.
 
-Passes: level.json validates; scripts run through Earth's boulder, Earth riding Air over moat 1,
-Fire riding Water over moat 2, Fire taking the far plate from Air (to tick ~1000).
-Fails: `air died at tick 1039 (x=26.00, y=17.13)` — Air's jump back from the far plate into draught 2
-(jump(c, -1, steerUntil 24.5)) drops short into the moat.
-Next: make Air glide/steer into column 24 properly (hover helper while airborne), then Water rides
-Air, then shortcuts (Air glides Earth over moat 1; Earth on Water's head; one plate only), NOTES.md,
-meta.json, ideas.mjs key `hoverer-is-the-stepping-stone`, novelty, build, catalog.
+Passes: `node kit.mjs check living_stones` — No problems, 27.8 s, 4/4 gems. Phase 2 added: Earth's
+exit is back on bank A and the west draught of moat 1 (x=12) runs only from the far plate on bank C.
+Fails: nothing, but 27.8 s is under the 30 s bar.
+Next: lengthen with a real phase; shortcuts; NOTES.md, meta.json, ideas key, novelty, build, catalog.

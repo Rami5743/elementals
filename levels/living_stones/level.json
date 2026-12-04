@@ -86,6 +86,15 @@
       "strength": 2
     },
     {
+      "id": "draught1b",
+      "type": "fan",
+      "x": 12,
+      "y": 15,
+      "w": 1,
+      "h": 3,
+      "strength": 2
+    },
+    {
       "id": "draught2",
       "type": "fan",
       "x": 24,
@@ -112,7 +121,8 @@
       "y": 15,
       "w": 2,
       "targets": [
-        "draught2"
+        "draught2",
+        "draught1b"
       ]
     },
     {
@@ -142,7 +152,7 @@
     {
       "type": "exit",
       "element": "earth",
-      "x": 15,
+      "x": 8,
       "y": 14
     },
     {
