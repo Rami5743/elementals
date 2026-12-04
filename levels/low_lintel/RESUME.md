@@ -1,11 +1,11 @@
 # RESUME — Low Lintel (3p, Water+Earth+Air, motor off, order 286)
 
 Design: a door held open by a body comes down onto it and stays at that body's height, and it only
-ever comes down, so a single-file train through a held doorway is cut by the first 28 px thing in it
-(Air, or a crate) and everyone 30 px tall behind it is shut out; the stone (30 px) and the crate (28 px)
-both have to travel, so the order of every train through a held door is the puzzle.
-Idea key to coin: `door-sinks-to-the-shortest` (probed: Earth/Water leading -> follower passes; Air leading -> nobody follows).
+ever comes down, so the crate (28 px) under the lintel lets only Air (28 px) follow it. The crate holds
+the lintel's plate, Water must keep the lake frozen from beyond the lintel, so Earth is the doorstop and
+Air brings the crate last; the stone and crate then hold the two plates of the exit gate.
+Idea key to coin: `door-sinks-to-the-shortest`.
 
-Passes: nothing yet (design only).
-Fails: n/a.
-Next: generator + level.json, then solution.mjs.
+Passes: level.json valid; scripts reach the exit gate.
+Fails: water died at tick 1226 jumping the sludge sill under the gate (runJump).
+Next: fix the sill jump, then shortcuts, NOTES.md, meta.json, ideas.mjs, novelty, build, catalog.

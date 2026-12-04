@@ -1,55 +1,76 @@
-// Solution scripts: one generator per player, yielding that player's input bits once a tick.
-// They read the live game through `c` (see docs/SOLUTIONS.md). `node kit.mjs check <level>`
-// runs them and records the replays.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
+// Low Lintel: a door that comes down onto somebody stays at their height, and only ever comes down.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, runJump, until, wait, waitFlag } from '../../kit.mjs';
 
-/** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
-  yield* go(c, 20); // under the gem
-  yield* jump(c, 0); // straight up through it
-  // lean on the ice until it melts (Fire melts it by touching it)
-  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 600, 'the ice to melt');
-  yield* go(c, 37); // through the lava (safe for Fire), over Water and into the door
+const px = (x) => x * TILE;
+const lintelOpen = (c) => c.ent('lintel').s.open;
+const crate = (c) => c.ent('crate').s;
+const stone = (c) => c.ent('stone').s;
+
+/** Air: lays the crate on the plate, then brings it last through the sunken door. */
+const air = function* (c) {
+  // 1. push the crate onto the plate: the lintel opens while it lies there
+  yield* until(c, () => crate(c).x >= px(5) + 1, IN_RIGHT, 400, 'the crate onto the plate');
+  c.flag('crate-on-plate');
+  // 2. wait for Earth to stand under the lintel (Water is already on the freeze pad)
+  yield* waitFlag(c, 'doorstop');
+  // 3. push the crate off the plate, over the ice, and on under the lintel behind Earth
+  yield* until(c, () => c.tx >= 26.2, IN_RIGHT, 1500, 'the crate through the lintel');
+  c.flag('air-through');
+  // 4. wait for the others to go home, then follow
+  yield* until(c, () => c.player('water').inDoor === 1, 0, 2000, 'Water home');
+  yield* jump(c, 1, { steerUntil: 30 });
+  yield* jump(c, 0); // the gem up in the loft
+  yield* runJump(c, 31, 32.2, 34.6);
+  yield* go(c, 35);
 };
 
-/** @type {import('../../kit.mjs').Script} */
+/** Earth: takes the stone over the ice to the heavy plate, then holds the lintel up with its head. */
+const earth = function* (c) {
+  yield* until(c, () => c.ent('pad').s.on === 1 && lintelOpen(c) >= 96, 0, 1500, 'Water on the pad');
+  yield* until(c, () => stone(c).x >= px(28) + 1, IN_RIGHT, 2000, 'the stone onto the heavy plate');
+  // back under the lintel, while the crate still holds it open
+  yield* go(c, 22);
+  c.flag('doorstop');
+  // the crate arrives; step out ahead of it so the door comes down onto the crate
+  yield* until(c, () => crate(c).x + 30 >= c.me.x - 3, 0, 2000, 'the crate to reach the lintel');
+  yield* go(c, 26.4);
+  yield* jump(c, 1, { steerUntil: 31 });
+  yield* go(c, 31);
+  yield* until(c, () => c.ent('gate').s.open >= 90, 0, 2000, 'the gate');
+  yield* runJump(c, 31, 32.2, 34.6);
+  yield* go(c, 37);
+};
+
+/** Water: wades the lake, climbs to the freeze pad beyond the lintel and keeps the lake frozen. */
 const water = function* (c) {
-  yield* runJump(c, 23, 25, 29); // a running jump over the lava
-  // walk into the flames: Water puts them out
-  yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 600, 'the flames to go out');
+  yield* until(c, () => lintelOpen(c) >= 96, 0, 600, 'the lintel to open');
+  yield* go(c, 26.5);
+  yield* jump(c, -1, { steerUntil: 24.5 });
+  yield* go(c, 24.5);
+  // hold the pad until Air is over the lake
+  yield* until(c, () => c.has('air-through'), 0, 3000, 'Air over the lake');
+  yield* until(c, () => c.ent('gate').s.open >= 90, 0, 2000, 'the gate');
+  yield* jump(c, 1, { steerUntil: 30 });
   yield* go(c, 30);
-  // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-  yield* until(c, () => c.player('fire').inDoor === 1, 0, 1500, 'Fire to get home');
-  yield* runJump(c, 31, 28, 24); // back over the lava
-  yield* go(c, 2);
-};
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+  yield* until(c, () => c.player('earth').x > px(34), 0, 600, 'Earth to go first');
+  yield* runJump(c, 30, 32.2, 34.6);
+  yield* go(c, 36);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      scripts: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['water', 'earth', 'air'],
+      scripts: { water, earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'water,earth,air': {
+      water: 'Keeps the lake frozen from the far side of the lintel while the stone, the crate and Air cross it.',
+      earth: 'Takes the stone to the heavy plate, then stands under the lintel so the crate can leave the plate.',
+      air: 'Lays the crate on the plate, and at the end is the only one who can follow it under the door it lowers.',
     },
   },
 };
