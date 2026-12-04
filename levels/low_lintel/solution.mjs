@@ -66,7 +66,7 @@ const earth = function* (c) {
 
 /** Water: wades the lake while both doors are up, and keeps it frozen from the pit at the far end. */
 const water = function* (c) {
-  yield* until(c, () => opened(c, 'lintel') >= 96 && opened(c, 'inner') >= 96, 0, 600, 'the doors to open');
+  yield* until(c, () => opened(c, 'lintel') >= 96 && opened(c, 'inner') >= 96, 0, 3000, 'the doors to open');
   yield* go(c, 27.4);
   yield* jump(c, 1, { steerUntil: 31.5 }); // over the stone, down into the pit
   yield* go(c, 31.5);
@@ -75,13 +75,86 @@ const water = function* (c) {
   yield* home(c, 37);
 };
 
+// ---- shortcuts that must fail -------------------------------------------------------------------
+
+/** The stone is left on its plate: nobody is under the inner door when the crate leaves the plate. */
+const earthLeavesTheStone = function* (c) {
+  yield* go(c, 5.5);
+  yield* waitFlag(c, 'air-behind-crate');
+  yield* go(c, 7.5);
+  yield* until(c, () => crate(c).x >= px(5) + 2 && opened(c, 'lintel') >= 96, 0, 600, 'the crate on the plate');
+  yield* go(c, 18);
+  c.flag('doorstop');
+  yield* until(c, () => crate(c).x + 28 >= c.me.x - 3, 0, 2000, 'the crate to reach the lintel');
+  yield* go(c, 33); // the inner door has dropped to the floor
+};
+
+/** Air waits under the lintel instead of Earth, and Earth brings the crate. */
+const airIsTheDoorstop = function* (c) {
+  // the intended opening: over the ice, round Earth and the crate, crate onto the plate
+  yield* until(c, () => c.ent('pad').s.on === 1 && opened(c, 'lintel') >= 96, 0, 1500, 'the lake to freeze');
+  yield* go(c, 6.7);
+  yield* jump(c, -1, { steerUntil: 4.5 });
+  yield* go(c, 4.5);
+  yield* jump(c, -1, { steerUntil: 1.5 });
+  yield* go(c, 1.5);
+  c.flag('air-behind-crate');
+  yield* until(c, () => c.player('earth').x > px(6.2), 0, 600, 'Earth to step off the plate');
+  yield* until(c, () => crate(c).x >= px(5) + 2, IN_RIGHT, 400, 'the crate onto the plate');
+  // then, instead of Earth, Air stands under the lintel
+  yield* until(c, () => c.has('stone-wedged'), 0, 3000, 'the stone in the inner doorway');
+  yield* jump(c, 1, { steerUntil: 7.5 });
+  yield* go(c, 18);
+  c.flag('air-at-lintel');
+  yield* until(c, () => crate(c).x + 28 >= c.me.x - 3, 0, 3000, 'the crate');
+  yield* go(c, 22.6);
+  yield* waitFlag(c, 'never');
+};
+const earthBringsTheCrate = function* (c) {
+  yield* go(c, 5.5);
+  yield* waitFlag(c, 'air-behind-crate');
+  yield* go(c, 7.5);
+  yield* until(c, () => crate(c).x >= px(5) + 2 && opened(c, 'lintel') >= 96, 0, 600, 'the crate on the plate');
+  yield* go(c, 27.4); // stone into the inner doorway, as intended
+  yield* jump(c, 1, { steerUntil: 30.4 });
+  yield* go(c, 30.4);
+  yield* until(c, () => stone(c).x <= px(24) + 1, IN_LEFT, 2000, 'the stone back into the inner doorway');
+  yield* jump(c, -1, { steerUntil: 22.5 });
+  yield* go(c, 16.5);
+  c.flag('stone-wedged');
+  yield* until(c, () => c.has('air-at-lintel'), 0, 1500, 'Air under the lintel');
+  yield* go(c, 7.5);
+  yield* jump(c, -1, { steerUntil: 3.5 }); // over the crate to its far side
+  yield* go(c, 3.5);
+  // off the plate, over the ice and under the lintel, which Air lets down onto the crate
+  yield* until(c, () => c.tx >= 19.5, IN_RIGHT, 3000, 'Earth through the lintel behind the crate');
+  yield* go(c, 33);
+};
+
+/** Water stands under the lintel instead of on the pad: the lake thaws and nobody else can cross it. */
+const waterIsTheDoorstop = function* (c) {
+  yield* until(c, () => opened(c, 'lintel') >= 96, 0, 600, 'the doors to open');
+  yield* go(c, 18);
+  c.flag('doorstop');
+  yield* waitFlag(c, 'never');
+};
+const earthWithoutIce = function* (c) {
+  yield* go(c, 5.5);
+  yield* until(c, () => c.has('doorstop'), 0, 1500, 'Water under the lintel');
+  yield* go(c, 27.4); // over the thawed lake
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['water', 'earth', 'air'],
       scripts: { water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'the stone stays on its plate, so nothing holds the inner door', scripts: { water, earth: earthLeavesTheStone, air }, maxTicks: 4000 },
+        { name: 'Air holds the lintel and Earth brings the crate under it', scripts: { water, earth: earthBringsTheCrate, air: airIsTheDoorstop }, maxTicks: 5000 },
+        { name: 'Water holds the lintel instead of freezing the lake', scripts: { water: waterIsTheDoorstop, earth: earthWithoutIce, air }, maxTicks: 2000 },
+      ],
     },
   ],
   roles: {

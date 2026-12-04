@@ -6,5 +6,5 @@ the stone holds the inner door, and the crate (as short as Air) leaves the plate
 Idea key to coin: `door-sinks-to-the-shortest`.
 
 Passes: check passes, 31.4 s, 3/3 gems, all three needed (Air now starts between the doors; Earth holds the plate first).
-Fails: nothing; shortcuts, notes, novelty, build, catalog still to do.
-Next: add a phase for length, shortcuts, NOTES.md, meta.json, ideas.mjs, novelty, build, catalog.
+Fails: nothing. Shortcuts pass (3), novelty PASS (invented).
+Next: NOTES.md, build.mjs, catalog.mjs, audit, delete RESUME.md.
