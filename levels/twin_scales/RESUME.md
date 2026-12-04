@@ -1,10 +1,11 @@
 # RESUME (working file, deleted in the final commit)
 
-Design: two balances side by side, a rope (pulley) and a plank (seesaw), are the only ways between
-storeys; Air weighs half a body on the rope and a whole body on the plank (and an evenly loaded
-plank swings back level while a balanced rope stays put), so the same party tips one machine and
-not the other, and the four must be sorted onto the right machine in the right order.
+Design: a rope (pulley) and a plank (seesaw) look alike, and the gate wants a rider held up on each
+at once; the rope weighs Air at half, so the crate (1) lifts only Air there, Earth must anchor the
+plank, and that frees exactly one of Fire/Water to pass the gate and pull the lever that opens a
+trapdoor for the holders.
 
-Passes: nothing yet (scaffold only).
-Fails: n/a.
-Next: model the weighing puzzle abstractly (BFS), then build level.json.
+Passes: `node kit.mjs check twin_scales` = No problems (solve 7.3 s).
+Fails: solve far too short (bar is 30 s).
+Next: add a phase (the crate/holders have to be set up twice), write NOTES.md, shortcuts, meta, novelty.
+Generator: scratchpad twin_scales/gen.mjs.
