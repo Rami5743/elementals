@@ -33,29 +33,41 @@ function* hopRight(c, x) {
   yield* go(c, x);
 }
 
-/** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+/**
+ * Earth's script, with two switches for the shortcuts: `rideFirst` (the stone rides the first
+ * trapdoor down) and `berth` (the stone is pushed off the hall trapdoor onto the berth).
+ * @returns {import('../../kit.mjs').Script}
+ */
+const makeEarth = ({ rideFirst = true, berth = true } = {}) => function* (c) {
   // stand on the attic post: the attic gate opens and Air goes in to the vane
   yield* go(c, 25);
   yield* waitFlag(c, 'airOnVane');
   // the vane holds the gate now: fetch the stone out of the wing
-  yield* go(c, 7.3);
+  yield* go(c, 6.3);
   for (let i = 0; i < 14; i++) yield IN_JUMP | IN_LEFT;
   yield* until(c, () => c.me.grounded === 1, IN_LEFT, 120, 'landing beyond the stone');
-  yield* go(c, 5);
+  yield* go(c, 3.5);
   // push the stone out of the wing and along the attic onto the post half of the trapdoor, and no further
-  yield* until(c, () => stoneX(c) >= 25.0, IN_RIGHT, 900, 'the stone to reach the post');
+  const stop = rideFirst ? 25.0 : 22.0;
+  yield* until(c, () => stoneX(c) >= stop, IN_RIGHT, 900, 'the stone to reach the post');
   // get round it: Earth stands on the far half, so that in the hall it is on the stone's right
-  yield* go(c, 23.5);
+  yield* go(c, stop - 1.5);
   yield* hopRight(c, 26);
   yield* waitFlag(c, 'airThrough');
   yield* poundHere(c); // trapdoor, stone and keeper go down together
   if (c.me.y / TILE < 8) throw new Error('earth did not fall to the hall');
-  // push the stone off the hall trapdoor, left onto the berth
-  yield* until(c, () => stoneX(c) <= 22.05, IN_LEFT, 600, 'the stone to reach the berth');
-  c.flag('berthed');
-  yield* go(c, 26);
+  if (rideFirst && berth) {
+    // push the stone off the hall trapdoor, left onto the berth
+    yield* until(c, () => stoneX(c) <= 22.05, IN_LEFT, 600, 'the stone to reach the berth');
+    c.flag('berthed');
+    yield* go(c, 26);
+  }
+  if (!rideFirst) yield* go(c, 25); // hold the hall post itself
   c.flag('earthBack');
+  if (!rideFirst) {
+    yield* waitFlag(c, 'fireOnPlate');
+    yield* go(c, 26);
+  }
   // the last pound waits for the wing plate and the vane
   yield* waitFlag(c, 'fireOnPlate');
   yield* waitFlag(c, 'airOnVane');
@@ -65,12 +77,13 @@ const earth = function* (c) {
   yield* until(c, () => c.player('water').x < 17 * TILE, 0, 900, 'Water to go ahead');
   yield* go(c, 4);
 };
+const earth = makeEarth();
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* until(c, () => open(c, 'gate_attic'), 0, 900, 'the attic gate');
   yield* go(c, 8); // gem
-  yield* go(c, 3); // over the stone to the vane
+  yield* go(c, 2); // over the stone to the vane
   c.flag('airThrough');
   c.flag('airOnVane');
   yield* until(c, () => latched(c), 0, 3000, 'the home gate to latch');
@@ -84,6 +97,7 @@ const air = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   yield* waitFlag(c, 'earthBack');
+  yield* go(c, 24);
   yield* dropInChute(c, 7); // into the hall, beside Earth
   yield* until(c, () => open(c, 'gate_hall'), 0, 600, 'the hall gate');
   yield* go(c, 4); // gem
@@ -102,6 +116,7 @@ const fire = function* (c) {
 const water = function* (c) {
   yield* waitFlag(c, 'earthDown');
   // both trapdoors are gone: straight down the chute to the cellar
+  yield* go(c, 24);
   yield* dropInChute(c, 13);
   yield* go(c, 21); // gem
   yield* go(c, 19); // the cellar plate
@@ -115,7 +130,16 @@ export const solutions = {
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        {
+          name: 'the stone rides both trapdoors down with Earth',
+          scripts: { fire, water, air, earth: makeEarth({ berth: false }) },
+        },
+        {
+          name: 'Earth pounds the first trapdoor alone and leaves the stone in the attic',
+          scripts: { fire, water, air, earth: makeEarth({ rideFirst: false }) },
+        },
+      ],
     },
   ],
   roles: {

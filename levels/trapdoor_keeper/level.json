@@ -13,7 +13,7 @@
   ],
   "parTicks": 7200,
   "hints": [
-    "Earth can never come back up, and neither can the stone. Think before every pound: a wrong one means a restart.",
+    "Earth can never come back up, and neither can the stone, and a stone pushed hard into the far corner of the attic stays there. Think before every pound: a wrong one means a restart.",
     "A pound breaks the whole trapdoor, and whatever stands on the other half falls with Earth.",
     "Whoever holds the plate in the hall wing can only get out through the hall gate, long after the last trapdoor is gone.",
     "The stone has to ride the first trapdoor down, and must not ride the second."
@@ -119,7 +119,7 @@
     {
       "id": "stone",
       "type": "boulder",
-      "x": 6,
+      "x": 5,
       "y": 4
     },
     {
@@ -148,7 +148,7 @@
     {
       "id": "vane",
       "type": "turbine",
-      "x": 3,
+      "x": 2,
       "y": 4,
       "targets": [
         "gate_home",
