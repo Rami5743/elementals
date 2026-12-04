@@ -37,7 +37,7 @@ const water = function* (c) {
   // 4. Hand the spot to Air (no ice now, but she needs none), then drop into her own pool.
   yield* go(c, 18);
   c.flag('swap');
-  yield* until(c, () => onSpot(c, 'air'), 0, 600, 'Air on the spot');
+  yield* until(c, () => c.ent('spot').s.on === 1, 0, 600, 'Air on the spot');
   yield* go(c, 20);
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, 0, 600, 'the bottom');
   yield* go(c, 8);                             // the hall's frost pad
