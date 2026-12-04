@@ -629,3 +629,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'door-sinks-to-the-shortest': { kind: 'spine', note: "A door whose plate is let go comes down onto whatever stands in its doorway and waits there at that height, and it only ever comes down, never up again until its plate is pressed. Water, Earth and the stone are 30 px, Air and the crate 28 px, so a doorway held by a body is a single-file gate that closes for good to anything taller than the shortest thing that has gone under it: anybody may follow a 30 px doorstop, but only Air (or the crate) may follow Air or the crate. A crate leaving the plate it holds therefore has to be pushed by Air and go last, a stone can be parked in a doorway as a doorstop of its own, and who stands under which door when the plate is let go is the whole plan." },
 });
+
+// Coined while building Twin Scales (2026-12-04).
+Object.assign(IDEAS, {
+  'air-is-half-on-the-rope-whole-on-the-plank': { kind: 'spine', note: "The game's two balances weigh Air differently: on a pulley she pulls with half a body (Fire, Water or a crate lift her), on a seesaw she weighs a whole one (only Earth lifts her; Fire or Water against her only swing the plank level). Built as two balances that look alike, each with a key over its raised pan and doors that want both keys at once, the sort is forced: Air must ride the rope and Earth must anchor the plank, and a crate can stand in for the rope's anchor only because the rider it has to outweigh is Air." },
+});

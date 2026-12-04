@@ -14836,3 +14836,58 @@ Entities:
   X  exit_14      exit       at (29,10)  water
   X  exit_15      exit       at (30,10)  fire
 ```
+
+## Twin Scales (`twin_scales`) — 4p, core `air-weighs-half-on-the-rope-and-whole-on-the-plank`
+
+```
+Twin Scales (twin_scales) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ##################.......###############
+10  ###############x#...p....###############
+11  ####X##########D#........###############
+12  #..#XDp#..........@.....@###############
+13  #..###*...........#zz#DD################
+14  #@............@..D#*.#..################
+15  ######u##uu######.####.................#
+16  #########..######DXX....X..............#
+17  #########..######.XX....X...........*.l#
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (24,12)  water (1,14)  fire (14,14)  earth (18,12)
+Entities:
+  u  rope         pulley     at (9,15)  2x1  speed 0.2  range 2  second platform at (6,15)
+  x  crate        box        at (15,10)
+  p  rope_key     plate      at (6,12)  -> gate, alcove, hatch
+  D  alcove       door       at (5,12)  <- rope_key
+  D  hatch        door       at (15,11)  <- rope_key, plank_key (needs 2)
+  z  plank        seesaw     at (19,13)  2x1  range 4
+  p  plank_key    plate      at (20,10)  -> gate, hatch, gate_under
+  D  gate         door       at (17,14)  <- rope_key, plank_key, lever (needs 2)
+  D  gate_under   door       at (17,16)  <- plank_key  invert
+  l  lever        lever      at (38,17)  -> trapdoor, gate
+  D  trapdoor     door       at (22,13)  2x1  <- lever
+  *  gem_air      gem        at (6,13)  air
+  *  gem_earth    gem        at (19,14)  earth
+  *  gem_fire     gem        at (14,14)  fire
+  *  gem_water    gem        at (36,17)  water
+  X  exit_air     exit       at (4,11)  air
+  X  exit_fire    exit       at (19,16)  fire
+  X  exit_earth   exit       at (18,16)  earth
+  X  exit_water   exit       at (24,16)  water
+  "  sign_1       sign       at (8,12)  "The rope"
+  "  sign_2       sign       at (21,9)  "The plank"
+```

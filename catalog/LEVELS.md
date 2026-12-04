@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 258 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 259 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (87)
@@ -993,7 +993,7 @@ Totals: 79 campaign levels, 258 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (83)
+## 4 players — this repo (84)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1320,6 +1320,10 @@ Totals: 79 campaign levels, 258 in this repo, of which 11 now ship in the campai
   - idea: a partner hanging at the top of a draught is a floor over a pit where nobody can stand, and a step up a wall nobody can climb. The step can never use its own head, so the last one up has to be brought by a stronger draught that the others work from above.
   - ideas: hanger-is-the-stepping-stone, quorum, invert-door
   - features: ent:boulder ent:fan ent:plate opt:fan:hang-time opt:fan:lifts-all opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan opt:required:4 tile:sludge
+- **Twin Scales** `twin_scales` (4p: fire+water+earth+air) core=`air-weighs-half-on-the-rope-and-whole-on-the-plank` challenge=mind par=7200
+  - idea: two balances that look alike, a rope (pulley) on the left and a plank (seesaw) on the right, that weigh Air differently. On the rope Air pulls with half a body, so Fire, Water or the crate can lift her. On the plank she weighs a whole body, so only Earth can lift her, and anybody light set against her only swings the plank level. Each balance has a key: a plate over its raised pan. The hatch over the crate and the gate in the landing floor both want **both keys at once**.
+  - ideas: air-is-half-on-the-rope-whole-on-the-plank, quorum, machine-strands-operator, twist-undo
+  - features: ent:box ent:door ent:lever ent:plate ent:pulley ent:seesaw opt:invert:door opt:required:2 opt:seesaw-range opt:wide-door
 
 ## 4 players — campaign (23)
 

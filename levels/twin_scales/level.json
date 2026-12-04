@@ -1,0 +1,234 @@
+{
+  "id": "twin_scales",
+  "name": "Twin Scales",
+  "order": 381,
+  "description": "Two balances that look alike, and one of them weighs Air at half.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "The hatch over the crate and the gate in the landing both want somebody held up on the rope and somebody held up on the plank, at once.",
+    "On the rope Air weighs half of anybody else. On the plank she weighs a whole body.",
+    "The crate can stand in for one of you on the rope. Air has to be on the small pan, at the bottom, when it goes on.",
+    "The lever under the gate opens a trapdoor, and holds the gate for whoever keeps the rope."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##################.......###############",
+    "###############.#........###############",
+    "####.##########.#........###############",
+    "#..#...#.................###############",
+    "#..###............#..#..################",
+    "#.................#..#..################",
+    "######.##..######.####.................#",
+    "#########..######......................#",
+    "#########..######......................#",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      24,
+      12
+    ],
+    "water": [
+      1,
+      14
+    ],
+    "fire": [
+      14,
+      14
+    ],
+    "earth": [
+      18,
+      12
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 9,
+      "y": 15,
+      "w": 2,
+      "to": [
+        6,
+        15,
+        1
+      ],
+      "range": 2,
+      "speed": 0.2
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 15,
+      "y": 10
+    },
+    {
+      "id": "rope_key",
+      "type": "plate",
+      "x": 6,
+      "y": 12,
+      "targets": [
+        "gate",
+        "alcove",
+        "hatch"
+      ]
+    },
+    {
+      "id": "alcove",
+      "type": "door",
+      "x": 5,
+      "y": 12,
+      "h": 1
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 15,
+      "y": 11,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "plank",
+      "type": "seesaw",
+      "x": 19,
+      "y": 13,
+      "w": 2,
+      "range": 4
+    },
+    {
+      "id": "plank_key",
+      "type": "plate",
+      "x": 20,
+      "y": 10,
+      "targets": [
+        "gate",
+        "hatch",
+        "gate_under"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 17,
+      "y": 14,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "gate_under",
+      "type": "door",
+      "x": 17,
+      "y": 16,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 38,
+      "y": 17,
+      "targets": [
+        "trapdoor",
+        "gate"
+      ]
+    },
+    {
+      "id": "trapdoor",
+      "type": "door",
+      "x": 22,
+      "y": 13,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 6,
+      "y": 13
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 19,
+      "y": 14
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 14,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 36,
+      "y": 17
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 19,
+      "y": 16
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 18,
+      "y": 16
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 24,
+      "y": 16
+    },
+    {
+      "id": "sign_1",
+      "type": "sign",
+      "x": 8,
+      "y": 12,
+      "text": "The rope"
+    },
+    {
+      "id": "sign_2",
+      "type": "sign",
+      "x": 21,
+      "y": 9,
+      "text": "The plank"
+    }
+  ]
+}
