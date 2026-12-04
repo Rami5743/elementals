@@ -5,7 +5,7 @@
 import { IN_LEFT, TILE, go, jump, leap, until, waitFlag } from '../../kit.mjs';
 
 const FLOOR = 11 * TILE; // the banks, the island, and a bridge that is up
-const PIT = 16 * TILE; // a bridge that is down
+const PIT = 17 * TILE; // a bridge that is down
 const near = (c) => c.ent('rope').s; // the second platform: bridge A
 const nearIsUp = (c) => Math.abs(near(c).y - FLOOR) < 2; // pixels
 const level = (c, y) => c.me.grounded === 1 && Math.abs(c.bottom - y) < 2;
