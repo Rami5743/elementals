@@ -10495,6 +10495,40 @@
   }
  },
  {
+  "id": "tug_of_war",
+  "name": "Tug of War",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 9000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "send-the-crate-never-fetch-it",
+  "ideas": [
+   "crate-only-goes-toward-the-partner",
+   "invert-door",
+   "twist-undo",
+   "machine-strands-operator"
+  ],
+  "order": 183,
+  "line": "a crate sealed in a one-tile pipe between two rooms that never meet can be pushed but never pulled or passed, so each player can only ever *send* it towards the other, never fetch it back; every placement is a turn handed to your partner, and undoing it is always their move.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:1",
+   "opt:required:2"
+  ]
+ },
+ {
   "id": "turnover",
   "name": "Turnover",
   "source": "mine",
