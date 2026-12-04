@@ -5,6 +5,6 @@ only ever comes down. Water keeps the lake frozen from beyond both doors, so Ear
 the stone holds the inner door, and the crate (as short as Air) leaves the plate last with Air behind it.
 Idea key to coin: `door-sinks-to-the-shortest`.
 
-Passes: check passes, 27.0 s, 3/3 gems, all three needed (stone now starts on the exit plate and must be fetched back into the inner doorway).
-Fails: solve under 30 s.
+Passes: check passes, 31.4 s, 3/3 gems, all three needed (Air now starts between the doors; Earth holds the plate first).
+Fails: nothing; shortcuts, notes, novelty, build, catalog still to do.
 Next: add a phase for length, shortcuts, NOTES.md, meta.json, ideas.mjs, novelty, build, catalog.
