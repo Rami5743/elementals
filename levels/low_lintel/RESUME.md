@@ -1,11 +1,10 @@
 # RESUME — Low Lintel (3p, Water+Earth+Air, motor off, order 286)
 
-Design: a door held open by a body comes down onto it and stays at that body's height, and it only
-ever comes down, so the crate (28 px) under the lintel lets only Air (28 px) follow it. The crate holds
-the lintel's plate, Water must keep the lake frozen from beyond the lintel, so Earth is the doorstop and
-Air brings the crate last; the stone and crate then hold the two plates of the exit gate.
+Design: one plate holds two doors up; a door that comes down onto something stays at its height and
+only ever comes down. Water keeps the lake frozen from beyond both doors, so Earth holds the lintel,
+the stone holds the inner door, and the crate (as short as Air) leaves the plate last with Air behind it.
 Idea key to coin: `door-sinks-to-the-shortest`.
 
-Passes: level.json valid; scripts reach the exit gate.
-Fails: water died at tick 1226 jumping the sludge sill under the gate (runJump).
-Next: fix the sill jump, then shortcuts, NOTES.md, meta.json, ideas.mjs, novelty, build, catalog.
+Passes: check passes, 25.3 s, 3/3 gems, all three needed.
+Fails: solve under 30 s.
+Next: add a phase for length, shortcuts, NOTES.md, meta.json, ideas.mjs, novelty, build, catalog.

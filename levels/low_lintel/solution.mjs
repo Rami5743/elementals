@@ -1,60 +1,59 @@
-// Low Lintel: a door that comes down onto somebody stays at their height, and only ever comes down.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, runJump, until, wait, waitFlag } from '../../kit.mjs';
+// Low Lintel: a door that comes down onto something stays at its height, and only ever comes down.
+// One plate in the first room holds both doors up. Water has to keep the lake frozen from the far
+// end, so when the plate is let go the lintel rests on Earth and the inner door on the stone, and
+// the crate, which is as short as Air, comes last of all with Air behind it.
+import { IN_RIGHT, TILE, go, jump, until, waitFlag } from '../../kit.mjs';
 
 const px = (x) => x * TILE;
-const lintelOpen = (c) => c.ent('lintel').s.open;
+const opened = (c, id) => c.ent(id).s.open;
 const crate = (c) => c.ent('crate').s;
 const stone = (c) => c.ent('stone').s;
+const gateOpen = (c) => opened(c, 'gate') >= 90;
 
-/** Air: lays the crate on the plate, then brings it last through the sunken door. */
+/** Over the sludge sill under the gate and into the door at x. */
+function* home(c, x) {
+  yield* go(c, 34);
+  yield* jump(c, 1, { steerUntil: Math.min(x, 36.6) });
+  yield* go(c, x);
+}
+
+/** Air: lays the crate on the plate, and at the end is the only one who can follow it under a door it has lowered. */
 const air = function* (c) {
-  // 1. push the crate onto the plate: the lintel opens while it lies there
-  yield* until(c, () => crate(c).x >= px(5) + 1, IN_RIGHT, 400, 'the crate onto the plate');
-  c.flag('crate-on-plate');
-  // 2. wait for Earth to stand under the lintel (Water is already on the freeze pad)
+  yield* until(c, () => crate(c).x >= px(4) + 2, IN_RIGHT, 400, 'the crate onto the plate');
   yield* waitFlag(c, 'doorstop');
-  // 3. push the crate off the plate, over the ice, and on under the lintel behind Earth
-  yield* until(c, () => c.tx >= 26.2, IN_RIGHT, 1500, 'the crate through the lintel');
-  c.flag('air-through');
-  // 4. wait for the others to go home, then follow
-  yield* until(c, () => c.player('water').inDoor === 1, 0, 2000, 'Water home');
-  yield* jump(c, 1, { steerUntil: 30 });
-  yield* jump(c, 0); // the gem up in the loft
-  yield* runJump(c, 31, 32.2, 34.6);
-  yield* go(c, 35);
+  // off the plate (both doors come down: onto Earth, and onto the stone), over the ice, under the lintel
+  yield* until(c, () => crate(c).x >= px(29) + 2, IN_RIGHT, 3000, 'the crate onto the light plate');
+  yield* until(c, () => c.player('water').inDoor === 1, 0, 3000, 'Water home');
+  yield* jump(c, 1, { steerUntil: 31.5 }); // over the crate and the stone, through the gem in the loft
+  yield* home(c, 36);
 };
 
-/** Earth: takes the stone over the ice to the heavy plate, then holds the lintel up with its head. */
+/** Earth: parks the stone under the inner door, then holds the lintel up with its own head. */
 const earth = function* (c) {
-  yield* until(c, () => c.ent('pad').s.on === 1 && lintelOpen(c) >= 96, 0, 1500, 'Water on the pad');
-  yield* until(c, () => stone(c).x >= px(28) + 1, IN_RIGHT, 2000, 'the stone onto the heavy plate');
-  // back under the lintel, while the crate still holds it open
-  yield* go(c, 22);
+  yield* until(c, () => c.ent('pad').s.on === 1 && opened(c, 'lintel') >= 96, 0, 1500, 'Water on the pad');
+  yield* until(c, () => stone(c).x >= px(24) + 1, IN_RIGHT, 2000, 'the stone into the inner doorway');
+  yield* go(c, 18); // back under the lintel while the crate still holds it up
   c.flag('doorstop');
-  // the crate arrives; step out ahead of it so the door comes down onto the crate
-  yield* until(c, () => crate(c).x + 30 >= c.me.x - 3, 0, 2000, 'the crate to reach the lintel');
-  yield* go(c, 26.4);
-  yield* jump(c, 1, { steerUntil: 31 });
-  yield* go(c, 31);
-  yield* until(c, () => c.ent('gate').s.open >= 90, 0, 2000, 'the gate');
-  yield* runJump(c, 31, 32.2, 34.6);
-  yield* go(c, 37);
+  yield* until(c, () => crate(c).x + 28 >= c.me.x - 3, 0, 2000, 'the crate to reach the lintel');
+  yield* go(c, 23.4); // step out ahead of the crate: the lintel comes down onto the crate
+  // the crate has to be right behind before the stone leaves the inner doorway, or that door drops
+  yield* until(c, () => crate(c).x + 28 >= c.me.x - 3, 0, 600, 'the crate behind Earth');
+  yield* until(c, () => stone(c).x >= px(30) + 1, IN_RIGHT, 2000, 'the stone onto the heavy plate');
+  yield* jump(c, 1, { steerUntil: 33 });
+  yield* go(c, 33);
+  yield* until(c, () => gateOpen(c), 0, 2000, 'the gate');
+  yield* home(c, 38);
 };
 
-/** Water: wades the lake, climbs to the freeze pad beyond the lintel and keeps the lake frozen. */
+/** Water: wades the lake while both doors are up, and keeps it frozen from the shelf at the far end. */
 const water = function* (c) {
-  yield* until(c, () => lintelOpen(c) >= 96, 0, 600, 'the lintel to open');
-  yield* go(c, 26.5);
-  yield* jump(c, -1, { steerUntil: 24.5 });
-  yield* go(c, 24.5);
-  // hold the pad until Air is over the lake
-  yield* until(c, () => c.has('air-through'), 0, 3000, 'Air over the lake');
-  yield* until(c, () => c.ent('gate').s.open >= 90, 0, 2000, 'the gate');
-  yield* jump(c, 1, { steerUntil: 30 });
-  yield* go(c, 30);
-  yield* until(c, () => c.player('earth').x > px(34), 0, 600, 'Earth to go first');
-  yield* runJump(c, 30, 32.2, 34.6);
-  yield* go(c, 36);
+  yield* until(c, () => opened(c, 'lintel') >= 96 && opened(c, 'inner') >= 96, 0, 600, 'the doors to open');
+  yield* go(c, 27.5);
+  yield* jump(c, -1, { steerUntil: 25.5 });
+  yield* go(c, 25.5);
+  yield* until(c, () => c.player('earth').inDoor === 1, 0, 4000, 'Earth home');
+  yield* jump(c, 1, { steerUntil: 32 });
+  yield* home(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -68,9 +67,9 @@ export const solutions = {
   ],
   roles: {
     'water,earth,air': {
-      water: 'Keeps the lake frozen from the far side of the lintel while the stone, the crate and Air cross it.',
-      earth: 'Takes the stone to the heavy plate, then stands under the lintel so the crate can leave the plate.',
-      air: 'Lays the crate on the plate, and at the end is the only one who can follow it under the door it lowers.',
+      water: 'Keeps the lake frozen from the shelf beyond both doors, so she can never be the one under a door.',
+      earth: 'Parks the stone in the inner doorway, then holds the lintel up with its own head while the crate leaves the plate.',
+      air: 'Lays the crate on the plate, and brings it last: nobody taller can follow the crate under a door.',
     },
   },
 };

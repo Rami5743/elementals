@@ -12,9 +12,9 @@
   ],
   "parTicks": 6000,
   "hints": [
-    "Stand under a door before its plate is let go: it comes down onto you and waits.",
-    "A held door stays at the height of whoever it rests on. Air and the crate are a little shorter than everyone else.",
-    "Water has to keep the lake frozen from the far side, so she cannot be the one under the door."
+    "Stand in a doorway before its plate is let go: the door comes down onto you and waits there.",
+    "A door that has come down stays at the height of whatever it rests on. Air and the crate are a little shorter than Water, Earth and the stone.",
+    "Both doors drop the moment the plate is empty, and once everybody has left the first room nobody can press it again: plan who is under each door before then."
   ],
   "tiles": [
     "########################################",
@@ -30,13 +30,13 @@
     "########################################",
     "########################################",
     "########################################",
-    "#######################..........#######",
-    "#######################..........#######",
-    "#######################..........#######",
-    "#............#####.....................#",
-    "#......................###.............#",
+    "#########################........#######",
+    "#########################........#######",
+    "#########################........#######",
+    "#.........#####........................#",
+    "#.........#####..........##............#",
     "#......................................#",
-    "#############WWWWW###############S######",
+    "##########WWWWW####################S####",
     "########################################",
     "########################################"
   ],
@@ -46,11 +46,11 @@
       18
     ],
     "earth": [
-      8,
+      6,
       18
     ],
     "water": [
-      12,
+      9,
       18
     ]
   },
@@ -58,23 +58,31 @@
     {
       "id": "plate",
       "type": "plate",
-      "x": 5,
+      "x": 4,
       "y": 18,
       "targets": [
-        "lintel"
+        "lintel",
+        "inner"
       ]
     },
     {
       "id": "lintel",
       "type": "door",
-      "x": 22,
+      "x": 18,
+      "y": 16,
+      "h": 3
+    },
+    {
+      "id": "inner",
+      "type": "door",
+      "x": 24,
       "y": 16,
       "h": 3
     },
     {
       "id": "lake",
       "type": "pool",
-      "x": 13,
+      "x": 10,
       "y": 19,
       "w": 5,
       "duration": 30
@@ -82,7 +90,7 @@
     {
       "id": "pad",
       "type": "freezepad",
-      "x": 24,
+      "x": 25,
       "y": 16,
       "targets": [
         "lake"
@@ -97,13 +105,13 @@
     {
       "id": "stone",
       "type": "boulder",
-      "x": 10,
+      "x": 7,
       "y": 18
     },
     {
       "id": "light",
       "type": "plate",
-      "x": 27,
+      "x": 29,
       "y": 18,
       "targets": [
         "gate"
@@ -112,7 +120,7 @@
     {
       "id": "heavy",
       "type": "plate",
-      "x": 28,
+      "x": 30,
       "y": 18,
       "weight": "heavy",
       "targets": [
@@ -122,7 +130,7 @@
     {
       "id": "gate",
       "type": "door",
-      "x": 33,
+      "x": 35,
       "y": 16,
       "h": 3,
       "required": 2
@@ -130,43 +138,43 @@
     {
       "type": "gem",
       "element": "water",
-      "x": 15,
+      "x": 12,
       "y": 18
     },
     {
       "type": "gem",
       "element": "earth",
-      "x": 24,
+      "x": 26,
       "y": 18
     },
     {
       "type": "gem",
       "element": "air",
-      "x": 30,
+      "x": 31,
       "y": 15
     },
     {
       "type": "exit",
       "element": "air",
-      "x": 35,
-      "y": 17
-    },
-    {
-      "type": "exit",
-      "element": "earth",
-      "x": 37,
+      "x": 36,
       "y": 17
     },
     {
       "type": "exit",
       "element": "water",
-      "x": 36,
+      "x": 37,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
       "y": 17
     },
     {
       "type": "sign",
-      "x": 26,
-      "y": 14,
+      "x": 27,
+      "y": 13,
       "text": "Mind your head"
     }
   ]
