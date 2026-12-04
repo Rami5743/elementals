@@ -13,11 +13,10 @@
   ],
   "parTicks": 7200,
   "hints": [
-    "Only somebody held up on the rope opens the hatch over the crate.",
+    "The hatch over the crate and the gate in the landing both want somebody held up on the rope and somebody held up on the plank, at once.",
     "On the rope Air weighs half of anybody else. On the plank she weighs a whole body.",
-    "The crate lifts Air on the rope. Put Air aboard the small pan before the crate goes on the big one.",
-    "The gate wants somebody held up on the rope and somebody held up on the plank at once, and one of you still free.",
-    "The lever behind the gate opens a trapdoor for the ones who held it."
+    "The crate can stand in for one of you on the rope. Air has to be on the small pan, at the bottom, when it goes on.",
+    "The lever under the gate opens a trapdoor for the ones still holding."
   ],
   "tiles": [
     "########################################",
@@ -29,15 +28,15 @@
     "########################################",
     "########################################",
     "########################################",
-    "##################........##############",
-    "############.####.....................##",
-    "####.#######.####.....................##",
-    "#..#...#..............................##",
-    "#..###.#..........#..#..###########..###",
-    "#................##..#..###########..###",
-    "######.##..########==#.................#",
-    "#########..###########.................#",
-    "#########..###########.................#",
+    "##################.......###############",
+    "############.####........###############",
+    "####.#######.####........###############",
+    "#..#...#.................###############",
+    "#..###............#..#..################",
+    "#.................#..#..################",
+    "######.##..######.####.................#",
+    "#########..######......................#",
+    "#########..######......................#",
     "########################################",
     "########################################",
     "########################################",
@@ -45,6 +44,10 @@
   ],
   "spawns": {
     "air": [
+      24,
+      12
+    ],
+    "water": [
       1,
       14
     ],
@@ -54,10 +57,6 @@
     ],
     "earth": [
       18,
-      12
-    ],
-    "water": [
-      24,
       12
     ]
   },
@@ -104,7 +103,8 @@
       "type": "door",
       "x": 12,
       "y": 11,
-      "h": 1
+      "h": 1,
+      "required": 2
     },
     {
       "id": "plank",
@@ -120,22 +120,23 @@
       "x": 20,
       "y": 10,
       "targets": [
-        "gate"
+        "gate",
+        "hatch"
       ]
     },
     {
       "id": "gate",
       "type": "door",
-      "x": 25,
-      "y": 9,
-      "h": 4,
+      "x": 17,
+      "y": 14,
+      "h": 1,
       "required": 2
     },
     {
       "id": "lever",
       "type": "lever",
-      "x": 33,
-      "y": 12,
+      "x": 20,
+      "y": 17,
       "targets": [
         "trapdoor"
       ]
@@ -173,8 +174,8 @@
       "id": "gem_water",
       "type": "gem",
       "element": "water",
-      "x": 30,
-      "y": 12
+      "x": 13,
+      "y": 14
     },
     {
       "id": "exit_air",
@@ -194,14 +195,14 @@
       "id": "exit_earth",
       "type": "exit",
       "element": "earth",
-      "x": 17,
-      "y": 12
+      "x": 18,
+      "y": 11
     },
     {
       "id": "exit_water",
       "type": "exit",
       "element": "water",
-      "x": 38,
+      "x": 37,
       "y": 16
     },
     {
@@ -214,7 +215,7 @@
     {
       "id": "sign_2",
       "type": "sign",
-      "x": 18,
+      "x": 21,
       "y": 9,
       "text": "The plank"
     }

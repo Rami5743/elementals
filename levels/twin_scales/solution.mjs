@@ -6,63 +6,71 @@ const ropeDown = (c) => c.ent('rope').s.d <= 0;
 const plankLeftDown = (c) => c.ent('plank').s.d >= 2 * TILE - 1;
 const onSmallPan = (c) => { const a = c.player('air'); return Math.abs(a.x + 10 - (6 * TILE + 16)) < 6 && a.grounded === 1; };
 const crateDown = (c) => c.ent('crate').s.y >= 15 * TILE - 30;
+const gateOpen = (c) => c.ent('gate').s.open >= TILE - 1;
 
-/** Air: rides the rope's small pan, twice, and goes home into the alcove. */
+/** Air: over the plank and down to the rope's small pan; rides it twice; home into the alcove. */
 const air = function* (c) {
-  yield* go(c, 6, { noHop: true });                       // through the crawl onto the small pan
+  yield* go(c, 21.5);
+  yield* leap(c, 17.5);                                   // over the plank, onto the landing
+  yield* until(c, () => c.player('water').x > 12 * TILE, 0, 1200, 'Water to pass');
+  yield* go(c, 11.5);
+  yield* leap(c, 8);                                      // over the big pan
+  yield* go(c, 7.6, { noHop: true });
+  yield* jump(c, -1, { hold: 4, steerUntil: 6.45 });     // a hop onto the small pan (it may stand a pixel proud)
+  yield* until(c, () => onSmallPan(c), 0, 120, 'Air to settle on the small pan');
   yield* until(c, () => ropeUp(c), 0, 3000, 'Fire to lift Air');
   yield* until(c, () => ropeDown(c), 0, 3000, 'Fire to let Air down again');
   yield* until(c, () => ropeUp(c), 0, 3000, 'the crate to lift Air');
   yield* waitFlag(c, 'lever');
-  yield* until(c, () => c.has('fire-out') && c.has('earth-out'), 0, 3000, 'the plank pair to leave');
   yield* go(c, 4, { noHop: true });                       // through the alcove door, into her own
 };
 
-/** Fire: the rope's first counterweight, then the crate's pusher, then the plank's rider. */
+/** Fire: the rope's counterweight, then the crate's pusher, then the one who goes through. */
 const fire = function* (c) {
   yield* go(c, 15);                                       // the gem
   yield* until(c, () => onSmallPan(c), 0, 3000, 'Air to be aboard');
-  yield* go(c, 9.6);                                      // onto the big pan: Air goes up, the hatch opens
-  yield* until(c, () => crateDown(c), 0, 600, 'the crate to drop');
+  yield* go(c, 9.6);                                      // onto the big pan: Air goes up
+  yield* until(c, () => crateDown(c), 0, 3000, 'both keys, and the crate to drop');
   yield* jump(c, 1, { steerUntil: 11 });                  // out of the pit: Air comes down again
   yield* until(c, () => ropeDown(c), 0, 600, 'Air to come down');
   yield* leap(c, 13.5);                                   // over the crate
   yield* until(c, () => c.ent('crate').s.x <= 10 * TILE - 2, IN_LEFT, 900, 'the crate onto the big pan');
   yield* until(c, () => ropeUp(c), 0, 600, 'the crate to lift Air');
-  c.flag('crate-on');
+  yield* until(c, () => gateOpen(c), 0, 600, 'the gate');
   yield* go(c, 16);
-  yield* leap(c, 17);                                     // up onto the landing
+  yield* leap(c, 17);                                     // into the open gate
+  yield* until(c, () => c.bottom >= 18 * TILE - 1, IN_RIGHT, 300, 'Fire to drop');
+  yield* go(c, 20);
+  yield* interact(c);                                     // the lever: the trapdoor opens
+  c.flag('lever');
+  yield* go(c, 27);
+};
+
+/** Earth: the plank's counterweight. */
+const earth = function* (c) {
+  yield* until(c, () => c.player('air').x < 17 * TILE, 0, 1200, 'Air to pass');
+  yield* go(c, 19);                                       // onto the plank's left half: it sinks
+  yield* waitFlag(c, 'lever');
+  yield* until(c, () => c.player('water').x > 21 * TILE, 0, 600, 'Water off the plank');
+  for (let i = 0; i < 4 && c.bottom > 13 * TILE + 1; i++) yield* jump(c, -1, { steerUntil: 18 });
+  yield* go(c, 18);                                       // home
+};
+
+/** Water: from the nook to the plank, and up over Earth's head. */
+const water = function* (c) {
+  yield* go(c, 8);
+  yield* leap(c, 11.5);                                   // over the big pan (it sinks under anybody)
+  yield* go(c, 13);                                       // the gem
+  yield* go(c, 16);
+  yield* leap(c, 17);                                     // onto the landing
   yield* leap(c, 18.2);                                   // up into the plank room
   yield* until(c, () => plankLeftDown(c), 0, 3000, 'Earth on the plank');
   yield* jump(c, 1, { delay: 3, steerUntil: 20 });        // onto the raised half, over Earth's head
   yield* waitFlag(c, 'lever');
   yield* leap(c, 21.5);
   yield* go(c, 22.5);                                     // through the trapdoor
-  yield* until(c, () => c.bottom >= 18 * TILE - 1, IN_RIGHT, 300, 'Fire to drop');
-  c.flag('fire-out');
-  yield* go(c, 27);
-};
-
-/** Earth: the plank's counterweight. */
-const earth = function* (c) {
-  yield* waitFlag(c, 'crate-on');
-  yield* go(c, 19);                                       // onto the plank's left half: it sinks
-  yield* waitFlag(c, 'lever');
-  yield* until(c, () => c.player('fire').x > 21 * TILE, 0, 600, 'Fire off the plank');
-  for (let i = 0; i < 4 && c.bottom > 13 * TILE + 1; i++) yield* jump(c, -1, { steerUntil: 18 });
-  c.flag('earth-out');
-  yield* go(c, 17);                                       // down onto the landing, home
-};
-
-/** Water: the one left free, through the gate to the lever. */
-const water = function* (c) {
-  yield* until(c, () => c.ent('gate').s.open >= 4 * TILE - 2, 0, 6000, 'the gate to open');
-  yield* go(c, 33);
-  yield* interact(c);
-  c.flag('lever');
-  yield* go(c, 35.5);
   yield* until(c, () => c.bottom >= 18 * TILE - 1, IN_RIGHT, 300, 'Water to drop');
-  yield* go(c, 38);
+  yield* go(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -77,9 +85,9 @@ export const solutions = {
   roles: {
     'fire,water,earth,air': {
       air: 'Rides the rope: the only body Fire or the crate can lift there, because the rope weighs her at half.',
-      fire: 'Holds the rope down once so the hatch drops the crate, pushes the crate onto the rope, then rides the plank up over Earth.',
+      fire: 'Holds the rope down until the hatch drops the crate, swaps the crate in for himself, and goes through the gate to the lever.',
       earth: 'Anchors the plank: nobody else outweighs a rider there.',
-      water: 'The one left free: through the gate to the lever that opens the trapdoor.',
+      water: 'Rides the plank up over Earth, and waits there for the trapdoor.',
     },
   },
 };
