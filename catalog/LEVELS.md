@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 256 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 257 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (86)
@@ -513,7 +513,7 @@ Totals: 79 campaign levels, 256 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (87)
+## 3 players — this repo (88)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -860,6 +860,10 @@ Totals: 79 campaign levels, 256 in this repo, of which 11 now ship in the campai
   - idea: a frost pad and a wind switch on one tile. Whoever stands on it stills the gale; only Water standing on it also freezes the pool at the gale's foot. So the person on the tile decides whose landing is safe, and the last one upstairs has no way down the shaft at all.
   - ideas: whoever-stills-the-wind-decides-who-may-land, twist-order, twist-stranding, freeze-bridge
   - features: ent:door ent:fan ent:freezepad ent:lever ent:plate ent:pool opt:fan:lifts-all opt:invert:fan tile:lava tile:mist tile:water
+- **Low Lintel** `low_lintel` (3p: water+earth+air) core=`a-held-door-sinks-to-the-shortest-thing-under-it` challenge=mind par=4800
+  - idea: a door that comes down onto somebody stays at their height, and only ever comes down. Water, Earth and the stone are 30 px tall; Air and the crate are 28 px. So a doorway held open by a body lets anybody follow a tall doorstop, but nothing taller can follow Air or the crate.
+  - ideas: door-sinks-to-the-shortest, twist-undo, twist-order
+  - features: ent:boulder ent:box ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:pool-timed opt:required:2 tile:sludge tile:water
 
 ## 3 players — campaign (30)
 
