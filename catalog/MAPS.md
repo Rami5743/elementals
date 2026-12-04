@@ -4472,6 +4472,55 @@ Entities:
   X  exitEarth    exit       at (25,9)  earth
 ```
 
+## Points (`points`) — 2p, core `one-pad-two-pools-in-opposite-phase`
+
+```
+Points (points) for water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  #.^...x....p############################
+ 7  #.^#####################################
+ 8  #.^D...#################################
+ 9  #.^D...#################################
+10  #.^D...#################################
+11  #.^D...#################################
+12  #.^D.p.####........#####################
+13  #.^########........D.....###############
+14  #.^....####........D...f.####...p..D...#
+15  #.^....####.....#############......D...#
+16  #.^....####..............####......D...#
+17  #.^....####..===.........####......D.XX#
+18  #.^..............@...@...........*.D*XX#
+19  #######WWWW##############WWWW###########
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (21,18)  air (17,18)
+Entities:
+  f  pad          freezepad  at (23,14)  -> east_pool, west_pool
+  W  east_pool    pool       at (25,19)  4x1  <- pad  duration 60
+  W  west_pool    pool       at (7,19)  4x1  <- pad  duration 60  invert
+  ^  breeze       fan        at (2,6)  1x13  strength 0.9
+  x  crate        box        at (6,6)
+  p  loft_plate   plate      at (11,6)  -> pad_door
+  D  pad_door     door       at (19,13)  1x2  <- loft_plate
+  *  gem_7        gem        at (36,18)  water
+  *  gem_8        gem        at (33,18)  air
+  X  exit_9       exit       at (37,17)  water
+  X  exit_10      exit       at (38,17)  air
+  p  east_plate   plate      at (32,14)  -> west_door
+  D  west_door    door       at (3,8)  1x5  <- east_plate  latch
+  p  west_plate   plate      at (5,12)  -> east_door
+  D  east_door    door       at (35,14)  1x5  <- west_plate  latch
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

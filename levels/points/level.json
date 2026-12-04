@@ -1,0 +1,173 @@
+{
+  "id": "points",
+  "name": "Points",
+  "order": 184,
+  "description": "One freezepad, two pools. Whichever way Water stands, one of them is ice.",
+  "supports": [
+    [
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "The pad freezes the east pool and thaws the west one. Off the pad, it is the other way round.",
+    "Air can only ever have one pool. Be on the right side of each before Water moves.",
+    "A pool keeps its state for one second after Water moves. Do not be standing on one when she does.",
+    "Water has to get out of the pad room at the very end. Who holds that door then?",
+    "The crate can hold the loft plate for good. Set it, then come home across the west pool first.",
+    "Each plate opens a door on the far side of the other pool. Water will take the pad, leave it, and take it again."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#...........############################",
+    "#..#####################################",
+    "#......#################################",
+    "#......#################################",
+    "#......#################################",
+    "#......#################################",
+    "#......####........#####################",
+    "#..########..............###############",
+    "#......####..............####..........#",
+    "#......####.....#############..........#",
+    "#......####..............####..........#",
+    "#......####..===.........####..........#",
+    "#......................................#",
+    "#######WWWW##############WWWW###########",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      21,
+      18
+    ],
+    "air": [
+      17,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 23,
+      "y": 14,
+      "targets": [
+        "east_pool",
+        "west_pool"
+      ]
+    },
+    {
+      "id": "east_pool",
+      "type": "pool",
+      "x": 25,
+      "y": 19,
+      "w": 4,
+      "duration": 60
+    },
+    {
+      "id": "west_pool",
+      "type": "pool",
+      "x": 7,
+      "y": 19,
+      "w": 4,
+      "duration": 60,
+      "invert": true
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 2,
+      "y": 6,
+      "w": 1,
+      "h": 13,
+      "strength": 0.9
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 6,
+      "y": 6
+    },
+    {
+      "id": "loft_plate",
+      "type": "plate",
+      "x": 11,
+      "y": 6,
+      "targets": [
+        "pad_door"
+      ]
+    },
+    {
+      "id": "pad_door",
+      "type": "door",
+      "x": 19,
+      "y": 13,
+      "h": 2
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 36,
+      "y": 18
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 33,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 38,
+      "y": 17
+    },
+    {
+      "id": "east_plate",
+      "type": "plate",
+      "x": 32,
+      "y": 14,
+      "targets": [
+        "west_door"
+      ]
+    },
+    {
+      "id": "west_door",
+      "type": "door",
+      "x": 3,
+      "y": 8,
+      "h": 5,
+      "latch": true
+    },
+    {
+      "id": "west_plate",
+      "type": "plate",
+      "x": 5,
+      "y": 12,
+      "targets": [
+        "east_door"
+      ]
+    },
+    {
+      "id": "east_door",
+      "type": "door",
+      "x": 35,
+      "y": 14,
+      "h": 5,
+      "latch": true
+    }
+  ]
+}

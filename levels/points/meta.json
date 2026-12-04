@@ -1,0 +1,6 @@
+{
+  "order": 184,
+  "challenge": "mind",
+  "core": "one-pad-two-pools-in-opposite-phase",
+  "ideas": ["pad-is-a-points-switch", "object-as-permanent-switch", "twist-order"]
+}
