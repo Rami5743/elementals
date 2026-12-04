@@ -14632,3 +14632,53 @@ Entities:
   X  exit_earth   exit       at (4,14)  earth
   "  sign_21      sign       at (18,2)  "Earth only ever goes down."
 ```
+
+## Living Stones (`living_stones`) — 4p, core `hanging-partner-is-the-step-last-one-rides-the-updraft`
+
+```
+Living Stones (living_stones) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  #....................###*.X.XXX........#
+11  #..........**........###^.X.XXX...p.p.p#
+12  #....................###^###############
+13  #.....................*.^###############
+14  #.......................^###############
+15  #.@.@..@.@^..#pO.#......^###############
+16  ##########^..###########^###############
+17  ##########^..###########^###############
+18  ##########SSS###########S###############
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (2,15)  fire (4,15)  earth (7,15)  air (9,15)
+Entities:
+  ^  gentle       fan        at (10,15)  1x3  strength 1.54
+  O  stone        boulder    at (15,15)
+  p  keel         plate      at (14,15)  -> updraft  weight heavy
+  ^  well         fan        at (24,15)  1x3  <- high1  strength 2  invert
+  ^  updraft      fan        at (24,11)  1x7  <- keel, high1, high2, high3 (needs 4)  strength 2.7
+  p  high1        plate      at (34,11)  -> updraft, well
+  p  high2        plate      at (36,11)  -> updraft
+  p  high3        plate      at (38,11)  -> updraft
+  *  gem_8        gem        at (11,11)  fire
+  *  gem_9        gem        at (22,13)  earth
+  *  gem_10       gem        at (12,11)  water
+  *  gem_11       gem        at (24,10)  air
+  X  exit_12      exit       at (26,10)  air
+  X  exit_13      exit       at (28,10)  earth
+  X  exit_14      exit       at (29,10)  water
+  X  exit_15      exit       at (30,10)  fire
+```

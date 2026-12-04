@@ -6913,6 +6913,40 @@
   ]
  },
  {
+  "id": "living_stones",
+  "name": "Living Stones",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "motor",
+  "core": "hanging-partner-is-the-step-last-one-rides-the-updraft",
+  "ideas": [
+   "hanger-is-the-stepping-stone",
+   "quorum",
+   "invert-door"
+  ],
+  "order": 380,
+  "line": "a partner hanging at the top of a draught is a floor over a pit where nobody can stand, and a step up a wall nobody can climb. The step can never use its own head, so the last one up has to be brought by a stronger draught that the others work from above.",
+  "tokens": [
+   "ent:boulder",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-all",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:fan",
+   "opt:required:4",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "load_bearing",
   "name": "Load-Bearing",
   "source": "mine",

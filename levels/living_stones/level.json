@@ -1,0 +1,187 @@
+{
+  "id": "living_stones",
+  "name": "Living Stones",
+  "order": 380,
+  "description": "Nobody can jump these. Somebody has to hang in the draught and be the floor.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 7200,
+  "hints": [
+    "Fire, Water and Air hang at the top of a draught. Whoever hangs there is a step for the others.",
+    "Only Air hangs in the gentle draught, and Air can carry Earth.",
+    "Nobody climbs the high wall alone. Stand on the step's head at the edge and let them walk you into the draught.",
+    "The step never climbs. The strong draught brings it up once the boulder is on its plate and all three plates up top are held.",
+    "The nearest plate up top switches off the draught in the well. Take it last."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#....................###...............#",
+    "#....................###...............#",
+    "#....................###.###############",
+    "#........................###############",
+    "#........................###############",
+    "#............#...#.......###############",
+    "##########...###########.###############",
+    "##########...###########.###############",
+    "##########SSS###########S###############",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      2,
+      15
+    ],
+    "fire": [
+      4,
+      15
+    ],
+    "earth": [
+      7,
+      15
+    ],
+    "air": [
+      9,
+      15
+    ]
+  },
+  "entities": [
+    {
+      "id": "gentle",
+      "type": "fan",
+      "x": 10,
+      "y": 15,
+      "w": 1,
+      "h": 3,
+      "strength": 1.54
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 15,
+      "y": 15
+    },
+    {
+      "id": "keel",
+      "type": "plate",
+      "x": 14,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "updraft"
+      ]
+    },
+    {
+      "id": "well",
+      "type": "fan",
+      "x": 24,
+      "y": 15,
+      "w": 1,
+      "h": 3,
+      "strength": 2,
+      "invert": true
+    },
+    {
+      "id": "updraft",
+      "type": "fan",
+      "x": 24,
+      "y": 11,
+      "w": 1,
+      "h": 7,
+      "strength": 2.7,
+      "required": 4
+    },
+    {
+      "id": "high1",
+      "type": "plate",
+      "x": 34,
+      "y": 11,
+      "targets": [
+        "updraft",
+        "well"
+      ]
+    },
+    {
+      "id": "high2",
+      "type": "plate",
+      "x": 36,
+      "y": 11,
+      "targets": [
+        "updraft"
+      ]
+    },
+    {
+      "id": "high3",
+      "type": "plate",
+      "x": 38,
+      "y": 11,
+      "targets": [
+        "updraft"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 11,
+      "y": 11
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 22,
+      "y": 13
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 12,
+      "y": 11
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 24,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 26,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 28,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 29,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 30,
+      "y": 10
+    }
+  ]
+}
