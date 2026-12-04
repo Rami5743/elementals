@@ -25,7 +25,7 @@ const westShelf = function* (c) {
   yield* until(c, () => c.bottom <= 12.5 * TILE, 0, 600, 'the breeze to lift Air past the shelf');
   yield* until(c, () => c.tx >= 4.3 && c.me.grounded === 1, IN_RIGHT, 300, 'Air onto the west shelf');
   yield* go(c, 5); // the west plate
-  yield* until(c, () => c.ent('shelf_door').s.on === 1, 0, 60, 'the shelf door to latch');
+  yield* until(c, () => c.ent('east_door').s.on === 1, 0, 60, 'the east door to latch');
   yield* until(c, () => c.tx <= 1.6, IN_LEFT, 600, 'Air back over the drop');
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, IN_LEFT, 600, 'Air down to the floor');
   yield* go(c, 18);
@@ -39,13 +39,19 @@ const air = function* (c) {
   yield* go(c, 18); // straight back while the pad is still held
   c.flag('airBackFromEast');
   yield* until(c, () => frozen(c, 'west_pool'), 0, 3000, 'Water to step off the pad');
-  yield* westShelf(c);
-  yield* go(c, 14);
-  yield* jump(c, 0); // up through the ledge
-  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Air on the ledge');
-  yield* until(c, () => c.ent('shelf_door').s.open >= 120, 0, 600, 'the shelf door');
-  yield* leap(c, 11); // onto the shelf and into Air's door
-  yield* go(c, 11);
+  yield* westShelf(c); // the east door latches
+  c.flag('airBackFromWest');
+  yield* until(c, () => frozen(c, 'east_pool'), 0, 3000, 'Water to take the pad again');
+  yield* go(c, 38); // east for the last time, through the east door into Air's exit
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const waterSteps = function* (c) {
+  yield* waitFlag(c, 'airHome');
+  yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
+  yield* waterToPad(c);
+  yield* waitFlag(c, 'airBackFromEast');
+  yield* go(c, 21); // off the pad: the west pool is ice again
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -59,11 +65,21 @@ const waterToPad = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* waitFlag(c, 'airHome');
-  yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
-  yield* waterToPad(c);
-  yield* waitFlag(c, 'airBackFromEast');
-  yield* go(c, 24); // off the pad into her door: the west pool is ice again
+  yield* waterSteps(c);
+  yield* waitFlag(c, 'airBackFromWest');
+  yield* go(c, 23); // back onto the pad she just left: the east pool freezes once more
+  yield* until(c, () => c.player('air').x > 30 * TILE, 0, 1200, 'Air across the east pool');
+  yield* go(c, 17); // out through the pad door, which the crate still holds
+  yield* go(c, 14); // down onto the ledge
+  yield* go(c, 36); // off it, east through her own pool to her gem behind the east door
+  yield* go(c, 37);
+};
+
+// Water steps off the pad for Air's west trip and never takes it again.
+/** @type {import('../../kit.mjs').Script} */
+const waterStaysHome = function* (c) {
+  yield* waterSteps(c);
+  yield* go(c, 24);
 };
 
 // --- shortcuts that must fail ---
@@ -116,6 +132,7 @@ export const solutions = {
         { name: 'Water goes to the pad before the loft plate is held', scripts: { water: waterToPad, air: airWaitsEast }, maxTicks: 3000 },
         { name: 'Water lets go of the pad while Air is still east', scripts: { water: waterLetsGoEarly, air: airGoesEastThenHome }, maxTicks: 5000 },
         { name: 'Water takes the pad before Air is home from the loft', scripts: { water: waterRushes, air: airStaysWest }, maxTicks: 4000 },
+        { name: 'Water stays off the pad after Air comes back from the west', scripts: { water: waterStaysHome, air }, maxTicks: 6000 },
       ],
     },
   ],
