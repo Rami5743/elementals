@@ -10322,6 +10322,39 @@
   ]
  },
  {
+  "id": "trapdoor_keeper",
+  "name": "Trapdoor Keeper",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "keeper-descends-by-breaking-its-own-post",
+  "ideas": [
+   "post-on-the-trapdoor",
+   "twist-sacrifice",
+   "twist-order"
+  ],
+  "order": 379,
+  "line": "the post on the trapdoor. Earth's heavy posts stand on two-tile cracked trapdoors stacked in one chute, so the keeper only ever goes down by pounding through the post it is holding, and the pound takes the whole panel, and whatever stands on its other half, down with it.",
+  "tokens": [
+   "ent:boulder",
+   "ent:cracked",
+   "ent:door",
+   "ent:plate",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:4",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "trapdoor_row",
   "name": "Trapdoor Row",
   "source": "mine",

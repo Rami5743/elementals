@@ -14293,3 +14293,59 @@ Entities:
   X  exit_air     exit       at (37,16)  air
   "  sign_earth   sign       at (5,3)  "Earth never comes back up."
 ```
+
+## Trapdoor Keeper (`trapdoor_keeper`) — 4p, core `keeper-descends-by-breaking-its-own-post`
+
+```
+Trapdoor Keeper (trapdoor_keeper) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #.........D.@.@.@...........############
+ 3  #.........D.=====...........############
+ 4  #.T..O..*.D.......@......p..############
+ 5  #########################cc#############
+ 6  #########################..#############
+ 7  #.........D................#############
+ 8  #.........D................#############
+ 9  #...*.p...D...........p*.p.#############
+10  #########################cc#############
+11  #########################..#############
+12  #.........D....................#########
+13  #.........D....................#########
+14  #.X.X.X.X.D....................#########
+15  #.X.X.X.X.D........p.*....p....#########
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (12,2)  water (14,2)  fire (16,2)  earth (18,4)
+Entities:
+  c  trap_attic   cracked    at (25,5)  2x1
+  c  trap_hall    cracked    at (25,10)  2x1
+  p  post_attic   plate      at (25,4)  -> gate_attic  weight heavy
+  p  post_hall    plate      at (25,9)  -> gate_hall  weight heavy
+  p  post_cellar  plate      at (26,15)  -> gate_home  weight heavy
+  p  berth        plate      at (22,9)  -> gate_attic, gate_hall  weight heavy
+  O  stone        boulder    at (5,4)
+  D  gate_attic   door       at (10,2)  1x3  <- post_attic, berth, vane
+  D  gate_hall    door       at (10,7)  1x3  <- post_hall, berth
+  D  gate_home    door       at (10,12)  1x4  <- post_cellar, vane, wing_plate, cellar_plate (needs 4)  latch
+  T  vane         turbine    at (2,4)  -> gate_home, gate_attic
+  p  wing_plate   plate      at (6,9)  -> gate_home
+  p  cellar_plate plate      at (19,15)  -> gate_home
+  *  gem_air      gem        at (8,4)  air
+  *  gem_fire     gem        at (4,9)  fire
+  *  gem_earth    gem        at (23,9)  earth
+  *  gem_water    gem        at (21,15)  water
+  X  exit_fire    exit       at (6,14)  fire
+  X  exit_water   exit       at (2,14)  water
+  X  exit_air     exit       at (8,14)  air
+  X  exit_earth   exit       at (4,14)  earth
+  "  sign_21      sign       at (18,2)  "Earth only ever goes down."
+```
