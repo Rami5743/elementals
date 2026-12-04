@@ -4521,6 +4521,61 @@ Entities:
   D  east_door    door       at (35,14)  1x5  <- west_plate  latch
 ```
 
+## Curtain Call (`curtain_call`) — 2p, core `wind-on-fire-goes-under-wind-off-air-goes-under`
+
+```
+Curtain Call (curtain_call) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #.............................X......^^#
+ 2  #....b..............*.........X......^^#
+ 3  ##.##################################^^#
+ 4  #.....^^#^^^#########################^^#
+ 5  #.....^^#^^^#########################^^#
+ 6  #.@.@.^^#^^^#########################^^#
+ 7  ######^^^^^^.....^^#^^^##############^^#
+ 8  ######^^^^^^...!.^^#^^^##############^^#
+ 9  ######^^^^^^t..!.^^#^^^##############^^#
+10  ######^^^^^^#####^^^*^^.....^^#^^^###^^#
+11  ######^^^^^^#####^^^^^^.!...^^#^^^###^^#
+12  ######^^^^^^#####^^^^^^.!...^^#^^^###^^#
+13  ######^^^^^^#####^^^^^^#####^^^^^^...^^#
+14  ######^^^^^^#####^^^^^^#####^^^^^^..X^^#
+15  ######^^^^^^#####^^^^^^#####^^^^^^b.X^^#
+16  ######^^^^^^#####^^^^^^#####^^^^^^######
+17  ######^^^^^^#####^^^^^^#####^^^^^^######
+18  ######^^^^^^#####^^^^^^#####^^^^^^######
+19  ######SSSSSS#####SSSSSS#####SSSSSS######
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,6)  air (4,6)
+Entities:
+  ^  windA1       fan        at (6,4)  2x15  <- callA  strength 1.54
+  ^  windA2       fan        at (8,7)  1x12  <- callA  strength 1.54
+  ^  windA3       fan        at (9,4)  3x15  <- callA  strength 1.54
+  ^  windB1       fan        at (17,7)  2x12  <- callB  strength 1.54
+  ^  windB2       fan        at (19,10)  1x9  <- callB  strength 1.54
+  ^  windB3       fan        at (20,7)  3x12  <- callB  strength 1.54
+  ^  windC1       fan        at (28,10)  2x9  <- callC  strength 1.54
+  ^  windC2       fan        at (30,13)  1x6  <- callC  strength 1.54
+  ^  windC3       fan        at (31,10)  3x9  <- callC  strength 1.54
+  ^  chimney      fan        at (37,1)  2x15  <- callA, torch (needs 2)  strength 0.9
+  b  callA        button     at (34,15)  -> windA1, windA2, windA3, chimney  mode timed  duration 480
+  t  torch        torch      at (12,9)  -> chimney
+  b  callB        button     at (5,2)  -> windB1, windB2, windB3  mode timed  duration 300
+  b  callC        button     at (4,6)  -> windC1, windC2, windC3  mode timed  duration 300
+  *  gemFire      gem        at (20,10)  fire
+  *  gemAir       gem        at (20,2)  air
+  !  cpM1         checkpoint at (15,8)
+  !  cpM2         checkpoint at (24,11)
+  "  sign         sign       at (1,1)  "Air only"
+  X  exit_19      exit       at (36,14)  fire
+  X  exit_20      exit       at (30,1)  air
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
