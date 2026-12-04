@@ -35,7 +35,10 @@ const westShelf = function* (c) {
 const air = function* (c) {
   yield* toLoftAndBack(c);
   yield* until(c, () => frozen(c, 'east_pool'), 0, 3000, 'Water to take the pad');
-  yield* go(c, 34); // across the east pool, over the plate (the west door latches) to the gem
+  yield* go(c, 32); // across the east pool, under the plate hung at the top of the room
+  yield* jump(c, 0); // only Air's jump reaches it: the west door latches
+  yield* until(c, () => c.ent('west_door').s.on === 1, 0, 10, 'the west door to latch');
+  yield* go(c, 34); // the gem
   yield* go(c, 18); // straight back while the pad is still held
   c.flag('airBackFromEast');
   yield* until(c, () => frozen(c, 'west_pool'), 0, 3000, 'Water to step off the pad');
@@ -73,6 +76,21 @@ const water = function* (c) {
   yield* go(c, 14); // down onto the ledge
   yield* go(c, 36); // off it, east through her own pool to her gem behind the east door
   yield* go(c, 37);
+};
+
+// Water swims east at the start and jumps for the east plate herself, so that Air could do both
+// west errands in one trip: the plate hangs above Water's reach.
+/** @type {import('../../kit.mjs').Script} */
+const waterJumpsForEastPlate = function* (c) {
+  yield* go(c, 32);
+  for (let i = 0; i < 6; i++) {
+    yield* jump(c, 0);
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+  }
+};
+/** @type {import('../../kit.mjs').Script} */
+const airWaitsForWestDoor = function* (c) {
+  yield* until(c, () => c.ent('west_door').s.on === 1, 0, 2000, 'the west door to open');
 };
 
 // Water steps off the pad for Air's west trip and never takes it again.
@@ -132,6 +150,7 @@ export const solutions = {
         { name: 'Water goes to the pad before the loft plate is held', scripts: { water: waterToPad, air: airWaitsEast }, maxTicks: 3000 },
         { name: 'Water lets go of the pad while Air is still east', scripts: { water: waterLetsGoEarly, air: airGoesEastThenHome }, maxTicks: 5000 },
         { name: 'Water takes the pad before Air is home from the loft', scripts: { water: waterRushes, air: airStaysWest }, maxTicks: 4000 },
+        { name: 'Water jumps for the east plate herself', scripts: { water: waterJumpsForEastPlate, air: airWaitsForWestDoor }, maxTicks: 2500 },
         { name: 'Water stays off the pad after Air comes back from the west', scripts: { water: waterStaysHome, air }, maxTicks: 6000 },
       ],
     },
