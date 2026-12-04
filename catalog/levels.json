@@ -7832,7 +7832,7 @@
    "twist-order"
   ],
   "order": 184,
-  "line": "one freezepad wired to a normal pool and an inverted pool, so the pad is a set of railway points: whichever way Water stands, exactly one of the two pools is ice.",
+  "line": "one freezepad wired to a normal pool and an inverted pool, so the pad is a set of railway points: whichever way Water stands, exactly one of the two pools is ice, and Air (who needs the ice) can never have both.",
   "tokens": [
    "ent:box",
    "ent:door",

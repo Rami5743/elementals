@@ -157,8 +157,8 @@ export const solutions = {
   ],
   roles: {
     'water,air': {
-      water: 'Throws the points: on the freezepad the east pool is ice and the west one water; off it, the other way round. Takes the pad only once Air is home, and holds it until Air is back from the east.',
-      air: 'Crosses the west pool, rides the breeze to the loft, sets the crate on the plate that holds the pad door, comes home before Water throws the points, then crosses east for the plate that opens its own door and comes back.',
+      water: 'Throws the points three times: onto the freezepad once Air is home from the loft (east pool ice), off it once Air is back from the east (west pool ice), and onto it again once Air is back from the west; then out past the crate-held door and east through her own pool to her gem and door.',
+      air: 'Sets the crate on the loft plate and comes home, jumps for the east plate (it opens the west door), goes back west up the breeze to the shelf plate (it opens the east door), and crosses east a last time to its door.',
     },
   },
 };

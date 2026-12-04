@@ -364,7 +364,7 @@ Totals: 79 campaign levels, 250 in this repo, of which 11 now ship in the campai
   - ideas: crate-only-goes-toward-the-partner, invert-door, twist-undo, machine-strands-operator
   - features: ent:box ent:door ent:elevator ent:plate opt:elevator:powered opt:heavy-plate opt:invert:door opt:required:1 opt:required:2
 - **Points** `points` (2p: water+air) core=`one-pad-two-pools-in-opposite-phase` challenge=mind par=6000
-  - idea: one freezepad wired to a normal pool and an inverted pool, so the pad is a set of railway points: whichever way Water stands, exactly one of the two pools is ice.
+  - idea: one freezepad wired to a normal pool and an inverted pool, so the pad is a set of railway points: whichever way Water stands, exactly one of the two pools is ice, and Air (who needs the ice) can never have both.
   - ideas: pad-is-a-points-switch, object-as-permanent-switch, twist-order
   - features: ent:box ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-air opt:invert:pool opt:latch opt:pool-timed tile:one-way tile:water
 
