@@ -9549,6 +9549,57 @@ Entities:
   *  gem_42       gem        at (20,11)  earth
 ```
 
+## Cold Front (`cold_front`) — 3p, core `the-tile-that-stills-the-wind-only-freezes-for-water`
+
+```
+Cold Front (cold_front) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ################............D#####.....#
+ 5  ###.D....#######........^...D#####.....#
+ 6  ###.DXXX.#######........^...D#####.....#
+ 7  ###.DXXX.#...*...p......^...D..*.....l.#
+ 8  ###^######..VVVV########^####LLLLL######
+ 9  ###^######..############^###############
+10  ###^######..############^###############
+11  ###^######..############^###############
+12  ###^######..############*###############
+13  ###^######..############^###############
+14  ###^######..############^###############
+15  ###^###.........########^###############
+16  ###^###.........########^###############
+17  ###^###.........########^###############
+18  ###^.....@.@..p@........^###############
+19  ###WWWW#########WWWWWWWWW###############
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (9,18)  fire (11,18)  water (15,18)
+Entities:
+  W  pool         pool       at (16,19)  9x1  <- pad
+  ^  gale         fan        at (24,5)  1x14  <- spot  strength 2.7  invert
+  f  pad          freezepad  at (17,7)  -> pool
+  p  spot         plate      at (17,7)  -> gale
+  D  forge        door       at (28,4)  1x4  <- spot2
+  l  lever        lever      at (37,7)  -> home
+  W  pool2        pool       at (3,19)  4x1  <- pad2
+  ^  gale2        fan        at (3,8)  1x11  <- spot2  strength 2.7  invert
+  f  pad2         freezepad  at (14,18)  -> pool2
+  p  spot2        plate      at (14,18)  -> gale2, forge
+  D  home         door       at (4,5)  1x3  <- lever
+  X  exit_11      exit       at (5,6)  water
+  X  exit_12      exit       at (6,6)  air
+  X  exit_13      exit       at (7,6)  fire
+  *  gw           gem        at (24,12)  water
+  *  gf           gem        at (31,7)  fire
+  *  ga           gem        at (13,7)  air
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
