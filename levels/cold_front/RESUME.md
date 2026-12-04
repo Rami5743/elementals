@@ -5,6 +5,6 @@ only way between the hall and the loft, and the gale's foot is the pool that pad
 on the spot stills the wind, but only Water also makes ice, so Fire and Air ride up only in the thaw lag
 after Water steps off, and come down only while Water herself holds the spot (Air leaves last by mist).
 
-- Passes: level.json validates; scripts run to tick ~1629.
-- Fails: "water timed out waiting for Air on the spot" (the hand-over of the loft pad from Water to Air).
-- Next: trace the swap, finish the hall phase, add shortcuts, NOTES.md, meta.json, novelty key.
+- Passes: check, no problems, solved in 35.5 s.
+- Fails: nothing; shortcuts not yet scripted.
+- Next: shortcuts, NOTES.md, meta.json, novelty key, build + catalog.
