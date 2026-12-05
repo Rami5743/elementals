@@ -8579,6 +8579,43 @@
   ]
  },
  {
+  "id": "return_fare",
+  "name": "Return Fare",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "motor",
+  "core": "each-crossing-paid-at-both-banks",
+  "ideas": [
+   "ferry-only-flies-downhill",
+   "glide-passenger",
+   "freeze-bridge",
+   "twist-order"
+  ],
+  "order": 287,
+  "line": "a ferry that only flies downhill. Air is the only way over the chasm, it carries one passenger at a time, and every glide ends at the bottom of the far side, so after each crossing Air has to be *sent home* before it can fetch anyone else. The crossing is paid for at both ends by two different elements: Water holds the landing from the near cliff, Fire sends the ferry back from the far bank. Who flies first and who flies last follows from that, and the last flight is a race against a thaw the passenger starts herself.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:fan:lifts-air",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "return_stroke",
   "name": "Return Stroke",
   "source": "mine",
