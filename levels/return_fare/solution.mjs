@@ -18,10 +18,9 @@ function* ride(c) {
 
 const fire = function* (c) {
   // first, bring Air home: the breeze blows while Fire stands in a lava trench, this one included
-  yield* go(c, 2);
+  yield* go(c, 3);
   yield* waitFlag(c, 'air-home');
   yield* waitFlag(c, 'water-on-pad');
-  yield* go(c, 6);
   yield* climbOnto(c, 'air');
   c.flag('fire-aboard');
   yield* ride(c);
@@ -43,25 +42,25 @@ const fire = function* (c) {
 };
 
 const water = function* (c) {
-  yield* waitFlag(c, 'air-home');
-  yield* go(c, 5);
+  yield* go(c, 1);
   c.flag('water-on-pad');
   // once Fire and Air are off the ice she is free: down her stair into the lake for the gem
   yield* waitFlag(c, 'fire-in-trench');
-  yield* go(c, 10.5);
+  yield* go(c, 2);
   for (let i = 0; i < 6; i++) yield* drop(c);
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'water in the lake');
   yield* go(c, 17);
-  yield* go(c, 10.5);
+  yield* go(c, 2);
   for (let i = 0; i < 6; i++) {
     yield* jump(c, 0, { hold: 14 });
     yield* until(c, () => c.me.grounded === 1, 0, 60, 'water on the ledge');
   }
   // back on the pad: the ice has thawed and has to be made again before the last flight
-  yield* go(c, 5);
+  yield* go(c, 1);
   yield* waitFlag(c, 'air-home-again');
-  // the last flight: the ice lasts five seconds after she steps off
-  yield* go(c, 6);
+  // the last flight: the ice lasts six seconds after she steps off; hop the empty lava trench on the way
+  yield* go(c, 2.2);
+  yield* leap(c, 4.3);
   yield* climbOnto(c, 'air');
   c.flag('water-aboard');
   yield* ride(c);
@@ -85,7 +84,7 @@ function* homeward(c, gem = false) {
   c.flag('air-on-walkway');
   yield* until(c, () => c.tx < 7.6, IN_LEFT, 900, 'air back over the plateau');
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 9 * TILE, 0, 300, 'air to drop to the plateau');
-  yield* go(c, 7);
+  yield* go(c, 6);
 }
 
 const air = function* (c) {
