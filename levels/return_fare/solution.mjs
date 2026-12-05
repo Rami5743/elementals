@@ -17,6 +17,9 @@ function* ride(c) {
 }
 
 const fire = function* (c) {
+  // first, bring Air home: the breeze blows while Fire stands in a lava trench, this one included
+  yield* go(c, 2);
+  yield* waitFlag(c, 'air-home');
   yield* waitFlag(c, 'water-on-pad');
   yield* go(c, 6);
   yield* climbOnto(c, 'air');
@@ -26,12 +29,13 @@ const fire = function* (c) {
   yield* waitFlag(c, 'air-backed');
   yield* go(c, 37, { noHop: true });
   c.flag('fire-in-trench');
-  yield* waitFlag(c, 'air-on-walkway');
+  yield* until(c, () => c.player('air').y < 3 * TILE && c.player('air').grounded === 1, 0, 1200, 'air on the walkway');
   yield* go(c, 34, { noHop: true });
   c.flag('fire-home');
 };
 
 const water = function* (c) {
+  yield* waitFlag(c, 'air-home');
   yield* go(c, 5);
   c.flag('water-on-pad');
   yield* waitFlag(c, 'air-home-again');
@@ -45,21 +49,27 @@ const water = function* (c) {
   yield* go(c, 29);
 };
 
-const air = function* (c) {
-  yield* go(c, 7);
-  yield* waitFlag(c, 'fire-aboard');
-  yield* ferry(c);
-  yield* go(c, 24, { noHop: true });
-  c.flag('air-backed');
-  yield* waitFlag(c, 'fire-in-trench');
+/** Air: up the breeze (Fire has to be in a trench), along the mist walkway, down onto the plateau. */
+function* homeward(c) {
+  yield* until(c, () => c.ent('breeze').s.on === 1, 0, 1200, 'the breeze');
   yield* go(c, 35.5, { noHop: true });
-  // the breeze carries Air to the roof; steer onto the mist walkway and walk home
   yield* until(c, () => c.bottom <= 2 * TILE - 2, 0, 600, 'the breeze to lift air');
   yield* until(c, () => c.tx < 33.5 && c.me.grounded === 1, IN_LEFT, 600, 'air onto the walkway');
   c.flag('air-on-walkway');
   yield* until(c, () => c.tx < 7.6, IN_LEFT, 900, 'air back over the plateau');
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 9 * TILE, 0, 300, 'air to drop to the plateau');
   yield* go(c, 7);
+}
+
+const air = function* (c) {
+  yield* homeward(c);
+  c.flag('air-home');
+  yield* waitFlag(c, 'fire-aboard');
+  yield* ferry(c);
+  yield* go(c, 24, { noHop: true });
+  c.flag('air-backed');
+  yield* waitFlag(c, 'fire-in-trench');
+  yield* homeward(c);
   c.flag('air-home-again');
   yield* waitFlag(c, 'water-aboard');
   yield* ferry(c);
