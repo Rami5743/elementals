@@ -10,15 +10,19 @@
       "earth"
     ]
   ],
-  "parTicks": 6000,
-  "hints": [],
+  "parTicks": 6900,
+  "hints": [
+    "Nobody can hold the gate open for anyone. Look at who it does let through, and what they could carry.",
+    "A partner standing on Earth's head goes through with Earth. Earth's own door is back where you started, so Earth has to come home another way.",
+    "The way home is the moat: Water keeps it frozen and Fire melts the ice wall in the tunnel. Water holds the ice from this side while Fire melts the wall, then Earth carries Fire, walks home, carries Water, and Water holds the ice from the far pad."
+  ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
+    "##############################.#########",
     "######################.................#",
     "######################.................#",
     "######################.................#",
@@ -114,8 +118,8 @@
       "id": "gf",
       "type": "gem",
       "element": "fire",
-      "x": 31,
-      "y": 16
+      "x": 30,
+      "y": 5
     },
     {
       "id": "gw",
@@ -130,6 +134,12 @@
       "element": "earth",
       "x": 31,
       "y": 7
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 10,
+      "text": "It opens only for something heavy inside, and only one way."
     },
     {
       "type": "exit",

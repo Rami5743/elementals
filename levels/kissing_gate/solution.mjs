@@ -33,7 +33,7 @@ const earth = function* (c) {
   yield* waitFlag(c, 'fireAboard');
   yield* go(c, 20, { noHop: true });
   yield* until(c, () => c.ent('kout').s.open >= 64, 0, 300, 'the far door');
-  yield* go(c, 27, { noHop: true });
+  yield* go(c, 30, { noHop: true });
   c.flag('fireOff');
   yield* waitFlag(c, 'fireClear');
   // Earth's gem, up in the R hall
@@ -84,7 +84,7 @@ const fire = function* (c) {
   yield* go(c, 7);
   yield* go(c, 26);
   yield* until(c, () => c.ent('tice').s.gone, IN_RIGHT, 300, 'the tunnel ice to melt');
-  yield* go(c, 31);
+  yield* go(c, 30);
   yield* hopEast(c);
   yield* go(c, 14);
   c.flag('iceGone');
@@ -92,9 +92,52 @@ const fire = function* (c) {
   yield* climbOnto(c, 'earth', -1);
   c.flag('fireAboard');
   yield* waitFlag(c, 'fireOff');
+  // Fire's gem is in the roof niche: only a jump from Earth's head reaches it
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'landing');
   yield* jump(c, 1, { steerUntil: 33 });
   yield* go(c, 38);
   c.flag('fireClear');
+};
+
+// ---- shortcuts that must fail ----
+const idle = function* (c) { yield* wait(c, 10); };
+
+// Fire walks into the gate on its own: the plate is heavy, so the far door never opens.
+const fireAlone = function* (c) {
+  yield* go(c, 20);
+  yield* go(c, 27, { max: 600 });
+};
+
+// Earth stands in the gate to "hold it" and Water follows close behind.
+const earthHolds = function* (c) {
+  yield* go(c, 20, { noHop: true });
+  yield* wait(c, 240);
+  yield* go(c, 30, { noHop: true });
+};
+const waterFollows = function* (c) {
+  yield* go(c, 18);
+  yield* until(c, () => c.ent('kplate').s.on === 1, IN_RIGHT, 600, 'earth on the plate');
+  yield* go(c, 30, { max: 900 });
+};
+
+// Water holds the start-side pad; Fire crosses the ice and tries to climb the drop shaft.
+const waterPads = function* (c) {
+  yield* go(c, 2);
+  yield* hopEast(c);
+  yield* go(c, 3);
+  yield* go(c, 1);
+  yield* wait(c, 3000);
+};
+const fireClimbs = function* (c) {
+  yield* until(c, () => c.ent('moat').s.on === 1, 0, 1200, 'the ice');
+  yield* go(c, 2);
+  yield* go(c, 7);
+  yield* go(c, 26);
+  yield* until(c, () => c.ent('tice').s.gone, IN_RIGHT, 300, 'the tunnel ice to melt');
+  yield* go(c, 34);
+  for (let i = 0; i < 8; i++) yield* jump(c, 0);
+  yield* go(c, 38, { max: 600 });
 };
 
 export const solutions = {
@@ -102,7 +145,11 @@ export const solutions = {
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire walks through the gate alone', scripts: { fire: fireAlone, water: idle, earth: idle } },
+        { name: 'Earth holds the gate and Water follows behind', scripts: { fire: idle, water: waterFollows, earth: earthHolds } },
+        { name: 'Fire climbs out of the moat by the drop shaft', scripts: { fire: fireClimbs, water: waterPads, earth: idle } },
+      ],
     },
   ],
   roles: {
