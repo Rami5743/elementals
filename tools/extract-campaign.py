@@ -1,5 +1,12 @@
 r"""Refresh catalog/campaign.json from the published game.
 
+Why the published bundle and not the game's source repository: the owner has collaborator access
+to the game's repository (a private fork, rami5743/elementals_fork), but it also holds campaign
+levels that are not released yet, and this repository is public. The catalogue may only describe
+what players can already see. On 2026-12-05 the extraction below was checked against that source
+for all 90 released levels -- names, groups, par, hint counts and every mechanism count agreed --
+so there is nothing to gain from switching, and something to leak.
+
 The game is at https://elementals-8iap.onrender.com/ ; its index.html names one bundle under
 assets/, which carries every campaign level as a JS object literal. This reads that bundle with a
 scanner and regexes only — it never imports or executes it — and writes the fingerprint of each
