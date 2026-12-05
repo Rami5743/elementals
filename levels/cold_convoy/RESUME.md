@@ -1,13 +1,13 @@
 # RESUME: cold_convoy (2p, Earth + Air, motor off)
 
 ## Design
-Invented idea `ice-only-under-weight`: every lake is water frozen by a heavy plate laid over its own surface, so it is ice only while Earth or the stone stands on it, and Air (who cannot glide under the low roof) can cross only escorted or over the stone's ice. The single stone is wanted as Air's ice and as the key of Earth's door, and Earth has to be on a plate the stone cannot reach while Air crosses.
+Two pits, each bridged by a wide door that is there only while something heavy stands on its plate, each ending at a door held by a heavy plate. There are exactly two heavy things, Earth and the stone, so at each crossing one is the bridge and one the key, and they have to trade posts: at bridge 1 the key is a ledge the stone cannot reach (stone = bridge), at bridge 2 the key-holder would be shut behind the door (stone = key, Earth = bridge). Key: `two-weights-trade-posts`.
 
 ## What passes
-Probe: a heavy plate wired to a pool freezes it under Earth (Earth crossed alive). No level wires anything but a freeze pad to a pool.
+check: no problems, solved in 16.1 s (pools cannot be wired to plates, so the first draft's weighed ice became wide-door bridges).
 
 ## What fails
-No level.json yet (only the scaffold).
+Too short: 16.1 s against the 30 s floor. No gems, no shortcuts, no NOTES yet.
 
 ## Next
-Write the generator, lay out the lake rooms, then the solution.
+Add a phase (a third crossing / the stone has to come back), then gems, shortcuts, notes.

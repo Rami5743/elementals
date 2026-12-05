@@ -1,94 +1,81 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Cold Convoy: Earth + Air. See NOTES.md for the design.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, leap, until, interact, wait, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const stoneX = (c) => c.ent('stone').s.x / TILE; // left edge of the stone, in tiles
+const built = (c, id) => c.ent(id).s.open === 0; // a bridge (inverted wide door) fully there
+const opened = (c, id) => c.ent(id).s.open >= 90; // a 3-tall door fully up
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Push the stone right until its left edge reaches x (guarding on Earth, like building.md says). */
+function* pushRight(c, x, max = 1200) {
+  for (let t = 0; t < max; t++) {
+    if (stoneX(c) >= x) return;
+    yield IN_RIGHT;
+  }
+  throw new Error(`earth could not push the stone to x=${x} (stone at ${stoneX(c).toFixed(2)})`);
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+// ---- the intended solution --------------------------------------------------------------------
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const air = function* (c) {
+  // 1. Get ahead of the stone, onto the near end of the first plate (the mouth), and wait for the bridge.
+  yield* go(c, 8.5);
+  c.flag('air-at-mouth');
+  yield* until(c, () => built(c, 'b1'), 0, 900, 'the stone to hold up bridge 1');
+  // 2. Across, to the shut door at the far end: standing on the bridge, which only the stone holds.
+  yield* until(c, () => c.tx >= 16.3, IN_RIGHT, 400, 'Air to reach door 1');
+  c.flag('air-at-d1');
+  yield* until(c, () => opened(c, 'd1'), 0, 1500, 'Earth to open door 1');
+  // 3. Into the hall and up the two steps to the lever, which opens door 1 for good.
+  yield* go(c, 21.4);
+  yield* leap(c, 24);
+  yield* leap(c, 20.5);
+  yield* go(c, 20);
+  yield* interact(c);
+  c.flag('lever');
+  // 4. Out of the stone's way: wait at the mouth of the second bridge.
+  yield* go(c, 27.4);
+  yield* until(c, () => built(c, 'b2'), 0, 3000, 'Earth to hold up bridge 2');
+  // 5. Across ahead of Earth (he is the bridge now) and home.
+  yield* until(c, () => opened(c, 'd2'), 0, 600, 'door 2');
+  yield* go(c, 38);
 };
 
-/** @type {import('../../kit.mjs').Solutions} */
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* waitFlag(c, 'air-at-mouth');
+  // 1. The stone onto the near end of plate 1: from now on bridge 1 is there, held by the stone.
+  yield* pushRight(c, 6.75);
+  yield* waitFlag(c, 'air-at-d1');
+  // 2. Up onto the ledge: P1 opens door 1 in front of Air. The stone cannot be pushed up here.
+  yield* go(c, 3.6);
+  yield* jump(c, -1);
+  yield* go(c, 1.8);
+  yield* waitFlag(c, 'lever');
+  // 3. Down again, and the stone across bridge 1 (Earth's own weight holds it now), through door 1
+  //    (the lever) and onto P2, which opens door 2.
+  yield* go(c, 4);
+  yield* go(c, stoneX(c) - 0.6);
+  yield* pushRight(c, 22.05);
+  // 4. Earth is the second bridge: onto its mouth, then across behind Air and home.
+  yield* go(c, 26.4);
+  yield* until(c, () => built(c, 'b2') && c.player('air').x / TILE > 28, 0, 600, 'Air to set off');
+  yield* until(c, () => c.player('air').x / TILE > 33, 0, 600, 'Air to get ahead');
+  yield* go(c, 37);
+};
+
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['earth', 'air'],
+      scripts: { earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'earth,air': {
+      earth: 'Holds door 1 from his ledge while the stone holds bridge 1; then fetches the stone to door 2 and is bridge 2 himself.',
+      air: 'Crosses on the stone, pulls the lever that frees the stone, and crosses bridge 2 ahead of Earth.',
     },
   },
 };
