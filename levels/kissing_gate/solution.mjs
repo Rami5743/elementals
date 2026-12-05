@@ -1,94 +1,115 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Kissing Gate: the gate passes only something heavy, one way; a partner goes through only
+// riding on Earth's head. Earth's own door is back on the start side, so Earth comes home each
+// time the long way, through the moat tunnel, over ice that Water holds.
+import { IN_DOWN, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
-
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
-
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const onHead = (c, who) => {
+  const me = c.me, p = c.player(who);
+  return me.grounded === 1 && Math.abs(me.y + 30 - p.y) < 3 && Math.abs(me.x + 11 - (p.x + 13)) < 16;
 };
+const frozen = (c) => c.ent('moat').s.on === 1;
+
+// Earth drops through the one-way cover at x=34 into the moat tunnel and walks home west.
+function* earthHome(c, stop) {
+  yield* go(c, 34);
+  yield* until(c, () => c.bottom >= 17 * TILE - 1 && c.me.grounded === 1, IN_DOWN, 300, 'earth to drop into the tunnel');
+  yield* until(c, () => frozen(c), 0, 3000, 'the moat to freeze');
+  yield* go(c, 2);
+  if (stop > 2) { yield* hopEast(c); yield* go(c, stop); }
+}
+
+// From the west landing (x=2) back up onto the hall floor: hop the dip at x=3 onto the grating.
+function* hopEast(c) {
+  yield* go(c, 2);
+  yield* jump(c, 1, { steerUntil: 5.5 });
+}
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const earth = function* (c) {
+  yield* waitFlag(c, 'iceGone');
+  // trip 1: Fire rides
+  yield* go(c, 17);
+  c.flag('earthReady');
+  yield* waitFlag(c, 'fireAboard');
+  yield* go(c, 20, { noHop: true });
+  yield* until(c, () => c.ent('kout').s.open >= 64, 0, 300, 'the far door');
+  yield* go(c, 27, { noHop: true });
+  c.flag('fireOff');
+  yield* waitFlag(c, 'fireClear');
+  // Earth's gem, up in the R hall
+  yield* go(c, 31);
+  yield* jump(c, 0);
+  // home the long way, over Water's ice
+  yield* earthHome(c, 16);
+  c.flag('earthHomeOnce');
+  // trip 2: Water rides
+  yield* go(c, 17);
+  c.flag('earthReady2');
+  yield* waitFlag(c, 'waterAboard');
+  yield* go(c, 20, { noHop: true });
+  yield* until(c, () => c.ent('kout').s.open >= 64, 0, 300, 'the far door');
+  yield* go(c, 27, { noHop: true });
+  c.flag('waterOff');
+  yield* waitFlag(c, 'waterOnPad');
+  yield* earthHome(c, 2);
 };
 
-/** @type {import('../../kit.mjs').Solutions} */
+/** @type {import('../../kit.mjs').Script} */
+const water = function* (c) {
+  // Water's gem, out over her own moat
+  yield* go(c, 2);
+  yield* go(c, 7);
+  yield* go(c, 22);
+  // hold the ice while Fire melts the wall
+  yield* go(c, 1);
+  c.flag('waterOnPadL');
+  yield* waitFlag(c, 'earthHomeOnce');
+  // ride through the gate
+  yield* waitFlag(c, 'earthReady2');
+  yield* hopEast(c);
+  yield* climbOnto(c, 'earth', -1);
+  c.flag('waterAboard');
+  yield* waitFlag(c, 'waterOff');
+  yield* jump(c, 1, { steerUntil: 28.5 });
+  yield* go(c, 29);
+  c.flag('waterOnPad');
+  yield* until(c, () => c.player('earth').x < 16 * TILE, 0, 3000, 'earth to get home');
+  yield* go(c, 36);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const fire = function* (c) {
+  yield* waitFlag(c, 'waterOnPadL');
+  yield* go(c, 2);
+  yield* go(c, 7);
+  yield* go(c, 26);
+  yield* until(c, () => c.ent('tice').s.gone, IN_RIGHT, 300, 'the tunnel ice to melt');
+  yield* go(c, 31);
+  yield* hopEast(c);
+  yield* go(c, 14);
+  c.flag('iceGone');
+  yield* waitFlag(c, 'earthReady');
+  yield* climbOnto(c, 'earth', -1);
+  c.flag('fireAboard');
+  yield* waitFlag(c, 'fireOff');
+  yield* jump(c, 1, { steerUntil: 33 });
+  yield* go(c, 38);
+  c.flag('fireClear');
+};
+
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth'],
+      scripts: { fire, water, earth },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth': {
+      earth: 'The only body heavy enough to open the gate: carries each partner through on its head and walks home through the moat each time.',
+      water: 'Holds the moat frozen for Earth, from the start side the first time and from the far side the second.',
+      fire: 'Melts the ice wall in the moat tunnel, the only road home for Earth.',
     },
   },
 };
