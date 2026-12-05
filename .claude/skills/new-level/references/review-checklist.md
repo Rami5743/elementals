@@ -100,7 +100,7 @@ shows what the author fixes on the way in. Do these yourself and the port has no
 - **A gem on the walking path is not a reward.** The kit's own rule is that a gem rewards a small
   detour or a clever move. Put each one a short detour away from the solution, or behind a small
   extra move; a `neutral` gem, which anyone may take, is an option where it belongs to nobody in
-  particular, and several ports gained one.
+  particular, and several ports gained one. `node tools/gem-spots.mjs <id>` finds detour spots and proves each.
 - **Signs say what happens, plainly.** "It opens while the lift goes by, and only then" replaced a
   terser line. A sign is read once, mid-play: write it as a sentence a player would say aloud.
 - **An ending that cannot be retried is eased.** A demanding last beat was made retryable before it

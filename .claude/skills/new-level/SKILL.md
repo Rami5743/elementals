@@ -204,6 +204,14 @@ player with no gem of their own can never earn the third however well they play.
 does not catch this — it only insists that the solution takes the gems that exist — but
 `node tools/audit.mjs --fast` does, and three levels reached `main` without one before it did.
 
+**Place gems with `node tools/gem-spots.mjs <id>`, not by eye.** It replays your recorded solution
+and, at regular moments, sends each player on short excursions — out left or right, with or
+without a jump, and back — while the others stand still, keeping only those after which the rest
+of the solution still wins. For each player it lists tiles at least two off the solution's path
+that such a detour reaches, each proven by placing the gem there and taking it, with the moment and
+the move. Put the gem on one, then teach that player's script the detour and run `check`. A gem on
+the path itself is no reward; a gem nothing can reach is a broken third star.
+
 Before publishing, read the solve time `check` prints. **Under 20 seconds, go back to step 4** —
 the level is too small, and the fix is another phase of the puzzle, not a longer walk. Thirty
 seconds or more is the mark to aim at.
