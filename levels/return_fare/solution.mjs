@@ -1,94 +1,86 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Return Fare: Air ferries one passenger at a time over the chasm and has to be sent home.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Air: walk off the lip with whoever is on its head and glide into the landing box. */
+function* ferry(c) {
+  yield* until(c, () => c.me.grounded !== 1, IN_RIGHT, 400, 'air to leave the lip');
+  yield* until(c, () => c.me.grounded === 1 || c.tx > 26.2, IN_RIGHT | IN_JUMP, 600, 'air to reach the far wall');
+  // against the wall: stop gliding and drop straight onto the ice
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 300, 'air to land in the box');
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/** Ride along on Air's head without pressing anything until Air has landed. */
+function* ride(c) {
+  yield* until(c, () => c.player('air').grounded !== 1, 0, 1200, 'the take-off');
+  yield* until(c, () => c.player('air').grounded === 1 && c.me.grounded === 1, 0, 600, 'the landing');
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const fire = function* (c) {
+  yield* waitFlag(c, 'water-on-pad');
+  yield* go(c, 6);
+  yield* climbOnto(c, 'air');
+  c.flag('fire-aboard');
+  yield* ride(c);
+  // Air backs away from the wall; Fire steps off its head, through the tunnel, into the lava trench
+  yield* waitFlag(c, 'air-backed');
+  yield* go(c, 37, { noHop: true });
+  c.flag('fire-in-trench');
+  yield* waitFlag(c, 'air-on-walkway');
+  yield* go(c, 34, { noHop: true });
+  c.flag('fire-home');
 };
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+
+const water = function* (c) {
+  yield* go(c, 5);
+  c.flag('water-on-pad');
+  yield* waitFlag(c, 'air-home-again');
+  // the last flight: the ice lasts five seconds after she steps off
+  yield* go(c, 6);
+  yield* climbOnto(c, 'air');
+  c.flag('water-aboard');
+  yield* ride(c);
+  // Air ducks into the tunnel and leaves her on the pool, which is her own water whether it thaws or not
+  yield* until(c, () => c.player('air').inDoor === 1, 0, 600, 'air home');
+  yield* go(c, 29);
+};
+
+const air = function* (c) {
+  yield* go(c, 7);
+  yield* waitFlag(c, 'fire-aboard');
+  yield* ferry(c);
+  yield* go(c, 24, { noHop: true });
+  c.flag('air-backed');
+  yield* waitFlag(c, 'fire-in-trench');
+  yield* go(c, 35.5, { noHop: true });
+  // the breeze carries Air to the roof; steer onto the mist walkway and walk home
+  yield* until(c, () => c.bottom <= 2 * TILE - 2, 0, 600, 'the breeze to lift air');
+  yield* until(c, () => c.tx < 33.5 && c.me.grounded === 1, IN_LEFT, 600, 'air onto the walkway');
+  c.flag('air-on-walkway');
+  yield* until(c, () => c.tx < 7.6, IN_LEFT, 900, 'air back over the plateau');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 9 * TILE, 0, 300, 'air to drop to the plateau');
+  yield* go(c, 7);
+  c.flag('air-home-again');
+  yield* waitFlag(c, 'water-aboard');
+  yield* ferry(c);
+  // straight off the ice before it thaws: the tunnel scrapes Water off onto the pool
+  yield* go(c, 32, { noHop: true });
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'air'],
+      scripts: { fire, water, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,air': {
+      fire: 'Crosses first, then stands in the lava trench so the breeze can send Air home.',
+      water: 'Holds the ice on the landing from the near cliff, then makes the last flight before it thaws.',
+      air: 'The only ferry: glides each passenger over, rides the breeze back for the next.',
     },
   },
 };
