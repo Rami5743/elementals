@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 263 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 264 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (89)
@@ -525,7 +525,7 @@ Totals: 79 campaign levels, 263 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (89)
+## 3 players — this repo (90)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -880,6 +880,10 @@ Totals: 79 campaign levels, 263 in this repo, of which 11 now ship in the campai
   - idea: a ferry that only flies downhill. Air is the only way over the chasm, it carries one passenger at a time, and every glide ends at the bottom of the far side, so after each crossing Air has to be *sent home* before it can fetch anyone else. The crossing is paid for at both ends by two different elements: Water holds the landing from the near cliff, Fire sends the ferry back from the far bank. Who flies first and who flies last follows from that, and the last flight is a race against a thaw the passenger starts herself.
   - ideas: ferry-only-flies-downhill, glide-passenger, freeze-bridge, twist-order
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-air opt:invert:door opt:pool-timed tile:lava tile:mist tile:one-way tile:water
+- **Kissing Gate** `kissing_gate` (3p: fire+water+earth) core=`earth-ferries-riders-through-a-one-way-heavy-gate` challenge=mind par=6900
+  - idea: a kissing gate: a one-body cell between two doors, floored by a heavy plate, the far door wired to the plate and the near door wired to it inverted. The way on opens only while something heavy is inside, and while it is inside the way in is shut. So nobody can hold it for anyone, a partner gets through only riding on Earth's head, and nothing ever comes back through it.
+  - ideas: kissing-gate-passes-only-what-earth-carries, head-stack, freeze-bridge, one-way-drop
+  - features: ent:door ent:freezepad ent:ice ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed tile:one-way tile:slope tile:water
 
 ## 3 players — campaign (30)
 

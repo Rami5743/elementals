@@ -1,0 +1,163 @@
+{
+  "id": "kissing_gate",
+  "name": "Kissing Gate",
+  "order": 288,
+  "description": "The gate lets one heavy body through, one way. Whoever rides on it goes too.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 6900,
+  "hints": [
+    "Nobody can hold the gate open for anyone. Look at who it does let through, and what they could carry.",
+    "A partner standing on Earth's head goes through with Earth. Earth's own door is back where you started, so Earth has to come home another way.",
+    "The way home is the moat: Water keeps it frozen and Fire melts the ice wall in the tunnel. Water holds the ice from this side while Fire melts the wall, then Earth carries Fire, walks home, carries Water, and Water holds the ice from the far pad."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##############################.#########",
+    "######################.................#",
+    "######################.................#",
+    "######################.................#",
+    "######################.................#",
+    "#..................###..../#######=#####",
+    "#..................###.../########.#####",
+    "#......................./#########.#####",
+    "#....................../##########.#####",
+    "###\\==############################.#####",
+    "####\\...............................####",
+    "#####\\..............................####",
+    "####################WWWWW###############",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      9,
+      13
+    ],
+    "water": [
+      10,
+      13
+    ],
+    "earth": [
+      12,
+      13
+    ]
+  },
+  "entities": [
+    {
+      "id": "kplate",
+      "type": "plate",
+      "x": 20,
+      "y": 13,
+      "weight": "heavy",
+      "targets": [
+        "kin",
+        "kout"
+      ]
+    },
+    {
+      "id": "kin",
+      "type": "door",
+      "x": 19,
+      "y": 12,
+      "h": 2,
+      "invert": true
+    },
+    {
+      "id": "kout",
+      "type": "door",
+      "x": 21,
+      "y": 12,
+      "h": 2
+    },
+    {
+      "id": "moat",
+      "type": "pool",
+      "x": 20,
+      "y": 17,
+      "w": 5,
+      "duration": 300
+    },
+    {
+      "id": "padL",
+      "type": "freezepad",
+      "x": 1,
+      "y": 13,
+      "targets": [
+        "moat"
+      ]
+    },
+    {
+      "id": "padR",
+      "type": "freezepad",
+      "x": 29,
+      "y": 9,
+      "targets": [
+        "moat"
+      ]
+    },
+    {
+      "id": "tice",
+      "type": "ice",
+      "x": 28,
+      "y": 15,
+      "h": 2
+    },
+    {
+      "id": "gf",
+      "type": "gem",
+      "element": "fire",
+      "x": 30,
+      "y": 5
+    },
+    {
+      "id": "gw",
+      "type": "gem",
+      "element": "water",
+      "x": 22,
+      "y": 16
+    },
+    {
+      "id": "ge",
+      "type": "gem",
+      "element": "earth",
+      "x": 31,
+      "y": 7
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 10,
+      "text": "It opens only for something heavy inside, and only one way."
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 38,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 36,
+      "y": 8
+    }
+  ]
+}
