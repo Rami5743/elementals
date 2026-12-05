@@ -1,94 +1,121 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Seat Warmer. Doors that count "seats": plates over one-tile basins of an element's own liquid.
+// Only the owner can sit in their liquid, except over Water's pools: while her pad keeps them
+// frozen, anybody can sit there. Scripts are plain per-player generators, sequenced with flags.
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const FLOOR_ROW = 16;
+const OWNER = { L: 'fire', W: 'water', M: 'earth', V: 'air' };
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Is the tile column `x` (on the floor row) deadly for me right now? */
+function deadly(c, x) {
+  const row = c.world.level ? c.world.level.tiles[FLOOR_ROW] : null;
+  const ch = row ? row[x] : '#';
+  if (!OWNER[ch] || OWNER[ch] === c.me.element) return false;
+  if (ch === 'W') {
+    for (const e of c.world.level.entities) {
+      if (e.type === 'pool' && x >= e.x && x < e.x + (e.w || 1) && c.ent(e.id).s.on) return false;
+    }
+  }
+  return true;
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/**
+ * Walk to tile x, jumping over any one-tile basin that would kill me (and, like `go`, hopping over
+ * partners in the way). Partners sitting in a basin are hopped over too.
+ */
+function* walk(c, x, max = 2400) {
+  const goal = x * TILE + TILE / 2;
+  let hold = 0;
+  for (let t = 0; t < max; t++) {
+    const d = goal - c.cx;
+    if (Math.abs(d) < 3 && c.me.grounded === 1) { yield 0; return; }
+    const dir = d > 0 ? 1 : -1;
+    const bits = dir > 0 ? IN_RIGHT : IN_LEFT;
+    if (c.me.grounded === 1 && hold <= 0) {
+      const lead = dir > 0 ? c.me.x + 24 + 10 : c.me.x - 10;
+      const ahead = Math.floor(lead / TILE);
+      const here = Math.floor(c.cx / TILE);
+      if (ahead !== here && deadly(c, ahead)) hold = 14;
+      // a partner right in front: hop over
+      for (const p of c.state.players) {
+        if (p === c.me) continue;
+        const pc = p.x + 11;
+        if (Math.abs(p.y - c.me.y) < 8 && dir * (pc - c.cx) > 0 && dir * (pc - c.cx) < 30 && Math.abs(d) > 20) hold = 14;
+      }
+    }
+    if (hold > 0) { hold--; yield bits | IN_JUMP; continue; }
+    if (!c.me.grounded) { yield Math.abs(d) < 3 ? 0 : bits; continue; }
+    yield Math.abs(d) < 3 ? 0 : bits;
+  }
+  throw new Error(`${c.me.element} could not walk to ${x} (at ${c.tx.toFixed(2)})`);
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
-};
+const open = (c, id, px = 120) => c.ent(id).s.open >= px;
+const frozen = (c, id) => c.ent(id).s.on === 1;
+const past = (c, el, x) => c.player(el).x > x * TILE + 4;
+
+function* water(c) {
+  yield* walk(c, 5); // sit in her own pool, the near seat
+  c.flag('water_seated');
+  yield* waitFlag(c, 'air_across');
+  yield* walk(c, 2); // to the freeze pad: the door shuts behind Air
+  yield* until(c, () => frozen(c, 'pool_a') && frozen(c, 'pool_b'), 0, 300, 'pools to freeze');
+  c.flag('frozen');
+  yield* until(c, () => past(c, 'fire', 14), 0, 3000, 'Fire through gate 1');
+  yield* walk(c, 34);
+  c.flag('water_home');
+}
+
+function* earth(c) {
+  yield* walk(c, 8); // the near mud seat
+  c.flag('earth_seated');
+  yield* waitFlag(c, 'fire_seated');
+  yield* waitFlag(c, 'air_seated');
+  yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1 open');
+  yield* walk(c, 21); // the far mud seat
+  c.flag('earth_far');
+  yield* until(c, () => past(c, 'air', 30), 0, 3000, 'Air home');
+  yield* walk(c, 33);
+}
+
+function* fire(c) {
+  yield* waitFlag(c, 'frozen');
+  yield* walk(c, 5); // onto the frozen near pool: anybody can sit on ice
+  c.flag('fire_seated');
+  yield* waitFlag(c, 'earth_far');
+  yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1 open');
+  yield* walk(c, 36);
+  c.flag('fire_home');
+}
+
+function* air(c) {
+  yield* waitFlag(c, 'water_seated');
+  yield* waitFlag(c, 'earth_seated');
+  yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1 open');
+  yield* walk(c, 17);
+  c.flag('air_across');
+  yield* waitFlag(c, 'frozen');
+  yield* walk(c, 18); // onto the frozen far pool
+  c.flag('air_seated');
+  yield* until(c, () => past(c, 'water', 22), 0, 3000, 'Water past the far seats');
+  yield* walk(c, 35);
+}
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth,air': {
+      fire: 'Sits on the frozen near pool so Earth can leave.',
+      water: 'Freezes both pools from the pad and crosses last, on the thaw.',
+      earth: 'Holds the mud seat on both sides of the gate.',
+      air: 'Goes first and sits on the frozen far pool.',
     },
   },
 };
