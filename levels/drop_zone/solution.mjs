@@ -128,12 +128,42 @@ const earth = function* (c) {
   yield* go(c, 31, { noHop: true }); // along the slot over the frozen pool
 };
 
+// --- shortcuts that must fail ---------------------------------------------------------------
+/** Earth never gets off: he rides Air all the way to the mist strip and on into its tunnel. */
+const earthStaysAboard = function* (c) {
+  yield* go(c, 1.3, { tol: 4 });
+  yield* waitFlag(c, 'ready-water');
+  yield* wait(c, 60);
+  yield* go(c, 3);
+  yield* waitFlag(c, 'ready-earth');
+  yield* mount(c);
+  yield* wait(c, 900);
+  yield* go(c, 31);
+};
+/** Fire does without Air: a running jump off the start bank at his pocket, then jumps at the pillar. */
+const fireJumpsAlone = function* (c) {
+  yield* go(c, 1.5);
+  for (let t = 0; t < 400; t++) {
+    if (c.bottom <= 11 * TILE && c.tx > 10.5 && c.me.grounded) break;
+    yield IN_RIGHT | (c.me.grounded && t % 30 < 15 ? IN_JUMP : 0);
+  }
+  if (!(c.bottom <= 11 * TILE && c.tx > 10.5)) throw new Error('fire could not get onto his pocket from the bank or the pit');
+  yield* until(c, () => c.bottom > 12 * TILE, IN_RIGHT, 120, 'into the shaft');
+  yield* go(c, 37, { noHop: true });
+  yield* galeUp(c);
+  yield* go(c, 35);
+};
+const idle = function* (c) { yield* wait(c, 10); };
+
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth stays on Air to the mist and walks on from there', scripts: { fire, water, earth: earthStaysAboard, air } },
+        { name: 'Fire jumps for his pocket from the bank, without Air', scripts: { fire: fireJumpsAlone, water: idle, earth: idle, air: idle } },
+      ],
     },
   ],
   roles: {

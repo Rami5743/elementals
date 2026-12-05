@@ -2,7 +2,7 @@
  "id": "drop_zone",
  "name": "Drop Zone",
  "order": 383,
- "description": "Air is the only one who flies. Everyone else gets off over their own liquid.",
+ "description": "Air is the only one who flies, and nobody else can land anywhere but in their own liquid.",
  "supports": [
   [
    "fire",
@@ -11,8 +11,12 @@
    "air"
   ]
  ],
- "parTicks": 6000,
- "hints": [],
+ "parTicks": 3900,
+ "hints": [
+  "Under the glide there is lava, water and mud. Whose liquid is whose, and what is under each pocket?",
+  "Nobody can ride Air all the way: hop off straight up over your own liquid and you fall straight down into it. Air lands only in its mist.",
+  "Fire first: his tunnel lights the gale and he melts the ice at the end of Earth's slot. Then Water, who stops on her pad under the slot. Earth rides last."
+ ],
  "spawns": {
   "earth": [
    1,
@@ -45,12 +49,12 @@
   "#..##..................................#",
   "#==##......L.#W.#...VVVVVVVVVV.........#",
   "#..##......#.##.#......................#",
-  "#==##......#.##.#MMMWWWWWWWWWW########.#",
-  "#..........#.##.######################.#",
-  "###........#.##.######################.#",
-  "############.##.######################.#",
+  "#==##......#.##.#MMMWWWWWWWWWW###=####.#",
+  "#..........#.##.#################.####.#",
+  "###........#.##.#################.####.#",
+  "############.##.#################.####.#",
   "############.##....................###.#",
-  "############.##W##################.###.#",
+  "############.##W#################W.###.#",
   "############...........................#",
   "############L###########################",
   "########################################"
