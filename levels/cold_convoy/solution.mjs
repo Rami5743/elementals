@@ -35,7 +35,8 @@ const air = function* (c) {
   yield* go(c, 21.4);
   yield* leap(c, 24);
   yield* leap(c, 20.5);
-  yield* go(c, 20);
+  yield* leap(c, 24);
+  yield* go(c, 24);
   yield* interact(c);
   if (!c.ent('lever').s.on) throw new Error(`air missed the lever (at ${c.tx.toFixed(2)}, ${(c.bottom / TILE).toFixed(2)})`);
   c.flag('lever');
@@ -45,9 +46,16 @@ const air = function* (c) {
   yield* until(c, () => c.tx >= 22.25, IN_RIGHT, 300, 'Air to the ladder spot');
   yield* wait(c, 10);
   c.flag('ladder');
+  yield* until(c, () => c.has('earth-on-ledge'), 0, 3000, 'Earth onto the hanging ledge');
+  // ...and again from the ledge: Earth's gem is on the step above it.
+  yield* go(c, 21.4);
+  yield* leap(c, 23.5);
+  yield* go(c, 23.4);
+  c.flag('ladder-2');
   yield* until(c, () => c.has('earth-gem'), 0, 3000, 'Earth to take his gem');
-  yield* go(c, 20.4);
-  yield* until(c, () => c.has('earth-down'), 0, 600, 'Earth to climb down');
+  yield* until(c, () => c.has('earth-down'), 0, 900, 'Earth to climb down');
+  yield* until(c, () => c.tx < 22.6, IN_LEFT, 200, 'Air off the ledge');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 14 * TILE - 2, 0, 120, 'Air to land');
   // 5. Home is back west, over bridge 1, and the stone is busy holding door 2: Earth is the bridge now.
   yield* go(c, 19.6);
   c.flag('air-at-d1-east');
@@ -61,7 +69,18 @@ const air = function* (c) {
   if (c.bottom > 10 * TILE + 2) throw new Error(`air missed the second step (at ${c.tx.toFixed(2)})`);
   yield* go(c, 7.4);
   yield* jump(c, 1, { hold: 12, steerUntil: 9.8 }); // over the drop
-  yield* go(c, 14);
+  yield* go(c, 15.2);
+  c.flag('air-under-shelf');
+  // 6. Home is a shelf four tiles up: only from Earth's head.
+  yield* waitFlag(c, 'earth-at-shelf');
+  yield* wait(c, 10);
+  yield* leap(c, 13.1);
+  yield* wait(c, 6);
+  for (let t = 0; t < 16; t++) yield IN_JUMP; // straight up past the lip of the shelf...
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT | IN_JUMP, 120, 'Air to land on her shelf'); // ...then over it
+  if (c.bottom > 6 * TILE + 2) throw new Error(`air missed her shelf (at ${c.tx.toFixed(2)}, ${(c.bottom / TILE).toFixed(2)})`);
+  yield* until(c, () => c.tx >= 15.3, IN_RIGHT, 60, 'Air into her door');
+  c.flag('air-home');
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -95,16 +114,42 @@ const earth = function* (c) {
   yield* leap(c, 22.1);
   yield* jump(c, 1);
   if (c.bottom > 11 * TILE + 2) throw new Error(`earth missed the ledge (at ${c.tx.toFixed(2)}, ${(c.bottom / TILE).toFixed(2)})`);
-  yield* go(c, 24.2);
+  yield* go(c, 25.2);
+  c.flag('earth-on-ledge');
+  yield* waitFlag(c, 'ladder-2');
+  yield* wait(c, 10);
+  yield* leap(c, 23.4);
+  yield* jump(c, -1);
+  if (c.bottom > 8 * TILE + 2) throw new Error(`earth missed step 2 (at ${c.tx.toFixed(2)}, ${(c.bottom / TILE).toFixed(2)})`);
+  yield* go(c, 20.3);
   c.flag('earth-gem');
-  yield* until(c, () => c.player('air').x / TILE < 21, 0, 300, 'Air to step aside');
-  yield* until(c, () => c.tx < 22.6, IN_LEFT, 300, 'Earth off the ledge');
+  yield* until(c, () => c.tx < 18.6, IN_LEFT, 300, 'Earth off step 2');
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 14 * TILE - 2, 0, 120, 'Earth to land');
   c.flag('earth-down');
   // 5. Earth is bridge 1 for Air's way home, from its far end, then walks out through door 2.
   yield* waitFlag(c, 'air-at-d1-east');
   yield* go(c, 17.5, { tol: 0.15 });
   yield* until(c, () => c.player('air').x / TILE < 7.5, 0, 900, 'Air to get off bridge 1');
+  // 6. After her, over bridge 1 (his own weight), up the steps to the loft, and be her ladder.
+  yield* until(c, () => c.tx < 4.45, IN_LEFT, 600, 'Earth back at the stone');
+  yield* jump(c, -1, { hold: 8 }); // onto the stone, home on P2
+  if (c.bottom > 13 * TILE + 2) throw new Error(`earth missed the stone (at ${c.tx.toFixed(2)})`);
+  yield* jump(c, -1, { hold: 20, steerUntil: 1.8 });
+  if (c.bottom > 12 * TILE + 2) throw new Error(`earth missed the first step (at ${c.tx.toFixed(2)})`);
+  yield* go(c, 2.45);
+  yield* jump(c, 1, { hold: 20, steerUntil: 5.6 });
+  if (c.bottom > 10 * TILE + 2) throw new Error(`earth missed the second step (at ${c.tx.toFixed(2)})`);
+  yield* waitFlag(c, 'air-under-shelf');
+  yield* go(c, 7.4);
+  yield* jump(c, 1, { hold: 12, steerUntil: 9.6 }); // over the drop
+  yield* until(c, () => c.tx >= 13.2, IN_RIGHT, 300, 'Earth to the foot of the shelf');
+  yield* wait(c, 15);
+  c.flag('earth-at-shelf');
+  yield* waitFlag(c, 'air-home');
+  // 7. Down the drop to the mouth of bridge 1, over it, through door 1 (the lever) and out by door 2.
+  yield* go(c, 9.4);
+  yield* until(c, () => c.tx < 8.55 || c.bottom > 10 * TILE + 4, IN_LEFT, 300, 'Earth over the drop');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 14 * TILE - 2, 0, 90, 'Earth to drop to the mouth');
   yield* go(c, 37);
 };
 
