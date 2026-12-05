@@ -860,7 +860,7 @@ Totals: 79 campaign levels, 260 in this repo, of which 11 now ship in the campai
   - idea: two bridges on one rope. The only two floors over the two pits are the two platforms of one pulley, so whichever bridge is down the other is up, and a bridge carries you only while the other side of the rope (whoever is standing at the bottom of the other pit) weighs at least as much as you. Outweigh it and you do not cross: you ride the bridge down, and that ride is the only thing that ever brings the other bridge up.
   - ideas: bridges-hang-from-one-rope, twist-backwards, twist-sacrifice
   - features: ent:boulder ent:box ent:elevator ent:pulley opt:elevator:loop opt:seesaw-range tile:lava
-- **Piggyback** `piggyback` (3p: fire+earth+air) core=`slow-one-crosses-as-a-passenger` challenge=motor par=7200
+- **Slowcoach** `piggyback` (3p: fire+earth+air) core=`slow-one-crosses-as-a-passenger` challenge=motor par=7200
   - idea: a rider moves at its carrier's pace, so the slowest player beats a clock only as a passenger, on a road that exists only while the clock runs.
   - ideas: slow-legs-ride-at-the-carriers-pace, timed-window, machine-strands-operator
   - features: ent:box ent:door ent:elevator ent:fan ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door

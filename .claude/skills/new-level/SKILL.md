@@ -165,6 +165,16 @@ landed, say in NOTES.md what you tried to invent first and why it did not work.
   for yourself: *if someone played this straight after the nearest level, would it feel like the
   same puzzle?*
 
+## 7½. Would it get into the game?
+
+The game's author ports levels from this repository into the campaign, and leaves most out for a
+handful of reasons that `check` and `novelty.mjs` cannot see: the action is a campaign level's
+action, the order is not really forced, the idea rests on a rule nobody can see, the roles are
+interchangeable, the level is bookkeeping or padding. **Go through
+`references/review-checklist.md` once the level passes `check`**, answer each item to yourself,
+and change the level wherever the answer is the wrong one — then the shortcut scripts, check, and
+novelty again.
+
 ## 8. Publish
 
 1. `levels/<id>/NOTES.md` — the format every level here uses: a one-line `**Introduces:** …`, then

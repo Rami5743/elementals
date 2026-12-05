@@ -9569,10 +9569,10 @@ Entities:
   "  sign_10      sign       at (29,7)  "Two bridges, one rope."
 ```
 
-## Piggyback (`piggyback`) — 3p, core `slow-one-crosses-as-a-passenger`
+## Slowcoach (`piggyback`) — 3p, core `slow-one-crosses-as-a-passenger`
 
 ```
-Piggyback (piggyback) for fire+earth+air
+Slowcoach (piggyback) for fire+earth+air
     0         1         2         3         
     0123456789012345678901234567890123456789
  0  ########################################

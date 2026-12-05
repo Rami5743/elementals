@@ -27,7 +27,7 @@ building, and if one of them is missing the design is not finished.
 0. **Size.** The recorded solution runs for at least **20 seconds** of simulated play (`check`
    prints it), and 30 or more is the mark to aim at. Duration is only a smell test — the
    requirements below are the real bar — but a solution under 20 seconds has never yet been
-   anything but a corridor. Par is at least 2.5× the solution.
+   anything but a corridor.
 
 1. **Eight or more steps that depend on each other**, in **at least three distinct states of the
    map** — after step 3 the level is a different place from the one you started in, and again later.
@@ -99,6 +99,8 @@ dead end — is a bug in the design, not a difficulty.
 
 ## Par
 
-Set `parTicks` generously: roughly twice what the solution script takes, rounded up. The third star
-is for understanding the level, not for executing it fast. A `motor: off` level with a tight par is
-a contradiction.
+Set `parTicks` to **twice the solution's ticks, rounded up to the next 300** (5 s). That is where
+the game's author lands every level he ports from here — sixteen of them measured, all between 2.0×
+and 2.2× — and he shortens anything set looser. The third star is for understanding the level, not
+for executing it fast, so 2× is the floor too: a `motor: off` level with a tighter par is a
+contradiction.

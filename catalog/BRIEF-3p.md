@@ -191,7 +191,7 @@ target.
 - **Sand Rope** `sand_rope` core=`slow-rope-is-a-sand-timer-that-strands-its-banker` motor — rope-banks-the-time-you-stood, quorum, twist-stranding
 - **Last Aboard** `last_aboard` core=`the-stone-lifts-earth-and-earth-lifts-the-rest` mind — heaviest-rider-lets-his-own-stone-go, freeze-bridge, twist-order, trigger-from-above
 - **Twin Pits** `twin_pits` core=`each-bridge-is-held-by-the-other-pit` mind — bridges-hang-from-one-rope, twist-backwards, twist-sacrifice
-- **Piggyback** `piggyback` core=`slow-one-crosses-as-a-passenger` motor — slow-legs-ride-at-the-carriers-pace, timed-window, machine-strands-operator
+- **Slowcoach** `piggyback` core=`slow-one-crosses-as-a-passenger` motor — slow-legs-ride-at-the-carriers-pace, timed-window, machine-strands-operator
 - **Cold Front** `cold_front` core=`the-tile-that-stills-the-wind-only-freezes-for-water` mind — whoever-stills-the-wind-decides-who-may-land, twist-order, twist-stranding, freeze-bridge
 - **Low Lintel** `low_lintel` core=`a-held-door-sinks-to-the-shortest-thing-under-it` mind — door-sinks-to-the-shortest, twist-undo, twist-order
 
