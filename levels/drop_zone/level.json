@@ -62,13 +62,13 @@
    "x": 20,
    "y": 13,
    "w": 10,
-   "duration": 240
+   "duration": 60
   },
   {
    "id": "pad",
    "type": "freezepad",
-   "x": 36,
-   "y": 12,
+   "x": 29,
+   "y": 17,
    "targets": [
     "landing"
    ]
@@ -90,6 +90,36 @@
    "w": 1,
    "h": 10,
    "strength": 2.7
+  },
+  {
+   "id": "ice",
+   "type": "ice",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 22,
+   "y": 8
   },
   {
    "type": "exit",

@@ -1,6 +1,6 @@
 // Drop Zone: Air is the only flier, and everybody else can only land in their own liquid.
 // Plain scripts, one per player, sequenced with flags.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 
 const HT = { fire: 30, water: 30, earth: 30, air: 28 };
 const WD = { fire: 22, water: 22, earth: 26, air: 20 };
@@ -52,6 +52,8 @@ function* flight(c, rider, back) {
   yield* until(c, () => !aboard(c, rider), IN_RIGHT | IN_JUMP, 400, `${rider} to get off`);
   if (!back) {
     yield* until(c, () => c.me.grounded, IN_RIGHT | IN_JUMP, 400, 'the landing');
+    yield* go(c, 22, { noHop: true });
+    yield* jump(c, 0, { hold: 30 }); // its gem over the mist
     return;
   }
   // turn back and glide over the pit, then drop into it
@@ -80,9 +82,14 @@ const fire = function* (c) {
   yield* waitFlag(c, 'ready-fire');
   yield* mount(c);
   yield* until(c, () => airTx(c) >= 11.6, 0, 600, 'Air over the lava');
-  yield* alight(c, 12); // straight down the shaft beside the lava
+  yield* alight(c, 11); // onto the lava itself, under his gem
+  yield* jump(c, 0, { hold: 12 });
+  yield* until(c, () => c.bottom > 12 * TILE, IN_RIGHT, 120, 'into the shaft');
   yield* go(c, 37, { noHop: true }); // the tunnel; the torch at 26 lights the gale
   yield* galeUp(c);
+  yield* go(c, 30.6);
+  yield* until(c, () => c.ent('ice').s.gone === 1, IN_LEFT, 300, 'the ice in the slot to melt');
+  c.flag('melted');
   yield* go(c, 35);
 };
 
@@ -93,13 +100,17 @@ const water = function* (c) {
   yield* waitFlag(c, 'ready-water');
   yield* mount(c);
   yield* until(c, () => airTx(c) >= 14.6, 0, 600, 'Air over the water');
-  yield* alight(c, 15);
-  yield* go(c, 34.5, { noHop: true }); // her tunnel, then down the hole into Fire's
+  yield* alight(c, 14); // onto the water itself, under her gem
+  yield* jump(c, 0, { hold: 12 });
+  yield* until(c, () => c.bottom > 12 * TILE, IN_RIGHT, 120, 'into the shaft');
+  yield* go(c, 29, { noHop: true }); // her freeze pad, right under Earth's slot
+  c.flag('frozen');
+  yield* until(c, () => c.player('earth').x > 30 * TILE, 0, 3000, 'Earth across');
+  yield* go(c, 34.5, { noHop: true }); // on along her tunnel, down the hole into Fire's
   yield* until(c, () => c.bottom >= 20 * TILE - 1 && c.me.grounded, IN_RIGHT, 200, 'drop into the lower tunnel');
   yield* go(c, 37, { noHop: true });
   yield* galeUp(c);
-  yield* go(c, 36); // her door, and her freeze pad
-  c.flag('frozen');
+  yield* go(c, 36);
 };
 
 const earth = function* (c) {
@@ -111,7 +122,9 @@ const earth = function* (c) {
   yield* mount(c);
   yield* until(c, () => airTx(c) >= 17.7, 0, 600, 'Air over the mud');
   yield* alight(c, 18); // into the mud pocket
-  yield* until(c, () => c.ent('landing').s.on === 1, 0, 600, 'the ice');
+  yield* go(c, 17.4, { noHop: true });
+  yield* jump(c, 0, { hold: 12 }); // his gem over the mud
+  yield* until(c, () => c.ent('landing').s.on === 1 && c.has('melted'), 0, 600, 'the ice');
   yield* go(c, 31, { noHop: true }); // along the slot over the frozen pool
 };
 

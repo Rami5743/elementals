@@ -7,10 +7,10 @@ Earth's mud pocket beside a one-tile slot over Water's freezable pool). Fire's t
 gale Water needs, Water freezes Earth's slot from her doorway, so: Fire, Water, then Earth with Air.
 
 ## What passes
-`check`: solved in 27.1 s, no problems (no gems yet, no shortcuts yet).
+`check`: solved in 31.1 s, 4/4 gems, no problems (no shortcut scripts yet). Water now freezes from a pad in her tunnel under the slot; Fire melts an ice block at the slot end.
 
 ## What fails
-Nothing; but under the 30 s floor and no gems.
+Nothing.
 
 ## Next
-Gems (one each, detours tied to the drops), shortcut scripts, then novelty + notes + build + catalog.
+Shortcut scripts (stack of two on Air, Earth riding to the mist, Water jumping to the slot), then novelty + notes + build + catalog.
