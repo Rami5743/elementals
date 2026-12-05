@@ -15029,3 +15029,63 @@ Entities:
   "  sign_1       sign       at (8,12)  "The rope"
   "  sign_2       sign       at (21,9)  "The plank"
 ```
+
+## Seat Warmer (`seat_warmer`) — 4p, core `water-lends-her-seats-on-ice-and-crosses-last-then-first`
+
+```
+Seat Warmer (seat_warmer) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  #..........D...............D...........#
+13  #..........D.*.............D...........#
+14  #..........D...............D......*XXXX#
+15  #f@*@.p@@..D.p..p..p..p....Df.*..p.XXXX#
+16  ###W##M######W##M##L##M#######W##W######
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (2,15)  fire (4,15)  earth (7,15)  air (8,15)
+Entities:
+  p  a_pool       plate      at (3,15)  -> gate1
+  p  a_mud        plate      at (6,15)  -> gate1
+  p  b_pool       plate      at (13,15)  -> gate1
+  p  b_mud        plate      at (16,15)  -> gate1
+  p  b_lava       plate      at (19,15)  -> gate2
+  p  b_mud2       plate      at (22,15)  -> gate2
+  p  c_pool1      plate      at (30,15)  -> gate2
+  p  c_pool2      plate      at (33,15)  -> gate2
+  W  pool_a       pool       at (3,16)  <- pad_a  duration 900
+  W  pool_b       pool       at (13,16)  <- pad_a  duration 900
+  W  pool_c1      pool       at (30,16)  <- pad_c  duration 900
+  W  pool_c2      pool       at (33,16)  <- pad_c  duration 900
+  f  pad_a        freezepad  at (1,15)  -> pool_a, pool_b
+  f  pad_c        freezepad  at (28,15)  -> pool_c1, pool_c2
+  D  gate1        door       at (11,12)  1x4  <- a_pool, a_mud, b_pool, b_mud (needs 2)
+  D  gate2        door       at (27,12)  1x4  <- b_lava, b_mud2, c_pool1, c_pool2 (needs 2)
+  *  gem_16       gem        at (3,15)  earth
+  *  gem_17       gem        at (13,13)  air
+  *  gem_18       gem        at (30,15)  fire
+  *  gem_19       gem        at (34,14)  water
+  "  sign_20      sign       at (1,12)  "A gate opens while two of its seats are filled."
+  "  sign_21      sign       at (14,12)  "Only Water sits in water. Anyone sits on ice."
+  X  exit_22      exit       at (35,14)  fire
+  X  exit_23      exit       at (36,14)  air
+  X  exit_24      exit       at (37,14)  water
+  X  exit_25      exit       at (38,14)  earth
+```

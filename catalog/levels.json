@@ -9076,6 +9076,39 @@
   ]
  },
  {
+  "id": "seat_warmer",
+  "name": "Seat Warmer",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "water-lends-her-seats-on-ice-and-crosses-last-then-first",
+  "ideas": [
+   "water-lends-her-seats-on-ice",
+   "quorum",
+   "twist-order"
+  ],
+  "order": 382,
+  "line": "gates that count seats, where Water's seats are pools: frozen from her pad, they become seats anybody can sit on. Water cannot hold the pad and a seat at once, so where she crosses decides which of her seats she can lend. At the first gate she has to stay behind on the near pad and lend both of them, the one she leaves and the one waiting for her, then cross on the thaw. At the second she has to go through ahead of everyone who holds a seat, to a pad beyond the gate, and lend the two pools waiting there.",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:pool-timed",
+   "opt:required:2",
+   "tile:lava",
+   "tile:mud",
+   "tile:water"
+  ]
+ },
+ {
   "id": "selective_draught",
   "name": "Selective Draught",
   "source": "mine",
