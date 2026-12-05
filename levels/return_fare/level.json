@@ -12,9 +12,9 @@
   ],
   "parTicks": 4500,
   "hints": [
-    "Watch where Air lands, and what has to be true there.",
-    "Air can only glide downhill. Somebody on the far side has to send it back up.",
-    "Fire crosses first and stands in the lava. Water holds the ice until the very last flight."
+    "Air can carry one of you at a time, and every flight ends at the bottom of the far side. Who brings Air back?",
+    "The landing is only ice while Water stands on her pad. Whoever leaves the near cliff last has no one to hold it.",
+    "Fire flies first and stands in the far lava to send Air home. Water flies last: step off the pad, board, go. Fire must leave the lava before you land, or the hatch stays shut."
   ],
   "tiles": [
     "########################################",
@@ -129,6 +129,12 @@
       "element": "air",
       "x": 38,
       "y": 2
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 5,
+      "text": "The breeze blows while Fire stands in lava."
     },
     {
       "type": "exit",
