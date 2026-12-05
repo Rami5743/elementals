@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 261 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 262 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (89)
+## 2 players — this repo (90)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -383,6 +383,10 @@ Totals: 79 campaign levels, 261 in this repo, of which 11 now ship in the campai
   - idea: a lift that climbs only while a timed button runs, wound lap after lap by a partner riding a little loop lift that only they can board, so the one who winds the clock never rides it.
   - ideas: winder-rides-the-loop, lift-loop, twist-undo, twist-order
   - features: ent:button ent:elevator ent:freezepad ent:pool opt:button-timed opt:button:timed opt:elevator:loop opt:pool-timed tile:lava tile:water
+- **Cold Convoy** `cold_convoy` (2p: earth+air) core=`earth-and-the-stone-are-the-only-weights-and-trade-floor-and-key-between-crossings` challenge=mind par=5100
+  - idea: two heavy things and two posts at every crossing. A bridge that stands only under something heavy, and a door at its far end that opens only under something heavy. Earth and the stone have to trade the jobs of floor and key between the first crossing and the last.
+  - ideas: two-weights-trade-posts, wide-door, invert-door, twist-undo
+  - features: ent:boulder ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door
 
 ## 2 players — campaign (34)
 

@@ -2,7 +2,7 @@
   "id": "cold_convoy",
   "name": "Cold Convoy",
   "order": 189,
-  "description": "The bridges hold only under something heavy. There are two heavy things, and two jobs at every crossing.",
+  "description": "The bridge holds only under something heavy, and so does every door. There are two heavy things.",
   "supports": [
     [
       "earth",
@@ -10,7 +10,11 @@
     ]
   ],
   "parTicks": 5100,
-  "hints": [],
+  "hints": [
+    "Count the heavy things: Earth and the stone. A crossing wants one on the bridge and one on the plate of the door at its far end.",
+    "Door 1 opens only while Earth is up in the loft, and Air has to be standing at it, on the bridge. What holds the bridge then?",
+    "Leave the stone on bridge 1 for Air and hold door 1 from the loft. Later the stone goes back home onto the plate by the start to hold the last door, so Earth has to be the bridge when Air goes home."
+  ],
   "tiles": [
     "########################################",
     "########################################",

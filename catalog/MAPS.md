@@ -4719,6 +4719,53 @@ Entities:
   "  sign_11      sign       at (24,16)  "Press again each lap, or the lift sinks."
 ```
 
+## Cold Convoy (`cold_convoy`) — 2p, core `earth-and-the-stone-are-the-only-weights-and-trade-floor-and-key-between-crossings`
+
+```
+Cold Convoy (cold_convoy) for earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ############....##.........#############
+ 4  ############...X##......l..#############
+ 5  ########.......X##.....###.#############
+ 6  ########......####.........#############
+ 7  #...............##..*......#############
+ 8  #...............##.###.....#############
+ 9  #..........pp...##.........#############
+10  #....###.#########.........#############
+11  #....###.........D.....###..........D.##
+12  ###..............D..................DX##
+13  ###p@O.@pppppppppD..................DX##
+14  #########DDDDDDDD#######################
+15  #########........#######################
+16  ##########.......#######################
+17  ##########...*...#######################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (4,13)  air (7,13)
+Entities:
+  O  stone        boulder    at (5,13)
+  p  p1           plate      at (11,9)  2x1  -> d1  weight heavy
+  p  w1           plate      at (7,13)  10x1  -> b1  weight heavy
+  D  b1           door       at (9,14)  8x1  <- w1, w1e  invert
+  p  w1e          plate      at (17,13)  -> b1  weight heavy
+  D  d1           door       at (17,11)  1x3  <- p1, lever
+  l  lever        lever      at (24,4)  -> d1
+  p  p2           plate      at (3,13)  -> d2  weight heavy
+  *  gem_8        gem        at (20,7)  earth
+  *  gem_9        gem        at (13,17)  air
+  D  d2           door       at (36,11)  1x3  <- p2
+  X  exit_11      exit       at (15,4)  air
+  X  exit_12      exit       at (37,12)  earth
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

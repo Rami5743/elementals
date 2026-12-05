@@ -153,12 +153,95 @@ const earth = function* (c) {
   yield* go(c, 37);
 };
 
+// ---- shortcuts that must fail ------------------------------------------------------------------
+
+/** Earth to his post in the loft by the intended route. */
+function* earthToPost(c) {
+  yield* go(c, 3.6);
+  yield* wait(c, 4);
+  yield* jump(c, -1, { hold: 20, steerUntil: 1.8 });
+  yield* go(c, 2.45);
+  yield* jump(c, 1, { hold: 20, steerUntil: 5.6 });
+  yield* go(c, 7.4);
+  yield* jump(c, 1, { hold: 12, steerUntil: 9.6 });
+  yield* go(c, 12);
+}
+
+/** Earth walks Air over bridge 1 himself, then runs back for his post: the bridge goes with him. */
+const earthEscortsThenRuns = function* (c) {
+  yield* go(c, 8.4);
+  yield* until(c, () => built(c, 'b1'), 0, 300, 'bridge 1');
+  yield* go(c, 15);
+  yield* waitFlag(c, 'air-at-d1');
+  yield* go(c, 4);
+  yield* earthToPost(c);
+  yield* wait(c, 3000);
+};
+const airFollowsTheEscort = function* (c) {
+  yield* until(c, () => built(c, 'b1'), 0, 600, 'bridge 1');
+  yield* until(c, () => c.tx >= 16.3, IN_RIGHT, 400, 'door 1');
+  c.flag('air-at-d1');
+  yield* until(c, () => opened(c, 'd1'), 0, 2000, 'door 1 to open');
+  if (c.bottom > 14 * TILE + 2) throw new Error('air fell into pit 1 when Earth left the bridge');
+  yield* go(c, 30);
+};
+
+/** Air takes a running jump over pit 1 while Earth holds door 1 open from the loft. */
+const earthJustHoldsDoor1 = function* (c) {
+  yield* earthToPost(c);
+  yield* wait(c, 5000);
+};
+const airJumpsThePit = function* (c) {
+  yield* until(c, () => opened(c, 'd1'), 0, 900, 'door 1 to open');
+  yield* until(c, () => c.tx >= 8.3, IN_RIGHT, 300, 'Air to the lip of pit 1');
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT | IN_JUMP, 30, 'Air to take off');
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT | IN_JUMP, 200, 'Air to land');
+  if (c.bottom > 14 * TILE + 2) throw new Error(`air landed in pit 1 (at ${c.tx.toFixed(2)})`);
+  yield* go(c, 30);
+};
+
+/** Air drops into pit 1 and tries to climb out at its far end, straight into the open door 1. */
+const airClimbsOutAtDoor1 = function* (c) {
+  yield* until(c, () => opened(c, 'd1'), 0, 900, 'door 1 to open');
+  yield* go(c, 14);
+  yield* go(c, 15.5);
+  for (let i = 0; i < 4; i++) yield* jump(c, 1, { hold: 20 });
+  if (c.bottom > 14 * TILE + 2) throw new Error(`air cannot climb out of pit 1 at its far end (at ${c.tx.toFixed(2)})`);
+  yield* go(c, 30);
+};
+
+/** Air tries to reach her shelf in the loft without Earth's head. */
+const earthWaits = function* (c) { yield* wait(c, 5800); };
+const airClimbsHomeAlone = function* (c) {
+  yield* go(c, 3.6);
+  yield* wait(c, 4);
+  yield* jump(c, -1, { hold: 20, steerUntil: 1.8 });
+  yield* go(c, 2.45);
+  yield* jump(c, 1, { hold: 20, steerUntil: 5.6 });
+  yield* go(c, 7.4);
+  yield* jump(c, 1, { hold: 12, steerUntil: 9.8 });
+  yield* go(c, 13.1);
+  for (let i = 0; i < 3; i++) {
+    for (let t = 0; t < 16; t++) yield IN_JUMP;
+    yield* until(c, () => c.me.grounded === 1, IN_RIGHT | IN_JUMP, 120, 'Air to land');
+    if (c.bottom <= 6 * TILE + 2) break;
+    yield* go(c, 13.1);
+  }
+  if (c.bottom > 6 * TILE + 2) throw new Error('air cannot reach her shelf alone');
+  yield* wait(c, 3000);
+};
+
 export const solutions = {
   sets: [
     {
       elements: ['earth', 'air'],
       scripts: { earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth walks Air over bridge 1, then runs for his post', scripts: { earth: earthEscortsThenRuns, air: airFollowsTheEscort } },
+        { name: 'Air jumps pit 1 while Earth holds door 1', scripts: { earth: earthJustHoldsDoor1, air: airJumpsThePit } },
+        { name: 'Air climbs out of pit 1 into the open door 1', scripts: { earth: earthJustHoldsDoor1, air: airClimbsOutAtDoor1 } },
+        { name: 'Air climbs to her shelf alone', scripts: { earth: earthWaits, air: airClimbsHomeAlone } },
+      ],
     },
   ],
   roles: {

@@ -4002,6 +4002,38 @@
   ]
  },
  {
+  "id": "cold_convoy",
+  "name": "Cold Convoy",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 5100,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-and-the-stone-are-the-only-weights-and-trade-floor-and-key-between-crossings",
+  "ideas": [
+   "two-weights-trade-posts",
+   "wide-door",
+   "invert-door",
+   "twist-undo"
+  ],
+  "order": 189,
+  "line": "two heavy things and two posts at every crossing. A bridge that stands only under something heavy, and a door at its far end that opens only under something heavy. Earth and the stone have to trade the jobs of floor and key between the first crossing and the last.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:wide-door"
+  ]
+ },
+ {
   "id": "cold_front",
   "name": "Cold Front",
   "source": "mine",
