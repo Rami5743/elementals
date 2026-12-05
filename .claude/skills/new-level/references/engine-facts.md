@@ -149,9 +149,15 @@ a lower bank buys roughly another tile.
 - **firewall**: Water puts it out by touching it.
 - **cracked**: Earth breaks it with a ground pound — a **new Down press while airborne**, resolving
   when Earth lands on the cracked tile. Earth is 26 px wide: if half of it is resting on the stone
-  beside the panel the pound lands on stone and nothing happens. A pound needs about three tiles of
-  headroom to get airborne first. After a smash Earth is falling again and can pound again, so
-  stacked cracked floors can be drilled in one descent.
+  beside the panel the pound lands on stone and nothing happens. After a smash Earth is falling
+  again and can pound again, so stacked cracked floors can be drilled in one descent.
+- **What a pound needs is airtime, not headroom.** The press counts only once Earth's coyote time
+  has run out — about seven ticks after leaving the ground — and before it lands. A jump gives that
+  where there is room to jump; so does **stepping off a ledge only one tile high**, which is about
+  eleven ticks of fall. Measured: Earth walking off a one-tile step onto a cracked floor under a
+  one-tile roof smashed it with Down pressed five to nine ticks after leaving the edge. So "Earth
+  cannot pound in a one-tile crawl" is true only if Earth cannot also *drop* into that crawl: a
+  step down anywhere above the panel is a way through it.
 
 ## Elevators
 
@@ -198,6 +204,30 @@ and rides there through jumps and down a lift. A one-tile-high passage scrapes i
 overhangs a floor edge while its carrier sinks on a platform catches on the edge. This is a way to
 get a crate up, and a shortcut to check for whenever a crate sits on `=` over a place someone can
 jump.
+
+## Read from the engine's own source
+
+The game's source states some rules more exactly than measuring found them. Each of these was
+checked against `kit.mjs`.
+
+- **A gem's pickup box is a 20 px square in the middle of its tile**, 6 px in from every edge. A body
+  that only clips the tile's edge walks past it. When you place a gem on a path, put it where the
+  body's *centre* passes, not merely where some of the body does.
+- **A plate senses only the bottom 8 px of its tile**, 2 px in from each side. A body pressing it has
+  to reach that strip; a plate hung in a shaft is pressed by whatever passes through its bottom
+  edge. One body standing on the join of two plates presses both.
+- **The level is won on the one tick when every player stands in their own exit at once**: body
+  centre within the exit's column, feet inside it, *on the ground*. Falling through an exit does
+  not count, a dead player blocks the win, and if a level lists two exits for one element only the
+  later one is used.
+- **A switch reacts to a fresh Interact press while you overlap it**, and only one player's press
+  counts per switch per tick. Pressing a running **timed** button restarts it from its full
+  `duration` — it never switches it off — so a timed button can be kept alive by pressing again; a
+  **hold** button is on only while someone on it keeps Interact held.
+- **Fire melts ice and Water douses a firewall from touching distance** (within 1 px), not only by
+  overlapping: standing beside the block, or under it, counts.
+- **A death restarts the whole level** in the game's default mode; checkpoints matter only in the
+  checkpoint mode. Design for the default: a mistake that kills costs everyone the whole run.
 
 ## Entities and tiles
 
