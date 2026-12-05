@@ -106,13 +106,92 @@ const air = function* (c) {
   yield* go(c, 32, { noHop: true });
 };
 
+// --- shortcuts that must fail -------------------------------------------------------------------
+
+// 1. Both passengers in one flight: a tower on Air's head, so nobody has to send Air back.
+const towerAir = function* (c) {
+  yield* homeward(c);
+  c.flag('air-home');
+  yield* waitFlag(c, 'tower-built');
+  yield* until(c, () => c.tx > 12 || c.me.dead, IN_RIGHT, 300, 'air to the lip');
+  yield* ferry(c);
+};
+const towerFire = function* (c) {
+  yield* go(c, 3);
+  yield* waitFlag(c, 'air-home');
+  yield* climbOnto(c, 'air');
+  c.flag('fire-aboard');
+  yield* ride(c);
+  yield* go(c, 34);
+};
+const towerWater = function* (c) {
+  yield* waitFlag(c, 'fire-aboard');
+  yield* go(c, 2.2);
+  yield* leap(c, 4.3);
+  yield* climbOnto(c, 'fire');
+  c.flag('tower-built');
+  yield* ride(c);
+  yield* go(c, 29);
+};
+
+// 2. Water first, while Fire keeps the breeze going from the near trench; then Fire flies with
+//    nobody on the freeze pad.
+const wfAir = function* (c) {
+  yield* homeward(c);
+  c.flag('air-home');
+  yield* waitFlag(c, 'water-aboard');
+  yield* ferry(c);
+  yield* go(c, 31, { noHop: true }); // straight off the ice: the tunnel scrapes Water off
+  c.flag('air-backed');
+  yield* homeward(c);
+  c.flag('air-home-again');
+  yield* waitFlag(c, 'fire-aboard');
+  yield* ferry(c);
+  yield* go(c, 32, { noHop: true });
+};
+const wfWater = function* (c) {
+  yield* go(c, 1); // on the pad until Air is home, so the ice is fresh for her own flight
+  yield* waitFlag(c, 'air-home');
+  yield* waitFlag(c, 'fire-hidden');
+  yield* go(c, 2.2);
+  yield* leap(c, 4.3);
+  yield* climbOnto(c, 'air');
+  c.flag('water-aboard');
+  yield* ride(c);
+  yield* waitFlag(c, 'air-backed');
+  yield* go(c, 29, { noHop: true });
+  c.flag('water-off');
+  yield* waitFlag(c, 'never');
+};
+const wfFire = function* (c) {
+  yield* go(c, 3);
+  yield* waitFlag(c, 'air-home');
+  // out of the trench (so the hatch lets Water and Air off the ice), and out of Water's way: down her stair
+  yield* go(c, 2);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'fire on the first step');
+  c.flag('fire-hidden');
+  yield* waitFlag(c, 'water-off');
+  yield* jump(c, 0, { hold: 14 });
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'fire back up');
+  yield* go(c, 3); // back in: the breeze sends Air home
+  yield* waitFlag(c, 'air-home-again');
+  yield* climbOnto(c, 'air');
+  c.flag('fire-aboard');
+  yield* ride(c);
+  yield* go(c, 34);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'air'],
       scripts: { fire, water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air carries both passengers at once', scripts: { fire: towerFire, water: towerWater, air: towerAir } },
+        { name: 'Water flies first, Fire keeps the breeze from the near trench', scripts: { fire: wfFire, water: wfWater, air: wfAir } },
+      ],
     },
   ],
   roles: {

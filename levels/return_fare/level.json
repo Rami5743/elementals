@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 4500,
   "hints": [
     "Watch where Air lands, and what has to be true there.",
     "Air can only glide downhill. Somebody on the far side has to send it back up.",
@@ -70,7 +70,7 @@
       "x": 23,
       "y": 15,
       "w": 4,
-      "duration": 360
+      "duration": 420
     },
     {
       "id": "trench_near",
