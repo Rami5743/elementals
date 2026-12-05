@@ -34,6 +34,7 @@ Coordinates are in tiles: the grid is 40 columns (x = 0–39, left to right) by 
 | `parTicks` | no | Finishing within this many ticks earns the "under par" star. Default 3600 (60 s). |
 | `description` | no | One line shown with the level. |
 | `hints` | no | Shown one at a time when players seem stuck (if hints are on). |
+| `solo` | no | *Format 4.* The groups from `supports` that **one player** can finish alone, switching between the characters (Solo in the game). Missing means none: the level is co-op only (the default, and never a flaw: levels are designed for co-op). Don't write it by hand: `node kit.mjs solo <level> --write` tests every group and records the ones that pass, and `check` fails if a listed group doesn't pass. |
 | `dark` | no | `true`: everything is dark except around the characters and lit torches. |
 
 ## 2. Tiles
@@ -137,6 +138,7 @@ Everything in this document is **level format 1** unless it is marked otherwise.
 
 - **Format 2** added `"rolls"` on boulders.
 - **Format 3** added the `pulley` entity, with its fields `"to"`, `"ratio"` and `"weights"`.
+- **Format 4** added the level field `"solo"`. A level marked solo needs format 4; without it, the level needs what it did before.
 
 - A bundle's `requires` is the format its level needs. The kit sets it from what the level actually uses.
 - A level that uses only format 1 keeps working in every version of the game.

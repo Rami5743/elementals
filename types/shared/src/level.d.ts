@@ -58,6 +58,11 @@ export interface LevelDef {
     dark?: boolean;
     hints?: string[];
     description?: string;
+    /**
+     * The groups (from `supports`) that one player can finish alone, switching between the
+     * characters (format 4). Missing means none: the level is co-op only.
+     */
+    solo?: Element[][];
 }
 export type ValidationResult = {
     ok: true;

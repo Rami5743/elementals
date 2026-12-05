@@ -29,6 +29,8 @@ Work on `main`.
   `tools/build.mjs` in the same commit as a level change, not one commit later, and never hand-edit
   `index.html`. `order` in `meta.json` orders the catalogue, and only breaks a tie on the page
   between levels that arrived in the same commit.
+- **Every evening starts with the kit check** (`ops/KIT_UPDATE.md`): `node tools/kit-update.mjs`
+  compares the kit on the game's site with this repo's and, with `--install`, takes it.
 - After any kit update, run `node tools/physics.mjs` and commit the result: `catalog/PHYSICS.md`
   is measured from the simulation, so a kit change can silently invalidate it.
   `node tools/physics.mjs --check` fails when it no longer matches.

@@ -176,6 +176,15 @@ landed, say in NOTES.md what you tried to invent first and why it did not work.
    Order numbering: 1xx for two players, 2xx for three, 3xx for four; take the next free number.
 3. Regenerate and commit:
 
+**Format 4 (kit of 2026-12-05) adds Solo, which is never a design goal.** `node kit.mjs solo <id>`
+tests, on a finished level, whether one player switching between the characters could finish a
+group; `--write` records the groups that pass in level.json's `"solo"` so the game's Solo mode can
+offer them. It is optional: a level with no `"solo"` is co-op only, which is the default and never
+a flaw. Never change a level to make it pass, and never write `"solo"` by hand — `check` fails a
+listed group that does not pass. Solutions may now also be written as `companions` (each player's
+steps, which double as computer partners; "Computer partners" in `docs/SOLUTIONS.md`). Plain
+`scripts`, which every level here uses, remain valid.
+
 **Do not reuse a campaign level's name.** The game's own levels sit in the same list as these, so
 a second "Thin Ice" is two levels a player cannot tell apart. `catalog/LEVELS.md` lists every
 campaign name, and `node tools/audit.mjs --fast` fails a clash — five slipped through before it did.

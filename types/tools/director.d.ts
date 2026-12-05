@@ -15,10 +15,16 @@ export interface Detour {
     tick: number;
     inputs: number[][];
 }
+/** The game a script plays in: the Director's run here, or a live game (a computer partner, tools/companion.ts). */
+export interface Stage {
+    readonly state: GameState;
+    readonly world: World;
+    readonly flags: Set<string>;
+}
 export declare class Ctl {
     readonly slot: number;
-    readonly dir: Director;
-    constructor(slot: number, dir: Director);
+    readonly dir: Stage;
+    constructor(slot: number, dir: Stage);
     get state(): GameState;
     get world(): World;
     get me(): PlayerState;
@@ -94,4 +100,20 @@ export declare class Director {
     }): {
         replay: Replay;
     };
+    /**
+     * Solo: the scripts play turn by turn, as one player switching between the characters would.
+     * Only the active character's script runs; the others are paused and stand still (they keep
+     * holding plates and waiting in doors, but don't keep walking or hovering). The turn passes to
+     * the next character, in the order of the group, when the script has pressed nothing for
+     * TURN_IDLE ticks (it is waiting for someone) or has finished, after SOLO_SWITCH_TICKS with
+     * nobody moving (the time to switch). The replay is solo-shaped by construction.
+     */
+    runTurns(scripts: Partial<Record<Element, Script>>, opts?: {
+        maxTicks?: number;
+    }): {
+        replay: Replay;
+        switches: number;
+    };
 }
+/** Solo turns: a script that has pressed nothing this long is waiting for someone, so the turn passes on. */
+export declare const TURN_IDLE = 30;

@@ -9,6 +9,12 @@
    "water"
   ]
  ],
+ "solo": [
+  [
+   "fire",
+   "water"
+  ]
+ ],
  "parTicks": 2400,
  "hints": [
   "Only Water can cross the pool, but a box can be pushed across it.",
