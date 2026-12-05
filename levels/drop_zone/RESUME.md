@@ -1,17 +1,16 @@
 # RESUME: drop_zone (4p, motor on, order 383)
 
 ## Design
-Air is the only flier; Fire and Water must step off its glide into their own liquid pockets (each
-the top of a shaft into a tunnel floored with that liquid), and Earth is scraped off by a low roof
-into his mud pocket, next to a landing pool that only exists frozen while Water stands on her pad on
-the far bank, which she reaches by a lift that Fire's torch (in his tunnel) powers: Fire, Water,
-then Earth with Air. Key: `each-rider-alights-in-own-liquid` (+ glide-dismount).
+Air is the only flier and the only one who can land on its strip of void mist; Fire, Water and Earth
+must each step off its glide over their own liquid (lava and water pockets over shafts to tunnels,
+Earth's mud pocket beside a one-tile slot over Water's freezable pool). Fire's tunnel lights the
+gale Water needs, Water freezes Earth's slot from her doorway, so: Fire, Water, then Earth with Air.
 
 ## What passes
-level.json validates; spawns safe. Generator: scratchpad/drop_zone/gen.mjs.
+`check`: solved in 27.1 s, no problems (no gems yet, no shortcuts yet).
 
 ## What fails
-`solution.mjs has no scripts for this group` (the scaffold is still Fire+Water).
+Nothing; but under the 30 s floor and no gems.
 
 ## Next
-Write the four scripts: mount Air, glide, hop off over the pocket, tunnels, lift, freeze, final landing.
+Gems (one each, detours tied to the drops), shortcut scripts, then novelty + notes + build + catalog.
