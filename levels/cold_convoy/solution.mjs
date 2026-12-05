@@ -62,6 +62,8 @@ const air = function* (c) {
   yield* until(c, () => built(c, 'b1'), 0, 900, 'Earth to hold up bridge 1');
   yield* go(c, 5);
   yield* until(c, () => c.tx < 4.4, IN_LEFT, 600, 'Air back at the stone'); // the stone, home on P2
+  yield* jump(c, -1, { hold: 8 }); // onto the stone first: the step at (4,10) caps a jump from here
+  if (c.bottom > 13 * TILE + 2) throw new Error(`air missed the stone (at ${c.tx.toFixed(2)})`);
   yield* jump(c, -1, { hold: 20, steerUntil: 1.8 });
   if (c.bottom > 12 * TILE + 2) throw new Error(`air missed the first step (at ${c.tx.toFixed(2)})`);
   yield* go(c, 2.45);
@@ -90,7 +92,7 @@ const earth = function* (c) {
   yield* pushRight(c, 6.75);
   yield* waitFlag(c, 'air-at-d1');
   // 2. Up onto the ledge: P1 opens door 1 in front of Air. The stone cannot be pushed up here.
-  yield* go(c, 3.6);
+  yield* go(c, 3.45); // wholly under the open column, clear of the step at (4,10)
   yield* wait(c, 4);
   yield* jump(c, -1, { hold: 20, steerUntil: 1.8 });
   if (c.bottom > 12 * TILE + 2) throw new Error(`earth missed the first step (at ${c.tx.toFixed(2)})`);
@@ -213,9 +215,15 @@ const airClimbsOutAtDoor1 = function* (c) {
 /** Air tries to reach her shelf in the loft without Earth's head. */
 const earthWaits = function* (c) { yield* wait(c, 5800); };
 const airClimbsHomeAlone = function* (c) {
-  yield* go(c, 3.6);
-  yield* wait(c, 4);
-  yield* jump(c, -1, { hold: 20, steerUntil: 1.8 });
+  // Into the loft by the plainest route (the point of this script is the shelf, not the loft):
+  // over the stone and Earth's head to the floor by the west block, then up onto it.
+  for (let t = 0; t < 70; t++) yield IN_LEFT | (t < 14 ? IN_JUMP : 0);
+  yield* wait(c, 20);
+  for (let t = 0; t < 50; t++) yield IN_LEFT | (t < 20 ? IN_JUMP : 0); // over the stone and Earth's head
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 14 * TILE - 2 && c.tx < 3.6, 0, 120, 'Air on the floor by the west block');
+  yield* wait(c, 10);
+  for (let t = 0; t < 50; t++) yield IN_LEFT | (t < 20 ? IN_JUMP : 0); // up onto the block
+  if (c.bottom > 12 * TILE + 2) throw new Error(`air missed the first step (at ${c.tx.toFixed(2)})`);
   yield* go(c, 2.45);
   yield* jump(c, 1, { hold: 20, steerUntil: 5.6 });
   yield* go(c, 7.4);

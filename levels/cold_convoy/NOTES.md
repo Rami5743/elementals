@@ -21,6 +21,14 @@ The map: the start room (left) with a heavy plate **P2** on its floor by the wes
 
 Recorded solution: 40.3 s, both gems, par 85 s.
 
+## What the moves ask of the hands
+
+Nothing is timed. Two places ask for a full, held jump: Earth's climb into the loft is two two-tile
+steps (the second over a one-tile gap — it was two tiles, at the edge of Earth's reach, until the
+step at (4,10) was added after the night it was built), and Earth's gem is two jumps from Air's head
+with about 8 px to spare. Hold Jump and either is made every time; a short tap falls back and is
+tried again.
+
 ## Why each player is needed
 
 - **Earth** is one of only two things heavy enough to hold a bridge or a door, and the only one who can move the other (the stone) or stand where the stone cannot go (P1, up the steps). He is also the ladder to Air's shelf.
@@ -28,7 +36,7 @@ Recorded solution: 40.3 s, both gems, par 85 s.
 
 ## The insight
 
-There are exactly two weights, and every crossing wants both: one as the floor and one as the key. Who takes which post is set by geography, and it is the opposite at the two ends of the level. At the first crossing the key (P1) is up a climb the stone cannot be pushed, so the stone is the floor and Earth the key. At the end the key of the last door (P2) is back in the start room and Earth has to walk out through that door himself, so the stone goes home as the key and Earth becomes the floor for Air's way back. The counter-intuitive step is pushing the stone back off the bridge it was put on, towards the start, once Air is through.
+There are exactly two weights, and every crossing wants both: one as the floor and one as the key. Who takes which post is set by geography, and it is the opposite at the two ends of the level. At the first crossing the key (P1) is up a climb the stone cannot be pushed, so the stone is the floor and Earth the key. At the end the key of the last door (P2) is back in the start room and Earth has to walk out through that door himself, so the stone goes home as the key and Earth becomes the floor for Air's way back. The counter-intuitive step is pushing the stone back off the bridge it was put on, towards the start, once Air is through. That flip is the natural reading of the map at the end rather than a forced step: the order of the last two moves is free (Air can go home over the stone's bridge before the stone goes home, and Earth then fetches it), and both orders are listed below. The first crossing is the one the level forces.
 
 ## Likely failures and how players recover
 
