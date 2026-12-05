@@ -72,6 +72,7 @@ watchdog early  trig_013ApCmACEAB2xizxnBAGwHb       Mondays 19:17, fires into th
 watchdog after  trig_016bQsbwkJ31rkpaarwnDhYm       Mondays 23:52, fires into the owner's session
 watchdog daily  trig_018MFQddeABXnY9dZ6J7gZiF       00:23 after each routine night, owner's session
 branch sync     trig_01VrSHSm9zkiUpaF48d3N6dm       hourly at :54 UTC, fires into the standing host
+kit check       trig_011mV6eNTQxQ973bkP69q3jR       17:11 Israel daily, standing host (ops/KIT_UPDATE.md)
 ```
 
 **A wake is not by itself the start of a night.** The branch sync above wakes this same standing
