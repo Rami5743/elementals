@@ -77,77 +77,137 @@ const open = (c, id, px = 120) => c.ent(id).s.open >= px;
 const frozen = (c, id) => c.ent(id).s.on === 1;
 const past = (c, el, x) => c.player(el).x > x * TILE + 4;
 
+// Map columns (must match level.json).
+const X = {
+  padA: 1, p1: 3, m1: 6, gate1: 11, // room A: pad, near pool, near mud, gate 1
+  p2: 13, m2: 16, l3: 19, m3: 22, gate2: 27, // room B: far pool + far mud of gate 1, lava + mud of gate 2
+  padC: 28, c1: 30, c2: 33, // room C: pad and the two far pools of gate 2
+  exFire: 35, exAir: 36, exWater: 37, exEarth: 38, waterGem: 34,
+};
+
+/** A hop straight up and back down (for a gem overhead). */
+function* hopUp(c, hold = 6) {
+  for (let t = 0; t < 60 && !(t > 4 && c.me.grounded); t++) yield t < hold ? IN_JUMP : 0;
+}
+
 function* water(c) {
-  // Gate 1: Water sits her own near pool so Earth and she can open the gate for Air.
-  yield* walk(c, 5);
+  // Gate 1: Water sits her own near pool so that she and Earth open the gate for Air.
+  yield* walk(c, X.p1);
   c.flag('water_seated');
   yield* waitFlag(c, 'air_across');
-  yield* walk(c, 2); // to pad A: the door shuts behind Air, and both of her gate-1 pools freeze
+  yield* walk(c, X.padA); // to pad A: the gate shuts behind Air, and both gate-1 pools freeze
   yield* until(c, () => frozen(c, 'pool_a') && frozen(c, 'pool_b'), 0, 300, 'pools to freeze');
   c.flag('frozen_a');
-  yield* until(c, () => past(c, 'fire', 11), 0, 3000, 'Fire through gate 1');
-  // Off the pad: the ice holds for 15 s. Last through gate 1, on the thaw.
-  yield* walk(c, 11);
+  yield* until(c, () => past(c, 'fire', X.gate1), 0, 3000, 'Fire through gate 1');
+  // Off the pad: the ice holds for 15 s. She is the last through gate 1, on the thaw.
+  yield* walk(c, X.gate1 + 1);
   c.flag('water_through1');
   // Gate 2: first through, to pad C, where her two far pools become seats for the others.
   yield* until(c, () => open(c, 'gate2'), 0, 1200, 'gate2 open');
-  yield* walk(c, 26);
+  yield* walk(c, X.padC);
   yield* until(c, () => frozen(c, 'pool_c1') && frozen(c, 'pool_c2'), 0, 300, 'far pools to freeze');
   c.flag('frozen_c');
-  yield* until(c, () => past(c, 'earth', 25), 0, 3000, 'Earth through gate 2');
-  yield* walk(c, 36);
+  yield* until(c, () => past(c, 'earth', X.gate2), 0, 3000, 'Earth through gate 2');
+  yield* walk(c, X.waterGem);
+  yield* hopUp(c, 10); // gem over the bank past the pools
+  yield* walk(c, X.exWater);
 }
 
 function* earth(c) {
-  yield* walk(c, 8); // the near mud seat of gate 1
+  yield* walk(c, X.m1); // the near mud seat of gate 1
   c.flag('earth_seated');
+  yield* waitFlag(c, 'frozen_a');
+  yield* walk(c, X.p1); // gem: it lies on Water's near pool, so only the ice lets Earth stand there
+  yield* walk(c, X.m1);
+  c.flag('earth_gem');
   yield* waitFlag(c, 'fire_seated');
   yield* waitFlag(c, 'air_seated');
   yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1 open');
-  yield* walk(c, 15); // the far mud seat of gate 1
+  yield* walk(c, X.m2); // the far mud seat of gate 1
   c.flag('earth_far');
   yield* waitFlag(c, 'water_through1');
-  yield* walk(c, 21); // the near mud seat of gate 2 (gate 1 may shut now: everyone is through)
+  yield* walk(c, X.m3); // the near mud seat of gate 2 (gate 1 may shut now: everyone is through)
   c.flag('earth_seated2');
   yield* waitFlag(c, 'fire_far');
   yield* until(c, () => open(c, 'gate2'), 0, 600, 'gate2 open');
-  yield* walk(c, 37);
+  yield* walk(c, X.exEarth);
 }
 
 function* fire(c) {
-  yield* waitFlag(c, 'frozen_a');
-  yield* walk(c, 5); // onto the frozen near pool: anybody can sit on ice
+  yield* waitFlag(c, 'earth_gem');
+  yield* walk(c, X.p1); // onto the frozen near pool: anybody can sit on ice
   c.flag('fire_seated');
   yield* waitFlag(c, 'earth_far');
   yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1 open');
-  yield* walk(c, 18); // the near lava seat of gate 2
+  yield* walk(c, X.l3); // the near lava seat of gate 2
   c.flag('fire_seated2');
   yield* waitFlag(c, 'air_far');
   yield* until(c, () => open(c, 'gate2'), 0, 600, 'gate2 open');
-  yield* walk(c, 32); // the second frozen far pool
+  yield* walk(c, X.c2); // the second frozen far pool
   c.flag('fire_far');
-  yield* until(c, () => past(c, 'earth', 33), 0, 3000, 'Earth past');
-  yield* until(c, () => past(c, 'water', 35), 0, 3000, 'Water home');
-  yield* walk(c, 34);
+  yield* waitFlag(c, 'air_home');
+  yield* walk(c, X.c1); // gem: on Air's seat, so only once Air has got up and while the ice holds
+  yield* walk(c, X.exFire);
 }
 
 function* air(c) {
   yield* waitFlag(c, 'water_seated');
   yield* waitFlag(c, 'earth_seated');
   yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1 open');
-  yield* walk(c, 11);
+  yield* walk(c, X.gate1 + 1);
   c.flag('air_across');
   yield* waitFlag(c, 'frozen_a');
-  yield* walk(c, 12); // onto the frozen far pool of gate 1
+  yield* walk(c, X.p2); // onto the frozen far pool of gate 1
+  yield* hopUp(c); // the gem just over her head
+  yield* walk(c, X.p2);
   c.flag('air_seated');
   yield* waitFlag(c, 'water_through1');
   yield* waitFlag(c, 'frozen_c');
   yield* until(c, () => open(c, 'gate2'), 0, 600, 'gate2 open');
-  yield* walk(c, 29); // the first frozen far pool of gate 2
+  yield* walk(c, X.c1); // the first frozen far pool of gate 2
   c.flag('air_far');
-  yield* until(c, () => past(c, 'fire', 33.5), 0, 3000, 'Fire home');
-  yield* walk(c, 35);
+  yield* until(c, () => past(c, 'earth', X.exFire) && past(c, 'water', X.exFire), 0, 3000, 'Earth and Water home');
+  yield* walk(c, X.exAir);
+  c.flag('air_home');
 }
+
+// --- Shortcuts that must fail ---------------------------------------------------------------
+
+/** Gate 1 by owners alone: Water and Earth hold the near seats, Fire and Air cross, then Earth runs for it. */
+const sc1 = {
+  water: function* (c) { yield* walk(c, X.p1); c.flag('w'); yield* waitFlag(c, 'across'); yield* walk(c, X.gate1 + 1, 1200); },
+  earth: function* (c) { yield* walk(c, X.m1); c.flag('e'); yield* waitFlag(c, 'across'); yield* walk(c, X.m2, 1200); },
+  fire: function* (c) { yield* waitFlag(c, 'w'); yield* waitFlag(c, 'e'); yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1'); yield* walk(c, X.gate1 + 1); },
+  air: function* (c) { yield* waitFlag(c, 'w'); yield* waitFlag(c, 'e'); yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1'); yield* walk(c, X.p2 + 1); c.flag('across'); },
+};
+
+/**
+ * Gate 2 without pad C: gate 1 as intended, then Water sits in her own (thawed) far pool instead
+ * of freezing both; Fire crosses, and Earth leaves her seat and runs for the closing gate.
+ */
+const sc2 = {
+  water: function* (c) {
+    yield* walk(c, X.p1); c.flag('water_seated'); yield* waitFlag(c, 'air_across'); yield* walk(c, X.padA);
+    yield* until(c, () => frozen(c, 'pool_a') && frozen(c, 'pool_b'), 0, 300, 'freeze'); c.flag('frozen_a');
+    yield* until(c, () => past(c, 'fire', X.gate1), 0, 3000, 'fire'); yield* walk(c, X.gate1 + 1); c.flag('water_through1');
+    yield* until(c, () => open(c, 'gate2'), 0, 1200, 'gate2'); yield* walk(c, X.c1); c.flag('water_far');
+  },
+  earth: function* (c) {
+    yield* walk(c, X.m1); c.flag('earth_seated'); yield* waitFlag(c, 'fire_seated'); yield* waitFlag(c, 'air_seated');
+    yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1'); yield* walk(c, X.m2); c.flag('earth_far');
+    yield* waitFlag(c, 'water_through1'); yield* walk(c, X.m3); yield* waitFlag(c, 'fire_far'); yield* walk(c, X.exEarth, 1200);
+  },
+  fire: function* (c) {
+    yield* waitFlag(c, 'frozen_a'); yield* walk(c, X.p1); c.flag('fire_seated'); yield* waitFlag(c, 'earth_far');
+    yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1'); yield* walk(c, X.l3); yield* waitFlag(c, 'water_far');
+    yield* walk(c, X.c1 + 1); c.flag('fire_far');
+  },
+  air: function* (c) {
+    yield* waitFlag(c, 'water_seated'); yield* until(c, () => open(c, 'gate1'), 0, 600, 'gate1'); yield* walk(c, X.gate1 + 1);
+    c.flag('air_across'); yield* waitFlag(c, 'frozen_a'); yield* walk(c, X.p2); c.flag('air_seated');
+    yield* waitFlag(c, 'water_far'); yield* walk(c, X.exAir, 1200);
+  },
+};
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
@@ -155,14 +215,17 @@ export const solutions = {
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'gate 1 by owners alone: Water and Earth hold, the others cross, then Earth runs for the closing gate', scripts: sc1, maxTicks: 3000 },
+        { name: 'gate 2 without pad C: Water sits her own far pool, Fire crosses, Earth runs for the closing gate', scripts: sc2, maxTicks: 4000 },
+      ],
     },
   ],
   roles: {
     'fire,water,earth,air': {
       fire: 'Sits on the frozen near pool of gate 1 so Earth can leave; holds the lava seat of gate 2, then sits on a frozen far pool.',
       water: 'Gate 1: freezes her pools from the near side and crosses last, on the thaw. Gate 2: crosses first and freezes her far pools.',
-      earth: 'Holds the mud seats: both sides of gate 1, the near side of gate 2, and is last through.',
+      earth: 'Holds the mud seats: both sides of gate 1 and the near side of gate 2, and is last through gate 2.',
       air: 'First through gate 1, sits on its frozen far pool; first of the dry-footed through gate 2, onto a frozen pool.',
     },
   },

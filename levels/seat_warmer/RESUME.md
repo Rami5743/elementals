@@ -1,13 +1,13 @@
 # RESUME — Seat Warmer (4p, motor off)
 
 ## Design
-Doors count "seats": plates over one-tile basins of an element's own liquid, held only by someone standing in that liquid, except Water's pools: while her freeze pad keeps them iced, anybody can sit there. So Water, who can't hold the pad and her seat at once, lends her seats on both sides of the gate and crosses last on the thaw. (The first plan, a crate stand-in floated into basins, failed in a probe: a crate cannot be pushed into a flush basin, and the pusher dies at the edge.)
+Doors count "seats": plates over one-tile basins of an element's own liquid, held only by someone standing in that liquid, except Water's pools: while her freeze pad keeps them iced, anybody can sit there. Gate 1: Water lends both her seats from the near side and crosses last on the thaw; gate 2: she crosses first and turns her two far pools into seats for Fire and Air.
 
 ## What passes
-Both stages (A -gate1- B -gate2- C): check reports no problems, solved in 27.0 s. Stage 2: near seats lava+mud, far seats two pools frozen from a pad on the far side; Water crosses first.
+check: no problems, 30.3 s, 4/4 gems, two shortcuts fail at the shut gate (owners alone at gate 1; gate 2 without pad C). Near seats are 5+ tiles from their gate so nobody can run under a closing gate.
 
 ## What fails
-Still short of 30 s (27.0). No gems, no shortcuts, no NOTES yet.
+Nothing in check. Not yet written: NOTES.md, meta.json, ideas.mjs key, novelty, build/catalog, par.
 
 ## Next
-Add a second gate/phase with a different use of the lent seat (pad on the far side), then gems, shortcuts, NOTES, novelty key.
+NOTES + meta + new idea key, novelty, review-checklist pass, par = 2x, build + catalog, final commit without this file.

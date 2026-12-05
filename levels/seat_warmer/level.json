@@ -14,7 +14,7 @@
   "parTicks": 3600,
   "spawns": {
     "water": [
-      3,
+      2,
       15
     ],
     "fire": [
@@ -22,11 +22,11 @@
       15
     ],
     "earth": [
-      6,
+      7,
       15
     ],
     "air": [
-      7,
+      8,
       15
     ]
   },
@@ -47,7 +47,7 @@
     "#......................................#",
     "#......................................#",
     "#......................................#",
-    "#####W##M###W##M##L##M#######W##W#######",
+    "###W##M######W##M##L##M#######W##W######",
     "########################################",
     "########################################",
     "########################################",
@@ -58,7 +58,7 @@
     {
       "id": "a_pool",
       "type": "plate",
-      "x": 5,
+      "x": 3,
       "y": 15,
       "targets": [
         "gate1"
@@ -67,7 +67,7 @@
     {
       "id": "a_mud",
       "type": "plate",
-      "x": 8,
+      "x": 6,
       "y": 15,
       "targets": [
         "gate1"
@@ -76,7 +76,7 @@
     {
       "id": "b_pool",
       "type": "plate",
-      "x": 12,
+      "x": 13,
       "y": 15,
       "targets": [
         "gate1"
@@ -85,7 +85,7 @@
     {
       "id": "b_mud",
       "type": "plate",
-      "x": 15,
+      "x": 16,
       "y": 15,
       "targets": [
         "gate1"
@@ -94,7 +94,7 @@
     {
       "id": "b_lava",
       "type": "plate",
-      "x": 18,
+      "x": 19,
       "y": 15,
       "targets": [
         "gate2"
@@ -103,7 +103,7 @@
     {
       "id": "b_mud2",
       "type": "plate",
-      "x": 21,
+      "x": 22,
       "y": 15,
       "targets": [
         "gate2"
@@ -112,7 +112,7 @@
     {
       "id": "c_pool1",
       "type": "plate",
-      "x": 29,
+      "x": 30,
       "y": 15,
       "targets": [
         "gate2"
@@ -121,7 +121,7 @@
     {
       "id": "c_pool2",
       "type": "plate",
-      "x": 32,
+      "x": 33,
       "y": 15,
       "targets": [
         "gate2"
@@ -130,7 +130,7 @@
     {
       "id": "pool_a",
       "type": "pool",
-      "x": 5,
+      "x": 3,
       "y": 16,
       "w": 1,
       "duration": 900
@@ -138,7 +138,7 @@
     {
       "id": "pool_b",
       "type": "pool",
-      "x": 12,
+      "x": 13,
       "y": 16,
       "w": 1,
       "duration": 900
@@ -146,7 +146,7 @@
     {
       "id": "pool_c1",
       "type": "pool",
-      "x": 29,
+      "x": 30,
       "y": 16,
       "w": 1,
       "duration": 900
@@ -154,7 +154,7 @@
     {
       "id": "pool_c2",
       "type": "pool",
-      "x": 32,
+      "x": 33,
       "y": 16,
       "w": 1,
       "duration": 900
@@ -162,7 +162,7 @@
     {
       "id": "pad_a",
       "type": "freezepad",
-      "x": 2,
+      "x": 1,
       "y": 15,
       "targets": [
         "pool_a",
@@ -172,7 +172,7 @@
     {
       "id": "pad_c",
       "type": "freezepad",
-      "x": 26,
+      "x": 28,
       "y": 15,
       "targets": [
         "pool_c1",
@@ -182,7 +182,7 @@
     {
       "id": "gate1",
       "type": "door",
-      "x": 10,
+      "x": 11,
       "y": 12,
       "h": 4,
       "required": 2
@@ -190,33 +190,57 @@
     {
       "id": "gate2",
       "type": "door",
-      "x": 24,
+      "x": 27,
       "y": 12,
       "h": 4,
       "required": 2
     },
     {
-      "type": "exit",
+      "type": "gem",
+      "element": "earth",
+      "x": 3,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 13,
+      "y": 13
+    },
+    {
+      "type": "gem",
       "element": "fire",
+      "x": 30,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "water",
       "x": 34,
       "y": 14
     },
     {
       "type": "exit",
-      "element": "air",
+      "element": "fire",
       "x": 35,
       "y": 14
     },
     {
       "type": "exit",
-      "element": "water",
+      "element": "air",
       "x": 36,
       "y": 14
     },
     {
       "type": "exit",
-      "element": "earth",
+      "element": "water",
       "x": 37,
+      "y": 14
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
       "y": 14
     }
   ]
