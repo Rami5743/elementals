@@ -1,0 +1,180 @@
+{
+  "id": "clockwinder",
+  "name": "Clockwinder",
+  "order": 188,
+  "description": "The lift climbs only while the clock runs, and only the one who stays behind can wind it.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Watch the button beside each little loop lift: who can stand on that lift?",
+    "The big lift climbs while a button is on, and the button runs out before the lift gets to the top. Press it again every lap.",
+    "Fire winds from the lava loop while Water rides up. Then Water waits until Fire is aboard at the bottom, and winds from the water loop."
+  ],
+  "tiles": [
+    "########################################",
+    "##################################.#####",
+    "##################################.#####",
+    "##################################.#####",
+    "##################################.#####",
+    "##################################.#####",
+    "#............................####..#####",
+    "#............................####..#####",
+    "#..................................#####",
+    "####WWWWW###########.########WWWWWW#####",
+    "####################.###################",
+    "####.###############.###################",
+    "####.###############.###################",
+    "####.###############.###################",
+    "####.###############.###################",
+    "####.###############.###################",
+    "####..####.............................#",
+    "####..####.............................#",
+    "####...................................#",
+    "####LLLLLL##############################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      16,
+      18
+    ],
+    "water": [
+      24,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 20,
+      "y": 18,
+      "path": [
+        [
+          20,
+          18
+        ],
+        [
+          20,
+          9
+        ]
+      ],
+      "speed": 0.6
+    },
+    {
+      "id": "lavaloop",
+      "type": "elevator",
+      "x": 4,
+      "y": 18,
+      "path": [
+        [
+          4,
+          18
+        ],
+        [
+          4,
+          13
+        ]
+      ],
+      "mode": "loop",
+      "pause": 50,
+      "speed": 1.5
+    },
+    {
+      "id": "waterloop",
+      "type": "elevator",
+      "x": 34,
+      "y": 8,
+      "path": [
+        [
+          34,
+          8
+        ],
+        [
+          34,
+          3
+        ]
+      ],
+      "mode": "loop",
+      "pause": 50,
+      "speed": 1.5
+    },
+    {
+      "id": "clockF",
+      "type": "button",
+      "x": 4,
+      "y": 12,
+      "mode": "timed",
+      "duration": 350,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "clockW",
+      "type": "button",
+      "x": 34,
+      "y": 2,
+      "mode": "timed",
+      "duration": 350,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 17,
+      "y": 8,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 4,
+      "y": 9,
+      "w": 5,
+      "duration": 300
+    },
+    {
+      "id": "gemF",
+      "type": "gem",
+      "element": "fire",
+      "x": 4,
+      "y": 11
+    },
+    {
+      "id": "gemW",
+      "type": "gem",
+      "element": "water",
+      "x": 34,
+      "y": 1
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 2,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 3,
+      "y": 7
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 16,
+      "text": "Press again each lap, or the lift sinks."
+    }
+  ]
+}

@@ -3967,6 +3967,41 @@
   ]
  },
  {
+  "id": "clockwinder",
+  "name": "Clockwinder",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-one-who-winds-the-lift-clock-lap-by-lap-can-never-ride-it",
+  "ideas": [
+   "winder-rides-the-loop",
+   "lift-loop",
+   "twist-undo",
+   "twist-order"
+  ],
+  "order": 188,
+  "line": "a lift that climbs only while a timed button runs, wound lap after lap by a partner riding a little loop lift that only they can board, so the one who winds the clock never rides it.",
+  "tokens": [
+   "ent:button",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:pool",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:elevator:loop",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:water"
+  ]
+ },
+ {
   "id": "cold_front",
   "name": "Cold Front",
   "source": "mine",
