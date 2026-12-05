@@ -4673,6 +4673,52 @@ Entities:
   *  gem_10       gem        at (25,12)  water
 ```
 
+## Clockwinder (`clockwinder`) — 2p, core `the-one-who-winds-the-lift-clock-lap-by-lap-can-never-ride-it`
+
+```
+Clockwinder (clockwinder) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##################################*#####
+ 2  ##################################b#####
+ 3  ##################################.#####
+ 4  ##################################.#####
+ 5  ##################################.#####
+ 6  #............................####..#####
+ 7  #.XX.........................####..#####
+ 8  #.XX.............f................E#####
+ 9  ####WWWWW###########.########WWWWWW#####
+10  ####################.###################
+11  ####*###############.###################
+12  ####b###############.###################
+13  ####.###############.###################
+14  ####.###############.###################
+15  ####.###############.###################
+16  ####..####.............................#
+17  ####..####.............................#
+18  ####E...........@...E...@..............#
+19  ####LLLLLL##############################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (16,18)  water (24,18)
+Entities:
+  E  lift         elevator   at (20,18)  <- clockF, clockW  speed 0.6  path (20,18)-(20,9)
+  E  lavaloop     elevator   at (4,18)  mode loop  speed 1.5  pause 50  path (4,18)-(4,13)
+  E  waterloop    elevator   at (34,8)  mode loop  speed 1.5  pause 50  path (34,8)-(34,3)
+  b  clockF       button     at (4,12)  -> lift  mode timed  duration 350
+  b  clockW       button     at (34,2)  -> lift  mode timed  duration 350
+  f  pad          freezepad  at (17,8)  -> pool
+  W  pool         pool       at (4,9)  5x1  <- pad  duration 300
+  *  gemF         gem        at (4,11)  fire
+  *  gemW         gem        at (34,1)  water
+  X  exit_9       exit       at (2,7)  fire
+  X  exit_10      exit       at (3,7)  water
+  "  sign_11      sign       at (24,16)  "Press again each lap, or the lift sinks."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

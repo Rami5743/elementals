@@ -24,14 +24,14 @@ function* board(c, x) { yield* leap(c, x, 14); yield* centre(c, x); }
 
 // Ride a loop lift and press its button every lap (a press on a running timed button restarts
 // it), until `stop`. On the first top stop after a press, hop for the gem in the shaft above.
-function* wind(c, loopId, topY, gemId, stop) {
+function* wind(c, loopId, topY, gemId, stop, ready = () => true) {
   let t = 0, jumpHold = 0, pressedHere = false;
   while (!stop()) {
     t++;
-    let bits = t % 2 ? IN_INTERACT : 0;
+    let bits = t % 2 && ready() ? IN_INTERACT : 0;
     const atTop = at(c, loopId, topY);
     if (atTop) {
-      if (!c.ent(gemId).s.gone && c.me.grounded === 1 && pressedHere && jumpHold === 0) jumpHold = 8;
+      if (!c.ent(gemId).s.gone && c.me.grounded === 1 && pressedHere && jumpHold === 0 && ready()) jumpHold = 8;
       pressedHere = true;
     } else if (!atTop) pressedHere = false;
     if (jumpHold > 0) { bits |= IN_JUMP; jumpHold--; }
@@ -47,11 +47,11 @@ const water = function* (c) {
   yield* until(c, () => liftY(c) <= TOP + 0.5, 0, 3000, 'the lift to reach the top');
   yield* go(c, 23); //                                     off at the top, out of Fire's way
   c.flag('water_up');
-  yield* waitFlag(c, 'fire_aboard'); //                    wind too early and the lift never comes down for Fire
   yield* go(c, 33); //                                     through the water crawl
   yield* until(c, () => at(c, 'waterloop', WATER_LOW), 0, 600, 'the water loop to come down');
   yield* board(c, 34);
-  yield* wind(c, 'waterloop', WATER_TOP, 'gemW', () => c.has('fire_up'));
+  // ride, but don't press until Fire is aboard: wind too early and the lift never comes down for him
+  yield* wind(c, 'waterloop', WATER_TOP, 'gemW', () => c.has('fire_up'), () => c.has('fire_aboard'));
   yield* until(c, () => at(c, 'waterloop', WATER_LOW) && c.me.grounded === 1, 0, 600, 'the water loop to come down');
   yield* go(c, 22);
   yield* jump(c, -1, { hold: 12, steerUntil: 18 }); //    over the open lift shaft
@@ -69,7 +69,9 @@ const fire = function* (c) {
   yield* waitFlag(c, 'water_aboard');
   yield* until(c, () => at(c, 'lavaloop', LAVA_LOW), 0, 600, 'the lava loop to come down');
   yield* board(c, 4);
-  yield* wind(c, 'lavaloop', LAVA_TOP, 'gemF', () => c.has('water_up'));
+  // Stop winding as soon as the press just made will carry the lift the rest of the way (350
+  // ticks at 0.6 px a tick is 210 px): the sooner the clock runs out, the sooner the lift is back.
+  yield* wind(c, 'lavaloop', LAVA_TOP, 'gemF', () => c.ent('gemF').s.gone && at(c, 'lavaloop', LAVA_TOP) && liftY(c) - TOP < 190);
   yield* until(c, () => at(c, 'lavaloop', LAVA_LOW) && c.me.grounded === 1, 0, 600, 'the lava loop to come down');
   yield* go(c, 19);
   yield* until(c, () => liftY(c) >= BOTTOM - 0.5, 0, 2000, 'the big lift to come back down');
