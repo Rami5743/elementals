@@ -100,6 +100,27 @@
       "strength": 0.9
     },
     {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 17,
+      "y": 19
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 32,
+      "y": 10
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 38,
+      "y": 2
+    },
+    {
       "type": "exit",
       "element": "fire",
       "x": 34,
