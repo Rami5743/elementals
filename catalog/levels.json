@@ -5185,6 +5185,42 @@
   ]
  },
  {
+  "id": "drop_zone",
+  "name": "Drop Zone",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "every-passenger-steps-off-the-glide-into-their-own-liquid",
+  "ideas": [
+   "every-rider-alights-in-its-own-liquid",
+   "glide-dismount",
+   "twist-order"
+  ],
+  "order": 383,
+  "line": "a glide nobody can ride to the end. Air is the only flier and lands only on its own void mist, and the only places anybody else can get off are pockets of their own liquid on the pillars under the flight path. So every passenger hops off in mid-air, straight up, over their own pocket, and falls straight down into it while Air flies on; and each pocket is the top of that element's own road to the far bank.",
+  "tokens": [
+   "ent:fan",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:pool",
+   "ent:torch",
+   "opt:fan:lifts-all",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "dual_embargo",
   "name": "Dual Embargo",
   "source": "mine",

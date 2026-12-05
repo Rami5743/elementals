@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 265 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 266 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (90)
@@ -1013,7 +1013,7 @@ Totals: 79 campaign levels, 265 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (85)
+## 4 players — this repo (86)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1348,6 +1348,10 @@ Totals: 79 campaign levels, 265 in this repo, of which 11 now ship in the campai
   - idea: gates that count seats, where Water's seats are pools: frozen from her pad, they become seats anybody can sit on. Water cannot hold the pad and a seat at once, so where she crosses decides which of her seats she can lend. At the first gate she has to stay behind on the near pad and lend both of them, the one she leaves and the one waiting for her, then cross on the thaw. At the second she has to go through ahead of everyone who holds a seat, to a pad beyond the gate, and lend the two pools waiting there.
   - ideas: water-lends-her-seats-on-ice, quorum, twist-order
   - features: ent:door ent:freezepad ent:plate ent:pool opt:pool-timed opt:required:2 tile:lava tile:mud tile:water
+- **Drop Zone** `drop_zone` (4p: fire+water+earth+air) core=`every-passenger-steps-off-the-glide-into-their-own-liquid` challenge=motor par=3900
+  - idea: a glide nobody can ride to the end. Air is the only flier and lands only on its own void mist, and the only places anybody else can get off are pockets of their own liquid on the pillars under the flight path. So every passenger hops off in mid-air, straight up, over their own pocket, and falls straight down into it while Air flies on; and each pocket is the top of that element's own road to the far bank.
+  - ideas: every-rider-alights-in-its-own-liquid, glide-dismount, twist-order
+  - features: ent:fan ent:freezepad ent:ice ent:pool ent:torch opt:fan:lifts-all opt:pool-timed tile:lava tile:mist tile:mud tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

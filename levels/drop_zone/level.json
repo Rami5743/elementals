@@ -1,0 +1,153 @@
+{
+ "id": "drop_zone",
+ "name": "Drop Zone",
+ "order": 383,
+ "description": "Air is the only one who flies, and nobody else can land anywhere but in their own liquid.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 3900,
+ "hints": [
+  "Under the glide there is lava, water and mud. Whose liquid is whose, and what is under each pocket?",
+  "Nobody can ride Air all the way: hop off straight up over your own liquid and you fall straight down into it. Air lands only in its mist.",
+  "Fire first: his tunnel lights the gale and he melts the ice at the end of Earth's slot. Then Water, who stops on her pad under the slot. Earth rides last."
+ ],
+ "spawns": {
+  "earth": [
+   1,
+   6
+  ],
+  "water": [
+   2,
+   6
+  ],
+  "fire": [
+   3,
+   6
+  ],
+  "air": [
+   4,
+   6
+  ]
+ },
+ "tiles": [
+  "########################################",
+  "########################################",
+  "#.......................################",
+  "#.......................################",
+  "#.......................################",
+  "#.......................################",
+  "#.......................################",
+  "#==##...................################",
+  "#..##...................################",
+  "#==##...................################",
+  "#..##..................................#",
+  "#==##......L.#W.#...VVVVVVVVVV.........#",
+  "#..##......#.##.#......................#",
+  "#==##......#.##.#MMMWWWWWWWWWW###=####.#",
+  "#..........#.##.#################.####.#",
+  "###........#.##.#################.####.#",
+  "############.##.#################.####.#",
+  "############.##....................###.#",
+  "############.##W#################W.###.#",
+  "############...........................#",
+  "############L###########################",
+  "########################################"
+ ],
+ "entities": [
+  {
+   "id": "landing",
+   "type": "pool",
+   "x": 20,
+   "y": 13,
+   "w": 10,
+   "duration": 60
+  },
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 29,
+   "y": 17,
+   "targets": [
+    "landing"
+   ]
+  },
+  {
+   "id": "torch",
+   "type": "torch",
+   "x": 26,
+   "y": 19,
+   "targets": [
+    "gale"
+   ]
+  },
+  {
+   "id": "gale",
+   "type": "fan",
+   "x": 38,
+   "y": 10,
+   "w": 1,
+   "h": 10,
+   "strength": 2.7
+  },
+  {
+   "id": "ice",
+   "type": "ice",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 31,
+   "y": 11
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 32,
+   "y": 11
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 35,
+   "y": 11
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 36,
+   "y": 11
+  }
+ ]
+}
