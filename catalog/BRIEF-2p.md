@@ -75,18 +75,19 @@ together. `twist-undo`×45, `twist-order`×19, `machine-strands-operator`×18, `
 - `whoever-stills-the-wind-decides-who-may-land` — A gale is the only way between two floors, its foot is a pool, and a light plate wired to it INVERTED lies on the same tile as the freeze pad for that pool: anybody standing there stills the wind, only Water standing there also makes ice. Going up needs wind, and for anyone but Water also ice, so Fire and Air can only ride in the thaw lag after Water steps off. Coming down needs still air, and for anyone but Water also ice, so Fire and Air can only come down while Water herself holds the tile, and Water only while somebody else does. So whoever holds the tile decides whose landing is safe, and the last one upstairs can never come down the shaft at all: the party has to send up, for no errand of its own, the one player with a private way down (Air, through its own mist) to be that last holder. A second gale with the same tile at its foot instead of its head runs the other way round: there the holder is below, so Water rides last and needs nobody.
 - `door-sinks-to-the-shortest` — A door whose plate is let go comes down onto whatever stands in its doorway and waits there at that height, and it only ever comes down, never up again until its plate is pressed. Water, Earth and the stone are 30 px, Air and the crate 28 px, so a doorway held by a body is a single-file gate that closes for good to anything taller than the shortest thing that has gone under it: anybody may follow a 30 px doorstop, but only Air (or the crate) may follow Air or the crate. A crate leaving the plate it holds therefore has to be pushed by Air and go last, a stone can be parked in a doorway as a doorstop of its own, and who stands under which door when the plate is let go is the whole plan.
 - `air-is-half-on-the-rope-whole-on-the-plank` — The game's two balances weigh Air differently: on a pulley she pulls with half a body (Fire, Water or a crate lift her), on a seesaw she weighs a whole one (only Earth lifts her; Fire or Water against her only swing the plank level). Built as two balances that look alike, each with a key over its raised pan and doors that want both keys at once, the sort is forced: Air must ride the rope and Earth must anchor the plank, and a crate can stand in for the rope's anchor only because the rider it has to outweigh is Air.
+- `ferry-only-flies-downhill` — Air's glide only ever loses height, so a ferry made of Air strands itself on the far bank after every crossing and has to be sent home before it can fetch the next passenger. The landing is held from the near bank (a pool that is ice only while Water stands on her freeze pad, and for a few seconds after), and the way home from the far bank (a breeze up the far wall that blows only while Fire stands in a lava trench, ending in a mist walkway only Air can walk). So each crossing is paid for at both ends by different elements: the first passenger has to be the one who can send the ferry back, the last has to be the one holding the landing, and her own crossing is a race against the thaw she starts by stepping off. The same trench that sends the ferry home shuts the hatch out of the landing, so the sender must give up his post before the last flight lands.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - bridge-maker-stranded-below + shared-switch-two-gates
-- every-home-costs-a-holder + hop-beats-belt
 - invert-door + lift-lands-on-its-caller
 - brake-lets-the-loader-ride + lock-per-element
 - every-lever-flips-two-doors + glide-dismount
 - shared-switch-two-gates + stand-in-carried-back-to-the-doorman
 - flying-stack-dealt-from-the-top + liquid-lane
+- ferry-only-flies-downhill + shared-switch-two-gates
 - belt-cargo + lock-per-element
 - liquid-lane + two-is-not-heavy
 - cargo-seals-its-own-lift + twist-undo

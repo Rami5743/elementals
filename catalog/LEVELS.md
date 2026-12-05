@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 261 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 262 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (89)
@@ -525,7 +525,7 @@ Totals: 79 campaign levels, 261 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (88)
+## 3 players — this repo (89)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -876,6 +876,10 @@ Totals: 79 campaign levels, 261 in this repo, of which 11 now ship in the campai
   - idea: a door that comes down onto somebody stays at their height, and only ever comes down. Water, Earth and the stone are 30 px tall; Air and the crate are 28 px. So a doorway held open by a body lets anybody follow a tall doorstop, but nothing taller can follow Air or the crate.
   - ideas: door-sinks-to-the-shortest, twist-undo, twist-order
   - features: ent:boulder ent:box ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:pool-timed opt:required:2 tile:sludge tile:water
+- **Return Fare** `return_fare` (3p: fire+water+air) core=`each-crossing-paid-at-both-banks` challenge=motor par=4500
+  - idea: a ferry that only flies downhill. Air is the only way over the chasm, it carries one passenger at a time, and every glide ends at the bottom of the far side, so after each crossing Air has to be *sent home* before it can fetch anyone else. The crossing is paid for at both ends by two different elements: Water holds the landing from the near cliff, Fire sends the ferry back from the far bank. Who flies first and who flies last follows from that, and the last flight is a race against a thaw the passenger starts herself.
+  - ideas: ferry-only-flies-downhill, glide-passenger, freeze-bridge, twist-order
+  - features: ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-air opt:invert:door opt:pool-timed tile:lava tile:mist tile:one-way tile:water
 
 ## 3 players — campaign (30)
 

@@ -9794,6 +9794,53 @@ Entities:
   "  sign_16      sign       at (27,13)  "Mind your head"
 ```
 
+## Return Fare (`return_fare`) — 3p, core `each-crossing-paid-at-both-banks`
+
+```
+Return Fare (return_fare) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #######............................^^..#
+ 2  #######.####VVVVVVVVVVVVVVVVVVVVVVV^^.*#
+ 3  #######.####...............##......^^..#
+ 4  #######.####...............##......^^..#
+ 5  #######.####...............##......^^..#
+ 6  #.......####...............##......^^..#
+ 7  #..........................##......^^..#
+ 8  #@.p@......................##......^^..#
+ 9  ##=L###V####...............##......^^..#
+10  ##.#########...............##....*.^^..#
+11  ##=#########...............##......^^..#
+12  ##.#########...............##......^^..#
+13  ##=#########...............##X..X.X^^..#
+14  ##.#########................DX.@X.X^^p.#
+15  ##=#########...........WWWW##########L##
+16  ##.#########...........#################
+17  ##=#########...........#################
+18  ##.#########...........#################
+19  ##=..............*.....#################
+20  ##WWWWWWWWWWWWWWWWWWWWW#################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (4,8)  water (1,8)  air (31,14)
+Entities:
+  f  pad          freezepad  at (1,8)  -> landing
+  W  landing      pool       at (23,15)  4x1  <- pad  duration 420
+  p  trench_near  plate      at (3,8)  -> breeze, hatch
+  p  trench_far   plate      at (37,14)  -> breeze, hatch
+  D  hatch        door       at (28,14)  <- trench_near, trench_far  invert
+  ^  breeze       fan        at (35,1)  2x14  <- trench_near, trench_far  strength 0.9
+  *  gem_water    gem        at (17,19)  water
+  *  gem_fire     gem        at (33,10)  fire
+  *  gem_air      gem        at (38,2)  air
+  "  sign_9       sign       at (29,5)  "The breeze blows while Fire stands in lava."
+  X  exit_10      exit       at (34,13)  fire
+  X  exit_11      exit       at (29,13)  water
+  X  exit_12      exit       at (32,13)  air
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
