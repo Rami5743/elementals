@@ -11,7 +11,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3900,
+  "hints": [
+    "Look at the pools under the seats: who may stand in them, and when?",
+    "Water's pad freezes her pools, and anybody can stand on ice. She can lend her seats.",
+    "Gate 1: Water is the last through, while Fire and Air keep her two seats on ice. Gate 2: Water is the first through, to the pad beyond it."
+  ],
   "spawns": {
     "water": [
       2,
@@ -218,6 +223,18 @@
       "element": "water",
       "x": 34,
       "y": 14
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 12,
+      "text": "A gate opens while two of its seats are filled."
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 12,
+      "text": "Only Water sits in water. Anyone sits on ice."
     },
     {
       "type": "exit",
