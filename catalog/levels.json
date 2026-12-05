@@ -6674,6 +6674,42 @@
   ]
  },
  {
+  "id": "kissing_gate",
+  "name": "Kissing Gate",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 6900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-ferries-riders-through-a-one-way-heavy-gate",
+  "ideas": [
+   "kissing-gate-passes-only-what-earth-carries",
+   "head-stack",
+   "freeze-bridge",
+   "one-way-drop"
+  ],
+  "order": 288,
+  "line": "a kissing gate: a one-body cell between two doors, floored by a heavy plate, the far door wired to the plate and the near door wired to it inverted. The way on opens only while something heavy is inside, and while it is inside the way in is shut. So nobody can hold it for anyone, a partner gets through only riding on Earth's head, and nothing ever comes back through it.",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "lantern",
   "name": "Lantern",
   "source": "mine",

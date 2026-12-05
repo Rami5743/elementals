@@ -9841,6 +9841,54 @@ Entities:
   X  exit_12      exit       at (32,13)  air
 ```
 
+## Kissing Gate (`kissing_gate`) — 3p, core `earth-ferries-riders-through-a-one-way-heavy-gate`
+
+```
+Kissing Gate (kissing_gate) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ##############################*#########
+ 6  ######################.................#
+ 7  ######################.........*.......#
+ 8  ######################..............X.X#
+ 9  ######################.......f......X.X#
+10  #..................###..../#######=#####
+11  #..................###.../########.#####
+12  #.X................D.D../#########.#####
+13  #fX......@@.@......DpD./##########.#####
+14  ###\==############################.#####
+15  ####\.......................I.......####
+16  #####\................*.....I.......####
+17  ####################WWWWW###############
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (9,13)  water (10,13)  earth (12,13)
+Entities:
+  p  kplate       plate      at (20,13)  -> kin, kout  weight heavy
+  D  kin          door       at (19,12)  1x2  <- kplate  invert
+  D  kout         door       at (21,12)  1x2  <- kplate
+  W  moat         pool       at (20,17)  5x1  <- padL, padR  duration 300
+  f  padL         freezepad  at (1,13)  -> moat
+  f  padR         freezepad  at (29,9)  -> moat
+  I  tice         ice        at (28,15)  1x2
+  *  gf           gem        at (30,5)  fire
+  *  gw           gem        at (22,16)  water
+  *  ge           gem        at (31,7)  earth
+  "  sign_10      sign       at (6,10)  "It opens only for something heavy inside, and only one way."
+  X  exit_11      exit       at (2,12)  earth
+  X  exit_12      exit       at (38,8)  fire
+  X  exit_13      exit       at (36,8)  water
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
