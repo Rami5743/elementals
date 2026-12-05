@@ -1,17 +1,17 @@
 # RESUME: drop_zone (4p, motor on, order 383)
 
 ## Design
-Air's glide is the only way over the chasm and always comes down short of the far bank; the only
-landing is a wide-door bridge that exists only while someone stands in a liquid pocket on a pillar
-in the chasm, so each passenger has to step off Air's head mid-flight into their own liquid (water,
-mud, lava) and close the bridge under Air before Air comes down. New key:
-`passenger-builds-the-gliders-landing` (with `glide-dismount`, `partner-builds-your-landing`).
+Air is the only flier; Fire and Water must step off its glide into their own liquid pockets (each
+the top of a shaft into a tunnel floored with that liquid), and Earth is scraped off by a low roof
+into his mud pocket, next to a landing pool that only exists frozen while Water stands on her pad on
+the far bank, which she reaches by a lift that Fire's torch (in his tunnel) powers: Fire, Water,
+then Earth with Air. Key: `each-rider-alights-in-own-liquid` (+ glide-dismount).
 
 ## What passes
-Nothing yet: the design is written, the level is still the scaffold.
+level.json validates; spawns safe. Generator: scratchpad/drop_zone/gen.mjs.
 
 ## What fails
-No level.json yet.
+`solution.mjs has no scripts for this group` (the scaffold is still Fire+Water).
 
 ## Next
-Probe Air's glide with a rider (distance, dismount), then write the generator in the scratchpad.
+Write the four scripts: mount Air, glide, hop off over the pocket, tunnels, lift, freeze, final landing.
