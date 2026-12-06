@@ -11361,6 +11361,39 @@
   ]
  },
  {
+  "id": "underpin",
+  "name": "Underpin",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "fire-fells-the-pillar-under-earths-post-from-its-foot",
+  "ideas": [
+   "post-rides-the-felled-pillar",
+   "timed-window",
+   "machine-strands-operator"
+  ],
+  "order": 191,
+  "line": "an ice pillar is one block however tall, and Fire melts all of it by touching it anywhere, so whatever stands on top comes down with it: the partner Fire let through can take the ground from under Earth's post from a storey below, and Earth rides his post down onto the next one.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:ice",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:heavy-plate",
+   "tile:mud",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "understudy",
   "name": "Understudy",
   "source": "mine",

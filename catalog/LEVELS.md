@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 269 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 270 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (91)
+## 2 players — this repo (92)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -391,6 +391,10 @@ Totals: 79 campaign levels, 269 in this repo, of which 11 now ship in the campai
   - idea: a closing gate rests on whoever is under it, at their height, and Air is two pixels too short to hold one for Water — unless Air stands on the crate or wears it, which makes Air the tall one, so the crate decides who can hold a gate for whom.
   - ideas: hat-raises-the-doorstop, door-sinks-to-the-shortest, crate-worn-as-a-hat, twist-undo
   - features: ent:box ent:button ent:door ent:plate opt:button:hold tile:one-way tile:water
+- **Underpin** `underpin` (2p: fire+earth) core=`fire-fells-the-pillar-under-earths-post-from-its-foot` challenge=motor par=3900
+  - idea: an ice pillar is one block however tall, and Fire melts all of it by touching it anywhere, so whatever stands on top comes down with it: the partner Fire let through can take the ground from under Earth's post from a storey below, and Earth rides his post down onto the next one.
+  - ideas: post-rides-the-felled-pillar, timed-window, machine-strands-operator
+  - features: ent:button ent:door ent:ice ent:plate opt:button-timed opt:button:timed opt:heavy-plate tile:mud tile:one-way
 
 ## 2 players — campaign (34)
 

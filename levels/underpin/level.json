@@ -1,0 +1,201 @@
+{
+  "id": "underpin",
+  "order": 191,
+  "name": "Underpin",
+  "description": "Earth holds the way open from the top of an ice pillar. Fire can only reach its foot.",
+  "supports": [
+    [
+      "fire",
+      "earth"
+    ]
+  ],
+  "parTicks": 3900,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "############.###########################",
+    "############.###########################",
+    "#............###########################",
+    "#............###########################",
+    "#......................#################",
+    "###..########MMMMMMMMM.#################",
+    "###..#################.#################",
+    "###....................#################",
+    "###..#################..################",
+    "###..#################.#################",
+    "###....................#################",
+    "###..#################.#################",
+    "###..################...################",
+    "###..............................#######",
+    "###..............................#######",
+    "###..............................#######",
+    "#############=######################..##",
+    "#############.........................##",
+    "#############MMMMMMMMMMMMMMMMMMMMMM#####",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      8,
+      6
+    ],
+    "earth": [
+      12,
+      2
+    ]
+  },
+  "entities": [
+    {
+      "id": "lesson",
+      "type": "ice",
+      "x": 12,
+      "y": 3,
+      "h": 4
+    },
+    {
+      "id": "postA",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 22,
+      "y": 6,
+      "targets": [
+        "d1"
+      ]
+    },
+    {
+      "id": "pillarA",
+      "type": "ice",
+      "x": 22,
+      "y": 7,
+      "h": 3
+    },
+    {
+      "id": "d1",
+      "type": "door",
+      "x": 3,
+      "y": 7,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "postB",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 22,
+      "y": 10,
+      "targets": [
+        "d2"
+      ]
+    },
+    {
+      "id": "pillarB",
+      "type": "ice",
+      "x": 22,
+      "y": 11,
+      "h": 2
+    },
+    {
+      "id": "d2",
+      "type": "door",
+      "x": 3,
+      "y": 10,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "postC",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 22,
+      "y": 13,
+      "targets": [
+        "d3"
+      ]
+    },
+    {
+      "id": "pillarC",
+      "type": "ice",
+      "x": 22,
+      "y": 14,
+      "h": 4
+    },
+    {
+      "id": "d3",
+      "type": "door",
+      "x": 3,
+      "y": 13,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 12,
+      "y": 17,
+      "targets": [
+        "d4"
+      ]
+    },
+    {
+      "id": "d4",
+      "type": "door",
+      "x": 30,
+      "y": 15,
+      "h": 3
+    },
+    {
+      "id": "bell",
+      "type": "button",
+      "mode": "timed",
+      "duration": 470,
+      "x": 32,
+      "y": 17,
+      "targets": [
+        "d5"
+      ]
+    },
+    {
+      "id": "d5",
+      "type": "door",
+      "x": 35,
+      "y": 19,
+      "h": 1
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 23,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 22,
+      "y": 14
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 28,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 36,
+      "y": 18
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 4,
+      "text": "Touch an ice pillar anywhere and all of it melts."
+    }
+  ],
+  "hints": [
+    "Fire can touch the bottom of each ice pillar from the passage beside it. What is standing on top?",
+    "An ice pillar melts all at once, wherever Fire touches it, and whatever stands on top comes down with it: plate, Earth and all.",
+    "Earth stands on each plate and stays there; Fire rides the trapdoor down and melts that pillar from below. Last, Earth holds the scale until Fire is out of the bell room, then runs for the crawl."
+  ]
+}

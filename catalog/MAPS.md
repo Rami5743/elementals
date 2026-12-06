@@ -4812,6 +4812,59 @@ Entities:
   X  exit_11      exit       at (38,14)  air
 ```
 
+## Underpin (`underpin`) — 2p, core `fire-fells-the-pillar-under-earths-post-from-its-foot`
+
+```
+Underpin (underpin) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ############@###########################
+ 3  ############I###########################
+ 4  #...........I###########################
+ 5  #...........I###########################
+ 6  #.......@...I.........p#################
+ 7  ###DD########MMMMMMMMMI#################
+ 8  ###DD#################I#################
+ 9  ###...................I#################
+10  ###DD#################p*################
+11  ###DD#################I#################
+12  ###...................I#################
+13  ###DD#################p#################
+14  ###DD################.*.################
+15  ###...................I.......D..#######
+16  ###...................I.....X.D..#######
+17  ###.........p.........I.....X.D.b#######
+18  #############=######################X.##
+19  #############......................DX.##
+20  #############MMMMMMMMMMMMMMMMMMMMMM#####
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (8,6)  earth (12,2)
+Entities:
+  I  lesson       ice        at (12,3)  1x4
+  p  postA        plate      at (22,6)  -> d1  weight heavy
+  I  pillarA      ice        at (22,7)  1x3
+  D  d1           door       at (3,7)  2x2  <- postA
+  p  postB        plate      at (22,10)  -> d2  weight heavy
+  I  pillarB      ice        at (22,11)  1x2
+  D  d2           door       at (3,10)  2x2  <- postB
+  p  postC        plate      at (22,13)  -> d3  weight heavy
+  I  pillarC      ice        at (22,14)  1x4
+  D  d3           door       at (3,13)  2x2  <- postC
+  p  scale        plate      at (12,17)  -> d4  weight heavy
+  D  d4           door       at (30,15)  1x3  <- scale
+  b  bell         button     at (32,17)  -> d5  mode timed  duration 470
+  D  d5           door       at (35,19)  <- bell
+  *  gem_14       gem        at (23,10)  earth
+  *  gem_15       gem        at (22,14)  fire
+  X  exit_16      exit       at (28,16)  fire
+  X  exit_17      exit       at (36,18)  earth
+  "  sign_18      sign       at (1,4)  "Touch an ice pillar anywhere and all of it melts."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
