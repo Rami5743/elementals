@@ -24,21 +24,17 @@ function* landBelow(c, y, max = 300) {
   yield* until(c, () => c.me.grounded === 1 && feet(c) > y, 0, max, `${c.me.element} to land below row ${y}`);
 }
 
-function* spin(c) {
-  yield* go(c, 10);
-  yield* until(c, () => c.me.y < 6.9 * TILE, IN_JUMP, 60, 'Air up to the turbine');
-  yield* landBelow(c, 8.5);
-}
-
-const fireBackInHall = (c) => lit(c) && c.player('fire').y < 9 * TILE && c.player('fire').x < 17 * TILE;
+const fireAt = (c, x0, x1) => c.player('fire').x > x0 * TILE && c.player('fire').x < x1 * TILE;
+const fireInHall = (c) => fireAt(c, 0, 17) && c.player('fire').y < 9 * TILE && c.player('fire').grounded === 1;
 
 function* air(c) {
-  yield* until(c, () => gone(c, 'ice'), 0, 1200, 'Fire to melt the ice');
-  yield* spin(c); // opens the lava tunnel for Fire's first trip
-  yield* go(c, 2);
-  yield* until(c, () => lit(c), 0, 4000, 'Fire to light the torch');
-  yield* spin(c); // with the torch lit, the turbine opens her hatch for a while
-  yield* go(c, 1);
+  yield* go(c, 4); // into her mist: the seat opens the lava tunnel
+  yield* until(c, () => fireAt(c, 26.5, 29) && c.player('fire').y < 9 * TILE, 0, 3000, 'Fire through the tunnel');
+  yield* go(c, 2); // the tunnel shuts behind him
+  yield* until(c, () => lit(c) && fireInHall(c), 0, 4000, 'Fire back in the hall with the torch lit');
+  yield* go(c, 4); // open the tunnel for his second trip
+  yield* until(c, () => fireAt(c, 18, 40), 0, 2000, 'Fire through the tunnel again');
+  yield* go(c, 1); // her hatch: open since the torch was lit
   yield* landBelow(c, 18.5);
   yield* go(c, 5); // her gem is up under the roof of her room: a jump only she has
   yield* until(c, () => c.me.y < 15.6 * TILE, IN_JUMP, 60, 'Air up to her gem');
@@ -47,29 +43,25 @@ function* air(c) {
 }
 
 function* water(c) {
-  yield* go(c, 12); // stand on the ice
-  yield* until(c, () => gone(c, 'ice'), 0, 2000, 'Fire to melt the ice under Water');
+  yield* until(c, () => isOpen(c, 'trap'), 0, 1200, 'Fire to light the lamp over her hatch');
+  yield* go(c, 12);
   yield* landBelow(c, 10.5);
   yield* go(c, 28);
-  yield* until(c, () => c.player('fire').x > 27.5 * TILE && c.player('fire').y < 9 * TILE, 0, 2000, 'Fire on his hatch');
+  yield* until(c, () => fireAt(c, 27.5, 29) && c.player('fire').y < 9 * TILE, 0, 3000, 'Fire on his hatch');
   yield* until(c, () => gone(c, 'flames'), IN_JUMP, 60, 'the flames to go out'); // jump into them from below
   yield* landBelow(c, 10.5);
   yield* go(c, 27);
 }
 
 function* fire(c) {
-  yield* until(c, () => c.player('water').x > 11.9 * TILE && c.player('water').grounded === 1, 0, 600, 'Water on her hatch');
-  // Edge up beside Water on the rock: his toes are over the ice, and he stands still.
-  yield* until(c, () => c.me.x + 22 >= 386, IN_RIGHT, 300, 'Fire to the edge of the ice');
-  yield* until(c, () => gone(c, 'ice'), 0, 600, 'the ice to melt');
-  yield* wait(c, 10);
-  // His gem lies in the nook under the ice: the drop is harmless for him, and he jumps out.
-  yield* until(c, () => c.player("water").x > 13.5 * TILE, 0, 300, "Water on into her crawl");
+  yield* go(c, 14); // over Water's hatch to the lamp: lighting it opens her hatch
+  yield* until(c, () => isOpen(c, 'trap'), 0, 120, 'the hatch to open');
+  // His gem lies in the nook under her hatch: the drop is harmless for him, and he jumps out.
+  yield* until(c, () => c.player('water').x > 13.5 * TILE, 0, 600, 'Water on into her crawl');
   yield* go(c, 12);
   yield* landBelow(c, 9.5);
   for (let t = 0; t < 120 && !(t > 5 && c.me.grounded === 1 && feet(c) < 9.1); t++) yield (t < 16 ? IN_JUMP : 0) | (t > 10 ? IN_RIGHT : 0);
   yield* until(c, () => isOpen(c, 'gate'), 0, 1200, 'the gate to the lava tunnel');
-  yield* bound(c, 14); // over the open hatch
   yield* go(c, 28); // through the lava tunnel onto the flames
   yield* until(c, () => gone(c, 'flames'), 0, 2000, 'Water to put out the flames');
   yield* until(c, () => c.me.grounded === 1 && feet(c) > 10.5, 0, 200, 'Fire to come down');
@@ -77,12 +69,45 @@ function* fire(c) {
   // Along the lava to the gale, up it, and back along the corridor past the torch.
   yield* until(c, () => c.me.y < 3.6 * TILE, IN_RIGHT, 600, 'Fire up the gale');
   yield* until(c, () => c.me.grounded === 1 && c.tx < 34.5, IN_LEFT, 200, 'Fire into the corridor');
-  yield* go(c, 13);
+  yield* go(c, 3);
   yield* landBelow(c, 8.5);
   yield* until(c, () => isOpen(c, 'gate'), 0, 2000, 'Air to open the tunnel again');
+  yield* go(c, 11);
+  yield* bound(c, 13); // over Water's open hatch
   yield* go(c, 28);
   yield* landBelow(c, 10.5);
   yield* go(c, 31);
+}
+
+// ---- Shortcuts that must fail ----
+
+/** Air sits in her mist for good, holding the tunnel open. */
+function* airHoldsTheSeat(c) {
+  yield* go(c, 4);
+  yield* until(c, () => false, 0, 6000, 'nothing');
+}
+
+/** Water walks the lava tunnel to put the flames out from above. */
+function* waterTakesTheTunnel(c) {
+  yield* until(c, () => isOpen(c, 'gate'), 0, 600, 'the gate');
+  yield* go(c, 28);
+}
+
+/** Air goes for her hatch straight away. */
+function* airGoesEarly(c) {
+  yield* go(c, 1);
+  yield* until(c, () => false, 0, 6000, 'a hatch that only the torch opens');
+}
+
+/** Air takes her hatch the moment the torch is lit, and never goes back to her seat. */
+function* airDropsOnTheTorch(c) {
+  yield* go(c, 4);
+  yield* until(c, () => fireAt(c, 26.5, 29) && c.player('fire').y < 9 * TILE, 0, 3000, 'Fire through the tunnel');
+  yield* go(c, 2);
+  yield* until(c, () => lit(c), 0, 4000, 'the torch');
+  yield* go(c, 1);
+  yield* landBelow(c, 18.5);
+  yield* go(c, 8);
 }
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -91,7 +116,11 @@ export const solutions = {
     {
       elements: ['fire', 'water', 'air'],
       scripts: { fire, water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Water walks the lava tunnel to put the flames out from above', scripts: { air: airHoldsTheSeat, water: waterTakesTheTunnel }, maxTicks: 1500 },
+        { name: 'Air takes her hatch before the torch is lit', scripts: { air: airGoesEarly }, maxTicks: 1500 },
+        { name: 'Air drops as soon as the torch is lit, leaving the tunnel shut for Fire', scripts: { fire, water, air: airDropsOnTheTorch }, maxTicks: 4000 },
+      ],
     },
   ],
   roles: {

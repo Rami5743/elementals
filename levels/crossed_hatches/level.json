@@ -10,19 +10,23 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 2700,
+  "hints": [
+    "Look at where each hatch can be reached from. Nobody but Fire can walk to the flames.",
+    "Water puts out flames by touching them from any side, including from underneath.",
+    "Fire lights the lamp so Water can go down first. Then Fire waits on his flames while Water comes round underneath and jumps into them, and Air has to open the tunnel for him twice."
+  ],
   "tiles": [
     "########################################",
     "########################################",
-    "#############.......................####",
-    "#############.......................####",
-    "#############.#####################.####",
-    "#############.#####################.####",
+    "###.................................####",
+    "###.................................####",
+    "###.###############################.####",
+    "###.###############################.####",
     "#................##################.####",
     "#................##################.####",
     "#............................######.####",
-    "#.##########.####LLLLLLLLLL#.######.####",
+    "#.##V#######.####LLLLLLLLLL#.######.####",
     "#.##########.................##.###.####",
     "#.############WWWWWWWWWWWWW.........####",
     "#.###########################LL#LLLL####",
@@ -38,11 +42,11 @@
   ],
   "spawns": {
     "fire": [
-      4,
+      6,
       8
     ],
     "water": [
-      8,
+      7,
       8
     ],
     "air": [
@@ -52,10 +56,30 @@
   },
   "entities": [
     {
-      "id": "ice",
-      "type": "ice",
+      "id": "trap",
+      "type": "door",
       "x": 12,
-      "y": 9
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "lamp",
+      "type": "torch",
+      "x": 14,
+      "y": 8,
+      "targets": [
+        "trap"
+      ]
+    },
+    {
+      "id": "seat",
+      "type": "plate",
+      "x": 4,
+      "y": 8,
+      "targets": [
+        "gate"
+      ]
     },
     {
       "id": "flames",
@@ -69,19 +93,7 @@
       "x": 17,
       "y": 8,
       "w": 1,
-      "h": 1,
-      "latch": true
-    },
-    {
-      "id": "wind",
-      "type": "turbine",
-      "x": 10,
-      "y": 6,
-      "duration": 600,
-      "targets": [
-        "gate",
-        "hatch"
-      ]
+      "h": 1
     },
     {
       "id": "gale",
@@ -107,8 +119,7 @@
       "x": 1,
       "y": 9,
       "w": 1,
-      "h": 1,
-      "required": 2
+      "h": 1
     },
     {
       "type": "gem",
