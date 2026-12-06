@@ -36,10 +36,13 @@ function* eastThroughTheGate(c, home) {
 
 // ---------- Fire: the lava key, until the crate drops in beside him ----------
 const fire = function* (c) {
-  yield* go(c, 2.5);                                   // into the nook of his lava, on the west key
+  yield* go(c, 2.5);                                   // into his lava, on the west key
   yield* until(c, () => crateHome(c), 0, 6000, 'the crate in the lava');
   yield* wait(c, 20);
-  yield* leap(c, 5.8);
+  yield* leap(c, 5.4);                                 // over the crate, still in the lava
+  // wade it west onto the key: in lava only Fire can push it
+  yield* until(c, () => c.ent('crate').s.x < 3.1 * TILE, IN_LEFT, 600, 'the crate onto the lava key');
+  yield* leap(c, 6.6);
   yield* until(c, () => open(c, 'gateW'), 0, 600, 'the west gate');
   yield* go(c, 8.2);
   yield* leap(c, 10.6);                                // over the sludge sill
@@ -55,7 +58,7 @@ const fire = function* (c) {
 // ---------- Water: the pool key, to the very end ----------
 const water = function* (c) {
   yield* go(c, 14);                                    // into her pool, on the west key
-  yield* until(c, () => P(c, 'air').tx < 7.5 && c.has('airPast'), 0, 9000, 'Air home past the west gate');
+  yield* until(c, () => P(c, 'air').tx < 8.4 && c.has('airPast'), 0, 9000, 'Air home past the west gate');
   yield* go(c, 19);
   yield* climbLedge(c);
   yield* eastThroughTheGate(c, 36);
@@ -106,8 +109,8 @@ const air = function* (c) {
   yield* go(c, 17.5);
   yield* bound(c, 12.5);                               // over Water in her pool
   yield* go(c, 10.4);
-  yield* leap(c, 7.4);
-  yield* go(c, 6);
+  yield* leap(c, 7.6);
+  yield* go(c, 7);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
