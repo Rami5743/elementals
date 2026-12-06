@@ -1,94 +1,75 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Light Porter: Earth pushes the stone onto the grating over the mist pocket, Air (standing in
+// the mist under it) jumps up and wears it, Earth goes down to the plate that opens the mist gate,
+// Air carries the stone over the mist and drops it on the key grating, and Water wades Earth over
+// the water to the gate the stone opens.
+import { IN_LEFT, IN_RIGHT, IN_DOWN, IN_JUMP, TILE, go, jump, drop, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const stoneX = (c) => c.ent('stone').s.x / TILE;
+const stoneY = (c) => c.ent('stone').s.y / TILE;
+const worn = (c) => stoneY(c) < 12; // lifted off the grating onto Air's head
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
-
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const air = function* (c) {
+  yield* go(c, 10);
+  yield* drop(c); // through the grating into the mist pocket
+  yield* until(c, () => c.bottom >= 15 * TILE && c.me.grounded === 1, 0, 300, 'Air to land in the mist');
+  c.flag('airIn');
+  yield* waitFlag(c, 'pushed');
+  yield* go(c, 11);
+  yield* jump(c, 0); // up under the stone: it goes onto her head
+  yield* until(c, () => worn(c) && c.me.grounded === 1, 0, 300, 'Air to wear the stone');
+  c.flag('worn');
+  yield* until(c, () => c.ent('mistgate').s.open >= 60, 0, 3000, 'the mist gate');
+  yield* jump(c, 1, { steerUntil: 12.6 });
+  yield* go(c, 22);
+  c.flag('airOver');
+  yield* drop(c); // through the key grating: the stone stays on it
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 15 * TILE, 0, 300, 'Air to land in her room');
+  yield* go(c, 23);
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const earth = function* (c) {
+  yield* waitFlag(c, 'airIn');
+  yield* until(c, () => stoneX(c) >= 10.98, IN_RIGHT, 900, 'the stone onto the grating');
+  c.flag('pushed');
+  yield* waitFlag(c, 'worn');
+  yield* go(c, 2);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, 0, 300, 'Earth to land in the lower hall');
+  yield* go(c, 5); // the plate that opens the mist gate
+  yield* until(c, () => c.has('airOver'), 0, 3000, 'Air past the mist gate');
+  yield* climbOnto(c, 'water', 1);
+  c.flag('aboard');
+  yield* until(c, () => c.player('water').x >= 30 * TILE, 0, 3000, 'Water to carry him over');
+  yield* go(c, 33);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const water = function* (c) {
+  yield* waitFlag(c, 'pushed');
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, 0, 300, 'Water to land in the lower hall');
+  yield* go(c, 3);
+  yield* waitFlag(c, 'aboard');
+  yield* until(c, () => c.ent('watergate').s.open >= 60, 0, 3000, 'the water gate');
+  yield* go(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['earth', 'water', 'air'],
+      scripts: { earth, water, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'earth,water,air': {
+      earth: 'Pushes the stone over Air, holds the plate that opens the mist gate, and rides Water over the water.',
+      water: 'Wades Earth over the water to the gate the stone opens.',
+      air: 'Wears the stone over the mist and leaves it on the key grating.',
     },
   },
 };
