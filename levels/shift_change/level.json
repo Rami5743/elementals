@@ -13,9 +13,9 @@
   ],
   "parTicks": 6000,
   "hints": [
-    "Nobody but Air can jump out of a pit three tiles deep. Who is left in each one at the end?",
-    "A keeper climbs out on the head of whoever drops in beside them, or on the crate. Only Water can stand in her pit, so only the crate can take her place.",
-    "Air must be the last keeper of the first pit, and her way round the first gate only runs once she has spun the turbine beyond it. Someone else keeps the pit first; Air comes back to take over."
+    "Nobody but Air can jump out of a pit three tiles deep. Who is left in each pit at the end?",
+    "A keeper climbs out on the head of whoever drops in beside them, or on the crate. Only Water can stand in her pit, so only the crate can ever take her place.",
+    "Air must be the last keeper of the first pit, and her way round the first gate only blows once she has spun the turbine beyond it. Someone else keeps the pit first; Air comes back to take over."
   ],
   "tiles": [
     "########################################",
@@ -31,14 +31,14 @@
     "#.###############.######################",
     "#.###############.######################",
     "#.###############.######################",
-    "#.###############.######################",
-    "#............###..............##.......#",
-    "#............###..............##.......#",
-    "#................#....#................#",
-    "###..####################..#############",
-    "###..####################..#############",
-    "###..####################..#############",
-    "#########################WW#############",
+    "#.##############..######################",
+    "#......................................#",
+    "#......................................#",
+    "#................#.........#...#.......#",
+    "###..#########S#######..##########S#####",
+    "###..#################..################",
+    "###..#################..################",
+    "######################WW################",
     "########################################"
   ],
   "spawns": {
@@ -74,14 +74,14 @@
       "id": "gate_a",
       "type": "door",
       "x": 14,
-      "y": 16,
-      "h": 1
+      "y": 14,
+      "h": 3
     },
     {
       "id": "turbine",
       "type": "turbine",
-      "x": 21,
-      "y": 14,
+      "x": 16,
+      "y": 13,
       "targets": [
         "flue"
       ]
@@ -96,15 +96,46 @@
       "latch": true
     },
     {
+      "id": "crate",
+      "type": "box",
+      "x": 19,
+      "y": 16
+    },
+    {
+      "id": "pen",
+      "type": "door",
+      "x": 20,
+      "y": 16,
+      "h": 1
+    },
+    {
+      "id": "ice",
+      "type": "ice",
+      "x": 21,
+      "y": 14,
+      "h": 3
+    },
+    {
+      "id": "post_w",
+      "type": "plate",
+      "x": 22,
+      "y": 19,
+      "w": 2,
+      "targets": [
+        "gate_b",
+        "pen"
+      ]
+    },
+    {
       "id": "stone",
       "type": "boulder",
-      "x": 19,
+      "x": 29,
       "y": 16
     },
     {
       "id": "weigh",
       "type": "plate",
-      "x": 21,
+      "x": 30,
       "y": 16,
       "weight": "heavy",
       "targets": [
@@ -112,35 +143,12 @@
       ]
     },
     {
-      "id": "post_w",
-      "type": "plate",
-      "x": 25,
-      "y": 19,
-      "w": 2,
-      "targets": [
-        "gate_b"
-      ]
-    },
-    {
       "id": "gate_b",
       "type": "door",
-      "x": 30,
-      "y": 16,
-      "h": 1,
-      "required": 2
-    },
-    {
-      "id": "ice",
-      "type": "ice",
-      "x": 33,
-      "y": 14,
-      "h": 3
-    },
-    {
-      "id": "crate",
-      "type": "box",
       "x": 34,
-      "y": 16
+      "y": 14,
+      "h": 3,
+      "required": 2
     },
     {
       "id": "exit_air",
@@ -150,9 +158,9 @@
       "y": 15
     },
     {
-      "id": "exit_water",
+      "id": "exit_earth",
       "type": "exit",
-      "element": "water",
+      "element": "earth",
       "x": 36,
       "y": 15
     },
@@ -164,9 +172,9 @@
       "y": 15
     },
     {
-      "id": "exit_earth",
+      "id": "exit_water",
       "type": "exit",
-      "element": "earth",
+      "element": "water",
       "x": 38,
       "y": 15
     }
