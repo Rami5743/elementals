@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3900,
   "hints": [
     "Look at the gratings, and at what is lying under each of them.",
     "A stone on a grating goes onto the head of whoever jumps up under it. Only Air can stand under the first one, and only Water can reach the one by the water.",
@@ -94,6 +94,13 @@
       "x": 36,
       "y": 10,
       "h": 2
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 2,
+      "y": 11,
+      "text": "A stone on a grating goes onto the head of whoever jumps up under it"
     },
     {
       "id": "gem_air",

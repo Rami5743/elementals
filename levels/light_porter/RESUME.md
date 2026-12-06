@@ -1,11 +1,8 @@
 # RESUME — light_porter (3p, Earth + Water + Air, motor off)
 
-Design: the stone that opens the last gate can be pushed only by Earth and carried only as a hat
-(Air over the mist, from a mist pocket; Water over the water, from a water pocket), so Earth must
-load it at both gratings: Air ferries Water, then the stone (Earth loads it), then Earth, who
-loads it for Water and holds the sluice plate; Water wades it to the key and comes back for Earth.
+Design: the stone can be pushed only by Earth and carried only as a hat, Air over the mist and
+Water over the water, so Earth must load it at both shores and be ferried over after it.
 
-Passes: check reports no problems; solution 26.7 s; co-op tests pass.
-Fails: nothing; still under 30 s, no gems, no shortcut scripts, no NOTES/meta/ideas key yet.
-Next: gems (gem-spots), widen the mist a tile if still short, shortcuts (Earth ferried first,
-Water jumps the mist, Air carries the stone past the slot, Earth on the key), NOTES, meta, build.
+Passes: check no problems (30.2 s, 3/3 gems, 3 shortcuts fail), novelty PASS (invented), audit ok.
+Fails: nothing.
+Next: node tools/build.mjs, node tools/catalog.mjs, delete this file, final commit and push.
