@@ -1,6 +1,6 @@
 // Shift Change: every gate is kept from the bottom of a pit three tiles deep, and a keeper climbs
 // out only over whoever (or whatever) drops in to take their place.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, climbOnto, gone, steerTo } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, runJump, until, climbOnto, gone, steerTo } from '../../kit.mjs';
 
 const FLOOR = 17; // the halls' floor row
 
@@ -20,9 +20,23 @@ function* bound(c, x, hold = 14, max = 900) {
 
 /** Jump the two-tile water pit eastwards, from the floor tile at 24 to the floor at 27+. */
 function* overPit(c) {
-  yield* go(c, 23.6, { tol: 4 });
-  yield* jump(c, 1, { steerUntil: 27.6 });
+  yield* go(c, 23, { tol: 4 });
+  yield* runJump(c, 23, 24.3, 27.6);
   if (c.tx < 27) throw new Error(`${c.me.element} fell short of the pit's far side (at ${c.tx.toFixed(2)})`);
+}
+
+/** Hop straight up beside a partner in the pit and come down on their head. */
+function* upOnto(c, el) {
+  const p = () => c.player(el);
+  for (let t = 0; t < 120; t++) {
+    const pcx = p().x + 10;
+    const onHead = c.me.grounded === 1 && Math.abs(c.bottom - p().y) < 3;
+    if (onHead) return;
+    const high = c.bottom < p().y - 4;
+    const dir = !high ? 0 : (pcx > c.cx + 2 ? IN_RIGHT : pcx < c.cx - 2 ? IN_LEFT : 0);
+    yield dir | (t < 20 ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element} could not climb onto ${el}`);
 }
 
 const gateOpen = (c, id) => c.ent(id).s.open >= 30;
@@ -43,8 +57,9 @@ const fire = function* (c) {
   yield* go(c, 3); // walk off into the first pit: the first keeper
   c.flag('fireKeeps');
   yield* until(c, () => inPit(c, 'air', 4), 0, 3000, 'Air to drop in beside me');
-  yield* climbOnto(c, 'air', 1);
+  yield* upOnto(c, 'air');
   yield* jump(c, 1, { steerUntil: 5.5 }); // off Air's head and out over the rim
+  if (c.bottom > FLOOR * TILE) throw new Error('fire did not get out of the pit');
   c.flag('fireOut');
   yield* go(c, 12);
   yield* until(c, () => c.has('waterKeeps'), 0, 3000, 'Water in her pit');
@@ -81,9 +96,9 @@ const water = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
   yield* until(c, () => c.has('waterKeeps'), 0, 4000, 'Water in her pit');
-  yield* until(c, () => c.player('fire').x > 24 * TILE, 0, 3000, 'Fire past the stone');
-  yield* westToEast(c, 19);
-  yield* until(c, () => c.tx >= 20.9, IN_RIGHT, 600, 'the stone onto the weighbridge');
+  yield* until(c, () => c.player('fire').x > 21 * TILE, 0, 3000, 'Fire past the stone');
+  yield* westToEast(c, 18);
+  yield* until(c, () => c.tx >= 19.9, IN_RIGHT, 600, 'the stone onto the weighbridge');
   yield* bound(c, 24);
   yield* until(c, () => c.has('crateIn'), 0, 4000, 'the crate in Water\'s pit');
   yield* overPit(c);
@@ -100,11 +115,10 @@ const air = function* (c) {
   yield* bound(c, 16);
   yield* go(c, 5);
   yield* go(c, 4); // drop into the pit beside Fire
-  yield* until(c, () => c.player('fire').x > 17 * TILE, 0, 3000, 'Fire through the tunnel');
-  yield* jump(c, -1, { steerUntil: 1.5 }); // Air alone jumps out of a pit
-  yield* go(c, 1);
-  yield* until(c, () => c.me.y < 5 * TILE, 0, 600, 'the draught to lift me');
-  yield* steerTo(c, 6);
+  yield* until(c, () => ['fire', 'water', 'earth'].every((e) => c.player(e).x > 16.2 * TILE), 0, 3000, 'everyone through the tunnel');
+  yield* jump(c, -1, { steerUntil: 2.6 }); // Air alone jumps out of a pit
+  yield* until(c, () => c.me.y < 5 * TILE, IN_LEFT, 600, 'the draught to lift me');
+  yield* until(c, () => c.tx >= 3, IN_RIGHT, 300, 'into the loft corridor');
   yield* go(c, 17); // the loft corridor, then down the shaft into room B
   yield* until(c, () => c.has('crateIn') && c.player('earth').x > 30 * TILE, 0, 4000, 'the way east to clear');
   yield* bound(c, 24);

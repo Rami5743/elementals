@@ -8,4 +8,4 @@ Phases: Water keeps the water-floored pit (only she can stand in it) while the p
 keeps the heavy pit; the light pit is swapped hand to hand; the crate and the stone are the two
 reliefs that never leave, and choosing who gets which is the puzzle.
 
-Passes: level.json validates. Fails: "fire could not reach x=5.36 (at 3.91) by tick 2034" (Fire climbing out of pit D over Air). Next: trace the climb.
+Passes: check solves in 30.0 s, no gems yet, no shortcuts yet. Next: gems (one each), shortcut scripts (G1/G2 head holds, Air carrying a rider up the draught, Earth on the weighbridge), NOTES, novelty key.
