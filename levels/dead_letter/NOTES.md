@@ -15,7 +15,7 @@ to a crawlway one tile high. Crawl 1 runs under gates 1 and 2 and ends at the le
 **water** (Water's button, gate 1) and at the right in **mud** (Earth's button, gate 2). Through the
 mud only, it joins crawl 2 under gate 3, which ends in **lava** (Fire's button, gate 3). Earth's
 heavy plates open the gates from above: one each side of gate 1, one in the third room for gate 2,
-one each side of gate 3. A one-way chute in the third room drops back into crawl 1.
+one each side of gate 3. One-way chutes drop from the third room into crawl 1 and from the last room into crawl 2.
 
 ## The intended solution
 
@@ -73,16 +73,21 @@ of it, and there are no gaps to jump.
 - **Earth walks through gate 1 in Water's window** (the natural plan: the gate's open, go). He then
   stands at gate 2 with nobody able to open it. Recovery: Earth holds gate 1 from the second room's
   plate, Water (if she has come up) drops back down, presses again, and this time Earth drops in.
-- **Water climbs out the wrong side, or Earth comes up into the wrong room.** Every room has a
-  heavy plate for each of its gates, so Earth can always reopen the gate between himself and the
-  others. The one-way chute in the third room drops Earth back into crawl 1 if he ever ends up there
-  alone with the others behind him.
+- **Water climbs out the wrong side, or Earth comes up into the wrong room.** Two one-way chutes,
+  from the third room into crawl 1 and from the last room into crawl 2, mean nobody past gate 2 is
+  ever cut off from the crawls, and Earth, from either crawl (the two are joined through his mud),
+  can always reach his own button and come up at gate 2. From there his plates reopen gate 1 or
+  gate 3, and anyone in crawl 1 can reach Water's button. The first room deliberately has no chute
+  and the second room none either: one there would let Earth walk through gate 1 and still get
+  down, and the level is about going down the manhole instead.
 - **Earth is posted into crawl 2** (standing in gate 3's doorway as it shuts). He walks back through
   his own mud into crawl 1 and climbs out at gate 2 with his own button.
 - **Somebody misses a race.** They press again (see above).
 
-No state of the map is unwinnable: there are no objects to lose, the ice-free crawls can't be
-blocked, and every person in every place has a way back to a key.
+No state of the map is unwinnable. There are no objects to lose and nothing in the crawls that can
+be used up. I went through every room each player can end up in, and in each case there is a way
+back to a key for whoever needs it (above). The only walk-in deaths are stepping into somebody
+else's liquid at the end of a crawl, which restarts the level like any death.
 
 ## Shortcuts that were closed
 
