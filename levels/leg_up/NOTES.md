@@ -22,7 +22,8 @@ or on the crate worn on Air's head, at 56 px. Whoever is no taller than the prop
 3. **The first step.** Water pushes the crate on until it stops against a one-tile step, standing on
    a grating. A crate never goes up a step. Air drops through the grating into the pocket below and
    jumps up under the crate: it goes on as a hat.
-4. **Gate 2: the roles flip.** The plate gate looks like the easy one: stand on the plate, let the
+4. **Gate 2: the roles flip.** (The plate stands on the one rock tile among the gratings in front
+   of gate 1.) The plate gate looks like the easy one: stand on the plate, let the
    other duck under and hold it, walk through behind. But Air in the hat is 56 px tall now and cannot
    follow under a gate Water holds. So Water holds the plate and Air, in the hat, walks under the gate
    and holds it; Water lets go, climbs the step and walks under the hat.
@@ -37,7 +38,7 @@ or on the crate worn on Air's head, at 56 px. Whoever is no taller than the prop
 
 Both gems are a short detour that uses the level's idea. Water's hangs above the crate's starting
 place, out of her own reach from the floor: she takes it from a leg up (the crate, or Air's head).
-Air's lies in the far corner of the first pocket, under the plate, on the way to putting the hat on.
+Air's lies at the west end of the first pocket, under the grating in front of gate 1, a short walk the wrong way before putting the hat on.
 
 ## Why each player is needed
 
@@ -75,10 +76,21 @@ sends the other under), has to be solved the other way round.
   mouth, where it lands on the grating under the ledge, and Air walks on through, ending up on the
   wrong side of it. Recovery: Air comes back, pushes it a little further onto the grating, drops into
   the pocket and comes up on its left.
-- Mistakes with the crate that cost the level: pushing it backwards into a corner (the west wall of
-  the first hall, against gate 1 from the second hall, or against the first step's wall from the third
-  hall) leaves it where nobody can stand behind it, and only a restart brings it back. Every intended
-  push goes forwards, and nothing in the level asks for a push backwards.
+- **Pushing the crate backwards into a corner.** A crate can only be pushed, so a corner with nobody
+  able to stand behind it would lose it for good. There are three places a backward push can end:
+  the west wall of the first hall, gate 1 seen from the second hall, and the first step's wall seen
+  from the third hall. Each is floored with a grating over a pocket, so the wedged crate is always
+  standing on a grating. Air drops into the pocket, comes up under it wearing it, and either puts it
+  down on the grating a tile or two further out (where it can be pushed again) or simply carries on
+  with the hat, which is what the next step wants anyway. Proved by three recovery runs in
+  solution.mjs (`LEGUP_PROOF=west|gate1|step node kit.mjs check leg_up`). Each pushes the crate into
+  its corner, checks it is wedged, recovers it, and finishes the level with both gems: 41.7 s,
+  35.4 s and 38.0 s, all inside par. No other spot stops a crate with nobody behind it. Every east
+  push ends against a closed gate (pusher behind it) or a step (on a grating), and the crate never
+  reaches the high floors except as a hat.
+- **Water drops into a pocket.** She cannot jump out alone (the grating is 96 px above the pocket
+  floor, her jump is 86). Measured: she gets out from Air's head, so Air drops in and is her leg up
+  once more. It costs time, not the level.
 
 ## Shortcuts that were closed
 

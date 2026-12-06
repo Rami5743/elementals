@@ -1,7 +1,10 @@
 // Leg Up — Water + Air. Plain scripts, sequenced with flags.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_INTERACT, TILE, go, jump, drop, until, waitFlag } from '../../kit.mjs';
 
-const FLOOR = 17 * TILE; // the hall's floor (feet of anyone standing in it)
+const FLOOR = 17 * TILE;
+// LEGUP_PROOF=west|gate1|step replaces the recorded run with one that first pushes the crate
+// backwards into a corner, recovers it as a hat from the grating there, and then finishes.
+const PROOF = typeof process !== 'undefined' ? process.env.LEGUP_PROOF : undefined; // the hall's floor (feet of anyone standing in it)
 const LEDGE = 14 * TILE; // the top of both lofts' wooden ledges
 const open = (c, id) => c.ent(id).s.open;
 const boxX = (c) => c.ent('box').s.x / TILE; // left edge of the crate, in tiles
@@ -81,13 +84,17 @@ function* water(c) {
   // push the crate, with Air riding on it, under gate 1 ...
   yield* until(c, () => c.tx >= 13.5, IN_RIGHT, 900, 'push the crate under gate 1');
   c.flag('g1done');
-  // ... and on to the foot of the step, where it stands on the grating
-  yield* until(c, () => c.tx >= 15.7, IN_RIGHT, 600, 'push the crate to the step');
-  // hold the plate: with the hat on, Air is the tall one and has to hold gate 2 for me
-  yield* go(c, 13.4);
-  c.flag('clearstep');
-  yield* waitFlag(c, 'inpocket');
-  yield* go(c, 14.5);
+  if (PROOF === 'gate1') {
+    yield* waterGate1Prelude(c);
+  } else {
+    // ... and on to the foot of the step, where it stands on the grating
+    yield* until(c, () => c.tx >= 15.7, IN_RIGHT, 600, 'push the crate to the step');
+    // hold the plate: with the hat on, Air is the tall one and has to hold gate 2 for me
+    yield* go(c, 13.4);
+    c.flag('clearstep');
+    yield* waitFlag(c, 'inpocket');
+    yield* go(c, 14.5);
+  }
   c.flag('p2');
   yield* waitFlag(c, 'hat2');
   yield* go(c, 16.2);
@@ -116,6 +123,7 @@ function* air(c) {
   yield* go(c, 2.6);
   c.flag('step1');
   yield* until(c, () => c.has('up1'), 0, 1200, 'Water up in the loft');
+  if (PROOF === 'west') yield* airWestPrelude(c);
   // Gate 1: push the crate into the doorway once Water holds it open, and stand on it.
   yield* until(c, () => open(c, 'g1') >= 90, 0, 1200, 'gate 1 to open');
   yield* go(c, 9.4);
@@ -124,19 +132,24 @@ function* air(c) {
   c.flag('mounted1');
   // off the crate onto the high floor, then back over it to the grating once Water is on the plate
   yield* waitFlag(c, 'g1done');
-  yield* hop(c, 18.5, 18);
-  yield* waitFlag(c, 'clearstep');
-  yield* until(c, () => c.tx <= 15.75 && c.me.grounded === 1 && c.bottom >= FLOOR, IN_LEFT, 300, 'walk off the step, over the crate, onto the grating');
-  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
-  yield* until(c, () => c.tx >= 15.4, IN_RIGHT, 60, 'step back off the plate rock');
-  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
-  // the gem in the pocket under the plate, then come up under the crate wearing it
-  yield* drop(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
-  c.flag('inpocket');
-  yield* go(c, 13.5);
-  yield* putOnHat(c, true);
+  if (PROOF === 'gate1') {
+    yield* airGate1Prelude(c);
+  } else {
+    yield* hop(c, 18.5, 18);
+    yield* waitFlag(c, 'clearstep');
+    yield* until(c, () => c.tx <= 15.75 && c.me.grounded === 1 && c.bottom >= FLOOR, IN_LEFT, 300, 'walk off the step, over the crate, onto the grating');
+    yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
+    yield* until(c, () => c.tx >= 15.4, IN_RIGHT, 60, 'step back off the plate rock');
+    yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
+    // the gem in the pocket under the plate, then come up under the crate wearing it
+    yield* drop(c);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
+    c.flag('inpocket');
+    yield* go(c, 13.5);
+    yield* putOnHat(c, true);
+  }
   // up the step and under gate 2, wearing the crate
+  if (c.tx < 15.5) yield* hop(c, 15.9, 22);
   yield* hop(c, 18.3, 16);
   yield* until(c, () => open(c, 'g2') >= 90, 0, 600, 'gate 2 to open');
   yield* go(c, 20.5);
@@ -146,7 +159,9 @@ function* air(c) {
   yield* go(c, 25.5);
   yield* until(c, () => c.player('water').x / TILE > 20.9, 0, 600, 'Water past');
   // the hat comes off on this grating: the passage under the loft is too low to wear it through
+  if (PROOF === 'step') yield* airStepPrelude(c);
   yield* putOffHat(c, 23.6);
+  c.flag('c_done');
   // be Water's leg up into the second loft
   c.flag('step24');
   yield* until(c, () => c.has('up24'), 0, 1200, 'Water up in the second loft');
@@ -171,6 +186,76 @@ function* putOffHat(c, lx) {
   yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
   yield* hop(c, lx, 30);
   if (c.bottom > FLOOR) throw new Error(`air did not come back up (at ${c.tx.toFixed(2)})`);
+}
+
+// ---- Recovery proofs (run with LEGUP_PROOF=...) -------------------------------------------
+// Each pushes the crate backwards into a corner where nobody can stand behind it, lifts it out
+// as a hat from the grating that floors that corner, and then finishes the level as normal.
+
+function* comeUp(c, x) {
+  yield* until(c, () => Math.abs(c.tx - x) < 0.12, c.tx < x ? IN_RIGHT : IN_LEFT, 300, 'walk in the pocket');
+  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
+  yield* hop(c, x, 30);
+  if (c.bottom > FLOOR) throw new Error(`${c.me.element} did not come up at ${x}`);
+}
+function* intoPocket(c) {
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
+}
+function* wedge(c, dx, limit, what) {
+  yield* until(c, () => boxX(c) <= limit && c.me.vx === 0, IN_LEFT, 900, what);
+  for (let t = 0; t < 20; t++) yield IN_LEFT;
+  if (boxX(c) > limit + 0.05) throw new Error(`crate not wedged: ${what}`);
+}
+
+// West wall of the first hall (while Water holds the first button).
+function* airWestPrelude(c) {
+  yield* go(c, 9.4);
+  yield* hop(c, 11.5, 22); // round to the crate's east side
+  yield* wedge(c, -1, 1.05, 'push the crate into the west corner');
+  yield* intoPocket(c);
+  yield* putOnHat(c, true);
+  yield* go(c, 3.0, { tol: 3 });
+  yield* intoPocket(c); // the crate stays on the grating, a tile and a half out of the corner
+  yield* comeUp(c, 1.45);
+  yield* until(c, () => boxX(c) >= 10.0, IN_RIGHT, 900, 'push the crate back to its place');
+}
+
+// Against gate 1, from the second hall.
+function* waterGate1Prelude(c) {
+  yield* waitFlag(c, 'b_air_up');
+  yield* hop(c, 15.9, 24); // over the crate
+  yield* hop(c, 19.6, 18); // up onto the high floor, out of the way
+  c.flag('b_hidden');
+  yield* waitFlag(c, 'b_hat');
+  yield* go(c, 14.5);
+}
+function* airGate1Prelude(c) {
+  yield* hop(c, 18.5, 18);
+  c.flag('b_air_up');
+  yield* waitFlag(c, 'b_hidden');
+  yield* until(c, () => c.tx <= 15.6 && c.me.grounded === 1 && c.bottom >= FLOOR, IN_LEFT, 300, 'come down off the step');
+  yield* wedge(c, -1, 13.05, 'push the crate back against gate 1');
+  yield* until(c, () => c.tx >= 15.6, IN_RIGHT, 120, 'off the plate rock');
+  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
+  yield* intoPocket(c);
+  yield* putOnHat(c, true); // the corner tile is a grating: the wedged crate comes out as a hat
+  c.flag('b_hat');
+  yield* waitFlag(c, 'p2');
+}
+
+// Against the first step's wall, from the third hall (Water already up in the second loft).
+function* airStepPrelude(c) {
+  yield* go(c, 23.6, { tol: 3 });
+  c.flag('step24'); // be her leg up, hat and all
+  yield* until(c, () => c.has('up24'), 0, 1200, 'Water up in the second loft');
+  yield* go(c, 22.6, { tol: 3 });
+  yield* intoPocket(c); // put the crate down further west than usual
+  yield* comeUp(c, 24.45);
+  yield* wedge(c, -1, 21.05, 'push the crate against the step wall');
+  yield* intoPocket(c);
+  yield* putOnHat(c, true);
+  yield* go(c, 25.5);
 }
 
 // ---- Shortcuts that must fail ---------------------------------------------------------------
