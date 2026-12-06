@@ -7,7 +7,7 @@ wearing it), raising the doorstop to 56 px. A middle gate on a light plate tempt
 plate, but the crate is needed again at the last Water gate, so the right move there is a body
 doorstop (Water under, Air follows) with the crate pushed through behind.
 
-**Passes:** nothing yet (design only).
-**Fails:** n/a.
-**Next:** probe that a gate rests on Air-on-crate at 56 px and that Water can push the crate through
-with Air riding; then write gen.mjs.
+**Passes:** check runs the solution in 23.2 s, no problems (NOTES.md missing warning). Three ? notes
+(all three gates holdable — intended; to answer).
+**Fails:** solve time too short (<30 s); no gems; no shortcuts scripted.
+**Next:** add a phase (crate claim / second storey), gems via gem-spots, shortcut scripts, NOTES.
