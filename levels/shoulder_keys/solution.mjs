@@ -81,8 +81,16 @@ const fire = function* (c) {
   // 5. The ferry again, the other way, and home.
   yield* go(c, 14.6, { tol: 3 });
   c.flag('fire-ferried-back');
-  yield* until(c, () => c.player('water').x > 17 * TILE, 0, 300, 'water off the ferry');
-  yield* go(c, 27);
+  yield* until(c, () => c.player('water').x > 17.5 * TILE, 0, 300, 'water off the ferry');
+  // 6. Up to the gallery once more: the way home is through the lava bay, Water on his shoulders.
+  yield* go(c, 16.5);
+  yield* climb(c, 16.5, 15);
+  yield* climb(c, 16.5, 13);
+  yield* go(c, 30);
+  c.flag('fire-at-bay-again');
+  yield* waitFlag(c, 'water-aboard-again');
+  yield* go(c, 37);
+  c.flag('fire-home');
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -130,8 +138,18 @@ const water = function* (c) {
   yield* mount(c, 'fire');
   c.flag('water-on-ferry-back');
   yield* waitFlag(c, 'fire-ferried-back');
-  yield* leap(c, 17);
-  yield* go(c, 29);
+  yield* leap(c, 18.5);
+  yield* go(c, 21);
+  yield* until(c, () => c.player('fire').grounded === 1 && c.player('fire').y + 30 <= 13 * TILE + 2 && c.player('fire').x > 21 * TILE, 0, 400, 'fire in the gallery again');
+  yield* go(c, 17);
+  yield* climb(c, 17, 15);
+  yield* climb(c, 17, 13);
+  yield* go(c, 28.5);
+  yield* waitFlag(c, 'fire-at-bay-again');
+  yield* mount(c, 'fire');
+  c.flag('water-aboard-again');
+  yield* waitFlag(c, 'fire-home');
+  yield* leap(c, 38);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
