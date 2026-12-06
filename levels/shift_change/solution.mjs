@@ -132,7 +132,8 @@ const water = function* (c) {
   yield* go(c, 16);
   yield* until(c, () => c.has('iceGone'), 0, 3000, 'the ice to melt');
   yield* bound(c, 21);
-  yield* go(c, 23); // into her own pit: the second keeper
+  yield* jump(c, 1, { steerUntil: 23.7 }); // into the far, watery side of her pit: the second keeper
+  if (c.tx < 23) throw new Error('water is over the sludge');
   c.flag('waterKeeps');
   yield* until(c, () => c.has('crateIn') && c.ent('crate').s.y > 18 * TILE, 0, 4000, 'the crate beside me');
   yield* jump(c, -1, { steerUntil: 22.5, hold: 12 }); // onto the crate
