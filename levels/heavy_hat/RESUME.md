@@ -1,7 +1,8 @@
 # RESUME: heavy_hat (Fire + Air, motor off, order 192)
 
-Design: on a rope Air weighs half of Fire, so she can only sink her pan and lift Fire up to the torch room if she wears the crate (½ + 1 > 1); the crate is only ever worn (it sits on gratings), and the same weight that sent Fire up then keeps her down, so before Fire can ride down and lift her back up she has to take the hat off on a grating, off the pan.
-Plan: fan (Air only) lifts Air to the left gallery only while the crate sits on its plate there; torch in the right room (rope only) opens Air's door; turbine beyond Air's door opens Fire's exit gate at the bottom.
+Design: on a rope Air weighs half of Fire, so she can only sink her pan and lift Fire to his torch room if she wears the crate (1/2 + 1 > 1); a hat is taken by jumping up through the grating under it and landing on it, and the wind will not lift a wearer, so after the ride she has to get it scraped off in the one-tile crawl before the draught takes her home.
+Safety: Air's gate onto the rope opens only while Fire stands on his platform at the bottom (sludge under it stops a head-hold); Fire's platform tops out 3 tiles over his room so he can never ride back; the torch opens her pocket and her door.
 
-Status: design only, no level.json yet.
-Next: write the generator, get a validating level.json.
+Passes: check, no problems, solved in 13.6 s (too short: target 30+).
+Warning: "fire can jump over door 'door' at (12,6)" (to examine).
+Next: lengthen with real phases; gems; shortcuts; NOTES; meta; ideas.mjs key.
