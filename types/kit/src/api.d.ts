@@ -46,4 +46,4 @@ export interface Solutions {
     /** Per element set ("fire,water"), what each player contributes (shown to reviewers). */
     roles?: Record<string, Partial<Record<Element, string>>>;
 }
-export declare const KIT_VERSION = 4;
+export declare const KIT_VERSION = 5;

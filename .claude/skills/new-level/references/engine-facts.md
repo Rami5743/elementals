@@ -259,7 +259,38 @@ checked against `kit.mjs`.
 - It warns when a door stands open **less than about 0.75 s** even with everyone else waiting:
   people miss a window that short even when the scripted solution makes it. Lengthen it, or say in
   NOTES.md that the tightness is the point.
-- It does **not** find head-stacking, gliding, body-doorstops, or an unwinnable state you can walk
-  into, unless you wrote a shortcut script for it. Those are yours to find.
+- Since kit 5 it lists every gate a body can hold open as a **? note** ("door … can be held open:
+  it closes onto … standing under it, and partners follow through one after another"). It is a
+  note, not a failure: `check` still ends "No problems". Think each one through: if holding skips
+  nothing, say so in NOTES.md; if it skips a step, put one tile of sludge `S` in the floor under the
+  gate (suits gates three tiles tall or more) or use an object-only plate or a latch, and add a
+  shortcut script that tries the hold. On the day kit 5 landed, 158 of the 266 levels carried at
+  least one ? note; none failed.
+- It does **not** find head-stacking, gliding, or an unwinnable state you can walk into, unless you
+  wrote a shortcut script for it. Those are yours to find.
 - Debug with `node kit.mjs check <id> --trace 10 --ents gate,lift`. The trace prints every player's
   tile position and those entities' state.
+
+## Stated by docs/MECHANICS.md in kit 5 (not yet measured here)
+
+Kit 5 added these rows to the mechanics table. They are the game's own statements; measure one
+before you build a level on its exact number.
+
+- **Gates held open:** a closing door rests on whoever is under it and the whole party follows
+  through one after another, not just one partner. Players find this shortcut most often.
+- **Crate hats:** jumping up under a crate or boulder lying on a one-way tile puts it on your head;
+  dropping through a one-way tile leaves it there. A plate hung one body above the floor is held by
+  the crate on a head, not by the body under it. **Hats in the wind:** nobody wearing a crate is
+  lifted by any draught, so a windwell is a floor for the wearer.
+- **Rope brakes:** a door across a rope platform's row holds the platform (riders can't pass a shut
+  door, the platform can), so the rope waits however unequal the loads until the door opens.
+- **Floats:** a crate or boulder in a liquid floats at the surface; in a one-tile canal it can be
+  pushed only from the tile beside it, by that liquid's own element (on ice, by anyone).
+- **Fire on ice:** an ice block counts Fire's total contact, a third of a second in all, and never
+  forgets: a run of one-tile blocks carries Fire across once and never lets him stop.
+- **Door speed:** 4 px a tick; two doors in one doorway on the same key, one inverted, are both up
+  for a moment after the key changes.
+- **Doorstops:** a closing door rests at the height of whoever is under it (Fire, Water, Earth and a
+  stone at 30 px; Air and a crate at 28), and anyone that height or less follows through.
+- **Stilts:** a door opens upward from its bottom edge with its top fixed, so a tall door standing
+  out of a pit keeps bearing whoever is on top until it has drawn up its whole height.

@@ -125,6 +125,9 @@ The cheats worth scripting, every time:
 - Could Air **glide** past it, or reach a ledge nobody else can?
 - Could a **crate or boulder** be used as the step you did not intend?
 - Could a player **hold a gate open with their body** instead of the mechanism you built?
+  Since kit 5, `check` lists every such gate as a **? note**: think each one through, and say in
+  NOTES.md why it skips nothing or how you blocked it (sludge under the gate, an object-only
+  plate, a latch) with a shortcut script that tries it.
 - Does every barrier reach the **ceiling**? A 2-tile door under a 3-tile roof is a doorway.
 - Is the way back **open** when it should not be, or shut when a player still needs it?
 - Could a player **stand on the plate instead of fetching the weight**? A heavy plate reads the
