@@ -10,7 +10,7 @@ const airX = (c) => (c.player('air').x + 10) / TILE;
 
 /** A short jump steered to land centred on tile x. */
 function* hop(c, x, hold = 16) {
-  yield 0;
+  for (let i = 0; i < 4; i++) yield 0;
   let h = hold;
   for (let t = 0; t < 120; t++) {
     const d = x - c.tx;
@@ -28,14 +28,15 @@ function* mount(c, doorX) {
 }
 
 /** Water climbs into a loft (ledge at x=l) from a step under the ledge, and holds its button. */
-function* holdButton(c, l, stepX, flagDone) {
+function* holdButton(c, l, stepX, upX, flagDone) {
   yield* until(c, () => c.has('step' + l), 0, 3000, 'a step under the ledge');
   const sx = stepX();
-  yield* go(c, sx - 1.3);
-  yield* hop(c, sx, 18);
+  yield* go(c, c.tx < sx ? sx - 1.3 : sx + 1.3);
+  yield* until(c, () => c.me.vx === 0 && c.me.grounded === 1, 0, 60, 'settle');
+  yield* hop(c, sx, 22);
   yield* until(c, () => c.me.grounded === 1, 0, 60, 'stand on the step');
   if (c.bottom > FLOOR - 12) throw new Error(`water missed the step at ${sx.toFixed(2)} (at ${c.tx.toFixed(2)})`);
-  yield* jump(c, 0, { hold: 30 });
+  yield* hop(c, upX ?? sx, 30);
   yield* until(c, () => c.me.grounded === 1 && c.bottom <= LEDGE, 0, 120, 'land on the ledge');
   c.flag('up' + l);
   yield* go(c, l + 3.5); // onto the rim
@@ -52,76 +53,99 @@ function* climbDown(c, l) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= FLOOR, 0, 120, 'reach the floor');
 }
 
+/** Air: drop through the grating, walk under the crate standing on it, and come up wearing it. */
+function* putOnHat(c) {
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
+  const cx = () => boxX(c) + 0.45;
+  yield* until(c, () => Math.abs(c.tx - cx()) < 0.1, c.tx < cx() ? IN_RIGHT : IN_LEFT, 120, 'get under the crate');
+  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
+  yield* hop(c, cx(), 30);
+  if (boxY(c) > c.me.y / TILE) throw new Error(`the crate did not go on as a hat (crate y ${boxY(c).toFixed(2)})`);
+}
+
 function* water(c) {
   // Gate 1: climb Air into the first loft and hold the button while Air props the gate up on the crate.
-  yield* holdButton(c, 2, () => airX(c), 'mounted1');
-  yield* climbDown(c, 2);
-  // push the crate, with Air riding on it, under the gate and on to the second gate
-  yield* until(c, () => c.tx >= 19.6, IN_RIGHT, 900, 'push the crate to gate 2');
-  c.flag('atgate2');
-  // Air takes the plate; push the crate alone through gate 2, under the second loft's ledge
-  yield* waitFlag(c, 'p2');
-  yield* until(c, () => open(c, 'g2') >= 90, 0, 300, 'gate 2 to open');
-  yield* until(c, () => c.tx >= 23.4, IN_RIGHT, 900, 'push the crate through gate 2');
-  // come back and stand under gate 2 so Air can follow under me
-  yield* go(c, 21.4, { tol: 4 });
-  c.flag('understop2');
-  yield* waitFlag(c, 'airunder2');
-  yield* go(c, 22.6, { tol: 4 });
-  yield* until(c, () => airX(c) > 22.0, 0, 600, 'Air through gate 2');
-  // Gate 3: climb into the second loft from the crate and hold its button
-  c.flag('step22');
-  yield* holdButton(c, 22, () => boxX(c) + 0.45, 'hatted');
-  yield* climbDown(c, 22);
-  // over the grating, up the step, and under the gate Air's hat holds up
-  yield* go(c, 31.0);
-  yield* hop(c, 34.0, 14);
-  yield* until(c, () => c.tx >= 36.4, IN_RIGHT, 600, 'pass under gate 3');
-  c.flag('through3');
+  yield* holdButton(c, 1, () => airX(c), null, 'mounted1');
+  yield* climbDown(c, 1);
+  // push the crate, with Air riding on it, under gate 1 ...
+  yield* until(c, () => c.tx >= 13.5, IN_RIGHT, 900, 'push the crate under gate 1');
+  c.flag('g1done');
+  // ... and on to the foot of the step, where it stands on the grating
+  yield* until(c, () => c.tx >= 15.7, IN_RIGHT, 600, 'push the crate to the step');
+  // hold the plate: with the hat on, Air is the tall one and has to hold gate 2 for me
+  yield* go(c, 13.5);
+  c.flag('p2');
+  yield* waitFlag(c, 'hat2');
+  yield* go(c, 16.2);
+  yield* hop(c, 18.5, 14);
+  yield* go(c, 19.55, { tol: 3 });
+  c.flag('behind2');
+  yield* until(c, () => c.tx >= 21.4, IN_RIGHT, 600, 'pass under gate 2');
+  yield* go(c, 21.5);
+  // Gate 3: climb into the second loft from Air's head and hold its button
+  yield* holdButton(c, 24, () => airX(c), 24.6, 'hatted');
+  yield* climbDown(c, 24);
+  yield* go(c, 33.5);
+  yield* hop(c, 35.4, 14);
+  yield* go(c, 35.55, { tol: 3 });
+  c.flag('behind3');
+  yield* until(c, () => c.tx >= 37.0, IN_RIGHT, 600, 'pass under gate 3');
   yield* go(c, 37.0);
   yield* until(c, () => c.me.inDoor === 1 && c.player('air').inDoor === 1, 0, 600, 'both home');
 }
 
 function* air(c) {
   // be Water's leg up into the first loft
-  yield* go(c, 3.0);
-  c.flag('step2');
-  yield* until(c, () => c.has('up2'), 0, 1200, 'Water up in the loft');
+  yield* go(c, 2.6);
+  c.flag('step1');
+  yield* until(c, () => c.has('up1'), 0, 1200, 'Water up in the loft');
   // Gate 1: push the crate into the doorway once Water holds it open, and stand on it.
   yield* until(c, () => open(c, 'g1') >= 90, 0, 1200, 'gate 1 to open');
-  yield* go(c, 10.4);
-  yield* until(c, () => c.tx >= 11.9, IN_RIGHT, 600, 'push the crate under gate 1');
-  yield* mount(c, 13);
+  yield* go(c, 9.4);
+  yield* until(c, () => c.tx >= 10.9, IN_RIGHT, 600, 'push the crate under gate 1');
+  yield* mount(c, 12);
   c.flag('mounted1');
-  // ride the crate through; at gate 2 hop back over Water and take the plate
-  yield* waitFlag(c, 'atgate2');
-  yield* hop(c, 17.6, 24);
-  yield* go(c, 16.5);
-  c.flag('p2');
-  yield* waitFlag(c, 'understop2');
-  yield* go(c, 20.75, { tol: 3 });
-  c.flag('airunder2');
-  yield* until(c, () => c.tx >= 22.1, IN_RIGHT, 600, 'follow under gate 2');
-  yield* until(c, () => c.has('up22'), 0, 1200, 'Water up in the second loft');
-  // push the crate under the loft to the foot of the step, where it stands on the grating
-  yield* go(c, boxX(c) - 0.5);
-  yield* until(c, () => boxX(c) >= 31.9 && c.tx >= 31.3, IN_RIGHT, 900, 'push the crate to the step');
-  // drop into the pocket under the grating and come up under the crate: it goes on as a hat
-  yield* drop(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
-  yield* until(c, () => Math.abs(c.tx - (boxX(c) + 0.45)) < 0.1, IN_RIGHT, 120, 'get under the crate');
-  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
-  yield* hop(c, boxX(c) + 0.45, 30);
-  if (boxY(c) > 16) throw new Error(`the crate did not go on as a hat (crate y ${boxY(c).toFixed(2)})`);
-  // up the step and under gate 3 once Water holds it open
+  // off the crate onto the high floor, then back over it to the grating once Water is on the plate
+  yield* waitFlag(c, 'g1done');
+  yield* hop(c, 18.5, 18);
+  yield* waitFlag(c, 'p2');
+  yield* hop(c, 15.0, 18);
+  yield* putOnHat(c);
+  // up the step and under gate 2, wearing the crate
+  yield* hop(c, 18.3, 16);
+  yield* go(c, 20.5);
+  c.flag('hat2');
+  yield* waitFlag(c, 'behind2');
+  // out from under the gate; Water follows under it
+  yield* go(c, 25.5);
+  yield* until(c, () => c.player('water').x / TILE > 20.9, 0, 600, 'Water past');
+  // the hat comes off on this grating: the passage under the loft is too low to wear it through
+  yield* putOffHat(c, 23.6);
+  // be Water's leg up into the second loft
+  c.flag('step24');
+  yield* until(c, () => c.has('up24'), 0, 1200, 'Water up in the second loft');
+  // push it through the low passage to the last step and put it on again
+  yield* until(c, () => c.tx >= 33.6, IN_RIGHT, 900, 'push the crate to the last step');
+  yield* putOnHat(c);
   yield* until(c, () => open(c, 'g3') >= 90, 0, 1200, 'gate 3 to open');
-  yield* hop(c, 34.2, 14);
-  yield* go(c, 35.5);
+  yield* hop(c, 35.6, 16);
+  yield* go(c, 36.5);
   c.flag('hatted');
-  yield* until(c, () => c.player('water').x / TILE > 34.3, 0, 1200, 'Water under the hat');
+  yield* waitFlag(c, 'behind3');
   yield* go(c, 38.0);
   yield* until(c, () => c.me.inDoor === 1, 0, 60, 'home');
   yield* until(c, () => c.player('water').inDoor === 1, 0, 600, 'Water home');
+}
+
+/** Air: drop through the grating (the crate stays lying on it) and come back up beside it, on its left. */
+function* putOffHat(c, lx) {
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
+  yield* until(c, () => c.tx <= lx + 0.2, IN_LEFT, 120, 'get clear of the crate');
+  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
+  yield* hop(c, lx, 30);
+  if (c.bottom > FLOOR) throw new Error(`air did not come back up (at ${c.tx.toFixed(2)})`);
 }
 
 /** @type {import('../../kit.mjs').Solutions} */
