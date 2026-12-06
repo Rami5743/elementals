@@ -1,94 +1,76 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Dead Letter: Earth holds the gate open from above while Fire goes down onto the ice plug under
+// the grating and melts it, and Water follows him down into the crawl. Fire climbs back up through
+// the manhole while Earth still holds; then Earth lets go, and Water, from her button at the far
+// end of the crawl, opens the gate for Earth and races it back to the manhole.
+import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, gone, interact, until, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const open = (c) => c.ent('gate').s.open;
+const GATE = 20;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Jump straight up from the crawl through the grating into the open doorway, then step out right. */
+function* climbOut(c) {
+  yield* go(c, GATE, { tol: 3 });
+  yield* until(c, () => open(c) >= 90, 0, 900, 'the gate to be open above the manhole');
+  for (let i = 0; i < 16; i++) yield IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1 && c.bottom <= 11 * TILE, 0, 120, 'landing on the grating');
+  yield* go(c, GATE + 2, { noHop: true });
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const fire = function* (c) {
+  yield* go(c, GATE - 1);
+  yield* until(c, () => open(c) >= 96, 0, 1200, 'Earth to open the gate');
+  yield* go(c, GATE, { tol: 3 });
+  yield* wait(c, 2, IN_DOWN); // drop through the grating onto the plug
+  yield* until(c, () => gone(c, 'plug'), 0, 200, 'the plug to melt');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 13 * TILE, 0, 120, 'landing in the crawl');
+  yield* go(c, GATE + 3, { noHop: true }); // out of Water's way
+  c.flag('plug');
+  yield* until(c, () => c.player('water').x < 15 * TILE, 0, 600, 'Water to go down the crawl');
+  yield* climbOut(c);
+  c.flag('fireUp');
+  yield* go(c, 37);
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const water = function* (c) {
+  yield* go(c, GATE - 3);
+  yield* until(c, () => c.has('plug'), 0, 1500, 'Fire to melt the plug');
+  yield* go(c, GATE, { tol: 3 });
+  yield* wait(c, 2, IN_DOWN);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 13 * TILE, 0, 120, 'landing in the crawl');
+  yield* go(c, 3, { noHop: true });
+  yield* until(c, () => c.has('earthReady'), 0, 1500, 'Earth to stand by the gate');
+  yield* interact(c);
+  yield* until(c, () => c.player('earth').x > 22 * TILE, IN_RIGHT, 600, 'Earth to go through');
+  yield* climbOut(c);
+  yield* go(c, 32);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* go(c, 12);
+  yield* until(c, () => c.has('fireUp'), 0, 2400, 'Fire to come back up');
+  yield* go(c, GATE - 1);
+  c.flag('earthReady');
+  yield* until(c, () => open(c) >= 96, 0, 1200, 'Water to open the gate from below');
+  yield* go(c, 35);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth'],
+      scripts: { fire, water, earth },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth': {
+      fire: 'Goes down onto the ice plug under the grating and melts it, opening the manhole.',
+      water: 'Works the gate from the crawl, from a button in her own water, and races it back up.',
+      earth: 'Holds the gate open from above on the heavy plate, and is the last one through.',
     },
   },
 };
