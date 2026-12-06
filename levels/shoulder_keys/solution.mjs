@@ -16,7 +16,8 @@ function* mount(c, who) {
   const o = () => c.player(who);
   for (let t = 0; t < 120; t++) {
     const d = (o().x + 11) - c.cx;
-    const steer = Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+    const high = c.bottom <= o().y + 4 || c.bottom >= o().y + 28; // clear of their head, or level with them
+    const steer = Math.abs(d) < 2 || !high ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
     if (t > 4 && c.me.grounded === 1) break;
     yield steer | (t < 16 ? IN_JUMP : 0);
   }
@@ -39,55 +40,53 @@ function* dropDown(c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  // 1. The torch hangs over Water's pond: Fire rides in on her shoulders.
-  yield* go(c, 23);
-  yield* waitFlag(c, 'water-at-pond');
-  yield* mount(c, 'water');
-  c.flag('fire-aboard');
-  yield* waitFlag(c, 'water-back-at-shore');
-  yield* leap(c, 21);
-  c.flag('fire-off');
-  // 2. Up to the gallery: the freeze pad hangs over the lava bay there.
+  // 1. Up to the gallery: the freeze pad hangs over its lava bay. Fire carries Water in.
   yield* go(c, 16.5);
   yield* climb(c, 16.5, 15);
   yield* climb(c, 16.5, 13);
   yield* go(c, 30);
   c.flag('fire-at-bay');
-  yield* until(c, () => carrying(c, 'water'), 0, 300, 'water aboard');
-  yield* wait(c, 6);
+  yield* waitFlag(c, 'water-aboard');
   yield* go(c, 34);
   yield* go(c, 30);
   c.flag('fire-back-from-bay');
   yield* until(c, () => c.player('water').x < 27 * TILE && c.player('water').grounded === 1, 0, 300, 'water off');
   yield* go(c, 16.5);
   yield* dropDown(c);
-  // 3. The ferry: Water over the lava on Fire's shoulders.
+  // 2. The ferry: Water over the lower lava on Fire's shoulders, to the ford.
   yield* go(c, 14.6, { tol: 3 });
   c.flag('fire-at-ferry');
   yield* waitFlag(c, 'water-on-ferry');
-  yield* wait(c, 6);
   yield* go(c, 8);
   c.flag('fire-landed');
   yield* until(c, () => c.player('water').x < 5 * TILE, 0, 300, 'water into the tunnel');
-  // 4. Over the ice before it thaws, and up the well.
+  // 3. Over the ice before it thaws, up the well, and onto Water's shoulders in her pond.
   yield* go(c, 1.5);
   yield* waitFlag(c, 'water-up');
   yield* climb(c, 1.5, 15);
   yield* climb(c, 1.5, 13);
   yield* climb(c, 1.5, 11);
-  yield* climb(c, 3.5, 10);
-  yield* go(c, 5);
+  yield* go(c, 2.2, { tol: 3 });
+  yield* mount(c, 'water');
+  c.flag('fire-aboard');
+  yield* waitFlag(c, 'water-across-pond');
+  yield* leap(c, 11);
+  c.flag('fire-off');
+  // 4. The ford has thawed behind him: the way back is the trapdoor, down into the lava.
+  yield* go(c, 12);
+  yield* dropDown(c);
+  yield* go(c, 8.4, { tol: 3 });
+  c.flag('fire-at-left-bank');
+  yield* waitFlag(c, 'water-on-ferry-back');
+  // 5. The ferry again, the other way, and home.
+  yield* go(c, 14.6, { tol: 3 });
+  c.flag('fire-ferried-back');
+  yield* until(c, () => c.player('water').x > 17 * TILE, 0, 300, 'water off the ferry');
+  yield* go(c, 27);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* go(c, 24);
-  c.flag('water-at-pond');
-  yield* waitFlag(c, 'fire-aboard');
-  yield* go(c, 28);
-  yield* go(c, 24);
-  c.flag('water-back-at-shore');
-  yield* waitFlag(c, 'fire-off');
   yield* go(c, 19);
   yield* until(c, () => c.player('fire').grounded === 1 && c.player('fire').y + 30 <= 13 * TILE + 2 && c.player('fire').x > 21 * TILE, 0, 400, 'fire in the gallery');
   yield* go(c, 17);
@@ -96,6 +95,7 @@ const water = function* (c) {
   yield* go(c, 28.5);
   yield* waitFlag(c, 'fire-at-bay');
   yield* mount(c, 'fire');
+  c.flag('water-aboard');
   yield* waitFlag(c, 'fire-back-from-bay');
   yield* leap(c, 26);
   yield* go(c, 19);
@@ -113,9 +113,25 @@ const water = function* (c) {
   yield* climb(c, 1.5, 15);
   yield* climb(c, 1.5, 13);
   yield* climb(c, 1.5, 11);
-  yield* climb(c, 3.5, 10);
+  yield* go(c, 3.5);
   c.flag('water-up');
-  yield* go(c, 12);
+  yield* waitFlag(c, 'fire-aboard');
+  yield* go(c, 7);
+  yield* go(c, 10);
+  c.flag('water-across-pond');
+  yield* waitFlag(c, 'fire-off');
+  // back the way she came: through her pond, down the well, through the tunnel
+  yield* go(c, 1.5);
+  yield* dropDown(c);
+  yield* dropDown(c);
+  yield* dropDown(c);
+  yield* waitFlag(c, 'fire-at-left-bank');
+  yield* go(c, 7);
+  yield* mount(c, 'fire');
+  c.flag('water-on-ferry-back');
+  yield* waitFlag(c, 'fire-ferried-back');
+  yield* leap(c, 17);
+  yield* go(c, 29);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
