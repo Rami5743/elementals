@@ -19,6 +19,16 @@ function* climb(c, rows) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
+  yield* go(c, 11);
+  yield* jump(c, 1, { steerUntil: 12.4 }); // up the step into the mist road
+  yield* until(c, () => on(c, 12), 0, 120, 'Air up the step');
+  yield* go(c, 13);
+  c.flag('ferryW');
+  yield* waitFlag(c, 'aboardW');
+  yield* go(c, 20);
+  yield* until(c, () => c.player('water').x > 21 * TILE, 0, 300, 'Water to get off');
+  yield* go(c, 12);
+  yield* until(c, () => on(c, 13) && c.tx <= 11.7, IN_LEFT, 200, 'Air back down on the shelf');
   yield* go(c, 10);
   yield* drop(c); // into the mist pocket
   yield* until(c, () => on(c, 15), 0, 300, 'Air to land in the mist');
@@ -62,6 +72,9 @@ const earth = function* (c) {
   yield* until(c, () => on(c, 12) && c.tx >= 19.8, IN_RIGHT, 200, 'Earth off Air at the far end');
   yield* until(c, () => stoneX(c) >= 22.98, IN_RIGHT, 600, 'the stone onto the water grating');
   c.flag('pushed2');
+  yield* until(c, () => c.player('air').y > 13 * TILE, 0, 600, 'Air to go down into her cell');
+  yield* go(c, 19); // the plate that opens the sluice
+  yield* until(c, () => c.player('water').x > 27 * TILE, 0, 900, 'Water through the sluice');
   yield* go(c, 23);
   yield* until(c, () => c.player('water').x > 31 * TILE, 0, 900, 'Water to wade the stone over');
   yield* jump(c, 1, { steerUntil: 24.4 }); // onto the step
@@ -78,13 +91,20 @@ const earth = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* drop(c); // down into her tunnel
-  yield* until(c, () => on(c, 18), 0, 300, 'Water to land in her tunnel');
+  yield* waitFlag(c, 'ferryW');
+  yield* go(c, 11);
+  yield* jump(c, 1, { steerUntil: 13.4 }); // up the step and onto Air's head
+  yield* until(c, () => c.me.grounded === 1 && c.bottom < 12 * TILE - 20, 0, 120, 'Water onto Air');
+  c.flag('aboardW');
+  yield* until(c, () => c.player('air').x >= 19.8 * TILE, 0, 600, 'Air to carry her over');
+  yield* until(c, () => on(c, 12) && c.tx >= 21.2, IN_RIGHT, 200, 'Water off Air');
   yield* go(c, 23);
-  yield* climb(c, [16, 14]);
+  yield* drop(c); // into her pocket
+  yield* until(c, () => on(c, 14), 0, 120, 'Water in her pocket');
   yield* waitFlag(c, 'pushed2');
   yield* jump(c, 0); // up under the stone
   yield* until(c, () => stoneY(c) < 11 && on(c, 12), 0, 300, 'Water to wear the stone');
+  yield* until(c, () => c.ent('sluice').s.open >= 90, 0, 900, 'the sluice');
   yield* jump(c, 1, { steerUntil: 25.2 });
   yield* go(c, 31);
   yield* drop(c); // the stone stays on the key

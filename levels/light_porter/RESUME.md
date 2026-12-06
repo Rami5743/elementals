@@ -1,10 +1,11 @@
 # RESUME — light_porter (3p, Earth + Water + Air, motor off)
 
-Design: the stone that opens the last gate can only be pushed by Earth, but it can only cross as a
-hat on Air, who alone stands in the mist pocket under its grating and walks the mist road; Water
-wades Earth over the water road, after Earth has held the plate that lets Air through the mist gate.
+Design: the stone that opens the last gate can be pushed only by Earth and carried only as a hat
+(Air over the mist, from a mist pocket; Water over the water, from a water pocket), so Earth must
+load it at both gratings: Air ferries Water, then the stone (Earth loads it), then Earth, who
+loads it for Water and holds the sluice plate; Water wades it to the key and comes back for Earth.
 
-Passes: check reports no problems; core solution runs in 14.1 s.
-Fails: nothing, but 14 s is far too short (target 40 s) and the order is still thin.
-Next: add a second phase (the stone has a second claim / must change heads), then shortcuts,
-gems, NOTES, meta, ideas.mjs key.
+Passes: check reports no problems; solution 26.7 s; co-op tests pass.
+Fails: nothing; still under 30 s, no gems, no shortcut scripts, no NOTES/meta/ideas key yet.
+Next: gems (gem-spots), widen the mist a tile if still short, shortcuts (Earth ferried first,
+Water jumps the mist, Air carries the stone past the slot, Earth on the key), NOTES, meta, build.
