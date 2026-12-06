@@ -5865,6 +5865,41 @@
   ]
  },
  {
+  "id": "foot_of_the_gale",
+  "name": "Foot of the Gale",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "motor",
+  "core": "earth-keeps-the-wind-he-cannot-ride-and-goes-up-last",
+  "ideas": [
+   "foot-plate-in-its-own-gust",
+   "fan-passenger",
+   "gale-is-one-way-by-weight"
+  ],
+  "order": 386,
+  "line": "a gale whose foot plate sits in a little gust of its own, so the only player who can keep the wind on for the others is Earth, the one player no gale will ever carry.",
+  "tokens": [
+   "ent:button",
+   "ent:fan",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-all",
+   "opt:fan:lifts-fire-water",
+   "opt:invert:fan",
+   "tile:lava",
+   "tile:mist",
+   "tile:water"
+  ]
+ },
+ {
   "id": "footloose",
   "name": "Footloose",
   "source": "mine",

@@ -159,6 +159,20 @@
    ]
   },
   {
+   "type": "sign",
+   "id": "sign_gust",
+   "x": 1,
+   "y": 17,
+   "text": "The little gust keeps light feet off the plate."
+  },
+  {
+   "type": "sign",
+   "id": "sign_strong",
+   "x": 7,
+   "y": 8,
+   "text": "A strong gale: it lifts a carrier with Earth."
+  },
+  {
    "type": "gem",
    "id": "gem_fire",
    "element": "fire",
@@ -215,5 +229,11 @@
    "y": 18
   }
  ],
- "parTicks": 7200
+ "parTicks": 4200,
+ "description": "Earth keeps the wind blowing for everyone else, and it is the one wind that will never carry him.",
+ "hints": [
+  "Look at the little gust over the plate at the foot of each gale. Who can stand on that plate?",
+  "Only Earth stays on those plates, and no gale lifts him: he keeps each one blowing for the others, then goes up last on somebody's head while a partner upstairs works the clock.",
+  "First gale: Earth holds, Fire and Water ride, Water works the clock from her water, Air carries Earth. Second gale: Air has to be upstairs for the clock in the mist, so Fire carries Earth from the lava. Last, Earth drops through the down-gale first and stills it."
+ ]
 }

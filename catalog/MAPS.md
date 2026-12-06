@@ -15536,3 +15536,58 @@ Entities:
   X  exit_fire    exit       at (37,15)  fire
   X  exit_water   exit       at (38,15)  water
 ```
+
+## Foot of the Gale (`foot_of_the_gale`) — 4p, core `earth-keeps-the-wind-he-cannot-ride-and-goes-up-last`
+
+```
+Foot of the Gale (foot_of_the_gale) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #*..^^..................^^^#############
+ 2  #...^^..................^^^#############
+ 3  #b.#^^..................^^^#############
+ 4  #VV#^^##################^^^#############
+ 5  ####^^##################^^^#############
+ 6  ####^^##################^^^#############
+ 7  ####^^##################^^^#############
+ 8  ####^^^...*...^^.#######^^^#############
+ 9  ####^^^.......^^.#.*.###^^^#############
+10  ####^^^.......^^......b#^^^#############
+11  #####L########^^##WWW###^^^#############
+12  ##############^^########^^^#############
+13  ##############^^########^^^#############
+14  ##############^^########^^^#############
+15  ##############^^########^^^#############
+16  ##############^^########^^^#############
+17  #.............^^^####...^^^...........##
+18  #.............^^^####*..^^^..X.X.X.X..##
+19  #.@@@@........^^^####..p^^^..X.X.X.X..##
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,19)  water (3,19)  earth (4,19)  air (5,19)
+Entities:
+  p  foot1        plate      at (16,19)  -> gale1
+  ^  puff1        fan        at (16,17)  1x3  strength 2
+  ^  gale1        fan        at (14,8)  2x12  <- foot1, clock1  strength 2
+  b  clock1       button     at (22,10)  -> gale1  mode timed  duration 220
+  p  foot2        plate      at (6,10)  -> gale2
+  ^  puff2        fan        at (6,8)  1x3  strength 2
+  ^  gale2        fan        at (4,1)  1x10  <- foot2, clock2  strength 2.7
+  ^  gale2c       fan        at (5,1)  1x10  <- clock2  strength 2.7
+  b  clock2       button     at (1,3)  -> gale2, gale2c  mode timed  duration 180
+  ^  gale3        fan        at (24,1)  3x19  <- foot3  strength 2  invert
+  p  foot3        plate      at (23,19)  -> gale3
+  "  sign_gust    sign       at (1,17)  "The little gust keeps light feet off the plate."
+  "  sign_strong  sign       at (7,8)  "A strong gale: it lifts a carrier with Earth."
+  *  gem_fire     gem        at (10,8)  fire
+  *  gem_water    gem        at (19,9)  water
+  *  gem_earth    gem        at (21,18)  earth
+  *  gem_air      gem        at (1,1)  air
+  X  exit_earth   exit       at (29,18)  earth
+  X  exit_fire    exit       at (31,18)  fire
+  X  exit_air     exit       at (33,18)  air
+  X  exit_water   exit       at (35,18)  water
+```
