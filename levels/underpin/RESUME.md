@@ -1,9 +1,8 @@
 # RESUME — underpin (Fire + Earth, motor on)
 
-Design: Earth's post (a heavy plate holding Fire's door, 3-tall with sludge under it so no head-hold) stands on top of a
-tall ice pillar that only Earth can reach (mud crawl); once through, Fire reaches the pillar's FOOT from the hall below and
-melts it, so the whole pillar goes and Earth rides his own post down to Fire. Then Earth holds a second plate so Fire can
-press a timed button in a pocket, and Earth dashes along a mud lane through the timed door before it shuts (motor beat).
+Design: Earth's post (heavy plate holding Fire's door d1, sludge under it) stands on an ice pillar only Earth can reach
+(mud crawl); Fire, once through, melts the pillar's FOOT from the hall and Earth rides his post down. Then Earth holds the
+scale (d2) so Fire can ring a timed bell in a pocket, and Earth dashes along a mud crawl through d3 before it shuts.
 
-Passes: nothing yet (scaffold only). Fails: n/a. Next: write gen.mjs for level.json, verify the ice pillar melts as one
-block from its foot and Earth falls with the plate's floor gone.
+Passes: check passes, solved in 13.2 s (mechanics verified: a 1x7 ice pillar melts whole from its foot, Earth falls 7 rows).
+Fails: too short (13 s, need >= 30). Next: add a second phase built on the pillar idea (cascade / twist), gems, shortcuts.
