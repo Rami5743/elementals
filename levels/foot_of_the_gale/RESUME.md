@@ -6,6 +6,7 @@ foot plate is blown off it, so only Earth can keep a gale blowing for the others
 goes up last on Air's head, inside the few seconds a partner's basin button (Water's at gale 1,
 Fire's at gale 2) keeps the wind on.
 
-- Passes: nothing yet (design only).
-- Fails: n/a.
-- Next: build level.json with a generator in the scratchpad, probe Air+Earth riding a 2.0 gale.
+- Passes: check, no problems, 22.4 s (two gales, plain scripts, no gems yet).
+- Fails: too short (<30 s); shortcuts not yet scripted (a light player bobbing on a foot plate
+  pulses the gale; Air with Earth on its head on the foot plate pulses it too).
+- Next: add a third phase, gems, shortcut scripts, NOTES.md, meta.json, ideas.mjs key.
