@@ -7,7 +7,7 @@ wearing it), raising the doorstop to 56 px. A middle gate on a light plate tempt
 plate, but the crate is needed again at the last Water gate, so the right move there is a body
 doorstop (Water under, Air follows) with the crate pushed through behind.
 
-**Passes:** check runs the solution in 23.2 s, no problems (NOTES.md missing warning). Three ? notes
+**Passes:** check passes in 24.7 s with the hat beat (grating + step before gate 3).
 (all three gates holdable — intended; to answer).
-**Fails:** solve time too short (<30 s); no gems; no shortcuts scripted.
+**Fails:** still under 30 s; no gems; no shortcuts; NOTES missing.
 **Next:** add a phase (crate claim / second storey), gems via gem-spots, shortcut scripts, NOTES.
