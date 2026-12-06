@@ -229,6 +229,18 @@ checked against `kit.mjs`.
 - **A death restarts the whole level** in the game's default mode; checkpoints matter only in the
   checkpoint mode. Design for the default: a mistake that kills costs everyone the whole run.
 
+## Holes found in playtests
+
+- **A rope trapdoor in a one-tile corridor cannot hold anyone in.** As it starts to sink there is
+  headroom over whoever stands on it, and a jump from anything lower than the floor rises to the
+  ceiling — which is floor height — so they step out onto the far side. At every rope speed: a
+  trapdoor slower than a fall is ridden down and jumped from, a faster one leaves the walker in the
+  air with time to jump before they fall. A level that needs a trapdoor to drop someone has to give
+  them nowhere to step.
+- **A plate on a one-way ledge is pressed by a head from below** (15 ticks for one jump, measured).
+- **A body may overhang a liquid's edge by 4 px**, which is how someone standing at the edge of
+  sludge under a gate still holds it on their head while nobody can pass them.
+
 ## Entities and tiles
 
 - An entity may **not overlap a solid or liquid tile** — turbines, plates, doors, gems, all of them.

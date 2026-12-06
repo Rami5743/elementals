@@ -65,6 +65,35 @@ first group is a reason to change the level, not to argue for it in the notes.
 11. **A campaign level's name.** Two levels with one name cannot be told apart in a player's list
     (`tools/audit.mjs` fails this too).
 
+12. **A gate held open with a head.** The most common hole a playtest of these levels found — four
+    of seven. Someone walks under a gate as it closes, it rests on their head, and the others file
+    through behind them, so whatever was meant to open the gate for them (a torch, a stone, a
+    second trip) is never needed. `check` now tries it for every gate and lists each one a body can
+    hold as a `?` note: answer every note, in NOTES.md or with a shortcut script. The fixes that
+    work: **sludge under the gate** — the holder can stand at its edge and still take the gate on
+    their head, but nobody can get past them — which suits gates three tiles tall, not two; a gate
+    in a **one-tile tunnel**, where nobody fits behind the holder; or a gate that never needs to
+    close on anyone (a latch).
+
+13. **A rider on a head goes where only the carrier should.** A player standing in their own
+    liquid, or walking on it, ferries a partner across on their head; a carrier walks in under a
+    shelf and the rider jumps up into what was meant for the carrier. Every place a carrier can
+    go, ask what a rider on top could reach from there. A **one-tile-high passage** leaves no room
+    for a rider; a post that reaches down to just above the carrier's head scrapes one off.
+
+14. **A plate on a one-way ledge is pressed from below.** A player under the ledge jumps and their
+    head passes up through it into the plate (measured: a light plate on `=` is held for 15 ticks
+    by one jump; on rock, never). Stand plates on rock. And a shortcut script that tries this must
+    watch the plate on every tick, not look once after each jump: a press that brief is missed.
+
+15. **Too long, or too abstract.** A solution past about a minute is a reason to leave a level out
+    unless every phase is puzzle, and "mostly waiting" is the same complaint at any length.
+    Mechanisms a player has never met in the campaign — gearing ratios, lever sequences that are
+    a known logic puzzle — read as abstract, however clean the logic.
+
+16. **Nothing to do but the solution.** A playtest's word for a level whose only plan is the right
+    one: if a player cannot form a wrong idea first, there is nothing to discover.
+
 ## What gets a level taken
 
 - **Nothing like it in the campaign** — the action itself is new, not just its combination.
@@ -75,6 +104,12 @@ first group is a reason to change the level, not to argue for it in the notes.
 - **The obvious plan is wrong** for a reason the player can see once they try it: you have to pull
   your own road out from under yourself, give up the good spot to get the other one, undo a move.
 - **Mistakes are recoverable.** A way back, a lift that loops, a switch that can be thrown again.
+- **A thin pair.** Fire + Air and Water + Air are the groups the campaign has fewest levels for; a
+  good level for one of them is wanted more than an equally good one for Fire + Water.
+- **Very element-specific**: a float that moves only for whoever stands in their own liquid beside
+  it, a gate only one element's weight passes. The opposite of item 6.
+- **A new kind of teamwork**, not a new switch: a fence whose only gap walks with the partner, a
+  cell nobody can hold open for anyone (an anti-doorstop).
 
 ## What gets changed when a level is ported
 
