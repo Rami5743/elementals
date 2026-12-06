@@ -90,6 +90,7 @@ together. `twist-undo`×43, `twist-order`×30, `quorum`×30, `timed-window`×12,
 - `hat-raises-the-doorstop` — A closing gate comes to rest at the height of whatever is under it, so Air (28 px) holds a gate too low for Water (30 px) to follow, and gates opened only from Water's own water (hold-buttons in her basins) need Air as the doorstop. Air is tall enough only standing on the crate in the doorway, or wearing it as a hat: either way the gate rests at 56 px and Water walks under. With the hat on, Air becomes the TALL one, so at a gate anybody could open (a light plate) the natural roles flip: Air in the hat can no longer follow under a gate Water holds, so Water must hold the plate and Air the gate. A pushed crate stops at a one-tile step and a hat will not go through a one-tile passage, and the hat goes on and comes off only at gratings, so the level decides where the crate has to be a stilt, a hat, or a crate again.
 - `every-rider-alights-in-its-own-liquid` — Air's glide is the only way over the chasm, and the only places a passenger can get off it are pockets of their own liquid on the pillars underneath (lava for Fire, water for Water, mud for Earth), because a liquid is a floor to its owner and death to everyone else. Air's own landing is a strip of its own liquid, void mist, whose one-tile tunnel wipes off any rider still aboard into the mist, so nobody can ride all the way: every passenger has to hop off in mid-flight, straight up, over the right pocket (airborne, a body keeps only its own speed, so it falls straight down while Air flies on). Each pocket is the top of that element's own road (a shaft into a tunnel floored with its liquid, a slot over a pool only Water freezes), so where you get off decides which way you go on.
 - `gate-held-from-both-banks` — Every gate needs two keys held at once, one on each of its banks (required 2), so nobody is ever first through, and the two who hold a gate open are the only two it can never let through: whoever crosses is always a third. Each key belongs to one body (a plate over Fire's lava, a plate over Water's pool, Earth's heavy plate, Air's turbine), so a holder leaves only by putting a stand-in on their key, and each key takes exactly one stand-in: the floating crate in the lava (which only Fire can wade onto the key), the stone on the heavy plate, and the turbine's own countdown, the one key that outlasts its holder. The stand-ins have to be fetched from where the holders cannot go (the crate comes down Air's chute), and the last crossing is the turbine's: Air spins it and goes home west through both gates while Water still holds hers, and only then can Water run east on the same spin.
+- `keeper-climbs-out-over-the-relief` — Every gate's plate lies at the bottom of a pit three tiles deep, deeper than anyone but Air can jump, so whoever keeps a gate is held in its pit, and the only way out is up over whoever drops in beside them: the keeper climbs onto the relief's head and jumps clear, and the relief inherits both the post and the prison. Posts therefore change hands, never empty, and the last relief of every pit has to be something that never needs to leave: a crate, or Air, who jumps out alone and drops the post doing it, so she can only be the last keeper of a gate she has her own way round. A pit floored with one element's liquid takes only that element as keeper, so no body can ever relieve her and only an object can; if that object is released by her own plate, she has to go down first and wait for it.
 
 ## Pairings not yet seen at this count
 
@@ -101,12 +102,12 @@ target.
 - single-file-stone + wide-door
 - chinese-rings-lock + twist-self-block
 - gear-is-read-only-while-the-rope-runs + twist-stranding
-- ladder-then-passenger + object-as-permanent-switch
 - key-over-lock-hatches + machine-strands-operator
 - every-home-costs-a-holder + twist-self-block
 - invert-door + wide-door
 - head-stack + wide-door
 - boost-strands-the-springboard + twist-stranding
+- gate-held-from-both-banks + twist-stranding
 
 ## This repo's 3-player levels
 
