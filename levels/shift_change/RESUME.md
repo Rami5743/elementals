@@ -8,4 +8,4 @@ Phases: Water keeps the water-floored pit (only she can stand in it) while the p
 keeps the heavy pit; the light pit is swapped hand to hand; the crate and the stone are the two
 reliefs that never leave, and choosing who gets which is the puzzle.
 
-Passes: nothing yet (scaffold only). Next: probe pit depth / climbing out over a head, then JSON.
+Passes: level.json validates. Fails: "fire could not reach x=5.36 (at 3.91) by tick 2034" (Fire climbing out of pit D over Air). Next: trace the climb.
