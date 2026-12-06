@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 272 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 273 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (92)
@@ -1029,7 +1029,7 @@ Totals: 79 campaign levels, 272 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (88)
+## 4 players — this repo (89)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1376,6 +1376,10 @@ Totals: 79 campaign levels, 272 in this repo, of which 11 now ship in the campai
   - idea: a post you can only leave by climbing out over whoever takes it. Both gates are kept by plates at the bottom of pits three tiles deep, deeper than anyone but Air can jump, so a keeper gets out only by standing on the head of a partner (or a crate) who drops in beside them, and that relief inherits the post and the prison.
   - ideas: keeper-climbs-out-over-the-relief, twist-order
   - features: ent:boulder ent:box ent:door ent:fan ent:ice ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:latch opt:required:2 tile:sludge tile:water
+- **Foot of the Gale** `foot_of_the_gale` (4p: fire+water+earth+air) core=`earth-keeps-the-wind-he-cannot-ride-and-goes-up-last` challenge=motor par=4200
+  - idea: a gale whose foot plate sits in a little gust of its own, so the only player who can keep the wind on for the others is Earth, the one player no gale will ever carry.
+  - ideas: foot-plate-in-its-own-gust, fan-passenger, gale-is-one-way-by-weight
+  - features: ent:button ent:fan ent:plate opt:button-timed opt:button:timed opt:fan:lifts-all opt:fan:lifts-fire-water opt:invert:fan tile:lava tile:mist tile:water
 
 ## 4 players — campaign (23)
 
