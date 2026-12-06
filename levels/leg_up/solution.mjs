@@ -54,9 +54,11 @@ function* climbDown(c, l) {
 }
 
 /** Air: drop through the grating, walk under the crate standing on it, and come up wearing it. */
-function* putOnHat(c) {
-  yield* drop(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
+function* putOnHat(c, inPocket = false) {
+  if (!inPocket) {
+    yield* drop(c);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
+  }
   const cx = () => boxX(c) + 0.45;
   yield* until(c, () => Math.abs(c.tx - cx()) < 0.1, c.tx < cx() ? IN_RIGHT : IN_LEFT, 120, 'get under the crate');
   yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
@@ -65,6 +67,14 @@ function* putOnHat(c) {
 }
 
 function* water(c) {
+  // the gem over the crate: only from a leg up (the crate, or Air)
+  yield* go(c, 9.4, { tol: 2 });
+  yield* hop(c, 10.45, 14);
+  yield* hop(c, 10.45, 30);
+  if (!c.state.gems.water) throw new Error('water missed her gem');
+  yield* go(c, 8.0);
+  c.flag('wgem');
+  yield* go(c, 1.4);
   // Gate 1: climb Air into the first loft and hold the button while Air props the gate up on the crate.
   yield* holdButton(c, 1, () => airX(c), null, 'mounted1');
   yield* climbDown(c, 1);
@@ -96,7 +106,10 @@ function* water(c) {
 }
 
 function* air(c) {
-  // be Water's leg up into the first loft
+  // be Water's leg up into the first loft (once she is back from her gem)
+  yield* waitFlag(c, 'wgem');
+  yield* until(c, () => c.player('water').x / TILE < 5, 0, 600, 'Water back west');
+  yield* hop(c, 9.4, 22); // over the crate, not pushing it
   yield* go(c, 2.6);
   c.flag('step1');
   yield* until(c, () => c.has('up1'), 0, 1200, 'Water up in the loft');
@@ -111,7 +124,11 @@ function* air(c) {
   yield* hop(c, 18.5, 18);
   yield* waitFlag(c, 'p2');
   yield* hop(c, 15.0, 18);
-  yield* putOnHat(c);
+  // the gem in the pocket under the plate, then come up under the crate wearing it
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
+  yield* go(c, 13.5);
+  yield* putOnHat(c, true);
   // up the step and under gate 2, wearing the crate
   yield* hop(c, 18.3, 16);
   yield* go(c, 20.5);

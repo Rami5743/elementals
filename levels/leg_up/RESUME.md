@@ -7,7 +7,7 @@ wearing it), raising the doorstop to 56 px. A middle gate on a light plate tempt
 plate, but the crate is needed again at the last Water gate, so the right move there is a body
 doorstop (Water under, Air follows) with the crate pushed through behind.
 
-**Passes:** full sequence (crate step at G1, hat on at the first step, hat holds G2 while Water holds the plate, hat off under loft 2, hat on at last step for G3) passes in 27.7 s.
+**Passes:** full sequence with both gems, 32.7 s, par 4200.
 (all three gates holdable — intended; to answer).
-**Fails:** no gems yet (needed for >=30 s and the third star); no shortcuts; NOTES missing.
+**Fails:** no shortcut scripts yet; NOTES, meta, ideas key, novelty, build/catalog to do.
 **Next:** add a phase (crate claim / second storey), gems via gem-spots, shortcut scripts, NOTES.
