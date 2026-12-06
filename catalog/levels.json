@@ -9414,6 +9414,42 @@
   ]
  },
  {
+  "id": "shift_change",
+  "name": "Shift Change",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "you-leave-a-post-only-over-whoever-takes-it",
+  "ideas": [
+   "keeper-climbs-out-over-the-relief",
+   "twist-order"
+  ],
+  "order": 385,
+  "line": "a post you can only leave by climbing out over whoever takes it. Both gates are kept by plates at the bottom of pits three tiles deep, deeper than anyone but Air can jump, so a keeper gets out only by standing on the head of a partner (or a crate) who drops in beside them, and that relief inherits the post and the prison.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:ice",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:2",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "shoulder_dispatch",
   "name": "Shoulder Dispatch",
   "source": "mine",

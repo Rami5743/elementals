@@ -1,0 +1,210 @@
+{
+  "id": "shift_change",
+  "name": "Shift Change",
+  "order": 385,
+  "description": "Every gate is kept from the bottom of a pit. You only climb out over whoever takes your place.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Nobody but Air can jump out of a pit three tiles deep. Who is left in each pit at the end?",
+    "A keeper climbs out on the head of whoever drops in beside them, or on the crate. Only Water can stand in her pit, so only the crate can ever take her place.",
+    "Air must be the last keeper of the first pit, and her way round the first gate only blows once she has spun the turbine beyond it. Someone else keeps the pit first; Air comes back to take over."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.................######################",
+    "#.................######################",
+    "#.###############.######################",
+    "#.###############.######################",
+    "#.###############.######################",
+    "#.###############.######################",
+    "#.###############.######################",
+    "#.###############.######################",
+    "#.###############.######################",
+    "#.##############..######################",
+    "#......................................#",
+    "#......................................#",
+    "#................#.........#...#.......#",
+    "###..#########S#######..##########S#####",
+    "###..#################..################",
+    "###..#################..################",
+    "######################SW################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      16
+    ],
+    "water": [
+      7,
+      16
+    ],
+    "earth": [
+      8,
+      16
+    ],
+    "air": [
+      9,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "post_a",
+      "type": "plate",
+      "x": 3,
+      "y": 19,
+      "w": 2,
+      "targets": [
+        "gate_a"
+      ]
+    },
+    {
+      "id": "gate_a",
+      "type": "door",
+      "x": 14,
+      "y": 14,
+      "h": 3
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 16,
+      "y": 13,
+      "targets": [
+        "flue"
+      ]
+    },
+    {
+      "id": "flue",
+      "type": "fan",
+      "x": 1,
+      "y": 4,
+      "h": 13,
+      "strength": 0.9,
+      "latch": true
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 19,
+      "y": 16
+    },
+    {
+      "id": "pen",
+      "type": "door",
+      "x": 20,
+      "y": 16,
+      "h": 1
+    },
+    {
+      "id": "ice",
+      "type": "ice",
+      "x": 21,
+      "y": 14,
+      "h": 3
+    },
+    {
+      "id": "post_w",
+      "type": "plate",
+      "x": 22,
+      "y": 19,
+      "w": 2,
+      "targets": [
+        "gate_b",
+        "pen"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 29,
+      "y": 16
+    },
+    {
+      "id": "weigh",
+      "type": "plate",
+      "x": 30,
+      "y": 16,
+      "weight": "heavy",
+      "targets": [
+        "gate_b"
+      ]
+    },
+    {
+      "id": "gate_b",
+      "type": "door",
+      "x": 34,
+      "y": 14,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 23,
+      "y": 18
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 28,
+      "y": 14
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 35,
+      "y": 15
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 36,
+      "y": 15
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 15
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 38,
+      "y": 15
+    }
+  ]
+}

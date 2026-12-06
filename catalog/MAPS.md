@@ -15483,3 +15483,56 @@ Entities:
   X  exit_18      exit       at (37,13)  earth
   X  exit_19      exit       at (38,13)  fire
 ```
+
+## Shift Change (`shift_change`) — 4p, core `you-leave-a-post-only-over-whoever-takes-it`
+
+```
+Shift Change (shift_change) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  #^.......*........######################
+ 5  #^................######################
+ 6  #^###############.######################
+ 7  #^###############.######################
+ 8  #^###############.######################
+ 9  #^###############.######################
+10  #^###############.######################
+11  #^###############.######################
+12  #^###############.######################
+13  #^##############T.######################
+14  #^............D.....*I......*.....D....#
+15  #^............D......I............DXXXX#
+16  #^....@@@@....D..#.xDI.....#.Op#..DXXXX#
+17  ###..#########S#######..##########S#####
+18  ###..#################.*################
+19  ###pp#################pp################
+20  ######################SW################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,16)  water (7,16)  earth (8,16)  air (9,16)
+Entities:
+  p  post_a       plate      at (3,19)  2x1  -> gate_a
+  D  gate_a       door       at (14,14)  1x3  <- post_a
+  T  turbine      turbine    at (16,13)  -> flue
+  ^  flue         fan        at (1,4)  1x13  <- turbine  strength 0.9  latch
+  x  crate        box        at (19,16)
+  D  pen          door       at (20,16)  <- post_w
+  I  ice          ice        at (21,14)  1x3
+  p  post_w       plate      at (22,19)  2x1  -> gate_b, pen
+  O  stone        boulder    at (29,16)
+  p  weigh        plate      at (30,16)  -> gate_b  weight heavy
+  D  gate_b       door       at (34,14)  1x3  <- post_w, weigh (needs 2)
+  *  gem_fire     gem        at (20,14)  fire
+  *  gem_water    gem        at (23,18)  water
+  *  gem_earth    gem        at (28,14)  earth
+  *  gem_air      gem        at (9,4)  air
+  X  exit_air     exit       at (35,15)  air
+  X  exit_earth   exit       at (36,15)  earth
+  X  exit_fire    exit       at (37,15)  fire
+  X  exit_water   exit       at (38,15)  water
+```
