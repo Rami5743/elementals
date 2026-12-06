@@ -6452,6 +6452,40 @@
   ]
  },
  {
+  "id": "heavy_hat",
+  "name": "Heavy Hat",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "air-puts-on-the-crate-to-outweigh-fire",
+  "ideas": [
+   "air-wears-her-weight",
+   "hat-grounds-the-wearer",
+   "machine-strands-operator"
+  ],
+  "order": 192,
+  "line": "a crate worn on the head weighs on a rope with its wearer, so Air, who pulls with only half a body, becomes heavier than Fire by putting the crate on (idea `air-wears-her-weight`).",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "opt:fan:lifts-air",
+   "opt:latch",
+   "opt:seesaw-range",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "hoistway",
   "name": "Hoistway",
   "source": "mine",
