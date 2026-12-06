@@ -90,6 +90,7 @@ together. `twist-undo`×43, `quorum`×30, `twist-order`×29, `timed-window`×12,
 - `two-weights-trade-posts` — Every crossing wants two heavy things at once: one as its floor (a wide door over a pit that is there only while something heavy stands on its plate) and one as its key (a heavy plate holding the door at the bridge's far end, where the light player has to be standing, on the bridge, when it opens). There are exactly two heavy things, Earth and the stone only he can push, and which of them takes which post is decided by where the posts are, not by choice. At the first crossing the key lies up a climb the stone can never be pushed, so the stone has to be left on the bridge as the light player's floor while Earth goes up to hold the door. At the end the last door's key is back in the start room and Earth has to walk out through that door himself, so the stone has to go home as the key, and from then on Earth is the only floor for the light player's way back. The stone is spent once as a floor and once as a key, and the second job undoes the first: it is pushed back off the bridge it was carried onto.
 - `hat-raises-the-doorstop` — A closing gate comes to rest at the height of whatever is under it, so Air (28 px) holds a gate too low for Water (30 px) to follow, and gates opened only from Water's own water (hold-buttons in her basins) need Air as the doorstop. Air is tall enough only standing on the crate in the doorway, or wearing it as a hat: either way the gate rests at 56 px and Water walks under. With the hat on, Air becomes the TALL one, so at a gate anybody could open (a light plate) the natural roles flip: Air in the hat can no longer follow under a gate Water holds, so Water must hold the plate and Air the gate. A pushed crate stops at a one-tile step and a hat will not go through a one-tile passage, and the hat goes on and comes off only at gratings, so the level decides where the crate has to be a stilt, a hat, or a crate again.
 - `every-rider-alights-in-its-own-liquid` — Air's glide is the only way over the chasm, and the only places a passenger can get off it are pockets of their own liquid on the pillars underneath (lava for Fire, water for Water, mud for Earth), because a liquid is a floor to its owner and death to everyone else. Air's own landing is a strip of its own liquid, void mist, whose one-tile tunnel wipes off any rider still aboard into the mist, so nobody can ride all the way: every passenger has to hop off in mid-flight, straight up, over the right pocket (airborne, a body keeps only its own speed, so it falls straight down while Air flies on). Each pocket is the top of that element's own road (a shaft into a tunnel floored with its liquid, a slot over a pool only Water freezes), so where you get off decides which way you go on.
+- `post-rides-the-felled-pillar` — An ice pillar is one block however tall, and Fire melts the whole of it by touching it anywhere (measured: a 1x7 pillar goes at once when Fire leans on its foot), so whatever stands on top comes down with it, however far above Fire that is. Stand Earth's heavy plates on top of pillars stacked one above another in one shaft: the post on each pillar opens the way that brings Fire to the foot of that same pillar (a plug in the floor of the gallery beside it), and felling it drops Earth, post and all, onto the post on the pillar below, which opens Fire's way to the next foot. The holder never steps off his post to come down: the one he let through cuts the ground from under him from the storey below, only the holder can reach the posts (a mud crawl), and only Fire can take a pillar away.
 
 ## Pairings not yet seen at this count
 
@@ -98,7 +99,6 @@ target.
 - hat-grounds-the-wearer + twist-stranding
 - key-over-lock-hatches + twist-stranding
 - chinese-rings-lock + machine-strands-operator
-- home-plate-circuit + object-as-permanent-switch
 - crate-only-goes-toward-the-partner + twist-stranding
 - loader-and-load-take-turns + twist-stranding
 - ratio-reverses-paired-cargo + wide-door
@@ -107,6 +107,7 @@ target.
 - belt-plate-held-only-by-a-jam + twist-self-block
 - machine-strands-operator + one-body-bridges-two-moats
 - machine-strands-operator + ring-of-seats-each-holds-the-last-ones-door
+- feed-the-engine-mid-ride + twist-self-block
 
 ## This repo's 3-player levels
 
