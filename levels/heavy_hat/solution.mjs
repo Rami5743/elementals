@@ -133,6 +133,19 @@ const fireClimbsTheDraught = function* (c) {
 };
 const airWaits = function* (c) { yield* wait(c, 900); };
 
+/** Fire skips his crate and jumps for the high plate bareheaded, then heads home. */
+const fireJumpsBareheaded = function* (c) {
+  yield* go(c, 36);
+  yield* until(c, () => c.bottom <= 9 * TILE + 1, 0, 3000, 'the rope to lift Fire');
+  yield* until(c, () => c.bottom >= 12 * TILE - 1, IN_LEFT, 200, 'stepping off into the room');
+  yield* go(c, 30);
+  for (let i = 0; i < 8; i++) {
+    yield* jump(c, 0);
+    yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing');
+  }
+  yield* go(c, 27);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -142,6 +155,7 @@ export const solutions = {
       shortcuts: [
         { name: 'Air rides down without the crate', scripts: { fire: fireWaitsToRise, air: airRidesBareheaded }, maxTicks: 2400 },
         { name: 'Air holds the gate with her head after Fire steps off', scripts: { fire: fireOpensThenLeaves, air: airHoldsTheGate }, maxTicks: 3000 },
+        { name: 'Fire jumps for the high plate without his crate', scripts: { fire: fireJumpsBareheaded, air }, maxTicks: 3000 },
         { name: 'Fire climbs the draught', scripts: { fire: fireClimbsTheDraught, air: airWaits }, maxTicks: 1500 },
         { name: 'Air flies home still wearing the crate', scripts: { fire, air: airFliesInTheHat }, maxTicks: 3000 },
       ],

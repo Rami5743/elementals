@@ -4865,6 +4865,56 @@ Entities:
   "  sign_18      sign       at (1,4)  "Touch an ice pillar anywhere and all of it melts."
 ```
 
+## Heavy Hat (`heavy_hat`) — 2p, core `air-puts-on-the-crate-to-outweigh-fire`
+
+```
+Heavy Hat (heavy_hat) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #..#.......#############################
+ 2  #..#.......#############################
+ 3  #..#.......#############################
+ 4  #..#.....^^#############################
+ 5  #..D.#x#.^^##################.......####
+ 6  #..D..=..^^.D.###############....*..####
+ 7  #..D.....*^.DX###############.p.....####
+ 8  #..D.....^^.DX###############........###
+ 9  #uuS#####^^###############..D...#x#..###
+10  #..######^^###############.XD....=...###
+11  #..######^^###############.XD.t......###
+12  #..######^^#########################.###
+13  #..######^^#########################.###
+14  #..D.....^^...........###..............#
+15  #..D.....^^...........###..............#
+16  #..D.....^^...........###..............#
+17  #..D..@..^^.......@.................p..#
+18  #..#################################u###
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (18,17)  air (6,17)
+Entities:
+  x  crate        box        at (6,5)
+  u  rope         pulley     at (1,9)  2x1  range 9  second platform at (36,18)
+  p  aboard       plate      at (36,17)  -> gate
+  D  gate         door       at (3,5)  1x4  <- aboard
+  ^  draught      fan        at (9,4)  2x14  strength 0.9
+  t  torch        torch      at (30,11)  -> door
+  x  crate2       box        at (33,9)
+  p  high         plate      at (30,7)  -> pocket, home
+  D  pocket       door       at (3,14)  1x4  <- high  latch
+  D  home         door       at (28,9)  1x3  <- high  latch
+  D  door         door       at (12,6)  1x3  <- torch
+  *  gem_11       gem        at (9,7)  air
+  *  gem_12       gem        at (33,6)  fire
+  "  sign_13      sign       at (27,14)  "The rope weighs Air at half of Fire."
+  X  exit_14      exit       at (13,7)  air
+  X  exit_15      exit       at (27,10)  fire
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
