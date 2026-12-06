@@ -2,7 +2,7 @@
   "id": "light_porter",
   "name": "Light Porter",
   "order": 289,
-  "description": "Only Earth can move the stone, and only Air can carry it.",
+  "description": "Only Earth can move the stone, and only Air and Water can carry it.",
   "supports": [
     [
       "earth",
@@ -12,9 +12,9 @@
   ],
   "parTicks": 3600,
   "hints": [
-    "Look at the grating over the mist, and at what is lying next to it.",
-    "A stone on a grating goes onto the head of whoever jumps up under it, and only Air can stand in the mist under that one.",
-    "Air goes down into the mist first, Earth pushes the stone over her, then Earth goes down to hold the plate for Air before he rides Water across."
+    "Look at the gratings, and at what is lying under each of them.",
+    "A stone on a grating goes onto the head of whoever jumps up under it. Only Air can stand under the first one, and only Water can reach the one by the water.",
+    "Earth has to load the stone for Air before he leaves, so Air carries the stone first and comes back for Earth, who then loads it for Water."
   ],
   "tiles": [
     "########################################",
@@ -26,23 +26,23 @@
     "########################################",
     "########################################",
     "########################################",
+    "###########...#########....##.....######",
+    "###########...........#................#",
+    "#.......................#..............#",
+    "#...........##VVVV##==#=##WWWWW==#######",
+    "#=########==########=.#.#######.=#######",
+    "#.########..########..#=#######..#######",
+    "#.########VV###########.################",
+    "#.#####################=################",
+    "#.......................################",
+    "#WWWWWWWWWWWWWWWWWWWWWWW################",
     "########################################",
-    "###########..............###############",
-    "#........................###############",
-    "#...........###VVVV##==#################",
-    "#==#######==#########=..################",
-    "#......###..#########...################",
-    "#=.....###VV############################",
-    "#......#################################",
-    "#=.................................#####",
-    "#..................................#####",
-    "############WWWWW#######################",
     "########################################",
     "########################################"
   ],
   "spawns": {
     "water": [
-      2,
+      1,
       12
     ],
     "earth": [
@@ -62,59 +62,42 @@
       "y": 12
     },
     {
-      "id": "step",
-      "type": "plate",
-      "x": 5,
-      "y": 18,
-      "weight": "heavy",
-      "targets": [
-        "mistgate"
-      ]
-    },
-    {
-      "id": "mistgate",
-      "type": "door",
-      "x": 13,
-      "y": 10,
-      "h": 2
-    },
-    {
       "id": "key",
       "type": "plate",
-      "x": 22,
+      "x": 31,
       "y": 11,
       "weight": "heavy",
       "targets": [
-        "watergate"
+        "gate"
       ]
     },
     {
-      "id": "watergate",
+      "id": "gate",
       "type": "door",
-      "x": 28,
-      "y": 17,
+      "x": 36,
+      "y": 10,
       "h": 2
     },
     {
       "id": "exit_air",
       "type": "exit",
       "element": "air",
-      "x": 23,
+      "x": 21,
       "y": 13
     },
     {
       "id": "exit_water",
       "type": "exit",
       "element": "water",
-      "x": 31,
-      "y": 17
+      "x": 37,
+      "y": 10
     },
     {
       "id": "exit_earth",
       "type": "exit",
       "element": "earth",
-      "x": 33,
-      "y": 17
+      "x": 38,
+      "y": 10
     }
   ]
 }
