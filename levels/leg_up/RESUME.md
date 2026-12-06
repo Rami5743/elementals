@@ -9,5 +9,5 @@ doorstop (Water under, Air follows) with the crate pushed through behind.
 
 **Passes:** full sequence with both gems, 32.7 s, par 4200.
 (all three gates holdable — intended; to answer).
-**Fails:** no shortcut scripts yet; NOTES, meta, ideas key, novelty, build/catalog to do.
+**Fails:** nothing in check; three shortcuts fail for the right reasons. To do: NOTES, meta, ideas key, novelty, hints, build/catalog.
 **Next:** add a phase (crate claim / second storey), gems via gem-spots, shortcut scripts, NOTES.

@@ -165,13 +165,124 @@ function* putOffHat(c, lx) {
   if (c.bottom > FLOOR) throw new Error(`air did not come back up (at ${c.tx.toFixed(2)})`);
 }
 
+// ---- Shortcuts that must fail ---------------------------------------------------------------
+
+/** Water: climb Air into loft 1, hold gate 1 until Air says it is under it, then try to follow. */
+function* waterTriesGate1(c) {
+  yield* holdButton(c, 1, () => airX(c), null, 'propped');
+  yield* climbDown(c, 1);
+  yield* go(c, 13.5, { max: 900 }); // hops over Air if Air is in the way
+}
+/** Air stands under gate 1 bare-headed: the gate comes down to 28 px, and Water is 30. */
+function* airBareUnderGate1(c) {
+  yield* until(c, () => c.state.tick > 60 && c.me.grounded === 1, 0, 120, 'settle');
+  yield* hop(c, 9.4, 22);
+  yield* go(c, 2.6);
+  c.flag('step1');
+  yield* until(c, () => c.has('up1'), 0, 1200, 'Water up in the loft');
+  yield* until(c, () => open(c, 'g1') >= 90, 0, 1200, 'gate 1 to open');
+  yield* go(c, 9.4);
+  yield* hop(c, 11.5, 22); // over the crate
+  yield* go(c, 12.5);
+  c.flag('propped');
+  for (;;) yield 0;
+}
+/** The crate alone in the doorway of gate 1: it holds the gate at 28 px too. */
+function* airCrateAloneUnderGate1(c) {
+  yield* until(c, () => c.state.tick > 60 && c.me.grounded === 1, 0, 120, 'settle');
+  yield* hop(c, 9.4, 22);
+  yield* go(c, 2.6);
+  c.flag('step1');
+  yield* until(c, () => c.has('up1'), 0, 1200, 'Water up in the loft');
+  yield* until(c, () => open(c, 'g1') >= 90, 0, 1200, 'gate 1 to open');
+  yield* go(c, 9.4);
+  yield* until(c, () => c.tx >= 10.9, IN_RIGHT, 600, 'push the crate under gate 1');
+  c.flag('propped'); // leave the crate as the prop
+  for (;;) yield 0;
+}
+
+/** Water: the swap at gate 2 — Air (wearing the crate) holds the plate, Water goes under the gate. */
+function* waterSwapsAtGate2(c) {
+  yield* go(c, 1.4);
+  yield* holdButton(c, 1, () => airX(c), null, 'mounted1');
+  yield* climbDown(c, 1);
+  yield* until(c, () => c.tx >= 13.5, IN_RIGHT, 900, 'push the crate under gate 1');
+  c.flag('g1done');
+  yield* until(c, () => c.tx >= 15.7, IN_RIGHT, 600, 'push the crate to the step');
+  yield* hop(c, 16.55, 14); // onto the crate
+  yield* hop(c, 19.6, 18); // and up onto the high floor, out of Air's way
+  c.flag('clear');
+  yield* waitFlag(c, 'p2a');
+  yield* until(c, () => open(c, 'g2') >= 90, 0, 600, 'gate 2 to open');
+  yield* go(c, 20.5, { tol: 3 });
+  c.flag('wunder');
+  yield* until(c, () => airX(c) > 19.0, 0, 900, 'Air at the gate');
+  yield* go(c, 22.6);
+  yield* until(c, () => airX(c) > 21.4, 0, 900, 'Air through gate 2');
+  // then gate 3 as before, but Air has no crate any more
+  yield* go(c, 21.5);
+  yield* holdButton(c, 24, () => airX(c), 24.6, 'hatted');
+  yield* climbDown(c, 24);
+  yield* go(c, 33.5);
+  yield* hop(c, 35.4, 14);
+  yield* go(c, 35.55, { tol: 3 });
+  c.flag('behind3');
+  yield* until(c, () => c.tx >= 37.0, IN_RIGHT, 600, 'pass under gate 3');
+  yield* go(c, 37.0);
+  for (;;) yield 0;
+}
+function* airSwapsAtGate2(c) {
+  yield* until(c, () => c.state.tick > 60 && c.me.grounded === 1, 0, 120, 'settle');
+  yield* hop(c, 9.4, 22);
+  yield* go(c, 2.6);
+  c.flag('step1');
+  yield* until(c, () => c.has('up1'), 0, 1200, 'Water up in the loft');
+  yield* until(c, () => open(c, 'g1') >= 90, 0, 1200, 'gate 1 to open');
+  yield* go(c, 9.4);
+  yield* until(c, () => c.tx >= 10.9, IN_RIGHT, 600, 'push the crate under gate 1');
+  yield* mount(c, 12);
+  c.flag('mounted1');
+  yield* waitFlag(c, 'g1done');
+  yield* hop(c, 18.5, 18);
+  yield* waitFlag(c, 'clear');
+  yield* hop(c, 15.0, 18);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
+  yield* go(c, 13.5);
+  yield* putOnHat(c, true);
+  // wearing the crate, hold the plate instead of the gate
+  yield* hop(c, 13.6, 16);
+  c.flag('p2a');
+  yield* waitFlag(c, 'wunder');
+  // follow Water under gate 2 (the gate rests on her at 30 px; the hat does not fit)
+  yield* go(c, 16.2);
+  yield* hop(c, 18.5, 14);
+  yield* until(c, () => c.tx >= 21.4, IN_RIGHT, 900, 'follow under gate 2');
+  // past gate 2 without the crate: be the leg up, then try gate 3 bare-headed
+  yield* go(c, 23.6);
+  c.flag('step24');
+  yield* until(c, () => c.has('up24'), 0, 1200, 'Water up in the second loft');
+  yield* until(c, () => open(c, 'g3') >= 90, 0, 1200, 'gate 3 to open');
+  yield* go(c, 33.5);
+  yield* hop(c, 35.6, 16);
+  yield* go(c, 36.5);
+  c.flag('hatted');
+  yield* waitFlag(c, 'behind3');
+  yield* go(c, 38.0);
+  for (;;) yield 0;
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['water', 'air'],
       scripts: { water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air holds gate 1 bare-headed for Water', scripts: { water: waterTriesGate1, air: airBareUnderGate1 }, maxTicks: 2400 },
+        { name: 'the crate alone props gate 1 for Water', scripts: { water: waterTriesGate1, air: airCrateAloneUnderGate1 }, maxTicks: 2400 },
+        { name: 'Water holds gate 2 for Air in the hat, then gate 3 without the crate', scripts: { water: waterSwapsAtGate2, air: airSwapsAtGate2 } },
+      ],
     },
   ],
   roles: {
