@@ -1,5 +1,5 @@
 // Both Banks: every gate opens only while a key on each of its banks is held.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, leap, until, wait } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, leap, until, wait } from '../../kit.mjs';
 
 const open = (c, id) => c.ent(id).s.open >= 30;
 const BW = { fire: 22, water: 22, earth: 26, air: 20 };
@@ -42,6 +42,8 @@ const fire = function* (c) {
   yield* leap(c, 5.4);                                 // over the crate, still in the lava
   // wade it west onto the key: in lava only Fire can push it
   yield* until(c, () => c.ent('crate').s.x < 3.1 * TILE, IN_LEFT, 600, 'the crate onto the lava key');
+  yield* go(c, 4.2);
+  yield* jump(c, 0);                                   // his gem hangs in the chute, over his own lava
   yield* leap(c, 6.6);
   yield* until(c, () => open(c, 'gateW'), 0, 600, 'the west gate');
   yield* go(c, 8.2);
@@ -57,6 +59,8 @@ const fire = function* (c) {
 
 // ---------- Water: the pool key, to the very end ----------
 const water = function* (c) {
+  yield* go(c, 13);
+  yield* jump(c, 0);                                   // her gem
   yield* go(c, 14);                                    // into her pool, on the west key
   yield* until(c, () => P(c, 'air').tx < 8.4 && c.has('airPast'), 0, 9000, 'Air home past the west gate');
   yield* go(c, 19);
@@ -70,6 +74,8 @@ const earth = function* (c) {
   yield* go(c, 23.3);
   yield* until(c, () => c.ent('stone').s.x > 25 * TILE, IN_RIGHT, 600, 'the stone onto the slope');
   yield* until(c, () => c.ent('keyHeavy').s.on === 1, 0, 300, 'the stone on the plate');
+  yield* go(c, 23);
+  yield* jump(c, 0);                                   // his gem, over the ledge
   yield* go(c, 23.6);
   c.flag('earthWaiting');
   yield* until(c, () => c.has('airPast'), 0, 9000, 'Air to come through');
@@ -99,6 +105,8 @@ const air = function* (c) {
   yield* until(c, () => crateHome(c) || c.ent('crate').s.y > 5 * TILE || c.tx < 4.9, IN_LEFT, 900, 'the crate down the chute');
   yield* until(c, () => crateHome(c), 0, 300, 'the crate to land');
   // back east along the loft and down the hole into the east room
+  yield* go(c, 14);
+  yield* jump(c, 0);                                   // her gem, in the alcove
   yield* go(c, 17.6);
   yield* until(c, () => c.tx > 20.5 && c.me.grounded === 1, IN_RIGHT | IN_JUMP, 300, 'the loft');
   yield* go(c, 37);
