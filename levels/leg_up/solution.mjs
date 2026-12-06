@@ -84,7 +84,10 @@ function* water(c) {
   // ... and on to the foot of the step, where it stands on the grating
   yield* until(c, () => c.tx >= 15.7, IN_RIGHT, 600, 'push the crate to the step');
   // hold the plate: with the hat on, Air is the tall one and has to hold gate 2 for me
-  yield* go(c, 13.5);
+  yield* go(c, 13.4);
+  c.flag('clearstep');
+  yield* waitFlag(c, 'inpocket');
+  yield* go(c, 14.5);
   c.flag('p2');
   yield* waitFlag(c, 'hat2');
   yield* go(c, 16.2);
@@ -122,15 +125,20 @@ function* air(c) {
   // off the crate onto the high floor, then back over it to the grating once Water is on the plate
   yield* waitFlag(c, 'g1done');
   yield* hop(c, 18.5, 18);
-  yield* waitFlag(c, 'p2');
-  yield* hop(c, 15.0, 18);
+  yield* waitFlag(c, 'clearstep');
+  yield* until(c, () => c.tx <= 15.75 && c.me.grounded === 1 && c.bottom >= FLOOR, IN_LEFT, 300, 'walk off the step, over the crate, onto the grating');
+  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
+  yield* until(c, () => c.tx >= 15.4, IN_RIGHT, 60, 'step back off the plate rock');
+  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
   // the gem in the pocket under the plate, then come up under the crate wearing it
   yield* drop(c);
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
+  c.flag('inpocket');
   yield* go(c, 13.5);
   yield* putOnHat(c, true);
   // up the step and under gate 2, wearing the crate
   yield* hop(c, 18.3, 16);
+  yield* until(c, () => open(c, 'g2') >= 90, 0, 600, 'gate 2 to open');
   yield* go(c, 20.5);
   c.flag('hat2');
   yield* waitFlag(c, 'behind2');
@@ -245,13 +253,16 @@ function* airSwapsAtGate2(c) {
   yield* waitFlag(c, 'g1done');
   yield* hop(c, 18.5, 18);
   yield* waitFlag(c, 'clear');
-  yield* hop(c, 15.0, 18);
+  yield* until(c, () => c.tx <= 15.75 && c.me.grounded === 1 && c.bottom >= FLOOR, IN_LEFT, 300, 'walk off the step, over the crate, onto the grating');
+  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
+  yield* until(c, () => c.tx >= 15.4, IN_RIGHT, 60, 'step back off the plate rock');
+  yield* until(c, () => c.me.vx === 0, 0, 30, 'stop');
   yield* drop(c);
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'land in the pocket');
   yield* go(c, 13.5);
   yield* putOnHat(c, true);
   // wearing the crate, hold the plate instead of the gate
-  yield* hop(c, 13.6, 16);
+  yield* hop(c, 14.5, 16);
   c.flag('p2a');
   yield* waitFlag(c, 'wunder');
   // follow Water under gate 2 (the gate rests on her at 30 px; the hat does not fit)
