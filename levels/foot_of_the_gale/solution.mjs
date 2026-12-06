@@ -69,6 +69,8 @@ const earth = function* (c) {
   yield* until(c, () => c.has('inLoft'), 0, 900, 'Fire to carry me up');
   yield* until(c, () => c.tx >= 24.4, IN_RIGHT, 600, 'the down-gale'); // under the others, straight through it
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, 0, 300, 'the vault floor');
+  yield* go(c, 21.3);
+  yield* jump(c, -1); // the gem at the far end of the vault
   yield* go(c, 23, { tol: 3 }); // the plate that stills the down-gale
   c.flag('foot3');
   yield* until(c, () => inVault(c, 'water') && inVault(c, 'air') && inVault(c, 'fire'), 0, 3000, 'everyone in the vault');
@@ -95,6 +97,8 @@ const air = function* (c) {
   yield* until(c, () => c.bottom / TILE < 1.95, 0, 300, 'the top of the second gale');
   yield* until(c, () => c.tx <= 1.7, IN_LEFT, 200, 'the mist nook'); // through the slot at the top
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing on the mist');
+  yield* go(c, 1);
+  yield* jump(c, 0); // the gem over the mist
   c.flag('airUp2');
   yield* until(c, () => c.has('earthOnFire'), 0, 1200, 'Earth on Fire');
   yield* interact(c);
@@ -112,6 +116,8 @@ const fire = function* (c) {
   yield* go(c, 14, { tol: 4 });
   yield* ride(c, 11, 12.5);
   c.flag('fireUp');
+  yield* go(c, 10);
+  yield* jump(c, 0); // the gem under the gallery roof
   yield* go(c, 5, { tol: 4 }); // through the little gust, down onto the lava under gale 2
   yield* until(c, () => c.has('earthOnFire') && on(c, 'gale2c'), 0, 3000, 'Earth on my head, and the clock');
   yield* ride(c, 4, 6.6);
@@ -126,6 +132,8 @@ const water = function* (c) {
   yield* go(c, 15, { tol: 4 });
   yield* ride(c, 11, 16.2);
   c.flag('waterUp');
+  yield* until(c, () => c.tx >= 18.3, IN_RIGHT, 400, 'onto the water');
+  yield* jump(c, 1, { steerUntil: 20.5 }); // a hop over her own water for the gem
   yield* until(c, () => c.tx >= 21.9, IN_RIGHT, 400, 'over the water');
   yield* until(c, () => c.has('carry1') && c.player('earth').y < c.player('air').y, 0, 900, 'Earth on Air');
   yield* interact(c);
@@ -139,10 +147,83 @@ const water = function* (c) {
   yield* descend(c, 26.2, 35);
 };
 
+
+const idle = function* (c) { yield* until(c, () => false, 0, 6000, 'nothing'); };
+
+// ---- shortcuts that must fail ----------------------------------------------------------------
+
+/** Fire tries to keep the first gale blowing from its foot plate in Earth's place. */
+const fireHoldsFoot1 = function* (c) {
+  yield* go(c, 16, { tol: 4 }); // into the little gust over the plate: it lifts him off it
+  yield* until(c, () => false, 0, 6000, 'nothing');
+};
+/** ...while Water waits in the gale to be carried up. */
+const waterWaitsInGale1 = function* (c) {
+  yield* until(c, () => c.player('fire').x > 15.5 * TILE, 0, 600, 'Fire in the alcove');
+  yield* go(c, 15, { tol: 4 });
+  yield* until(c, () => c.bottom < 10.6 * TILE, 0, 1200, 'the gale to lift water');
+};
+
+/** Fire tries to carry Earth up the first (2.0) gale while Water runs the clock. */
+const earthOnFire1 = function* (c) {
+  yield* go(c, 16, { tol: 3 });
+  c.flag('foot1');
+  yield* until(c, () => c.has('waterUp'), 0, 2000, 'Water upstairs');
+  yield* go(c, 15, { tol: 3 });
+  yield* until(c, () => c.has('fireAtFoot1'), 0, 600, 'Fire under the gale');
+  yield* climbOnto(c, 'fire');
+  c.flag('carry1');
+};
+const fireCarries1 = function* (c) {
+  yield* until(c, () => c.has('waterUp') && !on(c, 'gale1') && midX(c, 'earth') < 16, 0, 2000, 'Earth off the plate');
+  yield* go(c, 14, { tol: 4 });
+  c.flag('fireAtFoot1');
+  yield* until(c, () => c.has('carry1'), 0, 600, 'Earth on my head');
+  yield* until(c, () => on(c, 'gale1'), 0, 600, 'the clock');
+  yield* until(c, () => c.bottom < 10.6 * TILE, 0, 400, 'the gale to lift fire carrying earth');
+};
+const waterClock1 = function* (c) {
+  yield* until(c, () => c.has('foot1') && on(c, 'gale1'), IN_RIGHT, 600, 'Earth on the foot plate');
+  yield* go(c, 15, { tol: 4 });
+  yield* ride(c, 11, 16.2);
+  c.flag('waterUp');
+  yield* until(c, () => c.tx >= 21.9, IN_RIGHT, 400, 'over the water');
+  yield* until(c, () => c.has('carry1') && c.player('earth').y < c.player('fire').y, 0, 900, 'Earth on Fire');
+  yield* interact(c);
+  yield* until(c, () => false, 0, 600, 'nothing');
+};
+
+/** Fire tries to work the second clock himself (so Air could carry Earth): the nook is mist. */
+const fireToMist = function* (c) {
+  yield* until(c, () => c.has('waterUp'), 0, 900, 'Water upstairs');
+  yield* go(c, 14, { tol: 4 });
+  yield* ride(c, 11, 12.5);
+  c.flag('fireUp');
+  yield* go(c, 10);
+  yield* go(c, 5, { tol: 4 });
+  yield* until(c, () => c.has('foot2') && on(c, 'gale2'), 0, 3000, 'Earth on the second plate');
+  for (let t = 0; c.tx > 4.6; t++) {
+    if (t > 120) throw new Error('fire could not get into the second gale');
+    yield IN_LEFT | (t < 12 ? IN_JUMP : 0);
+  }
+  yield* until(c, () => c.bottom / TILE < 2.95, 0, 300, 'the top of the second gale');
+  yield* until(c, () => c.tx <= 1.7, IN_LEFT, 200, 'the mist nook');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing in the nook');
+  yield* interact(c);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
-    { elements: ['fire', 'water', 'earth', 'air'], scripts: { fire, water, earth, air } },
+    {
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
+      shortcuts: [
+        { name: 'Fire holds the first foot plate instead of Earth', maxTicks: 2000, scripts: { fire: fireHoldsFoot1, water: waterWaitsInGale1, earth: idle, air: idle } },
+        { name: 'Fire carries Earth up the first gale on Water\'s clock', maxTicks: 3000, scripts: { fire: fireCarries1, water: waterClock1, earth: earthOnFire1, air: idle } },
+        { name: 'Fire works the second clock so Air can carry again', maxTicks: 4000, scripts: { fire: fireToMist, water, earth, air } },
+      ],
+    },
   ],
   roles: {
     'fire,water,earth,air': {

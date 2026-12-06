@@ -133,7 +133,7 @@
    "x": 1,
    "y": 3,
    "mode": "timed",
-   "duration": 220,
+   "duration": 180,
    "targets": [
     "gale2",
     "gale2c"
@@ -157,6 +157,34 @@
    "targets": [
     "gale3"
    ]
+  },
+  {
+   "type": "gem",
+   "id": "gem_fire",
+   "element": "fire",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "gem",
+   "id": "gem_water",
+   "element": "water",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "id": "gem_earth",
+   "element": "earth",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "gem",
+   "id": "gem_air",
+   "element": "air",
+   "x": 1,
+   "y": 1
   },
   {
    "type": "exit",
