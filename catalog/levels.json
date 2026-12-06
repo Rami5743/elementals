@@ -7026,6 +7026,39 @@
   ]
  },
  {
+  "id": "light_porter",
+  "name": "Light Porter",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "earth+water+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-loads-the-stone-on-both-shores-so-he-crosses-after-it",
+  "ideas": [
+   "loader-must-cross-after-the-load",
+   "crate-worn-as-a-hat",
+   "twist-order"
+  ],
+  "order": 289,
+  "line": "a stone that changes heads at each shore. Only Earth can push it, nobody can carry it except as a hat (a stone lying on a grating goes onto the head of whoever jumps up under it), and each shore has exactly one carrier: Air over the void mist, Water over the water. Earth is the only one who can move the stone from where one carrier leaves it to where the next picks it up, so he has to be on both shores, and that decides the order of every ferry in the level.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:plate",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:turbine-timed",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "linked_rings",
   "name": "Linked Rings",
   "source": "mine",

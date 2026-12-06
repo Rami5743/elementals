@@ -1,0 +1,148 @@
+{
+  "id": "light_porter",
+  "name": "Light Porter",
+  "order": 289,
+  "description": "Only Earth can move the stone, and only Air and Water can carry it.",
+  "supports": [
+    [
+      "earth",
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Look at the gratings, and at what is lying under each of them.",
+    "A stone on a grating goes onto the head of whoever jumps up under it. Only Air can stand under the first one, and only Water can reach the one by the water.",
+    "Earth has to load the stone for Air before he leaves, so Air carries the stone first and comes back for Earth, who then loads it for Water."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "###########...#########....###.....#####",
+    "###########...........#................#",
+    "#.......................#..............#",
+    "#...........##VVVVVV==#=##WWWWWW==######",
+    "##########==########=...########.=######",
+    "##########..########..#W########..######",
+    "##########VV############################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      2,
+      12
+    ],
+    "earth": [
+      3,
+      12
+    ],
+    "air": [
+      7,
+      12
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 4,
+      "y": 12
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "x": 32,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "winch",
+      "type": "turbine",
+      "x": 21,
+      "y": 14,
+      "duration": 600,
+      "targets": [
+        "sluice"
+      ]
+    },
+    {
+      "id": "sluice",
+      "type": "door",
+      "x": 25,
+      "y": 9,
+      "h": 3
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 36,
+      "y": 10,
+      "h": 2
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 2,
+      "y": 11,
+      "text": "A stone on a grating goes onto the head of whoever jumps up under it"
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 16,
+      "y": 10
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 28,
+      "y": 10
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 12,
+      "y": 9
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 10
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
+      "y": 10
+    }
+  ]
+}
