@@ -3173,6 +3173,47 @@
   ]
  },
  {
+  "id": "both_banks",
+  "name": "Both Banks",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-gate-wants-a-key-held-on-both-of-its-banks",
+  "ideas": [
+   "gate-held-from-both-banks",
+   "float-moves-only-for-its-wader",
+   "turbine-self-timer",
+   "twist-order"
+  ],
+  "order": 384,
+  "line": "a gate that needs a key held on **each** of its banks at once (`required: 2`, one key west of it, one east). Nobody can ever be first through one, and the two who hold a gate open are the two it can never let through. Every key belongs to one body: the west gate's are a plate over Fire's lava and a plate over Water's pool, the east gate's are Earth's heavy plate and Air's turbine. A holder only gets away by leaving a stand-in on their key, and each key has exactly one: the crate (floating in the lava), the stone (on the heavy plate), and the turbine's own countdown.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:2",
+   "opt:rolling-boulder",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:slope",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "brake_council",
   "name": "Brake Council",
   "source": "mine",

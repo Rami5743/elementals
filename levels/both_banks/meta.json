@@ -1,0 +1,6 @@
+{
+  "order": 384,
+  "challenge": "mind",
+  "core": "each-gate-wants-a-key-held-on-both-of-its-banks",
+  "ideas": ["gate-held-from-both-banks", "float-moves-only-for-its-wader", "turbine-self-timer", "twist-order"]
+}

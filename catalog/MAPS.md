@@ -15323,3 +15323,57 @@ Entities:
   X  exit_11      exit       at (35,11)  fire
   X  exit_12      exit       at (36,11)  water
 ```
+
+## Both Banks (`both_banks`) — 4p, core `each-gate-wants-a-key-held-on-both-of-its-banks`
+
+```
+Both Banks (both_banks) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ####..........*....^..................##
+ 3  ####...............^..................##
+ 4  ####...........x...^#################.##
+ 5  ####.##############^#################.##
+ 6  ####.##############^#################.##
+ 7  ####.##############^#################.##
+ 8  ####.##############^#################.##
+ 9  ####.##############^#################.##
+10  ####.##############^#################.##
+11  ####.##############^#################.##
+12  ####.######........^...*........D......#
+13  ####.######..*..................D...XXX#
+14  ##..*....D.............p#O......D..T@XX#
+15  ##.....X.D...........####\Dp####S#######
+16  #.pp..@X#D....p.@@...###################
+17  ##LLLL###S####W#########################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,16)  water (17,16)  earth (16,16)  air (36,14)
+Entities:
+  D  gateW        door       at (9,14)  1x3  <- keyLava, keyPool (needs 2)
+  p  keyLava      plate      at (2,16)  2x1  -> gateW
+  p  keyPool      plate      at (14,16)  -> gateW
+  x  crate        box        at (15,4)
+  D  gateE        door       at (32,12)  1x3  <- keyHeavy, turbine (needs 2)
+  p  keyHeavy     plate      at (27,15)  -> gateE  weight heavy
+  D  chock        door       at (26,15)  <- release  latch
+  p  release      plate      at (23,14)  -> chock  weight heavy
+  T  turbine      turbine    at (35,14)  -> gateE  duration 900
+  O  stone        boulder    at (25,14)
+  ^  breeze       fan        at (19,2)  1x11  strength 0.9
+  "  sign_11      sign       at (11,12)  "Each gate opens only while a key on BOTH of its sides is held."
+  *  gem_12       gem        at (4,14)  fire
+  *  gem_13       gem        at (13,13)  water
+  *  gem_14       gem        at (23,12)  earth
+  *  gem_15       gem        at (14,2)  air
+  X  exit_16      exit       at (7,15)  air
+  X  exit_17      exit       at (36,13)  water
+  X  exit_18      exit       at (37,13)  earth
+  X  exit_19      exit       at (38,13)  fire
+```
