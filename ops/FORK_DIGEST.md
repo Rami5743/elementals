@@ -32,3 +32,10 @@ Otherwise look only at what changed since that commit (`git diff <last>..origin/
 
 Commit what changed in the skill, write the fork's new master into `ops/fork-digest.last`, push
 `main` and `main:gpt`, and tell the owner in a few lines what was new and what the skill learned.
+
+## Forward only
+
+The owner's rule (2026-12-06): a lesson from the fork changes how **new** levels are built — the
+`new-level` skill, its checklist and engine facts — and nothing else. Do not go back over levels
+already built to apply it, do not offer to, and do not list old levels it would affect. A level
+that breaks under a new kit is still fixed per `ops/KIT_UPDATE.md`; that is a different matter.
