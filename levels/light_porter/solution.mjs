@@ -45,15 +45,26 @@ const air = function* (c) {
   c.flag('delivered');
   yield* go(c, 20);
   yield* climb(c, [13, 12]);
+  yield* go(c, 16.5);
+  yield* jump(c, 0); // her gem hangs where the hat would be: only bareheaded
   yield* go(c, 13.6);
   c.flag('ferry');
   yield* waitFlag(c, 'aboard');
   yield* go(c, 19);
   c.flag('landed');
-  yield* waitFlag(c, 'pushed2');
-  yield* go(c, 21);
+  yield* until(c, () => stoneY(c) < 11, 0, 900, 'Water to wear the stone');
+  yield* go(c, 20);
   yield* drop(c);
-  yield* until(c, () => on(c, 15), 0, 300, 'Air home');
+  yield* until(c, () => on(c, 13), 0, 120, 'Air on the rung');
+  yield* drop(c);
+  yield* until(c, () => on(c, 15), 0, 120, 'Air in her cell');
+  yield* go(c, 21); // on the winch: the sluice stays open while she is here
+  yield* until(c, () => c.player('earth').x > 32 * TILE, 0, 3000, 'Water and Earth through the sluice');
+  yield* go(c, 20);
+  yield* climb(c, [13, 12]);
+  yield* go(c, 12);
+  yield* until(c, () => on(c, 13) && c.tx <= 11.7, IN_LEFT, 200, 'Air back down on the shelf');
+  yield* go(c, 1); // home, where the ferry began
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -66,15 +77,13 @@ const earth = function* (c) {
   yield* go(c, 11);
   yield* jump(c, 1, { steerUntil: 12.4 }); // up the step into the mist road
   yield* until(c, () => on(c, 12), 0, 120, 'Earth up the step');
+  yield* jump(c, 0); // his gem, up in the boarding nook
   yield* climbOnto(c, 'air', -1);
   c.flag('aboard');
   yield* waitFlag(c, 'landed');
   yield* until(c, () => on(c, 12) && c.tx >= 19.8, IN_RIGHT, 200, 'Earth off Air at the far end');
   yield* until(c, () => stoneX(c) >= 22.98, IN_RIGHT, 600, 'the stone onto the water grating');
   c.flag('pushed2');
-  yield* until(c, () => c.player('air').y > 13 * TILE, 0, 600, 'Air to go down into her cell');
-  yield* go(c, 19); // the plate that opens the sluice
-  yield* until(c, () => c.player('water').x > 27 * TILE, 0, 900, 'Water through the sluice');
   yield* go(c, 23);
   yield* until(c, () => c.player('water').x > 31 * TILE, 0, 900, 'Water to wade the stone over');
   yield* jump(c, 1, { steerUntil: 24.4 }); // onto the step
@@ -84,8 +93,8 @@ const earth = function* (c) {
   yield* jump(c, 1, { steerUntil: 26.3 }); // up onto Water, standing in the water
   yield* until(c, () => c.me.grounded === 1 && c.bottom < 12 * TILE - 20, 0, 60, 'Earth on Water');
   c.flag('aboard2');
-  yield* until(c, () => c.player('water').x >= 29.8 * TILE, 0, 3000, 'Water to carry him over');
-  yield* until(c, () => on(c, 12) && c.tx >= 32.6, IN_RIGHT, 300, 'Earth over the stone');
+  yield* until(c, () => c.player('water').x >= 30.8 * TILE, 0, 3000, 'Water to carry him over');
+  yield* until(c, () => on(c, 12) && c.tx >= 33.6, IN_RIGHT, 300, 'Earth over the stone');
   yield* go(c, 38);
 };
 
@@ -106,19 +115,21 @@ const water = function* (c) {
   yield* until(c, () => stoneY(c) < 11 && on(c, 12), 0, 300, 'Water to wear the stone');
   yield* until(c, () => c.ent('sluice').s.open >= 90, 0, 900, 'the sluice');
   yield* jump(c, 1, { steerUntil: 25.2 });
-  yield* go(c, 31);
+  yield* go(c, 32);
   yield* drop(c); // the stone stays on the key
   yield* until(c, () => on(c, 15), 0, 300, 'Water to land under the key');
-  yield* go(c, 32);
+  yield* go(c, 33);
   yield* climb(c, [13, 12]);
-  yield* jump(c, -1, { steerUntil: 30 }); // hop the stone, back into the water
+  yield* jump(c, -1, { steerUntil: 31 }); // hop the stone, back into the water
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'Water to land');
+  yield* go(c, 28);
+  yield* jump(c, 0); // her gem hangs where the hat would be: only bareheaded
   yield* go(c, 26);
   c.flag('back');
   yield* waitFlag(c, 'aboard2');
-  yield* go(c, 30);
-  yield* until(c, () => c.player('earth').x > 32 * TILE, 0, 600, 'Earth to get off');
-  yield* jump(c, 1, { steerUntil: 32 }); // hop the stone
+  yield* go(c, 31);
+  yield* until(c, () => c.player('earth').x > 33 * TILE, 0, 600, 'Earth to get off');
+  yield* jump(c, 1, { steerUntil: 33 }); // hop the stone
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'Water to land');
   yield* go(c, 37);
 };
