@@ -3182,7 +3182,7 @@
   "groups": [
    "fire+water+earth+air"
   ],
-  "parTicks": 4200,
+  "parTicks": 4800,
   "dark": false,
   "challenge": "mind",
   "core": "each-gate-wants-a-key-held-on-both-of-its-banks",
@@ -3203,6 +3203,7 @@
    "ent:turbine",
    "opt:fan:lifts-air",
    "opt:heavy-plate",
+   "opt:latch",
    "opt:required:2",
    "opt:rolling-boulder",
    "opt:turbine-timed",

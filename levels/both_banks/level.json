@@ -11,11 +11,11 @@
       "air"
     ]
   ],
-  "parTicks": 4200,
+  "parTicks": 4800,
   "hints": [
     "Look at what each gate is wired to: one key on its west side and one on its east side, held at the same time.",
     "Whoever holds a key can never go through that gate. The crate can stand in for Fire in his lava, the stone for Earth on his plate, and the turbine keeps turning for a while after Air leaves it.",
-    "Earth rolls the stone first, so Air can come in. Air sends the crate down the chute and Fire wades it onto his key. On the last spin Air goes home west while Water still holds her pool, and only then does Water run east."
+    "Earth stands on the plate at the top of the ledge to let the stone roll down onto his own plate, so Air can come in. Air sends the crate down the chute and Fire wades it onto his key. On the last spin Air goes home west while Water still holds her pool, and only then does Water run east."
   ],
   "tiles": [
     "########################################",
@@ -32,7 +32,7 @@
     "####.##############.#################.##",
     "####.######............................#",
     "####.######............................#",
-    "##.....................................#",
+    "##......................#..............#",
     "##...................####\\..####S#######",
     "#.......#............###################",
     "##LLLL###S####W#########################",
@@ -106,12 +106,30 @@
     {
       "id": "keyHeavy",
       "type": "plate",
-      "x": 26,
+      "x": 27,
       "y": 15,
-      "w": 2,
       "weight": "heavy",
       "targets": [
         "gateE"
+      ]
+    },
+    {
+      "id": "chock",
+      "type": "door",
+      "x": 26,
+      "y": 15,
+      "w": 1,
+      "h": 1,
+      "latch": true
+    },
+    {
+      "id": "release",
+      "type": "plate",
+      "x": 23,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "chock"
       ]
     },
     {
@@ -127,7 +145,7 @@
     {
       "id": "stone",
       "type": "boulder",
-      "x": 24,
+      "x": 25,
       "y": 14,
       "rolls": true
     },

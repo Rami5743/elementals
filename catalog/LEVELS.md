@@ -1352,10 +1352,10 @@ Totals: 79 campaign levels, 267 in this repo, of which 11 now ship in the campai
   - idea: a glide nobody can ride to the end. Air is the only flier and lands only on its own void mist, and the only places anybody else can get off are pockets of their own liquid on the pillars under the flight path. So every passenger hops off in mid-air, straight up, over their own pocket, and falls straight down into it while Air flies on; and each pocket is the top of that element's own road to the far bank.
   - ideas: every-rider-alights-in-its-own-liquid, glide-dismount, twist-order
   - features: ent:fan ent:freezepad ent:ice ent:pool ent:torch opt:fan:lifts-all opt:pool-timed tile:lava tile:mist tile:mud tile:one-way tile:water
-- **Both Banks** `both_banks` (4p: fire+water+earth+air) core=`each-gate-wants-a-key-held-on-both-of-its-banks` challenge=mind par=4200
+- **Both Banks** `both_banks` (4p: fire+water+earth+air) core=`each-gate-wants-a-key-held-on-both-of-its-banks` challenge=mind par=4800
   - idea: a gate that needs a key held on **each** of its banks at once (`required: 2`, one key west of it, one east). Nobody can ever be first through one, and the two who hold a gate open are the two it can never let through. Every key belongs to one body: the west gate's are a plate over Fire's lava and a plate over Water's pool, the east gate's are Earth's heavy plate and Air's turbine. A holder only gets away by leaving a stand-in on their key, and each key has exactly one: the crate (floating in the lava), the stone (on the heavy plate), and the turbine's own countdown.
   - ideas: gate-held-from-both-banks, float-moves-only-for-its-wader, turbine-self-timer, twist-order
-  - features: ent:boulder ent:box ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:required:2 opt:rolling-boulder opt:turbine-timed tile:lava tile:slope tile:sludge tile:water
+  - features: ent:boulder ent:box ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:latch opt:required:2 opt:rolling-boulder opt:turbine-timed tile:lava tile:slope tile:sludge tile:water
 
 ## 4 players — campaign (23)
 

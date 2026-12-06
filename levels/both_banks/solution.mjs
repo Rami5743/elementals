@@ -30,7 +30,7 @@ function* climbLedge(c) {
 
 /** From the ledge to the east room, over the east gate's sludge sill while the gate is up. */
 function* eastThroughTheGate(c, home, hopping = false) {
-  if (hopping) yield* bound(c, 28.8); else yield* go(c, 29.3);
+  yield* bound(c, 28.8, 30);                           // over the bump at the top of the slope
   yield* until(c, () => open(c, 'gateE'), 0, 600, 'the east gate');
   yield* go(c, 31);
   yield* hop(c, 33.6);
@@ -74,12 +74,18 @@ const water = function* (c) {
 // ---------- Earth: rolls the stone onto his own plate ----------
 const earth = function* (c) {
   yield* climbLedge(c);
-  yield* go(c, 23.3);
-  yield* until(c, () => c.ent('stone').s.x > 25 * TILE, IN_RIGHT, 600, 'the stone onto the slope');
+  yield* go(c, 22.9);                                  // onto the release plate: the chock door latches open
+  yield* until(c, () => c.ent('chock').s.on === 1, 0, 300, 'the chock to open');
   yield* until(c, () => c.ent('keyHeavy').s.on === 1, 0, 300, 'the stone on the plate');
+  // Proof that the stone can never be lost: try to shove it back west. It rests against the step, so
+  // Earth can only come at it from above; from the step he walks over it and down the slope to the bump.
+  const x0 = c.ent('stone').s.x;
+  yield* bound(c, 28.6, 30);
+  for (let t = 0; t < 120; t++) yield IN_LEFT;
+  if (c.ent('stone').s.x < x0 - 2 || c.ent('keyHeavy').s.on !== 1) throw new Error('the stone moved off its plate');
+  yield* bound(c, 22.6, 30);                           // back up over the bump onto the ledge
   yield* go(c, 23);
   yield* jump(c, 0);                                   // his gem, over the ledge
-  yield* go(c, 23.6);
   c.flag('earthWaiting');
   yield* until(c, () => c.has('airPast'), 0, 9000, 'Air to come through');
   yield* wait(c, 30);
@@ -92,7 +98,7 @@ function* airWestToMiddle(c) {
   yield* until(c, () => open(c, 'gateE'), 0, 300, 'the east gate');
   yield* go(c, 33.4);
   yield* hop(c, 30.6);
-  yield* bound(c, 20.3);                               // down the step, over the bed, past whoever waits on the ledge
+  yield* bound(c, 20.3, 30);                           // down the step, up over the bump, past whoever waits on the ledge
 }
 
 // ---------- Air: the turbine twice, and the crate down the chute between ----------
@@ -145,8 +151,9 @@ const fireSlipsOut = function* (c) {
   yield* bound(c, 12.5);
 };
 const earthOnHisPlate = function* (c) {
-  yield* climbLedge(c);
-  yield* bound(c, 26.5);                               // over the stone, onto the heavy plate
+  yield* go(c, 20);
+  yield* hop(c, 22.9);                                 // up onto the ledge, clear of the release plate
+  yield* bound(c, 27.3, 30);                           // over the bump and the held stone, onto the heavy plate (the chock stays shut)
   c.flag('earthWaiting');
   yield* until(c, () => c.has('airPast'), 0, 9000, 'Air to come through');
   yield* until(c, () => P(c, 'fire').tx > 33, 0, 900, 'Fire through, to prop the gate');
@@ -169,7 +176,12 @@ const firePropsEastGate = function* (c) {
   yield* go(c, 22.2);
   c.flag('fireWaiting');
   yield* until(c, () => c.has('airPast'), 0, 6000, 'Air to come through');
-  yield* eastThroughTheGate(c, 33.7, true);               // stop at the sill's east edge, under the door
+  yield* bound(c, 29.2, 30);                           // over the bump and over Earth on his plate
+  yield* wait(c, 30);
+  yield* until(c, () => open(c, 'gateE'), 0, 600, 'the east gate');
+  yield* go(c, 31);
+  yield* hop(c, 33.6);
+  yield* go(c, 33.7);                                  // stop at the sill's east edge, under the door
   yield* wait(c, 3000);
 };
 const waterLeavesWithTheRest = function* (c) {
@@ -219,7 +231,7 @@ export const solutions = {
       scripts: { fire, water, earth, air },
       shortcuts: [
         { name: 'Earth props the west gate so Fire can leave his lava without the crate', scripts: { fire: fireSlipsOut, water: waterHoldsPool, earth: earthPropsWestGate, air: idle } },
-        { name: 'Earth stands on his own plate and a partner props the east gate for him', scripts: { fire: firePropsEastGate, water, earth: earthOnHisPlate, air } },
+        { name: 'Earth stands on his own plate without letting the stone go, and a partner props the east gate for him', scripts: { fire: firePropsEastGate, water, earth: earthOnHisPlate, air } },
         { name: 'Air goes home down the chute, so Water need not wait for him', scripts: { fire, water: waterLeavesWithTheRest, earth, air: airHomeByTheChute } },
       ],
     },

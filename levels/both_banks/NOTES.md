@@ -9,7 +9,9 @@ the crate (floating in the lava), the stone (on the heavy plate), and the turbin
 
 Map, west to east: Fire's room with his lava key and Air's door; the west gate over one tile of
 sludge; the middle hall with Water's pool key and Air's breeze shaft; a two-tile step up to a
-ledge where the stone waits above a short slope and the heavy plate; the east gate over sludge;
+ledge with a heavy release plate and a one-tile bump at its east end; below the bump, a short
+slope where the rolling stone waits against a little latch door, and the bed with Earth's heavy
+plate under a step; the east gate over sludge;
 the east room with the turbine and the other three doors. High above is Air's loft: the breeze
 lifts Air (only Air) into it, an alcove a step lower holds the crate, a chute at the alcove's far
 end drops straight into the east end of Fire's lava, and a hole at the loft's east end drops into
@@ -17,9 +19,9 @@ the east room.
 
 ## The intended solution
 
-1. **Earth rolls the stone.** He climbs onto the ledge and pushes the stone over the edge of the
-   slope; it rolls down onto his own heavy plate and stays there. The east gate's west key is now
-   held by nobody.
+1. **Earth lets the stone go.** He climbs onto the ledge and stands on the heavy release plate.
+   The latch door holding the stone opens for good, and the stone rolls down onto his own heavy
+   plate and stays there. The east gate's west key is now held by nobody.
 2. **Air's first spin.** Air touches the turbine (it keeps turning for 15 s after she leaves) and,
    with the stone holding the other key, the east gate opens. Air comes west into the middle hall,
    jumps into the breeze and rides it up into the loft, then steps down into the alcove.
@@ -40,7 +42,7 @@ the east room.
    shuts behind nobody), climb to the ledge and go east through the east gate, which the turbine
    is still holding, to her door.
 
-The recorded solution runs 34 s; par is 70 s.
+The recorded solution runs 38.5 s; par is 80 s.
 
 ## Why each player is needed
 
@@ -48,14 +50,15 @@ The recorded solution runs 34 s; par is 70 s.
   crate takes over, and the only one who can wade the crate from where it lands onto the key.
 - **Water** is the only one who can stand in her pool, so she is the west gate's east key from
   start to finish. Nothing else can stand in for her: the crate is spent in the lava.
-- **Earth** is the only one who can push the stone, and the only heavy body. Without the stone on
-  his plate the east gate needs him standing there, and then he can never go through it.
+- **Earth** is the only heavy body: only he can press the release plate that lets the stone go, and
+  without the stone on his plate the east gate needs him standing there, where he can never go
+  through it.
 - **Air** is the only one the turbine answers, the only one the breeze lifts to the crate, and the
   only key that outlasts its holder: a turbine keeps turning after she leaves it, so she is the
   one holder who can cross the gate she is holding.
 
 No two are interchangeable: each holds a different key with a different stand-in, and the jobs
-that move the stand-ins (pushing the stone, pushing the crate down the chute, wading it onto the
+that move the stand-ins (releasing the stone, pushing the crate down the chute, wading it onto the
 key) each belong to one element.
 
 ## The insight
@@ -71,8 +74,10 @@ last spin has to carry both crossings: Air west through both gates first, Water 
 
 ## Likely failures and how players recover
 
-- **Earth stands on his own plate** instead of rolling the stone (the obvious use of Earth). The
-  gate works for everyone else, but Earth can never follow. Recovery: step off and roll the stone.
+- **Earth stands on his own plate** instead of letting the stone go (the obvious use of Earth).
+  The gate works for everyone else, but Earth can never follow. Recovery: go back up to the
+  release plate. (Earth usually passes over it on his way, which lets the stone go anyway: the
+  stone then waits uphill of him and rolls onto the plate the moment he steps off.)
 - **Water goes east on Air's first spin** with the others. Then the west gate can never open again
   for Air (her key has nobody on it). Recovery: Air goes round by the loft and spins again, Water
   comes back west, and the ending is played in the right order.
@@ -96,7 +101,7 @@ last spin has to carry both crossings: Air west through both gates first, Water 
   `check` reports no gate that can be held. Shortcut script: *Earth props the west gate so Fire can
   leave his lava without the crate* (fails: Fire stops at the shut gate).
 - **Earth holds his own plate and is let through behind a partner.** Shortcut script: *Earth
-  stands on his own plate and a partner props the east gate for him* (fails: the gate shuts the
+  stands on his own plate without letting the stone go, and a partner props the east gate for him* (fails: the gate shuts the
   moment he steps off, and Fire at the far edge of the sludge cannot hold it for him).
 - **Air comes home the way the crate went**, so that Water does not have to wait for her.
   Shortcut script: *Air goes home down the chute* (fails: Air dies in the lava, because the crate
@@ -105,6 +110,13 @@ last spin has to carry both crossings: Air west through both gates first, Water 
   more above the halls, and the shafts are a tile wide. Fire or Water riding up on Air's head (a breeze
   lifts Air with one light rider, slowly) only gets them to places that skip nothing: the crate
   still needs pushing, Earth still needs the stone, and Water still has to hold her pool for Air.
+- **The stone can never be lost.** It waits on the slope behind the latch door, and once let go it
+  rolls into the bed against the step under the east gate, so nobody can ever stand east of it to
+  push it back. Even a stone shoved uphill (by an Earth standing as its brake on the plate) meets
+  the bump at the top of the slope and rolls straight back down: there is no flat tile east of
+  the bump where it could come to rest. The recorded solution proves the first half: after the
+  stone lands, Earth climbs the step east of it and pushes west for two seconds; he walks over the
+  stone and down to the bump, and the stone does not move (the script throws if it does).
 - **The stone past its plate.** It can only roll down into the bed with the heavy plate; the step
   up to the east gate stops it, so it can never be pushed into the east gate's sill.
 - **The crate into the wrong place.** In the alcove it can only go west (the loft is a step
