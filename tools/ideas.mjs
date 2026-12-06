@@ -689,3 +689,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'post-rides-the-felled-pillar': { kind: 'spine', note: "An ice pillar is one block however tall, and Fire melts the whole of it by touching it anywhere (measured: a 1x7 pillar goes at once when Fire leans on its foot), so whatever stands on top comes down with it, however far above Fire that is. Stand Earth's heavy plates on top of pillars stacked one above another in one shaft: the post on each pillar opens the way that brings Fire to the foot of that same pillar (a plug in the floor of the gallery beside it), and felling it drops Earth, post and all, onto the post on the pillar below, which opens Fire's way to the next foot. The holder never steps off his post to come down: the one he let through cuts the ground from under him from the storey below, only the holder can reach the posts (a mud crawl), and only Fire can take a pillar away." },
 });
+
+// Coined while building Heavy Hat (2026-12-06).
+Object.assign(IDEAS, {
+  'air-wears-her-weight': { kind: 'spine', note: "On a rope Air pulls with half a body and Fire with a whole one, so Air alone can never lift Fire. But a crate worn on the head weighs on the rope with its wearer (measured: Air bare against Fire, nothing moves; Air wearing the crate, 1 1/2 against 1, her pan sinks), so the lightest player becomes the counterweight by putting the crate on. The crate is only ever worn (it sits on a grating in a notch, taken by jumping up through the grating and landing on it), and the weight that sends Fire up is the weight that grounds her: no draught lifts a wearer, so after the ride she has to find the low roof that scrapes the crate off before the wind will take her home." },
+});
