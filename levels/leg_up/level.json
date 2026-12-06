@@ -1,0 +1,143 @@
+{
+  "id": "leg_up",
+  "name": "Leg Up",
+  "order": 190,
+  "description": "A gate comes down onto whoever stands under it, and stops at their height.",
+  "supports": [
+    [
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Watch where a gate stops when it comes down on somebody: at the top of their head.",
+    "Air is shorter than Water, so a gate resting on Air is too low for her. Standing on the crate, or wearing it, Air is taller than Water.",
+    "Only Water can hold the buttons in her basins, so at those gates Air has to be the prop, on or under the crate. At the plate gate, whoever is taller holds the gate and the other holds the plate.",
+    "The crate cannot be pushed up a step, and a hat will not fit through the low passage: put it on at a grating, and drop through a grating to take it off."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#....####...#.......#.......####....#..#",
+    "#.......#...#..................#.......#",
+    "#===#WWW#...............===#WWW#.......#",
+    "#...#####..................#####.......#",
+    "#................####..............#####",
+    "#===#########=#==####======#####===#####",
+    "#....#######......##........###.....####",
+    "#....#######......##........###.....####",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      1,
+      16
+    ],
+    "air": [
+      11,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "b1",
+      "type": "button",
+      "mode": "hold",
+      "x": 6,
+      "y": 13,
+      "targets": [
+        "g1"
+      ]
+    },
+    {
+      "id": "box",
+      "type": "box",
+      "x": 10,
+      "y": 16
+    },
+    {
+      "id": "g1",
+      "type": "door",
+      "x": 12,
+      "y": 14,
+      "h": 3
+    },
+    {
+      "id": "p2",
+      "type": "plate",
+      "x": 14,
+      "y": 16,
+      "targets": [
+        "g2"
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "door",
+      "x": 20,
+      "y": 13,
+      "h": 3
+    },
+    {
+      "id": "b3",
+      "type": "button",
+      "mode": "hold",
+      "x": 29,
+      "y": 13,
+      "targets": [
+        "g3"
+      ]
+    },
+    {
+      "id": "g3",
+      "type": "door",
+      "x": 36,
+      "y": 13,
+      "h": 3
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 12,
+      "text": "A gate stops on whoever is under it."
+    },
+    {
+      "id": "gem_w",
+      "type": "gem",
+      "element": "water",
+      "x": 10,
+      "y": 12
+    },
+    {
+      "id": "gem_a",
+      "type": "gem",
+      "element": "air",
+      "x": 13,
+      "y": 19
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 14
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 38,
+      "y": 14
+    }
+  ]
+}
