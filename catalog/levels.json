@@ -4531,6 +4531,42 @@
   ]
  },
  {
+  "id": "dead_letter",
+  "name": "Dead Letter",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-gate-posts-whoever-it-shuts-on-so-it-is-opened-from-the-manhole",
+  "ideas": [
+   "manhole-under-the-gate",
+   "door-pushes-you-through",
+   "timed-window",
+   "machine-strands-operator",
+   "twist-backwards"
+  ],
+  "order": 290,
+  "line": "gates that stand on gratings, so nobody can hold one open with their head: a gate that shuts on you posts you down its manhole. Each gate is opened for Earth from below, from a button in one element's own liquid, and whoever presses it races the gate back up a ladder of gratings before it shuts.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:heavy-plate",
+   "tile:lava",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "deadman_dock",
   "name": "Deadman Dock",
   "source": "mine",

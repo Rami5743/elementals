@@ -79,6 +79,7 @@ together. `twist-undo`×47, `twist-order`×19, `machine-strands-operator`×18, `
 - `ferry-only-flies-downhill` — Air's glide only ever loses height, so a ferry made of Air strands itself on the far bank after every crossing and has to be sent home before it can fetch the next passenger. The landing is held from the near bank (a pool that is ice only while Water stands on her freeze pad, and for a few seconds after), and the way home from the far bank (a breeze up the far wall that blows only while Fire stands in a lava trench, ending in a mist walkway only Air can walk). So each crossing is paid for at both ends by different elements: the first passenger has to be the one who can send the ferry back, the last has to be the one holding the landing, and her own crossing is a race against the thaw she starts by stepping off. The same trench that sends the ferry home shuts the hatch out of the landing, so the sender must give up his post before the last flight lands.
 - `loader-must-cross-after-the-load` — A stone that only Earth can push and nobody can carry except as a hat (a stone on a grating goes onto the head of whoever jumps up under it), with one carrier per shore: over the mist only Air, who alone can stand in the mist pocket under the first grating, and over the water only Water, who alone can reach the pocket under the second. The stone changes heads at each shore, and only Earth can push it from where one carrier leaves it onto the grating where the next one picks it up, so Earth has to be on both shores: at the first he must stay behind to load Air, and he can reach the second only as a passenger after the stone has gone. The ferry that would take him first is exactly wrong, and every carrier crosses its liquid again bareheaded to fetch a body.
 - `every-rider-alights-in-its-own-liquid` — Air's glide is the only way over the chasm, and the only places a passenger can get off it are pockets of their own liquid on the pillars underneath (lava for Fire, water for Water, mud for Earth), because a liquid is a floor to its owner and death to everyone else. Air's own landing is a strip of its own liquid, void mist, whose one-tile tunnel wipes off any rider still aboard into the mist, so nobody can ride all the way: every passenger has to hop off in mid-flight, straight up, over the right pocket (airborne, a body keeps only its own speed, so it falls straight down while Air flies on). Each pocket is the top of that element's own road (a shaft into a tunnel floored with its liquid, a slot over a pool only Water freezes), so where you get off decides which way you go on.
+- `manhole-under-the-gate` — Every gate stands on a grating that is the mouth of a shaft down to a crawl, so a gate can never rest on a head: shutting on whoever stands under it, it pushes them down through the grating (measured: a three-tile door closing on Fire standing on a one-way tile posts him to the floor below). Nothing holds it but its keys, and its keys are split: heavy plates that only Earth's weight works from above, and one timed button at the far end of the crawl below, standing in one element's own liquid. So whoever opens a gate for Earth has to be down in the crawl, and gets back up only by racing the gate up the ladder of gratings in its shaft before it shuts (a miss posts them back down to try again, never strands them); and since the middle gate's button is in the mud, Earth's way past the first gate is down its manhole, not through its doorway.
 
 ## Pairings not yet seen at this count
 
@@ -88,7 +89,6 @@ target.
 - head-stack + lift-lands-on-its-caller
 - lock-per-element + ratio-reverses-paired-cargo
 - middle-car-keeps-step-with-one-side + shared-switch-two-gates
-- hop-beats-belt + rope-trapdoor-held-by-the-party
 - rope-trapdoor-held-by-the-party + shared-switch-two-gates
 - hop-beats-belt + lock-per-element
 - lock-per-element + turbine-self-timer
@@ -96,6 +96,7 @@ target.
 - brake-makes-transit-contact-stable + lock-per-element
 - outrun-the-counterweight + twist-undo
 - exact-count-gate + lock-per-element
+- loader-and-load-take-turns + twist-undo
 
 ## This repo's 2-player levels
 

@@ -73,6 +73,8 @@ of it, and there are no gaps to jump.
 - **Earth walks through gate 1 in Water's window** (the natural plan: the gate's open, go). He then
   stands at gate 2 with nobody able to open it. Recovery: Earth holds gate 1 from the second room's
   plate, Water (if she has come up) drops back down, presses again, and this time Earth drops in.
+  Measured with a throwaway script playing exactly that (walk through, recover, finish): 44.1 s
+  against the 33.0 s solution, so the wrong plan costs about eleven seconds and never the level.
 - **Water climbs out the wrong side, or Earth comes up into the wrong room.** Two one-way chutes,
   from the third room into crawl 1 and from the last room into crawl 2, mean nobody past gate 2 is
   ever cut off from the crawls, and Earth, from either crawl (the two are joined through his mud),
