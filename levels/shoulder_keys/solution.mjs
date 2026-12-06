@@ -50,7 +50,7 @@ function* dropDown(c) {
 }
 
 /** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
+function* fireToLanding(c) {
   // 1. Up to the gallery: the freeze pad hangs over its lava bay. Fire carries Water in.
   yield* go(c, 16.5);
   yield* climb(c, 16.5, 15);
@@ -81,6 +81,11 @@ const fire = function* (c) {
   yield* climb(c, 1.5, 13);
   yield* climb(c, 1.5, 11);
   yield* go(c, 2.2, { tol: 3 });
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const fire = function* (c) {
+  yield* fireToLanding(c);
   yield* mount(c, 'water');
   c.flag('fire-aboard');
   yield* waitFlag(c, 'water-under-chimney');
@@ -112,7 +117,7 @@ const fire = function* (c) {
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const water = function* (c) {
+function* waterToLanding(c) {
   yield* go(c, 19);
   yield* until(c, () => c.player('fire').grounded === 1 && c.player('fire').y + 30 <= 13 * TILE + 2 && c.player('fire').x > 21 * TILE, 0, 400, 'fire in the gallery');
   yield* go(c, 17);
@@ -145,6 +150,11 @@ const water = function* (c) {
   yield* climb(c, 1.5, 11);
   yield* go(c, 3.5);
   c.flag('water-up');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const water = function* (c) {
+  yield* waterToLanding(c);
   yield* waitFlag(c, 'fire-aboard');
   yield* go(c, 5);
   c.flag('water-under-chimney');
@@ -176,13 +186,64 @@ const water = function* (c) {
   yield* leap(c, 38);
 };
 
+// ---- Shortcuts that must fail ----
+
+/** @type {import('../../kit.mjs').Script} */
+const idle = function* (c) { yield* wait(c, 30); };
+
+// Water tries to reach the freeze pad without Fire: a running jump from the gallery bank. The
+// pad hangs two tiles into the bay under a two-tile roof, so the jump ends in the lava.
+/** @type {import('../../kit.mjs').Script} */
+const waterJumpsForThePad = function* (c) {
+  yield* go(c, 17);
+  yield* climb(c, 17, 15);
+  yield* climb(c, 17, 13);
+  yield* go(c, 27);
+  yield* until(c, () => c.tx >= 30.6, IN_RIGHT, 200, 'water to the brink');
+  for (let t = 0; t < 30; t++) yield IN_RIGHT | IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'water landing');
+  yield* go(c, 33);
+};
+
+// Fire walks to the ford without the ice: the tunnel is one tile high, so there is no jumping it.
+/** @type {import('../../kit.mjs').Script} */
+const fireWadesTheFord = function* (c) {
+  yield* go(c, 8);
+  for (let t = 0; t < 30; t++) yield IN_LEFT | IN_JUMP;
+  yield* go(c, 1.5);
+};
+
+// Fire, upstairs at last, tries the torch without Water's shoulders: a running jump from the
+// landing into the pond's mouth. The roof is two tiles up, so the jump carries him one tile, short
+// of the torch, and into the water.
+/** @type {import('../../kit.mjs').Script} */
+const fireJumpsForTheTorch = function* (c) {
+  yield* fireToLanding(c);
+  yield* waitFlag(c, 'water-aside');
+  yield* go(c, 3);
+  yield* until(c, () => c.tx >= 3.6, IN_RIGHT, 100, 'fire to the brink');
+  for (let t = 0; t < 30; t++) yield IN_RIGHT | IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'fire landing');
+  yield* go(c, 7);
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterStandsAside = function* (c) {
+  yield* waterToLanding(c);
+  yield* go(c, 10);
+  c.flag('water-aside');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water'],
       scripts: { fire, water },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Water jumps for the freeze pad from the gallery bank', scripts: { fire: idle, water: waterJumpsForThePad } },
+        { name: 'Fire walks into the ford without the ice', scripts: { fire: fireWadesTheFord, water: idle } },
+        { name: 'Fire jumps for the torch from the landing', scripts: { fire: fireJumpsForTheTorch, water: waterStandsAside } },
+      ],
     },
   ],
   roles: {

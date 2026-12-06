@@ -33,4 +33,5 @@ Gems: Fire's hung in the pond beyond the torch, Water's in the lava beyond the p
 - [x] design
 - [x] level.json validates
 - [x] solution runs (10.2 s — far too short, extending)
-- [ ] check clean / shortcuts / NOTES / novelty / audit / build+catalog
+- [x] check clean, 38.7 s, 3 shortcuts fail, novelty PASS (invented)
+- [ ] NOTES, audit, build+catalog
