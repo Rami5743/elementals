@@ -9550,6 +9550,39 @@
   ]
  },
  {
+  "id": "shoulder_keys",
+  "name": "Shoulder Keys",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-key-hangs-over-the-other-ones-liquid",
+  "ideas": [
+   "key-hangs-over-the-other-lake",
+   "freeze-bridge",
+   "twist-order"
+  ],
+  "order": 193,
+  "line": "each player's key hangs a body high over the *other* player's liquid, where nobody can jump, so it is reached only from the shoulders of that liquid's owner wading in (idea `key-hangs-over-the-other-lake`).",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:pool",
+   "ent:torch",
+   "opt:latch",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "shoulder_signalman",
   "name": "Shoulder Signalman",
   "source": "mine",
