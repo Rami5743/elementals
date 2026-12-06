@@ -24,6 +24,17 @@ function* mount(c, who) {
   yield* until(c, () => onHeadOf(c, who), 0, 60, c.me.element + ' on ' + who);
 }
 
+// A straight hop up off a partner's head, landing back on it.
+function* hopOnHead(c, who) {
+  const mid = () => c.player(who).x + 11 - c.cx;
+  for (let t = 0; t < 40 && (Math.abs(mid()) > 2 || Math.abs(c.me.vx) > 0.1); t++) {
+    yield Math.abs(mid()) > 2 ? (mid() > 0 ? IN_RIGHT : IN_LEFT) : 0;
+    for (let k = 0; k < 4; k++) yield 0;
+  }
+  for (let t = 0; t < 14; t++) yield IN_JUMP;
+  yield* until(c, () => onHeadOf(c, who) && c.me.vy === 0, 0, 120, c.me.element + ' back on ' + who);
+}
+
 // Up through a one-way ledge: a full jump steered to tile x, then wait to land on it.
 function* climb(c, x, rowTop) {
   yield* leap(c, x);
@@ -57,6 +68,9 @@ const fire = function* (c) {
   yield* go(c, 14.6, { tol: 3 });
   c.flag('fire-at-ferry');
   yield* waitFlag(c, 'water-on-ferry');
+  yield* go(c, 12);
+  c.flag('fire-under-shaft');
+  yield* waitFlag(c, 'water-gem');
   yield* go(c, 8);
   c.flag('fire-landed');
   yield* until(c, () => c.player('water').x < 5 * TILE, 0, 300, 'water into the tunnel');
@@ -69,6 +83,10 @@ const fire = function* (c) {
   yield* go(c, 2.2, { tol: 3 });
   yield* mount(c, 'water');
   c.flag('fire-aboard');
+  yield* waitFlag(c, 'water-under-chimney');
+  yield* wait(c, 8);
+  yield* hopOnHead(c, 'water');
+  c.flag('fire-gem');
   yield* waitFlag(c, 'water-across-pond');
   yield* leap(c, 11);
   c.flag('fire-off');
@@ -115,6 +133,10 @@ const water = function* (c) {
   yield* go(c, 15.6, { tol: 3 });
   yield* mount(c, 'fire');
   c.flag('water-on-ferry');
+  yield* waitFlag(c, 'fire-under-shaft');
+  yield* wait(c, 8);
+  yield* hopOnHead(c, 'fire');
+  c.flag('water-gem');
   yield* waitFlag(c, 'fire-landed');
   yield* leap(c, 7);
   yield* go(c, 1.5);
@@ -124,7 +146,9 @@ const water = function* (c) {
   yield* go(c, 3.5);
   c.flag('water-up');
   yield* waitFlag(c, 'fire-aboard');
-  yield* go(c, 7);
+  yield* go(c, 5);
+  c.flag('water-under-chimney');
+  yield* waitFlag(c, 'fire-gem');
   yield* go(c, 10);
   c.flag('water-across-pond');
   yield* waitFlag(c, 'fire-off');
