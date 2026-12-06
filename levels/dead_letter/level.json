@@ -1,0 +1,214 @@
+{
+  "id": "dead_letter",
+  "name": "Dead Letter",
+  "order": 290,
+  "description": "Nobody can hold these gates: they post whoever they shut on down the manhole.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Look under the gates: each stands on a grating over a crawlway, and each crawlway ends in somebody's own liquid.",
+    "A gate that shuts on you pushes you down through the grating. From the crawl you can jump back up through it, but only while the gate is open.",
+    "Earth's weight holds a gate from above, but nothing can open one for Earth except a button below. The middle gate's button is in the mud: Earth has to go down the first manhole, not through the first gate."
+  ],
+  "tiles": [
+    "########################################",
+    "#........##.........##........##.......#",
+    "#........##.........##........##.......#",
+    "#........##.........##........##.......#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#########==#########==#=######==##=#####",
+    "#########..#########..#.######..##.#####",
+    "#########==#########==#.######==##.#####",
+    "#########..#########..#.######..##.#####",
+    "#########==#########==#.######==##.#####",
+    "#########..#########..#.######..##.#####",
+    "#########==#########==#.######==##.#####",
+    "#########..#########..#.######..##.#####",
+    "#########==#########==#.######==##.#####",
+    "#########..#########..#.######..##.#####",
+    "#########==#########==#.######==##.#####",
+    "##.....................................#",
+    "##WWW####################MMM########LLL#",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      2,
+      6
+    ],
+    "fire": [
+      6,
+      6
+    ],
+    "water": [
+      7,
+      6
+    ]
+  },
+  "entities": [
+    {
+      "id": "hpA",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 4,
+      "y": 6,
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
+      "id": "hpB",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 15,
+      "y": 6,
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
+      "id": "hpC2",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 26,
+      "y": 6,
+      "targets": [
+        "gate2"
+      ]
+    },
+    {
+      "id": "hpC",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 24,
+      "y": 6,
+      "targets": [
+        "gate3"
+      ]
+    },
+    {
+      "id": "hpD",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 36,
+      "y": 6,
+      "targets": [
+        "gate3"
+      ]
+    },
+    {
+      "id": "gate1",
+      "type": "door",
+      "x": 9,
+      "y": 4,
+      "w": 2,
+      "h": 3
+    },
+    {
+      "id": "gate2",
+      "type": "door",
+      "x": 20,
+      "y": 4,
+      "w": 2,
+      "h": 3
+    },
+    {
+      "id": "gate3",
+      "type": "door",
+      "x": 30,
+      "y": 4,
+      "w": 2,
+      "h": 3
+    },
+    {
+      "id": "key1",
+      "type": "button",
+      "mode": "timed",
+      "duration": 505,
+      "x": 3,
+      "y": 18,
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
+      "id": "key2",
+      "type": "button",
+      "mode": "timed",
+      "duration": 365,
+      "x": 26,
+      "y": 18,
+      "targets": [
+        "gate2"
+      ]
+    },
+    {
+      "id": "key3",
+      "type": "button",
+      "mode": "timed",
+      "duration": 425,
+      "x": 37,
+      "y": 18,
+      "targets": [
+        "gate3"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 2,
+      "text": "A gate that shuts on you posts you down."
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 2,
+      "text": "From below you can climb up while it is open."
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 13,
+      "y": 18
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 29,
+      "y": 18
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 24,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 33,
+      "y": 5
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 5
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 5
+    }
+  ]
+}

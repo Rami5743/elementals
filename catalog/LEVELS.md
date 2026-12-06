@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 270 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 271 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (92)
@@ -537,7 +537,7 @@ Totals: 79 campaign levels, 270 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (91)
+## 3 players — this repo (92)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -900,6 +900,10 @@ Totals: 79 campaign levels, 270 in this repo, of which 11 now ship in the campai
   - idea: a stone that changes heads at each shore. Only Earth can push it, nobody can carry it except as a hat (a stone lying on a grating goes onto the head of whoever jumps up under it), and each shore has exactly one carrier: Air over the void mist, Water over the water. Earth is the only one who can move the stone from where one carrier leaves it to where the next picks it up, so he has to be on both shores, and that decides the order of every ferry in the level.
   - ideas: loader-must-cross-after-the-load, crate-worn-as-a-hat, twist-order
   - features: ent:boulder ent:door ent:plate ent:turbine opt:heavy-plate opt:turbine-timed tile:mist tile:one-way tile:water
+- **Dead Letter** `dead_letter` (3p: fire+water+earth) core=`the-gate-posts-whoever-it-shuts-on-so-it-is-opened-from-the-manhole` challenge=motor par=4200
+  - idea: gates that stand on gratings, so nobody can hold one open with their head: a gate that shuts on you posts you down its manhole. Each gate is opened for Earth from below, from a button in one element's own liquid, and whoever presses it races the gate back up a ladder of gratings before it shuts.
+  - ideas: manhole-under-the-gate, door-pushes-you-through, timed-window, machine-strands-operator, twist-backwards
+  - features: ent:button ent:door ent:plate opt:button-timed opt:button:timed opt:heavy-plate tile:lava tile:mud tile:one-way tile:water
 
 ## 3 players — campaign (30)
 

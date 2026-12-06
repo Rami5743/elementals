@@ -10081,6 +10081,59 @@ Entities:
   X  exit_earth   exit       at (38,10)  earth
 ```
 
+## Dead Letter (`dead_letter`) — 3p, core `the-gate-posts-whoever-it-shuts-on-so-it-is-opened-from-the-manhole`
+
+```
+Dead Letter (dead_letter) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #........##.........##........##.......#
+ 2  #........##.........##........##.......#
+ 3  #........##.........##........##.......#
+ 4  #........DD.........DD..*.....DD.......#
+ 5  #........DD.........DD........DD.X.X.X.#
+ 6  #.@.p.@@.DD....p....DD..p.p...DD.X.XpX.#
+ 7  #########==#########==#=######==##=#####
+ 8  #########..#########..#.######..##.#####
+ 9  #########==#########==#.######==##.#####
+10  #########..#########..#.######..##.#####
+11  #########==#########==#.######==##.#####
+12  #########..#########..#.######..##.#####
+13  #########==#########==#.######==##.#####
+14  #########..#########..#.######..##.#####
+15  #########==#########==#.######==##.#####
+16  #########..#########..#.######..##.#####
+17  #########==#########==#.######==##.#####
+18  ##.b.........*............b..*.......b.#
+19  ##WWW####################MMM########LLL#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (2,6)  fire (6,6)  water (7,6)
+Entities:
+  p  hpA          plate      at (4,6)  -> gate1  weight heavy
+  p  hpB          plate      at (15,6)  -> gate1  weight heavy
+  p  hpC2         plate      at (26,6)  -> gate2  weight heavy
+  p  hpC          plate      at (24,6)  -> gate3  weight heavy
+  p  hpD          plate      at (36,6)  -> gate3  weight heavy
+  D  gate1        door       at (9,4)  2x3  <- hpA, hpB, key1
+  D  gate2        door       at (20,4)  2x3  <- hpC2, key2
+  D  gate3        door       at (30,4)  2x3  <- hpC, hpD, key3
+  b  key1         button     at (3,18)  -> gate1  mode timed  duration 505
+  b  key2         button     at (26,18)  -> gate2  mode timed  duration 365
+  b  key3         button     at (37,18)  -> gate3  mode timed  duration 425
+  "  sign_11      sign       at (1,2)  "A gate that shuts on you posts you down."
+  "  sign_12      sign       at (11,2)  "From below you can climb up while it is open."
+  *  gem_13       gem        at (13,18)  water
+  *  gem_14       gem        at (29,18)  fire
+  *  gem_15       gem        at (24,4)  earth
+  X  exit_16      exit       at (33,5)  fire
+  X  exit_17      exit       at (35,5)  earth
+  X  exit_18      exit       at (37,5)  water
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
