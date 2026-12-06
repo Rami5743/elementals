@@ -15,7 +15,7 @@ The level climbs two gales (updrafts) and then drops down a third.
 5. Earth steps off the plate onto **Fire's** head. Air presses clock 2, both columns blow, and at 2.7 Fire carries Earth up and into the loft. Air leaves the nook through the slot while the gale is still blowing.
 6. **The down-gale (strength 2.0, on unless its plate is held).** It fills the shaft from the loft down to the exit vault. Fire, Water and Air walk into it and hover at its top. Earth walks in under them and falls straight through (2.0 never holds him), takes his gem at the far end of the vault and stands on the plate beside the shaft's foot, which stills the down-gale. The other three drop, everyone walks to their door, and Earth goes last.
 
-The recorded solution takes about 33 seconds, with every gem.
+The recorded solution takes about 33 seconds, with every gem. It is written as each player's steps as well, so it also plays as computer partners (`check` passes all six partner games, including a slow partner and characters handed back and forth).
 
 ## Why each player is needed
 
@@ -51,7 +51,7 @@ Nothing in the level can be used up, melted or wedged: no doors, no objects, no 
 
 ## Motor
 
-Two timed rides, each with about 1.5 s of slack or more: clock 1 runs 220 ticks and Air with Earth needs about 130 to rise and steer into the gallery; clock 2 runs 180 ticks and Fire with Earth needs about 80. A miss drops the pair back where they started and the press is simply repeated. The other precise moves are short jumps: Water across the two-tile top of gale 1, the riders into the one-tile rider's column of gale 2 over Earth's head, and Air through the slot into the mist nook at the top of gale 2.
+Two timed rides, each with about 1.5 s of slack or more: clock 1 runs 220 ticks and Air with Earth needs about 130 to rise and steer into the gallery; clock 2 runs 180 ticks and Fire with Earth needs about 80. A miss drops the pair back where they started and the press is simply repeated. The other precise moves are short jumps: Water across the two-tile top of gale 1 (with a two-tile ledge for a run-up), the riders into the one-tile rider's column of gale 2 over Earth's head, and Air through the slot into the mist nook at the top of gale 2.
 
 ## Kinship with the campaign
 
