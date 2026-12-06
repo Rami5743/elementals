@@ -34,11 +34,21 @@ function* climbOnto(c, el) {
 /** From the gallery, over Earth on the second foot plate and into the rider's column of gale 2. */
 function* intoGale2(c) {
   yield* go(c, 7.5, { tol: 4 });
-  for (let t = 0; c.tx > 5.5; t++) {
+  for (let t = 0; c.tx > 4.6; t++) {
     if (t > 120) throw new Error(`${c.me.element} could not get into the second gale`);
     yield IN_LEFT | (t < 12 ? IN_JUMP : 0);
   }
   yield* ride(c, 4, c.me.element === 'air' ? 8.5 : 10);
+}
+
+const inVault = (c, el) => c.player(el).x > 29.6 * TILE && c.player(el).y > 16 * TILE;
+
+/** Walk into the down-gale and hover at its top until Earth stills it, then drop to my door. */
+function* descend(c, col, door) {
+  yield* until(c, () => c.tx >= col, IN_RIGHT, 900, `the down-gale at ${col}`);
+  yield* until(c, () => !on(c, 'gale3'), 0, 3000, 'Earth to still the down-gale');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, 0, 300, 'the vault floor');
+  yield* go(c, door);
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -54,11 +64,15 @@ const earth = function* (c) {
   yield* go(c, 6, { tol: 3 }); // off Air's head and on to the second foot plate
   c.flag('foot2');
   yield* until(c, () => c.has('airUp2') && c.has('waterUp2'), 0, 3000, 'Air and Water in the loft');
-  yield* go(c, 5, { tol: 3 });
   yield* climbOnto(c, 'fire');
   c.flag('earthOnFire');
   yield* until(c, () => c.has('inLoft'), 0, 900, 'Fire to carry me up');
-  yield* go(c, 8);
+  yield* until(c, () => c.tx >= 24.4, IN_RIGHT, 600, 'the down-gale'); // under the others, straight through it
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE, 0, 300, 'the vault floor');
+  yield* go(c, 23, { tol: 3 }); // the plate that stills the down-gale
+  c.flag('foot3');
+  yield* until(c, () => inVault(c, 'water') && inVault(c, 'air') && inVault(c, 'fire'), 0, 3000, 'everyone in the vault');
+  yield* go(c, 29);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -73,14 +87,23 @@ const air = function* (c) {
   yield* ride(c, 11, 11.5);
   c.flag('inGallery');
   yield* until(c, () => c.has('foot2') && on(c, 'gale2'), 0, 900, 'Earth on the second plate');
-  yield* intoGale2(c);
-  yield* go(c, 13);
-  yield* until(c, () => c.tx >= 19.9, IN_RIGHT, 300, 'over the mist');
+  yield* go(c, 7.5, { tol: 4 });
+  for (let t = 0; c.tx > 4.6; t++) {
+    if (t > 120) throw new Error('air could not get into the second gale');
+    yield IN_LEFT | (t < 12 ? IN_JUMP : 0);
+  }
+  yield* until(c, () => c.bottom / TILE < 1.95, 0, 300, 'the top of the second gale');
+  yield* until(c, () => c.tx <= 1.7, IN_LEFT, 200, 'the mist nook'); // through the slot at the top
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing on the mist');
   c.flag('airUp2');
   yield* until(c, () => c.has('earthOnFire'), 0, 1200, 'Earth on Fire');
   yield* interact(c);
-  yield* until(c, () => c.has('inLoft'), 0, 600, 'Fire and Earth in the loft');
-  yield* go(c, 9);
+  for (let t = 0; c.tx < 4.3; t++) { // back out through the slot into the blowing gale
+    if (t > 120) throw new Error('air could not leave the mist nook');
+    yield IN_RIGHT | (t < 20 ? IN_JUMP : 0);
+  }
+  yield* ride(c, 4, 9);
+  yield* descend(c, 25.2, 33);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -89,11 +112,12 @@ const fire = function* (c) {
   yield* go(c, 14, { tol: 4 });
   yield* ride(c, 11, 12.5);
   c.flag('fireUp');
-  yield* go(c, 4, { tol: 4 }); // through the little gust, down onto the lava under gale 2
+  yield* go(c, 5, { tol: 4 }); // through the little gust, down onto the lava under gale 2
   yield* until(c, () => c.has('earthOnFire') && on(c, 'gale2c'), 0, 3000, 'Earth on my head, and the clock');
   yield* ride(c, 4, 6.6);
   c.flag('inLoft');
-  yield* go(c, 7);
+  yield* go(c, 12);
+  yield* descend(c, 24.4, 31);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -112,7 +136,7 @@ const water = function* (c) {
   yield* until(c, () => c.has('foot2') && on(c, 'gale2') && c.has('airUp2'), 0, 900, 'Air in the loft');
   yield* intoGale2(c);
   c.flag('waterUp2');
-  yield* go(c, 10);
+  yield* descend(c, 26.2, 35);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
