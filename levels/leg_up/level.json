@@ -10,6 +10,12 @@
     ]
   ],
   "parTicks": 4200,
+  "hints": [
+    "Watch where a gate stops when it comes down on somebody: at the top of their head.",
+    "Air is shorter than Water, so a gate resting on Air is too low for her. Standing on the crate, or wearing it, Air is taller than Water.",
+    "Only Water can hold the buttons in her basins, so at those gates Air has to be the prop, on or under the crate. At the plate gate, whoever is taller holds the gate and the other holds the plate.",
+    "The crate cannot be pushed up a step, and a hat will not fit through the low passage: put it on at a grating, and drop through a grating to take it off."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -100,6 +106,12 @@
       "x": 36,
       "y": 13,
       "h": 3
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 12,
+      "text": "A gate stops on whoever is under it."
     },
     {
       "id": "gem_w",

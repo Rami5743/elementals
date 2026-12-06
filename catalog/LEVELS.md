@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 266 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 267 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (90)
+## 2 players — this repo (91)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -387,6 +387,10 @@ Totals: 79 campaign levels, 266 in this repo, of which 11 now ship in the campai
   - idea: two heavy things and two posts at every crossing. A bridge that stands only under something heavy, and a door at its far end that opens only under something heavy. Earth and the stone have to trade the jobs of floor and key between the first crossing and the last.
   - ideas: two-weights-trade-posts, wide-door, invert-door, twist-undo
   - features: ent:boulder ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door
+- **Leg Up** `leg_up` (2p: water+air) core=`the-shorter-partner-props-the-gate-from-a-stilt` challenge=mind par=4200
+  - idea: a closing gate rests on whoever is under it, at their height, and Air is two pixels too short to hold one for Water — unless Air stands on the crate or wears it, which makes Air the tall one, so the crate decides who can hold a gate for whom.
+  - ideas: hat-raises-the-doorstop, door-sinks-to-the-shortest, crate-worn-as-a-hat, twist-undo
+  - features: ent:box ent:button ent:door ent:plate opt:button:hold tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

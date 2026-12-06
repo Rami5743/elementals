@@ -6961,6 +6961,38 @@
   ]
  },
  {
+  "id": "leg_up",
+  "name": "Leg Up",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-shorter-partner-props-the-gate-from-a-stilt",
+  "ideas": [
+   "hat-raises-the-doorstop",
+   "door-sinks-to-the-shortest",
+   "crate-worn-as-a-hat",
+   "twist-undo"
+  ],
+  "order": 190,
+  "line": "a closing gate rests on whoever is under it, at their height, and Air is two pixels too short to hold one for Water — unless Air stands on the crate or wears it, which makes Air the tall one, so the crate decides who can hold a gate for whom.",
+  "tokens": [
+   "ent:box",
+   "ent:button",
+   "ent:door",
+   "ent:plate",
+   "opt:button:hold",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "letterbox",
   "name": "Letterbox",
   "source": "mine",
