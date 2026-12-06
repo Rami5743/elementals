@@ -9936,6 +9936,52 @@ Entities:
   X  exit_13      exit       at (36,8)  water
 ```
 
+## Light Porter (`light_porter`) — 3p, core `earth-loads-the-stone-on-both-shores-so-he-crosses-after-it`
+
+```
+Light Porter (light_porter) for earth+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ###########.*.#########..D.###.....#####
+10  ###########.....*.....#..D..*.......DXX#
+11  #X......................#D......p...DXX#
+12  #X@@O..@....##VVVVVV==#=##WWWWWW==######
+13  ##########==########=...########.=######
+14  ##########..########.T#W########..######
+15  ##########VV############################
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (2,12)  earth (3,12)  air (7,12)
+Entities:
+  O  stone        boulder    at (4,12)
+  p  key          plate      at (32,11)  -> gate  weight heavy
+  T  winch        turbine    at (21,14)  -> sluice  duration 600
+  D  sluice       door       at (25,9)  1x3  <- winch
+  D  gate         door       at (36,10)  1x2  <- key
+  "  sign         sign       at (2,11)  "A stone on a grating goes onto the head of whoever jumps up under it"
+  *  gem_air      gem        at (16,10)  air
+  *  gem_water    gem        at (28,10)  water
+  *  gem_earth    gem        at (12,9)  earth
+  X  exit_air     exit       at (1,11)  air
+  X  exit_water   exit       at (37,10)  water
+  X  exit_earth   exit       at (38,10)  earth
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
