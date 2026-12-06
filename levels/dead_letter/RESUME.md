@@ -1,9 +1,10 @@
 # RESUME — dead_letter (3p, Fire + Water + Earth, motor ON, order 290)
 
-Design: the gate stands on a grating over a one-tile crawl, so it posts whoever it shuts on down the
-manhole (no head can hold it) and, while open, lets the crawl jump back up through it. Earth holds it
-from above (heavy plate) while Fire melts the ice plug and Water goes down; Water then opens it for
-Earth from a timed button in her own water at the crawl's far end and races it back up.
+Design: three gates, each on a two-wide grating over a ladder shaft down to a one-tile crawl; a gate
+shutting on someone posts them down (no head can hold it), and while it is open the crawl can climb
+back up. Each gate's from-below button sits in one element's own liquid (water, mud, lava) at a crawl
+end; Earth's weight holds any gate from above. Earth must go DOWN the first manhole (not through) to
+reach the mud key of the middle gate; each opener races their gate back up the ladder.
 
-Passes: check passes, 14.1 s, all three needed. Fails: nothing, but far too short (need >= 30 s).
-Next: add a second phase that turns the idea (second manhole / roles change), gems, shortcuts.
+Passes: check passes, 28.1 s, slack ~1.6-1.9 s on each race. Solution has TEMP console.error lines.
+Fails: nothing yet. Next: gems (gem-spots), shortcuts, NOTES.md, meta.json, ideas key, novelty.

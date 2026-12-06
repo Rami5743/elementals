@@ -2,7 +2,7 @@
   "id": "dead_letter",
   "name": "Dead Letter",
   "order": 290,
-  "description": "Nobody can hold this gate: it posts whoever it shuts on down the manhole.",
+  "description": "Nobody can hold these gates: they post whoever they shut on down the manhole.",
   "supports": [
     [
       "fire",
@@ -12,100 +12,173 @@
   ],
   "parTicks": 3600,
   "hints": [
-    "Look under the gate: it stands on a grating over a crawlway.",
-    "A gate that shuts on you pushes you down through the grating. From the crawl, you can jump back up through it while the gate is open.",
-    "Earth holds the gate open from above while Fire melts the plug and Water goes down; then Water opens it from below for Earth and races back up."
+    "Look under the gates: each stands on a grating over a crawlway, and each crawlway ends in somebody's own liquid.",
+    "A gate that shuts on you pushes you down through the grating. From the crawl you can jump back up through it, but only while the gate is open.",
+    "Earth's weight holds a gate from above, but nothing can open one for Earth except a button below. The middle gate's button is in the mud: Earth has to go down the first manhole, not through the first gate."
   ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
-    "########################################",
-    "#...................#..................#",
-    "#...................#..................#",
-    "#...................#..................#",
+    "#........##.........##........##.......#",
+    "#........##.........##........##.......#",
+    "#........##.........##........##.......#",
     "#......................................#",
     "#......................................#",
     "#......................................#",
-    "####################=###################",
-    "##.............................#########",
-    "##WWW###################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
+    "#########==#########==########==########",
+    "#########..#########..########..########",
+    "#########==#########==########==########",
+    "#########..#########..########..########",
+    "#########==#########==########==########",
+    "#########..#########..########..########",
+    "#########==#########==########==########",
+    "#########..#########..########..########",
+    "#########==#########==########==########",
+    "##..........................#..........#",
+    "##WWW####################MMM########LLL#",
     "########################################",
     "########################################"
   ],
   "spawns": {
     "earth": [
-      5,
-      10
+      2,
+      8
     ],
     "fire": [
-      7,
-      10
+      6,
+      8
     ],
     "water": [
-      9,
-      10
+      7,
+      8
     ]
   },
   "entities": [
     {
-      "id": "hp",
+      "id": "hpA",
       "type": "plate",
       "weight": "heavy",
-      "x": 12,
-      "y": 10,
+      "x": 4,
+      "y": 8,
       "targets": [
-        "gate"
+        "gate1"
       ]
     },
     {
-      "id": "gate",
-      "type": "door",
-      "x": 20,
+      "id": "hpB",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 15,
       "y": 8,
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
+      "id": "hpC2",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 26,
+      "y": 8,
+      "targets": [
+        "gate2"
+      ]
+    },
+    {
+      "id": "hpC",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 24,
+      "y": 8,
+      "targets": [
+        "gate3"
+      ]
+    },
+    {
+      "id": "hpD",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 36,
+      "y": 8,
+      "targets": [
+        "gate3"
+      ]
+    },
+    {
+      "id": "gate1",
+      "type": "door",
+      "x": 9,
+      "y": 6,
+      "w": 2,
       "h": 3
     },
     {
-      "id": "plug",
-      "type": "ice",
+      "id": "gate2",
+      "type": "door",
       "x": 20,
-      "y": 12
+      "y": 6,
+      "w": 2,
+      "h": 3
     },
     {
-      "id": "key",
+      "id": "gate3",
+      "type": "door",
+      "x": 30,
+      "y": 6,
+      "w": 2,
+      "h": 3
+    },
+    {
+      "id": "key1",
       "type": "button",
       "mode": "timed",
-      "duration": 330,
+      "duration": 460,
       "x": 3,
-      "y": 12,
+      "y": 18,
       "targets": [
-        "gate"
+        "gate1"
+      ]
+    },
+    {
+      "id": "key2",
+      "type": "button",
+      "mode": "timed",
+      "duration": 320,
+      "x": 26,
+      "y": 18,
+      "targets": [
+        "gate2"
+      ]
+    },
+    {
+      "id": "key3",
+      "type": "button",
+      "mode": "timed",
+      "duration": 380,
+      "x": 37,
+      "y": 18,
+      "targets": [
+        "gate3"
       ]
     },
     {
       "type": "exit",
-      "element": "water",
-      "x": 32,
-      "y": 9
+      "element": "fire",
+      "x": 33,
+      "y": 7
     },
     {
       "type": "exit",
       "element": "earth",
       "x": 35,
-      "y": 9
+      "y": 7
     },
     {
       "type": "exit",
-      "element": "fire",
+      "element": "water",
       "x": 37,
-      "y": 9
+      "y": 7
     }
   ]
 }
