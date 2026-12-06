@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 2700,
+  "parTicks": 3000,
   "hints": [
     "Look at where each hatch can be reached from. Nobody but Fire can walk to the flames.",
     "Water puts out flames by touching them from any side, including from underneath.",
@@ -78,8 +78,18 @@
       "x": 4,
       "y": 8,
       "targets": [
-        "gate"
+        "gate",
+        "sluice"
       ]
+    },
+    {
+      "id": "sluice",
+      "type": "door",
+      "x": 25,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "invert": true
     },
     {
       "id": "flames",
@@ -119,7 +129,17 @@
       "x": 1,
       "y": 9,
       "w": 1,
-      "h": 1
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "home",
+      "type": "plate",
+      "x": 31,
+      "y": 11,
+      "targets": [
+        "hatch"
+      ]
     },
     {
       "type": "gem",

@@ -28,6 +28,8 @@ const fireAt = (c, x0, x1) => c.player('fire').x > x0 * TILE && c.player('fire')
 const fireInHall = (c) => fireAt(c, 0, 17) && c.player('fire').y < 9 * TILE && c.player('fire').grounded === 1;
 
 function* air(c) {
+  // Her seat opens Fire's tunnel but shuts Water's crawl: Water has to be through first.
+  yield* until(c, () => c.player('water').x > 25.7 * TILE, 0, 3000, 'Water past the sluice');
   yield* go(c, 4); // into her mist: the seat opens the lava tunnel
   yield* until(c, () => fireAt(c, 26.5, 29) && c.player('fire').y < 9 * TILE, 0, 3000, 'Fire through the tunnel');
   yield* go(c, 2); // the tunnel shuts behind him
@@ -119,15 +121,16 @@ export const solutions = {
       shortcuts: [
         { name: 'Water walks the lava tunnel to put the flames out from above', scripts: { air: airHoldsTheSeat, water: waterTakesTheTunnel }, maxTicks: 1500 },
         { name: 'Air takes her hatch before the torch is lit', scripts: { air: airGoesEarly }, maxTicks: 1500 },
-        { name: 'Air drops as soon as the torch is lit, leaving the tunnel shut for Fire', scripts: { fire, water, air: airDropsOnTheTorch }, maxTicks: 4000 },
+        { name: 'Air sits in her seat straight away and stays', scripts: { fire, water, air: airHoldsTheSeat }, maxTicks: 4000 },
+        { name: 'Air goes for her hatch as soon as the torch is lit, instead of opening the tunnel again', scripts: { fire, water, air: airDropsOnTheTorch }, maxTicks: 4000 },
       ],
     },
   ],
   roles: {
     'fire,water,air': {
-      fire: 'Melts the ice under Water from the hall, waits on his flames, and lights the torch that opens Air\'s hatch.',
+      fire: 'Lights the lamp that opens Water\'s trapdoor, waits on his flames to be let down, then rides the gale round past the torch and comes back through the tunnel.',
       water: 'Goes down first and puts out the flames under Fire by jumping into them from underneath.',
-      air: 'Opens the lava tunnel for Fire with the turbine, and is the last one let down.',
+      air: 'Sits in her mist seat to open the lava tunnel, twice, and only once Water is past the sluice; she goes down last, when Fire is home.',
     },
   },
 };

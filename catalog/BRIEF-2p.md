@@ -81,6 +81,7 @@ together. `twist-undo`×47, `twist-order`×19, `machine-strands-operator`×19, `
 - `every-rider-alights-in-its-own-liquid` — Air's glide is the only way over the chasm, and the only places a passenger can get off it are pockets of their own liquid on the pillars underneath (lava for Fire, water for Water, mud for Earth), because a liquid is a floor to its owner and death to everyone else. Air's own landing is a strip of its own liquid, void mist, whose one-tile tunnel wipes off any rider still aboard into the mist, so nobody can ride all the way: every passenger has to hop off in mid-flight, straight up, over the right pocket (airborne, a body keeps only its own speed, so it falls straight down while Air flies on). Each pocket is the top of that element's own road (a shaft into a tunnel floored with its liquid, a slot over a pool only Water freezes), so where you get off decides which way you go on.
 - `gate-held-from-both-banks` — Every gate needs two keys held at once, one on each of its banks (required 2), so nobody is ever first through, and the two who hold a gate open are the only two it can never let through: whoever crosses is always a third. Each key belongs to one body (a plate over Fire's lava, a plate over Water's pool, Earth's heavy plate, Air's turbine), so a holder leaves only by putting a stand-in on their key, and each key takes exactly one stand-in: the floating crate in the lava (which only Fire can wade onto the key), the stone on the heavy plate, and the turbine's own countdown, the one key that outlasts its holder. The stand-ins have to be fetched from where the holders cannot go (the crate comes down Air's chute), and the last crossing is the turbine's: Air spins it and goes home west through both gates while Water still holds hers, and only then can Water run east on the same spin.
 - `manhole-under-the-gate` — Every gate stands on a grating that is the mouth of a shaft down to a crawl, so a gate can never rest on a head: shutting on whoever stands under it, it pushes them down through the grating (measured: a three-tile door closing on Fire standing on a one-way tile posts him to the floor below). Nothing holds it but its keys, and its keys are split: heavy plates that only Earth's weight works from above, and one timed button at the far end of the crawl below, standing in one element's own liquid. So whoever opens a gate for Earth has to be down in the crawl, and gets back up only by racing the gate up the ladder of gratings in its shaft before it shuts (a miss posts them back down to try again, never strands them); and since the middle gate's button is in the mud, Earth's way past the first gate is down its manhole, not through its doorway.
+- `hatches-cross-the-liquids` — Every way down is a hatch its owner cannot open, and the top of each hatch can only be reached through its owner's own liquid: Water's hatch is a trapdoor in the open floor that only Fire's lamp opens, Fire's is a block of flames at the end of a one-tile lava tunnel nobody else can walk, so Water can never put it out from above. She has to be let down first and put it out by jumping into it from the pocket underneath, which is where Fire then lands. The obvious plan (Water burns Fire's way open, then he opens hers) is backwards: the one who goes down first is the only one who can open the second hatch. Air's hatch is lit open by Fire from a loop that brings him back up, and only Air, standing in her own mist, can open the lava tunnel for him, both times.
 
 ## Pairings not yet seen at this count
 
@@ -88,6 +89,7 @@ Candidates only, and a rolled sample — inventing something the vocabulary cann
 target. 
 - brake-makes-transit-contact-stable + lock-per-element
 - head-stack + lift-lands-on-its-caller
+- glide-dismount + hatches-cross-the-liquids
 - lift-lands-on-its-caller + twist-undo
 - air-is-half-on-the-rope-whole-on-the-plank + invert-door
 - holder-corks-the-other-road + twist-undo
@@ -97,7 +99,6 @@ target.
 - invert-door + rope-trapdoor-held-by-the-party
 - manhole-under-the-gate + shared-switch-two-gates
 - outweighed-holds-the-key + twist-undo
-- ice-holds-fire-once + invert-door
 
 ## This repo's 2-player levels
 

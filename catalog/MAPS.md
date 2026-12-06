@@ -10134,6 +10134,56 @@ Entities:
   X  exit_18      exit       at (37,5)  water
 ```
 
+## Crossed Hatches (`crossed_hatches`) — 3p, core `the-first-one-down-opens-the-second-hatch-from-underneath`
+
+```
+Crossed Hatches (crossed_hatches) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ###.................................####
+ 3  ###.....................t...........####
+ 4  ###.###############################^####
+ 5  ###.###############################^####
+ 6  #................##################^####
+ 7  #................##################^####
+ 8  #.@.p.@@......t..D...........######^####
+ 9  #D##V#######D####LLLLLLLLLL#*######^####
+10  #.##########*............D.X.##X###^####
+11  #.############WWWWWWWWWWWWWX...X...^####
+12  #.###########################LL#LLLL####
+13  #.######################################
+14  #.######################################
+15  #....*...###############################
+16  #........###############################
+17  #.......X###############################
+18  #.......X###############################
+19  #VV#####################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,8)  water (7,8)  air (2,8)
+Entities:
+  D  trap         door       at (12,9)  <- lamp
+  t  lamp         torch      at (14,8)  -> trap
+  p  seat         plate      at (4,8)  -> gate, sluice
+  D  sluice       door       at (25,10)  <- seat  invert
+  F  flames       firewall   at (28,9)
+  D  gate         door       at (17,8)  <- seat
+  ^  gale         fan        at (35,4)  1x8  strength 2
+  t  torch        torch      at (24,3)  -> hatch
+  D  hatch        door       at (1,9)  <- torch, home (needs 2)
+  p  home         plate      at (31,11)  -> hatch
+  *  gem_10       gem        at (28,9)  water
+  *  gem_11       gem        at (12,10)  fire
+  *  gem_12       gem        at (5,15)  air
+  X  exit_13      exit       at (27,10)  water
+  X  exit_14      exit       at (31,10)  fire
+  X  exit_15      exit       at (8,17)  air
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
