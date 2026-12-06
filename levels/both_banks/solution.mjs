@@ -49,8 +49,8 @@ const fire = function* (c) {
   yield* jump(c, 0);                                   // his gem hangs in the chute, over his own lava
   yield* hop(c, 6.6);
   yield* until(c, () => open(c, 'gateW'), 0, 600, 'the west gate');
-  yield* go(c, 8.2);
-  yield* hop(c, 10.6);                                // over the sludge sill
+  yield* hop(c, 8.4, 12);                              // up the step
+  yield* hop(c, 10.6, 12);                              // over the sludge sill
   yield* go(c, 12.6);
   yield* bound(c, 16.5);                               // over Water in her pool
   yield* climbLedge(c);
@@ -120,7 +120,8 @@ const air = function* (c) {
   yield* go(c, 17.5);
   yield* bound(c, 12.5);                               // over Water in her pool
   yield* go(c, 10.4);
-  yield* hop(c, 7.6);
+  yield* hop(c, 8.4, 12);
+  yield* go(c, 7);
   yield* go(c, 7);
 };
 
@@ -139,8 +140,8 @@ const fireSlipsOut = function* (c) {
   yield* go(c, 2.5);
   yield* until(c, () => c.has('propped'), 0, 900, 'the prop');
   yield* hop(c, 6.6);
-  yield* go(c, 8.2);
-  yield* hop(c, 10.6);
+  yield* hop(c, 8.4, 12);                              // up the step
+  yield* hop(c, 10.6, 12);
   yield* bound(c, 12.5);
 };
 const earthOnHisPlate = function* (c) {
@@ -160,8 +161,8 @@ const firePropsEastGate = function* (c) {
   yield* until(c, () => c.ent('crate').s.x < 3.1 * TILE, IN_LEFT, 600, 'the crate onto the lava key');
   yield* hop(c, 6.6);
   yield* until(c, () => open(c, 'gateW'), 0, 600, 'the west gate');
-  yield* go(c, 8.2);
-  yield* hop(c, 10.6);
+  yield* hop(c, 8.4, 12);                              // up the step
+  yield* hop(c, 10.6, 12);
   yield* go(c, 12.6);
   yield* bound(c, 16.5);
   yield* climbLedge(c);
