@@ -6390,7 +6390,7 @@
   "groups": [
    "fire+air"
   ],
-  "parTicks": 3000,
+  "parTicks": 3900,
   "dark": false,
   "challenge": "mind",
   "core": "air-puts-on-the-crate-to-outweigh-fire",
@@ -6407,7 +6407,6 @@
    "ent:fan",
    "ent:plate",
    "ent:pulley",
-   "ent:torch",
    "opt:fan:lifts-air",
    "opt:latch",
    "opt:seesaw-range",

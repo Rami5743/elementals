@@ -18,17 +18,14 @@ const fire = function* (c) {
   yield* go(c, 36);                                   // onto his platform: the plate under him opens Air's gate
   yield* until(c, () => c.bottom <= 9 * TILE + 1, 0, 3000, 'the rope to lift Fire');
   yield* until(c, () => c.bottom >= 12 * TILE - 1, IN_LEFT, 200, 'stepping off into the room'); // no way back on
-  yield* go(c, 30);                                   // the torch: Air's door opens
-  yield* go(c, 33);                                   // under the second crate on its grating
+  yield* go(c, 27);                                   // across his way down (bareheaded he only ties it) to the second crate
   yield* jump(c, 0);                                  // up through it: he lands on the grating wearing it
   yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing on the grating');
   yield* jump(c, 0);                                  // his gem, straight over the grating
   yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing on the grating');
-  yield* leap(c, 30.5);                               // out of the notch, hat and all
-  yield* go(c, 30);
-  yield* jump(c, 0);                                  // the hat reaches the high plate his own jump cannot: Air's pocket and his gate open
-  yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing');
-  yield* go(c, 27);
+  yield* leap(c, 30.6);                               // out of the notch onto his way down: 2 against the crate's 1
+  yield* until(c, () => c.bottom >= 18 * TILE - 1, 0, 600, 'the ride down to the hall'); // the plate there frees Air
+  yield* go(c, 28);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -39,7 +36,7 @@ function* flyUp(c) {
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
 }
 
-const air = function* (c) {
+function* airToHerDoor(c) {
   yield* flyUp(c);
   yield* go(c, 6);                                    // under the crate on its grating
   yield* jump(c, 0);                                  // up through the grating: she lands on it wearing the crate
@@ -51,18 +48,34 @@ const air = function* (c) {
   yield* wait(c, 40);                                 // let it clear the doorway
   yield* hopToRope(c);                                // over the sludge onto her platform
   yield* until(c, () => c.bottom >= 18 * TILE - 1, 0, 600, 'the ride down');
-  yield* until(c, () => open(c, 'pocket'), 0, 2000, 'the torch (her pocket door)');
+  yield* until(c, () => open(c, 'pocket'), 0, 2000, 'her pocket door (Fire landed)');
   yield* go(c, 23);                                   // into the crawl: its roof scrapes the hat off
   yield* go(c, 9.5);                                  // back out, pushing the crate ahead of her
-  yield* until(c, () => c.bottom <= 8 * TILE + 12, 0, 300, 'the draught (her gem)');
+  yield* until(c, () => c.bottom <= 9 * TILE - 4, 0, 300, 'the draught');
   yield* until(c, () => c.tx >= 11.4, IN_RIGHT, 200, 'the gallery');
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
-  yield* go(c, 13);
+  yield* until(c, () => open(c, 'door'), 0, 2000, 'her door (Fire landed)');
+}
+
+const air = function* (c) {
+  yield* airToHerDoor(c);
+  yield* go(c, 16);                                   // under the third crate: the last rope wants her heavy again
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing on the grating');
+  yield* jump(c, 0);                                  // her gem, straight over the grating
+  yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing on the grating');
+  for (let t = 0; t < 60; t++) {                      // a low hop out of the notch, hatted
+    if (t > 4 && c.me.grounded === 1) break;
+    yield (c.tx < 18 ? IN_RIGHT : 0) | (t < 10 ? IN_JUMP : 0);
+  }
+  yield* go(c, 19.6);                                 // onto the last rope: 1 1/2 against the crate's 1
+  yield* until(c, () => c.bottom >= 12 * TILE - 1, 0, 600, 'the ride down to her exit');
+  yield* go(c, 22);
 };
 
 // ---- shortcuts that must fail ---------------------------------------------------------------
 
-/** Fire boards and waits to be lifted, then heads for the torch. */
+/** Fire boards and waits to be lifted. */
 const fireWaitsToRise = function* (c) {
   yield* go(c, 36);
   yield* until(c, () => c.bottom <= 9 * TILE + 1, 0, 1200, 'the rope to lift Fire');
@@ -133,17 +146,22 @@ const fireClimbsTheDraught = function* (c) {
 };
 const airWaits = function* (c) { yield* wait(c, 900); };
 
-/** Fire skips his crate and jumps for the high plate bareheaded, then heads home. */
-const fireJumpsBareheaded = function* (c) {
+/** Fire skips his crate and steps onto his way down bareheaded: he only ties the crate on the far side. */
+const fireRidesBareheaded = function* (c) {
   yield* go(c, 36);
   yield* until(c, () => c.bottom <= 9 * TILE + 1, 0, 3000, 'the rope to lift Fire');
   yield* until(c, () => c.bottom >= 12 * TILE - 1, IN_LEFT, 200, 'stepping off into the room');
-  yield* go(c, 30);
-  for (let i = 0; i < 8; i++) {
-    yield* jump(c, 0);
-    yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing');
-  }
-  yield* go(c, 27);
+  yield* go(c, 30.6);
+  yield* until(c, () => c.bottom >= 18 * TILE - 1, 0, 900, 'the ride down without a hat');
+  yield* go(c, 28);
+};
+
+/** Air, bareheaded after the draught, steps straight onto the last rope: half a body against a crate. */
+const airSkipsTheLastHat = function* (c) {
+  yield* airToHerDoor(c);
+  yield* go(c, 19.6);
+  yield* until(c, () => c.bottom >= 12 * TILE - 1, 0, 900, 'the last ride without a hat');
+  yield* go(c, 22);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -155,7 +173,8 @@ export const solutions = {
       shortcuts: [
         { name: 'Air rides down without the crate', scripts: { fire: fireWaitsToRise, air: airRidesBareheaded }, maxTicks: 2400 },
         { name: 'Air holds the gate with her head after Fire steps off', scripts: { fire: fireOpensThenLeaves, air: airHoldsTheGate }, maxTicks: 3000 },
-        { name: 'Fire jumps for the high plate without his crate', scripts: { fire: fireJumpsBareheaded, air }, maxTicks: 3000 },
+        { name: 'Fire rides his way down without his crate', scripts: { fire: fireRidesBareheaded, air }, maxTicks: 3000 },
+        { name: 'Air rides the last rope without a crate', scripts: { fire, air: airSkipsTheLastHat }, maxTicks: 4000 },
         { name: 'Fire climbs the draught', scripts: { fire: fireClimbsTheDraught, air: airWaits }, maxTicks: 1500 },
         { name: 'Air flies home still wearing the crate', scripts: { fire, air: airFliesInTheHat }, maxTicks: 3000 },
       ],
@@ -163,8 +182,8 @@ export const solutions = {
   ],
   roles: {
     'fire,air': {
-      fire: 'Rides the rope up to the torch, which opens Air\'s way home.',
-      air: 'Wears the crate to outweigh Fire on the rope, then has it scraped off so the draught will lift her.',
+      fire: 'Rides the rope up, then wears his own crate to ride down home; the plate where he lands frees Air.',
+      air: 'Wears a crate to outweigh Fire on the rope, has it scraped off so the draught will lift her, then wears another to ride her last rope home.',
     },
   },
 };
