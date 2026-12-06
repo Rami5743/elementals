@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 266 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 267 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (90)
@@ -1013,7 +1013,7 @@ Totals: 79 campaign levels, 266 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (86)
+## 4 players — this repo (87)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1352,6 +1352,10 @@ Totals: 79 campaign levels, 266 in this repo, of which 11 now ship in the campai
   - idea: a glide nobody can ride to the end. Air is the only flier and lands only on its own void mist, and the only places anybody else can get off are pockets of their own liquid on the pillars under the flight path. So every passenger hops off in mid-air, straight up, over their own pocket, and falls straight down into it while Air flies on; and each pocket is the top of that element's own road to the far bank.
   - ideas: every-rider-alights-in-its-own-liquid, glide-dismount, twist-order
   - features: ent:fan ent:freezepad ent:ice ent:pool ent:torch opt:fan:lifts-all opt:pool-timed tile:lava tile:mist tile:mud tile:one-way tile:water
+- **Both Banks** `both_banks` (4p: fire+water+earth+air) core=`each-gate-wants-a-key-held-on-both-of-its-banks` challenge=mind par=4200
+  - idea: a gate that needs a key held on **each** of its banks at once (`required: 2`, one key west of it, one east). Nobody can ever be first through one, and the two who hold a gate open are the two it can never let through. Every key belongs to one body: the west gate's are a plate over Fire's lava and a plate over Water's pool, the east gate's are Earth's heavy plate and Air's turbine. A holder only gets away by leaving a stand-in on their key, and each key has exactly one: the crate (floating in the lava), the stone (on the heavy plate), and the turbine's own countdown.
+  - ideas: gate-held-from-both-banks, float-moves-only-for-its-wader, turbine-self-timer, twist-order
+  - features: ent:boulder ent:box ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:required:2 opt:rolling-boulder opt:turbine-timed tile:lava tile:slope tile:sludge tile:water
 
 ## 4 players — campaign (23)
 
