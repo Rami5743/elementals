@@ -148,7 +148,7 @@
       "id": "bell",
       "type": "button",
       "mode": "timed",
-      "duration": 420,
+      "duration": 470,
       "x": 32,
       "y": 17,
       "targets": [
@@ -185,6 +185,17 @@
       "element": "earth",
       "x": 36,
       "y": 18
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 4,
+      "text": "Touch an ice pillar anywhere and all of it melts."
     }
+  ],
+  "hints": [
+    "Fire can touch the bottom of each ice pillar from the passage beside it. What is standing on top?",
+    "An ice pillar melts all at once, wherever Fire touches it, and whatever stands on top comes down with it: plate, Earth and all.",
+    "Earth stands on each plate and stays there; Fire rides the trapdoor down and melts that pillar from below. Last, Earth holds the scale until Fire is out of the bell room, then runs for the crawl."
   ]
 }
