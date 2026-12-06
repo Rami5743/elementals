@@ -6,5 +6,5 @@ back up. Each gate's from-below button sits in one element's own liquid (water, 
 end; Earth's weight holds any gate from above. Earth must go DOWN the first manhole (not through) to
 reach the mud key of the middle gate; each opener races their gate back up the ladder.
 
-Passes: check passes, 30.8 s, 3/3 gems, 3 shortcuts fail for the right reasons; crawls joined via mud + chute from room C (no strandings).
-Fails: nothing. Next: meta.json, ideas key, NOTES.md, novelty, par, build + catalog.
+Passes: check clean 33.0 s, 3/3 gems, shortcuts fail, novelty PASS (invented), audit ok, NOTES.md written.
+Fails: nothing. Next: review checklist, build.mjs + catalog.mjs, delete RESUME, final push.

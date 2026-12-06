@@ -24,10 +24,10 @@ function* hop(c) {
 /** From the crawl, climb the ladder of gratings, jump up into the open doorway, then step out. */
 function* climbOut(c, gate, g, out) {
   yield* go(c, g + 0.5, { tol: 4, noHop: true });
-  while (c.bottom > 11 * TILE) yield* hop(c);
+  while (c.bottom > 9 * TILE) yield* hop(c);
   yield* until(c, () => open(c, gate) >= 90, 0, 900, `${gate} to be open above the manhole`);
   yield* hop(c);
-  if (c.bottom > 9 * TILE) throw new Error(`${c.me.element} did not make the doorway of ${gate}`);
+  if (c.bottom > 7 * TILE) throw new Error(`${c.me.element} did not make the doorway of ${gate}`);
   yield* go(c, out, { noHop: true });
 }
 
@@ -114,7 +114,7 @@ const earth = function* (c) {
 // ---- shortcuts that must fail ---------------------------------------------------------------
 const onGrating = (c, el, g) => {
   const p = c.player(el);
-  return p.grounded === 1 && p.y + 30 === 9 * TILE && Math.abs(p.x + 11 - (g + 1) * TILE) < 12;
+  return p.grounded === 1 && p.y + 30 === 7 * TILE && Math.abs(p.x + 11 - (g + 1) * TILE) < 12;
 };
 
 /** Earth holds gate 1 from the plate while Fire stands in the doorway to keep it up for him. */
