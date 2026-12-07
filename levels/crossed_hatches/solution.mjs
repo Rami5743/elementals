@@ -36,8 +36,8 @@ function* air(c) {
   // Her own hatch, down into the mist tunnel under the hall, opens while Fire stands at home.
   yield* go(c, 1);
   yield* until(c, () => feet(c) > 10.5 && c.me.grounded === 1, 0, 3000, 'her hatch, and down it');
-  yield* go(c, 5); // the perch: it opens the drain under Water's crawl
-  yield* until(c, () => feet(c) > 10.5 && c.player('water').y > 11.5 * TILE, 0, 3000, 'Water down the drain');
+  yield* go(c, 5); // the perch: it opens the drain in the pocket floor, and the weir in the tunnel below
+  yield* until(c, () => c.player('water').y > 12 * TILE && c.player('water').x < 13.4 * TILE, 0, 3000, 'Water down the drain and past the weir');
   yield* go(c, 9); // onto her flames
   yield* until(c, () => gone(c, 'airflames'), 0, 3000, 'Water to put out her flames from below');
   yield* until(c, () => c.me.grounded === 1 && feet(c) > 13.9, 0, 300, 'Air down onto the grating');
@@ -61,16 +61,18 @@ function* water(c) {
   yield* until(c, () => fireThroughTunnel(c), 0, 3000, 'Fire on his hatch');
   yield* until(c, () => gone(c, 'flames'), IN_JUMP, 60, 'the flames to go out'); // jump into them from below
   yield* landBelow(c, 10.5);
-  yield* go(c, 27);
-  // Back along her crawl, through the sluice (open while Air's hall seat is empty), to the drain.
-  yield* until(c, () => isOpen(c, 'sluice'), 0, 3000, 'the sluice');
-  yield* bound(c, 25); // up out of the pocket into her crawl
-  yield* go(c, 13); // onto the drain
-  yield* until(c, () => feet(c) > 12, 0, 3000, 'Air on her perch, opening the drain under her');
-  yield* landBelow(c, 12.5);
+  yield* go(c, 27); // onto the drain in the pocket floor
+  yield* until(c, () => feet(c) > 12.5, 0, 3000, 'Air on her perch, opening the drain under her');
+  yield* landBelow(c, 13.5);
   yield* go(c, 9); // the cell under Air's flames
   yield* until(c, () => gone(c, 'airflames'), IN_JUMP, 60, "Air's flames to go out"); // from below again
   yield* landBelow(c, 13.5);
+  yield* go(c, 11); // out of the cell, from under Air
+  // Back east through the weir (open again once Air is on her deck) to the valve in her own water:
+  // the gale wants the valve and the deck at once.
+  yield* until(c, () => isOpen(c, 'weir'), 0, 3000, 'Air on her deck, opening the weir');
+  yield* go(c, 28);
+  yield* until(c, () => c.player('fire').y < 4 * TILE, 0, 3000, 'Fire up the gale');
   yield* go(c, 12);
 }
 
@@ -93,9 +95,8 @@ function* fire(c) {
   // Along the lava to the gale, up it, and back along the corridor past the torch.
   yield* until(c, () => c.me.y < 3.6 * TILE, IN_RIGHT, 600, 'Fire up the gale');
   yield* until(c, () => c.me.grounded === 1 && c.tx < 34.5, IN_LEFT, 200, 'Fire into the corridor');
-  yield* go(c, 3);
+  yield* go(c, 6); // and down the hole into the hall
   yield* landBelow(c, 8.5);
-  yield* bound(c, 6); // over Air's empty seat: its mist would kill him
   yield* go(c, 11);
   yield* bound(c, 13); // over Water's open hatch
   yield* go(c, 28);

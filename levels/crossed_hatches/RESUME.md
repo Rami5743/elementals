@@ -7,10 +7,11 @@ owner's own liquid: Water's trapdoor (Fire's lamp), Fire's flames at the end of 
 opens the drain that drops Water to the cell; Air's deck in her room blows the gale and opens the
 gate for Fire's loop (torch → Air's exit door) and his second trip home.
 
-**Passes (this commit):** `check` no problems, 3/3 gems, **28.9 s**; the four old shortcuts still
+**Passes (this commit):** `check` no problems, 3/3 gems, **31.3 s** (drain moved to the pocket floor; lower water tunnel; weir ← perch/deck; gale ← deck + valve, both keys).
+
 fail (two of them for new reasons, to rename).
 
-**Fails:** 28.9 s < 30 s.
+**Fails:** nothing in check; shortcuts list, NOTES, hints, meta, ideas note still describe the old design.
 
 **Next:** lengthen with real dependency — candidate: replace the crawl drain by a door in the
 pocket floor (← perch) leading to a long water tunnel left to the cell, so Water's walk is serial
