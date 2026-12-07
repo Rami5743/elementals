@@ -103,7 +103,6 @@ const fire = [
       yield* dropDown(c);
       yield* dropDown(c);
       yield* dropDown(c);
-      yield* dropDown(c);
       if (!haveGem(c)) {
         yield* go(c, 25); // his gem, high in the corner of the east chamber
         yield* jump(c, 0);
@@ -116,9 +115,8 @@ const fire = [
     done: (c) => c.bottom <= 4 * TILE && c.tx >= 24,
     *run(c) {
       yield* go(c, 22.5);
-      yield* upThrough(c, 10);
-      yield* upThrough(c, 8);
-      yield* upThrough(c, 6);
+      yield* upThrough(c, 7);
+      yield* upThrough(c, 5);
       yield* upThrough(c, 4);
       yield* leap(c, 25);
     },
@@ -126,13 +124,77 @@ const fire = [
   goHome(31),
 ];
 
+// ---- Shortcuts that must fail ----
+
+/** Air boards hugging the west edge of the lift, so that her head is as close to the pocket as it gets. */
+function* airRidesHuggingThePocket(c) {
+  yield* until(c, () => liftY(c) < 16 * TILE, 0, 2000, 'the lift to leave');
+  yield* until(c, () => liftY(c) >= 18 * TILE, 0, 2000, 'the lift to come down');
+  yield* until(c, () => c.me.x <= 646, IN_LEFT, 200, 'stepping to the west edge of the lift'); // under the pocket's lip
+  for (let i = 0; i < 20; i++) yield 0;
+  yield* until(c, () => c.me.x >= 640, IN_RIGHT, 20, 'stepping fully aboard');
+  yield* until(c, () => gone(c, 'high') && c.bottom <= 4 * TILE + 1, 0, 6000, 'riding up');
+  yield* go(c, 33);
+  yield* until(c, () => false, 0, 6000, 'home');
+}
+
+/** Fire melts the low block and keeps walking (and hopping) east, onto Air's head as she rises. */
+function* fireStepsOntoHerHead(c) {
+  yield* until(c, () => c.ent('cellgate').s.open >= 90, 0, 3000, 'the cell gate to open');
+  yield* go(c, 15.5);
+  yield* upThrough(c, 16);
+  yield* upThrough(c, 14);
+  yield* upThrough(c, 13);
+  yield* go(c, 18);
+  for (let t = 0; t < 2000; t++) {
+    if (c.bottom <= 4 * TILE + 1) break;
+    yield IN_RIGHT | (t % 16 < 8 ? IN_JUMP : 0);
+  }
+  yield* go(c, 31);
+  yield* until(c, () => false, 0, 6000, 'home');
+}
+function* airRidesNormally(c) {
+  yield* until(c, () => liftY(c) < 16 * TILE, 0, 2000, 'the lift to leave');
+  yield* until(c, () => liftY(c) >= 18 * TILE, 0, 2000, 'the lift to come down');
+  yield* go(c, 20);
+  yield* until(c, () => gone(c, 'high') && c.bottom <= 4 * TILE + 1, 0, 6000, 'riding up');
+  yield* go(c, 33);
+  yield* until(c, () => false, 0, 6000, 'home');
+}
+
+/** Air goes round through the crawl into Fire's side and climbs his wells to the loft, instead of riding. */
+function* airClimbsFiresRoad(c) {
+  yield* until(c, () => liftY(c) < 16 * TILE, 0, 2000, 'the lift to leave');
+  yield* until(c, () => liftY(c) >= 18 * TILE, 0, 2000, 'the lift to come down');
+  yield* go(c, 16); // across the lift while it waits, and through the crawl
+  yield* upThrough(c, 16);
+  yield* upThrough(c, 14);
+  yield* upThrough(c, 13);
+  yield* go(c, 14);
+  yield* go(c, 10); // gate 2 is shut: nothing waits under the high block
+  yield* upThrough(c, 11);
+  yield* upThrough(c, 9);
+  yield* upThrough(c, 7);
+  yield* upThrough(c, 5);
+  yield* upThrough(c, 4);
+  yield* go(c, 33);
+  yield* until(c, () => false, 0, 6000, 'home');
+}
+function* fireWaitsInHisCell(c) {
+  yield* until(c, () => false, 0, 6000, 'waiting');
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'air'],
       companions: { fire, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire walks off the pocket onto Air\'s head as the low block goes (Air in the middle of the lift)', scripts: { fire: fireStepsOntoHerHead, air: airRidesNormally } },
+        { name: 'Fire walks off the pocket onto Air\'s head as the low block goes (Air at the pocket edge of the lift)', scripts: { fire: fireStepsOntoHerHead, air: airRidesHuggingThePocket } },
+        { name: 'Air walks round into Fire\'s side and climbs his road to the loft', scripts: { fire: fireWaitsInHisCell, air: airClimbsFiresRoad } },
+      ],
     },
   ],
   roles: {

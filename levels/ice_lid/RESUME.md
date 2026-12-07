@@ -10,5 +10,9 @@ gate2; the cell gate shuts behind Fire). Fire goes west, up the well to the loft
 east well to the pocket beside the high block, melts it, and Air rides on to the loft.
 Generator: scratchpad ice_lid/gen.mjs.
 
-Next: shortcuts (Fire riding / dropping into shaft, gate holds), NOTES.md, meta.json, idea key,
-novelty, audit, build + catalog.
+Milestone 4: check clean (34.1 s, par 70 s), three shortcut scripts fail for the right reasons,
+NOTES.md + meta.json written, idea key `ice-over-the-rider-is-a-ratchet-fire-releases` added,
+novelty PASS (invented). Blocks moved apart (low row 12, high row 8) so Air can never step off;
+grating at (20,13) so Fire never falls; crawl from Fire's corridor to the shaft foot (no strands).
+
+Next: audit result, review checklist, build + catalog, delete this file.
