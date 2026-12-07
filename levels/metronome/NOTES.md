@@ -7,18 +7,19 @@ stone's three resting places (the bottom of the trough, the shelf at the top of 
 the rim at the top of the left one), so the gate is open exactly while the stone is anywhere else:
 while it swings, and while Earth is pushing it up a flank. The swing is a fuse.
 
-Group: Water + Earth + Air. Motor: on (one race, retryable without loss).
+Group: Water + Earth + Air. Motor: on (one race, retryable without loss). The one element
+barrier is the wheel (a turbine), which only Air can turn.
 
 ## The intended solution
 
 1. Air rides the draught in the start room (it lifts only her) into the loft, a one-tile crawl
-   floored with mist, and drops onto the raised block in the far room. She takes her gem with a
-   jump over the far room's floor (only she jumps that high) and waits at the block's foot as the
-   step.
+   floored with mist, and stops at the wheel (a turbine) at its near end. The wheel is the
+   trapdoor's second key: she has to be holding it when the trapdoor is wanted, so she cannot go on
+   to the far room yet.
 2. Water drops down the hole into the water-floored passage and walks to the hatch under the
    trough. The hatch is open only while the stone sits on the right-hand shelf.
 3. Earth goes through the mud tunnel to the stone, which starts on the left rim. He climbs onto
-   it for his gem (only the stone is high enough), gets down behind it and tips it into the
+   it for his gem (easy from the stone, a full jump from the floor), gets down behind it and tips it into the
    trough. It swings (the gate opens and shuts with it: this is the level showing its rule), then
    settles at the bottom.
 4. **Right:** Earth pushes the stone up the right flank onto the shelf. The hatch opens; Water goes
@@ -26,9 +27,11 @@ Group: Water + Earth + Air. Motor: on (one race, retryable without loss).
    the stone sits on the left rim.
 5. Earth hops over the stone, pushes it off the shelf and steps off the shelf plate. It swings and
    settles (the hatch shuts behind Water; nobody is at the gate to use this swing).
-6. **Left:** Earth pushes the stone from the bottom up the left flank onto the rim. The trapdoor
-   opens; Water climbs to the top of the shaft, which is the near end of the one-tile corridor,
-   right at the gate.
+6. **Left:** Earth pushes the stone from the bottom up the left flank onto the rim. With Air on the
+   wheel, the trapdoor opens (it wants both: stone on the rim *and* the wheel turning); Water climbs
+   to the top of the shaft, the near end of the one-tile corridor, right at the gate. Now Air is
+   free: she runs the length of the loft, drops onto the raised block in the far room, takes her gem
+   with a jump over the far room's floor (only she jumps that high) and waits at the block's foot.
 7. Earth hops over the stone on the rim, pushes it off and steps back into the tunnel (off the
    rim plate). It swings; the gate opens; Water runs the swing: gate, then her own ford, then the
    far room. The stone settles and the gate shuts.
@@ -50,9 +53,11 @@ Group: Water + Earth + Air. Motor: on (one race, retryable without loss).
 - **Water** is the only one who can walk the water-floored passage to the hatch and the ford
   before it is frozen, and the only one who can stand on the freeze pad. Without the ford frozen
   Earth drowns at the end of his race.
-- **Air** is the only one the draught lifts, so the only one who reaches the far room without the
-  gate, and the only one who can jump onto the block: she is the step for Water (to the freeze
-  pad) and for Earth (home), and she has to be in the far room before anyone else can be.
+- **Air** is the only one who can work the wheel (a turbine, in a loft only the draught reaches):
+  the trapdoor in Water's shaft needs it turning while the stone is on the rim, so Air's timing is
+  tied to Earth's second wind. Afterwards she is the only one who reaches the far room without the
+  gate and the only one who can jump onto the block, so she is the step for Water (to the freeze
+  pad) and for Earth (home). The loft is long, so the freeze, and so Earth's race, waits on her.
 
 ## The insight
 
@@ -60,7 +65,7 @@ The gate is not opened by the stone but by the stone *moving*, and Earth, who se
 standing at the top of the trough, the furthest point from the gate. So every swing is a fuse that
 he lights for whoever is already waiting at the gate. Water's way to the gate has two doors keyed to
 the stone's two high resting places, so the first winds are spent getting her there, in the right
-order (shelf, then rim), and only the last swing is his, after the ford she freezes is ice.
+order (shelf, then rim, with Air on the wheel for the second), and only the last swing is his, after the ford she freezes is ice.
 
 ## Likely failures and how players recover
 
@@ -81,7 +86,10 @@ order (shelf, then rim), and only the last swing is his, after the ford she free
 
 - **Earth races before the ford is frozen** (scripted: he dies in the ford, one tile high under a
   roof, so nobody hops it).
-- **Water reaches the freeze pad alone** (scripted: she cannot climb the three-tile block).
+- **Water reaches the freeze pad alone** (scripted with Air waiting up on the block instead of at
+  its foot: Water cannot climb the three tiles).
+- **Air skips the wheel** and goes straight to the far room (scripted: the trapdoor never opens
+  and Water never gets to the gate).
 - **Air comes by the water passage instead of the draught** (scripted): the passage leads her to
   the hatch and the trapdoor, and without her in the far room nobody is Water's step to the pad,
   so the ford never freezes.

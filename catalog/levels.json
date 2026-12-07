@@ -7804,7 +7804,7 @@
   "groups": [
    "water+earth+air"
   ],
-  "parTicks": 3300,
+  "parTicks": 3900,
   "dark": false,
   "challenge": "motor",
   "core": "the-gate-is-open-while-the-stone-swings",
@@ -7823,10 +7823,13 @@
    "ent:freezepad",
    "ent:plate",
    "ent:pool",
+   "ent:turbine",
    "opt:heavy-plate",
    "opt:invert:door",
    "opt:pool-timed",
+   "opt:required:2",
    "opt:rolling-boulder",
+   "opt:turbine-timed",
    "tile:mist",
    "tile:mud",
    "tile:one-way",

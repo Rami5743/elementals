@@ -98,7 +98,11 @@ const air = function* (c) {
   // up the draught (it lifts only Air), along the loft and down into the far room
   yield* until(c, () => c.tx < 1.5, IN_LEFT, 120, 'the draught');
   yield* until(c, () => c.bottom <= 3 * TILE, 0, 300, 'the loft');
-  yield* go(c, 36);                      // drop onto the block in the far room
+  // the wheel at the far end of the loft is the trapdoor's second key: hold it while the stone is on the rim
+  yield* go(c, 3);
+  yield* until(c, () => c.ent('rim').s.on === 1 && c.player('water').x > 20.5 * TILE, 0, 4000, 'the stone on the rim and Water under the trapdoor');
+  yield* until(c, () => c.player('water').y < 10 * TILE, 0, 600, 'Water up the shaft');
+  yield* go(c, 36);                      // along the loft and drop onto the block in the far room
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 7 * TILE - 1, 0, 300, 'the block');
   yield* go(c, 30);
   yield* jump(c, 0);                     // her gem, high over the far room's floor
@@ -131,13 +135,10 @@ const waterAlone = function* (c) {
   yield* go(c, 37);
   c.flag('frozen');
 };
-// Air stays in the start room: Water has no step to the pad.
-/** @type {import('../../kit.mjs').Script} */
-const airStays = function* (c) { yield* until(c, () => false, 0, 6000, 'nothing'); };
 // Air tries the water passage and the ford instead of the draught.
 /** @type {import('../../kit.mjs').Script} */
 const airByTheFord = function* (c) {
-  yield* until(c, () => c.has('through'), 0, 3000, 'Water through the gate');
+  yield* until(c, () => c.player('water').x > 8 * TILE, 0, 600, 'Water along the passage');
   yield* toHatch(c);
   yield* until(c, () => hatchOpen(c), 0, 3000, 'the hatch');
   yield* upTheShaft(c);
@@ -165,6 +166,28 @@ const waterRidesAir = function* (c) {
   yield* until(c, () => false, 0, 6000, 'nothing');
 };
 
+// Air holds the wheel but then waits up on the block instead of at its foot: no step for Water.
+/** @type {import('../../kit.mjs').Script} */
+const airNoStep = function* (c) {
+  yield* until(c, () => c.tx < 1.5, IN_LEFT, 120, 'the draught');
+  yield* until(c, () => c.bottom <= 3 * TILE, 0, 300, 'the loft');
+  yield* go(c, 3);
+  yield* until(c, () => c.ent('rim').s.on === 1 && c.player('water').x > 20.5 * TILE, 0, 4000, 'the stone on the rim');
+  yield* until(c, () => c.player('water').y < 10 * TILE, 0, 600, 'Water up the shaft');
+  yield* go(c, 36);
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'the block');
+  yield* go(c, 34);
+};
+// Air skips the wheel and goes straight to the far room.
+/** @type {import('../../kit.mjs').Script} */
+const airSkipsWheel = function* (c) {
+  yield* until(c, () => c.tx < 1.5, IN_LEFT, 120, 'the draught');
+  yield* until(c, () => c.bottom <= 3 * TILE, 0, 300, 'the loft');
+  yield* go(c, 36);
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'the block');
+  yield* go(c, 32);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -172,8 +195,9 @@ export const solutions = {
       elements: ['water', 'earth', 'air'],
       scripts: { water, earth, air },
       shortcuts: [
-        { name: 'Earth races the swing before the ford is frozen', scripts: { water, earth: earthRacesUnfrozen, air: airStays } },
-        { name: 'Water climbs to the freeze pad without Air', scripts: { water: waterAlone, earth, air: airStays } },
+        { name: 'Earth races the swing before the ford is frozen', scripts: { water, earth: earthRacesUnfrozen, air } },
+        { name: 'Water climbs to the freeze pad without Air', scripts: { water: waterAlone, earth, air: airNoStep } },
+        { name: 'Air skips the wheel in the loft', scripts: { water, earth, air: airSkipsWheel } },
         { name: 'Water rides Air up the draught', scripts: { water: waterRidesAir, earth, air: airLiftsWater }, maxTicks: 2400 },
         { name: 'Air comes by the water passage instead of the draught', scripts: { water, earth, air: airByTheFord } },
       ],
@@ -183,7 +207,7 @@ export const solutions = {
     'water,earth,air': {
       earth: 'Winds the stone three times: onto the shelf (Water\'s hatch), onto the rim (her trapdoor, then her swing), and onto the shelf again to race the swing himself once the ford is frozen.',
       water: 'Walks the water passage through the hatch and the trapdoor, runs a swing through the gate and her own ford, and freezes the ford for Earth from the block, which she reaches only from Air\'s head.',
-      air: 'Rides the draught round to the far room, where she is the step onto the block for Water (to the freeze pad) and for Earth (home).',
+      air: 'Rides the draught into the loft and holds the wheel at its far end, the trapdoor\'s second key, while Earth has the stone on the rim and Water climbs; then crosses to the far room to be the step onto the block for Water (the freeze pad) and Earth (home).',
     },
   },
 };

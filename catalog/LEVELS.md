@@ -920,10 +920,10 @@ Totals: 79 campaign levels, 279 in this repo, of which 11 now ship in the campai
   - idea: a door in the shaft that sieves the lift. A shut door across a lift shaft lets the empty platform straight through but stops whatever rides on it: going up, the load stops with its head under the door and the lift waits beneath it; coming down, the load is set down on top of the door and the platform goes on without it. So the door, not the lift's path, decides where a load gets off, and the stone can only be set down on the door by a lift that comes from *above* it.
   - ideas: door-in-the-shaft-sieves-the-lift, twist-backwards, hold-switch
   - features: ent:boulder ent:door ent:elevator ent:fan ent:lever ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate tile:lava tile:one-way tile:sludge
-- **Metronome** `metronome` (3p: water+earth+air) core=`the-gate-is-open-while-the-stone-swings` challenge=motor par=3300
+- **Metronome** `metronome` (3p: water+earth+air) core=`the-gate-is-open-while-the-stone-swings` challenge=motor par=3900
   - idea: a rolling stone in a trough is a pendulum. Let go at the top of one flank, it swings down, up the other flank, back again, and only comes to rest after a few swings (here, with a two-tile flat bottom, about 2.5 s). The gate is wired, inverted, to heavy plates under the stone's three resting places (the bottom of the trough, the shelf at the top of the right flank, the rim at the top of the left one), so the gate is open exactly while the stone is anywhere else: while it swings, and while Earth is pushing it up a flank. The swing is a fuse.
   - ideas: pendulum-stone-is-a-fuse, freeze-bridge, head-stack, twist-order
-  - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed opt:rolling-boulder tile:mist tile:mud tile:one-way tile:slope tile:water
+  - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:heavy-plate opt:invert:door opt:pool-timed opt:required:2 opt:rolling-boulder opt:turbine-timed tile:mist tile:mud tile:one-way tile:slope tile:water
 
 ## 3 players — campaign (30)
 
