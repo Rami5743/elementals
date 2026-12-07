@@ -1,5 +1,5 @@
 // Halfpipe: each player's steps (docs/SOLUTIONS.md, "Computer partners").
-import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, interact, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, gone, interact, until, wait } from '../../kit.mjs';
 
 const T = TILE;
 const stone = (c) => c.ent('stone').s;
@@ -10,7 +10,7 @@ const stoneUp = (c) => stone(c).y < 10 * T && stone(c).x < 5.5 * T;
 // the stone is in the halfpipe or on its way there (pushed over the edge)
 const launched = (c) => stone(c).x > 9 * T && stone(c).y < 14.95 * T;
 // the stone is resting on the far slope, held there by somebody below it
-const caught = (c) => stone(c).x > 16 * T && stone(c).y < 14.95 * T && stone(c).vx === 0;
+const caught = (c) => stone(c).x > 15.3 * T && stone(c).y < 14.95 * T && stone(c).vx === 0;
 // the stone is in the lift at the bottom of the shaft, or on its way up
 const stoneInShaft = (c) => stone(c).x < 5.4 * T && stone(c).y > 10 * T;
 const home = (c, el) => c.player(el).inDoor === 1;
@@ -24,11 +24,17 @@ function* climbUp(c) {
   yield* until(c, () => c.me.y < 6 * T && c.me.grounded === 1, IN_RIGHT | IN_JUMP, 120, 'onto the top');
 }
 
+/** Back down from the top floor (or the ledge) to the start floor, by the stair hole. */
+function* downToFloor(c) {
+  if (c.me.y < 6 * T) yield* until(c, () => c.tx <= 1.7, IN_LEFT, 300, 'back to the stair hole');
+  for (let t = 0; t < 200 && !(c.me.y > 8.5 * T && c.me.grounded === 1); t++) yield c.me.grounded === 1 ? IN_RIGHT : 0;
+}
+
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
   {
     say: 'Running the belt: the stone rides it into the lift',
-    done: (c) => (stoneInShaft(c) || stoneUp(c) || launched(c) || caught(c)) && !beltOn(c),
+    done: (c) => ((stoneInShaft(c) || stoneUp(c) || launched(c) || caught(c)) && !beltOn(c)) || c.me.y > 12 * T,
     *run(c) {
       yield* go(c, 10.4, { tol: 4 }); // a step down the slope, to the lever
       if (!beltOn(c) && !stoneInShaft(c)) yield* interact(c);
@@ -45,6 +51,10 @@ const fire = [
         yield* until(c, () => c.me.y > 14 * T && c.me.grounded === 1, IN_RIGHT, 200, 'down into the halfpipe');
         yield* until(c, () => c.tx <= 12.3, IN_LEFT, 200, 'into the canal mouth');
       }
+      if (!launched(c) && !gone(c, 'gemFire')) {
+        yield* until(c, () => gone(c, 'gemFire'), IN_LEFT, 300, 'the gem in the canal');
+        yield* until(c, () => c.tx >= 12.1, IN_RIGHT, 300, 'back to the canal mouth');
+      }
       yield* until(c, () => stone(c).x > 11.6 * T && stone(c).vx > 0, 0, FOREVER, 'the stone to come down the slope');
       // chase it: run in right behind it and let it come back onto me
       yield* until(c, () => c.tx >= 16.2 || (stone(c).vx < 0 && stone(c).x - c.me.x < 30), IN_RIGHT, 200, 'chase the stone');
@@ -52,26 +62,28 @@ const fire = [
     },
   },
   {
-    say: 'Holding the stone until everyone is across',
-    done: (c) => home(c, 'earth') && home(c, 'water') && home(c, 'air'),
+    say: 'Holding the stone until Earth and Water are across',
+    done: (c) => home(c, 'earth') && home(c, 'water'),
     *run(c) {
-      yield* until(c, () => home(c, 'earth') && home(c, 'water') && home(c, 'air'), 0, FOREVER, 'the others home');
+      yield* until(c, () => home(c, 'earth') && home(c, 'water'), 0, FOREVER, 'Earth and Water home');
     },
   },
   {
-    say: 'Out of the halfpipe',
+    say: 'Out through the canal and up the lift',
     done: (c) => c.me.y < 10 * T,
     *run(c) {
-      yield* go(c, 13.5, { tol: 4 });
-      yield* wait(c, 2);
-      // straight up first (the canal mouth is under the ledge), then left onto it
-      for (let t = 0; t < 120 && !(c.me.y < 14 * T && c.me.grounded === 1); t++) {
-        yield t < 9 ? IN_JUMP : IN_LEFT | IN_JUMP;
-      }
-      yield* until(c, () => c.me.y < 10 * T, IN_LEFT, 300, 'up the slope');
+      yield* until(c, () => c.tx <= 5.6, IN_LEFT, 600, 'the shaft');
+      yield* until(c, () => c.me.y < 10 * T, 0, FOREVER, 'the lift');
     },
   },
-  goHome(8),
+  {
+    say: 'Home',
+    done: (c) => c.me.inDoor === 1,
+    *run(c) {
+      yield* until(c, () => c.me.grounded === 1 && c.ent('lift').s.d < 200, 0, 400, 'off the lift');
+      yield* go(c, 4);
+    },
+  },
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -85,29 +97,40 @@ const air = [
     },
   },
   {
-    say: 'Up to the bridge, out of Earth’s way',
-    done: (c) => c.me.y < 6 * T,
+    say: 'The gem on the top floor, out of Earth’s way',
+    done: (c) => gone(c, 'gemAir'),
     *run(c) {
-      yield* climbUp(c);
+      if (c.me.y > 6 * T) yield* climbUp(c);
+      yield* go(c, 7);
+      yield* until(c, () => gone(c, 'gemAir'), IN_JUMP, 60, 'jump for the gem');
     },
   },
   {
-    say: 'Across when the bridge is there',
-    done: (c) => across(c, 'air'),
+    say: 'Back down to the turbine, for Fire',
+    done: (c) => c.player('fire').y < 10 * T && c.player('fire').x < 6 * T,
     *run(c) {
-      yield* until(c, () => bridgeUp(c), 0, FOREVER, 'the bridge');
-      yield* go(c, 22);
+      const fireDown = () => c.player('fire').x < 5.6 * T && c.player('fire').y > 15 * T && c.player('fire').grounded === 1;
+      if (c.me.y < 6 * T) {
+        yield* until(c, () => fireDown(), 0, FOREVER, 'Fire in the shaft');
+        yield* until(c, () => c.tx <= 1.7, IN_LEFT, 300, 'back to the stair hole');
+        for (let t = 0; t < 200 && !(c.me.y > 8.5 * T && c.me.grounded === 1); t++) yield c.me.grounded === 1 ? IN_RIGHT : 0;
+      }
+      yield* until(c, () => fireDown(), 0, FOREVER, 'Fire in the shaft');
+      yield* go(c, 5, { tol: 4 });
+      yield* go(c, 2.5, { tol: 4 });
+      yield* until(c, () => c.player('fire').y < 10 * T, 0, 600, 'Fire up');
     },
   },
-  goHome(30),
+  goHome(2),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
   {
-    say: 'Freezing the pool for Earth',
+    say: 'Freezing the pool for Earth’s push',
     done: (c) => launched(c) || caught(c),
     *run(c) {
+      if (c.me.y < 8.5 * T) yield* downToFloor(c);
       yield* go(c, 1);
       yield* until(c, () => launched(c) || caught(c), 0, FOREVER, 'the launch');
     },
@@ -127,11 +150,33 @@ const water = [
       yield* go(c, 22);
     },
   },
+  {
+    say: 'The gem up under the roof',
+    done: (c) => gone(c, 'gemWater'),
+    *run(c) {
+      yield* go(c, 24);
+      yield* until(c, () => gone(c, 'gemWater'), IN_JUMP, 60, 'jump for the gem');
+    },
+  },
   goHome(36),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const earth = [
+  {
+    say: 'Running the belt: the stone rides it back into the lift',
+    done: (c) => ((stoneInShaft(c) || stoneUp(c) || launched(c) || caught(c)) && !beltOn(c)) || c.player('fire').y < 12 * T,
+    *run(c) {
+      if (c.me.y < 8.5 * T) yield* downToFloor(c);
+      yield* go(c, 3.6, { tol: 4 });
+      yield* until(c, () => c.ent('pool').s.on === 1, 0, FOREVER, 'the pool frozen');
+      yield* go(c, 10.4, { tol: 4 }); // over the ice and a step down the slope, to the lever
+      if (!beltOn(c) && !stoneInShaft(c)) yield* interact(c);
+      yield* until(c, () => stoneInShaft(c) && stone(c).y > 15.5 * T, 0, 900, 'the stone to fall into the shaft');
+      if (beltOn(c)) yield* interact(c);
+      yield* go(c, 3.5, { tol: 4 });
+    },
+  },
   {
     say: 'Pushing the stone off the lift and over the edge',
     done: (c) => launched(c) || caught(c),
@@ -155,6 +200,13 @@ const earth = [
     *run(c) {
       yield* until(c, () => bridgeUp(c), 0, FOREVER, 'the bridge');
       yield* go(c, 22);
+    },
+  },
+  {
+    say: 'The gem at the far end',
+    done: (c) => gone(c, 'gemEarth'),
+    *run(c) {
+      yield* go(c, 37);
     },
   },
   goHome(33),

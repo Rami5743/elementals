@@ -21,3 +21,5 @@ Plan:
   whole valley; Earth and Water cross; then Fire climbs out of the shaft.
 
 Milestones 2-3: map + passing solution (17.7 s). Built as: lever-run belt floor sweeps a missed stone into a turbine lift (Air); Water freezes the pool Earth pushes across; Fire waits in the canal mouth, chases, holds the stone on the far slope; the held stone keeps a 12-tile drawbridge shut for Earth, Water, Air. Fire exit on start side. Next: lengthen to 30 s+, gems, shortcuts, notes.
+
+Milestone 3: solution passes at 30.6 s, 4/4 gems (one per player). Fire exits on the start side via canal+lift (Air turbine again); Earth and Water cross while Fire holds. Remaining: handed-back partner test, shortcuts, NOTES, ideas key, meta, build/catalog.
