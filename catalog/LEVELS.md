@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 277 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 278 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (94)
@@ -1041,7 +1041,7 @@ Totals: 79 campaign levels, 277 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (90)
+## 4 players — this repo (91)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1396,6 +1396,10 @@ Totals: 79 campaign levels, 277 in this repo, of which 11 now ship in the campai
   - idea: a lift two tiles wide with a rock lintel over its left half. The platform runs through rock but whatever rides on it does not, so anyone riding under the lintel stops the whole lift at the mezzanine, and the lift carries on to the top the moment they step off. The lift sorts its riders by which half they stand in.
   - ideas: low-column-sets-down-the-unloader, head-stack, machine-strands-operator, twist-order
   - features: ent:boulder ent:door ent:elevator ent:lever ent:plate opt:heavy-plate tile:lava tile:mist tile:one-way tile:sludge tile:water
+- **Floorboards** `floorboards` (4p: fire+water+earth+air) core=`the-pound-drops-the-key-from-behind-the-wall` challenge=mind par=4200
+  - idea: a cracked floor is one piece however long it is. Measured: Earth pounding one tile of a two-wide panel removed the whole entity. Here one slab runs from under a heavy plate at the end of a one-tile siding, under solid rock, to the floor of a room behind a door. Earth can only jump, and so pound, in that room, and the pound drops everything on the slab at once: the people in the room, and the stone on the plate on the far side of the wall, which nobody in the room can see or reach.
+  - ideas: slab-breaks-whole, freeze-bridge, twist-order
+  - features: ent:boulder ent:cracked ent:door ent:freezepad ent:lever ent:plate ent:pool ent:torch opt:heavy-plate opt:pool-timed opt:required:2 tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

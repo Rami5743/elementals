@@ -2,7 +2,7 @@
   "id": "floorboards",
   "name": "Floorboards",
   "order": 388,
-  "description": "One cracked floor under two rooms and a wall. It breaks all at once.",
+  "description": "One cracked floor runs under the siding, a wall and the room beyond. Break it anywhere and all of it goes.",
   "supports": [
     [
       "fire",
@@ -11,8 +11,12 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
-  "hints": [],
+  "parTicks": 4200,
+  "hints": [
+    "Follow the cracked floor: it runs from under the heavy plate in the siding, under the wall, to the room behind the door. Where does the hole under the plate lead?",
+    "A cracked floor is one piece. Earth can only jump in the room, but a pound there breaks the floor under the plate too, and the stone on it falls onto the plate below.",
+    "Earth goes down the chute and stands on the plate himself, so Water can get in to her pad and freeze the ford. Then he fetches the stone over the ice onto the plate, goes back up, and breaks the floor once everyone is in."
+  ],
   "tiles": [
     "########################################",
     "########################################",

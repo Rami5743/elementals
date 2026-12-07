@@ -15792,3 +15792,55 @@ Entities:
   X  exit_12      exit       at (33,2)  earth
   X  exit_13      exit       at (28,2)  fire
 ```
+
+## Floorboards (`floorboards`) — 4p, core `the-pound-drops-the-key-from-behind-the-wall`
+
+```
+Floorboards (floorboards) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #...............##.......###############
+ 3  #.......t........D.......###############
+ 4  #..########=######......l###############
+ 5  #.......*##*######.....*################
+ 6  ###......##.######......################
+ 7  ###@@@O.@...p#####..f...################
+ 8  ##########W#ccccccccccccc###############
+ 9  ##########.....###..........############
+10  ##########.....###..........############
+11  ##########.....###..........############
+12  ##########.....###..........############
+13  ##########.....###..........#..........#
+14  ##########.....###..........#..........#
+15  ##########.....###..........#..........#
+16  ##########*....###..........D..........#
+17  ##########..................D......XXXX#
+18  ##########..p...............D......XXXX#
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (3,7)  air (4,7)  fire (5,7)  earth (8,7)
+Entities:
+  c  slab         cracked    at (12,8)  13x1
+  O  stone        boulder    at (6,7)
+  p  P            plate      at (12,7)  -> D  weight heavy
+  t  torch        torch      at (8,3)  -> D
+  D  D            door       at (17,3)  <- P, torch (needs 2)
+  f  pad          freezepad  at (20,7)  -> ford
+  W  ford         pool       at (10,8)  <- pad  duration 300
+  p  H            plate      at (12,18)  -> X  weight heavy
+  D  X            door       at (28,16)  1x3  <- H, L (needs 2)
+  l  L            lever      at (24,4)  -> X
+  *  gem_10       gem        at (11,5)  fire
+  *  gem_11       gem        at (23,5)  water
+  *  gem_12       gem        at (8,5)  earth
+  *  gem_13       gem        at (10,16)  air
+  X  exit_14      exit       at (35,17)  water
+  X  exit_15      exit       at (36,17)  air
+  X  exit_16      exit       at (37,17)  fire
+  X  exit_17      exit       at (38,17)  earth
+```

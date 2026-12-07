@@ -5865,6 +5865,43 @@
   ]
  },
  {
+  "id": "floorboards",
+  "name": "Floorboards",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-pound-drops-the-key-from-behind-the-wall",
+  "ideas": [
+   "slab-breaks-whole",
+   "freeze-bridge",
+   "twist-order"
+  ],
+  "order": 388,
+  "line": "a cracked floor is one piece however long it is. Measured: Earth pounding one tile of a two-wide panel removed the whole entity. Here one slab runs from under a heavy plate at the end of a one-tile siding, under solid rock, to the floor of a room behind a door. Earth can only jump, and so pound, in that room, and the pound drops everything on the slab at once: the people in the room, and the stone on the plate on the far side of the wall, which nobody in the room can see or reach.",
+  "tokens": [
+   "ent:boulder",
+   "ent:cracked",
+   "ent:door",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:required:2",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "flyover",
   "name": "Flyover",
   "source": "mine",
