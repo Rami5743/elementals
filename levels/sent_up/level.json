@@ -1,15 +1,15 @@
 {
   "id": "sent_up",
   "name": "Sent Up",
-  "order": 1000,
-  "description": "The lift only goes down while someone stands in the lava by the top of the shaft.",
+  "order": 195,
+  "description": "The lift goes down only while someone sits in the lava at the top of the shaft.",
   "supports": [
     [
       "fire",
       "water"
     ]
   ],
-  "parTicks": 1800,
+  "parTicks": 4800,
   "tiles": [
     "########################################",
     "########################################",
@@ -29,9 +29,9 @@
     "#..................#..#................#",
     "#..................#..#................#",
     "#..................#..#................#",
-    "#..................#..#................#",
-    "########WWWWWWWWWWWW...................#",
-    "####################==##################",
+    "#......................................#",
+    "########WWWWWWWWWWWW==##################",
+    "########################################",
     "########################################"
   ],
   "spawns": {
@@ -40,8 +40,8 @@
       6
     ],
     "water": [
-      2,
-      18
+      25,
+      6
     ]
   },
   "entities": [
@@ -58,11 +58,11 @@
         ],
         [
           20,
-          20
+          19
         ]
       ],
       "mode": "powered",
-      "speed": 1.2
+      "speed": 1
     },
     {
       "id": "seat",
@@ -76,20 +76,20 @@
     {
       "id": "crate",
       "type": "box",
-      "x": 4,
+      "x": 5,
       "y": 18
     },
     {
       "type": "exit",
       "element": "fire",
       "x": 30,
-      "y": 18
+      "y": 17
     },
     {
       "type": "exit",
       "element": "water",
       "x": 36,
-      "y": 18
+      "y": 17
     },
     {
       "type": "gem",
@@ -100,14 +100,14 @@
     {
       "type": "gem",
       "element": "water",
-      "x": 10,
+      "x": 2,
       "y": 16
     },
     {
       "type": "sign",
       "x": 24,
       "y": 4,
-      "text": "It goes down only while the seat is held."
+      "text": "The lift goes down only while the seat is held."
     }
   ]
 }

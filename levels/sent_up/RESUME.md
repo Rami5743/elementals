@@ -14,7 +14,7 @@ Idea key (coined): `proxy-goes-up-so-the-sender-comes-down`.
 ## Status
 - [x] 1 concept
 - [x] 2 map draft
-- [ ] 3 solution passing — NOT reached (time limit hit)
+- [x] 3 solution passing (38.9 s, both gems)
 - [ ] 4 check clean + shortcuts
 - [ ] 5 final (build + catalog)
 
