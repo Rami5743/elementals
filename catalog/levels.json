@@ -7758,6 +7758,42 @@
   ]
  },
  {
+  "id": "mezzanine",
+  "name": "Mezzanine",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-low-roofed-half-of-the-lift-sets-the-unloader-down-halfway",
+  "ideas": [
+   "low-column-sets-down-the-unloader",
+   "head-stack",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 387,
+  "line": "a lift two tiles wide with a rock lintel over its left half. The platform runs through rock but whatever rides on it does not, so anyone riding under the lintel stops the whole lift at the mezzanine, and the lift carries on to the top the moment they step off. The lift sorts its riders by which half they stand in.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "opt:heavy-plate",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "midline_brake",
   "name": "Midline Brake",
   "source": "mine",

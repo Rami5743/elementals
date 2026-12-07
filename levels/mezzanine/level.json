@@ -2,7 +2,7 @@
   "id": "mezzanine",
   "name": "Mezzanine",
   "order": 387,
-  "description": "One lift, two columns, and a low roof over one of them.",
+  "description": "One lift, two halves, and a low roof over one of them. The stone always goes to the top; Earth never does.",
   "supports": [
     [
       "fire",
@@ -11,8 +11,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 6000,
+  "hints": [
+    "Look at the roof over each half of the lift. Where does a rider in each half get off?",
+    "Anyone riding under the low roof stops the whole lift at the mezzanine, and it carries on as soon as they step off. The stone fills the other half, so it always goes to the top.",
+    "Air rides to the mezzanine first and stands in the mist under the gratings. Then Earth rides beside the stone, climbs from Air's head to the loft and pushes the stone off the top into the scale. Fire rides up next, to the lever in the lava, for Water's own ride."
+  ],
   "tiles": [
     "########################################",
     "####################...............###.#",
