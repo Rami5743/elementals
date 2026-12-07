@@ -268,6 +268,9 @@ function* earthOnThePlates(c) {
 
 /** Fire just waits at home. */
 function* fireAtHome(c) {
+  yield* go(c, 3.0, { tol: 4 }); // out of Earth's way while he pushes
+  yield* until(c, () => launched(c) || caught(c) || c.state.tick > 2400, 0, 3000, 'the push');
+  yield* wait(c, 200);
   yield* go(c, 4);
   yield* wait(c, 6000);
 }
@@ -283,7 +286,8 @@ const crossWhenBridged = (x) => function* (c) {
 /** Hop over the sludge lip into the halfpipe from the slope (any time: there is no way back out). */
 function* hopTheLip(c) {
   yield* go(c, 9.6, { tol: 4 });
-  for (let t = 0; t < 120 && !(c.me.y > 14 * T && c.me.grounded === 1); t++) yield IN_RIGHT | (t < 14 ? IN_JUMP : 0);
+  const air = c.me.element === 'air';
+  for (let t = 0; t < 160 && !(c.me.y > 14 * T && c.me.grounded === 1); t++) yield IN_RIGHT | (t < (air ? 160 : 14) ? IN_JUMP : 0);
 }
 
 /** Catch the stone on your head under the lip and carry it onto the plate; then hold it. */
@@ -302,9 +306,9 @@ const earthPushesThenCrosses = (runsBelt) => function* (c) {
     yield* interact(c);
     yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, 900, 'the stone in the shaft');
     yield* interact(c);
-    yield* go(c, 3.6, { tol: 4 });
+    yield* go(c, 4.2, { tol: 8 });
   }
-  yield* until(c, () => stoneUp(c) && c.ent('pool').s.on === 1 && c.player('air').y < 8.5 * T && (c.player('water').y > 13 * T || c.player('air').y > 13 * T), 0, 4000, 'a catcher in place');
+  yield* until(c, () => stoneUp(c) && c.ent('pool').s.on === 1 && (c.player('water').x > 6 * T || c.player('air').y > 13 * T), 0, 4000, 'a catcher in place');
   yield* go(c, 4, { tol: 4 });
   yield* until(c, () => c.tx >= 8.6 || stone(c).vx > 0.5, IN_RIGHT, 300, 'push');
   yield* until(c, () => c.tx < 6, IN_LEFT, 100, 'step back');
@@ -321,17 +325,25 @@ function* waterCatches(c) {
   yield* catchIt(c);
 }
 
-/** Air runs the belt and spins the turbine herself, then hops into the halfpipe and catches. */
-function* airCatches(c) {
-  yield* go(c, 10.4, { tol: 4 });
-  yield* interact(c);
-  yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, 900, 'the stone in the shaft');
-  yield* interact(c);
-  yield* go(c, 5, { tol: 4 });
-  yield* go(c, 3.3, { tol: 4 });
-  yield* until(c, () => stoneUp(c), 0, 2400, 'the stone up');
+/** Air hops into the halfpipe to be the catcher, then tries to get back to her door on the start floor:
+ *  the lip is four tiles of sludge-topped wall, and the lift needs her own turbine, so she cannot. */
+function* airGoesDownToCatch(c) {
   yield* hopTheLip(c);
-  yield* catchIt(c);
+  yield* until(c, () => c.me.y > 14 * T && c.me.grounded === 1, 0, 600, 'land in the halfpipe');
+  for (let i = 0; i < 6; i++) {
+    yield* go(c, 13.3, { tol: 6 });
+    for (let t = 0; t < 80; t++) yield IN_LEFT | (t < 20 ? IN_JUMP : 0); // jump for the lip
+    if (c.me.y < 13 * T) break;
+  }
+  yield* go(c, 2);
+}
+
+/** Air lifts the stone, then waits on the top floor. */
+function* airLiftsThenWaits(c) {
+  yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, 3000, 'the stone in the lift');
+  yield* go(c, 5, { tol: 4 });
+  yield* climbUp(c);
+  yield* wait(c, 6000);
 }
 
 /** Water just keeps the pool frozen. */
@@ -364,11 +376,11 @@ export const solutions = {
         },
         {
           name: 'Water catches the stone (she can hop the lip in, but never get home)',
-          scripts: { fire: fireAtHome, water: waterCatches, earth: earthPushesThenCrosses(true), air: companionScript(air) },
+          scripts: { fire: fireAtHome, water: waterCatches, earth: earthPushesThenCrosses(true), air: airLiftsThenWaits },
         },
         {
-          name: 'Air catches the stone (she can hop the lip in, but nobody can lift her out)',
-          scripts: { fire: fireAtHome, water: waterOnPad, earth: earthPushesThenCrosses(false), air: airCatches },
+          name: 'Air goes down to be the catcher (she can hop the lip in, but never get back out)',
+          scripts: { fire: companionScript(fire), water: companionScript(water), earth: companionScript(earth), air: airGoesDownToCatch },
         },
       ],
     },

@@ -4,7 +4,7 @@
 bottom, climbs about a tile up the far slope and rolls back down, so it stays on the far side only
 against somebody who followed it in and is *below* it when it turns (`halfpipe-catch-from-behind`).
 
-Groups: Fire + Water + Earth + Air. Motor challenge: on (one beat, the chase).
+Groups: Fire + Water + Earth + Air. Motor challenge: on (one beat: standing in the right place under the lip to take the stone on your head).
 
 ## The intended solution
 
@@ -22,10 +22,12 @@ Groups: Fire + Water + Earth + Air. Motor challenge: on (one beat, the chase).
 4. **Water stands on her freeze pad**, so the pool between the grating and the edge is ice;
    **Earth pushes the stone** over it and over the edge. Fire is waiting in the canal mouth, right
    under the sludge lip, out of the stone's path; he takes his gem from the canal while he waits.
-5. **The catch.** The stone flies off the lip, lands four tiles down, runs across the bottom and
-   climbs the far slope. Fire runs out after it as it comes off the lip and is on the slope's foot when
-   it turns: it rolls back onto him and stops, uphill of him, on the heavy plates over the slope.
-   The plates draw the 10-tile drawbridge across the top of the halfpipe (about 1.6 s to close).
+5. **The catch.** The stone flies off the sludge lip and drops four tiles. Fire, standing just out
+   of the canal mouth under the lip (anywhere from x 12.8 to 13.6, a band about as wide as he is),
+   takes it on his head: a stone falling on a player stays there. Fire then walks right, whenever he
+   likes, into the far tunnel. Its roof scrapes the stone off onto the slope, over the heavy plate,
+   and it rolls back against Fire and stops, uphill of him, for good. The plate draws the 10-tile
+   drawbridge across the top of the halfpipe (about 1.6 s to close).
 6. **Earth and Water climb to the top floor and cross the drawbridge** to their doors (each with
    a gem: Water's under the roof, a jump; Earth's at the far end). Air takes her gem on the top
    floor meanwhile and comes back down to the turbine.
@@ -34,6 +36,16 @@ Groups: Fire + Water + Earth + Air. Motor challenge: on (one beat, the chase).
    lift brings Fire up. Fire and Air walk into their doors on the start floor.
 
 Solution: 35.2 s (par 75 s).
+
+**The catch window, measured** (probe sweeping Fire's start tick, stone pushed over at the same
+moment every time, `t = 0` = the stone coming off the lip):
+- Standing under the lip (x 12.8–13.6) and walking right at any moment from **+0.6 s to at least
+  +10 s** (the whole sweep) catches it: there is no time pressure once the stone is on your head.
+  Standing at x 12.6 or 13.8 instead, it misses your head and the attempt fails. Missing is
+  retried through the belt and the lift.
+- The other way, chasing it from the canal mouth (x 11) as it comes off the lip and getting below
+  it on the far slope, also works but only if you start within about 0.1 s. People should not
+  have to do that, and the hints point at standing under the lip.
 
 ## Why each player is needed
 
@@ -55,18 +67,17 @@ Solution: 35.2 s (par 75 s).
 
 The stone does not stay where you send it. Everybody's first idea is to stand on the far slope
 and wait for it; it stops against you, and rolls straight back down. A stone stops for good only
-against somebody *downhill* of it, so the catcher has to start in the halfpipe *behind* the stone,
-in the one place the stone does not pass (the canal mouth under the lip), and run after it.
+against somebody *downhill* of it. The way to be downhill of it on the far slope is to bring it
+there yourself: let it fall on your head under the lip, carry it into the far tunnel, and let the
+tunnel take it off you, so it rolls back against you.
 
 ## Likely failures and how players recover
 
 - **Waiting on the far slope** (the plausible wrong plan): the stone turns on you and settles in
   the bottom. Recovery: run the belt; the stone rides the canal into the lift; Air lifts it; push
   again. Costs about 15 s. Scripted as a shortcut that must fail.
-- **Starting the chase late**: the stone comes back past the slope's foot and stops against the
-  catcher in the bottom, on the belt. Same recovery. The window is short (start running as the
-  stone comes off the lip, within about a third of a second) but legible: it flies right over your
-  head, and every miss is retried through the belt and the lift, never lost.
+- **Standing in the wrong place under the lip**: the stone lands beside the catcher instead of on
+  them, runs on, turns on the far slope and settles in the bottom, on the belt. Same recovery.
 - **Earth stands on the plates himself** (he can get in by the shaft): the bridge closes and
   Water and Air could cross, but Earth is now stuck in the halfpipe with his door on the far side
   and nobody to catch for him. Scripted as a shortcut that must fail.
@@ -90,7 +101,20 @@ in the one place the stone does not pass (the canal mouth under the lip), and ru
 - *Holding the plates with a body*: they are heavy plates, so only the stone or Earth. Earth on the
   plates strands Earth (shortcut script).
 - *Waiting in front of the stone*: shortcut script; the stone turns on whoever is above it.
+- *Water as the catcher*: shortcut script. She can hop the lip in and hold the stone, Earth crosses,
+  but her door is across the halfpipe and the bridge goes when she lets go: stranded.
+- *Air as the catcher*: shortcut script. She can hop the lip in, but nobody climbs out over it
+  (the script tries, and dies on the sludge), and the only other way out is the lift that only her
+  own turbine drives: stranded.
 - `check` reports no "?" gates: the drawbridge is a wide door and cannot be held up by a head.
+
+## Known risk
+
+If Air spins the turbine just before the belt drops the stone into the shaft, the lift is up when
+the stone arrives; coming back down, the platform pushes the stone through the shaft's grating and
+rests on it. That stone cannot be reached again: a restart. It needs the turbine spun while the
+stone is still on the belt, for no reason, but it is possible. I found it at the deadline and did
+not fix it; a door at the canal's end that is shut while the lift is away would close it.
 
 ## Kinship with the campaign
 

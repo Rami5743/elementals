@@ -15974,13 +15974,13 @@ Halfpipe (halfpipe) for fire+water+earth+air
  7  #...............########################
  8  ##X.X...........########################
  9  #@@@XT..@.......########################
-10  #####=WW#\l.....########################
+10  #####==W#\l.....########################
 11  #####.####\.....########################
 12  #####.#####S....##p.####################
 13  #####.######....#p/#####################
 14  #####..#####....p/######################
 15  #####..*......O./#######################
-16  #####.<<<<<<<<<<########################
+16  #####./<<<<<<<<<########################
 17  #####E##################################
 18  ########################################
 19  ########################################
@@ -15991,11 +15991,11 @@ Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sl
 Spawns (@): water (1,9)  air (2,9)  earth (3,9)  fire (8,9)
 Entities:
   O  stone        boulder    at (14,15)
-  >  belt         belt       at (6,16)  10x1  <- sweep  speed -1
+  >  belt         belt       at (7,16)  9x1  <- sweep  speed -1
   l  sweep        lever      at (10,10)  -> belt
   E  lift         elevator   at (5,17)  <- turbine  mode powered  speed 0.7  path (5,17)-(5,10)
   T  turbine      turbine    at (5,9)  -> lift  duration 330
-  W  pool         pool       at (6,10)  2x1  <- pad  duration 240
+  W  pool         pool       at (7,10)  <- pad  duration 240
   f  pad          freezepad  at (1,9)  -> pool
   p  p1           plate      at (16,14)  -> bridge  weight heavy
   p  p2           plate      at (17,13)  -> bridge  weight heavy

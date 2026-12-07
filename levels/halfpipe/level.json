@@ -15,7 +15,7 @@
   "hints": [
     "Watch what the stone does on the far slope when nobody is in the halfpipe: it climbs, stops, and rolls back.",
     "A stone stops against whoever is in its way. Standing in front of it on the far slope only turns it round; you have to be below it when it turns.",
-    "Whoever stays behind waits in the canal mouth under the lip, runs after the stone the moment it lands, and stays under it on the far slope until the others are across. Only Fire can stay behind: Air has to lift him out."
+    "Whoever stays behind stands just out of the canal, under the lip: the stone lands on their head. Walk it into the far tunnel; the tunnel scrapes it off onto the plate and it rolls back against you. Only Fire can stay behind: Air has to lift him out."
   ],
   "tiles": [
     "########################################",
@@ -29,13 +29,13 @@
     "##..............########################",
     "#...............########################",
     "#####==W#\\......########################",
-    "#####..###\\.....########################",
-    "#####..####S....##..####################",
-    "#####..#####....#./#####################",
+    "#####.####\\.....########################",
+    "#####.#####S....##..####################",
+    "#####.######....#./#####################",
     "#####..#####...../######################",
     "#####.........../#######################",
-    "#####=..........########################",
-    "########################################",
+    "#####./.........########################",
+    "#####=##################################",
     "########################################",
     "########################################",
     "########################################",
@@ -70,9 +70,9 @@
     {
       "id": "belt",
       "type": "belt",
-      "x": 6,
+      "x": 7,
       "y": 16,
-      "w": 10,
+      "w": 9,
       "speed": -1
     },
     {
@@ -88,12 +88,12 @@
       "id": "lift",
       "type": "elevator",
       "x": 5,
-      "y": 16,
+      "y": 17,
       "w": 1,
       "path": [
         [
           5,
-          16
+          17
         ],
         [
           5,
