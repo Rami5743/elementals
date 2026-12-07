@@ -102,10 +102,21 @@ const fire = [
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
   {
-    say: 'Spinning the turbine to lift the stone',
-    done: (c) => stoneUp(c) || launched(c) || caught(c) || c.ent('turbine').s.on === 1,
+    // Deliberately early, while the stone is still on the belt: an empty lift does not leave the
+    // bottom (it climbs only with something riding it), so this does nothing, which is the point.
+    say: 'Spinning the turbine too early (it does no harm)',
+    done: (c) => c.ent('turbine').s.on === 1 || stoneInShaft(c) || stoneUp(c) || launched(c) || caught(c),
     *run(c) {
-      yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, FOREVER, 'the stone in the lift');
+      yield* until(c, () => beltOn(c), 0, FOREVER, 'the belt running');
+      yield* go(c, 5, { tol: 4 });
+    },
+  },
+  {
+    say: 'Spinning the turbine to lift the stone',
+    done: (c) => stoneUp(c) || launched(c) || caught(c),
+    *run(c) {
+      if (c.tx > 4.4) yield* go(c, 2.5, { tol: 4 });
+      yield* until(c, () => stoneInShaft(c) && c.ent('turbine').s.on === 0, 0, FOREVER, 'the stone in the lift');
       yield* go(c, 5, { tol: 4 });
     },
   },

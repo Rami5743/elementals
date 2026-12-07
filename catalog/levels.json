@@ -6463,6 +6463,7 @@
    "opt:heavy-plate",
    "opt:invert:door",
    "opt:pool-timed",
+   "opt:required:2",
    "opt:rolling-boulder",
    "opt:turbine-timed",
    "opt:wide-door",

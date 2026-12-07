@@ -18,7 +18,8 @@ Groups: Fire + Water + Earth + Air. Motor challenge: on (one beat: standing in t
    at the bottom of the shaft. Earth turns it off again. (Anyone standing on the belt while it runs
    is carried into the shaft too: that is why Fire waits on the far slope's foot.)
 3. **Air spins the turbine** over the grating. The lift climbs (slowly, about 4.5 s) and the stone
-   is left on the grating, up on the start floor, when the lift goes back down.
+   is left on the grating, up on the start floor, when the lift goes back down. The lift climbs
+   only with something on it (see below), so spinning the turbine early does no harm.
 4. **Water stands on her freeze pad**, so the pool between the grating and the edge is ice;
    **Earth pushes the stone** over it and over the edge. Fire is waiting in the canal mouth, right
    under the sludge lip, out of the stone's path; he takes his gem from the canal while he waits.
@@ -108,13 +109,16 @@ tunnel take it off you, so it rolls back against you.
   own turbine drives: stranded.
 - `check` reports no "?" gates: the drawbridge is a wide door and cannot be held up by a head.
 
-## Known risk
+## The lift only climbs with a load
 
-If Air spins the turbine just before the belt drops the stone into the shaft, the lift is up when
-the stone arrives; coming back down, the platform pushes the stone through the shaft's grating and
-rests on it. That stone cannot be reached again: a restart. It needs the turbine spun while the
-stone is still on the belt, for no reason, but it is possible. I found it at the deadline and did
-not fix it; a door at the canal's end that is shut while the lift is away would close it.
+The lift is wired to the turbine *and* to a light plate in every cell of its shaft (`required: 2`),
+so it climbs only while Air spins the turbine and something rides it. An early spin, with the stone
+still on the belt, does nothing: the empty lift stays at the bottom and the stone rolls down the
+ramp onto it. The recorded solution does exactly that on purpose (Air's first step spins the
+turbine while the belt is still running) and finishes. Without this, an early spin sent the lift
+up empty, and the platform coming back down pushed the stone through the shaft floor and rested on
+it, which was a restart. If the turbine runs out while the lift is climbing, the lift stops where it
+is, with its load, and another spin takes it on up.
 
 ## Kinship with the campaign
 
