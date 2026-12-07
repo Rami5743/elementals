@@ -19,3 +19,5 @@ Plan:
   stone, chases, and catches it in the far tunnel. Fire is then the chock.
 - The held plates open gate G to Water's freeze pad; the pad freezes the pool bridge over the
   whole valley; Earth and Water cross; then Fire climbs out of the shaft.
+
+Milestones 2-3: map + passing solution (17.7 s). Built as: lever-run belt floor sweeps a missed stone into a turbine lift (Air); Water freezes the pool Earth pushes across; Fire waits in the canal mouth, chases, holds the stone on the far slope; the held stone keeps a 12-tile drawbridge shut for Earth, Water, Air. Fire exit on start side. Next: lengthen to 30 s+, gems, shortcuts, notes.
