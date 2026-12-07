@@ -16105,3 +16105,56 @@ Entities:
   X  exit_16      exit       at (37,17)  fire
   X  exit_17      exit       at (38,17)  earth
 ```
+
+## Halfpipe (`halfpipe`) — 4p, core `catch-the-stone-on-its-way-back`
+
+```
+Halfpipe (halfpipe) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #......*.############...*..............#
+ 4  #........############............X..X..#
+ 5  #................................X..X*.#
+ 6  #..######DDDDDDDDDDDD###################
+ 7  #...............########################
+ 8  ##X.X...........########################
+ 9  #@@@XT..@.......########################
+10  #####==W#\l.....########################
+11  #####.####\.....########################
+12  #####.#####S....##p.####################
+13  #####.######....#p/#####################
+14  #####..#####....p/######################
+15  #####..*......O./#######################
+16  #####./<<<<<<<<<########################
+17  #####E##################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (1,9)  air (2,9)  earth (3,9)  fire (8,9)
+Entities:
+  O  stone        boulder    at (14,15)
+  >  belt         belt       at (7,16)  9x1  <- sweep  speed -1
+  l  sweep        lever      at (10,10)  -> belt
+  E  lift         elevator   at (5,17)  <- turbine  mode powered  speed 0.7  path (5,17)-(5,10)
+  T  turbine      turbine    at (5,9)  -> lift  duration 330
+  W  pool         pool       at (7,10)  <- pad  duration 240
+  f  pad          freezepad  at (1,9)  -> pool
+  p  p1           plate      at (16,14)  -> bridge  weight heavy
+  p  p2           plate      at (17,13)  -> bridge  weight heavy
+  p  p3           plate      at (18,12)  -> bridge  weight heavy
+  D  bridge       door       at (9,6)  12x1  <- p1, p2, p3  invert
+  X  exit_11      exit       at (4,8)  fire
+  X  exit_12      exit       at (2,8)  air
+  X  exit_13      exit       at (33,4)  earth
+  X  exit_14      exit       at (36,4)  water
+  *  gemFire      gem        at (7,15)  fire
+  *  gemWater     gem        at (24,3)  water
+  *  gemEarth     gem        at (37,5)  earth
+  *  gemAir       gem        at (7,3)  air
+```

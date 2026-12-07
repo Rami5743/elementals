@@ -6428,6 +6428,51 @@
   ]
  },
  {
+  "id": "halfpipe",
+  "name": "Halfpipe",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "motor",
+  "core": "catch-the-stone-on-its-way-back",
+  "ideas": [
+   "halfpipe-catch-from-behind",
+   "belt-cargo",
+   "twist-stranding"
+  ],
+  "order": 389,
+  "line": "a rolling stone in a valley comes back. Sent down into the halfpipe it crosses the bottom, climbs about a tile up the far slope and rolls back down, so it stays on the far side only against somebody who followed it in and is *below* it when it turns (`halfpipe-catch-from-behind`).",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:rolling-boulder",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:one-way",
+   "tile:slope",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "handbrake",
   "name": "Handbrake",
   "source": "mine",
