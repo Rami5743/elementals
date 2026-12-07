@@ -1,0 +1,175 @@
+{
+  "id": "mezzanine",
+  "name": "Mezzanine",
+  "order": 387,
+  "description": "One lift, two halves, and a low roof over one of them. The stone always goes to the top; Earth never does.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Look at the roof over each half of the lift. Where does a rider in each half get off?",
+    "Anyone riding under the low roof stops the whole lift at the mezzanine, and it carries on as soon as they step off. The stone fills the other half, so it always goes to the top.",
+    "Air rides to the mezzanine first and stands in the mist under the gratings. Then Earth rides beside the stone, climbs from Air's head to the loft and pushes the stone off the top into the scale. Fire rides up next, to the lever in the lava, for Water's own ride."
+  ],
+  "tiles": [
+    "########################################",
+    "####################...............###.#",
+    "#.................##...............###.#",
+    "#.................#....................#",
+    "#....................####S#########LLL##",
+    "#...###############..###################",
+    "#===###############.####################",
+    "#...###############.####################",
+    "#===###############.####################",
+    "#...###############.####################",
+    "#===..............#.####################",
+    "#.................#.####################",
+    "#...................####################",
+    "#VVV##############..####################",
+    "##################..####################",
+    "##################..####################",
+    "#...................####################",
+    "#...................####################",
+    "####................####################",
+    "#...................####################",
+    "#WWW##############..####################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      5,
+      19
+    ],
+    "fire": [
+      8,
+      19
+    ],
+    "air": [
+      11,
+      19
+    ],
+    "earth": [
+      14,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 18,
+      "y": 20,
+      "w": 2,
+      "path": [
+        [
+          18,
+          20
+        ],
+        [
+          18,
+          5
+        ]
+      ],
+      "speed": 2.5
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 19,
+      "y": 19
+    },
+    {
+      "id": "l1",
+      "type": "lever",
+      "x": 2,
+      "y": 19,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "lever",
+      "x": 36,
+      "y": 3,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 20,
+      "y": 5,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 25,
+      "y": 1,
+      "h": 3
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 38,
+      "y": 3
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 1,
+      "y": 19
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 10,
+      "y": 2
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 1,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 27,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 30,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 33,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 28,
+      "y": 2
+    }
+  ]
+}
