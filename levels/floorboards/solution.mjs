@@ -22,12 +22,12 @@ function* climbToGallery(c) {
 }
 
 /** Through the door into the room, then down onto its floor. */
-function* intoRoom(c, x) {
-  yield* go(c, 15);
+function* intoRoom(c, wait, x) {
+  yield* go(c, wait);
   yield* until(c, () => dOpen(c), 0, 3000, 'the door to open');
   yield* until(c, () => c.tx >= 18.4, IN_RIGHT, 300, 'through the door');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 8 * TILE - 1, 0, 120, 'landing in the room');
-  yield* go(c, x);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the room');
+  if (x) yield* go(c, x);
 }
 
 function* toExits(c, x) {
@@ -38,9 +38,10 @@ function* toExits(c, x) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
+  yield* waitFlag(c, 'water-up');
   yield* climbToGallery(c);
   c.flag('air-up');
-  yield* intoRoom(c, 24);
+  yield* intoRoom(c, 14, 22.5);
   yield* waitFlag(c, 'pound');
   yield* toExits(c, 29);
   yield* leap(c, 35, 30);
@@ -49,11 +50,12 @@ const air = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* waitFlag(c, 'air-up');
   yield* climbToGallery(c);
   c.flag('water-up');
-  yield* intoRoom(c, 25);
-  yield* leap(c, 27, 30); // onto the ledge, onto the pad
+  yield* intoRoom(c, 15, 0);
+  yield* go(c, 24.6);
+  yield* jump(c, 1, { hold: 30, steerUntil: 27 }); // onto the ledge, onto the pad
+  yield* go(c, 27);
   c.flag('water-on-pad');
   yield* waitFlag(c, 'earth-across');
   yield* go(c, 25.2); // walk off the ledge into the hole
@@ -63,11 +65,10 @@ const water = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* waitFlag(c, 'water-up');
+  yield* waitFlag(c, 'air-up');
   yield* climbToGallery(c);
   c.flag('fire-up');
-  yield* go(c, 14); // touches the torch
-  yield* intoRoom(c, 22);
+  yield* intoRoom(c, 13, 20.5); // passes the torch on the way
   yield* waitFlag(c, 'pound');
   yield* toExits(c, 29);
   yield* go(c, 35);
@@ -79,7 +80,7 @@ const earth = function* (c) {
   yield* until(c, () => ent(c, 'stone').s.x >= 12 * TILE - 1, IN_RIGHT, 600, 'the stone onto the plate');
   yield* waitFlag(c, 'fire-up');
   yield* climbToGallery(c);
-  yield* intoRoom(c, 20);
+  yield* intoRoom(c, 12, 19);
   yield* waitFlag(c, 'water-on-pad');
   // pound: jump, then Down in the air
   for (let t = 0; t < 120; t++) {
