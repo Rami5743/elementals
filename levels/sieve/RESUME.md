@@ -22,6 +22,9 @@ Redesigned to avoid a restart trap: the stone starts on the `=` shaft foot over 
 moves it, so it can never sit on the foot with the lift above). Air's exit at T; Earth + Fire exits in
 MR bay behind the gate (sludge sill). Earth runs Fire's ride from lever_mid. check passes, 33.3 s.
 
+## Status 17:14
+MR lever replaced by a heavy plate (Earth only); back draught for Air; 3 shortcuts proven; NOTES written.
+
 ## Next
 shortcuts (stone held from below; Fire holds gate while Earth on door), NOTES, meta, ideas.mjs, novelty,
 audit, gem-spots, build, catalog.

@@ -72,12 +72,12 @@ function* earth(c) {
   yield* wait(c, 10);
   c.flag('earthAboard');
   yield* until(c, () => stoppedUnderDoor(c), 0, 900, 'Earth to stop under the door');
-  yield* go(c, 24);
-  yield* jump(c, 0); // the gem over the lever
+  yield* go(c, 22);
+  yield* jump(c, 0); // the gem
   yield* waitFlag(c, 'fireAboard');
-  yield* interact(c); // up: Fire stops under the door
+  yield* go(c, 24); // onto the heavy plate that works the lift: up, and Fire stops under the door
   yield* until(c, () => c.player('fire').x > ROW(21), 0, 900, 'Fire off the lift');
-  yield* interact(c); // and down again, before the lift lifts the stone off the door
+  yield* go(c, 22.5); // and off it again, before the lift lifts the stone off the door
   yield* waitFlag(c, 'fireUp');
   yield* until(c, () => stoneOnDoor(c) && gate(c).open >= 120, 0, 1200, 'the gate to open');
   yield* until(c, () => c.player('fire').x > ROW(28), 0, 600, 'Fire through the gate');
@@ -140,11 +140,11 @@ function* earthOnTheDoor(c) {
   yield* wait(c, 10);
   c.flag('earthAboard');
   yield* until(c, () => stoppedUnderDoor(c), 0, 900, 'Earth to stop under the door');
-  yield* go(c, 24);
+  yield* go(c, 22.5);
   yield* waitFlag(c, 'fireAboard');
-  yield* interact(c);
+  yield* go(c, 24);
   yield* until(c, () => c.player('fire').x > ROW(21), 0, 900, 'Fire off the lift');
-  yield* interact(c);
+  yield* go(c, 22.5);
   yield* waitFlag(c, 'fireReady');
   yield* go(c, 21.5);
   yield* jump(c, -1, { hold: 14, steerUntil: 20 }); // up onto the shaft door: the plate over it
@@ -154,6 +154,31 @@ function* earthOnTheDoor(c) {
   yield* go(c, 31, { noHop: true, max: 900 });
 }
 
+/** Air does her part, then comes down the shaft to work the middle room's plate for Fire. */
+function* airRunsTheLift(c) {
+  yield* air(c);
+  yield* waitFlag(c, 'earthHome');
+  yield* go(c, 24.8);
+  yield* jump(c, -1, { hold: 14, steerUntil: 21.4 }); // over the turbine, so the door stays shut
+  yield* until(c, () => c.me.grounded === 1 && c.me.y > ROW(7), IN_LEFT, 300, 'Air down onto the stone');
+  yield* until(c, () => c.tx >= 22 && c.me.grounded === 1, IN_RIGHT, 300, 'Air into the middle room');
+  yield* go(c, 24); // the heavy plate: she is too light for it
+  yield* wait(c, 600);
+}
+
+/** Earth rides up and goes straight home, leaving the plate to Air. */
+function* earthGoesHome(c) {
+  yield* waitFlag(c, 'stoneSet');
+  yield* go(c, 20, { tol: 3 });
+  yield* wait(c, 10);
+  c.flag('earthAboard');
+  yield* until(c, () => stoppedUnderDoor(c), 0, 900, 'Earth to stop under the door');
+  yield* until(c, () => gate(c).open >= 120, 0, 1200, 'the gate to open');
+  yield* hopSill(c);
+  yield* go(c, 31);
+  c.flag('earthHome');
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
@@ -161,6 +186,7 @@ export const solutions = {
     scripts: { fire, earth, air },
     shortcuts: [
       { name: 'The stone holds the gate from under the shut door', scripts: { air: airIdlesAtTop, fire: fireHoldsStoneUnder, earth: earthWantsARide } },
+      { name: 'Air comes down and works the lift for Fire', scripts: { air: airRunsTheLift, fire, earth: earthGoesHome } },
       { name: 'Earth stands on the shaft door while Fire props the gate', scripts: { air: airIdlesAtTop, fire: firePropsTheGate, earth: earthOnTheDoor } },
     ],
   }],
