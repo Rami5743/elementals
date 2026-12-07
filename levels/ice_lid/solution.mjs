@@ -76,7 +76,7 @@ const fire = [
       yield* go(c, 15.5);
       yield* upThrough(c, 16);
       yield* upThrough(c, 14);
-      yield* upThrough(c, 13);
+      yield* upThrough(c, 12);
       yield* go(c, 18);
       yield* until(c, () => gone(c, 'low'), IN_RIGHT, 300, 'the low block to melt');
     },
@@ -87,10 +87,9 @@ const fire = [
     *run(c) {
       yield* until(c, () => c.ent('gate2').s.open >= 90, 0, FOREVER, 'gate 2 to open');
       yield* go(c, 10);
-      yield* upThrough(c, 11);
-      yield* upThrough(c, 9);
-      yield* upThrough(c, 7);
-      yield* upThrough(c, 5);
+      yield* upThrough(c, 10);
+      yield* upThrough(c, 8);
+      yield* upThrough(c, 6);
       yield* upThrough(c, 4);
       yield* leap(c, 12);
     },
@@ -100,7 +99,6 @@ const fire = [
     done: (c) => gone(c, 'high'),
     *run(c) {
       yield* go(c, 22.5);
-      yield* dropDown(c);
       yield* dropDown(c);
       yield* dropDown(c);
       if (!haveGem(c)) {
@@ -115,8 +113,7 @@ const fire = [
     done: (c) => c.bottom <= 4 * TILE && c.tx >= 24,
     *run(c) {
       yield* go(c, 22.5);
-      yield* upThrough(c, 7);
-      yield* upThrough(c, 5);
+      yield* upThrough(c, 6);
       yield* upThrough(c, 4);
       yield* leap(c, 25);
     },
@@ -144,7 +141,7 @@ function* fireStepsOntoHerHead(c) {
   yield* go(c, 15.5);
   yield* upThrough(c, 16);
   yield* upThrough(c, 14);
-  yield* upThrough(c, 13);
+  yield* upThrough(c, 12);
   yield* go(c, 18);
   for (let t = 0; t < 2000; t++) {
     if (c.bottom <= 4 * TILE + 1) break;
@@ -169,19 +166,42 @@ function* airClimbsFiresRoad(c) {
   yield* go(c, 16); // across the lift while it waits, and through the crawl
   yield* upThrough(c, 16);
   yield* upThrough(c, 14);
-  yield* upThrough(c, 13);
+  yield* upThrough(c, 12);
   yield* go(c, 14);
   yield* go(c, 10); // gate 2 is shut: nothing waits under the high block
-  yield* upThrough(c, 11);
-  yield* upThrough(c, 9);
-  yield* upThrough(c, 7);
-  yield* upThrough(c, 5);
+  yield* upThrough(c, 10);
+  yield* upThrough(c, 8);
+  yield* upThrough(c, 6);
   yield* upThrough(c, 4);
   yield* go(c, 33);
   yield* until(c, () => false, 0, 6000, 'home');
 }
 function* fireWaitsInHisCell(c) {
   yield* until(c, () => false, 0, 6000, 'waiting');
+}
+
+/** Air hops on the lift at the foot of the shaft, head up towards the low seat, so that Fire can slip
+ *  out of his cell without anybody waiting under the ice, and then ride the lift himself. */
+function* airHopsAtTheFoot(c) {
+  for (let t = 0; t < 4000; t++) {
+    const onLift = Math.abs(c.cx - 20.5 * TILE) < 14;
+    const liftDown = liftY(c) >= 18 * TILE - 1;
+    if (onLift && !liftDown && c.bottom < 18 * TILE - 1) { yield IN_RIGHT; continue; } // never ride it away
+    if (liftDown && !onLift) { yield c.cx < 20.5 * TILE ? IN_RIGHT : IN_LEFT; continue; }
+    if (liftDown && onLift) { yield grounded(c) ? IN_JUMP : (t % 2 ? IN_JUMP : 0); continue; }
+    yield c.cx < 22 * TILE ? IN_RIGHT : 0;
+  }
+}
+function* fireSlipsOutAndRides(c) {
+  yield* go(c, 6);
+  yield* until(c, () => c.ent('cellgate').s.open >= 30, 0, 4000, 'the cell gate to open a crack');
+  yield* until(c, () => c.tx >= 9, IN_RIGHT, 200, 'slipping out');
+  yield* go(c, 19);
+  yield* until(c, () => liftY(c) >= 18 * TILE, 0, 2000, 'the lift');
+  yield* go(c, 20);
+  yield* until(c, () => c.bottom <= 4 * TILE + 1, 0, 3000, 'riding up through the ice');
+  yield* go(c, 31);
+  yield* until(c, () => false, 0, 6000, 'home');
 }
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -193,6 +213,7 @@ export const solutions = {
       shortcuts: [
         { name: 'Fire walks off the pocket onto Air\'s head as the low block goes (Air in the middle of the lift)', scripts: { fire: fireStepsOntoHerHead, air: airRidesNormally } },
         { name: 'Fire walks off the pocket onto Air\'s head as the low block goes (Air at the pocket edge of the lift)', scripts: { fire: fireStepsOntoHerHead, air: airRidesHuggingThePocket } },
+        { name: 'Air hops at the foot of the shaft to flick the low seat, Fire slips out and rides', scripts: { fire: fireSlipsOutAndRides, air: airHopsAtTheFoot } },
         { name: 'Air walks round into Fire\'s side and climbs his road to the loft', scripts: { fire: fireWaitsInHisCell, air: airClimbsFiresRoad } },
       ],
     },
