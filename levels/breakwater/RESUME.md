@@ -1,29 +1,27 @@
 # RESUME: Breakwater (2p Water+Earth, motor on, order 194)
 
-Design: Earth's rolling stone must stop on the last tile of a one-tile lake at the lip of a drop; the only
-place to stand in its way is mid-air, where a timed updraft holds Water at the stone's height. The blower is
-behind a gate that latches only when something heavy falls down the drop, so the first stone is let go and a
-conveyor + stone lift bring it back.
+Session 2 (2026-12-07): trap work in progress, not ready to merge.
 
-Passes: `kit.mjs check` no problems (34.5 s, 2/2 gems, 3 shortcuts fail), novelty PASS (invented,
-`buffer-hangs-in-the-draught`), audit ok, build + catalog done.
+What was found (measured with probe shortcuts):
+- The pocket trap is real but was only the visible half. Worse: while the stone waits on the lift at
+  the top, the lift is held up and only Earth can push the stone off. An Earth who is in the basin
+  then (he gets there whenever he is on the slope side as the stone arrives) can never get back up.
+- Water riding the conveyor she just started arrives at the lift ahead of the stone; the stone stops
+  half on the platform against her, the lift scoops it and it wedges at row 16: jammed for good.
+- Not workable: a platform may not overlap rock; the map edge counts as floor (opening row 21 just
+  moves the pocket down a row); platforms do not press plates; drop-in loading (belt to the shaft
+  edge) lets an overhanging stone call the lift and get scooped half on.
 
-Open problem (blocks merge): a lift-shaft trap. The lift (x=9, path (9,20)->(9,7), heavy plates in every shaft
-row) stays at the top while anything heavy is aboard. If a player walks the tunnel to the shaft bottom while the
-platform is up (the stone waiting at the top, or Earth standing on it), they fall into tile (9,20) under the
-platform's bottom stop, and the platform comes down onto them. The same happens to a stone that arrives while
-Earth holds the lift at the top.
+Built now:
+- Ramp moved to x=11, one tile of mud at (10,20) between its foot and the lift. The rolling stone
+  crosses it; Earth swims it; Water cannot reach the shaft bottom at all (she dies in mud).
+  Earth can never be pinned in the pocket (the lift only comes down after Earth pushes the stone).
+- A one-way stair (x=6-7, ledges every two rows) from the pocket up to the start room: the way back
+  for Earth while the stone holds the lift at the top. Reachable only through the pocket.
+- Earth's intended route goes through it: he follows the first stone down, rides the belt past his
+  gem while the stone rides up, drops into the pocket under the raised lift, climbs the stair, and
+  pushes on cue. The trap scenario is in the recorded solution.
+- Water's gem moved to (14,18) so the belt does not carry her near the mud for it.
 
-Options tried in my head, not built:
-- Wall off the tunnel end: every opening the stone (32 px) passes, a player (28-30 px) passes too. Plates cannot
-  tell the stone from Earth, and a door keyed to the cradle plates opens while the platform is still coming
-  down.
-- Clearance under the platform (option 3): moving the bottom stop to row 19 leaves 48 px under it. But then the
-  stone has to be delivered flush from the belt, and the stone that straddles the belt end trips the bottom plate
-  early and jams (measured earlier). Would need the whole lower floor shifted up a row and the ramp redone.
-- An exit from the pocket: the belt (row 19) caps everything to the right, and the shelf/slope rock is to the left.
-
-Next thing to try: shift the basin one row up (belt to row 18, ramp '/' at (10,18), bottom stop at row 19, pocket
-row 20) and add a passage from the pocket at (10..11,20) up to the tunnel through a one-tile slot that lies
-behind the ramp, so the stone cannot reach it. Then add a shortcut that walks a player into the shaft bottom while
-the stone waits on the lift and shows the level still finishes.
+Check: no problems, 29.5 s (needs >= 30 s). Todo: solve time, gem placement (gem-spots), shortcut
+for the stair (does it skip anything?), NOTES/hints, review checklist, build + catalog, delete this.

@@ -32,7 +32,7 @@ const water = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 18 * TILE - 1, IN_LEFT, 200, 'the bottom of the drop'); // hug the lake's side, clear of the chimney
   yield* interact(c); // the conveyor: the stone rides back to the lift
   // her gem is down the tunnel: the belt takes her there, and she walks back against it
-  yield* until(c, () => c.tx <= 12.5, IN_LEFT, 900, 'her gem in the tunnel');
+  yield* until(c, () => c.tx <= 14.5, IN_LEFT, 900, 'her gem in the tunnel');
   yield* overTheStone(c); // it comes along the belt behind her: hop it where the tunnel is tall
   yield* until(c, () => c.tx >= 22.3, IN_RIGHT, 900, 'back against the belt');
   // the chimney (always on) lifts her to the ledge
@@ -51,6 +51,17 @@ const water = function* (c) {
   yield* go(c, 36);
 };
 
+/** Up the stair from the pocket under the lift to the start room: one-way ledges every two rows. */
+function* upTheStair(c) {
+  yield* until(c, () => c.tx <= 6.9 && c.me.grounded === 1, IN_LEFT, 300, 'the foot of the stair');
+  for (let n = 0; n < 12 && c.bottom > 7 * TILE + 1; n++) {
+    const from = c.bottom;
+    for (let t = 0; t < 22; t++) yield IN_JUMP;
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'a stair landing');
+    if (c.bottom >= from) throw new Error(`earth did not climb from row ${from / TILE}`);
+  }
+}
+
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
   // the stone goes down the shaft onto the lift, and comes up at the head of the slope
@@ -59,9 +70,21 @@ const earth = function* (c) {
   yield* until(c, () => stoneAtTop(c), 0, 900, 'the stone to come up the lift');
   // the first one has to go: only something heavy falling down the drop unlocks the blower
   yield* until(c, () => c.ent('stone').s.x > 10.5 * TILE, IN_RIGHT, 300, 'the first push');
-  yield* go(c, 7.5); // off the lift, so it can go down for the stone
   c.flag('letGo');
-  yield* until(c, () => stoneAtTop(c), 0, 3000, 'the stone to come round again');
+  // after it, across the top of the shaft before the lift sinks, and down the slope
+  yield* until(c, () => c.tx >= 11, IN_RIGHT, 300, 'the head of the slope');
+  yield* go(c, 17);
+  // his gem is in the tunnel: once the stone is riding the lift, down the drop and along the belt
+  yield* until(c, () => c.ent('stone').s.x < 9.5 * TILE && c.ent('stone').s.y < 17 * TILE, 0, 1500, 'the stone on the lift');
+  for (let t = 0; t < 60; t++) yield IN_RIGHT | (t > 8 && t < 26 ? IN_JUMP : 0);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, IN_RIGHT, 300, 'the bottom of the drop');
+  yield* until(c, () => c.tx <= 16.5, IN_LEFT, 300, 'his gem in the tunnel');
+  // the stone holds the lift up at the top: he goes into the pocket under it, and up the stair
+  yield* until(c, () => c.tx <= 9.6 && c.bottom >= 21 * TILE - 1, IN_LEFT, 400, 'the pocket under the lift');
+  c.flag('pocket');
+  yield* upTheStair(c);
+  yield* go(c, 7.5);
+  yield* until(c, () => stoneAtTop(c), 0, 900, 'the stone at the top');
   c.flag('stoneUp');
   yield* waitFlag(c, 'hover');
   yield* until(c, () => c.ent('stone').s.x > 10.5 * TILE, IN_RIGHT, 300, 'the push');
@@ -71,14 +94,6 @@ const earth = function* (c) {
   yield* go(c, 19);
   yield* waitFlag(c, 'ledge');
   yield* go(c, 20); // onto the floating stone
-  // his gem is in the tunnel: down the drop, round the stone's circuit, and back
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, IN_RIGHT, 300, 'the bottom of the drop');
-  yield* until(c, () => c.tx <= 16.5, IN_LEFT, 300, 'his gem in the tunnel');
-  yield* until(c, () => c.tx <= 9.6 && c.bottom >= 19 * TILE, IN_LEFT, 600, 'onto the lift');
-  yield* until(c, () => c.bottom <= 7 * TILE + 2, 0, 600, 'the top of the lift');
-  yield* until(c, () => c.tx >= 12, IN_RIGHT, 300, 'the slope');
-  yield* go(c, 19);
-  yield* go(c, 20); // onto the stone again
   yield* leap(c, 24); // to the ledge
   yield* go(c, 26);
 };
