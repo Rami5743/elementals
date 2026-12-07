@@ -2,7 +2,7 @@
   "id": "halfpipe",
   "name": "Halfpipe",
   "order": 389,
-  "description": "The stone rolls back. Catch it from behind.",
+  "description": "Send the stone into the halfpipe. It comes back, unless somebody is behind it.",
   "supports": [
     [
       "fire",
@@ -11,8 +11,12 @@
       "air"
     ]
   ],
-  "parTicks": 3900,
-  "hints": [],
+  "parTicks": 5100,
+  "hints": [
+    "Watch what the stone does on the far slope when nobody is in the halfpipe: it climbs, stops, and rolls back.",
+    "A stone stops against whoever is in its way. Standing in front of it on the far slope only turns it round; you have to be below it when it turns.",
+    "Whoever stays behind waits in the canal mouth under the lip, runs after the stone the moment it lands, and stays under it on the far slope until the others are across. Only Fire can stay behind: Air has to lift him out."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -27,8 +31,8 @@
     "#####=WW#\\......########################",
     "#####.####\\.....########################",
     "#####.#####\\....##..####################",
-    "#####.#######...#./#####################",
-    "#####.#######..../######################",
+    "#####.######S...#./#####################",
+    "#####..######..../######################",
     "#####.........../#######################",
     "#####...........########################",
     "#####=##################################",
