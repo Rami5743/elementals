@@ -714,3 +714,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'key-hangs-over-the-other-lake': { kind: 'spine', note: "A switch that answers to one element (a freeze pad only Water works, a torch only Fire lights) hangs a body high over the OTHER element's liquid, in the middle of a lake under a two-tile roof nobody can jump into. A liquid is a floor to its owner and the owner's head is a floor to a rider (measured: a freeze pad senses overlap, so Water standing on Fire in lava under a pad hung two rows above the lava freezes its pool), so every key is worked from the shoulders of the partner whose liquid it hangs over, as they wade in: Water freezes Fire's ford from his head in the lava, Fire lights the torch from hers in the pond. Each player is the other's ladder to their own key, and the carrier never gets anything from the key they carry the other to." },
 });
+
+// Coined while building Breakwater (2026-12-07).
+Object.assign(IDEAS, {
+  'buffer-hangs-in-the-draught': { kind: 'spine', note: "A rolling stone runs over a liquid as if it were floor and stops only against a body in its way, and a stone that stops on open water can never be moved again (nobody pushes a float in an open lake). Put the one place it must stop on the last tile of a lake, at the lip of a drop, and the only place to stand in its way is mid-air over the drop: a timed updraft holds Water there at the stone's height, while Earth falls straight through it. Standing on the lake itself is no good: the stone arrives at bank height and slides onto the head of whoever stands in the water." },
+});

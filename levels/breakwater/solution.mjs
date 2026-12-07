@@ -83,9 +83,54 @@ const earth = function* (c) {
   yield* go(c, 26);
 };
 
+// ---- shortcuts that must fail ----
+
+/** Earth sends the stone straight down and tries to cross on it wherever it ends up. */
+const earthStraight = function* (c) {
+  yield* until(c, () => c.ent('stone').s.y > 7 * TILE, IN_RIGHT, 600, 'the stone into the shaft');
+  yield* go(c, 7.5);
+  yield* until(c, () => stoneAtTop(c), 0, 900, 'the stone to come up the lift');
+  yield* until(c, () => c.ent('stone').s.x > 10.5 * TILE, IN_RIGHT, 300, 'the push');
+  yield* until(c, () => c.tx >= 12, IN_RIGHT, 900, 'the slope');
+  yield* go(c, 19);
+  yield* go(c, 20); // onto the stone, if it is there
+  yield* leap(c, 24);
+  yield* go(c, 26);
+};
+/** Water stands on the lake itself, in the stone's way. */
+const waterOnTheLake = function* (c) {
+  yield* until(c, () => c.me.grounded === 1 && c.tx < 21, IN_LEFT, 300, 'the lake');
+  yield* holdAt(c, 20.5, () => false, 5000, 'nothing');
+};
+/** Water hangs in the always-on chimney instead of the timed updraft. */
+const waterInTheChimney = function* (c) {
+  yield* go(c, 23.5);
+  yield* holdAt(c, 22.5, () => false, 5000, 'nothing');
+};
+/** Earth jumps the lake from the bank, with no stone. */
+const earthJumpsTheLake = function* (c) {
+  yield* until(c, () => c.ent('stone').s.y > 7 * TILE, IN_RIGHT, 600, 'the stone into the shaft');
+  yield* go(c, 7.5);
+  yield* until(c, () => stoneAtTop(c), 0, 900, 'the stone to come up the lift');
+  yield* until(c, () => c.ent('stone').s.x > 10.5 * TILE, IN_RIGHT, 300, 'the push');
+  yield* until(c, () => c.tx >= 12, IN_RIGHT, 900, 'the slope');
+  yield* go(c, 17);
+  for (let t = 0; t < 60; t++) yield IN_RIGHT | (t > 8 && t < 26 ? IN_JUMP : 0);
+  yield* go(c, 26);
+};
+const waterIdle = function* (c) { yield* until(c, () => false, 0, 6000, 'nothing'); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
-  sets: [{ elements: ['water', 'earth'], scripts: { water, earth } }],
+  sets: [{
+    elements: ['water', 'earth'],
+    scripts: { water, earth },
+    shortcuts: [
+      { name: 'Water stops the stone standing on the lake', scripts: { water: waterOnTheLake, earth: earthStraight } },
+      { name: 'Water stops the stone from the always-on chimney', scripts: { water: waterInTheChimney, earth: earthStraight } },
+      { name: 'Earth jumps the lake from the bank', scripts: { water: waterIdle, earth: earthJumpsTheLake } },
+    ],
+  }],
   roles: {
     'water,earth': {
       water: 'Starts the conveyor, switches the updraft on from the far ledge and hangs in it at the lip of the drop to stop the stone.',
