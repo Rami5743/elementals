@@ -9781,6 +9781,42 @@
   ]
  },
  {
+  "id": "sieve",
+  "name": "Sieve",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "stone-must-pass-the-shaft-door-to-be-set-down-on-it",
+  "ideas": [
+   "door-in-the-shaft-sieves-the-lift",
+   "twist-backwards",
+   "hold-switch"
+  ],
+  "order": 292,
+  "line": "a door in the shaft that sieves the lift. A shut door across a lift shaft lets the empty platform straight through but stops whatever rides on it: going up, the load stops with its head under the door and the lift waits beneath it; coming down, the load is set down on top of the door and the platform goes on without it. So the door, not the lift's path, decides where a load gets off, and the stone can only be set down on the door by a lift that comes from *above* it.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:lever",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "signal_fire",
   "name": "Signal Fire",
   "source": "mine",

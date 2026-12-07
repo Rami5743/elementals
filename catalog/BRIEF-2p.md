@@ -84,6 +84,7 @@ together. `twist-undo`×47, `twist-order`×20, `machine-strands-operator`×20, `
 - `hatches-cross-the-liquids` — Every way down is a hatch its owner cannot open, and the top of each hatch can only be reached through its owner's own liquid: Water's hatch is a trapdoor in the open floor that only Fire's lamp opens, Fire's is a block of flames at the end of a one-tile lava tunnel nobody else can walk, so Water can never put it out from above. She has to be let down first and put it out by jumping into it from the pocket underneath, which is where Fire then lands. The obvious plan (Water burns Fire's way open, then he opens hers) is backwards: the one who goes down first is the only one who can open the second hatch. Air's floor lies the same way at the end of a one-tile mist tunnel, a trapdoor whose plate is underneath it in Water's tunnel, which Water only reaches once Air, on a perch in the mist, has dropped her through a drain: each hatch is opened from below by the partner its owner has just let down. Whoever is down then keeps a way open for whoever is still up (Air's deck and Water's valve, each in her own liquid at opposite ends of the map, are the two keys of the gale that takes Fire round).
 - `keeper-climbs-out-over-the-relief` — Every gate's plate lies at the bottom of a pit three tiles deep, deeper than anyone but Air can jump, so whoever keeps a gate is held in its pit, and the only way out is up over whoever drops in beside them: the keeper climbs onto the relief's head and jumps clear, and the relief inherits both the post and the prison. Posts therefore change hands, never empty, and the last relief of every pit has to be something that never needs to leave: a crate, or Air, who jumps out alone and drops the post doing it, so she can only be the last keeper of a gate she has her own way round. A pit floored with one element's liquid takes only that element as keeper, so no body can ever relieve her and only an object can; if that object is released by her own plate, she has to go down first and wait for it.
 - `foot-plate-in-its-own-gust` — A gale that lifts everyone but Earth blows only while its foot plate is held, and the plate lies in a little gust of its own (strength 2, measured: Fire, Water and Air are lifted off it at once and hover above it, never touching the sensor; Earth stands on it as if it were still air), so the only body that can keep the wind on for the others is the one body the wind will never carry. Earth therefore sends everyone else up and is always left at the bottom, and goes up last on a partner's head inside a clock a partner starts from upstairs, from their own liquid. Who can carry him depends on the strength: at 2.0 only Air (Fire carrying Earth does not rise), at 2.7 Fire too, from the lava under the column, so at the strong gale the obvious carrier is the one needed on the clock. A light player standing on the foot plate is no cheaper Earth: the gust keeps them off it.
+- `door-in-the-shaft-sieves-the-lift` — A shut door across a lift's shaft is a sieve: the empty platform passes straight through it, but whatever rides the platform cannot (measured: going up, a rider or stone stops with its head under the door and the lift waits beneath it; coming down, the load is set down on top of the door and the platform goes on without it). So the door, not the lift's path, decides where a load gets off, and one door gives two stops: a body below it from underneath, on top of it from above. With a heavy plate hung on each side of the door the stone is a key either way, but only a stone set down from above leaves the lift free for the riders who still need it; a stone held from below stalls the lift under it. So the stone has to be taken up past the door while it is held open, and brought back down after it has shut.
 
 ## Pairings not yet seen at this count
 
@@ -95,12 +96,12 @@ target.
 - glide-passenger + lock-per-element
 - lock-per-element + wader-is-the-ladder
 - air-pumps-the-plank + twist-undo
-- liquid-lane + post-on-the-trapdoor
 - bridges-hang-from-one-rope + shared-switch-two-gates
 - lock-per-element + two-weights-trade-posts
 - lock-per-element + low-roof-no-jump
 - ballast-rides-into-the-wrong-bath + lock-per-element
 - press-cascade-strands-a-keeper-per-floor + twist-undo
+- glide-dismount + outweighed-holds-the-key
 
 ## This repo's 2-player levels
 
