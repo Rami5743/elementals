@@ -32,15 +32,21 @@ function* air(c) {
   yield* until(c, () => c.player('water').x > 25.7 * TILE, 0, 3000, 'Water past the sluice');
   yield* go(c, 4); // into her mist: the seat opens the lava tunnel
   yield* until(c, () => fireAt(c, 26.5, 29) && c.player('fire').y < 9 * TILE, 0, 3000, 'Fire through the tunnel');
-  yield* go(c, 2); // the tunnel shuts behind him
-  yield* until(c, () => lit(c) && fireInHall(c), 0, 4000, 'Fire back in the hall with the torch lit');
-  yield* go(c, 4); // open the tunnel for his second trip
-  yield* until(c, () => fireAt(c, 18, 40), 0, 2000, 'Fire through the tunnel again');
-  yield* go(c, 1); // her hatch: open since the torch was lit
+  yield* go(c, 2); // the tunnel shuts behind him, and Water's sluice opens again
+  // Her own way down: the mist tunnel under the hall, to the flames at its end.
+  yield* until(c, () => lit(c), 0, 4000, 'Fire to light the torch');
+  yield* go(c, 1);
+  yield* landBelow(c, 10.5);
+  yield* go(c, 9); // onto her flames
+  yield* until(c, () => gone(c, 'airflames'), 0, 3000, 'Water to put out her flames from below');
+  yield* until(c, () => c.me.grounded === 1 && feet(c) > 13.9, 0, 300, 'Air down onto the grating');
+  yield* until(c, () => feet(c) > 15, IN_DOWN, 60, 'Air through the grating');
   yield* landBelow(c, 18.5);
   yield* go(c, 5); // her gem is up under the roof of her room: a jump only she has
   yield* until(c, () => c.me.y < 15.6 * TILE, IN_JUMP, 60, 'Air up to her gem');
   yield* landBelow(c, 18.5);
+  yield* go(c, 2); // the deck in her room opens the tunnel for Fire's second trip
+  yield* until(c, () => fireAt(c, 18, 40), 0, 3000, 'Fire through the tunnel again');
   yield* go(c, 8);
 }
 
@@ -53,6 +59,16 @@ function* water(c) {
   yield* until(c, () => gone(c, 'flames'), IN_JUMP, 60, 'the flames to go out'); // jump into them from below
   yield* landBelow(c, 10.5);
   yield* go(c, 27);
+  // The torch Fire lights on his way round opens the drain in her crawl; the sluice is open while
+  // Air's hall seat is empty.
+  yield* until(c, () => isOpen(c, 'drain') && isOpen(c, 'sluice'), 0, 4000, 'the drain and the sluice');
+  yield* bound(c, 25); // up out of the pocket into her crawl
+  yield* go(c, 13); // she falls through the drain into the spur under Air's tunnel
+  yield* landBelow(c, 12.5);
+  yield* go(c, 9); // the cell under Air's flames
+  yield* until(c, () => gone(c, 'airflames'), IN_JUMP, 60, "Air's flames to go out"); // from below again
+  yield* landBelow(c, 13.5);
+  yield* go(c, 12);
 }
 
 function* fire(c) {
@@ -74,6 +90,7 @@ function* fire(c) {
   yield* go(c, 3);
   yield* landBelow(c, 8.5);
   yield* until(c, () => isOpen(c, 'gate'), 0, 2000, 'Air to open the tunnel again');
+  yield* bound(c, 6); // over Air's empty seat: its mist would kill him
   yield* go(c, 11);
   yield* bound(c, 13); // over Water's open hatch
   yield* go(c, 28);
