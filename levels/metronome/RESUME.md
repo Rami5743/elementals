@@ -1,6 +1,6 @@
 # RESUME — Metronome (3p, Water + Earth + Air, motor ON, order 293)
 
-Started 17:22 UTC. Milestone 1: design before JSON.
+Started 17:22 UTC. Milestone 2-3 (17:48): level validates, solution runs to the final race (Earth is shut out at the gate: tune fuse vs run).
 
 ## New behaviour (measured 17:28, probe in scratchpad/p3/probe1.mjs)
 A rolling boulder let go at the top of a V trough (two 45-degree slopes, 4 tiles deep) swings
