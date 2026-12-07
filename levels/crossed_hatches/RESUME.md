@@ -1,17 +1,17 @@
 # RESUME — crossed_hatches (3p, Fire + Water + Air, motor off, order 291)
 
 **Design.** Every way down is a hatch its owner cannot open, its top reachable only through its
-owner's own liquid. Fire's lamp opens Water's trapdoor; Water douses Fire's flames (end of the lava
-tunnel) from the pocket below; Fire's gale loop lights the torch, which opens a drain in Water's
-crawl down to a spur under Air's flames (end of a one-tile **mist** tunnel under the hall); Water
-douses those from below too, Air drops through a grating to her room and sits a second seat (the
-deck, wired to the tunnel gate only) for Fire's second trip.
+owner's own liquid: Water's trapdoor (Fire's lamp), Fire's flames at the end of the lava tunnel
+(Water from the pocket below), Air's flames at the end of a one-tile mist tunnel under the hall
+(Water from a cell below). Fire standing at home opens Air's hatch; Air's perch in her tunnel
+opens the drain that drops Water to the cell; Air's deck in her room blows the gale and opens the
+gate for Fire's loop (torch → Air's exit door) and his second trip home.
 
-**Passes (this commit):** `check` no problems, 3/3 gems, **25.9 s**. Old four shortcuts fail
-(the two "hatch" ones now fail for new reasons and must be renamed/rewritten).
+**Passes (this commit):** `check` no problems, 3/3 gems, **28.9 s**; the four old shortcuts still
+fail (two of them for new reasons, to rename).
 
-**Fails:** 25.9 s < 30 s: Water's new douse runs in parallel with Fire's walk back from the torch.
+**Fails:** 28.9 s < 30 s.
 
-**Next:** add a real dependency that serialises the new phase (e.g. the deck or Air's arrival must
-gate something Fire needs before his second trip, or the drain wired to need Fire elsewhere);
-then rename shortcuts, NOTES, hints, novelty, audit, build, catalog.
+**Next:** lengthen with real dependency — candidate: replace the crawl drain by a door in the
+pocket floor (← perch) leading to a long water tunnel left to the cell, so Water's walk is serial
+after the perch; then shortcuts, NOTES, hints, novelty, audit, build, catalog.
