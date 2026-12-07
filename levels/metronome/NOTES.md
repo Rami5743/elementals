@@ -1,100 +1,120 @@
 # Metronome
 
-**Introduces:** a rolling stone in a trough is a pendulum. Let go from the shelf at the top of one
-flank, it swings down, up the other flank, back again, and only comes to rest after a few swings.
-The gate is wired (inverted) to heavy plates under the stone's two resting places, the bottom of
-the trough and the shelf, so the gate is open exactly while the stone is anywhere else: while it
-swings, and while Earth is pushing it up the flank. The swing is a fuse.
+**Introduces:** a rolling stone in a trough is a pendulum. Let go at the top of one flank, it
+swings down, up the other flank, back again, and only comes to rest after a few swings (here,
+with a two-tile flat bottom, about 2.5 s). The gate is wired, inverted, to heavy plates under the
+stone's three resting places (the bottom of the trough, the shelf at the top of the right flank,
+the rim at the top of the left one), so the gate is open exactly while the stone is anywhere else:
+while it swings, and while Earth is pushing it up a flank. The swing is a fuse.
 
-Group: Water + Earth + Air. Motor: on (one race, retryable).
+Group: Water + Earth + Air. Motor: on (one race, retryable without loss).
 
 ## The intended solution
 
-1. Air rides the draught in the start room (it lifts only her) up into the loft, takes her gem
-   from the loft's roof and drops into the far room. She waits under the ledge.
+1. Air rides the draught in the start room (it lifts only her) into the loft, a one-tile crawl
+   floored with mist, and drops onto the raised block in the far room. She takes her gem with a
+   jump over the far room's floor (only she jumps that high) and waits at the block's foot as the
+   step.
 2. Water drops down the hole into the water-floored passage and walks to the hatch under the
-   trough. The hatch is shut.
-3. Earth goes through the mud tunnel (his alone) to the rim of the trough, takes his gem over the
-   rim, walks down and pushes the stone up the far flank onto the shelf. **The stone on the shelf
-   opens the hatch** (the shelf plate drives it, not inverted).
-4. Water goes through the hatch and climbs the one-way ledges of the shaft to its top, which is
-   the near end of the one-tile corridor, right at the gate.
-5. Earth hops over the stone on the shelf and pushes it off. It swings; the gate opens; Water
-   runs the swing: gate, then her own ford (water), then the far room. The hatch has shut behind
-   her, because the stone has left the shelf.
-6. The stone settles at the bottom and the gate shuts. Earth has the wrong half of the level: the
-   ford beyond the gate is water, and he would drown in it.
-7. Water climbs onto Air's head and from there onto the ledge (three tiles: neither can do it
-   alone, Air cannot use a freeze pad) and stands on the freeze pad. The ford freezes.
-8. Earth walks back down into the trough, hops over the stone to its left side and winds it up
-   onto the shelf a second time. He hops over it, pushes it off, and **races its swing**: off the
-   shelf, past the shaft top, through the gate before the stone settles, then over the ice. About
-   1.4 s of slack in the recorded run; the swing also dips the gate for a moment each time the
-   stone crosses the bottom plate, which costs a step, not the race.
-9. Everyone goes home: Earth to the first door, Air the second, Water drops off the ledge into the
-   third.
+   trough. The hatch is open only while the stone sits on the right-hand shelf.
+3. Earth goes through the mud tunnel to the stone, which starts on the left rim. He climbs onto
+   it for his gem (only the stone is high enough), gets down behind it and tips it into the
+   trough. It swings (the gate opens and shuts with it: this is the level showing its rule), then
+   settles at the bottom.
+4. **Right:** Earth pushes the stone up the right flank onto the shelf. The hatch opens; Water goes
+   through and climbs onto the first ledge of the shaft. Above her is the trapdoor, open only while
+   the stone sits on the left rim.
+5. Earth hops over the stone, pushes it off the shelf and steps off the shelf plate. It swings and
+   settles (the hatch shuts behind Water; nobody is at the gate to use this swing).
+6. **Left:** Earth pushes the stone from the bottom up the left flank onto the rim. The trapdoor
+   opens; Water climbs to the top of the shaft, which is the near end of the one-tile corridor,
+   right at the gate.
+7. Earth hops over the stone on the rim, pushes it off and steps back into the tunnel (off the
+   rim plate). It swings; the gate opens; Water runs the swing: gate, then her own ford, then the
+   far room. The stone settles and the gate shuts.
+8. Water climbs onto Air's head and from there onto the block (three tiles: she cannot alone), takes
+   her gem at its end and stands on the freeze pad. The ford freezes.
+9. **Right again:** Earth walks down the left flank and pushes the stone up the right flank onto the
+   shelf once more, hops over it, pushes it off and **races its swing**: off the shelf, past the
+   shaft top, through the gate before the stone settles, over the ice. Recorded: he reaches the gate
+   in the second of the swing's three openings, about 1.3 s before the last one shuts; arriving in
+   a dip only makes him wait a moment.
+10. Earth climbs Air's head onto the block, Air jumps up herself (she alone can), and Water steps
+    off the pad into her door.
 
 ## Why each player is needed
 
-- **Earth** is the only one who can push the stone, so he is the only one who can wind the
-  clock, and the mud tunnel is the only way to the trough. He has to wind it twice.
-- **Water** is the only one who can walk the water-floored passage to the hatch and cross the
-  ford before it is frozen, and the only one who can stand on the freeze pad. Without the ford
-  frozen Earth drowns in his race.
+- **Earth** is the only one who can push the stone, so the only one who can wind the clock, and
+  the mud tunnel (one tile high, nobody jumps in it) is the only way to the trough. He winds it
+  three times, to two different places, and runs the last swing himself.
+- **Water** is the only one who can walk the water-floored passage to the hatch and the ford
+  before it is frozen, and the only one who can stand on the freeze pad. Without the ford frozen
+  Earth drowns at the end of his race.
 - **Air** is the only one the draught lifts, so the only one who reaches the far room without the
-  gate, and she is the step Water needs to reach the freeze pad's ledge. Nobody else can be in
-  the far room early enough to be that step.
+  gate, and the only one who can jump onto the block: she is the step for Water (to the freeze
+  pad) and for Earth (home), and she has to be in the far room before anyone else can be.
 
 ## The insight
 
-The gate is not opened by the stone, it is opened by the stone *moving*. Whoever lets the stone go
-is standing on the shelf, the furthest point from the gate, so the swing is a fuse that Earth can
-light for somebody else (Water, waiting at the gate) or for himself, but never for both in one go:
-Water cannot be at the gate before the stone is wound (her hatch is open only while it sits on the
-shelf), and Earth cannot race before the ford is frozen, which needs Water in the far room first.
-So the stone is wound twice, and the first swing is not Earth's.
+The gate is not opened by the stone but by the stone *moving*, and Earth, who sets it moving, is
+standing at the top of the trough, the furthest point from the gate. So every swing is a fuse that
+he lights for whoever is already waiting at the gate. Water's way to the gate has two doors keyed to
+the stone's two high resting places, so the first winds are spent getting her there, in the right
+order (shelf, then rim), and only the last swing is his, after the ford she freezes is ice.
 
 ## Likely failures and how players recover
 
-- **Earth lets the stone go before Water is up the shaft.** The hatch shuts as soon as the stone
-  leaves the shelf, and the swing is wasted. Earth winds it again: costs about ten seconds.
-- **Earth races first.** He reaches the gate in time and drowns in the ford: a restart, but one
-  the level warns about (the ford is plainly water, and Water walks it in front of him). The
-  sign says what the gate does.
-- **Water misses the swing.** She is still at the shaft top; Earth winds again (the stone is at
-  the bottom and he is on the near side), and she runs the next one.
-- **Earth misses the race.** He is on the near side with the stone at the bottom: he winds again.
-  Water stays on the pad, so the ford stays frozen. Nothing is lost but time.
-- **Earth stands on the shelf after letting go.** He is heavy, so he holds the shelf plate down
-  and the gate stays shut. He has to step off it.
+- **Earth winds the stone left first** (it started on the left, so the rim feels like its home).
+  The trapdoor opens, but Water is still below the hatch, which wants the stone on the shelf. He
+  winds it right, then left. Costs one wind, about eight seconds.
+- **Earth lets the stone go before Water is through the door it opened.** The door shuts again and
+  the swing is wasted: wind again.
+- **Earth stands on a plate.** He is as heavy as the stone, so standing on the shelf or the rim
+  plate keeps the gate shut. He has to step off (the first hint says so).
+- **Earth races before the ford is frozen.** He drowns in it: a restart. The ford is plainly water,
+  Water walks it in front of him, and the third hint names the order.
+- **Water misses her swing,** or **Earth misses his race:** the stone is at the bottom and Earth is
+  still on the near side, so he winds it again. Water's place at the shaft top and on the pad do
+  not change, so the ford stays frozen. Only time is lost.
 
 ## Shortcuts that were closed
 
-- **Earth races before the ford is frozen** (scripted: Earth dies in the ford). The ford is one
-  tile high under a roof, so nobody hops it.
-- **Water reaches the freeze pad alone** (scripted: she cannot climb three tiles). Air is the step.
-- **Air comes by the water passage instead of the draught** (scripted): the ford is water until
-  Water stands on the pad, and Water cannot reach the pad without Air in the far room.
-- **Holding the gate with a head:** the gate is a one-tile door in a one-tile-high corridor, so
-  nobody fits behind a holder; `check` gives it no ? note.
-- **Holding the hatch (the one ? note).** The hatch opens only while the stone is on the shelf,
-  so it is never open before Earth's first wind, and holding it open afterwards only keeps open a
-  way that Water has already used. It skips nothing: the passage leads only to the shaft, and the
-  shaft only to the near side of the gate.
+- **Earth races before the ford is frozen** (scripted: he dies in the ford, one tile high under a
+  roof, so nobody hops it).
+- **Water reaches the freeze pad alone** (scripted: she cannot climb the three-tile block).
+- **Air comes by the water passage instead of the draught** (scripted): the passage leads her to
+  the hatch and the trapdoor, and without her in the far room nobody is Water's step to the pad,
+  so the ford never freezes.
+- **Holding the gate with a head:** the gate is a one-tile door in a one-tile corridor, so nobody
+  fits behind a holder, and `check` gives it no ? note. The trapdoor is a one-tile door in a
+  one-tile shaft: no note either.
+- **Holding the hatch (the one ? note).** The hatch opens only while the stone is on the shelf and
+  leads only to the shaft, where the trapdoor waits for the stone on the rim. Holding the hatch with
+  a body keeps open a door Water has already gone through; it skips nothing. Nobody else can be
+  in the passage at all: its floor is water from the hole to the hatch.
+- **Water rides Air's head up the draught** (scripted: the draught does lift the pair, but the
+  loft is one tile high and floored with mist, so Water arrives on top with nowhere to stand but
+  the mist, and Air cannot carry her through, as there is no room for a rider). This was a real
+  hole in an earlier draft, where the loft was two tiles high on rock: Water reached the freeze pad
+  in the first ten seconds.
 - **Water or Air holding the stone:** nobody but Earth can reach the trough (mud tunnel under a
-  one-tile roof, no jumping), and the loft is sealed from it by rock.
-- **Earth holding the stone mid-flank** opens the gate (it is a legitimate window: Water may use
-  it instead of a swing), but Earth himself is in the trough, so it never lets him through.
+  one-tile roof), and the loft is sealed from it by rock.
+- **Earth holding the stone mid-flank** opens the gate, but he is in the trough while he does it.
+  For Water it would be a legitimate window instead of a swing; for himself it is useless.
+- **The stone settling on the wrong bottom tile:** the trough's bottom is two tiles wide and the
+  stone comes to rest on either; the bottom plate covers both (with one tile, the gate stayed open
+  for good after a swing from the left).
 
 ## Kinship with the campaign
 
-The nearest campaign levels are the ones with timed gates (a button and a run, *Portcullis*'s far
-plates) and the rolling-stone levels (*Flash*, a boulder over a plate that opens a gate for a
-moment). Here the timer is a visible machine nobody has built on before: the stone's own swing,
-which the player watches die down, wound by the only player who can then use it last. *Flash*
-opens its gate while the stone passes a plate; here the gate is open while the stone is anywhere
-but at rest, and shuts when it stops.
+The nearest campaign levels are the timed-gate ones (*Portcullis*, plates far from their gates) and
+the rolling-stone ones (*Flash*: a boulder rolls over a plate and the gate opens for a moment).
+Here the timer is a visible machine nothing else is built on: the stone's own swing, which players
+watch die down, wound and let go by the only player who can, and the gate is open while the stone is
+anywhere but at rest rather than while it is on a plate. The way the doors to Water's route are
+keyed to the stone's two ends of travel makes the winding a sequence (right, left, right) rather
+than a single lever.
 
-**What was tried first:** a brake (a player standing in the trough to hold the swing open) and a
-belt release; both made the race unnecessary, and a body in the trough holds the stone off its
-plates, so the trough was given to Earth alone.
+**What was tried first:** a brake (a player standing in the trough to hold the swing) and a belt
+release; both made the race unnecessary, and any body in the trough holds the stone off its plates,
+so the trough was given to Earth alone.

@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 278 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 279 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (94)
@@ -545,7 +545,7 @@ Totals: 79 campaign levels, 278 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (94)
+## 3 players — this repo (95)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -920,6 +920,10 @@ Totals: 79 campaign levels, 278 in this repo, of which 11 now ship in the campai
   - idea: a door in the shaft that sieves the lift. A shut door across a lift shaft lets the empty platform straight through but stops whatever rides on it: going up, the load stops with its head under the door and the lift waits beneath it; coming down, the load is set down on top of the door and the platform goes on without it. So the door, not the lift's path, decides where a load gets off, and the stone can only be set down on the door by a lift that comes from *above* it.
   - ideas: door-in-the-shaft-sieves-the-lift, twist-backwards, hold-switch
   - features: ent:boulder ent:door ent:elevator ent:fan ent:lever ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate tile:lava tile:one-way tile:sludge
+- **Metronome** `metronome` (3p: water+earth+air) core=`the-gate-is-open-while-the-stone-swings` challenge=motor par=3300
+  - idea: a rolling stone in a trough is a pendulum. Let go at the top of one flank, it swings down, up the other flank, back again, and only comes to rest after a few swings (here, with a two-tile flat bottom, about 2.5 s). The gate is wired, inverted, to heavy plates under the stone's three resting places (the bottom of the trough, the shelf at the top of the right flank, the rim at the top of the left one), so the gate is open exactly while the stone is anywhere else: while it swings, and while Earth is pushing it up a flank. The swing is a fuse.
+  - ideas: pendulum-stone-is-a-fuse, freeze-bridge, head-stack, twist-order
+  - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed opt:rolling-boulder tile:mist tile:mud tile:one-way tile:slope tile:water
 
 ## 3 players — campaign (30)
 

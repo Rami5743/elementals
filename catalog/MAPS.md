@@ -10339,6 +10339,57 @@ Entities:
   "  sign         sign       at (17,1)  "A shut door lets the lift by, never its load."
 ```
 
+## Metronome (`metronome`) — 3p, core `the-gate-is-open-while-the-stone-swings`
+
+```
+Metronome (metronome) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #^...................................###
+ 3  #^VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV.###
+ 4  #^##################################.###
+ 5  #^....##.*...........#########*..XXX..*#
+ 6  #^....##.............#########...XXX.f.#
+ 7  #^....##.............#########...#######
+ 8  #^....##.............#########...#######
+ 9  #^@.@@...p........p...D..........#######
+10  ###.##MM##\....../###=#WWW##############
+11  ###.#######\..../####=##################
+12  ###.########\pp/#####D##################
+13  ###.#################=##################
+14  ###.#################.##################
+15  ###................D.=##################
+16  ###................D..##################
+17  ###WWWWWWWWWWWWWWWW#####################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (2,9)  water (4,9)  earth (5,9)
+Entities:
+  O  stone        boulder    at (9,9)
+  p  rim          plate      at (9,9)  -> gate, trap  weight heavy
+  D  trap         door       at (21,12)  <- rim
+  p  bottom       plate      at (13,12)  2x1  -> gate  weight heavy
+  p  shelf        plate      at (18,9)  -> gate, hatch  weight heavy
+  D  hatch        door       at (19,15)  1x2  <- shelf
+  D  gate         door       at (22,9)  <- rim, bottom, shelf  invert
+  W  ford         pool       at (23,10)  3x1  <- pad  duration 60
+  f  pad          freezepad  at (37,6)  -> ford
+  ^  draught      fan        at (1,2)  1x8
+  X  exit_10      exit       at (33,5)  air
+  X  exit_11      exit       at (34,5)  earth
+  X  exit_12      exit       at (35,5)  water
+  *  gem_13       gem        at (9,5)  earth
+  *  gem_14       gem        at (38,5)  water
+  *  gem_15       gem        at (30,5)  air
+  "  sign_16      sign       at (9,5)  "The gate is open while the stone swings"
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

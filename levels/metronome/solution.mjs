@@ -40,9 +40,11 @@ function* letGo(c) {
 
 function* earthPlays(c, waitForIce) {
   yield* go(c, 8);                       // through the mud tunnel to the stone on the rim
+  yield* jump(c, 1, { hold: 12, steerUntil: 9 }); // up onto the stone
+  yield* jump(c, 0);                     // Earth's gem, in the notch only the stone reaches
+  yield* jump(c, -1, { hold: 6, steerUntil: 8 });  // back down behind it
+  yield* go(c, 8);
   yield* until(c, () => stoneX(c) > 10.2, IN_RIGHT, 300, 'the stone into the trough');
-  yield* go(c, 9);
-  yield* jump(c, 0);                     // Earth's gem over the rim
   yield* until(c, () => atRest(c), 0, 1200, 'the stone to settle');
   yield* wind(c);                        // right: the stone on the shelf opens Water's hatch
   yield* until(c, () => c.player('water').x > 20.5 * TILE && c.player('water').y > 13 * TILE && c.player('water').y < 15 * TILE, 0, 3000, 'Water past the hatch');
@@ -96,11 +98,11 @@ const air = function* (c) {
   // up the draught (it lifts only Air), along the loft and down into the far room
   yield* until(c, () => c.tx < 1.5, IN_LEFT, 120, 'the draught');
   yield* until(c, () => c.bottom <= 3 * TILE, 0, 300, 'the loft');
-  yield* go(c, 24);
-  yield* jump(c, 0, { hold: 6 });        // her gem in the roof of the loft
   yield* go(c, 36);                      // drop onto the block in the far room
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 7 * TILE - 1, 0, 300, 'the block');
-  yield* go(c, 32);                      // down to its foot: the step for Water, then for Earth
+  yield* go(c, 30);
+  yield* jump(c, 0);                     // her gem, high over the far room's floor
+  yield* go(c, 32);                      // the foot of the block: the step for Water, then for Earth
   yield* until(c, () => c.player('earth').y < 7 * TILE && c.player('earth').x > 33 * TILE, 0, 5000, 'Earth up on the block');
   yield* go(c, 32.2);
   yield* jump(c, 1, { steerUntil: 33 });
@@ -143,6 +145,26 @@ const airByTheFord = function* (c) {
   yield* go(c, 31);
 };
 
+// Water rides Air's head up the draught into the loft and drops into the far room.
+/** @type {import('../../kit.mjs').Script} */
+const airLiftsWater = function* (c) {
+  yield* go(c, 2);
+  yield* until(c, () => c.player('water').y < 8.5 * TILE && Math.abs(c.player('water').x - c.me.x) < 12, 0, 600, 'Water on her head');
+  yield* until(c, () => c.bottom <= 3 * TILE, IN_LEFT, 600, 'the loft with Water on her head');
+  yield* go(c, 36);
+  yield* until(c, () => false, 0, 6000, 'nothing');
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterRidesAir = function* (c) {
+  yield* go(c, 4);
+  yield* jump(c, -1, { steerUntil: 2 });   // onto Air's head
+  yield* until(c, () => c.bottom <= 3 * TILE, 0, 2000, 'the loft');
+  yield* go(c, 36);
+  yield* go(c, 37);
+  c.flag('frozen');
+  yield* until(c, () => false, 0, 6000, 'nothing');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -152,15 +174,16 @@ export const solutions = {
       shortcuts: [
         { name: 'Earth races the swing before the ford is frozen', scripts: { water, earth: earthRacesUnfrozen, air: airStays } },
         { name: 'Water climbs to the freeze pad without Air', scripts: { water: waterAlone, earth, air: airStays } },
+        { name: 'Water rides Air up the draught', scripts: { water: waterRidesAir, earth, air: airLiftsWater }, maxTicks: 2400 },
         { name: 'Air comes by the water passage instead of the draught', scripts: { water, earth, air: airByTheFord } },
       ],
     },
   ],
   roles: {
     'water,earth,air': {
-      earth: 'Winds the stone twice: once onto the shelf so Water\'s hatch opens and she can run its swing, and again after she has frozen the ford, to race the swing himself.',
-      water: 'Runs the first swing through her own ford and the gate, then freezes the ford for Earth from the ledge in the far room, which she reaches only from Air\'s head.',
-      air: 'Rides the draught round to the far room, where she is Water\'s step up to the freeze pad.',
+      earth: 'Winds the stone three times: onto the shelf (Water\'s hatch), onto the rim (her trapdoor, then her swing), and onto the shelf again to race the swing himself once the ford is frozen.',
+      water: 'Walks the water passage through the hatch and the trapdoor, runs a swing through the gate and her own ford, and freezes the ford for Earth from the block, which she reaches only from Air\'s head.',
+      air: 'Rides the draught round to the far room, where she is the step onto the block for Water (to the freeze pad) and for Earth (home).',
     },
   },
 };
