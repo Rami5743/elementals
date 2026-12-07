@@ -4,7 +4,7 @@
 // pool in the loft. So Fire has to call the lift down and then GIVE UP the seat to send Water up;
 // Water ferries the crate over her pool onto the seat; and the lift, held down for good, lets
 // Fire drop down the open shaft to the hall while Water stays up.
-import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
 
 const TOP = 7 * TILE;
 const BOTTOM = 19 * TILE;
@@ -140,6 +140,14 @@ const fireSendsHerUp = function* (c) {
   yield* until(c, () => false, 0, 6000, 'waiting');
 };
 
+/** Fire drops through the cap of his updraft (Down on the one-way tile) to get down without the crate. */
+const fireDownTheUpdraft = function* (c) {
+  yield* go(c, 17.6);
+  for (let i = 0; i < 600; i++) yield i % 40 < 20 ? IN_DOWN : (i % 80 < 40 ? IN_DOWN | IN_LEFT : IN_DOWN | IN_RIGHT);
+  yield* go(c, 30);
+  yield* until(c, () => false, 0, 6000, 'home');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -150,6 +158,7 @@ export const solutions = {
         { name: 'Fire jumps down the shaft after the lift as it comes back up', scripts: { fire: fireDropsAfterIt, water: waterWaits }, maxTicks: 3000 },
         { name: 'Water rides Fire\'s updraft up instead of the lift', scripts: { fire: fireSitsAndWaits, water: waterTakesTheUpdraft }, maxTicks: 3000 },
         { name: 'Water holds the seat while Fire rides down', scripts: { fire: fireRidesWithHer, water: waterHoldsTheSeat }, maxTicks: 3000 },
+        { name: 'Fire drops down through the cap of his updraft', scripts: { fire: fireDownTheUpdraft, water: waterWaits }, maxTicks: 3000 },
         { name: 'Water pushes the crate into the corner of the bay', scripts: { fire: fireSendsHerUp, water: waterPushesItIn }, maxTicks: 3000 },
       ],
     },

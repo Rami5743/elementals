@@ -9573,6 +9573,40 @@
   ]
  },
  {
+  "id": "sent_up",
+  "name": "Sent Up",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-seat-keeper-gets-up-to-send-up-the-partner-who-brings-his-stand-in",
+  "ideas": [
+   "seat-keeper-stands-up-to-send-his-relief-up",
+   "machine-strands-operator",
+   "twist-undo"
+  ],
+  "order": 195,
+  "line": "the one who sits on the lift's seat has to get up again, so that the lift carries his relief up to him.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "opt:elevator:powered",
+   "opt:fan:lifts-fire-water",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "service_lift",
   "name": "Service Lift",
   "source": "mine",

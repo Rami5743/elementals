@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 279 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 280 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (95)
+## 2 players — this repo (96)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -407,6 +407,10 @@ Totals: 79 campaign levels, 279 in this repo, of which 11 now ship in the campai
   - idea: a buffer stop that hangs in the air. Earth's rolling stone has to come to rest on the last tile of a lake, right at the lip of a drop, and the only place to stand in its way there is mid-air over the drop, where a timed updraft holds Water at the stone's height and Earth falls straight through. A stone that stops on open water can never be moved again, so it is one shot.
   - ideas: buffer-hangs-in-the-draught, twist-sacrifice, lift-loop, timed-window
   - features: ent:belt ent:boulder ent:button ent:door ent:elevator ent:fan ent:lever ent:plate opt:belt:walkable opt:button-timed opt:button:timed opt:elevator:powered opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:rolling-boulder tile:mud tile:one-way tile:slope tile:water
+- **Sent Up** `sent_up` (2p: fire+water) core=`the-seat-keeper-gets-up-to-send-up-the-partner-who-brings-his-stand-in` challenge=mind par=4200
+  - idea: the one who sits on the lift's seat has to get up again, so that the lift carries his relief up to him.
+  - ideas: seat-keeper-stands-up-to-send-his-relief-up, machine-strands-operator, twist-undo
+  - features: ent:box ent:door ent:elevator ent:fan ent:plate opt:elevator:powered opt:fan:lifts-fire-water tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

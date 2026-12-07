@@ -71,7 +71,7 @@ open shaft with the lift waiting at its foot.
 
 ## Shortcuts that were closed
 
-Four are scripted in `solution.mjs` and fail in `check`, each for the reason given:
+Five are scripted in `solution.mjs` and fail in `check`, each for the reason given:
 
 - **Fire jumps down the shaft after the lift** as it comes back up for Water. The seat is four
   tiles from the shaft and the lift climbs 1 px a tick, so by the time he lands on it the hall's
@@ -83,6 +83,8 @@ Four are scripted in `solution.mjs` and fail in `check`, each for the reason giv
   can go down it: it is a way up for Fire alone. Fire is only ever downstairs after the crate is
   on the seat, and then the only use of the updraft is the recovery above. Pressing Down on its
   cap just drops you into the updraft, which lifts you straight back.
+- **Fire drops through the cap of his updraft** (Down on the one-way tile): the updraft lifts him
+  straight back, and he stays in the loft.
 - **Water pushes the crate into the corner of the bay**: the stop holds it.
 
 ### The warnings and the ? note
