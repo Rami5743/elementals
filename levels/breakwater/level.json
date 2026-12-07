@@ -1,0 +1,300 @@
+{
+  "id": "breakwater",
+  "name": "Breakwater",
+  "order": 194,
+  "description": "The stone has to stop at the very edge of the water, and the only place to stand in its way is the updraft.",
+  "supports": [
+    [
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3600,
+  "spawns": {
+    "earth": [
+      7,
+      6
+    ],
+    "water": [
+      18,
+      14
+    ]
+  },
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......###.......#######################",
+    "#......###.......#######################",
+    "#......###.......#######################",
+    "#................#######################",
+    "#########.\\......#######################",
+    "#########..\\.....#######################",
+    "#########...\\....#######################",
+    "#########....\\...#######################",
+    "#########.....\\..#######################",
+    "#########......\\..######################",
+    "#########.......\\..#..................##",
+    "#########........\\....................##",
+    "#########.##########...#################",
+    "#########.##########W.......############",
+    "#########.###########.......############",
+    "#########...................############",
+    "#########./............#################",
+    "#########.##############################",
+    "########################################"
+  ],
+  "entities": [
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 9,
+      "y": 20,
+      "w": 1,
+      "path": [
+        [
+          9,
+          20
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "mode": "powered",
+      "speed": 2
+    },
+    {
+      "id": "cradle_6",
+      "type": "plate",
+      "x": 9,
+      "y": 6,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_7",
+      "type": "plate",
+      "x": 9,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_8",
+      "type": "plate",
+      "x": 9,
+      "y": 8,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_9",
+      "type": "plate",
+      "x": 9,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_10",
+      "type": "plate",
+      "x": 9,
+      "y": 10,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_11",
+      "type": "plate",
+      "x": 9,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_12",
+      "type": "plate",
+      "x": 9,
+      "y": 12,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_13",
+      "type": "plate",
+      "x": 9,
+      "y": 13,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_14",
+      "type": "plate",
+      "x": 9,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_15",
+      "type": "plate",
+      "x": 9,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_16",
+      "type": "plate",
+      "x": 9,
+      "y": 16,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_17",
+      "type": "plate",
+      "x": 9,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_18",
+      "type": "plate",
+      "x": 9,
+      "y": 18,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "cradle_19",
+      "type": "plate",
+      "x": 9,
+      "y": 19,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "belt",
+      "type": "belt",
+      "x": 11,
+      "y": 19,
+      "w": 12,
+      "speed": -2
+    },
+    {
+      "id": "conveyor",
+      "type": "lever",
+      "x": 24,
+      "y": 18,
+      "targets": [
+        "belt"
+      ]
+    },
+    {
+      "id": "updraft",
+      "type": "fan",
+      "x": 21,
+      "y": 16,
+      "w": 1,
+      "h": 3,
+      "strength": 2
+    },
+    {
+      "id": "blower",
+      "type": "button",
+      "mode": "timed",
+      "duration": 300,
+      "x": 29,
+      "y": 14,
+      "targets": [
+        "updraft"
+      ]
+    },
+    {
+      "id": "blower_low",
+      "type": "button",
+      "mode": "timed",
+      "duration": 300,
+      "x": 23,
+      "y": 18,
+      "targets": [
+        "updraft"
+      ]
+    },
+    {
+      "id": "mooring",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 20,
+      "y": 15,
+      "targets": [
+        "gw",
+        "ge"
+      ]
+    },
+    {
+      "id": "gw",
+      "type": "door",
+      "x": 32,
+      "y": 13,
+      "h": 2
+    },
+    {
+      "id": "ge",
+      "type": "door",
+      "x": 25,
+      "y": 16,
+      "h": 3
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 17,
+      "y": 18,
+      "rolls": true
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 36,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 27,
+      "y": 17
+    }
+  ]
+}
