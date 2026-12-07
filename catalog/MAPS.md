@@ -10239,22 +10239,22 @@ Crossed Hatches (crossed_hatches) for fire+water+air
  1  ########################################
  2  ###.................................####
  3  ###.....................t...........####
- 4  ###.###############################^####
- 5  ###.###############################^####
+ 4  ######.############################^####
+ 5  ######.############################^####
  6  #................##################^####
  7  #................##################^####
  8  #.@.p.@@......t..D...........######^####
- 9  #D##V#######D####LLLLLLLLLL#*######^####
-10  #.##########*............D.X.##X###^####
-11  #.############WWWWWWWWWWWWWX...X...^####
-12  #.###########################LL#LLLL####
-13  #.######################################
-14  #.######################################
-15  #....*...###############################
-16  #........###############################
-17  #.......X###############################
-18  #.......X###############################
-19  #VV#####################################
+ 9  #D##V#######D####LLLLLLLLLL#F######^####
+10  #....p....##*............D...##X###^####
+11  #VVVVVVVVD####WWWWWWWWWWWWW...pX...^####
+12  #########*##X.#############D#LL#LLLL####
+13  #########.p.X.D.............p###########
+14  #########=####WWWWWWWWWWWWWWW###########
+15  #.D..*....##############################
+16  #.D.......##############################
+17  #XD.......##############################
+18  #XDp......##############################
+19  ###V#####V##############################
 20  ########################################
 21  ########################################
 
@@ -10266,17 +10266,25 @@ Entities:
   p  seat         plate      at (4,8)  -> gate, sluice
   D  sluice       door       at (25,10)  <- seat  invert
   F  flames       firewall   at (28,9)
-  D  gate         door       at (17,8)  <- seat
-  ^  gale         fan        at (35,4)  1x8  strength 2
-  t  torch        torch      at (24,3)  -> hatch
-  D  hatch        door       at (1,9)  <- torch, home (needs 2)
-  p  home         plate      at (31,11)  -> hatch
-  *  gem_10       gem        at (28,9)  water
-  *  gem_11       gem        at (12,10)  fire
-  *  gem_12       gem        at (5,15)  air
-  X  exit_13      exit       at (27,10)  water
-  X  exit_14      exit       at (31,10)  fire
-  X  exit_15      exit       at (8,17)  air
+  D  gate         door       at (17,8)  <- seat, deck
+  ^  gale         fan        at (35,4)  1x8  <- valve, deck (needs 2)  strength 2
+  t  torch        torch      at (24,3)  -> sill
+  *  gem_8        gem        at (9,12)  water
+  *  gem_9        gem        at (12,10)  fire
+  *  gem_10       gem        at (5,15)  air
+  X  exit_11      exit       at (31,10)  fire
+  X  exit_12      exit       at (1,17)  air
+  D  drain        door       at (27,12)  <- perch
+  D  weir         door       at (14,13)  <- perch, deck
+  p  valve        plate      at (28,13)  -> gale
+  p  perch        plate      at (5,10)  -> drain, weir
+  D  hatch        door       at (1,9)  <- home
+  p  home         plate      at (30,11)  -> hatch
+  D  floor        door       at (9,11)  <- tread
+  p  tread        plate      at (10,13)  -> floor
+  p  deck         plate      at (3,18)  -> gale, gate, weir
+  D  sill         door       at (2,15)  1x4  <- torch
+  X  exit_23      exit       at (12,12)  water
 ```
 
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`

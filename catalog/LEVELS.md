@@ -912,10 +912,10 @@ Totals: 79 campaign levels, 276 in this repo, of which 11 now ship in the campai
   - idea: gates that stand on gratings, so nobody can hold one open with their head: a gate that shuts on you posts you down its manhole. Each gate is opened for Earth from below, from a button in one element's own liquid, and whoever presses it races the gate back up a ladder of gratings before it shuts.
   - ideas: manhole-under-the-gate, door-pushes-you-through, timed-window, machine-strands-operator, twist-backwards
   - features: ent:button ent:door ent:plate opt:button-timed opt:button:timed opt:heavy-plate tile:lava tile:mud tile:one-way tile:water
-- **Crossed Hatches** `crossed_hatches` (3p: fire+water+air) core=`the-first-one-down-opens-the-second-hatch-from-underneath` challenge=mind par=3000
-  - idea: hatches that cross the liquids. Every way down is a hatch its owner cannot open, and the top of Fire's can only be reached through his own lava, so the partner who has to open it can never do so from above: she must be let down first and open it from underneath.
+- **Crossed Hatches** `crossed_hatches` (3p: fire+water+air) core=`the-first-one-down-opens-the-second-hatch-from-underneath` challenge=mind par=3900
+  - idea: hatches that cross the liquids. Every way down is a hatch its owner cannot open, and the top of Fire's and of Air's can only be reached through the owner's own liquid, so the partner who has to open it can never do so from above: she must come at it from underneath.
   - ideas: hatches-cross-the-liquids, firewall-is-fires-floor, torch-bridge, twist-backwards
-  - features: ent:door ent:fan ent:firewall ent:plate ent:torch opt:fan:lifts-fire-water opt:invert:door opt:required:2 tile:lava tile:mist tile:water
+  - features: ent:door ent:fan ent:firewall ent:plate ent:torch opt:fan:lifts-fire-water opt:invert:door opt:required:2 tile:lava tile:mist tile:one-way tile:water
 
 ## 3 players — campaign (30)
 

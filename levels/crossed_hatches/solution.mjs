@@ -49,8 +49,8 @@ const airWith = ({ deck = true, leavePerchEarly = false } = {}) => function* air
     yield* go(c, 5); // back onto the perch
   }
   yield* until(c, () => c.player('water').y > 12 * TILE && c.player('water').x < 13.4 * TILE, 0, 3000, 'Water down the drain and past the weir');
-  yield* go(c, 9); // onto her flames
-  yield* until(c, () => gone(c, 'airflames'), 0, 3000, 'Water to put out her flames from below');
+  yield* go(c, 9); // onto the trapdoor at the end of her tunnel
+  yield* until(c, () => feet(c) > 11.5, 0, 3000, 'Water to open her floor from below');
   yield* until(c, () => c.me.grounded === 1 && feet(c) > 13.9, 0, 300, 'Air down onto the grating');
   yield* until(c, () => feet(c) > 15, IN_DOWN, 60, 'Air through the grating');
   yield* landBelow(c, 18.5);
@@ -84,19 +84,18 @@ const waterWith = ({ valve = true, grating = false } = {}) => function* water(c)
   yield* go(c, 27); // onto the drain in the pocket floor
   yield* until(c, () => feet(c) > 12.5, 0, 3000, 'Air on her perch, opening the drain under her');
   yield* landBelow(c, 13.5);
-  yield* go(c, 9); // the cell under Air's flames
-  yield* until(c, () => gone(c, 'airflames'), IN_JUMP, 60, "Air's flames to go out"); // from below again
-  yield* landBelow(c, 13.5);
+  yield* go(c, 10); // the tread in her spur, beside the cell: it opens Air's floor from below
+  yield* until(c, () => c.player('air').y > 13 * TILE, 0, 3000, 'Air down through her floor into the cell');
   if (grating) {
+    yield* until(c, () => c.player('air').y > 15 * TILE, 0, 600, 'Air down into her room');
+    yield* go(c, 9);
     yield* until(c, () => feet(c) > 15, IN_DOWN, 60, 'Water through the grating');
-    yield* forever(c, 'Water in Air\'s room');
+    yield* forever(c, "Water in Air's room");
   }
-  yield* go(c, 11); // out of the cell, from under Air
-  // Her gem is at the end of Air's tunnel, over the hole she has just opened: once Air is through,
-  // a jump from the cell takes it (nothing to stand on up there, so she drops straight back).
+  // Her gem hangs at the top of the cell: once Air is through, a step in and a jump take it.
   yield* until(c, () => c.player('air').y > 15 * TILE, 0, 600, 'Air down into her room');
   yield* go(c, 9);
-  yield* until(c, () => c.me.y < 10.6 * TILE, IN_JUMP, 60, 'Water up to her gem');
+  yield* until(c, () => c.me.y < 12.4 * TILE, IN_JUMP, 60, 'Water up to her gem');
   yield* landBelow(c, 13.5);
   yield* go(c, 11);
   if (!valve) {
@@ -218,8 +217,8 @@ export const solutions = {
   roles: {
     'fire,water,air': {
       fire: 'Lights the lamp that opens Water\'s trapdoor, waits on his flames to be let down, stands at home to open Air\'s hatch, then rides the gale round past the torch and comes home through the tunnel again.',
-      water: 'Goes down first and puts out Fire\'s flames from underneath; dropped by Air\'s perch, she walks under everything to put out Air\'s flames from underneath too, then goes back to her valve to raise the gale.',
-      air: 'Sits in her mist seat for Fire\'s first trip, walks her mist tunnel to the perch that drops Water, falls through her own flames once Water puts them out, and sits on her deck: half the gale, Water\'s weir and Fire\'s tunnel.',
+      water: 'Goes down first and puts out Fire\'s flames from underneath; dropped by Air\'s perch, she walks under everything to the tread that opens Air\'s floor from underneath, then goes back to her valve to raise the gale.',
+      air: 'Sits in her mist seat for Fire\'s first trip, walks her mist tunnel to the perch that drops Water, falls through her floor once Water opens it from below, and sits on her deck: half the gale, Water\'s weir and Fire\'s tunnel.',
     },
   },
 };

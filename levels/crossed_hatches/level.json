@@ -12,9 +12,9 @@
   ],
   "parTicks": 3900,
   "hints": [
-    "Look at where each hatch can be reached from. Nobody but Fire can walk to the flames.",
-    "Water puts out flames by touching them from any side, including from underneath.",
-    "Fire lights the lamp so Water can go down first. Then Fire waits on his flames while Water comes round underneath and jumps into them, and Air has to open the tunnel for him twice."
+    "Look at where each hatch can be reached from. Fire's flames lie at the end of a lava tunnel, Air's trapdoor at the end of a mist tunnel: nobody else can get on top of them.",
+    "Water puts out flames by touching them from any side, including from underneath. Fire standing at home opens Air's hatch, and the gale only blows while Air is on her deck and Water on her valve.",
+    "Fire lights the lamp and Water goes down first, to put out his flames from the pocket. With Fire at home, Air goes down her tunnel: her perch drops Water, and Water's tread opens Air's floor from below. Then Air's deck and Water's valve raise the gale for Fire, and the deck lets him back through the tunnel."
   ],
   "tiles": [
     "########################################",
@@ -128,7 +128,7 @@
       "type": "gem",
       "element": "water",
       "x": 9,
-      "y": 10
+      "y": 12
     },
     {
       "type": "gem",
@@ -207,10 +207,21 @@
       ]
     },
     {
-      "id": "airflames",
-      "type": "firewall",
+      "id": "floor",
+      "type": "door",
       "x": 9,
-      "y": 11
+      "y": 11,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "tread",
+      "type": "plate",
+      "x": 10,
+      "y": 13,
+      "targets": [
+        "floor"
+      ]
     },
     {
       "id": "deck",

@@ -4448,7 +4448,7 @@
   "groups": [
    "fire+water+air"
   ],
-  "parTicks": 3000,
+  "parTicks": 3900,
   "dark": false,
   "challenge": "mind",
   "core": "the-first-one-down-opens-the-second-hatch-from-underneath",
@@ -4459,7 +4459,7 @@
    "twist-backwards"
   ],
   "order": 291,
-  "line": "hatches that cross the liquids. Every way down is a hatch its owner cannot open, and the top of Fire's can only be reached through his own lava, so the partner who has to open it can never do so from above: she must be let down first and open it from underneath.",
+  "line": "hatches that cross the liquids. Every way down is a hatch its owner cannot open, and the top of Fire's and of Air's can only be reached through the owner's own liquid, so the partner who has to open it can never do so from above: she must come at it from underneath.",
   "tokens": [
    "ent:door",
    "ent:fan",
@@ -4471,6 +4471,7 @@
    "opt:required:2",
    "tile:lava",
    "tile:mist",
+   "tile:one-way",
    "tile:water"
   ]
  },
