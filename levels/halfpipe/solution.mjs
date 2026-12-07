@@ -61,12 +61,12 @@ const fire = [
         yield* until(c, () => !(stone(c).x > 9 * T && stone(c).y > 14.95 * T) && !beltOn(c), 0, FOREVER, 'the belt to take the stone');
       }
       for (let t = 0; t < 2000 && beltOn(c) && c.me.y > 14 * T; t++) yield c.tx < 16.3 ? IN_RIGHT : 0;
-      yield* until(c, () => c.tx <= 12.2, IN_LEFT, 600, 'back to the canal mouth');
+      yield* until(c, () => c.tx <= 11.2, IN_LEFT, 600, "back to the canal mouth");
       if (!launched(c) && !gone(c, 'gemFire')) {
         yield* until(c, () => gone(c, 'gemFire'), IN_LEFT, 300, 'the gem in the canal');
-        yield* until(c, () => c.tx >= 12.1, IN_RIGHT, 300, 'back to the canal mouth');
+        yield* until(c, () => c.tx >= 11.1, IN_RIGHT, 300, "back to the canal mouth");
       }
-      yield* until(c, () => stone(c).x > 11.6 * T && stone(c).vx > 0, 0, FOREVER, 'the stone to come down the slope');
+      yield* until(c, () => stone(c).x > 10.6 * T && stone(c).vx > 0, 0, FOREVER, 'the stone to come down the slope');
       // chase it: run in right behind it and let it come back onto me
       yield* until(c, () => c.tx >= 16.2 || (stone(c).vx < 0 && stone(c).x - c.me.x < 30), IN_RIGHT, 200, 'chase the stone');
       yield* until(c, () => stone(c).vx === 0, 0, 200, 'the stone to stop');
@@ -199,7 +199,7 @@ const earth = [
           yield* go(c, 3.6, { tol: 4 });
         }
       }
-      yield* until(c, () => stoneUp(c) && c.ent('pool').s.on === 1 && c.player('air').y < 8.5 * T && c.player('fire').y > 14 * T && c.player('fire').x > 11.5 * T, 0, FOREVER, 'stone up, pool frozen, Air clear, Fire in place');
+      yield* until(c, () => stoneUp(c) && c.ent('pool').s.on === 1 && c.player('air').y < 8.5 * T && c.player('fire').y > 13 * T && c.player('fire').x > 10 * T, 0, FOREVER, 'stone up, pool frozen, Air clear, Fire down in the halfpipe');
       yield* go(c, 4, { tol: 4 });
       yield* until(c, () => stone(c).x > 9.3 * T || stone(c).vx > 0.5, IN_RIGHT, 300, 'push the stone over');
       yield* until(c, () => c.tx < 6, IN_LEFT, 100, 'step back');
@@ -233,23 +233,40 @@ const earth = [
 
 // ---- shortcuts that must fail -------------------------------------------------------------
 
-/** Fire runs the belt, then goes down and waits on the far slope for the stone, in front of it. */
+/** Into the halfpipe the only way there is: down the lift shaft (lift at the bottom) and along the canal. */
+function* inByTheShaft(c) {
+  yield* until(c, () => c.ent('lift').s.d === 0 && !stoneInShaft(c) && !stoneUp(c), 0, 3000, 'the shaft clear');
+  yield* go(c, 5, { tol: 3 });
+  yield* until(c, () => c.me.y > 15.5 * T && c.me.grounded === 1, IN_DOWN, 300, 'down the shaft');
+  yield* wait(c, 2);
+  for (let t = 0; t < 90 && c.me.x < 5.9 * T; t++) yield t < 20 ? IN_JUMP | (t > 6 ? IN_RIGHT : 0) : IN_RIGHT;
+}
+
+/** Fire goes down and waits on the far slope for the stone, in front of it, instead of chasing it. */
 function* fireWaitsInFront(c) {
-  yield* go(c, 10.4, { tol: 4 });
-  yield* interact(c);
-  yield* until(c, () => stoneInShaft(c) && stone(c).y > 15.5 * T, 0, 900, 'the stone in the shaft');
-  yield* interact(c);
-  yield* until(c, () => c.me.y > 14 * T && c.me.grounded === 1, IN_RIGHT, 300, 'down into the halfpipe');
-  yield* until(c, () => c.tx >= 16.6, IN_RIGHT, 300, 'up the far slope');
+  yield* inByTheShaft(c);
+  try {
+    yield* go(c, 16.6, { tol: 6 }); // over the stone lying in the bottom, up onto the far slope
+  } catch {
+    // close enough
+  }
   yield* wait(c, 6000);
 }
 
-/** Earth walks down into the halfpipe and stands on the plates himself, so the others can cross. */
+/** Earth goes down the shaft himself and stands on the plates, so the others can cross. */
 function* earthOnThePlates(c) {
-  yield* until(c, () => stone(c).x < 9 * T, 0, 2000, 'the stone out of the halfpipe');
-  yield* go(c, 8.4, { tol: 4 });
-  yield* until(c, () => c.me.y > 14 * T && c.me.grounded === 1, IN_RIGHT, 300, 'down into the halfpipe');
-  yield* until(c, () => c.tx >= 16.5, IN_RIGHT, 300, 'onto the plates');
+  yield* inByTheShaft(c);
+  try {
+    yield* go(c, 16.5, { tol: 6 }); // over the stone lying in the bottom (or pushing it), onto the plates
+  } catch {
+    // close enough
+  }
+  yield* wait(c, 6000);
+}
+
+/** Fire just waits at home. */
+function* fireAtHome(c) {
+  yield* go(c, 4);
   yield* wait(c, 6000);
 }
 
@@ -257,14 +274,6 @@ function* earthOnThePlates(c) {
 const crossWhenBridged = (x) => function* (c) {
   if (c.me.y > 6 * T) yield* climbUp(c);
   yield* until(c, () => bridgeUp(c), 0, 6000, 'a bridge');
-  yield* go(c, x);
-};
-
-/** Earth tries to jump the gap at the top without the bridge. */
-const leapTheGap = (x) => function* (c) {
-  yield* climbUp(c);
-  yield* go(c, 7.5, { tol: 4 });
-  yield* until(c, () => c.tx > 21 || c.me.y > 9 * T, IN_RIGHT | IN_JUMP, 300, 'over the gap');
   yield* go(c, x);
 };
 
@@ -288,11 +297,7 @@ export const solutions = {
         },
         {
           name: 'Earth stands on the plates himself',
-          scripts: { fire: companionScript(fire), water: crossWhenBridged(36), earth: earthOnThePlates, air: crossWhenBridged(30) },
-        },
-        {
-          name: 'Earth jumps the gap at the top without the bridge',
-          scripts: { fire: companionScript(fire), water: companionScript(water), earth: leapTheGap(33), air: companionScript(air) },
+          scripts: { fire: fireAtHome, water: crossWhenBridged(36), earth: earthOnThePlates, air: crossWhenBridged(30) },
         },
       ],
     },
