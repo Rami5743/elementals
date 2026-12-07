@@ -14,8 +14,8 @@ Idea key (coined): `seat-keeper-stands-up-to-send-his-relief-up` (novelty: PASS 
 ## Status
 - [x] 1 concept
 - [x] 2 map draft
-- [x] 3 solution passing (32.4 s, both gems, par 3900)
-- [x] 4 check clean + shortcuts (3 shortcut scripts) + recovery proof (recovery.mjs)
+- [x] 3 solution passing (33.3 s, both gems, par 4200)
+- [x] 4 check clean + shortcuts (4 shortcut scripts) + recovery proof (recovery.mjs)
 - [ ] 5 final (build + catalog)
 
-Generator: `<scratchpad>/sent_up/gen.mjs` (SPEED env, default 1.2).
+Generator: `<scratchpad>/sent_up/gen.mjs` (SPEED env, default 1.0).
