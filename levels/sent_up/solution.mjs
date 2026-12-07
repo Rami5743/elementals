@@ -30,7 +30,7 @@ function* dropDown(c) {
 }
 
 const fire = function* (c) {
-  yield* go(c, 37); // the gem in the corner of the loft
+  yield* go(c, 26); // the gem over the loft
   yield* jump(c, 0, { hold: 20 });
   yield* go(c, 16); // into the lava pocket: the seat
   yield* waitFlag(c, 'aboard');
@@ -96,6 +96,17 @@ const fireRidesWithHer = function* (c) {
   yield* until(c, () => false, 0, 6000, 'riding');
 };
 
+/** Water goes for Fire's way up, the updraft at the end of the hall, instead of waiting for the lift. */
+const waterTakesTheUpdraft = function* (c) {
+  yield* go(c, 33);
+  for (let i = 0; i < 600; i++) yield IN_RIGHT | (i % 30 < 15 ? IN_JUMP : 0);
+  yield* until(c, () => false, 0, 6000, 'gone up');
+};
+const fireSitsAndWaits = function* (c) {
+  yield* go(c, 16);
+  yield* until(c, () => false, 0, 6000, 'sitting');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -104,6 +115,7 @@ export const solutions = {
       scripts: { fire, water },
       shortcuts: [
         { name: 'Fire jumps down the shaft after the lift as it comes back up', scripts: { fire: fireDropsAfterIt, water: waterWaits }, maxTicks: 3000 },
+        { name: 'Water rides Fire\'s updraft up instead of the lift', scripts: { fire: fireSitsAndWaits, water: waterTakesTheUpdraft }, maxTicks: 3000 },
         { name: 'Water holds the seat while Fire rides down', scripts: { fire: fireRidesWithHer, water: waterHoldsTheSeat }, maxTicks: 3000 },
       ],
     },
