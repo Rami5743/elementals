@@ -35,8 +35,11 @@ function* letGo(c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  yield* go(c, 9);                       // through the mud tunnel to the trough's rim
+  yield* go(c, 8);                       // through the mud tunnel to the stone on the rim
+  yield* until(c, () => stoneX(c) > 10.2, IN_RIGHT, 300, 'the stone into the trough');
+  yield* go(c, 9);
   yield* jump(c, 0);                     // Earth's gem over the rim
+  yield* until(c, () => atRest(c), 0, 1200, 'the stone to settle');
   yield* wind(c);                        // first wind: the stone on the shelf opens Water's hatch
   yield* until(c, () => c.player('water').y < 10 * TILE, 0, 3000, 'Water up the shaft');
   yield* letGo(c);                       // Water's swing
@@ -50,7 +53,10 @@ const earth = function* (c) {
   yield* wind(c);
   yield* until(c, () => c.has('frozen'), 0, 3000, 'the ford frozen');
   yield* letGo(c);                       // Earth's swing
-  yield* go(c, 31);                      // race it: shaft top, ice, gate, home
+  yield* go(c, 31);                      // race it: gate, ice, the far room
+  yield* jump(c, 1, { steerUntil: 31.9 }); // onto Air's head
+  yield* jump(c, 1, { steerUntil: 34 });   // onto the block
+  yield* go(c, 34);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -59,18 +65,16 @@ const water = function* (c) {
   yield* until(c, () => hatchOpen(c), 0, 3000, 'the hatch');
   yield* upTheShaft(c);
   yield* until(c, () => gateOpen(c), 0, 3000, 'the gate');
-  yield* go(c, 33);                      // through her own ford and the gate
+  yield* go(c, 30.6);                    // through the gate and her own ford
   c.flag('through');
-  yield* until(c, () => c.player('air').x > 35.5 * TILE && c.player('air').grounded === 1, 0, 4000, 'Air under the ledge');
-  yield* go(c, 34.6);
-  yield* jump(c, 1, { steerUntil: 35.9 });   // onto Air's head
-  yield* jump(c, 1, { steerUntil: 38 });     // onto the ledge
-  yield* jump(c, 0);                         // the gem over the ledge
+  yield* until(c, () => c.player('air').x > 31.5 * TILE && c.player('air').grounded === 1 && c.player('air').y > 9 * TILE, 0, 4000, 'Air at the foot of the block');
+  yield* jump(c, 1, { steerUntil: 31.9 });   // onto Air's head
+  yield* jump(c, 1, { steerUntil: 33.5 });   // onto the block
+  yield* go(c, 38);
+  yield* jump(c, 0);                         // the gem at the end of the block
   yield* go(c, 37);                          // on the freeze pad
   c.flag('frozen');
-  yield* until(c, () => c.player('earth').x > 26 * TILE, 0, 3000, 'Earth through');
-  yield* go(c, 36.2);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 10 * TILE - 1, IN_LEFT, 120, 'off the ledge');
+  yield* until(c, () => c.player('earth').x > 27 * TILE, 0, 3000, 'Earth over the ford');
   yield* go(c, 35);
 };
 
@@ -81,10 +85,12 @@ const air = function* (c) {
   yield* until(c, () => c.bottom <= 3 * TILE, 0, 300, 'the loft');
   yield* go(c, 24);
   yield* jump(c, 0, { hold: 6 });        // her gem in the roof of the loft
-  yield* go(c, 36);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 10 * TILE - 1, 0, 300, 'the floor of the far room');
-  yield* until(c, () => c.has('through'), 0, 3000, 'Water in the far room');
-  yield* until(c, () => c.has('frozen'), 0, 3000, 'Water on the pad');
+  yield* go(c, 36);                      // drop onto the block in the far room
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 7 * TILE - 1, 0, 300, 'the block');
+  yield* go(c, 32);                      // down to its foot: the step for Water, then for Earth
+  yield* until(c, () => c.player('earth').y < 7 * TILE && c.player('earth').x > 33 * TILE, 0, 5000, 'Earth up on the block');
+  yield* go(c, 32.2);
+  yield* jump(c, 1, { steerUntil: 33 });
   yield* go(c, 33);
 };
 
@@ -92,8 +98,9 @@ const air = function* (c) {
 // Earth races the second swing before Water has frozen the ford: the ford is water.
 /** @type {import('../../kit.mjs').Script} */
 const earthRacesUnfrozen = function* (c) {
-  yield* go(c, 9);
-  yield* jump(c, 0);
+  yield* go(c, 8);
+  yield* until(c, () => stoneX(c) > 10.2, IN_RIGHT, 300, 'the stone into the trough');
+  yield* until(c, () => atRest(c), 0, 1200, 'the stone to settle');
   yield* wind(c);
   yield* until(c, () => c.player('water').y < 10 * TILE, 0, 3000, 'Water up the shaft');
   yield* letGo(c);
@@ -114,11 +121,11 @@ const waterAlone = function* (c) {
   yield* until(c, () => hatchOpen(c), 0, 3000, 'the hatch');
   yield* upTheShaft(c);
   yield* until(c, () => gateOpen(c), 0, 3000, 'the gate');
-  yield* go(c, 33);
+  yield* go(c, 31);
   c.flag('through');
   for (let i = 0; i < 6; i++) {
-    yield* go(c, 35.5);
-    yield* jump(c, 1, { steerUntil: 38 });
+    yield* go(c, 31.5);
+    yield* jump(c, 1, { steerUntil: 34 });
     if (c.bottom <= 7 * TILE + 1) break;
   }
   if (c.bottom > 7 * TILE + 1) throw new Error('water could not reach the ledge without a step');
@@ -136,7 +143,7 @@ const airByTheFord = function* (c) {
   yield* until(c, () => hatchOpen(c), 0, 3000, 'the hatch');
   yield* upTheShaft(c);
   yield* until(c, () => gateOpen(c), 0, 3000, 'the gate');
-  yield* go(c, 33);
+  yield* go(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */

@@ -2,7 +2,7 @@
   "id": "metronome",
   "name": "Metronome",
   "order": 293,
-  "description": "A stone swings in a trough, and the gate is open only while it is not at rest.",
+  "description": "The gate is open only while the stone swings. Only Earth can set it swinging.",
   "supports": [
     [
       "water",
@@ -10,11 +10,11 @@
       "air"
     ]
   ],
-  "parTicks": 2100,
+  "parTicks": 2700,
   "hints": [
-    "Watch the gate while the stone moves: it is open whenever the stone is neither on the shelf nor at the bottom.",
-    "Earth can push the stone up onto the shelf, step over it and push it off. It swings for a few seconds.",
-    "Water and Air go through while Earth is still pushing the stone up. Then Water freezes the corridor from the ledge, and Earth lets the stone go and runs."
+    "Watch the gate as the stone moves: it is open whenever the stone is neither on the shelf nor at the bottom.",
+    "The hatch in the water passage opens only while the stone sits on the shelf. Water has to be up the shaft before Earth lets it go.",
+    "Earth winds the stone twice: once so Water can run its swing, and again for himself, after Water has frozen the ford from the ledge (from Air's head)."
   ],
   "tiles": [
     "########################################",
@@ -24,9 +24,9 @@
     "#.##################################.###",
     "#.....##.............#########.........#",
     "#.....##.............#########.........#",
-    "#.....##.............#########.......###",
-    "#.....##.............#########.......###",
-    "#....................................###",
+    "#.....##.............#########...#######",
+    "#.....##.............#########...#######",
+    "#................................#######",
     "###.##MM##\\....../###=#WWW##############",
     "###.#######\\..../####=##################",
     "###.########\\../#####.##################",
@@ -58,16 +58,27 @@
     {
       "type": "boulder",
       "id": "stone",
-      "x": 13,
-      "y": 12,
+      "x": 9,
+      "y": 9,
       "rolls": true
+    },
+    {
+      "type": "plate",
+      "id": "rim",
+      "x": 9,
+      "y": 9,
+      "w": 1,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
     },
     {
       "type": "plate",
       "id": "bottom",
       "x": 13,
       "y": 12,
-      "w": 1,
+      "w": 2,
       "weight": "heavy",
       "targets": [
         "gate"
@@ -129,19 +140,19 @@
       "type": "exit",
       "element": "air",
       "x": 33,
-      "y": 8
+      "y": 5
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 31,
-      "y": 8
+      "x": 34,
+      "y": 5
     },
     {
       "type": "exit",
       "element": "water",
       "x": 35,
-      "y": 8
+      "y": 5
     },
     {
       "type": "gem",
@@ -163,9 +174,9 @@
     },
     {
       "type": "sign",
-      "x": 30,
+      "x": 9,
       "y": 5,
-      "text": "Open while the stone swings"
+      "text": "The gate is open while the stone swings"
     }
   ]
 }
