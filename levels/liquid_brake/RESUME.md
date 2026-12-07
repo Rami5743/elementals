@@ -101,3 +101,18 @@ holds no liquid; and a slope whose foot nobody can stand on (or a check that the
 from the foot lands past both stripes). That gives one permanent key per stone, so the level needs
 either several stones or a second machine, and the puzzle has to come from somewhere other than
 the run-out itself.
+
+### The tension underneath all of these
+
+Only Earth can move a stone, by pushing it. A stone that Earth can still reach on the run-out can
+always be pushed straight onto the plate, which makes the brake pointless: a mud stripe, a frozen
+pool (Water freezes, Earth walks the ice) or a rock bank next to the berth all let Earth solve the
+machine alone. But a stone that Earth cannot reach can be reset only by a machine (a lift through
+the liquid), and every lift that can scoop a floating stone can also come down onto one and jam.
+So the idea needs a reset that is not Earth and cannot jam. The one candidate left untested is
+the self-acting scoop (heavy plates hung all the way up the lift's shaft so that it rises exactly
+while something heavy is in it). It fails only when Earth stands on the raised platform while the
+stone rolls into the pool. Closing that would need a top stop that Earth cannot stand on but the
+stone can. Nobody has found one.
+
+The 2026-12-07 attempt switched away from this idea after 30 minutes without building a level.
