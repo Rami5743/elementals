@@ -1,0 +1,210 @@
+{
+  "id": "sieve",
+  "name": "Sieve",
+  "order": 292,
+  "description": "A shut door lets the lift through, but not what rides on it.",
+  "supports": [
+    [
+      "fire",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "tiles": [
+    "########################################",
+    "################....................####",
+    "################....................####",
+    "################....................####",
+    "################.###.##############.####",
+    "################.###.##############.####",
+    "################.###.##############.####",
+    "################.###.##############.####",
+    "################.###..............#.####",
+    "################.###..............#.####",
+    "################.###..............#.####",
+    "################.###..............#.####",
+    "################.###.######S#######.####",
+    "################.###.##############.####",
+    "################.###.#####........#.####",
+    "################.#...#####........#.####",
+    "################.#..................####",
+    "################.....##LLL##############",
+    "####################=###################",
+    "####################.###################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      19,
+      17
+    ],
+    "fire": [
+      29,
+      16
+    ],
+    "air": [
+      31,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 20,
+      "y": 19,
+      "path": [
+        [
+          20,
+          19
+        ],
+        [
+          20,
+          5
+        ]
+      ],
+      "speed": 1.2
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 24,
+      "y": 16,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "post",
+      "type": "plate",
+      "x": 24,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "shutter",
+      "type": "door",
+      "x": 20,
+      "y": 10
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 23,
+      "y": 3,
+      "targets": [
+        "shutter"
+      ]
+    },
+    {
+      "id": "over",
+      "type": "plate",
+      "x": 20,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "under",
+      "type": "plate",
+      "x": 20,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 27,
+      "y": 8,
+      "h": 4
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 20,
+      "y": 17
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 35,
+      "y": 4,
+      "w": 1,
+      "h": 13,
+      "strength": 0.9
+    },
+    {
+      "id": "backdraught",
+      "type": "fan",
+      "x": 16,
+      "y": 4,
+      "w": 1,
+      "h": 14,
+      "strength": 0.9
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 31,
+      "y": 10
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 29,
+      "y": 10
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 31,
+      "y": 2
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 28,
+      "y": 14
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 28,
+      "y": 1
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 22,
+      "y": 9
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 17,
+      "y": 1,
+      "text": "A shut door lets the lift by, never its load."
+    }
+  ],
+  "hints": [
+    "Watch what the lift does at the little door in the shaft, going up and coming down.",
+    "Going up, whatever rides the lift stops under a shut door. Coming down, it is set down on top of it, and the lift goes on.",
+    "Send the stone right to the top while Air holds the door open, let the door shut, then bring the lift down."
+  ]
+}

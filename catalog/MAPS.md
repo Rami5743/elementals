@@ -10287,6 +10287,58 @@ Entities:
   X  exit_23      exit       at (12,12)  water
 ```
 
+## Sieve (`sieve`) — 3p, core `stone-must-pass-the-shaft-door-to-be-set-down-on-it`
+
+```
+Sieve (sieve) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ################............*.......####
+ 2  ################...............X....####
+ 3  ################.......T.......X....####
+ 4  ################^###.##############^####
+ 5  ################^###.##############^####
+ 6  ################^###.##############^####
+ 7  ################^###.##############^####
+ 8  ################^###.......D......#^####
+ 9  ################^###p.*....D......#^####
+10  ################^###D......D.X.X..#^####
+11  ################^###p...p..D.X.X..#^####
+12  ################^###.######S#######^####
+13  ################^###.##############^####
+14  ################^###.#####..*.....#^####
+15  ################^#...#####........#^####
+16  ################^#......l....@.@...^####
+17  ################^..@O##LLL##############
+18  ####################=###################
+19  ####################E###################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (19,17)  fire (29,16)  air (31,16)
+Entities:
+  E  lift         elevator   at (20,19)  <- lever, post  speed 1.2  path (20,19)-(20,5)
+  l  lever        lever      at (24,16)  -> lift
+  p  post         plate      at (24,11)  -> lift  weight heavy
+  D  shutter      door       at (20,10)  <- turbine
+  T  turbine      turbine    at (23,3)  -> shutter
+  p  over         plate      at (20,9)  -> gate  weight heavy
+  p  under        plate      at (20,11)  -> gate  weight heavy
+  D  gate         door       at (27,8)  1x4  <- over, under
+  O  stone        boulder    at (20,17)
+  ^  breeze       fan        at (35,4)  1x13  strength 0.9
+  ^  backdraught  fan        at (16,4)  1x14  strength 0.9
+  X  exit_earth   exit       at (31,10)  earth
+  X  exit_fire    exit       at (29,10)  fire
+  X  exit_air     exit       at (31,2)  air
+  *  gem_fire     gem        at (28,14)  fire
+  *  gem_air      gem        at (28,1)  air
+  *  gem_earth    gem        at (22,9)  earth
+  "  sign         sign       at (17,1)  "A shut door lets the lift by, never its load."
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
