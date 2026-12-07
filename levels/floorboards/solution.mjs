@@ -58,9 +58,11 @@ const air = function* (c) {
   yield* interact(c); // the lever: X's second key
   yield* waitFlag(c, 'pound');
   yield* go(c, 22.5); // off the ledge into the hole
-  yield* toExits(c, 38);
-  yield* jump(c, 0, { hold: 30 }); // her gem, over the far door
-  yield* go(c, 36);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom > 9 * TILE, 0, 400, 'landing in the hall');
+  // her gem, in the pocket where the stone came down: through the low passage and up
+  yield* go(c, 11);
+  yield* jump(c, -1, { hold: 30, steerUntil: 10.5 });
+  yield* toExits(c, 36);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -165,12 +167,45 @@ const airHoldsTheDoor = function* (c) {
   yield* toExits(c, 36);
 };
 
+/** Earth keeps the door open himself and never fetches the stone: he cannot follow anyone in. */
+const earthJustHoldsThePlate = function* (c) {
+  yield* waitFlag(c, 'fire-up');
+  yield* climbToGallery(c);
+  yield* go(c, 11, { noHop: true });
+  yield* until(c, () => c.bottom >= 8 * TILE - 1 && c.me.grounded === 1, IN_DOWN, 120, 'down the chute');
+  yield* go(c, 12);
+  yield* waitFlag(c, 'fire-in');
+  yield* go(c, 8);
+  yield* go(c, 3);
+  yield* climbToGallery(c);
+  c.flag('earth-up-again');
+  yield* intoRoom(c, 15, 21);
+};
+const fireInEarly = function* (c) {
+  yield* waitFlag(c, 'air-up');
+  yield* climbToGallery(c);
+  c.flag('fire-up');
+  yield* intoRoom(c, 13, 0);
+  c.flag('fire-in');
+  yield* go(c, 22);
+  yield* waitFlag(c, 'pound');
+  yield* toExits(c, 37);
+};
+
+/** The stone goes first, before anyone is in to freeze the ford. */
+const earthPushesBeforeTheIce = function* (c) {
+  yield* go(c, 4.5);
+  yield* until(c, () => stoneOnPlate(c), IN_RIGHT, 900, 'the stone over the unfrozen ford');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
     shortcuts: [
+      { name: 'Earth holds the plate himself and leaves the stone', scripts: { fire: fireInEarly, water, earth: earthJustHoldsThePlate, air } },
+      { name: 'The stone is pushed to the plate before the ford is frozen', scripts: { fire, water, earth: earthPushesBeforeTheIce, air } },
       { name: 'Air holds D on her head so Earth gets in without the stone', scripts: { fire: fireGoesInEarly, water, earth: earthBehindAHeldDoor, air: airHoldsTheDoor } },
     ],
   }],
