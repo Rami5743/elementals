@@ -734,3 +734,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'buffer-hangs-in-the-draught': { kind: 'spine', note: "A rolling stone runs over a liquid as if it were floor and stops only against a body in its way, and a stone that stops on open water can never be moved again (nobody pushes a float in an open lake). Put the one place it must stop on the last tile of a lake, at the lip of a drop, and the only place to stand in its way is mid-air over the drop: a timed updraft holds Water there at the stone's height, while Earth falls straight through it. Standing on the lake itself is no good: the stone arrives at bank height and slides onto the head of whoever stands in the water." },
 });
+
+// Coined while building Sent Up (2026-12-07).
+Object.assign(IDEAS, {
+  'proxy-goes-up-so-the-sender-comes-down': { kind: 'spine', note: "A lift that rests at the top of a sealed shaft and goes down only while its seat is held, and the seat is a plate over a one-tile pocket of one player's own liquid at the top landing, so only that player (standing in it) or an object (floating on it) can ever hold it. Everyone has to end up downstairs, and the one who can send the lift down can never be on it: the only stand-in is an object that starts downstairs, beyond the partner's own liquid, so it has to be fetched and sent UP the very lift it will then send down. The partner goes down first, on the owner's say-so, and the object is the last thing to make the trip up; the move that looks backwards (bringing the key upstairs when everybody is going down) is the whole level." },
+});
