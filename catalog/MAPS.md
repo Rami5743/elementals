@@ -4973,26 +4973,26 @@ Breakwater (breakwater) for water+earth
  4  #......###.......#######################
  5  #......###.......#######################
  6  #..@...O.p.......#######################
- 7  #########p\......#######################
- 8  #########p.\.....#######################
- 9  #########p..\....#######################
-10  #########p...\...#######################
-11  #########p....\..###...........#########
-12  #########p.....\..##...........#########
-13  #########p......\..#..^...X....D....X.##
-14  #########p.......\....^...X.@..D.b..X.##
-15  #########p##########..^#################
-16  #########p........##W^^#################
-17  #########p........###p^#################
-18  #########p..*...*....^^#################
-19  #########p/<<<<<<<<<<<<#################
-20  #########E##############################
+ 7  ######==#p\......#######################
+ 8  ######..#p.\.....#######################
+ 9  ######==#p..\....#######################
+10  ######..#p...\...#######################
+11  ######==#p....\..###.........*.#########
+12  ######..#p.....\..##...........#########
+13  ######==#p......\..#..^...X....D....X.##
+14  ######..#p.......\....^...X.@..D.b..X.##
+15  ######==#p##########..^#################
+16  ######..#p........##W^^#################
+17  ######==#p........###p^#################
+18  ######..#p......*....^^#################
+19  ######==#p./<<<<<<<<<<<#################
+20  ######...EM#############################
 21  ########################################
 
 Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
 Spawns (@): earth (3,6)  water (28,14)
 Entities:
-  E  lift         elevator   at (9,20)  <- cradle_6, cradle_7, cradle_8, cradle_9, cradle_10, cradle_11, cradle_12, cradle_13, cradle_14, cradle_15, cradle_16, cradle_17, cradle_18, cradle_19  mode powered  speed 2  path (9,20)-(9,7)
+  E  lift         elevator   at (9,20)  <- cradle_6, cradle_7, cradle_8, cradle_9, cradle_10, cradle_11, cradle_12, cradle_13, cradle_14, cradle_15, cradle_16, cradle_17, cradle_18, cradle_19  mode powered  speed 1.75  path (9,20)-(9,7)
   p  cradle_6     plate      at (9,6)  -> lift  weight heavy
   p  cradle_7     plate      at (9,7)  -> lift  weight heavy
   p  cradle_8     plate      at (9,8)  -> lift  weight heavy
@@ -5007,15 +5007,15 @@ Entities:
   p  cradle_17    plate      at (9,17)  -> lift  weight heavy
   p  cradle_18    plate      at (9,18)  -> lift  weight heavy
   p  cradle_19    plate      at (9,19)  -> lift  weight heavy
-  >  belt         belt       at (11,19)  12x1  <- conveyor  speed -2
+  >  belt         belt       at (12,19)  11x1  <- conveyor  speed -2
   l  conveyor     lever      at (21,18)  -> belt
   ^  updraft      fan        at (21,16)  1x3  <- blower  strength 2
-  b  blower       button     at (33,14)  -> updraft  mode timed  duration 360
+  b  blower       button     at (33,14)  -> updraft  mode timed  duration 450
   p  tripwire     plate      at (21,17)  2x1  -> gt  weight heavy
   D  gt           door       at (31,13)  1x2  <- tripwire  latch
   ^  chimney      fan        at (22,13)  1x6  strength 2
   O  stone        boulder    at (7,6)
-  *  gem_23       gem        at (12,18)  water
+  *  gem_23       gem        at (29,11)  water
   *  gem_24       gem        at (16,18)  earth
   X  exit_25      exit       at (36,13)  water
   X  exit_26      exit       at (26,13)  earth

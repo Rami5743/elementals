@@ -3289,6 +3289,8 @@
    "opt:heavy-plate",
    "opt:latch",
    "opt:rolling-boulder",
+   "tile:mud",
+   "tile:one-way",
    "tile:slope",
    "tile:water"
   ]

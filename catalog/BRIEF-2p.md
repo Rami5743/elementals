@@ -94,13 +94,13 @@ target.
 - holder-corks-the-other-road + liquid-lane
 - manhole-under-the-gate + twist-undo
 - bridges-hang-from-one-rope + glide-dismount
-- air-is-half-on-the-rope-whole-on-the-plank + liquid-lane
 - air-pumps-the-plank + shared-switch-two-gates
 - gate-held-from-both-banks + twist-undo
 - brake-sets-the-throw + liquid-lane
 - boulder-float + lock-per-element
 - lock-per-element + twist-two-clocks
 - striped-ford-turns-the-stack + twist-undo
+- holder-corks-the-other-road + invert-door
 
 ## This repo's 2-player levels
 
