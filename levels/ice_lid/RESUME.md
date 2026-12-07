@@ -1,15 +1,14 @@
-# RESUME — ice_lid (2p, motor off, order 196)
+# RESUME — ice_lid (2p Fire + Air, motor off, order 196)
 
-Milestone 1: concept.
+Milestones 2+3: map drafted and solution passing (41.5 s, 2/2 gems, no problems).
 
-Measured (probe in scratchpad): a lift carrying a load stalls, for good, the moment the top of the
-load meets an ice block in its shaft (a loop lift too: it never reverses); an EMPTY lift passes
-straight through the ice; a crate is not lifted by any fan (2.7 tried). Fire as the top of the
-load melts the block in 20 ticks and the lift carries on. So an ice lid in a lift shaft is a stop
-for every load except one whose top is Fire, and Fire removes it for good.
+Design (final): a loop lift in a one-wide shaft with two ice blocks stacked in it (low at row 12,
+high at row 11). A loaded lift stops for good under ice; an empty one passes. Air rides and waits
+under the low block, on seat1 (opens Fire's cell gate). Fire climbs to the pocket west of the low
+block and melts it from the side; Air rises one tile to wait under the high block on seat2 (opens
+gate2; the cell gate shuts behind Fire). Fire goes west, up the well to the loft, over and down the
+east well to the pocket beside the high block, melts it, and Air rides on to the loft.
+Generator: scratchpad ice_lid/gen.mjs.
 
-Concept: Fire + Air. The lid is the only stop on the way up; whatever parks under it holds a plate
-hung there. The stack's top decides: Air (or the crate) parks, Fire drills. Fire must not be on
-top until the very end; the lift only ever stops for Air or the crate.
-
-Idea key to coin: `ice-lid-stops-every-load-but-fire`.
+Next: shortcuts (Fire riding / dropping into shaft, gate holds), NOTES.md, meta.json, idea key,
+novelty, audit, build + catalog.
