@@ -108,9 +108,9 @@ target.
 - airlock-with-no-room + freeze-bridge
 - tower-presses-a-column + turbine-out-of-reach
 - ferry-runs-only-while-you-hop + turbine-out-of-reach
+- hatches-cross-the-liquids + turbine-out-of-reach
 - every-lever-flips-two-doors + freeze-bridge
 - dark + pound-needs-headroom
-- boulder-carry + gear-is-read-only-while-the-rope-runs
 
 ## This repo's 4-player levels
 

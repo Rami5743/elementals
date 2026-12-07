@@ -106,11 +106,11 @@ target.
 - key-over-lock-hatches + twist-self-block
 - one-plate-opens-the-room-and-takes-the-floor + twist-stranding
 - lift-corner-path + outweighed-holds-the-key
+- low-column-sets-down-the-unloader + twist-stranding
 - brake-makes-transit-contact-stable + wide-door
 - lift-corner-path + lift-sorts-by-weight
 - bridge-there-only-under-a-load + lift-corner-path
 - crate-step + wide-door
-- ice-while-the-way-off-is-shut + twist-stranding
 
 ## This repo's 3-player levels
 
