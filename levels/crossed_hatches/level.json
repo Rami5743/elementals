@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 3000,
+  "parTicks": 3900,
   "hints": [
     "Look at where each hatch can be reached from. Nobody but Fire can walk to the flames.",
     "Water puts out flames by touching them from any side, including from underneath.",
@@ -127,8 +127,8 @@
     {
       "type": "gem",
       "element": "water",
-      "x": 28,
-      "y": 9
+      "x": 9,
+      "y": 10
     },
     {
       "type": "gem",
