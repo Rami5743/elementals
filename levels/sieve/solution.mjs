@@ -85,12 +85,84 @@ function* earth(c) {
   yield* go(c, 31);
 }
 
+// --- shortcuts that must fail ------------------------------------------------------------------
+
+/** Air goes up and stays away from the turbine: the shaft door stays shut. */
+function* airIdlesAtTop(c) {
+  yield* go(c, 35);
+  yield* until(c, () => c.me.y < ROW(3), 0, 600, 'Air to rise');
+  yield* until(c, () => c.tx <= 29 && c.me.grounded === 1, IN_LEFT, 600, 'Air into the top hall');
+  yield* go(c, 30);
+}
+
+/** The stone sent up against the shut door holds the gate from below (the plate under the door)... */
+function* fireHoldsStoneUnder(c) {
+  yield* go(c, 24);
+  yield* interact(c);
+  yield* until(c, () => Math.abs(stone(c).y - ROW(11)) < 3, 0, 900, 'the stone to stop under the door');
+  c.flag('heldUnder');
+  yield* until(c, () => false, 0, FOREVER, 'nothing');
+}
+
+/** ...but then the lift is stuck under it, and Earth can never ride up. */
+function* earthWantsARide(c) {
+  yield* waitFlag(c, 'heldUnder');
+  yield* until(c, () => gate(c).open >= 120, 0, 600, 'the gate open from below');
+  yield* go(c, 20, { tol: 3 });
+  yield* until(c, () => stoppedUnderDoor(c), 0, 3000, 'Earth to ride up to the middle room');
+  yield* go(c, 31);
+}
+
+/** Fire rides up first and props the gate on his head at the edge of the sludge sill. */
+function* firePropsTheGate(c) {
+  yield* go(c, 24);
+  yield* waitFlag(c, 'earthAboard');
+  yield* interact(c);
+  yield* until(c, () => c.player('earth').x > ROW(21), 0, 900, 'Earth off the lift');
+  yield* interact(c);
+  yield* until(c, () => liftDown(c), 0, 900, 'the lift back down');
+  yield* until(c, () => c.tx <= 20.2 && c.me.grounded === 1, IN_LEFT, 400, 'Fire onto the lift');
+  yield* go(c, 20, { tol: 3 });
+  c.flag('fireAboard');
+  yield* until(c, () => stoppedUnderDoor(c), 0, 900, 'Fire to stop under the door');
+  yield* go(c, 25.5);
+  c.flag('fireReady');
+  yield* until(c, () => gate(c).open >= 120, 0, 900, 'the gate open under Earth');
+  // inch right until 2 px of Fire hang over the sludge, under the open gate
+  for (let i = 0; i < 200 && c.me.x + 22 < ROW(27) + 2; i++) yield i % 4 === 0 ? IN_RIGHT : 0;
+  c.flag('propping');
+  yield* until(c, () => c.me.inDoor === 1, 0, FOREVER, 'never');
+}
+
+/** Earth stands in for the stone on the shaft door, then tries to follow Fire through. */
+function* earthOnTheDoor(c) {
+  yield* go(c, 20, { tol: 3 });
+  yield* wait(c, 10);
+  c.flag('earthAboard');
+  yield* until(c, () => stoppedUnderDoor(c), 0, 900, 'Earth to stop under the door');
+  yield* go(c, 24);
+  yield* waitFlag(c, 'fireAboard');
+  yield* interact(c);
+  yield* until(c, () => c.player('fire').x > ROW(21), 0, 900, 'Fire off the lift');
+  yield* interact(c);
+  yield* waitFlag(c, 'fireReady');
+  yield* go(c, 21.5);
+  yield* jump(c, -1, { hold: 14, steerUntil: 20 }); // up onto the shaft door: the plate over it
+  yield* until(c, () => gate(c).open >= 120, 0, 300, 'the gate open under Earth');
+  yield* waitFlag(c, 'propping');
+  yield* wait(c, 30);
+  yield* go(c, 31, { noHop: true, max: 900 });
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'earth', 'air'],
     scripts: { fire, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'The stone holds the gate from under the shut door', scripts: { air: airIdlesAtTop, fire: fireHoldsStoneUnder, earth: earthWantsARide } },
+      { name: 'Earth stands on the shaft door while Fire props the gate', scripts: { air: airIdlesAtTop, fire: firePropsTheGate, earth: earthOnTheDoor } },
+    ],
   }],
   roles: {
     'fire,earth,air': {
