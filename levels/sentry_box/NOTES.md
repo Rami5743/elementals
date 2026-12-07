@@ -117,6 +117,12 @@ is meant for, and every way into the pit has a way out over ice that either pad 
   3½ against 3 and nothing moves.
 - **Climbing to the summit without the rope.** The summit is eight tiles above the hall; a jump off a
   jumping partner reaches about six.
+- **Water carries Earth over the pit pool on her head** instead of freezing it. That works, and costs
+  the same: Water is then down in the pit doing the job the pad does. It is only possible before her
+  own ride; afterwards she is at the summit and the pads are the only way.
+- **The posts can't be pressed from below.** Each post plate stands over a one-tile liquid pocket with
+  rock under it, not over a grating, so no head comes up through it; the pocket is what makes the post
+  Fire's or Water's.
 - **The `?` note on the gate** (a body can hold it open). It skips nothing: the gate only opens when
   both light players are already at the summit, so the only body below is Earth, and the only thing
   the gate guards is the stone, which only Earth pushes anyway. Holding the gate up from underneath

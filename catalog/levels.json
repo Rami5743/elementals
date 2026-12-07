@@ -9653,6 +9653,41 @@
   ]
  },
  {
+  "id": "sentry_box",
+  "name": "Sentry Box",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-sends-himself-up-by-pushing-the-stone-out-of-his-own-cage",
+  "ideas": [
+   "push-your-counterweight-off-your-own-cage",
+   "old-ballast-hangs-the-cage-out-of-reach"
+  ],
+  "order": 294,
+  "line": "a counterweight you push out of your own cage. The rope's cage and its pan hang side by side, flush with one floor, so the heavy player can stand in the cage and push the stone across onto the pan beside it: the moment it leaves his cage, the rope carries him up. Nobody else can ever send Earth up, so he sends himself, last.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "service_lift",
   "name": "Service Lift",
   "source": "mine",
