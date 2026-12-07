@@ -10,8 +10,12 @@
       "earth"
     ]
   ],
-  "parTicks": 6000,
-  "hints": [],
+  "parTicks": 4200,
+  "hints": [
+    "The cage is parked at the top because something heavy is sitting on the pan in the pit. Earth can drop down beside it; Water can freeze his way back out.",
+    "On the rope, Earth on the pan lifts one of you in the cage, never both, and nothing the two of you can do lifts Earth.",
+    "Earth goes last and sends himself: once you both stand on your posts at the top the stone is free. Earth walks it into his own cage and pushes it on across onto the pan."
+  ],
   "tiles": [
     "########################################",
     "###################....................#",

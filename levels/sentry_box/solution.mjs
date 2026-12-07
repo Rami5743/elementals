@@ -2,7 +2,7 @@
 // can put on the pan lifts Earth, so the last ride is Earth's own doing: the pan hangs right beside
 // the cage, and Earth, standing in the cage, pushes the stone out of it onto the pan.
 // Written as each player's steps (see docs/SOLUTIONS.md).
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, goHome, jump, until } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, goHome, jump, until } from '../../kit.mjs';
 
 const ROW = (r) => r * TILE;
 const cageY = (c) => ROW(4) + c.ent('rope').s.d;             // the cage (first platform), px
@@ -199,11 +199,53 @@ const fire = [
   goHome(25),
 ];
 
+// ---- Shortcuts that must fail -------------------------------------------------------------------
+const never = (c) => until(c, () => false, 0, FOREVER, 'nothing');
+const inCageAny = (c, el) => cx(c, el) > 21.8 && cx(c, el) < 24.1 && Math.abs(feet(c, el) - cageY(c)) < 3;
+
+// 1. Both light players in the cage at once (Fire on Water's head), Earth on the pan beside it:
+//    2 against 0.5 + 1 + 1, so nothing moves.
+function* bothEarth(c) {
+  for (const step of earth.slice(0, 3)) if (!step.done(c)) yield* step.run(c);
+  yield* until(c, () => cageDown(c), 0, FOREVER, 'the cage');
+  yield* go(c, 23.6, { tol: 3 });           // the cage's east half first
+  yield* until(c, () => inCageAny(c, 'water') && P(c, 'fire').grounded === 1 && Math.abs(feet(c, 'fire') - P(c, 'water').y) < 2, 0, FOREVER, 'Fire on Water in the cage');
+  yield* go(c, 24.9, { tol: 4, noHop: true }); // step across onto the pan
+  yield* never(c);
+}
+function* bothWater(c) {
+  yield* water[0].run(c);
+  yield* until(c, () => inCageAny(c, 'earth'), 0, FOREVER, 'Earth in the cage');
+  yield* go(c, 22.4, { tol: 3 });
+  yield* never(c);
+}
+function* bothFire(c) {
+  yield* until(c, () => inCageAny(c, 'water') && cageDown(c), 0, FOREVER, 'Water in the cage');
+  yield* climbOnto(c, 'water');
+  yield* never(c);
+}
+
+// 2. Earth skips the light players' rides and sends himself up first with the stone.
+function* stoneFirstEarth(c) {
+  for (const step of earth.slice(0, 3)) if (!step.done(c)) yield* step.run(c);
+  yield* go(c, 14.2, { tol: 4 });
+  yield* jump(c, -1, { hold: 16, steerUntil: 11 });
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+  yield* until(c, () => false, IN_RIGHT, FOREVER, 'pushing the stone east');
+}
+function* stoneFirstWater(c) {
+  yield* water[0].run(c);
+  yield* never(c);
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth'],
     companions: { fire, water, earth },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Fire and Water ride up together on Earth\'s weight', scripts: { fire: bothFire, water: bothWater, earth: bothEarth } },
+      { name: 'Earth sends himself up with the stone before anyone else is up', scripts: { fire: function* (c) { yield* never(c); }, water: stoneFirstWater, earth: stoneFirstEarth } },
+    ],
   }],
 };
