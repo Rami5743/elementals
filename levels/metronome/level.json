@@ -10,11 +10,11 @@
       "air"
     ]
   ],
-  "parTicks": 2700,
+  "parTicks": 3300,
   "hints": [
-    "Watch the gate as the stone moves: it is open whenever the stone is neither on the shelf nor at the bottom.",
-    "The hatch in the water passage opens only while the stone sits on the shelf. Water has to be up the shaft before Earth lets it go.",
-    "Earth winds the stone twice: once so Water can run its swing, and again for himself, after Water has frozen the ford from the ledge (from Air's head)."
+    "Watch the gate while the stone moves: it is open whenever the stone is not resting on a plate (the bottom, the shelf or the rim). Earth standing on one of those plates counts as the stone.",
+    "Water's way up has two doors: the hatch opens while the stone sits on the right-hand shelf, the trapdoor above it while it sits on the left-hand rim.",
+    "Earth winds the stone three times: right (Water through the hatch), left (Water up the trapdoor, then let it go for her run), and right again for his own race, once Water has frozen the ford from Air's head."
   ],
   "tiles": [
     "########################################",
@@ -70,8 +70,16 @@
       "w": 1,
       "weight": "heavy",
       "targets": [
-        "gate"
+        "gate",
+        "trap"
       ]
+    },
+    {
+      "type": "door",
+      "id": "trap",
+      "x": 21,
+      "y": 12,
+      "h": 1
     },
     {
       "type": "plate",
