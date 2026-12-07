@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 278 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 279 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (94)
+## 2 players — this repo (95)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -403,6 +403,10 @@ Totals: 79 campaign levels, 278 in this repo, of which 11 now ship in the campai
   - idea: each player's key hangs a body high over the *other* player's liquid, where nobody can jump, so it is reached only from the shoulders of that liquid's owner wading in (idea `key-hangs-over-the-other-lake`).
   - ideas: key-hangs-over-the-other-lake, freeze-bridge, twist-order
   - features: ent:door ent:freezepad ent:pool ent:torch opt:latch opt:pool-timed tile:lava tile:one-way tile:water
+- **Breakwater** `breakwater` (2p: water+earth) core=`the-only-place-to-stop-the-stone-is-mid-air-over-the-drop` challenge=motor par=4200
+  - idea: a buffer stop that hangs in the air. Earth's rolling stone has to come to rest on the last tile of a lake, right at the lip of a drop, and the only place to stand in its way there is mid-air over the drop, where a timed updraft holds Water at the stone's height and Earth falls straight through. A stone that stops on open water can never be moved again, so it is one shot.
+  - ideas: buffer-hangs-in-the-draught, twist-sacrifice, lift-loop, timed-window
+  - features: ent:belt ent:boulder ent:button ent:door ent:elevator ent:fan ent:lever ent:plate opt:belt:walkable opt:button-timed opt:button:timed opt:elevator:powered opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:rolling-boulder tile:mud tile:one-way tile:slope tile:water
 
 ## 2 players — campaign (34)
 

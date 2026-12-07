@@ -729,3 +729,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'door-in-the-shaft-sieves-the-lift': { kind: 'spine', note: "A shut door across a lift's shaft is a sieve: the empty platform passes straight through it, but whatever rides the platform cannot (measured: going up, a rider or stone stops with its head under the door and the lift waits beneath it; coming down, the load is set down on top of the door and the platform goes on without it). So the door, not the lift's path, decides where a load gets off, and one door gives two stops: a body below it from underneath, on top of it from above. With a heavy plate hung on each side of the door the stone is a key either way, but only a stone set down from above leaves the lift free for the riders who still need it; a stone held from below stalls the lift under it. So the stone has to be taken up past the door while it is held open, and brought back down after it has shut." },
 });
+
+// Coined while building Breakwater (2026-12-07).
+Object.assign(IDEAS, {
+  'buffer-hangs-in-the-draught': { kind: 'spine', note: "A rolling stone runs over a liquid as if it were floor and stops only against a body in its way, and a stone that stops on open water can never be moved again (nobody pushes a float in an open lake). Put the one place it must stop on the last tile of a lake, at the lip of a drop, and the only place to stand in its way is mid-air over the drop: a timed updraft holds Water there at the stone's height, while Earth falls straight through it. Standing on the lake itself is no good: the stone arrives at bank height and slides onto the head of whoever stands in the water." },
+});
