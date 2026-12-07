@@ -17,5 +17,8 @@ going down the platform passes through and leaves its rider standing on the door
   jammed under the stone and Earth (at B) can never get up. Recover: Air opens D, stone goes on up.
 - Shortcuts: Earth on D himself (can't also be home); Air holds EG (28 px: Earth can't follow).
 
+## Status 17:0x
+check passes (28.1 s). Exits all behind the gate in MR; Air rides the stone down; Fire rides up on MR lever.
+
 ## Next
 generator in scratchpad/sieve/gen.mjs, then solution.
