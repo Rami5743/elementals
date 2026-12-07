@@ -1,0 +1,114 @@
+{
+  "id": "shoulder_keys",
+  "name": "Shoulder Keys",
+  "order": 193,
+  "description": "Each key hangs over the other one's liquid.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 4800,
+  "hints": [
+    "The freeze pad and the torch both hang where nobody can jump. Look at whose liquid lies under each one.",
+    "Your partner's own liquid is safe for them, and their head is safe for you: standing on them, you are a body higher, right over their lake.",
+    "Water rides Fire into the gallery lava to freeze the ford, then he ferries her over the lower lava. Upstairs she carries him through her pond to the torch. He drops back into the lava, ferries her back, and carries her through the bay to the doors."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#####.##################################",
+    "#...#.###.....##########################",
+    "#.............##########################",
+    "#.............##...............#####...#",
+    "#==#WWWWW###=###.......................#",
+    "#..#########.###.......................#",
+    "#==#########.###==#############LLLLL####",
+    "#..####..###.#.............#############",
+    "#==####.........==.........#############",
+    "#..........................#############",
+    "###WWWW##LLLLL##########################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      20,
+      16
+    ],
+    "water": [
+      22,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 33,
+      "y": 11,
+      "targets": [
+        "ford"
+      ]
+    },
+    {
+      "id": "ford",
+      "type": "pool",
+      "x": 3,
+      "y": 17,
+      "w": 4,
+      "duration": 1200
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 6,
+      "y": 9,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 36,
+      "y": 10,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 12,
+      "y": 14
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 38,
+      "y": 11
+    }
+  ]
+}

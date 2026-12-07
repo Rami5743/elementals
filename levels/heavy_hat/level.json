@@ -1,0 +1,208 @@
+{
+  "id": "heavy_hat",
+  "name": "Heavy Hat",
+  "order": 192,
+  "description": "On the rope Air weighs half of Fire. A hat makes up the difference.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Watch what each rope does when you stand on it. On a rope Air weighs half of Fire, and a crate weighs what Fire does.",
+    "A crate worn on the head counts on the rope. Jump up under one on its grating, land wearing it, and jump out.",
+    "Air sends Fire up by riding down in a crate. Fire rides home the same way: in his own crate he outweighs the one on the far side.",
+    "The draught will not lift anyone in a hat: the low crawl in the hall scrapes it off. Air needs another one for her last rope."
+  ],
+  "tiles": [
+    "########################################",
+    "#..#.......#############################",
+    "#..#.......###.....#####################",
+    "#..#.......###.....#####################",
+    "#..#.......###.....#####################",
+    "#....#.#...###.#.#.#######..........##.#",
+    "#.....=.........=....#####..........##.#",
+    "#....................#####..........##.#",
+    "#....................###.#...........#.#",
+    "#..S#####..########..###.##.#........#.#",
+    "#..######..########....#.#.=.........#.#",
+    "#..######..########....#.#...........#.#",
+    "#..######..########..###.#####..####.#.#",
+    "#..######..###################..####.###",
+    "#.....................###..#....#......#",
+    "#.....................###..#....#......#",
+    "#.....................###..#....#......#",
+    "#..........................#....#......#",
+    "#..###########################..####.###",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      34,
+      17
+    ],
+    "air": [
+      6,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 6,
+      "y": 5
+    },
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 1,
+      "y": 9,
+      "w": 2,
+      "to": [
+        36,
+        18,
+        1
+      ],
+      "range": 9
+    },
+    {
+      "id": "aboard",
+      "type": "plate",
+      "x": 36,
+      "y": 17,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 3,
+      "y": 5,
+      "h": 4
+    },
+    {
+      "id": "draught",
+      "type": "fan",
+      "x": 9,
+      "y": 4,
+      "w": 2,
+      "h": 14,
+      "strength": 0.9
+    },
+    {
+      "id": "crate2",
+      "type": "box",
+      "x": 27,
+      "y": 9
+    },
+    {
+      "id": "rope3",
+      "type": "pulley",
+      "x": 30,
+      "y": 12,
+      "w": 2,
+      "to": [
+        38,
+        12,
+        1
+      ],
+      "range": 6,
+      "speed": 1
+    },
+    {
+      "id": "ballast3",
+      "type": "box",
+      "x": 38,
+      "y": 11
+    },
+    {
+      "id": "landed",
+      "type": "plate",
+      "x": 30,
+      "y": 17,
+      "w": 2,
+      "targets": [
+        "pocket",
+        "door"
+      ]
+    },
+    {
+      "id": "pocket",
+      "type": "door",
+      "x": 3,
+      "y": 14,
+      "h": 4,
+      "latch": true
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 12,
+      "y": 6,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 16,
+      "y": 3
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 27,
+      "y": 6
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 14,
+      "text": "The rope weighs Air at half of Fire."
+    },
+    {
+      "id": "crate3",
+      "type": "box",
+      "x": 16,
+      "y": 5
+    },
+    {
+      "id": "rope2",
+      "type": "pulley",
+      "x": 19,
+      "y": 9,
+      "w": 2,
+      "to": [
+        24,
+        12,
+        1
+      ],
+      "range": 3,
+      "speed": 1
+    },
+    {
+      "id": "ballast",
+      "type": "box",
+      "x": 24,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 22,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 28,
+      "y": 16
+    }
+  ]
+}

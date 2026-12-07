@@ -6452,6 +6452,40 @@
   ]
  },
  {
+  "id": "heavy_hat",
+  "name": "Heavy Hat",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "air-puts-on-the-crate-to-outweigh-fire",
+  "ideas": [
+   "air-wears-her-weight",
+   "hat-grounds-the-wearer",
+   "machine-strands-operator"
+  ],
+  "order": 192,
+  "line": "a crate worn on the head weighs on a rope with its wearer, so Air, who pulls with only half a body, becomes heavier than Fire by putting the crate on (idea `air-wears-her-weight`).",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "opt:fan:lifts-air",
+   "opt:latch",
+   "opt:seesaw-range",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "hoistway",
   "name": "Hoistway",
   "source": "mine",
@@ -9513,6 +9547,39 @@
    "opt:latch",
    "opt:turbine-timed",
    "opt:wide-door"
+  ]
+ },
+ {
+  "id": "shoulder_keys",
+  "name": "Shoulder Keys",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-key-hangs-over-the-other-ones-liquid",
+  "ideas": [
+   "key-hangs-over-the-other-lake",
+   "freeze-bridge",
+   "twist-order"
+  ],
+  "order": 193,
+  "line": "each player's key hangs a body high over the *other* player's liquid, where nobody can jump, so it is reached only from the shoulders of that liquid's owner wading in (idea `key-hangs-over-the-other-lake`).",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:pool",
+   "ent:torch",
+   "opt:latch",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
   ]
  },
  {

@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 273 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 275 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (92)
+## 2 players — this repo (94)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -395,6 +395,14 @@ Totals: 79 campaign levels, 273 in this repo, of which 11 now ship in the campai
   - idea: an ice pillar is one block however tall, and Fire melts all of it by touching it anywhere, so whatever stands on top comes down with it: the partner Fire let through can take the ground from under Earth's post from a storey below, and Earth rides his post down onto the next one.
   - ideas: post-rides-the-felled-pillar, timed-window, machine-strands-operator
   - features: ent:button ent:door ent:ice ent:plate opt:button-timed opt:button:timed opt:heavy-plate tile:mud tile:one-way
+- **Heavy Hat** `heavy_hat` (2p: fire+air) core=`air-puts-on-the-crate-to-outweigh-fire` challenge=mind par=3900
+  - idea: a crate worn on the head weighs on a rope with its wearer, so Air, who pulls with only half a body, becomes heavier than Fire by putting the crate on (idea `air-wears-her-weight`).
+  - ideas: air-wears-her-weight, hat-grounds-the-wearer, machine-strands-operator
+  - features: ent:box ent:door ent:fan ent:plate ent:pulley opt:fan:lifts-air opt:latch opt:seesaw-range tile:one-way tile:sludge
+- **Shoulder Keys** `shoulder_keys` (2p: fire+water) core=`each-key-hangs-over-the-other-ones-liquid` challenge=mind par=4800
+  - idea: each player's key hangs a body high over the *other* player's liquid, where nobody can jump, so it is reached only from the shoulders of that liquid's owner wading in (idea `key-hangs-over-the-other-lake`).
+  - ideas: key-hangs-over-the-other-lake, freeze-bridge, twist-order
+  - features: ent:door ent:freezepad ent:pool ent:torch opt:latch opt:pool-timed tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 
