@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 2100,
   "hints": [
     "Watch the gate while the stone moves: it is open whenever the stone is neither on the shelf nor at the bottom.",
     "Earth can push the stone up onto the shelf, step over it and push it off. It swings for a few seconds.",
@@ -27,7 +27,7 @@
     "#.....##.............#########.......###",
     "#.....##.............#########.......###",
     "#....................................###",
-    "###.##MM##\\....../###=WWW###############",
+    "###.##MM##\\....../###=#WWW##############",
     "###.#######\\..../####=##################",
     "###.########\\../#####.##################",
     "###.#################=##################",
@@ -81,13 +81,21 @@
       "w": 1,
       "weight": "heavy",
       "targets": [
-        "gate"
+        "gate",
+        "hatch"
       ]
     },
     {
       "type": "door",
+      "id": "hatch",
+      "x": 19,
+      "y": 15,
+      "h": 2
+    },
+    {
+      "type": "door",
       "id": "gate",
-      "x": 25,
+      "x": 22,
       "y": 9,
       "h": 1,
       "invert": true
@@ -95,7 +103,7 @@
     {
       "type": "pool",
       "id": "ford",
-      "x": 22,
+      "x": 23,
       "y": 10,
       "w": 3,
       "duration": 60
