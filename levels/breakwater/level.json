@@ -13,7 +13,7 @@
   "hints": [
     "Look at where the stone has to stop: the very last tile of water, right at the edge of the drop.",
     "A stone stops only against a body in its way. Out past the last tile there is no floor, but the updraft over the drop can hold Water at just the right height. Earth falls straight through it.",
-    "The blower is behind a gate that opens only when something heavy falls down the drop. Let the first stone go; Water starts the conveyor to bring it back, switches the updraft on, and hangs in it while Earth sends the stone down again."
+    "The blower is behind a gate that opens only when something heavy falls down the drop. Let the first stone go; Water starts the conveyor to bring it back, switches the updraft on, and hangs in it while Earth sends the stone down again. While the stone waits on the lift, only Earth can send it on: if he is down below, the stair behind the lift leads back up."
   ],
   "spawns": {
     "earth": [
@@ -67,7 +67,7 @@
         ]
       ],
       "mode": "powered",
-      "speed": 2
+      "speed": 1.75
     },
     {
       "id": "cradle_6",
@@ -239,7 +239,7 @@
       "id": "blower",
       "type": "button",
       "mode": "timed",
-      "duration": 360,
+      "duration": 450,
       "x": 33,
       "y": 14,
       "targets": [
@@ -284,8 +284,8 @@
     {
       "type": "gem",
       "element": "water",
-      "x": 14,
-      "y": 18
+      "x": 29,
+      "y": 11
     },
     {
       "type": "gem",

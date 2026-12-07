@@ -32,8 +32,9 @@ const water = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 18 * TILE - 1, IN_LEFT, 200, 'the bottom of the drop'); // hug the lake's side, clear of the chimney
   yield* interact(c); // the conveyor: the stone rides back to the lift
   // her gem is down the tunnel: the belt takes her there, and she walks back against it
-  yield* until(c, () => c.tx <= 14.5, IN_LEFT, 900, 'her gem in the tunnel');
-  yield* overTheStone(c); // it comes along the belt behind her: hop it where the tunnel is tall
+  // the stone comes along the belt behind her: she rides ahead into the tall part of the tunnel and hops it
+  yield* until(c, () => c.tx <= 15.5, IN_LEFT, 900, 'the tall part of the tunnel');
+  yield* overTheStone(c);
   yield* until(c, () => c.tx >= 22.3, IN_RIGHT, 900, 'back against the belt');
   // the chimney (always on) lifts her to the ledge
   yield* until(c, () => c.me.grounded === 1 && c.bottom <= 15 * TILE + 2 && c.tx >= 23.3, IN_RIGHT, 400, 'the ledge');
@@ -48,6 +49,9 @@ const water = function* (c) {
   // sideways into the chimney and up to the ledge again
   yield* until(c, () => c.me.grounded === 1 && c.bottom <= 15 * TILE + 2 && c.tx >= 23.3, IN_RIGHT, 400, 'the ledge');
   c.flag('ledge');
+  // her gem hangs high in the hall on the way home
+  yield* go(c, 27.6);
+  for (let t = 0; t < 30; t++) yield IN_RIGHT | (t < 18 ? IN_JUMP : 0);
   yield* go(c, 36);
 };
 
@@ -133,6 +137,34 @@ const earthJumpsTheLake = function* (c) {
   for (let t = 0; t < 60; t++) yield IN_RIGHT | (t > 8 && t < 26 ? IN_JUMP : 0);
   yield* go(c, 26);
 };
+/** Earth lets the first stone go and waits at the top for it to come round. */
+const earthLetsGo = function* (c) {
+  yield* until(c, () => c.ent('stone').s.y > 7 * TILE, IN_RIGHT, 600, 'the stone into the shaft');
+  yield* go(c, 7.5);
+  yield* until(c, () => stoneAtTop(c), 0, 900, 'the stone to come up the lift');
+  yield* until(c, () => c.ent('stone').s.x > 10.5 * TILE, IN_RIGHT, 300, 'the first push');
+  yield* go(c, 7.5);
+  c.flag('letGo');
+  yield* until(c, () => stoneAtTop(c), 0, 3000, 'the stone to come round again');
+  yield* until(c, () => c.ent('stone').s.x > 10.5 * TILE, IN_RIGHT, 300, 'the push');
+  yield* until(c, () => c.tx >= 12, IN_RIGHT, 900, 'the slope');
+  yield* go(c, 20);
+  yield* leap(c, 24);
+  yield* go(c, 26);
+};
+/** Water starts the conveyor and lets it carry her ahead of the stone, all the way to the lift. */
+const waterRidesTheBelt = function* (c) {
+  yield* waitFlag(c, 'letGo');
+  yield* until(c, () => c.ent('gt').s.open >= 60, 0, 600, 'the tripwire');
+  yield* until(c, () => c.me.grounded === 1 && c.tx < 21, IN_LEFT, 300, 'the lake');
+  yield* until(c, () => c.me.grounded !== 1, IN_RIGHT, 60, 'the edge of the drop');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 18 * TILE - 1, IN_LEFT, 200, 'the bottom of the drop');
+  yield* interact(c);
+  yield* until(c, () => c.tx <= 9.5, IN_LEFT, 900, 'the lift');
+  yield* until(c, () => c.bottom <= 7 * TILE + 2, 0, 900, 'the top of the lift');
+  yield* go(c, 12);
+  yield* until(c, () => false, 0, 3000, 'nothing');
+};
 const waterIdle = function* (c) { yield* until(c, () => false, 0, 6000, 'nothing'); };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -141,6 +173,7 @@ export const solutions = {
     elements: ['water', 'earth'],
     scripts: { water, earth },
     shortcuts: [
+      { name: 'Water rides the conveyor ahead of the stone onto the lift', scripts: { water: waterRidesTheBelt, earth: earthLetsGo } },
       { name: 'Water stops the stone standing on the lake', scripts: { water: waterOnTheLake, earth: earthStraight } },
       { name: 'Water stops the stone from the always-on chimney', scripts: { water: waterInTheChimney, earth: earthStraight } },
       { name: 'Earth jumps the lake from the bank', scripts: { water: waterIdle, earth: earthJumpsTheLake } },

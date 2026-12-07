@@ -23,5 +23,11 @@ Built now:
   pushes on cue. The trap scenario is in the recorded solution.
 - Water's gem moved to (14,18) so the belt does not carry her near the mud for it.
 
-Check: no problems, 29.5 s (needs >= 30 s). Todo: solve time, gem placement (gem-spots), shortcut
-for the stair (does it skip anything?), NOTES/hints, review checklist, build + catalog, delete this.
+Since: blower 450 ticks (motor slack ~2.2 s when Earth pushes on sight), lift speed 1.75, Water's gem
+at (29,11) (gem-spots), shortcut "Water rides the conveyor ahead of the stone" (dies in mud), NOTES and
+hint 3 rewritten. Check: no problems, 30.1 s. Novelty PASS (invented). Audit ok.
+
+Still open: the stone is lost into the pocket if Earth rides/stands on the lift exactly while it comes
+along the belt (measured; documented as the known weakness). One recovery attempt (Earth down the
+stair, pushes it out through the mud) failed at the first step: Down on the stair top did not drop him.
+Todo before merge: build + catalog in the final commit, delete this file.
