@@ -1,0 +1,198 @@
+{
+  "id": "floorboards",
+  "name": "Floorboards",
+  "order": 388,
+  "description": "One cracked floor runs under the siding, a wall and the room beyond. Break it anywhere and all of it goes.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Follow the cracked floor: it runs from under the heavy plate in the siding, under the wall, to the room behind the door. Where does the hole under the plate lead?",
+    "A cracked floor is one piece. Earth can only jump in the room, but a pound there breaks the floor under the plate too, and the stone on it falls onto the plate below.",
+    "Earth goes down the chute and stands on the plate himself, so Water can get in to her pad and freeze the ford. Then he fetches the stone over the ice onto the plate, goes back up, and breaks the floor once everyone is in."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#...............##.......###############",
+    "#........................###############",
+    "#..########=######.......###############",
+    "#........##.######......################",
+    "###......##.######......################",
+    "###..........#####......################",
+    "##########W#.............###############",
+    "##########.....###..........############",
+    "##########.....###..........############",
+    "##########.....###..........############",
+    "##########.....###..........############",
+    "##########.....###..........#..........#",
+    "##########.....###..........#..........#",
+    "##########.....###..........#..........#",
+    "##########.....###.....................#",
+    "##########.............................#",
+    "##########.............................#",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      3,
+      7
+    ],
+    "air": [
+      4,
+      7
+    ],
+    "fire": [
+      5,
+      7
+    ],
+    "earth": [
+      8,
+      7
+    ]
+  },
+  "entities": [
+    {
+      "id": "slab",
+      "type": "cracked",
+      "x": 12,
+      "y": 8,
+      "w": 13
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 6,
+      "y": 7
+    },
+    {
+      "id": "P",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 12,
+      "y": 7,
+      "targets": [
+        "D"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 8,
+      "y": 3,
+      "targets": [
+        "D"
+      ]
+    },
+    {
+      "id": "D",
+      "type": "door",
+      "x": 17,
+      "y": 3,
+      "w": 1,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 20,
+      "y": 7,
+      "targets": [
+        "ford"
+      ]
+    },
+    {
+      "id": "ford",
+      "type": "pool",
+      "x": 10,
+      "y": 8,
+      "w": 1,
+      "duration": 300
+    },
+    {
+      "id": "H",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 12,
+      "y": 18,
+      "targets": [
+        "X"
+      ]
+    },
+    {
+      "id": "X",
+      "type": "door",
+      "x": 28,
+      "y": 16,
+      "w": 1,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "id": "L",
+      "type": "lever",
+      "x": 24,
+      "y": 4,
+      "targets": [
+        "X"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 11,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 23,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 8,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 10,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 35,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 36,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
+      "y": 17
+    }
+  ]
+}
