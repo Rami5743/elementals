@@ -4439,6 +4439,43 @@
   ]
  },
  {
+  "id": "crossed_hatches",
+  "name": "Crossed Hatches",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-first-one-down-opens-the-second-hatch-from-underneath",
+  "ideas": [
+   "hatches-cross-the-liquids",
+   "firewall-is-fires-floor",
+   "torch-bridge",
+   "twist-backwards"
+  ],
+  "order": 291,
+  "line": "hatches that cross the liquids. Every way down is a hatch its owner cannot open, and the top of Fire's and of Air's can only be reached through the owner's own liquid, so the partner who has to open it can never do so from above: she must come at it from underneath.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:firewall",
+   "ent:plate",
+   "ent:torch",
+   "opt:fan:lifts-fire-water",
+   "opt:invert:door",
+   "opt:required:2",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "crossed_signals",
   "name": "Crossed Signals",
   "source": "mine",
