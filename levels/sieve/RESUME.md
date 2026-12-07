@@ -17,8 +17,11 @@ going down the platform passes through and leaves its rider standing on the door
   jammed under the stone and Earth (at B) can never get up. Recover: Air opens D, stone goes on up.
 - Shortcuts: Earth on D himself (can't also be home); Air holds EG (28 px: Earth can't follow).
 
-## Status 17:0x
-check passes (28.1 s). Exits all behind the gate in MR; Air rides the stone down; Fire rides up on MR lever.
+## Status 17:07
+Redesigned to avoid a restart trap: the stone starts on the `=` shaft foot over the lift (only the lift
+moves it, so it can never sit on the foot with the lift above). Air's exit at T; Earth + Fire exits in
+MR bay behind the gate (sludge sill). Earth runs Fire's ride from lever_mid. check passes, 33.3 s.
 
 ## Next
-generator in scratchpad/sieve/gen.mjs, then solution.
+shortcuts (stone held from below; Fire holds gate while Earth on door), NOTES, meta, ideas.mjs, novelty,
+audit, gem-spots, build, catalog.
