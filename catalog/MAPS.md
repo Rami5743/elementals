@@ -10499,6 +10499,55 @@ Entities:
   "  sign_17      sign       at (9,5)  "The gate is open while the stone swings"
 ```
 
+## Sentry Box (`sentry_box`) — 3p, core `earth-sends-himself-up-by-pushing-the-stone-out-of-his-own-cage`
+
+```
+Sentry Box (sentry_box) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###################....................#
+ 2  ###################.*....XXX.......*...#
+ 3  ###################.p....XXX.....f...p.#
+ 4  ####################L#uu=############W##
+ 5  ######################...###############
+ 6  ######################...###############
+ 7  ######################...###############
+ 8  ######################...###############
+ 9  ##########......D.........##############
+10  ##########......D.........##############
+11  ##########..O...D@.@f@....##############
+12  ##################=###....##############
+13  ##################.#####..##############
+14  ##################=#####..##############
+15  ##################.#####..##############
+16  ##################=#####..##############
+17  #################..............#########
+18  #################.=..........*.#########
+19  #################........O.....#########
+20  ####################WWW#uu##############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (17,11)  water (19,11)  earth (21,11)
+Entities:
+  O  stone        boulder    at (12,11)
+  O  ballast      boulder    at (25,19)
+  D  gate         door       at (16,9)  1x3  <- fire_post, water_post (needs 2)
+  u  rope         pulley     at (22,4)  2x1  range 8  second platform at (24,20)  platforms weigh 0.5 and 0
+  p  fire_post    plate      at (20,3)  -> gate
+  p  water_post   plate      at (37,3)  -> gate
+  W  pool         pool       at (20,20)  3x1  <- pad_hall, pad_top  duration 600
+  f  pad_hall     freezepad  at (20,11)  -> pool
+  f  pad_top      freezepad  at (33,3)  -> pool
+  *  gem_fire     gem        at (20,2)  fire
+  *  gem_water    gem        at (35,2)  water
+  *  gem_earth    gem        at (29,18)  earth
+  X  exit_fire    exit       at (25,2)  fire
+  X  exit_water   exit       at (26,2)  water
+  X  exit_earth   exit       at (27,2)  earth
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

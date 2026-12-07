@@ -553,7 +553,7 @@ Totals: 79 campaign levels, 282 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (95)
+## 3 players — this repo (96)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -932,6 +932,10 @@ Totals: 79 campaign levels, 282 in this repo, of which 11 now ship in the campai
   - idea: a rolling stone in a trough is a pendulum. Let go at the top of one flank, it swings down, up the other flank, back again, and only comes to rest after a few swings (here, with a two-tile flat bottom, about 2.5 s). The gate is wired, inverted, to heavy plates under the stone's three resting places (the bottom of the trough, the shelf at the top of the right flank, the rim at the top of the left one), so the gate is open exactly while the stone is anywhere else: while it swings, and while Earth is pushing it up a flank. The swing is a fuse.
   - ideas: pendulum-stone-is-a-fuse, freeze-bridge, head-stack, twist-order
   - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:heavy-plate opt:invert:door opt:pool-timed opt:required:2 opt:rolling-boulder opt:turbine-timed tile:mist tile:mud tile:one-way tile:slope tile:water
+- **Sentry Box** `sentry_box` (3p: fire+water+earth) core=`earth-sends-himself-up-by-pushing-the-stone-out-of-his-own-cage` challenge=mind par=4200
+  - idea: a counterweight you push out of your own cage. The rope's cage and its pan hang side by side, flush with one floor, so the heavy player can stand in the cage and push the stone across onto the pan beside it: the moment it leaves his cage, the rope carries him up. Nobody else can ever send Earth up, so he sends himself, last.
+  - ideas: push-your-counterweight-off-your-own-cage, old-ballast-hangs-the-cage-out-of-reach
+  - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:pulley opt:pool-timed opt:required:2 opt:seesaw-range tile:lava tile:one-way tile:water
 
 ## 3 players — campaign (30)
 
