@@ -1,79 +1,47 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Sent Up — Fire is upstairs, the doors are downstairs, and the lift goes down only while its
+// seat (a plate over a one-tile lava pocket at the top of the shaft) is held. Only Fire or the
+// crate can hold the seat, so the crate has to be ferried over Water's pool and sent UP.
+import { IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const TOP = 7 * TILE;
+const BOTTOM = 20 * TILE;
+const liftY = (c) => c.ent('lift').s.y;
+const crateCx = (c) => c.ent('crate').s.x + 14;
+const seatOn = (c) => c.ent('seat').s.on === 1;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
-
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const fire = function* (c) {
+  yield* go(c, 8); // the gem over the far end of the loft
+  yield* jump(c, 0, { hold: 20 });
+  yield* go(c, 19); // into the lava pocket: the seat
+  c.flag('seated');
+  yield* waitFlag(c, 'loaded');
+  yield* go(c, 17.5); // off the seat: the lift brings the crate up
+  yield* until(c, () => liftY(c) <= TOP, 0, 900, 'the lift to come up');
+  yield* wait(c, 10);
+  yield* leap(c, 23); // over the crate, to its far side
+  yield* until(c, () => seatOn(c), IN_LEFT, 600, 'the crate to land on the seat');
+  // the lift is held down for good now: ride it or drop down the open shaft
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= BOTTOM, c.tx < 20.4 ? IN_RIGHT : 0, 900, 'reaching the bottom');
+  yield* go(c, 30);
+  yield* until(c, () => false, 0, 1200, 'home');
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const water = function* (c) {
+  // push the crate into the pool: it floats, and only Water can walk out after it
+  yield* until(c, () => crateCx(c) >= 11 * TILE + 16, IN_RIGHT, 1200, 'floating the crate out');
+  yield* go(c, 10.2, { tol: 3 }); // step back off the crate's heels
+  yield* jump(c, 0, { hold: 20 }); // her gem hangs over the pool
+  yield* until(c, () => crateCx(c) >= 18.6 * TILE, IN_RIGHT, 1200, 'ferrying the crate over the pool');
+  yield* waitFlag(c, 'seated');
+  yield* until(c, () => liftY(c) >= BOTTOM, 0, 900, 'the lift to come down');
+  yield* until(c, () => crateCx(c) >= 20.5 * TILE, IN_RIGHT, 900, 'loading the crate');
+  yield* go(c, 17.5);
+  c.flag('loaded');
+  yield* until(c, () => liftY(c) <= BOTTOM - 3 * TILE, 0, 900, 'the lift to leave');
+  yield* go(c, 36, { noHop: true });
+  yield* until(c, () => false, 0, 3000, 'home');
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -81,14 +49,14 @@ export const solutions = {
   sets: [
     {
       elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      scripts: { fire, water },
+      shortcuts: [],
     },
   ],
   roles: {
     'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+      fire: 'Holds the seat to call the lift down, then sends the crate onto the seat in his place.',
+      water: 'Ferries the crate over her pool and loads it on the lift so that it goes up to Fire.',
     },
   },
 };
