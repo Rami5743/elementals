@@ -9,6 +9,6 @@ Measured: stone floats/stops on liquid; Water cannot push a float in open water;
 a short lake and falls into the drop; belt + 1-wide lift with heavy plates in every shaft row returns it
 (~11 s); Earth cannot jump a 2-tile lake under a 2-tile roof.
 
-Passes: check solves water+earth in 25.6 s, no deaths, co-op tests pass (milestone 4: first pass latches the blower gate).
-Fails: under 30 s; no gems; no shortcuts; NOTES/meta/ideas key not written; ? note on gate ge.
+Passes: check solves in 34.5 s, 2/2 gems, no deaths, co-op tests pass, no ? notes.
+Fails: nothing in check; still to do: shortcuts, NOTES, meta, ideas key, hints, novelty, audit, build, catalog.
 Next: lengthen with a real second phase; gems via tools/gem-spots.mjs; shortcut scripts.

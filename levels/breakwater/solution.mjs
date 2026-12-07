@@ -1,25 +1,42 @@
-// Breakwater: Earth's stone has to stop on the one-tile lake at the lip of the drop, and the only
-// place to stand in its way there is mid-air, in the updraft over the drop. Water floats in it;
-// Earth falls straight through it. The blower that runs the updraft is behind a gate that latches
-// only when something heavy falls down the drop, so the first stone has to be let go; Water starts
-// the conveyor that brings it back to Earth, switches the updraft on from the far ledge, and hangs
-// in it while Earth sends the stone down again.
-import { IN_LEFT, IN_RIGHT, TILE, go, holdAt, interact, leap, until, wait, waitFlag } from '../../kit.mjs';
+// Breakwater: Earth's stone has to stop on the one-tile lake at the lip of the drop, because only
+// from a stone floating there can Earth jump to the ledge; and the only place to stand in its way
+// there is mid-air, in the timed updraft over the drop. Water floats in it; Earth falls straight
+// through. The blower that runs that updraft is behind a gate that latches only when something
+// heavy falls down the drop, so the first stone has to be let go; Water starts the conveyor that
+// brings it back to Earth, switches the updraft on from the far ledge, and hangs in it while Earth
+// sends the stone down again.
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, holdAt, interact, leap, until, waitFlag } from '../../kit.mjs';
 
-const moored = (c) => c.ent('mooring').s.on === 1;
+// Wait for the stone riding the belt towards her, and jump it (the tunnel is three tiles tall here).
+function* overTheStone(c) {
+  const sx = () => c.ent('stone').s.x / TILE + 0.5;
+  if (sx() < c.tx) return; // already behind her
+  yield* until(c, () => sx() - c.tx < 1.4, IN_RIGHT, 600, 'the stone to come close');
+  for (let t = 0; t < 16; t++) yield IN_RIGHT | IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 120, 'the landing');
+  if (sx() > c.tx) throw new Error(`${c.me.element} did not get over the stone`);
+}
+
 const stoneAtTop = (c) => { const s = c.ent('stone').s; return s.x >= 9 * TILE - 2 && s.x <= 9.4 * TILE && s.y <= 6 * TILE + 4; };
+// floating at rest on the lake tile at the lip of the drop
+const moored = (c) => { const s = c.ent('stone').s; return s.x >= 19.9 * TILE && s.x <= 20.9 * TILE && s.y >= 15 * TILE && s.y <= 15.3 * TILE && s.vx === 0; };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  // wait for the first stone to go by, then over the lake and down the drop to the basin
+  // wait for the first stone to go down the drop, then go down after it (the updraft is off)
   yield* waitFlag(c, 'letGo');
   yield* until(c, () => c.ent('gt').s.open >= 60, 0, 600, 'the tripwire');
-  yield* until(c, () => c.tx <= 22.5, IN_LEFT, 300, 'the edge of the drop');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 18 * TILE - 1, 0, 200, 'the basin');
-  yield* leap(c, 23.5); // up the step into the low doorway
+  // over the chimney onto the lake, then down the left column, where the updraft is off
+  yield* until(c, () => c.me.grounded === 1 && c.tx < 21, IN_LEFT, 300, 'the lake');
+  yield* until(c, () => c.me.grounded !== 1, IN_RIGHT, 60, 'the edge of the drop');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 18 * TILE - 1, IN_LEFT, 200, 'the bottom of the drop'); // hug the lake's side, clear of the chimney
   yield* interact(c); // the conveyor: the stone rides back to the lift
-  yield* go(c, 24); // the chimney takes her up to the ledge
-  yield* until(c, () => c.bottom <= 15 * TILE + 2 && c.me.grounded === 1, IN_RIGHT, 300, 'the top of the chimney');
+  // her gem is down the tunnel: the belt takes her there, and she walks back against it
+  yield* until(c, () => c.tx <= 12.5, IN_LEFT, 900, 'her gem in the tunnel');
+  yield* overTheStone(c); // it comes along the belt behind her: hop it where the tunnel is tall
+  yield* until(c, () => c.tx >= 22.3, IN_RIGHT, 900, 'back against the belt');
+  // the chimney (always on) lifts her to the ledge
+  yield* until(c, () => c.me.grounded === 1 && c.bottom <= 15 * TILE + 2 && c.tx >= 23.3, IN_RIGHT, 400, 'the ledge');
   yield* go(c, 33);
   yield* waitFlag(c, 'stoneUp');
   yield* interact(c); // the updraft runs for six seconds
@@ -28,12 +45,8 @@ const water = function* (c) {
   yield* go(c, 21.5); // into the updraft
   c.flag('hover');
   yield* holdAt(c, 21.5, () => moored(c), 600, 'the stone to moor');
-  // out of the updraft, down to the basin, through Earth's open gate and up the chimney
-  yield* until(c, () => c.tx >= 22.4, IN_RIGHT, 120, 'out of the updraft');
-  yield* until(c, () => c.me.grounded === 1, 0, 200, 'the belt');
-  yield* leap(c, 23.5); // up into the low doorway
-  yield* go(c, 24);
-  yield* until(c, () => c.bottom <= 15 * TILE + 2 && c.me.grounded === 1, IN_RIGHT, 300, 'the top of the chimney');
+  // sideways into the chimney and up to the ledge again
+  yield* until(c, () => c.me.grounded === 1 && c.bottom <= 15 * TILE + 2 && c.tx >= 23.3, IN_RIGHT, 400, 'the ledge');
   c.flag('ledge');
   yield* go(c, 36);
 };
@@ -58,9 +71,15 @@ const earth = function* (c) {
   yield* go(c, 19);
   yield* waitFlag(c, 'ledge');
   yield* go(c, 20); // onto the floating stone
-  yield* until(c, () => c.tx >= 21.6, IN_RIGHT, 200, 'the drop');
-  yield* until(c, () => c.me.grounded === 1, 0, 200, 'the belt');
-  yield* leap(c, 23.5); // up into the low doorway
+  // his gem is in the tunnel: down the drop, round the stone's circuit, and back
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, IN_RIGHT, 300, 'the bottom of the drop');
+  yield* until(c, () => c.tx <= 16.5, IN_LEFT, 300, 'his gem in the tunnel');
+  yield* until(c, () => c.tx <= 9.6 && c.bottom >= 19 * TILE, IN_LEFT, 600, 'onto the lift');
+  yield* until(c, () => c.bottom <= 7 * TILE + 2, 0, 600, 'the top of the lift');
+  yield* until(c, () => c.tx >= 12, IN_RIGHT, 300, 'the slope');
+  yield* go(c, 19);
+  yield* go(c, 20); // onto the stone again
+  yield* leap(c, 24); // to the ledge
   yield* go(c, 26);
 };
 
@@ -70,7 +89,7 @@ export const solutions = {
   roles: {
     'water,earth': {
       water: 'Starts the conveyor, switches the updraft on from the far ledge and hangs in it at the lip of the drop to stop the stone.',
-      earth: 'Lets the first stone go to unlock the blower, then sends it down again on cue and crosses the lake on it.',
+      earth: 'Lets the first stone go to unlock the blower, sends it down again on cue, and jumps from it to the ledge.',
     },
   },
 };
