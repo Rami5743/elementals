@@ -9,5 +9,6 @@ Measured: stone floats/stops on liquid; Water cannot push a float in open water;
 a short lake and falls into the drop; belt + 1-wide lift with heavy plates in every shaft row returns it
 (~11 s); Earth cannot jump a 2-tile lake under a 2-tile roof.
 
-Passes: level.json validates (`kit.mjs show`). Fails: no solution.mjs yet (scaffold is for fire+water).
-Next: write solution.mjs (water: lever, fan, ledge button, hover; earth: push from lift top, cross).
+Passes: check solves water+earth in 14.5 s, no deaths, both co-op tests pass (milestone 3).
+Fails: too short (need >= 30 s, aim 40); no gems; no shortcuts; NOTES/meta not written.
+Next: lengthen with a real second phase; gems via tools/gem-spots.mjs; shortcut scripts.
