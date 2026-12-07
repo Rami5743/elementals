@@ -6,13 +6,13 @@ const stone = (c) => c.ent('stone').s;
 const bridgeUp = (c) => c.ent('bridge').s.open === 0;
 const beltOn = (c) => c.ent('sweep').s.on === 1;
 // the stone stands on the grating over the lift shaft, up on the start floor
-const stoneUp = (c) => stone(c).y < 10 * T && stone(c).x < 5.5 * T;
+const stoneUp = (c) => stone(c).y < 9.2 * T && stone(c).x < 5.5 * T;
 // the stone is in the halfpipe or on its way there (pushed over the edge)
 const launched = (c) => stone(c).x > 9 * T && stone(c).y < 14.95 * T;
 // the stone is resting on the far slope, held there by somebody below it
 const caught = (c) => stone(c).x > 15.3 * T && stone(c).y < 14.95 * T && stone(c).vx === 0;
 // the stone is in the lift at the bottom of the shaft, or on its way up
-const stoneInShaft = (c) => stone(c).x < 5.4 * T && stone(c).y > 10 * T;
+const stoneInShaft = (c) => stone(c).x < 5.2 * T && stone(c).y > 10 * T;
 const home = (c, el) => c.player(el).inDoor === 1;
 const across = (c, el) => c.player(el).x > 21 * T;
 
@@ -38,7 +38,7 @@ const fire = [
     *run(c) {
       yield* until(c, () => c.ent('lift').s.d === 0 && !stoneInShaft(c) && !stoneUp(c), 0, FOREVER, 'the shaft clear');
       yield* go(c, 5, { tol: 3 });
-      yield* until(c, () => c.me.y > 15.5 * T && c.me.grounded === 1, IN_DOWN, 300, 'down the shaft');
+      yield* until(c, () => c.me.y > 14.5 * T && c.me.grounded === 1, IN_DOWN, 300, 'down the shaft');
     },
   },
   {
@@ -46,7 +46,7 @@ const fire = [
     done: (c) => caught(c),
     *run(c) {
       // out of the bottom of the shaft, up into the canal
-      if (c.me.x < 5.9 * T && c.me.y > 15.5 * T) {
+      if (c.me.x < 5.9 * T && c.me.y > 14.5 * T) {
         yield* until(c, () => c.me.grounded === 1, 0, 60, 'land in the shaft');
         yield* wait(c, 2);
         for (let t = 0; t < 90 && c.me.x < 5.9 * T; t++) yield t < 20 ? IN_JUMP | (t > 6 ? IN_RIGHT : 0) : IN_RIGHT;
@@ -66,10 +66,12 @@ const fire = [
         yield* until(c, () => gone(c, 'gemFire'), IN_LEFT, 300, 'the gem in the canal');
         yield* until(c, () => c.tx >= 11.1, IN_RIGHT, 300, "back to the canal mouth");
       }
-      yield* until(c, () => stone(c).x > 10.6 * T && stone(c).vx > 0, 0, FOREVER, 'the stone to come down the slope');
-      // chase it: run in right behind it and let it come back onto me
-      yield* until(c, () => c.tx >= 16.2 || (stone(c).vx < 0 && stone(c).x - c.me.x < 30), IN_RIGHT, 200, 'chase the stone');
-      yield* until(c, () => stone(c).vx === 0, 0, 200, 'the stone to stop');
+      // stand where it lands: under the lip, a step out of the canal
+      yield* go(c, 13.2, { tol: 4 });
+      yield* until(c, () => stone(c).vx === 0 && Math.abs(stone(c).x + 16 - (c.me.x + 11)) < 20 && stone(c).y < c.me.y, 0, FOREVER, 'the stone on my head');
+      yield* wait(c, 20);
+      // carry it into the far tunnel: its mouth scrapes it off onto the plate, and it rolls back onto me
+      yield* until(c, () => caught(c), IN_RIGHT, 300, 'the stone onto the plate');
     },
   },
   {
@@ -103,7 +105,7 @@ const air = [
     say: 'Spinning the turbine to lift the stone',
     done: (c) => stoneUp(c) || launched(c) || caught(c) || c.ent('turbine').s.on === 1,
     *run(c) {
-      yield* until(c, () => stoneInShaft(c) && stone(c).y > 15.5 * T, 0, FOREVER, 'the stone in the lift');
+      yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, FOREVER, 'the stone in the lift');
       yield* go(c, 5, { tol: 4 });
     },
   },
@@ -120,7 +122,7 @@ const air = [
     say: 'Back down to the turbine, for Fire',
     done: (c) => c.player('fire').y < 10 * T && c.player('fire').x < 6 * T,
     *run(c) {
-      const fireDown = () => c.player('fire').x < 5.6 * T && c.player("fire").y > 15.5 * T && c.player("fire").grounded === 1;
+      const fireDown = () => c.player('fire').x < 5.6 * T && c.player("fire").y > 14.5 * T && c.player("fire").grounded === 1;
       if (c.me.y < 6 * T) {
         yield* until(c, () => fireDown(), 0, FOREVER, 'Fire in the shaft');
         yield* until(c, () => c.tx <= 1.7, IN_LEFT, 300, 'back to the stair hole');
@@ -183,7 +185,7 @@ const earth = [
       yield* until(c, () => c.ent('pool').s.on === 1 && c.player('fire').x > 15.8 * T, 0, FOREVER, 'the pool frozen, Fire off the belt');
       yield* go(c, 10.4, { tol: 4 }); // over the ice and a step down the slope, to the lever
       if (!beltOn(c) && !stoneInShaft(c)) yield* interact(c);
-      yield* until(c, () => stoneInShaft(c) && stone(c).y > 15.5 * T, 0, 900, 'the stone to fall into the shaft');
+      yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, 900, 'the stone to fall into the shaft');
       if (beltOn(c)) yield* interact(c);
       yield* go(c, 3.5, { tol: 4 });
     },
@@ -201,7 +203,7 @@ const earth = [
       }
       yield* until(c, () => stoneUp(c) && c.ent('pool').s.on === 1 && c.player('air').y < 8.5 * T && c.player('fire').y > 13 * T && c.player('fire').x > 10 * T, 0, FOREVER, 'stone up, pool frozen, Air clear, Fire down in the halfpipe');
       yield* go(c, 4, { tol: 4 });
-      yield* until(c, () => stone(c).x > 9.3 * T || stone(c).vx > 0.5, IN_RIGHT, 300, 'push the stone over');
+      yield* until(c, () => c.tx >= 8.6 || stone(c).vx > 0.5, IN_RIGHT, 300, 'push the stone over');
       yield* until(c, () => c.tx < 6, IN_LEFT, 100, 'step back');
     },
   },
@@ -237,7 +239,7 @@ const earth = [
 function* inByTheShaft(c) {
   yield* until(c, () => c.ent('lift').s.d === 0 && !stoneInShaft(c) && !stoneUp(c), 0, 3000, 'the shaft clear');
   yield* go(c, 5, { tol: 3 });
-  yield* until(c, () => c.me.y > 15.5 * T && c.me.grounded === 1, IN_DOWN, 300, 'down the shaft');
+  yield* until(c, () => c.me.y > 14.5 * T && c.me.grounded === 1, IN_DOWN, 300, 'down the shaft');
   yield* wait(c, 2);
   for (let t = 0; t < 90 && c.me.x < 5.9 * T; t++) yield t < 20 ? IN_JUMP | (t > 6 ? IN_RIGHT : 0) : IN_RIGHT;
 }
@@ -277,6 +279,67 @@ const crossWhenBridged = (x) => function* (c) {
   yield* go(c, x);
 };
 
+
+/** Hop over the sludge lip into the halfpipe from the slope (any time: there is no way back out). */
+function* hopTheLip(c) {
+  yield* go(c, 9.6, { tol: 4 });
+  for (let t = 0; t < 120 && !(c.me.y > 14 * T && c.me.grounded === 1); t++) yield IN_RIGHT | (t < 14 ? IN_JUMP : 0);
+}
+
+/** Catch the stone on your head under the lip and carry it onto the plate; then hold it. */
+function* catchIt(c) {
+  yield* go(c, 13.2, { tol: 4 });
+  yield* until(c, () => stone(c).vx === 0 && Math.abs(stone(c).x + 16 - (c.me.x + 11)) < 20 && stone(c).y < c.me.y, 0, 3000, 'the stone on my head');
+  yield* wait(c, 20);
+  yield* until(c, () => caught(c), IN_RIGHT, 300, 'the stone onto the plate');
+  yield* wait(c, 6000);
+}
+
+/** Earth for the catcher shortcuts: lifts nothing himself, just pushes once the stone is up and the pool frozen, then crosses. */
+const earthPushesThenCrosses = (runsBelt) => function* (c) {
+  if (runsBelt) {
+    yield* go(c, 10.4, { tol: 4 });
+    yield* interact(c);
+    yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, 900, 'the stone in the shaft');
+    yield* interact(c);
+    yield* go(c, 3.6, { tol: 4 });
+  }
+  yield* until(c, () => stoneUp(c) && c.ent('pool').s.on === 1 && c.player('air').y < 8.5 * T && (c.player('water').y > 13 * T || c.player('air').y > 13 * T), 0, 4000, 'a catcher in place');
+  yield* go(c, 4, { tol: 4 });
+  yield* until(c, () => c.tx >= 8.6 || stone(c).vx > 0.5, IN_RIGHT, 300, 'push');
+  yield* until(c, () => c.tx < 6, IN_LEFT, 100, 'step back');
+  yield* climbUp(c);
+  yield* until(c, () => bridgeUp(c), 0, 4000, 'the bridge');
+  yield* go(c, 33);
+};
+
+/** Water freezes the pool, then (within its thaw time) hops into the halfpipe and catches. */
+function* waterCatches(c) {
+  yield* until(c, () => stoneUp(c) && c.player('air').y < 6 * T, 0, 3000, 'the stone up, Air out of the way');
+  yield* wait(c, 30);
+  yield* hopTheLip(c);
+  yield* catchIt(c);
+}
+
+/** Air runs the belt and spins the turbine herself, then hops into the halfpipe and catches. */
+function* airCatches(c) {
+  yield* go(c, 10.4, { tol: 4 });
+  yield* interact(c);
+  yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, 900, 'the stone in the shaft');
+  yield* interact(c);
+  yield* go(c, 5, { tol: 4 });
+  yield* go(c, 3.3, { tol: 4 });
+  yield* until(c, () => stoneUp(c), 0, 2400, 'the stone up');
+  yield* hopTheLip(c);
+  yield* catchIt(c);
+}
+
+/** Water just keeps the pool frozen. */
+function* waterOnPad(c) {
+  yield* go(c, 1);
+  yield* wait(c, 6000);
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -298,6 +361,14 @@ export const solutions = {
         {
           name: 'Earth stands on the plates himself',
           scripts: { fire: fireAtHome, water: crossWhenBridged(36), earth: earthOnThePlates, air: crossWhenBridged(30) },
+        },
+        {
+          name: 'Water catches the stone (she can hop the lip in, but never get home)',
+          scripts: { fire: fireAtHome, water: waterCatches, earth: earthPushesThenCrosses(true), air: companionScript(air) },
+        },
+        {
+          name: 'Air catches the stone (she can hop the lip in, but nobody can lift her out)',
+          scripts: { fire: fireAtHome, water: waterOnPad, earth: earthPushesThenCrosses(false), air: airCatches },
         },
       ],
     },
