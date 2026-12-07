@@ -1,4 +1,4 @@
-# RESUME: liquid_brake (4p, motor off, order 387): NOT BUILT
+# RESUME: liquid_brake (4p, motor off, order 387): NOT BUILT (two attempts)
 
 No level.json yet. This folder holds the findings of the 2026-12-06 night's attempt and three probe
 scripts (run them from the repo root with `node levels/liquid_brake/<probe>.mjs`). They measure
@@ -52,3 +52,52 @@ columns apart: slope berth and stripe 2, say), driving gates on a separate route
 Check that the scoop's top stop is flush with the start hall's floor beside the slope top. Then wire
 the route so the temporary key (slope berth, stripe-1 owner braking) and the permanent key (stripe
 2) are each needed by a different player at a different time.
+
+## Second attempt, 2026-12-07 (16:00-16:30 UTC): still not built
+
+New measurements (`probe_pool.mjs`, run as `node levels/liquid_brake/probe_pool.mjs none|Y|L`,
+layout: slope 3, then lava x13, water x14-15, wall):
+
+- **A player stands ON the surface of their own liquid**, exactly like a floor (Water's feet at the
+  water tile's top, body in the row above). So a one-tile stripe can be walked into only from a
+  cell beside it that the player can stand on: the slope foot, a bank, or another of their own
+  stripes. **An inner stripe (liquid on both sides) cannot be reached on foot at all.** That is the
+  real reason every earlier layout failed, and it limits a walk-in run-out to two owner-only
+  stripes: the first (entered from the slope) and the last (entered from a bank).
+- Water in the right pool cell (x15) parks the stone at 14.22 (over the left pool cell); Water in
+  the left cell parks it at 13.22 (over the lava). With nobody braking it ends at 15.06 against the
+  wall. **Water cannot push a floating stone** in her own pool (100 ticks pressed into it from the
+  cell beside it: it did not move), so the kit-5 "floats" rule does not apply to boulders.
+
+Designs tried on paper and why each still fails:
+
+1. **Scoop lift under the stripes (RESUME's plan).** The lift's top is always offset from the slope
+   top by the slope's length, so the stone has to travel back sideways at the top (Earth pushing
+   it along a gallery over the slope, or a belt), and then it races the lift: **if the stone gets
+   into the pool while the lift is up, the lift comes down onto it and jams for good** (a lift never
+   crushes). Wiring a heavy plate over the pool into the lift stops the jam but then holds the lift
+   up for ever with the stone floating under it (another trap), and when the lift is down the same
+   plate makes it bob up and down under the stone. A self-acting scoop (a column of heavy plates up
+   the shaft, so the lift rises exactly while something heavy is in it) works only if Earth never
+   stands on the top platform while a stone is rolling, which a person will do.
+2. **Riding the scoop down into a stripe** puts a player into whatever liquid is under the column
+   they happen to stand in: a ±5 px placement, i.e. a motor challenge, and death if wrong. A
+   two-cell pool of one liquid fixes that for its owner only.
+3. **Drop shafts from above into inner stripes**: a player leaving the shaft falls the last two rows
+   (the stone needs two rows of headroom at the slope foot) with whatever drift they hold, and lands
+   in the neighbouring liquid.
+4. **The stone as the bridge into an inner stripe** (park it on the far stripe from the bank, walk
+   over it into the stripe behind): works on paper, but a stone with no brake stalls inside a
+   run-out longer than about three cells, parking permanently on a stripe somebody later needs.
+5. **Sludge berths** (nobody can stand in sludge, so the only brake for a stone over sludge is the
+   owner of the next stripe): clean, but a stone released from rest on the last slope tile rolls
+   about 1.8 tiles and stalls on the second cell, so anyone holding it on the slope and then
+   stepping away parks it permanently on the brake's own stripe.
+
+What would make it work, if someone tries again: a run-out of **exactly two stripes** (first from
+the slope, second from a bank) feeding a **drop** rather than a wall (so a stone nobody brakes
+leaves the run-out instead of parking), with a catch basin and a dedicated return lift whose shaft
+holds no liquid; and a slope whose foot nobody can stand on (or a check that the 1.8-tile stall
+from the foot lands past both stripes). That gives one permanent key per stone, so the level needs
+either several stones or a second machine, and the puzzle has to come from somewhere other than
+the run-out itself.
