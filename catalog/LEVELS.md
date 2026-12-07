@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 272 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 276 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (92)
+## 2 players — this repo (94)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -395,6 +395,14 @@ Totals: 79 campaign levels, 272 in this repo, of which 11 now ship in the campai
   - idea: an ice pillar is one block however tall, and Fire melts all of it by touching it anywhere, so whatever stands on top comes down with it: the partner Fire let through can take the ground from under Earth's post from a storey below, and Earth rides his post down onto the next one.
   - ideas: post-rides-the-felled-pillar, timed-window, machine-strands-operator
   - features: ent:button ent:door ent:ice ent:plate opt:button-timed opt:button:timed opt:heavy-plate tile:mud tile:one-way
+- **Heavy Hat** `heavy_hat` (2p: fire+air) core=`air-puts-on-the-crate-to-outweigh-fire` challenge=mind par=3900
+  - idea: a crate worn on the head weighs on a rope with its wearer, so Air, who pulls with only half a body, becomes heavier than Fire by putting the crate on (idea `air-wears-her-weight`).
+  - ideas: air-wears-her-weight, hat-grounds-the-wearer, machine-strands-operator
+  - features: ent:box ent:door ent:fan ent:plate ent:pulley opt:fan:lifts-air opt:latch opt:seesaw-range tile:one-way tile:sludge
+- **Shoulder Keys** `shoulder_keys` (2p: fire+water) core=`each-key-hangs-over-the-other-ones-liquid` challenge=mind par=4800
+  - idea: each player's key hangs a body high over the *other* player's liquid, where nobody can jump, so it is reached only from the shoulders of that liquid's owner wading in (idea `key-hangs-over-the-other-lake`).
+  - ideas: key-hangs-over-the-other-lake, freeze-bridge, twist-order
+  - features: ent:door ent:freezepad ent:pool ent:torch opt:latch opt:pool-timed tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 
@@ -1033,7 +1041,7 @@ Totals: 79 campaign levels, 272 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (87)
+## 4 players — this repo (89)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1376,6 +1384,14 @@ Totals: 79 campaign levels, 272 in this repo, of which 11 now ship in the campai
   - idea: a gate that needs a key held on **each** of its banks at once (`required: 2`, one key west of it, one east). Nobody can ever be first through one, and the two who hold a gate open are the two it can never let through. Every key belongs to one body: the west gate's are a plate over Fire's lava and a plate over Water's pool, the east gate's are Earth's heavy plate and Air's turbine. A holder only gets away by leaving a stand-in on their key, and each key has exactly one: the crate (floating in the lava), the stone (on the heavy plate), and the turbine's own countdown.
   - ideas: gate-held-from-both-banks, float-moves-only-for-its-wader, turbine-self-timer, twist-order
   - features: ent:boulder ent:box ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:latch opt:required:2 opt:rolling-boulder opt:turbine-timed tile:lava tile:slope tile:sludge tile:water
+- **Shift Change** `shift_change` (4p: fire+water+earth+air) core=`you-leave-a-post-only-over-whoever-takes-it` challenge=mind par=3900
+  - idea: a post you can only leave by climbing out over whoever takes it. Both gates are kept by plates at the bottom of pits three tiles deep, deeper than anyone but Air can jump, so a keeper gets out only by standing on the head of a partner (or a crate) who drops in beside them, and that relief inherits the post and the prison.
+  - ideas: keeper-climbs-out-over-the-relief, twist-order
+  - features: ent:boulder ent:box ent:door ent:fan ent:ice ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:latch opt:required:2 tile:sludge tile:water
+- **Foot of the Gale** `foot_of_the_gale` (4p: fire+water+earth+air) core=`earth-keeps-the-wind-he-cannot-ride-and-goes-up-last` challenge=motor par=4200
+  - idea: a gale whose foot plate sits in a little gust of its own, so the only player who can keep the wind on for the others is Earth, the one player no gale will ever carry.
+  - ideas: foot-plate-in-its-own-gust, fan-passenger, gale-is-one-way-by-weight
+  - features: ent:button ent:fan ent:plate opt:button-timed opt:button:timed opt:fan:lifts-all opt:fan:lifts-fire-water opt:invert:fan tile:lava tile:mist tile:water
 
 ## 4 players — campaign (23)
 

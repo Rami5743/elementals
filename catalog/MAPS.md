@@ -4865,6 +4865,101 @@ Entities:
   "  sign_18      sign       at (1,4)  "Touch an ice pillar anywhere and all of it melts."
 ```
 
+## Heavy Hat (`heavy_hat`) — 2p, core `air-puts-on-the-crate-to-outweigh-fire`
+
+```
+Heavy Hat (heavy_hat) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #..#.......#############################
+ 2  #..#.......###.....#####################
+ 3  #..#.......###..*..#####################
+ 4  #..#.....^^###.....#####################
+ 5  #..D.#x#.^^###.#x#.#######..........##.#
+ 6  #..D..=..^^.D...=....#####.*........##.#
+ 7  #..D.....^^.D........#####..........##.#
+ 8  #..D.....^^.D........###.#...........#.#
+ 9  #uuS#####^^########uu###.##x#........#.#
+10  #..######^^########...X#.#.=.........#.#
+11  #..######^^########...X#x#...........#x#
+12  #..######^^########..###u#####uu####.#u#
+13  #..######^^###################..####.###
+14  #..D.....^^...........###..#....#......#
+15  #..D.....^^...........###..#....#......#
+16  #..D.....^^...........###..#X...#......#
+17  #..D..@..^^................#X.pp#.@.p..#
+18  #..###########################..####u###
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (34,17)  air (6,17)
+Entities:
+  x  crate        box        at (6,5)
+  u  rope         pulley     at (1,9)  2x1  range 9  second platform at (36,18)
+  p  aboard       plate      at (36,17)  -> gate
+  D  gate         door       at (3,5)  1x4  <- aboard
+  ^  draught      fan        at (9,4)  2x14  strength 0.9
+  x  crate2       box        at (27,9)
+  u  rope3        pulley     at (30,12)  2x1  speed 1  range 6  second platform at (38,12)
+  x  ballast3     box        at (38,11)
+  p  landed       plate      at (30,17)  2x1  -> pocket, door
+  D  pocket       door       at (3,14)  1x4  <- landed  latch
+  D  door         door       at (12,6)  1x3  <- landed  latch
+  *  gem_11       gem        at (16,3)  air
+  *  gem_12       gem        at (27,6)  fire
+  "  sign_13      sign       at (4,14)  "The rope weighs Air at half of Fire."
+  x  crate3       box        at (16,5)
+  u  rope2        pulley     at (19,9)  2x1  speed 1  range 3  second platform at (24,12)
+  x  ballast      box        at (24,11)
+  X  exit_17      exit       at (22,10)  air
+  X  exit_18      exit       at (28,16)  fire
+```
+
+## Shoulder Keys (`shoulder_keys`) — 2p, core `each-key-hangs-over-the-other-ones-liquid`
+
+```
+Shoulder Keys (shoulder_keys) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  #####*##################################
+ 8  #...#.###.....##########################
+ 9  #.....t.......##########################
+10  #.............##...............#####D..#
+11  #==#WWWWW###=###.................f..DXX#
+12  #..#########.###....................DXX#
+13  #==#########.###==#############LLLLL####
+14  #..####..###*#.............#############
+15  #==####.........==.........#############
+16  #...................@.@....#############
+17  ###WWWW##LLLLL##########################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (20,16)  water (22,16)
+Entities:
+  f  pad          freezepad  at (33,11)  -> ford
+  W  ford         pool       at (3,17)  4x1  <- pad  duration 1200
+  t  torch        torch      at (6,9)  -> gate
+  D  gate         door       at (36,10)  1x3  <- torch  latch
+  *  gem_fire     gem        at (5,7)  fire
+  *  gem_water    gem        at (12,14)  water
+  X  exit_6       exit       at (37,11)  fire
+  X  exit_7       exit       at (38,11)  water
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
@@ -15532,4 +15627,112 @@ Entities:
   X  exit_17      exit       at (36,13)  water
   X  exit_18      exit       at (37,13)  earth
   X  exit_19      exit       at (38,13)  fire
+```
+
+## Shift Change (`shift_change`) — 4p, core `you-leave-a-post-only-over-whoever-takes-it`
+
+```
+Shift Change (shift_change) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  #^.......*........######################
+ 5  #^................######################
+ 6  #^###############.######################
+ 7  #^###############.######################
+ 8  #^###############.######################
+ 9  #^###############.######################
+10  #^###############.######################
+11  #^###############.######################
+12  #^###############.######################
+13  #^##############T.######################
+14  #^............D.....*I......*.....D....#
+15  #^............D......I............DXXXX#
+16  #^....@@@@....D..#.xDI.....#.Op#..DXXXX#
+17  ###..#########S#######..##########S#####
+18  ###..#################.*################
+19  ###pp#################pp################
+20  ######################SW################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,16)  water (7,16)  earth (8,16)  air (9,16)
+Entities:
+  p  post_a       plate      at (3,19)  2x1  -> gate_a
+  D  gate_a       door       at (14,14)  1x3  <- post_a
+  T  turbine      turbine    at (16,13)  -> flue
+  ^  flue         fan        at (1,4)  1x13  <- turbine  strength 0.9  latch
+  x  crate        box        at (19,16)
+  D  pen          door       at (20,16)  <- post_w
+  I  ice          ice        at (21,14)  1x3
+  p  post_w       plate      at (22,19)  2x1  -> gate_b, pen
+  O  stone        boulder    at (29,16)
+  p  weigh        plate      at (30,16)  -> gate_b  weight heavy
+  D  gate_b       door       at (34,14)  1x3  <- post_w, weigh (needs 2)
+  *  gem_fire     gem        at (20,14)  fire
+  *  gem_water    gem        at (23,18)  water
+  *  gem_earth    gem        at (28,14)  earth
+  *  gem_air      gem        at (9,4)  air
+  X  exit_air     exit       at (35,15)  air
+  X  exit_earth   exit       at (36,15)  earth
+  X  exit_fire    exit       at (37,15)  fire
+  X  exit_water   exit       at (38,15)  water
+```
+
+## Foot of the Gale (`foot_of_the_gale`) — 4p, core `earth-keeps-the-wind-he-cannot-ride-and-goes-up-last`
+
+```
+Foot of the Gale (foot_of_the_gale) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #*..^^..................^^^#############
+ 2  #...^^..................^^^#############
+ 3  #b.#^^..................^^^#############
+ 4  #VV#^^##################^^^#############
+ 5  ####^^##################^^^#############
+ 6  ####^^##################^^^#############
+ 7  ####^^##################^^^#############
+ 8  ####^^^...*...^^..######^^^#############
+ 9  ####^^^.......^^..#*.###^^^#############
+10  ####^^^.......^^......b#^^^#############
+11  #####L########^^###WW###^^^#############
+12  ##############^^########^^^#############
+13  ##############^^########^^^#############
+14  ##############^^########^^^#############
+15  ##############^^########^^^#############
+16  ##############^^########^^^#############
+17  #.............^^^####...^^^...........##
+18  #.............^^^####*..^^^..X.X.X.X..##
+19  #.@@@@........^^^####..p^^^..X.X.X.X..##
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,19)  water (3,19)  earth (4,19)  air (5,19)
+Entities:
+  p  foot1        plate      at (16,19)  -> gale1
+  ^  puff1        fan        at (16,17)  1x3  strength 2
+  ^  gale1        fan        at (14,8)  2x12  <- foot1, clock1  strength 2
+  b  clock1       button     at (22,10)  -> gale1  mode timed  duration 220
+  p  foot2        plate      at (6,10)  -> gale2
+  ^  puff2        fan        at (6,8)  1x3  strength 2
+  ^  gale2        fan        at (4,1)  1x10  <- foot2, clock2  strength 2.7
+  ^  gale2c       fan        at (5,1)  1x10  <- clock2  strength 2.7
+  b  clock2       button     at (1,3)  -> gale2, gale2c  mode timed  duration 180
+  ^  gale3        fan        at (24,1)  3x19  <- foot3  strength 2  invert
+  p  foot3        plate      at (23,19)  -> gale3
+  "  sign_gust    sign       at (1,17)  "The little gust keeps light feet off the plate."
+  "  sign_strong  sign       at (7,8)  "A strong gale: it lifts a carrier with Earth."
+  *  gem_fire     gem        at (10,8)  fire
+  *  gem_water    gem        at (19,9)  water
+  *  gem_earth    gem        at (21,18)  earth
+  *  gem_air      gem        at (1,1)  air
+  X  exit_earth   exit       at (29,18)  earth
+  X  exit_fire    exit       at (31,18)  fire
+  X  exit_air     exit       at (33,18)  air
+  X  exit_water   exit       at (35,18)  water
 ```

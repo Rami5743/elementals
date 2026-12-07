@@ -1,0 +1,239 @@
+{
+ "id": "foot_of_the_gale",
+ "name": "Foot of the Gale",
+ "order": 386,
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "tiles": [
+  "########################################",
+  "#..........................#############",
+  "#..........................#############",
+  "#..#.......................#############",
+  "#VV#..##################...#############",
+  "####..##################...#############",
+  "####..##################...#############",
+  "####..##################...#############",
+  "####..............######...#############",
+  "####..............#..###...#############",
+  "####...................#...#############",
+  "#####L########..###WW###...#############",
+  "##############..########...#############",
+  "##############..########...#############",
+  "##############..########...#############",
+  "##############..########...#############",
+  "##############..########...#############",
+  "#................####.................##",
+  "#................####.................##",
+  "#................####.................##",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   2,
+   19
+  ],
+  "water": [
+   3,
+   19
+  ],
+  "earth": [
+   4,
+   19
+  ],
+  "air": [
+   5,
+   19
+  ]
+ },
+ "entities": [
+  {
+   "type": "plate",
+   "id": "foot1",
+   "x": 16,
+   "y": 19,
+   "targets": [
+    "gale1"
+   ]
+  },
+  {
+   "type": "fan",
+   "id": "puff1",
+   "x": 16,
+   "y": 17,
+   "w": 1,
+   "h": 3,
+   "strength": 2
+  },
+  {
+   "type": "fan",
+   "id": "gale1",
+   "x": 14,
+   "y": 8,
+   "w": 2,
+   "h": 12,
+   "strength": 2
+  },
+  {
+   "type": "button",
+   "id": "clock1",
+   "x": 22,
+   "y": 10,
+   "mode": "timed",
+   "duration": 220,
+   "targets": [
+    "gale1"
+   ]
+  },
+  {
+   "type": "plate",
+   "id": "foot2",
+   "x": 6,
+   "y": 10,
+   "targets": [
+    "gale2"
+   ]
+  },
+  {
+   "type": "fan",
+   "id": "puff2",
+   "x": 6,
+   "y": 8,
+   "w": 1,
+   "h": 3,
+   "strength": 2
+  },
+  {
+   "type": "fan",
+   "id": "gale2",
+   "x": 4,
+   "y": 1,
+   "w": 1,
+   "h": 10,
+   "strength": 2.7
+  },
+  {
+   "type": "fan",
+   "id": "gale2c",
+   "x": 5,
+   "y": 1,
+   "w": 1,
+   "h": 10,
+   "strength": 2.7
+  },
+  {
+   "type": "button",
+   "id": "clock2",
+   "x": 1,
+   "y": 3,
+   "mode": "timed",
+   "duration": 180,
+   "targets": [
+    "gale2",
+    "gale2c"
+   ]
+  },
+  {
+   "type": "fan",
+   "id": "gale3",
+   "x": 24,
+   "y": 1,
+   "w": 3,
+   "h": 19,
+   "strength": 2,
+   "invert": true
+  },
+  {
+   "type": "plate",
+   "id": "foot3",
+   "x": 23,
+   "y": 19,
+   "targets": [
+    "gale3"
+   ]
+  },
+  {
+   "type": "sign",
+   "id": "sign_gust",
+   "x": 1,
+   "y": 17,
+   "text": "The little gust keeps light feet off the plate."
+  },
+  {
+   "type": "sign",
+   "id": "sign_strong",
+   "x": 7,
+   "y": 8,
+   "text": "A strong gale: it lifts a carrier with Earth."
+  },
+  {
+   "type": "gem",
+   "id": "gem_fire",
+   "element": "fire",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "gem",
+   "id": "gem_water",
+   "element": "water",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "id": "gem_earth",
+   "element": "earth",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "gem",
+   "id": "gem_air",
+   "element": "air",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "exit",
+   "id": "exit_earth",
+   "element": "earth",
+   "x": 29,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "id": "exit_fire",
+   "element": "fire",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "id": "exit_air",
+   "element": "air",
+   "x": 33,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "id": "exit_water",
+   "element": "water",
+   "x": 35,
+   "y": 18
+  }
+ ],
+ "parTicks": 4200,
+ "description": "Earth keeps the wind blowing for everyone else, and it is the one wind that will never carry him.",
+ "hints": [
+  "Look at the little gust over the plate at the foot of each gale. Who can stand on that plate?",
+  "Only Earth stays on those plates, and no gale lifts him: he keeps each one blowing for the others, then goes up last on somebody's head while a partner upstairs works the clock.",
+  "First gale: Earth holds, Fire and Water ride, Water works the clock from her water, Air carries Earth. Second gale: Air has to be upstairs for the clock in the mist, so Fire carries Earth from the lava. Last, Earth drops through the down-gale first and stills it."
+ ]
+}

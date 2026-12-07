@@ -699,3 +699,23 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'hatches-cross-the-liquids': { kind: 'spine', note: "Every way down is a hatch its owner cannot open, and the top of each hatch can only be reached through its owner's own liquid: Water's hatch is a trapdoor in the open floor that only Fire's lamp opens, Fire's is a block of flames at the end of a one-tile lava tunnel nobody else can walk, so Water can never put it out from above. She has to be let down first and put it out by jumping into it from the pocket underneath, which is where Fire then lands. The obvious plan (Water burns Fire's way open, then he opens hers) is backwards: the one who goes down first is the only one who can open the second hatch. Air's hatch is lit open by Fire from a loop that brings him back up, and only Air, standing in her own mist, can open the lava tunnel for him, both times." },
 });
+
+// Coined while building Shift Change (2026-12-06).
+Object.assign(IDEAS, {
+  'keeper-climbs-out-over-the-relief': { kind: 'spine', note: "Every gate's plate lies at the bottom of a pit three tiles deep, deeper than anyone but Air can jump, so whoever keeps a gate is held in its pit, and the only way out is up over whoever drops in beside them: the keeper climbs onto the relief's head and jumps clear, and the relief inherits both the post and the prison. Posts therefore change hands, never empty, and the last relief of every pit has to be something that never needs to leave: a crate, or Air, who jumps out alone and drops the post doing it, so she can only be the last keeper of a gate she has her own way round. A pit floored with one element's liquid takes only that element as keeper, so no body can ever relieve her and only an object can; if that object is released by her own plate, she has to go down first and wait for it." },
+});
+
+// Coined while building Foot of the Gale (2026-12-06).
+Object.assign(IDEAS, {
+  'foot-plate-in-its-own-gust': { kind: 'spine', note: "A gale that lifts everyone but Earth blows only while its foot plate is held, and the plate lies in a little gust of its own (strength 2, measured: Fire, Water and Air are lifted off it at once and hover above it, never touching the sensor; Earth stands on it as if it were still air), so the only body that can keep the wind on for the others is the one body the wind will never carry. Earth therefore sends everyone else up and is always left at the bottom, and goes up last on a partner's head inside a clock a partner starts from upstairs, from their own liquid. Who can carry him depends on the strength: at 2.0 only Air (Fire carrying Earth does not rise), at 2.7 Fire too, from the lava under the column, so at the strong gale the obvious carrier is the one needed on the clock. A light player standing on the foot plate is no cheaper Earth: the gust keeps them off it." },
+});
+
+// Coined while building Heavy Hat (2026-12-06).
+Object.assign(IDEAS, {
+  'air-wears-her-weight': { kind: 'spine', note: "On a rope Air pulls with half a body and Fire with a whole one, so Air alone can never lift Fire. But a crate worn on the head weighs on the rope with its wearer (measured: Air bare against Fire, nothing moves; Air wearing the crate, 1 1/2 against 1, her pan sinks), so the lightest player becomes the counterweight by putting the crate on. The crate is only ever worn (it sits on a grating in a notch, taken by jumping up through the grating and landing on it), and the weight that sends Fire up is the weight that grounds her: no draught lifts a wearer, so after the ride she has to find the low roof that scrapes the crate off before the wind will take her home." },
+});
+
+// Coined while building Shoulder Keys (2026-12-06).
+Object.assign(IDEAS, {
+  'key-hangs-over-the-other-lake': { kind: 'spine', note: "A switch that answers to one element (a freeze pad only Water works, a torch only Fire lights) hangs a body high over the OTHER element's liquid, in the middle of a lake under a two-tile roof nobody can jump into. A liquid is a floor to its owner and the owner's head is a floor to a rider (measured: a freeze pad senses overlap, so Water standing on Fire in lava under a pad hung two rows above the lava freezes its pool), so every key is worked from the shoulders of the partner whose liquid it hangs over, as they wade in: Water freezes Fire's ford from his head in the lava, Fire lights the torch from hers in the pond. Each player is the other's ladder to their own key, and the carrier never gets anything from the key they carry the other to." },
+});

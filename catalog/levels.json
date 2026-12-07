@@ -5901,6 +5901,41 @@
   ]
  },
  {
+  "id": "foot_of_the_gale",
+  "name": "Foot of the Gale",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "motor",
+  "core": "earth-keeps-the-wind-he-cannot-ride-and-goes-up-last",
+  "ideas": [
+   "foot-plate-in-its-own-gust",
+   "fan-passenger",
+   "gale-is-one-way-by-weight"
+  ],
+  "order": 386,
+  "line": "a gale whose foot plate sits in a little gust of its own, so the only player who can keep the wind on for the others is Earth, the one player no gale will ever carry.",
+  "tokens": [
+   "ent:button",
+   "ent:fan",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-all",
+   "opt:fan:lifts-fire-water",
+   "opt:invert:fan",
+   "tile:lava",
+   "tile:mist",
+   "tile:water"
+  ]
+ },
+ {
   "id": "footloose",
   "name": "Footloose",
   "source": "mine",
@@ -6450,6 +6485,40 @@
    "opt:latch",
    "opt:required:2",
    "tile:water"
+  ]
+ },
+ {
+  "id": "heavy_hat",
+  "name": "Heavy Hat",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "air-puts-on-the-crate-to-outweigh-fire",
+  "ideas": [
+   "air-wears-her-weight",
+   "hat-grounds-the-wearer",
+   "machine-strands-operator"
+  ],
+  "order": 192,
+  "line": "a crate worn on the head weighs on a rope with its wearer, so Air, who pulls with only half a body, becomes heavier than Fire by putting the crate on (idea `air-wears-her-weight`).",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "opt:fan:lifts-air",
+   "opt:latch",
+   "opt:seesaw-range",
+   "tile:one-way",
+   "tile:sludge"
   ]
  },
  {
@@ -9450,6 +9519,42 @@
   ]
  },
  {
+  "id": "shift_change",
+  "name": "Shift Change",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "you-leave-a-post-only-over-whoever-takes-it",
+  "ideas": [
+   "keeper-climbs-out-over-the-relief",
+   "twist-order"
+  ],
+  "order": 385,
+  "line": "a post you can only leave by climbing out over whoever takes it. Both gates are kept by plates at the bottom of pits three tiles deep, deeper than anyone but Air can jump, so a keeper gets out only by standing on the head of a partner (or a crate) who drops in beside them, and that relief inherits the post and the prison.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:ice",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:2",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "shoulder_dispatch",
   "name": "Shoulder Dispatch",
   "source": "mine",
@@ -9478,6 +9583,39 @@
    "opt:latch",
    "opt:turbine-timed",
    "opt:wide-door"
+  ]
+ },
+ {
+  "id": "shoulder_keys",
+  "name": "Shoulder Keys",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-key-hangs-over-the-other-ones-liquid",
+  "ideas": [
+   "key-hangs-over-the-other-lake",
+   "freeze-bridge",
+   "twist-order"
+  ],
+  "order": 193,
+  "line": "each player's key hangs a body high over the *other* player's liquid, where nobody can jump, so it is reached only from the shoulders of that liquid's owner wading in (idea `key-hangs-over-the-other-lake`).",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:pool",
+   "ent:torch",
+   "opt:latch",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
   ]
  },
  {
