@@ -40,6 +40,7 @@ function* hop(c, x, hold = 20, max = 400) {
 /** Water: works the hall's lever (her own water is the only way to it), then rides last on Air's lever. */
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
+  yield* go(c, 1); // her gem, at the back of her own water
   yield* go(c, 2);
   yield* waitFlag(c, 'air-aboard');
   yield* interact(c); // up: Air in the low-roofed column stops it at the mezzanine
@@ -78,6 +79,8 @@ const air = function* (c) {
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
   yield* jump(c, 0);
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
+  yield* go(c, 1); // her gem, at the back of the second grating
+  yield* go(c, 3);
   yield* jump(c, 0);
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
   yield* hop1(c, 6);
@@ -105,9 +108,11 @@ const earth = function* (c) {
   yield* hop1(c, 2);
   yield* hop1(c, 2);
   yield* hop1(c, 5);
+  yield* go(c, 10);
+  yield* jump(c, 0); // his gem, a jump above the loft floor
   yield* go(c, 16);
   yield* until(c, () => atTop(c), 0, 1200, 'the lift to wait at the top');
-  yield* until(c, () => stoneX(c) >= 20 * TILE, IN_RIGHT, 600, 'the stone onto the scale');
+  yield* until(c, () => stoneX(c) >= 20 * TILE && c.ent('stone').s.y > 5 * TILE, IN_RIGHT, 600, 'the stone into the scale');
   yield* go(c, 19);
   yield* hop(c, 22);
   yield* go(c, 24);
@@ -128,6 +133,7 @@ const fire = function* (c) {
   c.flag('fire-off');
   yield* go(c, 24);
   yield* hop(c, 26);
+  yield* go(c, 38); // his gem, through the lava past the lever
   yield* go(c, 36);
   yield* waitFlag(c, 'water-aboard');
   yield* interact(c);
@@ -135,13 +141,71 @@ const fire = function* (c) {
   yield* go(c, 28);
 };
 
+
+// ---- Shortcuts that must fail -------------------------------------------------------------
+
+/** Earth rides on top of the stone, alone in the open column, and tries to unload it at the top. */
+/** @type {import('../../kit.mjs').Script} */
+const earthRidesTheStone = function* (c) {
+  yield* go(c, 17);
+  yield* hop1(c, 19); // up onto the stone
+  c.flag('on-stone');
+  yield* until(c, () => liftY(c) < 7 * TILE && c.ent('lift').s.vy === 0, 0, 1200, 'the lift to stop');
+  yield* wait(c, 30);
+  yield* go(c, 18, { max: 200 }); // step left onto the other column, behind the stone
+  yield* until(c, () => stoneX(c) >= 20 * TILE, IN_RIGHT, 300, 'the stone into the scale');
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterSendsTheStone = function* (c) {
+  yield* go(c, 2);
+  yield* waitFlag(c, 'on-stone');
+  yield* interact(c);
+};
+
+/** Fire stands outside the mist as Earth's ladder (Earth and Fire both dropped at the mezzanine). */
+/** @type {import('../../kit.mjs').Script} */
+const fireLadder = function* (c) {
+  yield* go(c, 18);
+  c.flag('fire-aboard');
+  yield* until(c, () => atMezzanine(c), 0, 1200, 'the mezzanine');
+  yield* go(c, 4);
+  c.flag('fire-off');
+};
+/** @type {import('../../kit.mjs').Script} */
+const earthClimbsFire = function* (c) {
+  yield* waitFlag(c, 'fire-off');
+  yield* until(c, () => atBottom(c), 0, 1200, 'the lift to come down');
+  yield* go(c, 18);
+  c.flag('earth-aboard');
+  yield* until(c, () => atMezzanine(c), 0, 1200, 'the mezzanine');
+  yield* go(c, 6);
+  yield* hop1(c, 4, 12); // onto Fire's head
+  yield* hop1(c, 2); // and up-left toward the first grating
+  yield* until(c, () => c.me.y < 9 * TILE, 0, 60, 'Earth up on the grating');
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterRunsTwoRides = function* (c) {
+  yield* go(c, 2);
+  yield* waitFlag(c, 'fire-aboard');
+  yield* interact(c);
+  yield* until(c, () => c.has('fire-off') && atTop(c), 0, 1200, 'the top');
+  yield* interact(c);
+  yield* until(c, () => atBottom(c), 0, 1200, 'the bottom');
+  yield* waitFlag(c, 'earth-aboard');
+  yield* interact(c);
+};
+const idle = function* (c) { yield* wait(c, 10); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth rides up on top of the stone', scripts: { fire: idle, water: waterSendsTheStone, earth: earthRidesTheStone, air: idle } },
+        { name: 'Fire is the ladder, outside the mist', scripts: { fire: fireLadder, water: waterRunsTwoRides, earth: earthClimbsFire, air: idle } },
+      ],
     },
   ],
   roles: {
