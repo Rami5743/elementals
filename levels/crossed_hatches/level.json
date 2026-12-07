@@ -1,0 +1,252 @@
+{
+  "id": "crossed_hatches",
+  "name": "Crossed Hatches",
+  "order": 291,
+  "description": "Every way down is a hatch only somebody else can open.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Look at where each hatch can be reached from. Fire's flames lie at the end of a lava tunnel, Air's trapdoor at the end of a mist tunnel: nobody else can get on top of them.",
+    "Water puts out flames by touching them from any side, including from underneath. Fire standing at home opens Air's hatch, and the gale only blows while Air is on her deck and Water on her valve.",
+    "Fire lights the lamp and Water goes down first, to put out his flames from the pocket. With Fire at home, Air goes down her tunnel: her perch drops Water, and Water's tread opens Air's floor from below. Then Air's deck and Water's valve raise the gale for Fire, and the deck lets him back through the tunnel."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "###.................................####",
+    "###.................................####",
+    "######.############################.####",
+    "######.############################.####",
+    "#................##################.####",
+    "#................##################.####",
+    "#............................######.####",
+    "#.##V#######.####LLLLLLLLLL#.######.####",
+    "#.........##.................##.###.####",
+    "#VVVVVVVV.####WWWWWWWWWWWWW.........####",
+    "#########.##..#############.#LL#LLLL####",
+    "#########....................###########",
+    "#########=####WWWWWWWWWWWWWWW###########",
+    "#.........##############################",
+    "#.........##############################",
+    "#.........##############################",
+    "#.........##############################",
+    "###V#####V##############################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      8
+    ],
+    "water": [
+      7,
+      8
+    ],
+    "air": [
+      2,
+      8
+    ]
+  },
+  "entities": [
+    {
+      "id": "trap",
+      "type": "door",
+      "x": 12,
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "lamp",
+      "type": "torch",
+      "x": 14,
+      "y": 8,
+      "targets": [
+        "trap"
+      ]
+    },
+    {
+      "id": "seat",
+      "type": "plate",
+      "x": 4,
+      "y": 8,
+      "targets": [
+        "gate",
+        "sluice"
+      ]
+    },
+    {
+      "id": "sluice",
+      "type": "door",
+      "x": 25,
+      "y": 10,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "flames",
+      "type": "firewall",
+      "x": 28,
+      "y": 9
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 17,
+      "y": 8,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 35,
+      "y": 4,
+      "w": 1,
+      "h": 8,
+      "strength": 2,
+      "required": 2
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 24,
+      "y": 3,
+      "targets": [
+        "sill"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 9,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 12,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 5,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 31,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 1,
+      "y": 17
+    },
+    {
+      "id": "drain",
+      "type": "door",
+      "x": 27,
+      "y": 12,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "weir",
+      "type": "door",
+      "x": 14,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "valve",
+      "type": "plate",
+      "x": 28,
+      "y": 13,
+      "targets": [
+        "gale"
+      ]
+    },
+    {
+      "id": "perch",
+      "type": "plate",
+      "x": 5,
+      "y": 10,
+      "targets": [
+        "drain",
+        "weir"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 1,
+      "y": 9,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "home",
+      "type": "plate",
+      "x": 30,
+      "y": 11,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "floor",
+      "type": "door",
+      "x": 9,
+      "y": 11,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "tread",
+      "type": "plate",
+      "x": 10,
+      "y": 13,
+      "targets": [
+        "floor"
+      ]
+    },
+    {
+      "id": "deck",
+      "type": "plate",
+      "x": 3,
+      "y": 18,
+      "targets": [
+        "gale",
+        "gate",
+        "weir"
+      ]
+    },
+    {
+      "id": "sill",
+      "type": "door",
+      "x": 2,
+      "y": 15,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 12,
+      "y": 12
+    }
+  ]
+}
