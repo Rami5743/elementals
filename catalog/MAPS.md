@@ -5021,6 +5021,53 @@ Entities:
   X  exit_26      exit       at (26,13)  earth
 ```
 
+## Sent Up (`sent_up`) — 2p, core `the-seat-keeper-gets-up-to-send-up-the-partner-who-brings-his-stand-in`
+
+```
+Sent Up (sent_up) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #........*....*.........################
+ 4  #.......................################
+ 5  #.X.....................################
+ 6  #pXpDx..........p..@..Dp################
+ 7  ######WWWWWWWW##L^^#EE##################
+ 8  #################^^#..##################
+ 9  #################^^#..##################
+10  #################^^#..##################
+11  #################^^#..##################
+12  #################^^#..##################
+13  #################^^#..##################
+14  #################^^#..##################
+15  #################^^#..##################
+16  #################^^#..........X....#####
+17  #################..#......@...X....#####
+18  #################.....##################
+19  #################LLL..##################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (19,6)  water (26,17)
+Entities:
+  E  lift         elevator   at (20,7)  2x1  <- seat  mode powered  speed 1  path (20,7)-(20,19)
+  p  seat         plate      at (16,6)  -> lift
+  ^  gust         fan        at (17,7)  2x10  strength 2
+  x  crate        box        at (5,6)
+  D  stop         door       at (4,6)  <- heel
+  p  heel         plate      at (1,6)  3x1  -> stop
+  D  stop2        door       at (22,6)  <- heel2
+  p  heel2        plate      at (23,6)  -> stop2
+  X  exit_8       exit       at (30,16)  fire
+  X  exit_9       exit       at (2,5)  water
+  *  gem_10       gem        at (14,3)  fire
+  *  gem_11       gem        at (9,3)  water
+  "  sign_12      sign       at (3,3)  "The lift goes down only while the seat is held."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
