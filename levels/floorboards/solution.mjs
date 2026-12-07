@@ -1,4 +1,4 @@
-import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, interact, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
 
 const ent = (c, id) => c.ent(id);
 const gone = (c, id) => ent(c, id).s.gone === 1;
@@ -31,7 +31,7 @@ function* intoRoom(c, wait, x) {
 }
 
 function* toExits(c, x) {
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, 0, 400, 'landing in the hall');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom > 9 * TILE, 0, 400, 'landing in the hall');
   yield* until(c, () => ent(c, 'X').s.open >= 90, 0, 600, 'gate X');
   yield* go(c, x);
 }
@@ -41,11 +41,15 @@ const air = function* (c) {
   yield* waitFlag(c, 'water-up');
   yield* climbToGallery(c);
   c.flag('air-up');
-  yield* intoRoom(c, 14, 22.5);
+  yield* intoRoom(c, 14, 23);
+  yield* jump(c, 1, { hold: 30, steerUntil: 24 }); // onto the pillar
+  yield* go(c, 24);
+  yield* interact(c); // the lever: X's second key
   yield* waitFlag(c, 'pound');
+  yield* go(c, 22.5); // off the pillar into the hole
   yield* toExits(c, 29);
   yield* leap(c, 35, 30);
-  yield* go(c, 38);
+  yield* go(c, 36);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -53,14 +57,14 @@ const water = function* (c) {
   yield* climbToGallery(c);
   c.flag('water-up');
   yield* intoRoom(c, 15, 0);
-  yield* go(c, 24.6);
-  yield* jump(c, 1, { hold: 30, steerUntil: 27 }); // onto the ledge, onto the pad
-  yield* go(c, 27);
+  yield* go(c, 18.3);
+  yield* jump(c, 1, { hold: 30, steerUntil: 19 }); // onto the ledge, onto the pad
+  yield* go(c, 19);
   c.flag('water-on-pad');
   yield* waitFlag(c, 'earth-across');
   yield* go(c, 25.2); // walk off the ledge into the hole
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, IN_LEFT, 400, 'landing in the hall');
-  yield* go(c, 36);
+  yield* go(c, 35);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -68,10 +72,10 @@ const fire = function* (c) {
   yield* waitFlag(c, 'air-up');
   yield* climbToGallery(c);
   c.flag('fire-up');
-  yield* intoRoom(c, 13, 20.5); // passes the torch on the way
+  yield* intoRoom(c, 13, 22); // passes the torch on the way
   yield* waitFlag(c, 'pound');
   yield* toExits(c, 29);
-  yield* go(c, 35);
+  yield* go(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -80,7 +84,7 @@ const earth = function* (c) {
   yield* until(c, () => ent(c, 'stone').s.x >= 12 * TILE - 1, IN_RIGHT, 600, 'the stone onto the plate');
   yield* waitFlag(c, 'fire-up');
   yield* climbToGallery(c);
-  yield* intoRoom(c, 12, 19);
+  yield* intoRoom(c, 12, 20.5);
   yield* waitFlag(c, 'water-on-pad');
   // pound: jump, then Down in the air
   for (let t = 0; t < 120; t++) {
@@ -89,7 +93,7 @@ const earth = function* (c) {
   }
   c.flag('pound');
   yield* toExits(c, 29);
-  yield* go(c, 37);
+  yield* go(c, 38);
   c.flag('earth-across');
 };
 
