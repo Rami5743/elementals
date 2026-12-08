@@ -97,9 +97,8 @@ const earth = [
           yield cx(c, 'air') > 37.9 ? IN_RIGHT : 0;
         }
       }
-      // hop down off Air's head onto the loft floor, toward home (a low hop: the loft is 3 tiles high)
-      for (let t = 0; t < 8; t++) yield IN_JUMP | IN_LEFT;
-      yield* until(c, () => onLoftFloor(c, 'earth') && c.me.grounded === 1, IN_LEFT, 120, 'off Air onto the loft floor');
+      // walk off Air's head onto the loft floor (no jumping: the loft ceiling is too low on her head)
+      yield* until(c, () => onLoftFloor(c, 'earth') && c.me.grounded === 1, IN_LEFT, 300, 'off Air onto the loft floor');
     },
   },
   goHome(34),
@@ -152,12 +151,16 @@ const air = [
   },
   {
     say: 'Carrying Earth up shaft 3 before the turbine runs down',
-    done: (c) => inLoft(c, 'air') && inLoft(c, 'earth'),
+    done: (c) => inLoft(c, 'air') && inLoft(c, 'earth') && onLoftFloor(c, 'earth'),
     *run(c) {
-      yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
-      yield* go(c, 36);
-      yield* until(c, () => onHead(c, 'earth', 'air') && open(c, 'door3') >= 250, 0, FOREVER, 'Earth aboard and shaft 3 open');
-      yield* rideUp(c);
+      if (!inLoft(c, 'air')) {
+        yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
+        yield* go(c, 36);
+        yield* until(c, () => onHead(c, 'earth', 'air') && open(c, 'door3') >= 250, 0, FOREVER, 'Earth aboard and shaft 3 open');
+        yield* rideUp(c);
+      }
+      // stand still while Earth walks off my head
+      yield* until(c, () => onLoftFloor(c, 'earth'), 0, FOREVER, 'Earth off my head');
     },
   },
   {
