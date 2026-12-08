@@ -1,6 +1,6 @@
 // Touch and Go: each player's steps (see docs/SOLUTIONS.md). They record the replay `check` tests
 // and play as computer partners.
-import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, until } from '../../kit.mjs';
+import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, companionScript, go, goHome, until } from '../../kit.mjs';
 
 const FLOOR_Y = 18 * TILE;
 const G1 = 6, G2 = 18, G3 = 21, G4 = 32, FAN = 15;
@@ -189,7 +189,7 @@ function* rideToTurbine(c, ready, what) {
 }
 
 const fireAt = (c, n) => at(c.player('fire'), X[n] - 1);
-const inHall = (c) => (c.me.grounded === 1 && c.me.y > 13 * TILE) || high(c.me);
+const inHall = (c) => (c.me.grounded === 1 && c.me.y > 13 * TILE) || c.me.x > (G2 + 1) * TILE;
 
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
@@ -309,6 +309,32 @@ function* fireHoldsTheSeat(c) {
   yield* until(c, () => false, 0, FOREVER, 'nothing');
 }
 
+// Air works the button for herself up in the high passage: she can press it and still reach gate 4's
+// slot inside its window, and the run-down lets her over gate 3's, but gate 2's slot wants another
+// press, and the button is behind her. Fire never presses again.
+function* airAloneUpHigh(c) {
+  yield* until(c, () => c.cx > 37.6 * TILE && c.me.grounded === 1, IN_RIGHT, 200, 'the button');
+  yield 0; yield IN_INTERACT; yield 0;
+  // into the updraft from the button side (Fire is standing at his exit under it)
+  yield* until(c, () => c.cx < 37.1 * TILE, IN_LEFT, 60, 'the updraft');
+  yield 0;
+  for (let t = 0; c.me.y >= HIGH_FLOOR - 8; t++) {
+    if (t > 300) throw new Error('air: the top of the updraft');
+    yield IN_JUMP | (c.cx > 37 * TILE ? IN_LEFT : c.cx < 36.8 * TILE ? IN_RIGHT : 0);
+  }
+  yield* upToHigh(c);
+  yield* hopHigh(c, 4);
+  yield* go(c, G3 + 1.5, { tol: 4 });
+  yield* hopHigh(c, 3);
+  yield* until(c, () => c.me.x < (G2 + 1) * TILE + 3, IN_LEFT, 120, "the edge of gate 2's slot");
+  yield* until(c, () => openHigh(c, 2), 0, FOREVER, 'gate 2 to open up high with nobody at the button');
+  yield* hopLeft(c, () => c.cx < G2 * TILE - 8 && c.me.grounded === 1, 10, 120, 'the hop over gate 2 up high');
+  yield* until(c, () => c.cx < 17.7 * TILE, IN_LEFT, 120, 'the eyrie exit');
+  yield* until(c, () => false, 0, FOREVER, 'home');
+}
+const fireLeavesAfterTheFloor = companionScript([...fire.slice(0, 7), { say: 'Waiting by the door, never pressing again', done: () => false, *run(c) { yield* go(c, 34); yield* until(c, () => false, 0, FOREVER, 'nothing'); } }]);
+const airAlone = companionScript([...air.slice(0, 6), { say: 'Air works the button herself', done: () => false, *run(c) { yield* airAloneUpHigh(c); } }]);
+
 export const solutions = {
   sets: [
     {
@@ -317,6 +343,7 @@ export const solutions = {
       shortcuts: [
         { name: 'Fire steps off his own lava key and runs for gate 1', scripts: { fire: fireSelfServes, air: airWaits }, maxTicks: 1200 },
         { name: 'Air touches the turbine and races it to gate 2 herself', scripts: { fire: fireHoldsTheSeat, air: airRacesHerOwnTurbine }, maxTicks: 1500 },
+        { name: 'Air works the button herself and runs the high passage alone', scripts: { fire: fireLeavesAfterTheFloor, air: airAlone }, maxTicks: 3500 },
       ],
     },
   ],
