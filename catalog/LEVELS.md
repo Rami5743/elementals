@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 281 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 284 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (95)
+## 2 players — this repo (96)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -407,6 +407,10 @@ Totals: 79 campaign levels, 281 in this repo, of which 11 now ship in the campai
   - idea: a buffer stop that hangs in the air. Earth's rolling stone has to come to rest on the last tile of a lake, right at the lip of a drop, and the only place to stand in its way there is mid-air over the drop, where a timed updraft holds Water at the stone's height and Earth falls straight through. A stone that stops on open water can never be moved again, so it is one shot.
   - ideas: buffer-hangs-in-the-draught, twist-sacrifice, lift-loop, timed-window
   - features: ent:belt ent:boulder ent:button ent:door ent:elevator ent:fan ent:lever ent:plate opt:belt:walkable opt:button-timed opt:button:timed opt:elevator:powered opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:rolling-boulder tile:mud tile:one-way tile:slope tile:water
+- **Sent Up** `sent_up` (2p: fire+water) core=`the-seat-keeper-gets-up-to-send-up-the-partner-who-brings-his-stand-in` challenge=mind par=4200
+  - idea: the one who sits on the lift's seat has to get up again, so that the lift carries his relief up to him.
+  - ideas: seat-keeper-stands-up-to-send-his-relief-up, machine-strands-operator, twist-undo
+  - features: ent:box ent:door ent:elevator ent:fan ent:plate opt:elevator:powered opt:fan:lifts-fire-water tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 
@@ -549,7 +553,7 @@ Totals: 79 campaign levels, 281 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (94)
+## 3 players — this repo (96)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -924,6 +928,14 @@ Totals: 79 campaign levels, 281 in this repo, of which 11 now ship in the campai
   - idea: a door in the shaft that sieves the lift. A shut door across a lift shaft lets the empty platform straight through but stops whatever rides on it: going up, the load stops with its head under the door and the lift waits beneath it; coming down, the load is set down on top of the door and the platform goes on without it. So the door, not the lift's path, decides where a load gets off, and the stone can only be set down on the door by a lift that comes from *above* it.
   - ideas: door-in-the-shaft-sieves-the-lift, twist-backwards, hold-switch
   - features: ent:boulder ent:door ent:elevator ent:fan ent:lever ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate tile:lava tile:one-way tile:sludge
+- **Metronome** `metronome` (3p: water+earth+air) core=`the-gate-is-open-while-the-stone-swings` challenge=motor par=3900
+  - idea: a rolling stone in a trough is a pendulum. Let go at the top of one flank, it swings down, up the other flank, back again, and only comes to rest after a few swings (here, with a two-tile flat bottom, about 2.5 s). The gate is wired, inverted, to heavy plates under the stone's three resting places (the bottom of the trough, the shelf at the top of the right flank, the rim at the top of the left one), so the gate is open exactly while the stone is anywhere else: while it swings, and while Earth is pushing it up a flank. The swing is a fuse.
+  - ideas: pendulum-stone-is-a-fuse, freeze-bridge, head-stack, twist-order
+  - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:heavy-plate opt:invert:door opt:pool-timed opt:required:2 opt:rolling-boulder opt:turbine-timed tile:mist tile:mud tile:one-way tile:slope tile:water
+- **Sentry Box** `sentry_box` (3p: fire+water+earth) core=`earth-sends-himself-up-by-pushing-the-stone-out-of-his-own-cage` challenge=mind par=4200
+  - idea: a counterweight you push out of your own cage. The rope's cage and its pan hang side by side, flush with one floor, so the heavy player can stand in the cage and push the stone across onto the pan beside it: the moment it leaves his cage, the rope carries him up. Nobody else can ever send Earth up, so he sends himself, last.
+  - ideas: push-your-counterweight-off-your-own-cage, old-ballast-hangs-the-cage-out-of-reach
+  - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:pulley opt:pool-timed opt:required:2 opt:seesaw-range tile:lava tile:one-way tile:water
 
 ## 3 players — campaign (30)
 

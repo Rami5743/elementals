@@ -9,6 +9,14 @@ A level is finished when `node kit.mjs check <id>` reports no problems for every
 `node tools/novelty.mjs <id>` does not fail, and the level appears on the index page and in the
 catalogue. Work on `main`; do not open a branch.
 
+**The kit rewrites its own files.** Since the kit installed on 2026-12-08, every `node kit.mjs`
+command first writes back any kit file that is missing or differs from its copy inside `kit.mjs`:
+`AGENTS.md`, `CLAUDE.md` (reduced to `@AGENTS.md`), `README.txt`, `docs/`, `examples/`, `types/`,
+`kit.d.mts` and `.claude/skills/elementals-level/`. Don't edit any of them; this repo's own rules
+are in `.claude/CLAUDE.md`. Use this skill, not the kit's generic `elementals-level` skill, for
+levels here. Never run `node kit.mjs update` or `init`: the daily kit check
+(`ops/KIT_UPDATE.md`) is the only thing that changes the kit.
+
 ## 1. Settle the parameters
 
 - **Player count** (2, 3 or 4) and, if the user named one, the element group.

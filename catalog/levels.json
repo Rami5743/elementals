@@ -7923,6 +7923,49 @@
   ]
  },
  {
+  "id": "metronome",
+  "name": "Metronome",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-gate-is-open-while-the-stone-swings",
+  "ideas": [
+   "pendulum-stone-is-a-fuse",
+   "freeze-bridge",
+   "head-stack",
+   "twist-order"
+  ],
+  "order": 293,
+  "line": "a rolling stone in a trough is a pendulum. Let go at the top of one flank, it swings down, up the other flank, back again, and only comes to rest after a few swings (here, with a two-tile flat bottom, about 2.5 s). The gate is wired, inverted, to heavy plates under the stone's three resting places (the bottom of the trough, the shelf at the top of the right flank, the rim at the top of the left one), so the gate is open exactly while the stone is anywhere else: while it swings, and while Earth is pushing it up a flank. The swing is a fuse.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:rolling-boulder",
+   "opt:turbine-timed",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "mezzanine",
   "name": "Mezzanine",
   "source": "mine",
@@ -9653,6 +9696,75 @@
    "opt:fan:lifts-air",
    "opt:invert:fan",
    "opt:latch"
+  ]
+ },
+ {
+  "id": "sent_up",
+  "name": "Sent Up",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-seat-keeper-gets-up-to-send-up-the-partner-who-brings-his-stand-in",
+  "ideas": [
+   "seat-keeper-stands-up-to-send-his-relief-up",
+   "machine-strands-operator",
+   "twist-undo"
+  ],
+  "order": 195,
+  "line": "the one who sits on the lift's seat has to get up again, so that the lift carries his relief up to him.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "opt:elevator:powered",
+   "opt:fan:lifts-fire-water",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "sentry_box",
+  "name": "Sentry Box",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-sends-himself-up-by-pushing-the-stone-out-of-his-own-cage",
+  "ideas": [
+   "push-your-counterweight-off-your-own-cage",
+   "old-ballast-hangs-the-cage-out-of-reach"
+  ],
+  "order": 294,
+  "line": "a counterweight you push out of your own cage. The rope's cage and its pan hang side by side, flush with one floor, so the heavy player can stand in the cage and push the stone across onto the pan beside it: the moment it leaves his cage, the rope carries him up. Nobody else can ever send Earth up, so he sends himself, last.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
   ]
  },
  {

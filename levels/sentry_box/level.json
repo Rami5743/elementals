@@ -1,0 +1,182 @@
+{
+  "id": "sentry_box",
+  "name": "Sentry Box",
+  "order": 294,
+  "description": "Earth can send either of you up the rope. Who sends Earth up?",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "The cage is parked at the top because something heavy is sitting on the pan in the pit. Earth can drop down beside it; Water can freeze his way back out.",
+    "On the rope, Earth on the pan lifts one of you in the cage, never both, and nothing the two of you can do lifts Earth.",
+    "Earth goes last and sends himself: once you both stand on your posts at the top the stone is free. Earth walks it into his own cage and pushes it on across onto the pan."
+  ],
+  "tiles": [
+    "########################################",
+    "###################....................#",
+    "###################....................#",
+    "###################....................#",
+    "####################L#..=############W##",
+    "######################...###############",
+    "######################...###############",
+    "######################...###############",
+    "######################...###############",
+    "##########................##############",
+    "##########................##############",
+    "##########................##############",
+    "##################=###....##############",
+    "##################.#####..##############",
+    "##################=#####..##############",
+    "##################.#####..##############",
+    "##################=#####..##############",
+    "#################..............#########",
+    "#################.=............#########",
+    "#################..............#########",
+    "####################WWW#==##############",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      17,
+      11
+    ],
+    "water": [
+      19,
+      11
+    ],
+    "earth": [
+      21,
+      11
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 12,
+      "y": 11
+    },
+    {
+      "id": "ballast",
+      "type": "boulder",
+      "x": 25,
+      "y": 19
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 16,
+      "y": 9,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 22,
+      "y": 4,
+      "w": 2,
+      "to": [
+        24,
+        20,
+        2
+      ],
+      "range": 8,
+      "weights": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "fire_post",
+      "type": "plate",
+      "x": 20,
+      "y": 3,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "water_post",
+      "type": "plate",
+      "x": 37,
+      "y": 3,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 20,
+      "y": 20,
+      "w": 3,
+      "duration": 600
+    },
+    {
+      "id": "pad_hall",
+      "type": "freezepad",
+      "x": 20,
+      "y": 11,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "pad_top",
+      "type": "freezepad",
+      "x": 33,
+      "y": 3,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 2
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 35,
+      "y": 2
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 29,
+      "y": 18
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 25,
+      "y": 2
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 26,
+      "y": 2
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 27,
+      "y": 2
+    }
+  ]
+}

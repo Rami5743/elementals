@@ -21,7 +21,16 @@ node kit.mjs solo <id> [--write]  # the solo test: can one player finish each gr
 node kit.mjs play <id>            # open it in the game in the browser (a play link)
 node kit.mjs pack <id>            # check, then write packed/<id>.elementals.json
 node kit.mjs list                 # levels and examples
+node kit.mjs update               # get the latest kit from the game (your levels stay)
+node kit.mjs init                 # write this kit's files again from kit.mjs
 ```
+
+`kit.mjs` carries all the other kit files (this one, `docs/`, `examples/`, `types/`, `.claude/skills/`) and writes any that are missing or out of date before each command, so a folder holding only `kit.mjs` is a whole kit. Run `node kit.mjs update` at the start of a session: the game changes, and a level checked with an old kit may not play the same.
+
+## Where you are working
+
+- **On the player's computer:** `play` opens the level in their browser.
+- **In a cloud session** (Claude Code on the web, Codex cloud and the like): there is no browser to open, so give the player the link `play` prints (also in `levels/<id>/play-link.txt`); opening it adds the level to My Levels in their game. Nothing in the session survives it except what you commit and push: commit `levels/` (and `packed/`) and push after each step that works. If `update` can't download, the environment's network settings have to allow the game's address (`game` in `kit.config.json`): tell the player.
 
 ## Workflow
 
@@ -33,11 +42,11 @@ node kit.mjs list                 # levels and examples
 6. **Look for shortcuts yourself, and prove they fail.** The checks catch a player who is never needed and barriers jumpable from the floor, but not everything: could someone jump from a partner's head, hold a gate up, carry a crate over, glide past, stand on a plate instead of the boulder, ride a lift beside the cargo? Where a shortcut must not work, block it, say how in NOTES.md, and add a script that tries it to `shortcuts` in solution.mjs (see "Shortcuts that must fail" in `docs/SOLUTIONS.md`): `check` fails if it works.
 7. **Solo test (optional, after the level is finished).** Elementals is a co-op game: design every level for players working together, and **never plan, change or simplify a level so that one player could finish it alone**. Solo is only a by-product: once the level is done, `node kit.mjs solo <id>` checks whether one player could also finish a group by switching between the characters, and `--write` records the groups that happen to pass in level.json (`"solo"`), so the game's Solo mode can offer them. A level with no `"solo"` (the default) is co-op only, and that is fine. Never write `"solo"` by hand: `check` fails if a listed group doesn't pass. See "The solo test" in `docs/SOLUTIONS.md`.
 8. `node kit.mjs play <id>` so the player can try it (it opens the browser; the link is in `levels/<id>/play-link.txt`). Adjust with their feedback and check again.
-9. When the player is happy: `node kit.mjs pack <id> --author "<their name>"`. They import `packed/<id>.elementals.json` in the game (Main menu → My Levels → Import file).
+9. When the player is happy: `node kit.mjs pack <id> --author "<their name>"`. They import `packed/<id>.elementals.json` in the game (Main menu → My Levels → Import file). In a cloud session, commit and push it, and give them the play link again: it carries the level and its solutions too.
 
 ## Rules
 
-- Only edit files in `levels/` (and your own probe scripts). Don't change `kit.mjs`, `kit.d.mts`, `types/` or `docs/`: the game uses its own copy of the simulation, so changes there won't carry over.
+- Only edit files in `levels/` (and your own probe scripts). Don't change `kit.mjs`, `kit.d.mts`, `types/`, `docs/`, `examples/` or this file: the game uses its own copy of the simulation, so changes there won't carry over, and the kit writes its own files back from `kit.mjs`.
 - A level is done only when `check` reports **no problems** for every supported group.
 - The solution must play the level as intended, not through a loophole. If your script finds an easier way than the design, the design has a hole: fix the level.
 - Ids are lowercase with `_`; ids starting with `t` or `l` and a digit are reserved.

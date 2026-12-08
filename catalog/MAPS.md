@@ -5021,6 +5021,53 @@ Entities:
   X  exit_26      exit       at (26,13)  earth
 ```
 
+## Sent Up (`sent_up`) — 2p, core `the-seat-keeper-gets-up-to-send-up-the-partner-who-brings-his-stand-in`
+
+```
+Sent Up (sent_up) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #........*....*.........################
+ 4  #.......................################
+ 5  #.X.....................################
+ 6  #pXpDx..........p..@..Dp################
+ 7  ######WWWWWWWW##L^^#EE##################
+ 8  #################^^#..##################
+ 9  #################^^#..##################
+10  #################^^#..##################
+11  #################^^#..##################
+12  #################^^#..##################
+13  #################^^#..##################
+14  #################^^#..##################
+15  #################^^#..##################
+16  #################^^#..........X....#####
+17  #################..#......@...X....#####
+18  #################.....##################
+19  #################LLL..##################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (19,6)  water (26,17)
+Entities:
+  E  lift         elevator   at (20,7)  2x1  <- seat  mode powered  speed 1  path (20,7)-(20,19)
+  p  seat         plate      at (16,6)  -> lift
+  ^  gust         fan        at (17,7)  2x10  strength 2
+  x  crate        box        at (5,6)
+  D  stop         door       at (4,6)  <- heel
+  p  heel         plate      at (1,6)  3x1  -> stop
+  D  stop2        door       at (22,6)  <- heel2
+  p  heel2        plate      at (23,6)  -> stop2
+  X  exit_8       exit       at (30,16)  fire
+  X  exit_9       exit       at (2,5)  water
+  *  gem_10       gem        at (14,3)  fire
+  *  gem_11       gem        at (9,3)  water
+  "  sign_12      sign       at (3,3)  "The lift goes down only while the seat is held."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
@@ -10398,6 +10445,107 @@ Entities:
   *  gem_air      gem        at (28,1)  air
   *  gem_earth    gem        at (22,9)  earth
   "  sign         sign       at (17,1)  "A shut door lets the lift by, never its load."
+```
+
+## Metronome (`metronome`) — 3p, core `the-gate-is-open-while-the-stone-swings`
+
+```
+Metronome (metronome) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #^.T.................................###
+ 3  #^VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV.###
+ 4  #^##################################.###
+ 5  #^....##.............#########*..XXX..*#
+ 6  #^....##.*...........#########...XXX.f.#
+ 7  #^....##.............#########...#######
+ 8  #^....##.............#########...#######
+ 9  #^@.@@...p........p...D..........#######
+10  ###.##MM##\....../###=#WWW##############
+11  ###.#######\..../####=##################
+12  ###.########\pp/#####D##################
+13  ###.#################=##################
+14  ###.#################.##################
+15  ###................D.=##################
+16  ###................D..##################
+17  ###WWWWWWWWWWWWWWWW#####################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (2,9)  water (4,9)  earth (5,9)
+Entities:
+  O  stone        boulder    at (9,9)
+  p  rim          plate      at (9,9)  -> gate, trap  weight heavy
+  D  trap         door       at (21,12)  <- rim, wheel (needs 2)
+  T  wheel        turbine    at (3,2)  -> trap  duration 30
+  p  bottom       plate      at (13,12)  2x1  -> gate  weight heavy
+  p  shelf        plate      at (18,9)  -> gate, hatch  weight heavy
+  D  hatch        door       at (19,15)  1x2  <- shelf
+  D  gate         door       at (22,9)  <- rim, bottom, shelf  invert
+  W  ford         pool       at (23,10)  3x1  <- pad  duration 60
+  f  pad          freezepad  at (37,6)  -> ford
+  ^  draught      fan        at (1,2)  1x8
+  X  exit_11      exit       at (33,5)  air
+  X  exit_12      exit       at (34,5)  earth
+  X  exit_13      exit       at (35,5)  water
+  *  gem_14       gem        at (9,6)  earth
+  *  gem_15       gem        at (38,5)  water
+  *  gem_16       gem        at (30,5)  air
+  "  sign_17      sign       at (9,5)  "The gate is open while the stone swings"
+```
+
+## Sentry Box (`sentry_box`) — 3p, core `earth-sends-himself-up-by-pushing-the-stone-out-of-his-own-cage`
+
+```
+Sentry Box (sentry_box) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###################....................#
+ 2  ###################.*....XXX.......*...#
+ 3  ###################.p....XXX.....f...p.#
+ 4  ####################L#uu=############W##
+ 5  ######################...###############
+ 6  ######################...###############
+ 7  ######################...###############
+ 8  ######################...###############
+ 9  ##########......D.........##############
+10  ##########......D.........##############
+11  ##########..O...D@.@f@....##############
+12  ##################=###....##############
+13  ##################.#####..##############
+14  ##################=#####..##############
+15  ##################.#####..##############
+16  ##################=#####..##############
+17  #################..............#########
+18  #################.=..........*.#########
+19  #################........O.....#########
+20  ####################WWW#uu##############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (17,11)  water (19,11)  earth (21,11)
+Entities:
+  O  stone        boulder    at (12,11)
+  O  ballast      boulder    at (25,19)
+  D  gate         door       at (16,9)  1x3  <- fire_post, water_post (needs 2)
+  u  rope         pulley     at (22,4)  2x1  range 8  second platform at (24,20)  platforms weigh 0.5 and 0
+  p  fire_post    plate      at (20,3)  -> gate
+  p  water_post   plate      at (37,3)  -> gate
+  W  pool         pool       at (20,20)  3x1  <- pad_hall, pad_top  duration 600
+  f  pad_hall     freezepad  at (20,11)  -> pool
+  f  pad_top      freezepad  at (33,3)  -> pool
+  *  gem_fire     gem        at (20,2)  fire
+  *  gem_water    gem        at (35,2)  water
+  *  gem_earth    gem        at (29,18)  earth
+  X  exit_fire    exit       at (25,2)  fire
+  X  exit_water   exit       at (26,2)  water
+  X  exit_earth   exit       at (27,2)  earth
 ```
 
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
