@@ -6451,6 +6451,7 @@
   "tokens": [
    "ent:belt",
    "ent:boulder",
+   "ent:box",
    "ent:door",
    "ent:elevator",
    "ent:freezepad",

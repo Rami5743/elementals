@@ -18,7 +18,9 @@ Groups: Fire + Water + Earth + Air. Motor challenge: on (one beat: standing in t
    at the bottom of the shaft. Earth turns it off again. (Anyone standing on the belt while it runs
    is carried into the shaft too: that is why Fire waits on the far slope's foot.)
 3. **Air spins the turbine** over the grating. The lift climbs (slowly, about 4.5 s) and the stone
-   is left on the grating, up on the start floor, when the lift goes back down.
+   is left on the grating, up on the start floor, when the lift goes back down. A gate in the canal
+   is shut whenever the lift is away from the bottom (see below), so spinning the turbine early does
+   no harm: the stone waits at the gate until the lift is back.
 4. **Water stands on her freeze pad**, so the pool between the grating and the edge is ice;
    **Earth pushes the stone** over it and over the edge. Fire is waiting in the canal mouth, right
    under the sludge lip, out of the stone's path; he takes his gem from the canal while he waits.
@@ -35,7 +37,8 @@ Groups: Fire + Water + Earth + Air. Motor challenge: on (one beat: standing in t
    Fire walks back along the canal and drops into the shaft; **Air spins the turbine again** and the
    lift brings Fire up. Fire and Air walk into their doors on the start floor.
 
-Solution: 35.2 s (par 75 s).
+Solution: 43.8 s (par 75 s); it spins the turbine early on purpose, so it includes one wasted lift
+trip (the straight run, spinning only once the stone is in the lift, is about 35 s).
 
 **The catch window, measured** (probe sweeping Fire's start tick, stone pushed over at the same
 moment every time, `t = 0` = the stone coming off the lip):
@@ -108,13 +111,37 @@ tunnel take it off you, so it rolls back against you.
   own turbine drives: stranded.
 - `check` reports no "?" gates: the drawbridge is a wide door and cannot be held up by a head.
 
-## Known risk
+## The canal gate: the stone never drops into the shaft while the lift is away
 
-If Air spins the turbine just before the belt drops the stone into the shaft, the lift is up when
-the stone arrives; coming back down, the platform pushes the stone through the shaft's grating and
-rests on it. That stone cannot be reached again: a restart. It needs the turbine spun while the
-stone is still on the belt, for no reason, but it is possible. I found it at the deadline and did
-not fix it; a door at the canal's end that is shut while the lift is away would close it.
+The trap this fixes: the lift never crushes, it stops on whatever is under it. If Air spun the
+turbine while the stone was still on the belt, the lift went up empty, the stone dropped into the
+shaft under it, and the lift came back down onto the stone and pushed it through the shaft floor.
+The stone was lost, and the level had to be restarted.
+
+Now a one-tile **gate stands in the canal** (x=8, between Fire's gem and the belt), and it is open
+only while the lift is parked at the bottom. Plates don't sense a lift platform, so the gate reads
+a **twin lift**: a second lift sealed in the rock at x=2, wired to the same turbine, as long and as
+fast as the real one, so it is always exactly where the real one is. A box rides it. At the bottom
+the box sits on a plate, and that plate holds the gate open. As soon as the lift leaves the bottom
+(8 px), the box is off the plate and the gate drops (in about 8 ticks). It opens again only when
+both lifts are back down. The stone, the belt, and anyone riding the belt are held at the gate the
+whole time the lift is away, and roll on into the lift when it returns. Players can see the twin:
+it reads as the lift's counterweight gauge.
+
+This covers every way the lift can be away: an early spin with the lift empty, a player riding it
+up (someone carried into the shaft by the belt), and the empty trip back down after a rider steps
+off at the top, which takes as long as the climb. The recorded solution spins the turbine early
+on purpose. Air's first step spins it as soon as the belt runs. Her second step waits for the empty
+lift to come back, and **throws if the stone is ever in the shaft while the lift is more than 8 px
+off the bottom**. In the recording the stone reaches the shut gate about 2 s after the spin,
+waits there about 9 s, and rolls into the lift 2 s after the lift is back down. The level
+finishes in 43.8 s. The trace is `node kit.mjs check halfpipe --trace 30 --ents
+canalgate,lift,twin,stone`.
+
+The one moment the gate cannot help: if the lift leaves exactly while the stone is under the gate,
+the gate comes down on the stone instead of in front of it. For that, someone must already be
+riding the lift and Air must touch the turbine within the half second the stone takes to
+pass under the gate.
 
 ## Kinship with the campaign
 
