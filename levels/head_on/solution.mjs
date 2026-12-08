@@ -1,94 +1,136 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Head-On: each end of the crawl opens only while BOTH timed buttons on the far bank run, so all
+// four press together and the two pairs run at each other down the crawl. They pass where the
+// crawl rises into a column with a loft on each side: one pair jumps up into a loft, the other
+// walks under. Out and back: each pair throws the lever on the far bank (it unlocks the other
+// pair's home), then all four press again and swap home.
+import { FOREVER, TILE, go, interact, jump, until, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const P = (c, el) => c.player(el);
+const tx = (c, el) => (P(c, el).x + 11) / TILE;
+const up = (c, el) => P(c, el).y + 30 <= 15 * TILE + 1; // standing in a loft (floor row 15)
+const on = (c, id) => c.ent(id).s.on === 1;
+const all = (c, f) => ['fire', 'water', 'earth', 'air'].every((el) => c.has(`${f}:${el}`));
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+function* press(c, el, x, round) {
+  yield* go(c, x);
+  c.flag(`at${round}:${el}`);
+  yield* until(c, () => all(c, `at${round}`), 0, FOREVER, 'everyone at a button');
+  yield* interact(c);
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+// Up into a loft from the column at x19 and along it to x.
+function* intoLoft(c, x) {
+  yield* go(c, 19, { noHop: true });
+  yield* jump(c, x > 19 ? 1 : -1, { steerUntil: x });
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the loft');
+  yield* go(c, x, { noHop: true });
+}
+// Down from the loft into the column.
+function* outOfLoft(c) {
+  yield* go(c, 19, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 17 * TILE - 1, 0, 120, 'back in the crawl');
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
+function* fire(c) {
+  // Round 1: out east. Fire is first into the crawl, and furthest into the east loft.
+  yield* press(c, 'fire', 10, 1);
+  yield* until(c, () => on(c, 'gw'), 0, 120, 'the west mouth');
+  yield* intoLoft(c, 22);
+  c.flag('fire:up1');
+  yield* until(c, () => c.has('air:down1'), 0, FOREVER, 'Air down out of the loft');
+  yield* outOfLoft(c);
+  yield* go(c, 31, { noHop: true });
+  c.flag('fire:east');
+  // Round 2: home. Fire presses the far button, follows Air in and takes the near end of the west loft.
+  yield* until(c, () => c.has('air:lever'), 0, FOREVER, 'Air at the lever');
+  yield* press(c, 'fire', 34, 2);
+  yield* until(c, () => on(c, 'ge'), 0, 120, 'the east mouth');
+  yield* go(c, 20.5, { noHop: true });
+  yield* until(c, () => c.has('air:up2'), 0, FOREVER, 'Air in the west loft');
+  yield* intoLoft(c, 18);
+  c.flag('fire:up2');
+  yield* until(c, () => tx(c, 'water') > 20.5 && tx(c, 'earth') > 20.5, 0, FOREVER, 'Earth and Water past');
+  yield* outOfLoft(c);
+  c.flag('fire:down2');
+  yield* go(c, 1);
+  yield* until(c, () => false, 0, FOREVER, 'the others');
+}
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
-};
+function* air(c) {
+  yield* press(c, 'air', 5, 1);
+  yield* until(c, () => on(c, 'gw'), 0, 120, 'the west mouth');
+  yield* go(c, 17.5, { noHop: true });
+  yield* until(c, () => c.has('fire:up1'), 0, FOREVER, 'Fire up in the loft');
+  yield* intoLoft(c, 20.5);
+  c.flag('air:up1');
+  yield* until(c, () => tx(c, 'water') < 17.5 && tx(c, 'earth') < 17.5, 0, FOREVER, 'Earth and Water past');
+  yield* outOfLoft(c);
+  c.flag('air:down1');
+  yield* go(c, 32, { noHop: true });
+  yield* interact(c); // the lever on this bank opens the west homes
+  c.flag('air:lever');
+  // Round 2: Air presses the near button, is first into the crawl, and furthest into the west loft.
+  yield* press(c, 'air', 29, 2);
+  yield* until(c, () => on(c, 'ge'), 0, 120, 'the east mouth');
+  yield* intoLoft(c, 16.5);
+  c.flag('air:up2');
+  yield* until(c, () => c.has('fire:down2') && tx(c, 'fire') < 18, 0, FOREVER, 'Fire down and on his way home');
+  yield* outOfLoft(c);
+  yield* go(c, 2);
+  yield* until(c, () => false, 0, FOREVER, 'the others');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+function* earth(c) {
+  yield* press(c, 'earth', 29, 1);
+  yield* until(c, () => on(c, 'ge'), 0, 120, 'the east mouth');
+  yield* go(c, 23.6, { noHop: true });
+  yield* until(c, () => c.has('air:up1'), 0, FOREVER, 'both of them up in the loft');
+  yield* go(c, 9, { noHop: true });
+  yield* go(c, 8);
+  yield* jump(c, 0); // my gem
+  yield* go(c, 5);
+  c.flag('earth:west');
+  // Round 2: Earth presses the far west button and follows Water east.
+  yield* until(c, () => c.has('water:lever'), 0, FOREVER, 'Water at the lever');
+  yield* press(c, 'earth', 5, 2);
+  yield* until(c, () => on(c, 'gw') && tx(c, 'water') > 12, 0, FOREVER, 'Water into the crawl');
+  yield* go(c, 14.4, { noHop: true });
+  yield* until(c, () => c.has('fire:up2'), 0, FOREVER, 'both of them up in the loft');
+  yield* go(c, 37, { noHop: true });
+  yield* until(c, () => false, 0, FOREVER, 'the others');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+function* water(c) {
+  yield* go(c, 31);
+  yield* jump(c, 0); // my gem
+  yield* press(c, 'water', 34, 1);
+  yield* until(c, () => on(c, 'ge') && tx(c, 'earth') < 27, 0, FOREVER, 'Earth into the crawl');
+  yield* go(c, 24.6, { noHop: true });
+  yield* until(c, () => c.has('air:up1'), 0, FOREVER, 'both of them up in the loft');
+  yield* go(c, 12, { noHop: true });
+  yield* until(c, () => c.has('earth:west'), 0, FOREVER, 'Earth out of the way');
+  yield* go(c, 7);
+  yield* interact(c); // the lever on this bank opens the east homes
+  c.flag('water:lever');
+  yield* press(c, 'water', 10, 2);
+  yield* until(c, () => on(c, 'gw'), 0, 120, 'the west mouth');
+  yield* go(c, 15.4, { noHop: true });
+  yield* until(c, () => c.has('fire:up2'), 0, FOREVER, 'both of them up in the loft');
+  yield* go(c, 38, { noHop: true });
+  yield* until(c, () => false, 0, FOREVER, 'the others');
+}
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
+      shortcuts: [],
     },
   ],
-  roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
-    },
-  },
 };
