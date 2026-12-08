@@ -350,4 +350,4 @@ export const solutions = {
 };
 
 // shared with recovery.mjs
-export { chimney, FLOOR_Y, G1, G2, G3, G4, X, bottom, clear, past, at, fullyUp, bound, hopRight, hopThrough, dipThrough, turnKeyFor, rideToTurbine, getDown };
+export { chimney, upToHigh, hopHigh, hopLeft, openHigh, closedHigh, atHigh, high, HIGH_FLOOR, FLOOR_Y, G1, G2, G3, G4, X, bottom, clear, past, at, fullyUp, bound, hopRight, hopThrough, dipThrough, turnKeyFor, rideToTurbine, getDown };

@@ -7,11 +7,15 @@
 // 2. A missed sprint: that touch runs down and opens gate 2, but Fire walks the belt instead of
 //    hopping it and gets there after it has shut. Air goes round a third time; the run-down opens
 //    gate 2 for Fire, who is now waiting at it.
-// Then the rest of the level as usual: a fourth touch for gates 3 and 4, and Fire's timed button
-// twice for Air.
+// Then the floor as usual: a fourth touch for gates 3 and 4, and Fire's timed button twice for Air.
+// 3. A fall in the high passage: Fire presses for gate 4's slot, but Air stops over the open slot
+//    instead of going across and drops through the gate into its pocket. Fire presses again; the
+//    run-down lets her out of the pocket into the exit room, she rides the updraft again, and the
+//    high passage is played as usual (press, run-down, press).
 import fs from 'node:fs';
 import { Director, FOREVER, IN_INTERACT, IN_RIGHT, TILE, go, until } from '../../kit.mjs';
-import { FLOOR_Y, G1, G2, G3, X, bottom, clear, past, at, fullyUp, bound, hopRight, hopThrough, dipThrough, turnKeyFor, rideToTurbine, getDown } from './solution.mjs';
+import { FLOOR_Y, G1, G2, G3, G4, X, bottom, clear, past, at, fullyUp, bound, hopRight, hopThrough, dipThrough, turnKeyFor, rideToTurbine, getDown, upToHigh, hopHigh, closedHigh, atHigh } from './solution.mjs';
+import { IN_LEFT } from '../../kit.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
 const fireP = (c) => c.player('fire');
@@ -51,6 +55,17 @@ const fire = function* (c) {
     yield* until(c, () => past(c.player('air'), X[p.through]) || bottom(c, `g${p.through}A`) > FLOOR_Y - 40, 0, FOREVER, `Air through gate ${p.through}`);
     if (!past(c.player('air'), X[p.through])) throw new Error(`air missed gate ${p.through}`);
   }
+  // the high passage: Fire presses whenever Air is waiting where a press helps her: at the high slot of
+  // gate 4 or gate 2 (a press lifts them), or down in gate 4's pocket (its run-down lets her out)
+  const air = () => c.player('air');
+  let highPresses = 0;
+  while (!(air().x < G2 * TILE - 4 && air().y < 8 * TILE)) {
+    const a = air();
+    const wanted = (atHigh(a, G4 + 1) && closedHigh(c, 4) && fullyUp(c, 3)) || (atHigh(a, G2 + 1) && closedHigh(c, 2))
+      || (c.has('air-in-high-pocket') && a.y > 18.5 * TILE && !clear(c, 4));
+    if (c.ent('B').s.on === 0 && wanted) { yield 0; yield IN_INTERACT; yield 0; highPresses++; } else yield 0;
+  }
+  if (highPresses < 3) throw new Error(`fire pressed only ${highPresses} times in the high passage`);
   yield* go(c, 36);
   yield* until(c, () => false, 0, FOREVER, 'home');
 };
@@ -69,14 +84,29 @@ const air = function* (c) {
   yield* hopThrough(c, 2, 'gate 2 to open');
   yield* dipThrough(c, 3, 'gate 3 to open');
   yield* hopThrough(c, 4, 'gate 4 to open');
-  yield* go(c, 35);
+  // mistake 3: up the updraft, then walk into gate 4's open slot instead of hopping it
+  yield* upToHigh(c);
+  yield* until(c, () => c.me.x < (G4 + 1) * TILE + 3, IN_LEFT, 120, "the edge of gate 4's slot");
+  yield* until(c, () => bottom(c, 'g4A') <= 6 * TILE, 0, FOREVER, "gate 4's slot to open");
+  yield* until(c, () => c.cx < (G4 + 0.5) * TILE + 2, IN_LEFT, 60, 'over the slot');
+  yield* until(c, () => c.me.y > 18.5 * TILE && c.me.grounded === 1, 0, 400, 'down the slot into the pocket');
+  c.flag('air-in-high-pocket');
+  // recovery: out of the pocket on the next run-down, into the exit room, up again
+  yield* until(c, () => clear(c, 4), 0, FOREVER, 'gate 4 to open over the pocket');
+  yield* hopRight(c, () => past(c.me, G4) && c.me.grounded === 1 && c.me.y < 18 * TILE, 12, 120, 'out of the pocket');
+  yield* upToHigh(c);
+  yield* hopHigh(c, 4);
+  yield* go(c, G3 + 1.5, { tol: 4 });
+  yield* hopHigh(c, 3);
+  yield* hopHigh(c, 2);
+  yield* until(c, () => c.cx < 17.7 * TILE, IN_LEFT, 120, 'the eyrie exit');
   yield* until(c, () => false, 0, FOREVER, 'home');
 };
 
 const d = new Director(level, ['fire', 'air']);
 try {
   d.run({ fire, air }, { maxTicks: 20000 });
-  console.log(`recovery ok: a missed hop at gate 1 and a missed sprint to gate 2 (won at tick ${d.state.tick})`);
+  console.log(`recovery ok: a missed hop at gate 1, a missed sprint to gate 2 and a fall through gate 4's high slot (won at tick ${d.state.tick})`);
 } catch (e) {
   console.error(`recovery FAILED: ${e.message}`);
   process.exit(1);
