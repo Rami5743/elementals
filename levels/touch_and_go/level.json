@@ -1,0 +1,219 @@
+{
+  "id": "touch_and_go",
+  "name": "Touch and Go",
+  "order": 197,
+  "description": "A raised portcullis lets you through just after its key is pressed; a lowered one, just after it is let go.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Look at the tall portcullises: two hang up when nobody is touching anything, two hang down.",
+    "A gate with its portcullis up lets you through for a moment just after its key is pressed; one with its portcullis down, just after its key is let go. Whoever works a key is too far away to use that moment.",
+    "Fire sits on the lava seat for Air. Air's turbine runs on for a moment after she flies past it: the touch opens Fire's next raised gate, the run-down his next lowered one, so he must hop the belt to get there in time. Then the roles swap: Fire's timed button is Air's clock.",
+    "Air's exit is up the draught in the last room, along a passage over the gates. Up there only the tall portcullis is in the way: a gate whose portcullis hangs down is open up there while the button is on, and one whose portcullis hangs up is open once it has run out. Cross the slot at a walk; stop over it and you drop into the gate below."
+  ],
+  "tiles": [
+    "########################################",
+    "######.###########.##.##########.#######",
+    "######.###########.##.##########.#######",
+    "######.#.........#.##.##########.#######",
+    "######.#.........#.##.##########.#######",
+    "######.#.######.##.##.##########.#######",
+    "######.#.######.#.....................##",
+    "######.#.######.#.....................##",
+    "######.#.######.##.##.##########.###..##",
+    "######.#.######.##.##.##########.###..##",
+    "######.#.######.##.##.##########.###..##",
+    "######.#.######.##.##.##########.###..##",
+    "######.#.######.##.##.##########.###..##",
+    "######.#.######.##.##.##########.###..##",
+    "###....................................#",
+    "###....................................#",
+    "###....................................#",
+    "#......................................#",
+    "#L####.........###.##..........#.#######",
+    "######.###########.##.##########.#######",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      4,
+      17
+    ],
+    "air": [
+      5,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "K",
+      "type": "plate",
+      "x": 1,
+      "y": 17,
+      "targets": [
+        "g1A",
+        "g1B"
+      ]
+    },
+    {
+      "id": "T",
+      "type": "turbine",
+      "x": 15,
+      "y": 10,
+      "w": 1,
+      "duration": 150,
+      "targets": [
+        "g1A",
+        "g1B",
+        "g2A",
+        "g2B",
+        "g3A",
+        "g3B",
+        "g4A",
+        "g4B"
+      ]
+    },
+    {
+      "id": "B",
+      "type": "button",
+      "x": 38,
+      "y": 17,
+      "mode": "timed",
+      "duration": 150,
+      "targets": [
+        "g2A",
+        "g2B",
+        "g3A",
+        "g3B",
+        "g4A",
+        "g4B"
+      ]
+    },
+    {
+      "id": "belt1",
+      "type": "belt",
+      "x": 7,
+      "y": 18,
+      "w": 8,
+      "speed": -2.2
+    },
+    {
+      "id": "belt2",
+      "type": "belt",
+      "x": 22,
+      "y": 18,
+      "w": 9,
+      "speed": -2.2
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 15,
+      "y": 5,
+      "w": 1,
+      "h": 11,
+      "strength": 0.9
+    },
+    {
+      "id": "g1A",
+      "type": "door",
+      "x": 6,
+      "y": 1,
+      "h": 17,
+      "invert": true
+    },
+    {
+      "id": "g1B",
+      "type": "door",
+      "x": 6,
+      "y": 14,
+      "h": 4
+    },
+    {
+      "id": "g2A",
+      "type": "door",
+      "x": 18,
+      "y": 1,
+      "h": 17
+    },
+    {
+      "id": "g2B",
+      "type": "door",
+      "x": 18,
+      "y": 14,
+      "h": 4,
+      "invert": true
+    },
+    {
+      "id": "g3A",
+      "type": "door",
+      "x": 21,
+      "y": 1,
+      "h": 17,
+      "invert": true
+    },
+    {
+      "id": "g3B",
+      "type": "door",
+      "x": 21,
+      "y": 14,
+      "h": 4
+    },
+    {
+      "id": "g4A",
+      "type": "door",
+      "x": 32,
+      "y": 1,
+      "h": 17
+    },
+    {
+      "id": "g4B",
+      "type": "door",
+      "x": 32,
+      "y": 14,
+      "h": 4,
+      "invert": true
+    },
+    {
+      "id": "gemFire",
+      "type": "gem",
+      "element": "fire",
+      "x": 18,
+      "y": 19
+    },
+    {
+      "id": "gemAir",
+      "type": "gem",
+      "element": "air",
+      "x": 21,
+      "y": 19
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 17,
+      "y": 6
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 36,
+      "y": 16
+    },
+    {
+      "id": "updraft",
+      "type": "fan",
+      "x": 36,
+      "y": 8,
+      "w": 2,
+      "h": 8,
+      "strength": 0.9
+    }
+  ]
+}
