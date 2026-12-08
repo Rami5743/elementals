@@ -9,11 +9,12 @@
       "air"
     ]
   ],
-  "parTicks": 3000,
+  "parTicks": 3900,
   "hints": [
     "Look at the tall portcullises: two hang up when nobody is touching anything, two hang down.",
     "A gate with its portcullis up lets you through for a moment just after its key is pressed; one with its portcullis down, just after its key is let go. Whoever works a key is too far away to use that moment.",
-    "Fire sits on the lava seat for Air. Air's turbine runs on for a moment after she flies past it: the touch opens Fire's next raised gate, the run-down his next lowered one, so he must hop the belt to get there in time. At the end the roles swap: Fire's timed button is Air's clock. Its run-down lets her through gate 2; press it again when she is at gate 3 and she has to hop the belt to gate 4."
+    "Fire sits on the lava seat for Air. Air's turbine runs on for a moment after she flies past it: the touch opens Fire's next raised gate, the run-down his next lowered one, so he must hop the belt to get there in time. Then the roles swap: Fire's timed button is Air's clock.",
+    "Air's exit is up the draught in the last room, along a passage over the gates. Up there only the tall portcullis is in the way: a gate whose portcullis hangs down is open up there while the button is on, and one whose portcullis hangs up is open once it has run out. Cross the slot at a walk; stop over it and you drop into the gate below."
   ],
   "tiles": [
     "########################################",

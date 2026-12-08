@@ -11527,18 +11527,19 @@
   "groups": [
    "fire+air"
   ],
-  "parTicks": 3000,
+  "parTicks": 3900,
   "dark": false,
   "challenge": "motor",
   "core": "one-turbine-touch-presses-then-releases-two-gates",
   "ideas": [
    "one-touch-is-a-press-then-a-release",
+   "changeover-gate-read-at-two-heights",
    "slow-door-outlives-its-signal",
    "turbine-self-timer",
    "hop-beats-belt"
   ],
   "order": 197,
-  "line": "one touch as a press *and* a release, used both ways round. Air flies past the turbine (a press) and it runs down two and a half seconds later with nobody there (a release); on a line of changeover gates whose phases alternate, that one touch lets Fire through a raised gate at once and a lowered gate further on when it runs down, and Fire has to hop a westward belt to get there in time. At the end the roles swap: Fire's timed button is Air's clock, and she runs the same race.",
+  "line": "one touch as a press *and* a release, used both ways round. Air flies past the turbine (a press) and it runs down two and a half seconds later with nobody there (a release); on a line of changeover gates whose phases alternate, that one touch lets Fire through a raised gate at once and a lowered gate further on when it runs down, and Fire has to hop a westward belt to get there in time. Then the roles swap: Fire's timed button is Air's clock, and she runs the same race. Last, the same gates are read a second time, from a passage that crosses them high up, where only the tall portcullis is in the way: there a gate is a plain door, and the press and the run-down open them in the opposite order.",
   "tokens": [
    "ent:belt",
    "ent:button",
