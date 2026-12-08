@@ -8,9 +8,9 @@
 // 3. Air steps onto the crate before Fire: crate and Air are 1.5 against Earth's 2 and nothing
 //    moves (checked here); Fire jumps onto Air's head, 2.5 against 2, and the stack rides down with
 //    Air in the middle.
-// 5. At the bottom Air steps left off the stack and then pushes the crate right, toward the wind:
+// 4. At the bottom Air steps left off the stack and then pushes the crate right, toward the wind:
 //    the floor is level, so Fire walks round it and pushes it back to the pool.
-// 4. Fire jumps into the rope's well before Earth is on the far end: Fire alone outweighs the empty
+// 5. Fire jumps into the rope's well before Earth is on the far end: Fire alone outweighs the empty
 //    far end and rides down. He walks right off the rope's foot (away from the pool), flies up again
 //    (Earth and Water are still holding the wind), steps into the far end's well, rides it back
 //    down, and flies up a third time: the rope is back where it started.
@@ -70,7 +70,7 @@ function* fireOntoAir(c) {
   yield* until(c, () => rope(c) >= 6 * TILE - 1, 0, 600, 'the rope down');
 }
 
-// 5: At the bottom Air steps LEFT off the stack onto the dry tile, then walks back right and pushes the
+// 4: At the bottom Air steps LEFT off the stack onto the dry tile, then walks back right and pushes the
 //    crate off the rope's foot toward the wind. The floor there is level, so Fire just walks round it
 //    and pushes it back along the floor, over the rope's foot, into the pool.
 const crateX = (c) => c.ent('crate').s.x / TILE;
@@ -99,7 +99,7 @@ function* fireStepsAside(c) {
   yield* until(c, () => crateX(c) >= 14 && P(c, 'air').grounded === 1 && P(c, 'air').x > 16 * TILE, 0, 600, 'the crate pushed out and Air past it');
 }
 
-// 4: Fire rides the empty rope down; Earth, Water and Air wait for the rope to be put back.
+// 5: Fire rides the empty rope down; Earth, Water and Air wait for the rope to be put back.
 let restored = false;
 function* fireStepsInEarly(c) {
   yield* until(c, () => upstairs(c, 'air'), 0, 1200, 'Air up');

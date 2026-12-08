@@ -2,7 +2,7 @@
 // both held, and Earth goes up only on the rope, against more than his own weight. The crate and Fire
 // weigh what Earth weighs; Air's half decides. The crate comes down as the ballast and stays down as
 // Water's stand-in; Earth, once up, drops the boulder onto his own plate as his.
-import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, leap, runJump, steerTo, until } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, runJump, steerTo, until } from '../../kit.mjs';
 
 const P = (c, el) => c.player(el);
 const W = { fire: 22, water: 22, earth: 26, air: 20 };
