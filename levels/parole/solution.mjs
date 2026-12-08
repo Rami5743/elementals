@@ -4,26 +4,26 @@
 import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, until, wait } from '../../kit.mjs';
 
 const T = TILE;
-const frozen = (c) => c.ent('lake').s.on === 1;
-const gateOpen = (c) => c.ent('gate').s.open >= 4 * T - 2;
-const yardHeld = (c) => c.ent('yard').s.on === 1;
+export const frozen = (c) => c.ent('lake').s.on === 1;
+export const gateOpen = (c) => c.ent('gate').s.open >= 4 * T - 2;
+export const yardHeld = (c) => c.ent('yard').s.on === 1;
 /** Air standing on the key plate in the middle of the tunnel. */
-const airOnKey = (c) => {
+export const airOnKey = (c) => {
   const a = c.player('air');
   const cx = (a.x + 10) / T;
   return cx > 16.6 && cx < 18.4 && a.grounded === 1 && a.y + 28 <= 12 * T + 1 && a.y + 28 >= 12 * T - 4;
 };
 /** Inside the cell (under the lake, west of its door). */
-const inCell = (p) => (p.x + 11) / T < 24 && (p.x + 11) / T > 11.5 && p.y > 13 * T;
-const waterOnPad = (c) => {
+export const inCell = (p) => (p.x + 11) / T < 24 && (p.x + 11) / T > 11.5 && p.y > 13 * T;
+export const waterOnPad = (c) => {
   const w = c.player('water');
   const cx = (w.x + 11) / T;
   return inCell(w) && cx > 12.6 && cx < 14.4 && w.grounded === 1;
 };
-const outOfCell = (p) => (p.x + 11) / T > 24.9 && p.y > 12 * T;
+export const outOfCell = (p) => (p.x + 11) / T > 24.9 && p.y > 12 * T;
 
 /** Down through the ledge, along the crawl and into the cell, onto the pad. */
-function* intoCell(c) {
+export function* intoCell(c) {
   if (c.me.y < 12 * T) {
     yield* go(c, 8);
     yield* until(c, () => c.me.y > 13 * T, IN_DOWN, 120, 'the drop into the crawl');
@@ -34,7 +34,7 @@ function* intoCell(c) {
 }
 
 /** From the east room's floor up the ledges to the east hall. */
-function* upToHall(c) {
+export function* upToHall(c) {
   if (c.me.y < 12 * T) return;
   yield* go(c, 29.3);
   yield* jump(c, 1, { steerUntil: 30.4 });
@@ -46,7 +46,7 @@ function* upToHall(c) {
 }
 
 /** Wait on the pad until Air stands on the key, then walk out through the cell door. */
-function* releaseMe(c) {
+export function* releaseMe(c) {
   yield* go(c, 13);
   yield* until(c, () => airOnKey(c), 0, FOREVER, 'Air on the key');
   yield* until(c, () => outOfCell(c.me), IN_RIGHT, 600, 'out through the cell door');

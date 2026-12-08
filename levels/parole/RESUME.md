@@ -8,6 +8,8 @@ so Air must stand on the ice while Water steps off the pad. The gate home (west)
 the cell while Air is east: release 1, Air runs EAST before the thaw. Then Air is stranded east;
 Water swims home, crawls back down, freezes again; Air walks onto the key, release 2, runs WEST.
 
-**Passes.** `check` says No problems: 33.3 s, 2/2 gems, both shortcuts fail.
-**Fails.** Nothing yet. `?` note on the cell door still to answer in NOTES.
-**Next.** recovery.mjs, NOTES.md, meta.json + idea key, novelty, audit, par = 2x.
+**Passes.** `check` No problems (33.3 s, par 4200, 2/2 gems, both shortcuts fail); recovery.mjs ok
+(tick 3170); novelty PASS (invented: key-on-the-bridge-starts-the-thaw); audit ok. NOTES written.
+**Fails.** Nothing.
+**Next.** Probe the cell-door hold for real (shortcut script), review checklist pass, then final:
+delete RESUME, build.mjs + catalog.mjs in one commit.
