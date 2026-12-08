@@ -102,6 +102,28 @@ const fire = [
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
   {
+    // Deliberately early, while the stone is still on the belt: the lift goes up empty, and the
+    // canal gate (opened only by the twin lift's box on its plate) shuts until it is back down.
+    say: 'Spinning the turbine too early (the canal gate keeps the stone out)',
+    done: (c) => c.ent('turbine').s.on === 1 || stoneInShaft(c) || stoneUp(c) || launched(c) || caught(c),
+    *run(c) {
+      yield* until(c, () => beltOn(c), 0, FOREVER, 'the belt running');
+      yield* go(c, 5, { tol: 4 });
+    },
+  },
+  {
+    say: 'Waiting for the empty lift to come back down',
+    done: (c) => c.ent('turbine').s.on === 0 && c.ent('lift').s.d === 0,
+    *run(c) {
+      if (c.tx > 4.4) yield* go(c, 2.5, { tol: 4 });
+      for (;;) {
+        if (stoneInShaft(c) && c.ent('lift').s.d > 8) throw new Error('the stone got into the shaft while the lift was away');
+        if (c.ent('turbine').s.on === 0 && c.ent('lift').s.d === 0) return;
+        yield 0;
+      }
+    },
+  },
+  {
     say: 'Spinning the turbine to lift the stone',
     done: (c) => stoneUp(c) || launched(c) || caught(c) || c.ent('turbine').s.on === 1,
     *run(c) {
@@ -185,7 +207,7 @@ const earth = [
       yield* until(c, () => c.ent('pool').s.on === 1 && c.player('fire').x > 15.8 * T, 0, FOREVER, 'the pool frozen, Fire off the belt');
       yield* go(c, 10.4, { tol: 4 }); // over the ice and a step down the slope, to the lever
       if (!beltOn(c) && !stoneInShaft(c)) yield* interact(c);
-      yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, 900, 'the stone to fall into the shaft');
+      yield* until(c, () => stoneInShaft(c) && stone(c).y > 14.5 * T, 0, 1500, 'the stone to fall into the shaft');
       if (beltOn(c)) yield* interact(c);
       yield* go(c, 3.5, { tol: 4 });
     },

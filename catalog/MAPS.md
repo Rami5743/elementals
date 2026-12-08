@@ -16122,17 +16122,17 @@ Halfpipe (halfpipe) for fire+water+earth+air
  7  #...............########################
  8  ##X.X...........########################
  9  #@@@XT..@.......########################
-10  #####p=W#\l.....########################
-11  #####p.###\.....########################
-12  #####p.####S....##p.####################
-13  #####p.#####....#p/#####################
-14  #####p.#####....p/######################
-15  #####p.*......O./#######################
-16  #####p/<<<<<<<<<########################
-17  #####E##################################
-18  ########################################
-19  ########################################
-20  ########################################
+10  #####==W#\l.....########################
+11  #####.####\.....########################
+12  ##.##.#####S....##p.####################
+13  ##.##.######....#p/#####################
+14  ##.##..#####....p/######################
+15  ##.##..*D.....O./#######################
+16  ##.##./<<<<<<<<<########################
+17  ##.##E##################################
+18  ##.#####################################
+19  ##p#####################################
+20  ##E#####################################
 21  ########################################
 
 Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
@@ -16141,26 +16141,22 @@ Entities:
   O  stone        boulder    at (14,15)
   >  belt         belt       at (7,16)  9x1  <- sweep  speed -1
   l  sweep        lever      at (10,10)  -> belt
-  E  lift         elevator   at (5,17)  <- load9, load10, load11, load12, load13, load14, load15, load16, turbine (needs 2)  mode powered  speed 0.7  path (5,17)-(5,10)
-  p  load9        plate      at (5,9)  -> lift
-  p  load10       plate      at (5,10)  -> lift
-  p  load11       plate      at (5,11)  -> lift
-  p  load12       plate      at (5,12)  -> lift
-  p  load13       plate      at (5,13)  -> lift
-  p  load14       plate      at (5,14)  -> lift
-  p  load15       plate      at (5,15)  -> lift
-  p  load16       plate      at (5,16)  -> lift
-  T  turbine      turbine    at (5,9)  -> lift  duration 330
+  E  lift         elevator   at (5,17)  <- turbine  mode powered  speed 0.7  path (5,17)-(5,10)
+  E  twin         elevator   at (2,20)  <- turbine  mode powered  speed 0.7  path (2,20)-(2,13)
+  x  counter      box        at (2,19)
+  p  parked       plate      at (2,19)  -> canalgate
+  D  canalgate    door       at (8,15)  <- parked
+  T  turbine      turbine    at (5,9)  -> lift, twin  duration 330
   W  pool         pool       at (7,10)  <- pad  duration 240
   f  pad          freezepad  at (1,9)  -> pool
   p  p1           plate      at (16,14)  -> bridge  weight heavy
   p  p2           plate      at (17,13)  -> bridge  weight heavy
   p  p3           plate      at (18,12)  -> bridge  weight heavy
   D  bridge       door       at (9,6)  12x1  <- p1, p2, p3  invert
-  X  exit_19      exit       at (4,8)  fire
-  X  exit_20      exit       at (2,8)  air
-  X  exit_21      exit       at (33,4)  earth
-  X  exit_22      exit       at (36,4)  water
+  X  exit_15      exit       at (4,8)  fire
+  X  exit_16      exit       at (2,8)  air
+  X  exit_17      exit       at (33,4)  earth
+  X  exit_18      exit       at (36,4)  water
   *  gemFire      gem        at (7,15)  fire
   *  gemWater     gem        at (24,3)  water
   *  gemEarth     gem        at (37,5)  earth

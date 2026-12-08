@@ -1423,7 +1423,7 @@ Totals: 79 campaign levels, 284 in this repo, of which 11 now ship in the campai
 - **Halfpipe** `halfpipe` (4p: fire+water+earth+air) core=`catch-the-stone-on-its-way-back` challenge=motor par=4500
   - idea: a rolling stone in a valley comes back. Sent down into the halfpipe it crosses the bottom, climbs about a tile up the far slope and rolls back down, so it stays on the far side only against somebody who followed it in and is *below* it when it turns (`halfpipe-catch-from-behind`).
   - ideas: halfpipe-catch-from-behind, belt-cargo, twist-stranding
-  - features: ent:belt ent:boulder ent:door ent:elevator ent:freezepad ent:lever ent:plate ent:pool ent:turbine opt:belt:walkable opt:elevator:powered opt:heavy-plate opt:invert:door opt:pool-timed opt:required:2 opt:rolling-boulder opt:turbine-timed opt:wide-door tile:one-way tile:slope tile:sludge tile:water
+  - features: ent:belt ent:boulder ent:box ent:door ent:elevator ent:freezepad ent:lever ent:plate ent:pool ent:turbine opt:belt:walkable opt:elevator:powered opt:heavy-plate opt:invert:door opt:pool-timed opt:rolling-boulder opt:turbine-timed opt:wide-door tile:one-way tile:slope tile:sludge tile:water
 
 ## 4 players — campaign (23)
 
