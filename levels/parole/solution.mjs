@@ -197,6 +197,52 @@ const airRacesTheThaw = function* (c) {
   yield* go(c, 1); // west through the tunnel at a run, as fast as Air goes
 };
 
+/**
+ * Phase two without the long way round: Water swims onto the key in the thawed tunnel (her own
+ * water presses it too), Air stands in the cell doorway from the yard, and when Water lets go the
+ * door comes down on Air's head. Water then comes round into the yard and tries to walk into the
+ * cell under it, onto the pad, without swimming home and going down the crawl.
+ */
+const waterPropped = function* (c) {
+  yield* intoCell(c);
+  yield* releaseMe(c);
+  yield* go(c, 27);
+  yield* until(c, () => gateOpen(c), 0, FOREVER, 'the gate');
+  yield* upToHall(c);
+  yield* go(c, 17.5);
+  yield* until(c, () => c.has('air-in-doorway'), 0, 900, 'Air in the cell doorway');
+  yield* go(c, 30);
+  yield* go(c, 34.5);
+  yield* until(c, () => c.me.y > 13 * T, IN_DOWN, 60, 'down the stair');
+  yield* until(c, () => c.me.grounded === 1 && c.me.y > 16 * T, IN_LEFT, 300, 'the yard floor');
+  yield* until(c, () => inCell(c.me), IN_LEFT, 600, 'into the cell under the propped door');
+  yield* go(c, 13);
+  yield* wait(c, 3000);
+};
+const airProps = function* (c) {
+  yield* until(c, () => frozen(c), 0, FOREVER, 'the ice');
+  yield* go(c, 17.5);
+  yield* until(c, () => outOfCell(c.player('water')), 0, FOREVER, 'Water out');
+  yield* go(c, 38, { tol: 6 });
+  yield* until(c, () => yardHeld(c), 0, FOREVER, 'the plate');
+  yield* jump(c, 0);
+  yield* until(c, () => gateOpen(c), 0, 120, 'the gate');
+  yield* until(c, () => c.player('water').x < 25 * T && c.player('water').y < 12 * T, 0, 900, 'Water into the tunnel');
+  yield* go(c, 34.5);
+  yield* until(c, () => c.me.y > 13 * T, IN_DOWN, 60, 'down the stair');
+  yield* until(c, () => c.me.grounded === 1 && c.me.y > 16 * T, IN_LEFT, 300, 'the yard floor');
+  yield* go(c, 25.5);
+  yield* until(c, () => c.ent('cell').s.open >= 5 * T - 2, 0, 1500, 'the cell door to open');
+  yield* go(c, 24.5, { tol: 3 });
+  c.flag('air-in-doorway');
+  yield* until(c, () => frozen(c), 0, 3000, 'the ice');
+  yield* until(c, () => c.me.x > 30 * T, IN_RIGHT, 300, 'out of the doorway');
+  yield* upToHall(c);
+  yield* go(c, 17.5);
+  yield* until(c, () => outOfCell(c.player('water')), 0, 600, 'Water out');
+  yield* go(c, 1);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -206,6 +252,7 @@ export const solutions = {
       shortcuts: [
         { name: 'Water swims east first and holds the plate by the cell', scripts: { water: waterSwimsEastFirst, air: airWaitsForIce } },
         { name: 'Air races home on the ice left over from the first release', scripts: { water: waterOnce, air: airRacesTheThaw } },
+        { name: 'Air props the cell door so Water can walk back in from the yard', scripts: { water: waterPropped, air: airProps } },
       ],
     },
   ],

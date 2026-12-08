@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 289 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 290 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (98)
+## 2 players — this repo (99)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -419,6 +419,10 @@ Totals: 79 campaign levels, 289 in this repo, of which 11 now ship in the campai
   - idea: one touch as a press *and* a release, used both ways round. Air flies past the turbine (a press) and it runs down two and a half seconds later with nobody there (a release); on a line of changeover gates whose phases alternate, that one touch lets Fire through a raised gate at once and a lowered gate further on when it runs down, and Fire has to hop a westward belt to get there in time. Then the roles swap: Fire's timed button is Air's clock, and she runs the same race. Last, the same gates are read a second time, from a passage that crosses them high up, where only the tall portcullis is in the way: there a gate is a plain door, and the press and the run-down open them in the opposite order.
   - ideas: one-touch-is-a-press-then-a-release, changeover-gate-read-at-two-heights, slow-door-outlives-its-signal, turbine-self-timer, hop-beats-belt
   - features: ent:belt ent:button ent:door ent:fan ent:plate ent:turbine opt:belt:walkable opt:button-timed opt:button:timed opt:fan:lifts-air opt:invert:door opt:turbine-timed tile:lava
+- **Parole** `parole` (2p: water+air) core=`the-cell-key-is-on-the-ice-its-prisoner-makes` challenge=mind par=4200
+  - idea: the key to the bridge-maker's cell lies on her bridge, so every release starts the thaw under the one who turns it, and which bank they run for decides who is stranded next.
+  - ideas: key-on-the-bridge-starts-the-thaw, bridge-maker-stranded-below, twist-stranding
+  - features: ent:door ent:freezepad ent:plate ent:pool ent:turbine opt:latch opt:pool-timed opt:required:2 tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

@@ -8381,6 +8381,40 @@
   ]
  },
  {
+  "id": "parole",
+  "name": "Parole",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-cell-key-is-on-the-ice-its-prisoner-makes",
+  "ideas": [
+   "key-on-the-bridge-starts-the-thaw",
+   "bridge-maker-stranded-below",
+   "twist-stranding"
+  ],
+  "order": 198,
+  "line": "the key to the bridge-maker's cell lies on her bridge, so every release starts the thaw under the one who turns it, and which bank they run for decides who is stranded next.",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:latch",
+   "opt:pool-timed",
+   "opt:required:2",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "pass_the_torch",
   "name": "Pass the Torch",
   "source": "mine",
