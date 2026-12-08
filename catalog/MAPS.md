@@ -5215,6 +5215,53 @@ Entities:
   "  sign_12      sign       at (27,6)  "Home opens to the turbine and the yard plate at once."
 ```
 
+## Hatted Scale (`hatted_scale`) — 2p, core `the-stone-takes-the-riders-seat-on-the-scale`
+
+```
+Hatted Scale (hatted_scale) for water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  #D...########............D.........D...#
+12  #D...########............D.........D...#
+13  #D....O...........*......D.........DX..#
+14  #D..##########.........*.D.........DX..#
+15  #X.................pp....D.......#####.#
+16  #X...@.@..........pppp...D......p......#
+17  ##############...#DDDD=#################
+18  ##############===#.....#################
+19  ##############...#....##################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (7,16)  earth (5,16)
+Entities:
+  D  trapdoor     door       at (18,17)  4x1  <- trap_plate
+  p  trap_plate   plate      at (18,16)  4x1  -> trapdoor  weight heavy
+  p  scale        plate      at (19,15)  2x1  -> gate  weight heavy
+  O  stone        boulder    at (6,13)
+  D  gate         door       at (25,11)  1x6  <- scale, post
+  p  post         plate      at (32,16)  -> gate, earth_door, water_door  weight heavy
+  D  water_door   door       at (1,11)  1x6  <- post
+  D  earth_door   door       at (35,11)  1x4  <- post
+  X  exit_8       exit       at (36,13)  earth
+  X  exit_9       exit       at (1,15)  water
+  *  gem_water    gem        at (18,13)  water
+  *  gem_earth    gem        at (23,14)  earth
+  "  sign_12      sign       at (15,11)  "The trapdoor drops anything heavy."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

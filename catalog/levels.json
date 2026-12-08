@@ -6591,6 +6591,37 @@
   ]
  },
  {
+  "id": "hatted_scale",
+  "name": "Hatted Scale",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+earth"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-stone-takes-the-riders-seat-on-the-scale",
+  "ideas": [
+   "stone-hat-relieves-the-rider",
+   "weighbridge-weighs-only-the-feet",
+   "head-stack",
+   "twist-sacrifice"
+  ],
+  "order": 199,
+  "line": "the stone takes the rider's seat. A heavy plate hangs one body above a trapdoor that drops anything heavy on its feet, so only a heavy rider on Water's head can weigh it. Earth on her head is the obvious rider, and it opens the gate with nobody free to use it; the stone, worn as a hat, is the rider that lets Earth walk.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "headlong",
   "name": "Headlong",
   "source": "mine",
