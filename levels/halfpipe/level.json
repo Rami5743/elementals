@@ -1,0 +1,225 @@
+{
+  "id": "halfpipe",
+  "name": "Halfpipe",
+  "order": 389,
+  "description": "Send the stone into the halfpipe. It comes back, unless somebody is behind it.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4500,
+  "hints": [
+    "Watch what the stone does on the far slope when nobody is in the halfpipe: it climbs, stops, and rolls back.",
+    "A stone stops against whoever is in its way. Standing in front of it on the far slope only turns it round; you have to be below it when it turns.",
+    "Whoever stays behind stands just out of the canal, under the lip: the stone lands on their head. Walk it into the far tunnel; the tunnel scrapes it off onto the plate and it rolls back against you. Only Fire can stay behind: Air has to lift him out."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "#........############..................#",
+    "#........############..................#",
+    "#......................................#",
+    "#..######............###################",
+    "#...............########################",
+    "##..............########################",
+    "#...............########################",
+    "#####==W#\\......########################",
+    "#####.####\\.....########################",
+    "#####.#####S....##..####################",
+    "#####.######....#./#####################",
+    "#####..#####...../######################",
+    "#####.........../#######################",
+    "#####./.........########################",
+    "#####=##################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      1,
+      9
+    ],
+    "air": [
+      2,
+      9
+    ],
+    "earth": [
+      3,
+      9
+    ],
+    "fire": [
+      8,
+      9
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 14,
+      "y": 15,
+      "rolls": true
+    },
+    {
+      "id": "belt",
+      "type": "belt",
+      "x": 7,
+      "y": 16,
+      "w": 9,
+      "speed": -1
+    },
+    {
+      "id": "sweep",
+      "type": "lever",
+      "x": 10,
+      "y": 10,
+      "targets": [
+        "belt"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 5,
+      "y": 17,
+      "w": 1,
+      "path": [
+        [
+          5,
+          17
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "mode": "powered",
+      "speed": 0.7
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 5,
+      "y": 9,
+      "duration": 330,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 7,
+      "y": 10,
+      "w": 1,
+      "duration": 240
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 1,
+      "y": 9,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "p1",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 16,
+      "y": 14,
+      "targets": [
+        "bridge"
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 17,
+      "y": 13,
+      "targets": [
+        "bridge"
+      ]
+    },
+    {
+      "id": "p3",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 18,
+      "y": 12,
+      "targets": [
+        "bridge"
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "door",
+      "x": 9,
+      "y": 6,
+      "w": 12,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 2,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 33,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 36,
+      "y": 4
+    },
+    {
+      "id": "gemFire",
+      "type": "gem",
+      "element": "fire",
+      "x": 7,
+      "y": 15
+    },
+    {
+      "id": "gemWater",
+      "type": "gem",
+      "element": "water",
+      "x": 24,
+      "y": 3
+    },
+    {
+      "id": "gemEarth",
+      "type": "gem",
+      "element": "earth",
+      "x": 37,
+      "y": 5
+    },
+    {
+      "id": "gemAir",
+      "type": "gem",
+      "element": "air",
+      "x": 7,
+      "y": 3
+    }
+  ]
+}

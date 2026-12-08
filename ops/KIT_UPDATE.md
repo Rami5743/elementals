@@ -24,7 +24,13 @@ node tools/kit-update.mjs
 `tools/kit-update.mjs` downloads the game page, its bundle and the kit's zip with curl, unpacks the
 zip into a fresh temporary folder, and compares the kit's own files (`kit.mjs`, `kit.d.mts`,
 `AGENTS.md`, `GEMINI.md`, `README.txt`, `docs/`, `examples/`, `types/`) byte for byte. It never runs
-what it downloaded, and it never touches `CLAUDE.md` or `kit.config.json`, which are this repo's.
+what it downloaded, and it never touches `kit.config.json`, which is this repo's.
+
+Since the kit build of 2026-12-08, `kit.mjs` carries its own files and rewrites any that differ
+before every command — including the root `CLAUDE.md` (to `@AGENTS.md`) and
+`.claude/skills/elementals-level/`. So this repo's own instructions live in `.claude/CLAUDE.md`,
+which the kit does not touch: edit them there, never in the root `CLAUDE.md`. Never run
+`kit.mjs update` or `kit.mjs init`; this check is the only way a kit comes in.
 
 ## Taking a new kit
 

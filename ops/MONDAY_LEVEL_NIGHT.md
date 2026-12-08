@@ -478,3 +478,9 @@ basis for changing the width of the run. Until then, do not change it on a hunch
 - A level that does not pass `kit.mjs check` cleanly is not merged, however late it is.
 - Quantity never buys quality: the bar is the one in the `new-level` skill, and a night with
   four good levels beats a night with nine thin ones.
+- **A level held back is marked on its branch.** When the lead sends a finished level back (a
+  restart trap, a shortcut, too short), it commits `levels/<id>/HOLD.md` on the level's branch
+  saying why, and pushes, before doing anything else. A watchdog that finds a night stopped early
+  merges a branch's level only if it passes `check` and its folder has neither `HOLD.md` nor
+  `RESUME.md`; the 2026-12-07 watchdog merged halfpipe while the lead was holding it for a restart
+  trap, because nothing on the branch said so. The fix that clears a hold deletes `HOLD.md`.

@@ -6428,6 +6428,51 @@
   ]
  },
  {
+  "id": "halfpipe",
+  "name": "Halfpipe",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "motor",
+  "core": "catch-the-stone-on-its-way-back",
+  "ideas": [
+   "halfpipe-catch-from-behind",
+   "belt-cargo",
+   "twist-stranding"
+  ],
+  "order": 389,
+  "line": "a rolling stone in a valley comes back. Sent down into the halfpipe it crosses the bottom, climbs about a tile up the far slope and rolls back down, so it stays on the far side only against somebody who followed it in and is *below* it when it turns (`halfpipe-catch-from-behind`).",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:rolling-boulder",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:one-way",
+   "tile:slope",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "handbrake",
   "name": "Handbrake",
   "source": "mine",
@@ -9681,6 +9726,41 @@
    "ent:plate",
    "opt:elevator:powered",
    "opt:fan:lifts-fire-water",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "sentry_box",
+  "name": "Sentry Box",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-sends-himself-up-by-pushing-the-stone-out-of-his-own-cage",
+  "ideas": [
+   "push-your-counterweight-off-your-own-cage",
+   "old-ballast-hangs-the-cage-out-of-reach"
+  ],
+  "order": 294,
+  "line": "a counterweight you push out of your own cage. The rope's cage and its pan hang side by side, flush with one floor, so the heavy player can stand in the cage and push the stone across onto the pan beside it: the moment it leaves his cage, the rope carries him up. Nobody else can ever send Earth up, so he sends himself, last.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:seesaw-range",
    "tile:lava",
    "tile:one-way",
    "tile:water"
