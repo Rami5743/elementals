@@ -10348,6 +10348,45 @@
   ]
  },
  {
+  "id": "sky_key",
+  "name": "Sky Key",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 5100,
+  "dark": false,
+  "challenge": "motor",
+  "core": "earth-is-the-key-flown-into-the-lock-while-the-wind-starter-runs-the-gate",
+  "ideas": [
+   "key-flown-into-the-lock",
+   "switch-picks-the-runner",
+   "fan-passenger",
+   "timed-window"
+  ],
+  "order": 296,
+  "line": "a heavy plate hung at the top of an updraft is a lock only Earth fits, and Earth only gets there standing on a flier's head; while the key hangs in the lock a gate far down the hall is open, and the one who started the wind has to run it.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:button:toggle",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:turbine-timed",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "slipway",
   "name": "Slipway",
   "source": "mine",

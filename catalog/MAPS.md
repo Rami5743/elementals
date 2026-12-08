@@ -10645,6 +10645,56 @@ Entities:
   X  exit_15      exit       at (38,9)  fire
 ```
 
+## Sky Key (`sky_key`) — 3p, core `earth-is-the-key-flown-into-the-lock-while-the-wind-starter-runs-the-gate`
+
+```
+Sky Key (sky_key) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ############################p###########
+ 2  ############################^###########
+ 3  ##p#########################^###########
+ 4  ##^#########################^###########
+ 5  ##^#########################^###########
+ 6  ##^#########################^###########
+ 7  ##^#########################^###########
+ 8  ##^#########################^###########
+ 9  ##^#########################^###########
+10  ##^##.....D.................^.........*#
+11  ##^##.XXX.D.................^..........#
+12  ##^##bXXX.D.T...............^..........#
+13  ##^#######S#################^####======#
+14  ##^#########################^####......#
+15  ##^##############################======#
+16  ##^.........*..........*......D........#
+17  ##^...........................D..======#
+18  ##@..@...@.........b..........D....b...#
+19  ##############################S#########
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (2,18)  earth (5,18)  fire (9,18)
+Entities:
+  ^  wind1        fan        at (2,3)  1x16  <- start1  strength 1.54
+  p  lock1        plate      at (2,3)  -> gate1  weight heavy
+  b  start1       button     at (19,18)  -> wind1  mode timed  duration 270
+  D  gate1        door       at (30,16)  1x3  <- lock1, open1
+  b  open1        button     at (35,18)  -> gate1  mode toggle
+  ^  wind2        fan        at (28,1)  1x14  <- start2  strength 2.7
+  p  lock2        plate      at (28,1)  -> gate2  weight heavy
+  T  start2       turbine    at (12,12)  -> wind2  duration 130
+  D  gate2        door       at (10,10)  1x3  <- lock2, open2
+  b  open2        button     at (5,12)  -> gate2  mode toggle
+  X  exit_10      exit       at (6,11)  air
+  X  exit_11      exit       at (7,11)  earth
+  X  exit_12      exit       at (8,11)  fire
+  *  gem_fire     gem        at (23,16)  fire
+  *  gem_earth    gem        at (12,16)  earth
+  *  gem_air      gem        at (38,10)  air
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

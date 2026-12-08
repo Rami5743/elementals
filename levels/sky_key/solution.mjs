@@ -1,6 +1,6 @@
 // Sky Key: Earth is the key, and both locks hang at the top of an updraft. Each round one player
 // carries Earth up into the lock while the third starts the wind and runs the gate it holds open.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, goHome, holdAt, interact, jump, runJump, until } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, goHome, gone, holdAt, interact, jump, runJump, until } from '../../kit.mjs';
 
 const on = (c, id) => c.ent(id).s.on === 1;
 const open = (c, id) => c.ent(id).s.open >= 90;
@@ -9,6 +9,10 @@ const tileX = (c, el) => (P(c, el).x + 12) / TILE;
 const upstairs = (c, el) => P(c, el).y < 13 * TILE && P(c, el).x > 4 * TILE; // upper hall (not shaft 1)
 const pastGate1 = (c, el) => tileX(c, el) > 31 || upstairs(c, el);
 const pastGate2 = (c, el) => upstairs(c, el) && tileX(c, el) < 10;
+const firePit = (c) => {
+  const f = P(c, 'fire');
+  return tileX(c, 'fire') > 27.9 && tileX(c, 'fire') < 29.1 && f.y > 13 * TILE && f.y < 15 * TILE && f.grounded === 1;
+};
 const earthOn = (c, carrier) => {
   const e = P(c, 'earth'), k = P(c, carrier);
   return Math.abs(e.y + 30 - k.y) < 3 && Math.abs(e.x - k.x) < 20;
@@ -51,6 +55,15 @@ const air = [
       yield* until(c, () => !on(c, 'wind1') && c.me.grounded === 1 && !earthOn(c, 'air'), 0, FOREVER, 'the wind to stop and Earth to get off');
       yield* until(c, () => open(c, 'gate1'), 0, FOREVER, 'gate 1 to be opened');
       yield* overGate1(c);
+    },
+  },
+  {
+    say: 'Taking my gem at the top of the stairwell',
+    done: (c) => gone(c, 'gem_air') || (upstairs(c, 'air') && tileX(c, 'air') < 29),
+    *run(c) {
+      if (c.bottom > 13 * TILE) yield* climbRoom(c, 36);
+      yield* go(c, 38);
+      yield* jump(c, 0);
     },
   },
   {
@@ -112,7 +125,10 @@ const earth = [
     done: (c) => pastGate1(c, 'earth'),
     *run(c) {
       yield* until(c, () => !on(c, 'wind1') && c.me.grounded === 1 && P(c, 'air').grounded === 1, 0, FOREVER, 'landing');
-      yield* go(c, 8);
+      if (!gone(c, 'gem_earth')) {
+        yield* go(c, 12);
+        yield* jump(c, 0); // my gem, a hop up over the hall floor
+      }
       yield* until(c, () => open(c, 'gate1') && pastGate1(c, 'air'), 0, FOREVER, 'gate 1 open and Air through');
       yield* overGate1(c);
     },
@@ -121,9 +137,8 @@ const earth = [
     say: 'Going up to the gale shaft',
     done: (c) => earthOn(c, 'fire') || pastGate2(c, 'air'),
     *run(c) {
-      yield* until(c, () => upstairs(c, 'air'), 0, FOREVER, 'Air upstairs');
+      yield* until(c, () => firePit(c), 0, FOREVER, 'Fire in the gale pit');
       yield* climbRoom(c, 35);
-      yield* until(c, () => tileX(c, 'fire') < 28.6 && P(c, 'fire').grounded === 1, 0, FOREVER, 'Fire in the gale shaft');
       yield* go(c, 29);
       yield* until(c, () => earthOn(c, 'fire'), IN_LEFT, 120, 'dropping onto Fire in the pit');
     },
@@ -149,6 +164,14 @@ const earth = [
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
   {
+    say: 'Taking my gem in the hall',
+    done: (c) => gone(c, 'gem_fire') || on(c, 'start1') || pastGate1(c, 'fire'),
+    *run(c) {
+      yield* go(c, 23);
+      yield* jump(c, 0);
+    },
+  },
+  {
     say: 'Starting the wind, then running for gate 1',
     done: (c) => pastGate1(c, 'fire'),
     *run(c) {
@@ -172,8 +195,8 @@ const fire = [
     say: 'Going up and into the gale shaft',
     done: (c) => earthOn(c, 'fire') || pastGate2(c, 'air'),
     *run(c) {
-      yield* climbRoom(c, 37);
       yield* until(c, () => upstairs(c, 'air') && tileX(c, 'air') < 17, 0, FOREVER, 'Air to go by');
+      yield* climbRoom(c, 37);
       yield* go(c, 28);
       yield* until(c, () => earthOn(c, 'fire'), 0, FOREVER, 'Earth on my head');
     },
@@ -247,6 +270,7 @@ const s2walk = (el) => function* (c) {
 };
 const s2fire2 = function* (c) {
   yield* fire[0].run(c);
+  yield* fire[1].run(c);
   // turn round and stand at the gate's far edge, over the sludge, until it comes down on me
   yield* go(c, 30.75, { tol: 1 });
   yield* until(c, () => false, 0, FOREVER, 'holding gate 1 on my head');
@@ -259,7 +283,7 @@ const toRound2 = (steps, n) => function* (c) {
   while (true) { const s = steps.slice(0, n).find((st) => !st.done(c)); if (!s) break; yield* s.run(c); yield 0; }
 };
 const s3airFull = function* (c) {
-  yield* toRound2(air, 4)(c);                 // through round one and up to the turbine
+  yield* toRound2(air, 5)(c);                 // through round one and up to the turbine
   yield* until(c, () => tileX(c, 'earth') > 28.9 && upstairs(c, 'earth') && P(c, 'earth').grounded === 1, 0, FOREVER, 'Earth waiting by the shaft');
   yield* go(c, 12);                            // start the gale
   yield* go(c, 27.5);                          // back to the shaft, left of it
@@ -280,7 +304,7 @@ const s3earth = function* (c) {
   yield* until(c, () => false, 0, FOREVER, 'riding');
 };
 const s3fire = function* (c) {
-  yield* toRound2(fire, 2)(c);
+  yield* toRound2(fire, 3)(c);
   yield* climbRoom(c, 37);
   yield* until(c, () => upstairs(c, 'air') && tileX(c, 'air') < 17 && upstairs(c, 'earth'), 0, FOREVER, 'the others upstairs');
   yield* runJump(c, 31, 29.6, 26);

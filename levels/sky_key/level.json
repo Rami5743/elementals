@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 4200,
+  "parTicks": 5100,
   "tiles": [
     "########################################",
     "############################.###########",
@@ -160,6 +160,33 @@
       "element": "fire",
       "x": 8,
       "y": 11
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 23,
+      "y": 16
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 12,
+      "y": 16
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 38,
+      "y": 10
     }
+  ],
+  "hints": [
+    "Look at the top of each shaft: those plates are heavy, so only Earth can press them, and no wind lifts Earth.",
+    "Earth rides up standing on someone's head. The weak wind lifts only Air with a rider; the gale lifts Fire with one too.",
+    "Whoever starts the wind has to run through the gate while Earth is up there, then press the button behind it for the other two.",
+    "Upstairs only Air can turn the turbine, so this time Air runs and Fire carries Earth. Stand in the pit first, Earth on top, and only then start the gale."
   ]
 }
