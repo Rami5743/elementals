@@ -9,7 +9,7 @@ stone in, Earth steps up on the shelf, the shelf scrapes the stone onto the post
 open.
 
 ## Passes
-check No problems (solve 14.9 s, 2 gems); novelty PASS (invented); recovery.mjs 3/3 pass.
+check No problems (solve 21.5 s, par 45 s, 2 gems); novelty PASS (invented); recovery 3/3. Water now returns home over the shelf through Earth's door.
 
 ## Fails
 solve far below 30 s.

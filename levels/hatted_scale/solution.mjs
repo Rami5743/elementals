@@ -8,7 +8,7 @@ const T = TILE;
 const stone = (c) => c.ent('stone').s;
 const gateOpen = (c) => c.ent('gate').s.open;
 /** The stone still lies in the attic, where it starts. */
-export const onGallery = (c) => stone(c).y < 13.5 * T && stone(c).x > 2.5 * T && stone(c).x < 14 * T - 2;
+export const onGallery = (c) => stone(c).y < 13.5 * T && stone(c).x > 3.5 * T && stone(c).x < 14 * T - 2;
 /** This player is in the cellar under the well's grating. */
 export const inCellar = (c) => c.bottom > 19.5 * T && c.tx > 13.8 && c.tx < 17;
 /** This player is in the pit under the trapdoor. */
@@ -22,7 +22,7 @@ export const hatted = (c) => {
 /** The stone has been scraped off onto the post inside. */
 export const onPost = (c) => stone(c).x > 31.5 * T && stone(c).x < 33 * T && stone(c).y > 15.5 * T;
 /** Water stands on the floor under the attic's ledge, as a ladder. */
-export const waterAtLadder = (c) => { const w = c.player('water'); return w.grounded === 1 && w.x > 1.8 * T && w.x < 2.4 * T; };
+export const waterAtLadder = (c) => { const w = c.player('water'); return w.grounded === 1 && w.x > 2.7 * T && w.x < 3.4 * T; };
 export const earthIn = (c) => c.player('earth').x > 26.5 * T;
 export const waterIn = (c) => c.player('water').x > 27 * T;
 
@@ -122,10 +122,10 @@ const earth = [
     done: (c) => c.bottom <= 14 * T + 2 || !onGallery(c),
     *run(c) {
       yield* outOfTheWellLeft(c);
-      if (c.tx > 1.6) yield* go(c, 0.8, { tol: 4 });
+      if (c.tx > 2.6) yield* go(c, 1.8, { tol: 4 });
       yield* until(c, () => waterAtLadder(c), 0, FOREVER, 'Water under the attic\'s ledge');
-      if (c.bottom > 16.5 * T) yield* climbUp(c, 2.5, 16); // onto Water's head
-      yield* climbUp(c, 3.6, 14); // onto the ledge
+      if (c.bottom > 16.5 * T) yield* climbUp(c, 3.45, 16); // onto Water's head
+      yield* climbUp(c, 4.6, 14); // onto the ledge
     },
   },
   {
@@ -175,6 +175,13 @@ const earth = [
       yield* until(c, () => onPost(c), 0, FOREVER, 'the stone to land on the post');
     },
   },
+  {
+    say: 'Letting Water out through my door before going in',
+    done: (c) => c.player('water').x < 33 * T,
+    *run(c) {
+      yield* until(c, () => c.player('water').x < 33 * T, 0, FOREVER, 'Water to come back over the shelf');
+    },
+  },
   goHome(36),
 ];
 
@@ -185,8 +192,8 @@ const water = [
     done: (c) => c.player('earth').y < 13.5 * T || !onGallery(c),
     *run(c) {
       yield* outOfTheWellLeft(c);
-      yield* until(c, () => c.player('earth').x < 1.6 * T, 0, FOREVER, 'Earth to get past');
-      yield* go(c, 1.6, { tol: 3 });
+      yield* until(c, () => c.player('earth').x < 2.6 * T, 0, FOREVER, 'Earth to get past');
+      yield* go(c, 2.6, { tol: 3 });
       yield* until(c, () => c.player('earth').y < 13.5 * T, 0, FOREVER, 'Earth to climb into the attic');
     },
   },
@@ -227,7 +234,37 @@ const water = [
       yield* until(c, () => c.player('earth').y < 14.5 * T, 0, FOREVER, 'Earth on the shelf');
     },
   },
-  goHome(38),
+  {
+    say: 'Walking under the shelf, which scrapes the stone off onto the post',
+    done: (c) => onPost(c),
+    *run(c) {
+      yield* go(c, 37.95, { tol: 2 });
+    },
+  },
+  {
+    say: 'Back over the shelf and out through Earth\'s door, which the stone holds open',
+    done: (c) => c.tx < 31.5,
+    *run(c) {
+      if (c.tx > 32.5 && c.bottom > 16 * T) {
+        // the stone now blocks the way back under the shelf: on to its far end and up onto it
+        yield* go(c, 37.95, { tol: 2 }); // clear of the shelf's end, against the wall
+        yield* climbUp(c, 37.3, 15);
+      }
+      yield* go(c, 31);
+    },
+  },
+  {
+    say: 'Out of the gate and all the way home',
+    done: (c) => c.me.inDoor === 1,
+    *run(c) {
+      if (c.tx > 17.2) yield* go(c, 16.6);
+      if (c.tx > 13.5 && c.tx < 17.2) {
+        yield* go(c, 15, { tol: 4 }); // down into the well
+        yield* outOfTheWellLeft(c);
+      }
+      yield* go(c, 1);
+    },
+  },
 ];
 
 // ---------- shortcuts that must fail ----------
