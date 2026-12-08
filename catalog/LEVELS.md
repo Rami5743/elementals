@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 287 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (97)
@@ -1069,7 +1069,7 @@ Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (92)
+## 4 players — this repo (93)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1432,6 +1432,10 @@ Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campai
   - idea: a rolling stone in a valley comes back. Sent down into the halfpipe it crosses the bottom, climbs about a tile up the far slope and rolls back down, so it stays on the far side only against somebody who followed it in and is *below* it when it turns (`halfpipe-catch-from-behind`).
   - ideas: halfpipe-catch-from-behind, belt-cargo, twist-stranding
   - features: ent:belt ent:boulder ent:box ent:door ent:elevator ent:freezepad ent:lever ent:plate ent:pool ent:turbine opt:belt:walkable opt:elevator:powered opt:heavy-plate opt:invert:door opt:pool-timed opt:rolling-boulder opt:turbine-timed opt:wide-door tile:one-way tile:slope tile:sludge tile:water
+- **Astride** `astride` (4p: fire+water+earth+air) core=`each-pit-is-two-keys-only-its-owner-can-hold` challenge=mind par=4200
+  - idea: two plates side by side in a pit under a grating, over two tiles of one element's liquid. Only the liquid's owner can go down there (Down through the grating; anyone else would die), and standing on the join between the two plates presses both. Every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.
+  - ideas: pit-pair-is-the-owners-double-key, seam-is-two-keys, machine-strands-operator, twist-order
+  - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:required:4 opt:required:5 tile:lava tile:mist tile:mud tile:one-way tile:sludge tile:water
 
 ## 4 players — campaign (23)
 

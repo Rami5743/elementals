@@ -16259,3 +16259,67 @@ Entities:
   *  gemEarth     gem        at (37,5)  earth
   *  gemAir       gem        at (7,3)  air
 ```
+
+## Astride (`astride`) — 4p, core `each-pit-is-two-keys-only-its-owner-can-hold`
+
+```
+Astride (astride) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ####################*..*.............^^#
+ 4  ####################.................^^#
+ 5  ####################.t...............^^#
+ 6  ###########################==##==##=#^^#
+ 7  ###########################pp##pp##.#^^#
+ 8  ###########################VV##LL##.#^^#
+ 9  ###################################.#^^#
+10  ###################################.#^^#
+11  ###################################.#^^#
+12  ###################################.#^^#
+13  ###################################.#^^#
+14  #*...D..*D###.............D..........^^#
+15  #...XD..XD###X..X.........D..........^^#
+16  #f..XD..XD...@..X@...p@p@.D..........^^#
+17  ##pp##==##WWW#==##==######S#############
+18  ##WW##pp######pp##pp####################
+19  ######MM######MM##WW####################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (13,16)  water (17,16)  air (22,16)  fire (24,16)
+Entities:
+  p  a_m1         plate      at (14,18)  -> gate_a
+  p  a_m2         plate      at (15,18)  -> gate_a
+  p  a_w1         plate      at (18,18)  -> gate_a
+  p  a_w2         plate      at (19,18)  -> gate_a
+  p  a_r          plate      at (21,16)  -> gate_a
+  p  c_w1         plate      at (2,17)  -> gate_a
+  p  c_w2         plate      at (3,17)  -> gate_a
+  p  c_m1         plate      at (6,18)  -> gate_a
+  p  c_m2         plate      at (7,18)  -> gate_a
+  t  torch        torch      at (21,5)  -> gate_a
+  D  gate_a       door       at (26,14)  1x3  <- a_m1, a_m2, a_w1, a_w2, a_r, c_w1, c_w2, c_m1, c_m2, torch (needs 5)
+  p  b_v1         plate      at (27,7)  -> gate_b
+  p  b_v2         plate      at (28,7)  -> gate_b
+  p  b_l1         plate      at (31,7)  -> gate_b
+  p  b_l2         plate      at (32,7)  -> gate_b
+  D  gate_b       door       at (9,14)  1x3  <- b_v1, b_v2, b_l1, b_l2 (needs 4)
+  W  ford         pool       at (10,17)  3x1  <- pad  duration 1200
+  f  pad          freezepad  at (1,16)  -> ford
+  p  h            plate      at (23,16)  -> gate_w  weight heavy
+  D  gate_w       door       at (5,14)  1x3  <- h
+  ^  updraft      fan        at (37,3)  2x14  strength 2
+  *  gem_fire     gem        at (20,3)  fire
+  *  gem_air      gem        at (23,3)  air
+  *  gem_earth    gem        at (8,14)  earth
+  *  gem_water    gem        at (1,14)  water
+  "  sign_25      sign       at (13,14)  "Two plates under one grating: only who can stand below holds both."
+  X  exit_26      exit       at (4,15)  water
+  X  exit_27      exit       at (8,15)  earth
+  X  exit_28      exit       at (13,15)  fire
+  X  exit_29      exit       at (16,15)  air
+```

@@ -2972,6 +2972,48 @@
   ]
  },
  {
+  "id": "astride",
+  "name": "Astride",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-pit-is-two-keys-only-its-owner-can-hold",
+  "ideas": [
+   "pit-pair-is-the-owners-double-key",
+   "seam-is-two-keys",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 390,
+  "line": "two plates side by side in a pit under a grating, over two tiles of one element's liquid. Only the liquid's owner can go down there (Down through the grating; anyone else would die), and standing on the join between the two plates presses both. Every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:required:4",
+   "opt:required:5",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "attendance",
   "name": "Attendance",
   "source": "mine",
