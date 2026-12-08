@@ -12,7 +12,7 @@ const ent = (c, id) => c.ent(id).s;
 export const upstairs = (c, el) => P(c, el).grounded === 1 && P(c, el).y + 30 <= 11 * TILE + 2;
 export const ropeDown = (c) => ent(c, 'rope').d >= 4 * TILE - 1;
 export const crateOnRope = (c) => Math.abs(ent(c, 'crate').x - (12 * TILE + 2)) <= 6 && ent(c, 'crate').y >= 12 * TILE && ent(c, 'crate').y < 14 * TILE;
-export const crateOnFloat = (c) => ent(c, 'crate').y > 17 * TILE && Math.abs(ent(c, 'crate').x - (11 * TILE + 2)) <= 8;
+export const crateOnFloat = (c) => ent(c, 'crate').y > 17 * TILE && Math.abs(ent(c, 'crate').x - (10 * TILE + 2)) <= 8;
 export const stoneDropped = (c) => ent(c, 'stone').y > 12 * TILE;
 export const windOn = (c) => ent(c, 'wind').on === 1;
 export const gotGem = (c, el) => c.state.gems[el] >= 1;
@@ -29,22 +29,32 @@ export const fireOnCrate = (c) => crateOnRope(c) && onTopOf(c, 'fire', ent(c, 'c
 
 /** Ride the wind in the fan column (x7-8) up to the roof, then steer onto the top floor at x. */
 export function* fly(c, x, glide = false) {
-  yield* go(c, 7.6);
+  yield* until(c, () => windOn(c), 0, FOREVER, 'the wind to blow');
+  if (c.tx < 10.8 && c.me.y + 30 > 16 * TILE) yield* leap(c, 11.2); // off the crate in the pool (its top sits a lip below the dry tile)
+  yield* go(c, 15.6);
   yield* until(c, () => c.me.y < 8 * TILE + 8, 0, FOREVER, 'the wind to lift me');
   yield* steerTo(c, x, glide);
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
   yield* go(c, x);
 }
-/** From the bottom of the rope (or anywhere right of the pool) to the foot of the wind. */
-export function* toTheWind(c) {
-  if (c.tx > 11 && crateOnFloat(c)) yield* go(c, 10); // over the crate floating in Water's pool
-  else if (c.tx > 11) { yield* go(c, 12); yield* leap(c, 9.6); } // the pool is still empty: hop it
+/** Water, from the bottom room into her pool at the end of the dead end left of the rope's foot. */
+export function* toPool(c) {
+  if (c.tx > 16.5) { yield* go(c, 15.6); yield* leap(c, 14); } // down into the wind's dip and out of it
+  if (c.tx > 12.5) { yield* go(c, 13.2); yield* leap(c, 11); } // over the rope's foot onto the dry tile
+  yield* go(c, 10);
+}
+/** Water, out of the dead end to wait right of the wind, by the rope's far end. */
+export function* outOfTheDeadEnd(c) {
+  if (c.tx < 10.6) yield* leap(c, 11); // up out of the pool onto the dry tile
+  if (c.tx < 12.6) yield* leap(c, 13.4); // over the rope's foot
+  if (c.tx < 15) { yield* go(c, 15.4); yield* leap(c, 17.4); } // down into the wind's dip and out of it
+  yield* go(c, 17.6);
 }
 /** Along the top floor to the door at x. */
 export function* home(c, x) {
-  if (c.tx < 7) { yield* go(c, 6); yield* leap(c, 9.5); } // from the left ledge over the wind's mouth
   if (c.tx < 12) { yield* go(c, 11); yield* leap(c, 13.5); } // over the rope's well
-  if (c.tx < 20) { yield* go(c, 18); yield* leap(c, 20.5); } // over the far end of the rope
+  if (c.tx < 15) { yield* go(c, 14); yield* leap(c, 17.5); } // over the wind's mouth
+  if (c.tx < 19) { yield* go(c, 18); yield* leap(c, 20.5); } // over the far end of the rope
   if (c.tx < 28) { yield* go(c, 27); yield* leap(c, 29.5); } // over the stone shaft
   yield* go(c, x);
   yield* until(c, () => false, 0, FOREVER, 'everyone home');
@@ -56,7 +66,7 @@ const water = [
     say: 'Holding the plate over my pool until Fire and Air are up',
     done: (c) => (upstairs(c, 'fire') && upstairs(c, 'air')) || crateOnRope(c) || afterRide(c),
     *run(c) {
-      yield* go(c, 11);
+      yield* toPool(c);
       yield* until(c, () => upstairs(c, 'fire') && upstairs(c, 'air'), 0, FOREVER, 'Fire and Air to go up');
     },
   },
@@ -64,7 +74,7 @@ const water = [
     say: 'Jumping for my gem over the pool',
     done: (c) => gotGem(c, 'water') || crateOnFloat(c),
     *run(c) {
-      yield* go(c, 11);
+      yield* toPool(c);
       yield* jump(c, 0);
     },
   },
@@ -72,7 +82,7 @@ const water = [
     say: 'Making room on the pool for the crate',
     done: (c) => crateOnFloat(c),
     *run(c) {
-      yield* go(c, 5); // out of the way, left of the wind
+      yield* outOfTheDeadEnd(c); // out of the dead end before the rope comes down, right of the wind
       yield* until(c, () => crateOnFloat(c), 0, FOREVER, 'the crate on my plate');
     },
   },
@@ -81,15 +91,14 @@ const water = [
     done: (c) => upstairs(c, 'water'),
     *run(c) {
       yield* until(c, () => windOn(c) && upstairs(c, 'air'), 0, FOREVER, 'the wind, and Air up it first');
-      if (c.tx < 5) yield* leap(c, 5.6); // over the crate on my plate
-      yield* fly(c, 10);
+      yield* fly(c, 17.6);
     },
   },
   {
     say: 'Going home',
     done: () => false,
     *run(c) {
-      yield* until(c, () => tileX(c, 'air') > 14 || P(c, 'air').inDoor === 1, 0, FOREVER, 'Air ahead of me');
+      yield* until(c, () => tileX(c, 'air') > 21 || P(c, 'air').inDoor === 1, 0, FOREVER, 'Air ahead of me');
       yield* home(c, 35);
     },
   },
@@ -101,7 +110,7 @@ const air = [
     say: 'Riding the wind up while Earth and Water hold it',
     done: (c) => upstairs(c, 'air') || afterRide(c),
     *run(c) {
-      yield* fly(c, 14, true); // glide across the rope's well
+      yield* fly(c, 10.6, true); // glide across the crate and the rope's well
     },
   },
   {
@@ -109,7 +118,7 @@ const air = [
     done: (c) => afterRide(c),
     *run(c) {
       yield* until(c, () => fireOnCrate(c) && earthOnD(c), 0, FOREVER, 'crate and Fire on the rope, Earth on the other end');
-      yield* go(c, 13.2);
+      yield* go(c, 10.8);
       yield* go(c, 12); // Fire's head is just below the floor: step onto it
       yield* until(c, () => ropeDown(c), 0, 600, 'the rope to go down');
     },
@@ -118,7 +127,7 @@ const air = [
     say: 'Getting off',
     done: (c) => (c.me.grounded === 1 && c.tx > 13.5) || upstairs(c, 'air') || crateOnFloat(c),
     *run(c) {
-      yield* leap(c, 15);
+      yield* leap(c, 14);
     },
   },
   {
@@ -126,17 +135,14 @@ const air = [
     done: (c) => upstairs(c, 'air'),
     *run(c) {
       yield* until(c, () => windOn(c) && upstairs(c, 'fire'), 0, FOREVER, 'the wind, and Fire up it first');
-      yield* toTheWind(c);
-      yield* fly(c, 10);
+      yield* fly(c, 18);
     },
   },
   {
     say: 'Going home',
     done: () => false,
     *run(c) {
-      yield* until(c, () => tileX(c, 'fire') > 16 || P(c, 'fire').inDoor === 1, 0, FOREVER, 'Fire ahead of me');
-      if (c.tx < 12) { yield* go(c, 11); yield* leap(c, 13.5); }
-      if (!gotGem(c, 'air')) { yield* go(c, 17); yield* jump(c, 0); }
+      if (!gotGem(c, 'air')) { yield* go(c, 17.4); yield* jump(c, 0); }
       yield* home(c, 37);
     },
   },
@@ -149,7 +155,7 @@ const fire = [
     done: (c) => upstairs(c, 'fire') || crateOnRope(c) || afterRide(c),
     *run(c) {
       yield* until(c, () => upstairs(c, 'air'), 0, FOREVER, 'Air up the wind first');
-      yield* fly(c, 9); // onto the ledge, left of the crate
+      yield* fly(c, 14); // onto the floor right of the crate, beside the wind
     },
   },
   {
@@ -157,8 +163,7 @@ const fire = [
     done: (c) => crateOnRope(c) || afterRide(c),
     *run(c) {
       yield* until(c, () => earthOnD(c), 0, FOREVER, 'Earth on the far end of the rope');
-      if (c.me.y + 30 < 11 * TILE - 4 || c.tx > 10.4) yield* go(c, 10); // down beside the crate, on its left
-      yield* until(c, () => crateOnRope(c), IN_RIGHT, 300, 'the crate onto the rope');
+      yield* until(c, () => crateOnRope(c), IN_LEFT, 300, 'the crate onto the rope');
     },
   },
   {
@@ -166,8 +171,8 @@ const fire = [
     done: (c) => fireOnCrate(c) || afterRide(c),
     *run(c) {
       yield* until(c, () => ent(c, 'crate').y >= 12 * TILE, 0, 120, 'the crate to settle on the rope');
-      yield* go(c, 10.4);
-      yield* leap(c, 12);
+      yield* go(c, 13.4);
+      yield* go(c, 12); // down into the well onto the crate
     },
   },
   {
@@ -182,12 +187,9 @@ const fire = [
     done: (c) => crateOnFloat(c),
     *run(c) {
       yield* until(c, () => P(c, 'air').grounded === 1 && tileX(c, 'air') > 13.6, 0, 600, 'Air off my head and clear');
-      if (tileX(c, 'fire') < 12.8) yield* go(c, 13.4); // step down off the crate, to its right
-      if (ent(c, 'crate').y < 17 * TILE) { // still on the rope's foot: tip it off and let it land
-        yield* until(c, () => ent(c, 'crate').y > 16.4 * TILE, IN_LEFT, 300, 'the crate off the rope');
-        yield* until(c, () => ent(c, 'crate').y >= 17 * TILE, 0, 60, 'the crate to land');
-      }
-      yield* until(c, () => crateOnFloat(c) || tileX(c, 'fire') < 5.3, IN_LEFT, 900, 'the crate into the pool');
+      if (tileX(c, 'fire') < 12.8) yield* go(c, 13); // step down off the crate, to its right
+      // along the dry tile and over the edge into the pool at the end of the dead end
+      yield* until(c, () => crateOnFloat(c), IN_LEFT, 600, 'the crate into the pool');
     },
   },
   {
@@ -195,14 +197,15 @@ const fire = [
     done: (c) => upstairs(c, 'fire'),
     *run(c) {
       yield* until(c, () => windOn(c), 0, FOREVER, 'the wind (both stand-ins)');
-      yield* toTheWind(c);
-      yield* fly(c, 3); // onto the left ledge, where my gem is
+      yield* fly(c, 14);
     },
   },
   {
     say: 'Taking my gem on the left ledge',
     done: (c) => gotGem(c, 'fire'),
     *run(c) {
+      if (c.tx > 12) { yield* go(c, 13.2); yield* leap(c, 10.8); } // back over the rope's open well
+      if (c.tx > 9.5) yield* leap(c, 8.6); // up the step onto the ledge
       yield* go(c, 2);
     },
   },
@@ -267,7 +270,7 @@ function* holdPlate(c, x) {
   yield* go(c, x);
   yield* until(c, () => upstairs(c, 'fire') && upstairs(c, 'air'), 0, 3000, 'Fire and Air up');
 }
-function* waterHolds(c) { yield* holdPlate(c, 11); yield* until(c, () => false, 0, FOREVER, 'forever'); }
+function* waterHolds(c) { yield* toPool(c); yield* holdPlate(c, 10); yield* until(c, () => false, 0, FOREVER, 'forever'); }
 function* earthWaitsOnTheRope(c) {
   yield* holdPlate(c, 27);
   yield* go(c, 19);
@@ -277,41 +280,38 @@ function* earthWaitsOnTheRope(c) {
 /** Fire and Air both stand on the rope without the crate: 1.5 against Earth's 2. */
 function* fireNoCrate(c) {
   yield* until(c, () => upstairs(c, 'air'), 0, 1200, 'Air up');
-  yield* fly(c, 9);
+  yield* fly(c, 14);
   yield* until(c, () => earthOnD(c), 0, 1200, 'Earth on the far end');
-  yield* go(c, 11.4);
-  yield* go(c, 12); // drop into the well onto the rope itself
+  yield* leap(c, 12); // over the crate, down the well onto the rope itself
   yield* until(c, () => upstairs(c, 'earth'), 0, 2500, 'Earth lifted');
 }
 function* airOnFire(c) {
-  yield* fly(c, 14, true);
+  yield* fly(c, 10.6, true);
   yield* until(c, () => onTopOf(c, 'fire', 13 * TILE, 12), 0, 2500, 'Fire on the rope');
-  yield* go(c, 13.2);
+  yield* go(c, 10.8);
   yield* go(c, 12);
   yield* until(c, () => upstairs(c, 'earth'), 0, 2500, 'Earth lifted');
 }
 /** Crate and Fire on the rope, but Air goes home instead of voting: 2 against 2 stands still. */
 function* fireWithCrate(c) {
   yield* until(c, () => upstairs(c, 'air'), 0, 1200, 'Air up');
-  yield* fly(c, 9);
+  yield* fly(c, 14);
   yield* until(c, () => earthOnD(c), 0, 1200, 'Earth on the far end');
-  yield* go(c, 10);
-  yield* until(c, () => crateOnRope(c), IN_RIGHT, 300, 'the crate onto the rope');
-  yield* go(c, 11);
-  yield* leap(c, 12);
+  yield* until(c, () => crateOnRope(c), IN_LEFT, 300, 'the crate onto the rope');
+  yield* go(c, 13.4);
+  yield* go(c, 12);
   yield* until(c, () => upstairs(c, 'earth'), 0, 2500, 'Earth lifted');
 }
-function* airAbstains(c) { yield* fly(c, 14, true); yield* home(c, 37); }
+function* airAbstains(c) { yield* fly(c, 10.6, true); yield* home(c, 37); }
 /** Earth rides Air up the wind (a 2.0 draught carries Air with Earth on her head), Water holding her plate. */
 function* earthOnAir(c) {
-  yield* go(c, 8);
+  yield* go(c, 15.6);
   yield* until(c, () => P(c, 'earth').y < 11 * TILE, 0, 1500, 'Earth carried up the wind');
 }
 function* earthClimbsOnAir(c) {
-  yield* go(c, 12); yield* leap(c, 9.6); // hop Water's pool from the rope's foot
-  yield* go(c, 6);
-  yield* until(c, () => Math.abs(tileX(c, 'air') - 8) < 0.4 && P(c, 'air').grounded === 1, 0, 600, 'Air in the wind');
-  yield* leap(c, 8);
+  yield* go(c, 18);
+  yield* until(c, () => Math.abs(tileX(c, 'air') - 15.6) < 0.4 && P(c, 'air').grounded === 1, 0, 600, 'Air in the wind');
+  yield* leap(c, 15.6);
   yield* until(c, () => upstairs(c, 'earth'), 0, 1500, 'Earth carried up the wind');
 }
 function* idle(c) { yield* until(c, () => false, 0, FOREVER, 'forever'); }
