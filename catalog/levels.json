@@ -2943,7 +2943,7 @@
   "groups": [
    "fire+water+earth+air"
   ],
-  "parTicks": 3900,
+  "parTicks": 4200,
   "dark": false,
   "challenge": "mind",
   "core": "each-pit-is-two-keys-only-its-owner-can-hold",
@@ -2954,13 +2954,17 @@
    "twist-order"
   ],
   "order": 390,
-  "line": "two plates sunk side by side in a pit one tile deep, over a two-tile pool of one element's liquid. Only the pool's owner can stand down there, and standing astride the join presses both: every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.",
+  "line": "two plates side by side in a pit under a grating, over two tiles of one element's liquid. Only the liquid's owner can go down there (Down through the grating; anyone else would die), and standing on the join between the two plates presses both. Every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.",
   "tokens": [
    "ent:door",
    "ent:fan",
+   "ent:freezepad",
    "ent:plate",
+   "ent:pool",
    "ent:torch",
    "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:pool-timed",
    "opt:required:4",
    "opt:required:5",
    "tile:lava",

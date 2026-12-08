@@ -1428,10 +1428,10 @@ Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campai
   - idea: a rolling stone in a valley comes back. Sent down into the halfpipe it crosses the bottom, climbs about a tile up the far slope and rolls back down, so it stays on the far side only against somebody who followed it in and is *below* it when it turns (`halfpipe-catch-from-behind`).
   - ideas: halfpipe-catch-from-behind, belt-cargo, twist-stranding
   - features: ent:belt ent:boulder ent:box ent:door ent:elevator ent:freezepad ent:lever ent:plate ent:pool ent:turbine opt:belt:walkable opt:elevator:powered opt:heavy-plate opt:invert:door opt:pool-timed opt:rolling-boulder opt:turbine-timed opt:wide-door tile:one-way tile:slope tile:sludge tile:water
-- **Astride** `astride` (4p: fire+water+earth+air) core=`each-pit-is-two-keys-only-its-owner-can-hold` challenge=mind par=3900
-  - idea: two plates sunk side by side in a pit one tile deep, over a two-tile pool of one element's liquid. Only the pool's owner can stand down there, and standing astride the join presses both: every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.
+- **Astride** `astride` (4p: fire+water+earth+air) core=`each-pit-is-two-keys-only-its-owner-can-hold` challenge=mind par=4200
+  - idea: two plates side by side in a pit under a grating, over two tiles of one element's liquid. Only the liquid's owner can go down there (Down through the grating; anyone else would die), and standing on the join between the two plates presses both. Every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.
   - ideas: pit-pair-is-the-owners-double-key, seam-is-two-keys, machine-strands-operator, twist-order
-  - features: ent:door ent:fan ent:plate ent:torch opt:fan:lifts-fire-water opt:required:4 opt:required:5 tile:lava tile:mist tile:mud tile:one-way tile:sludge tile:water
+  - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:required:4 opt:required:5 tile:lava tile:mist tile:mud tile:one-way tile:sludge tile:water
 
 ## 4 players — campaign (23)
 
