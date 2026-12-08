@@ -12,6 +12,8 @@ const shut = (c, n) => bottom(c, `g${n}A`) > FLOOR_Y - 40 || bottom(c, `g${n}B`)
 const past = (p, col) => p.x > (col + 1) * TILE + 2;
 const at = (p, col) => p.grounded === 1 && Math.abs(p.x + 11 - (col + 0.5) * TILE) < 18;
 const fullyUp = (c, n) => c.ent(`g${n}A`).s.open >= 544;
+// Air in the high passage over gates 3 and 4 (rows 9-10, east of the eyrie's wall at x18)
+const high = (p) => p.y < 11 * TILE && p.x > 18 * TILE;
 
 // a hopping run to tile x: the belts run west faster than anyone walks comfortably against them, and
 // a jump leaves the belt's push behind
@@ -102,7 +104,7 @@ const fire = [
   },
   {
     say: 'Pressing the timed button: when it runs out, gate 2 opens for Air',
-    done: (c) => past(c.player('air'), G2),
+    done: (c) => past(c.player('air'), G2) || high(c.player('air')),
     *run(c) {
       yield* go(c, 38);
       yield* until(c, () => c.ent('B').s.on === 0 && !fullyUp(c, 2) && at(c.player('air'), G2 - 1), 0, FOREVER, 'Air at gate 2');
@@ -113,7 +115,7 @@ const fire = [
   },
   {
     say: 'Pressing it again: gate 3 opens now, gate 4 when it runs out. Run, Air!',
-    done: (c) => past(c.player('air'), G4),
+    done: (c) => past(c.player('air'), G4) || high(c.player('air')),
     *run(c) {
       yield* go(c, 38);
       yield* until(c, () => c.ent('B').s.on === 0 && fullyUp(c, 3) && !fullyUp(c, 4) && at(c.player('air'), G3 - 1), 0, FOREVER, 'Air at gate 3');
@@ -122,8 +124,27 @@ const fire = [
       yield* until(c, () => past(c.player('air'), G4) || bottom(c, 'g4A') > FLOOR_Y - 40, 0, FOREVER, 'Air through gate 4');
     },
   },
+  {
+    say: 'Pressing it a third time for Air up in the high passage: up there the gates read backwards',
+    done: (c) => c.player('air').x < (G3) * TILE - 4,
+    *run(c) {
+      yield* go(c, 38);
+      yield* until(c, () => c.ent('B').s.on === 0 && fullyUp(c, 3) && closedHigh(c, 4) && atHigh(c.player('air'), G4 + 1), 0, FOREVER, 'Air up at the high gate');
+      yield 0; yield IN_INTERACT; yield 0; // one press
+      yield* until(c, () => c.player('air').x < G3 * TILE - 4 || (c.ent('B').s.on === 0 && closedHigh(c, 3) === false && fullyUp(c, 3)), 0, FOREVER, 'Air through both high gates');
+    },
+  },
   goHome(36),
 ];
+
+// ---- the high passage: rows 9-10, floor row 11, over the portcullis columns of gates 4 and 3 ----
+const HIGH_FLOOR = 11 * TILE;
+// up there only the portcullis is in the way, and its slot is a one-tile hole down to the gate's
+// pocket: it can be hopped while the portcullis is up against the passage's roof
+const openHigh = (c, n) => bottom(c, `g${n}A`) <= HIGH_FLOOR - 64;
+const closedHigh = (c, n) => bottom(c, `g${n}A`) > HIGH_FLOOR - 4;
+const atHigh = (p, col) => p.grounded === 1 && p.y < HIGH_FLOOR && Math.abs(p.x + 11 - (col + 0.5) * TILE) < 18;
+const UPDRAFT = 36;
 
 // Air: from the breeze or the loft, west along the loft and down the chute into the first middle room
 function* getDown(c) {
@@ -146,13 +167,13 @@ function* rideToTurbine(c, ready, what) {
 }
 
 const fireAt = (c, n) => at(c.player('fire'), X[n] - 1);
-const inHall = (c) => c.me.grounded === 1 && c.me.y > 13 * TILE;
+const inHall = (c) => (c.me.grounded === 1 && c.me.y > 13 * TILE) || high(c.me);
 
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
   {
     say: 'Waiting at the first gate while Fire sits on the lava key',
-    done: (c) => past(c.me, G1),
+    done: (c) => past(c.me, G1) || high(c.me),
     *run(c) { yield* hopThrough(c, 1, 'gate 1 to open'); },
   },
   {
@@ -171,7 +192,7 @@ const air = [
   },
   {
     say: 'Waiting at gate 2 for Fire to let the plate go',
-    done: (c) => past(c.me, G2),
+    done: (c) => past(c.me, G2) || high(c.me),
     *run(c) {
       yield* getDown(c);
       yield* hopThrough(c, 2, 'gate 2 to open');
@@ -179,16 +200,58 @@ const air = [
   },
   {
     say: 'Waiting at gate 3 for Fire to press the button, then the gem under it',
-    done: (c) => past(c.me, G3) && c.me.y < 18 * TILE,
+    done: (c) => (past(c.me, G3) && c.me.y < 18 * TILE) || high(c.me),
     *run(c) { yield* dipThrough(c, 3, 'gate 3 to open'); },
   },
   {
     say: 'Hopping against the belt to the last gate before the button runs out',
-    done: (c) => past(c.me, G4),
+    done: (c) => past(c.me, G4) || high(c.me),
     *run(c) { yield* hopThrough(c, 4, 'gate 4 to open'); },
   },
-  goHome(35),
+  {
+    say: 'Riding the updraft to the high passage and waiting at its first gate',
+    done: (c) => high(c.me) && c.me.grounded === 1,
+    *run(c) { yield* upToHigh(c); },
+  },
+  {
+    say: 'West along the high passage: gate 4 opens up here while the button is on, gate 3 after it runs out',
+    done: () => false,
+    *run(c) { yield* highRun(c); },
+  },
 ];
+
+// walk under the updraft and jump into it; float to the top and step off west onto the high passage
+function* upToHigh(c) {
+  if (c.me.y > HIGH_FLOOR) {
+    yield* go(c, UPDRAFT + 0.5, { tol: 4 });
+    yield 0;
+    yield* until(c, () => c.me.y < HIGH_FLOOR - 8, IN_JUMP, 400, 'the top of the updraft');
+  }
+  yield* until(c, () => c.me.grounded === 1 && c.me.y < HIGH_FLOOR && c.cx < (UPDRAFT - 1) * TILE, IN_LEFT, 300, 'the high passage');
+  yield* go(c, G4 + 1.5, { tol: 4 });
+}
+// hop the slot of gate n westward, from the tile east of it, once its portcullis is up
+function* hopHigh(c, n) {
+  yield* until(c, () => c.me.x < (X[n] + 1) * TILE + 3, IN_LEFT, 120, `the edge of gate ${n}'s slot`);
+  yield* until(c, () => openHigh(c, n), 0, FOREVER, `gate ${n} open up high`);
+  yield* hopLeft(c, () => c.cx < X[n] * TILE - 8 && c.me.grounded === 1, 10, 120, `the hop over gate ${n} up high`);
+}
+function* hopLeft(c, pred, hold, max, what) {
+  yield 0;
+  for (let t = 0; t < max; t++) {
+    if (pred()) return;
+    yield IN_LEFT | (t < hold ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element}: ${what}`);
+}
+function* highRun(c) {
+  yield* go(c, G4 + 1.5, { tol: 4 });
+  yield* hopHigh(c, 4);
+  yield* go(c, G3 + 1.5, { tol: 4 });
+  yield* hopHigh(c, 3);
+  yield* until(c, () => c.cx < 19.7 * TILE, IN_LEFT, 120, "the eyrie exit");
+  yield* until(c, () => false, 0, FOREVER, 'home');
+}
 
 // ---- shortcuts that must fail ----
 
