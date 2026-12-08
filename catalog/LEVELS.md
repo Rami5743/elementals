@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 289 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 291 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (97)
+## 2 players — this repo (98)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -415,6 +415,10 @@ Totals: 79 campaign levels, 289 in this repo, of which 11 now ship in the campai
   - idea: a lift that stops under whatever is shut over its rider. Loaded, it waits for good the moment the top of its load meets a shut lid or a block of ice in its shaft; empty, it runs straight through both. Fire, who never rides it, opens the lid from a plate beside the shaft and melts the ice from a pocket on the far side, and each release lets the rider up one notch.
   - ideas: ice-over-the-rider-is-a-ratchet-fire-releases, machine-strands-operator, lift-as-floor
   - features: ent:door ent:elevator ent:ice ent:plate opt:elevator:loop tile:one-way
+- **Touch and Go** `touch_and_go` (2p: fire+air) core=`one-turbine-touch-presses-then-releases-two-gates` challenge=motor par=3900
+  - idea: one touch as a press *and* a release, used both ways round. Air flies past the turbine (a press) and it runs down two and a half seconds later with nobody there (a release); on a line of changeover gates whose phases alternate, that one touch lets Fire through a raised gate at once and a lowered gate further on when it runs down, and Fire has to hop a westward belt to get there in time. Then the roles swap: Fire's timed button is Air's clock, and she runs the same race. Last, the same gates are read a second time, from a passage that crosses them high up, where only the tall portcullis is in the way: there a gate is a plain door, and the press and the run-down open them in the opposite order.
+  - ideas: one-touch-is-a-press-then-a-release, changeover-gate-read-at-two-heights, slow-door-outlives-its-signal, turbine-self-timer, hop-beats-belt
+  - features: ent:belt ent:button ent:door ent:fan ent:plate ent:turbine opt:belt:walkable opt:button-timed opt:button:timed opt:fan:lifts-air opt:invert:door opt:turbine-timed tile:lava
 
 ## 2 players — campaign (34)
 
@@ -557,7 +561,7 @@ Totals: 79 campaign levels, 289 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (98)
+## 3 players — this repo (99)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -948,6 +952,10 @@ Totals: 79 campaign levels, 289 in this repo, of which 11 now ship in the campai
   - idea: a heavy plate hung at the top of an updraft is a lock only Earth fits, and Earth only gets there standing on a flier's head; while the key hangs in the lock a gate far down the hall is open, and the one who started the wind has to run it.
   - ideas: key-flown-into-the-lock, switch-picks-the-runner, fan-passenger, timed-window
   - features: ent:button ent:door ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:button:toggle opt:fan:hang-time opt:fan:lifts-all opt:heavy-plate opt:turbine-timed tile:one-way tile:sludge
+- **Well Keeper** `well_keeper` (3p: fire+water+earth) core=`water-freezes-the-lake-by-sinking-as-counterweight` challenge=mind par=4200
+  - idea: the freezer is the counterweight. The only freeze pad hangs at the bottom of a rope well that nobody can walk into, so the lake upstairs freezes only when Water rides down there as weight, and the rope is geared so that it takes both light players to lift Earth.
+  - ideas: freezer-is-the-counterweight, twist-backwards, twist-order
+  - features: ent:belt ent:fan ent:freezepad ent:plate ent:pool ent:pulley opt:belt:blocks-all opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:required:2 opt:seesaw-range tile:one-way tile:slope tile:water
 
 ## 3 players — campaign (30)
 

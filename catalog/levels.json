@@ -11552,6 +11552,45 @@
   ]
  },
  {
+  "id": "touch_and_go",
+  "name": "Touch and Go",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "one-turbine-touch-presses-then-releases-two-gates",
+  "ideas": [
+   "one-touch-is-a-press-then-a-release",
+   "changeover-gate-read-at-two-heights",
+   "slow-door-outlives-its-signal",
+   "turbine-self-timer",
+   "hop-beats-belt"
+  ],
+  "order": 197,
+  "line": "one touch as a press *and* a release, used both ways round. Air flies past the turbine (a press) and it runs down two and a half seconds later with nobody there (a release); on a line of changeover gates whose phases alternate, that one touch lets Fire through a raised gate at once and a lowered gate further on when it runs down, and Fire has to hop a westward belt to get there in time. Then the roles swap: Fire's timed button is Air's clock, and she runs the same race. Last, the same gates are read a second time, from a passage that crosses them high up, where only the tall portcullis is in the way: there a gate is a plain door, and the press and the run-down open them in the opposite order.",
+  "tokens": [
+   "ent:belt",
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-air",
+   "opt:invert:door",
+   "opt:turbine-timed",
+   "tile:lava"
+  ]
+ },
+ {
   "id": "trapdoor_keeper",
   "name": "Trapdoor Keeper",
   "source": "mine",
@@ -12452,6 +12491,45 @@
    "opt:invert:elevator",
    "opt:wide-door",
    "tile:one-way"
+  ]
+ },
+ {
+  "id": "well_keeper",
+  "name": "Well Keeper",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "water-freezes-the-lake-by-sinking-as-counterweight",
+  "ideas": [
+   "freezer-is-the-counterweight",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 297,
+  "line": "the freezer is the counterweight. The only freeze pad hangs at the bottom of a rope well that nobody can walk into, so the lake upstairs freezes only when Water rides down there as weight, and the rope is geared so that it takes both light players to lift Earth.",
+  "tokens": [
+   "ent:belt",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "opt:belt:blocks-all",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
   ]
  },
  {
