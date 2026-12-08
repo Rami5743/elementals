@@ -1,0 +1,163 @@
+{
+  "id": "parole",
+  "name": "Parole",
+  "order": 198,
+  "description": "Water's cell is under the ice she makes, and its key is on the ice.",
+  "supports": [
+    [
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "The plate in the middle of the ice tunnel opens the door of the cell under it.",
+    "Water can only leave the cell by stepping off the freeze pad, so the ice starts to thaw while Air holds the door. Which side of the tunnel should Air be on when it goes?",
+    "The way home needs Water on the plate by the cell door while Air spins the turbine. Then Water goes back down, and Air lets her out again on the way home."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##########################.............#",
+    "##########################.............#",
+    "#.........################===..........#",
+    "#.........################.............#",
+    "#.........################.............#",
+    "#......................................#",
+    "########=#WWWWWWWWWWWWWWWW########==####",
+    "#####.##.###...........................#",
+    "#####.##.........................==....#",
+    "#####.##.WWW...........................#",
+    "#####.######..................==.......#",
+    "#####.######...........................#",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      6,
+      11
+    ],
+    "water": [
+      7,
+      11
+    ]
+  },
+  "entities": [
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 3,
+      "y": 8,
+      "h": 4,
+      "required": 2,
+      "latch": true
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 1,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 10,
+      "y": 12,
+      "w": 16,
+      "duration": 420
+    },
+    {
+      "id": "trapdoor",
+      "type": "pulley",
+      "x": 8,
+      "y": 13,
+      "w": 1,
+      "to": [
+        5,
+        17
+      ],
+      "range": 2,
+      "ratio": 2,
+      "weights": [
+        0,
+        1.5
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 13,
+      "y": 17,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "x": 17,
+      "y": 11,
+      "targets": [
+        "cell"
+      ]
+    },
+    {
+      "id": "cell",
+      "type": "door",
+      "x": 24,
+      "y": 13,
+      "h": 5
+    },
+    {
+      "id": "yard",
+      "type": "plate",
+      "x": 27,
+      "y": 17,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 38,
+      "y": 8,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 27,
+      "y": 7
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 21,
+      "y": 14
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 6,
+      "text": "Home opens to the turbine and the yard plate at once."
+    }
+  ]
+}

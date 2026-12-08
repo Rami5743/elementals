@@ -106,12 +106,14 @@ together. `twist-undo`×40, `quorum`×37, `twist-order`×26, `machine-strands-op
 - `key-flown-into-the-lock` — A heavy plate hung under the roof of an updraft shaft is a lock only Earth fits, and Earth is the one body no wind lifts, while no flier is heavy: so the key gets into the lock only standing on a flier's head, and holds it only for as long as the wind blows. The gate it opens is far down the hall, so neither the carrier nor the key can use it: it is for the third player, the one who started the wind, who has to run the length of the hall and through while the key hangs up there, before the wind runs down and the key drops out (measured in Sky Key: the gate stands fully open about 1.9 s of a 4.5 s wind). That runner then opens the gate for good from the far side, for the two who made the opening.
 - `switch-picks-the-runner` — Two updraft locks in a row: the wind decides who may carry, and the switch that powers it decides who must run. A 1.54 thermal lifts only Air with a rider, on a button anyone can press, so Air carries and Fire runs; a 2.7 gale lifts Fire with a rider too, but it is started by a turbine only Air can touch, so the carrier of the first lock has to be the runner of the second and the runner becomes the carrier. Earth is the key both times. The familiar way round fails the second time: Air cannot touch the turbine and also be under Earth in the shaft inside the gale's run-down.
 - `freezer-is-the-counterweight` — The only freeze pad hangs over the bottom stop of a rope's pan, in a well nobody can walk into (its one way out is a belt faster than anyone walks), so the lake upstairs freezes only when Water arrives down there as counterweight. The rope is geared so Earth on the far pan pulls one and a half: neither light player lifts him alone, both together do, so the heavy one goes up, every light body goes down, and the ice forms under his feet at the moment the descent that lifts him lands Water on the pad. Whenever Water has to leave the well the ice leaves with her, and the only way to bring it back is to ride down again; and at the end the one weight that can lift her out is the player she lifted.
+- `key-on-the-bridge-starts-the-thaw` — The freeze pad lies in a cell under the very tunnel it freezes (a flooded tunnel one tile high, so nobody rides a head through it), and the cell's only door opens from a plate in the middle of that tunnel. So the bridge-maker can be let out only by somebody standing on her bridge, and she can only leave by stepping off the pad, which starts the thaw under the one holding her door: every release is a race with a direction. The holder must be off the ice before it goes (420 ticks; walking out and off takes about 180), on whichever bank they will need next, and the bank they pick is the one they are stranded on until she has gone back down and frozen it again. In Parole the way home (west) opens only to a turbine and a plate beside the cell door pressed at once, so Water has to be out while Air is already east: the first release is run east, away from home, which strands Air there; Water swims home through her own water, goes down the crawl again, and the second release is run west. Running home after the first release is the natural mistake, and it costs one more trip down.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - door-in-the-shaft-sieves-the-lift + head-stack
+- key-on-the-bridge-starts-the-thaw + lock-per-element
 - dark + no-hands-for-cargo
 - head-stack + partner-builds-your-landing
 - boulder-carry + fence-opens-under-the-escort
@@ -122,7 +124,6 @@ target.
 - dial-stops-where-you-let-go + turbine-out-of-reach
 - brake-is-the-pickup + turbine-out-of-reach
 - dark + twist-stranding
-- first-grating-catches-the-counterweight + head-stack
 
 ## This repo's 4-player levels
 

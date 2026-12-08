@@ -5168,6 +5168,53 @@ Entities:
   ^  updraft      fan        at (36,8)  2x8  strength 0.9
 ```
 
+## Parole (`parole`) — 2p, core `the-cell-key-is-on-the-ice-its-prisoner-makes`
+
+```
+Parole (parole) for water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ##########################.............#
+ 7  ##########################.*...........#
+ 8  #..D......################===.........T#
+ 9  #..D......################.............#
+10  #XXD......################.............#
+11  #XXD..@@.........p.....................#
+12  ########=#WWWWWWWWWWWWWWWW########==####
+13  #####.##u###............D..............#
+14  #####.##.............*..D........==....#
+15  #####.##.WWW............D..............#
+16  #####.######............D.....==.......#
+17  #####u######.f..........D..p...........#
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (6,11)  water (7,11)
+Entities:
+  D  gate         door       at (3,8)  1x4  <- yard, turbine (needs 2)  latch
+  X  exit_1       exit       at (1,10)  air
+  X  exit_2       exit       at (2,10)  water
+  W  lake         pool       at (10,12)  16x1  <- pad  duration 420
+  u  trapdoor     pulley     at (8,13)  range 2  ratio 2  second platform at (5,17)  platforms weigh 0 and 1.5
+  f  pad          freezepad  at (13,17)  -> lake
+  p  key          plate      at (17,11)  -> cell
+  D  cell         door       at (24,13)  1x5  <- key
+  p  yard         plate      at (27,17)  -> gate
+  T  turbine      turbine    at (38,8)  -> gate
+  *  gem_air      gem        at (27,7)  air
+  *  gem_water    gem        at (21,14)  water
+  "  sign_12      sign       at (27,6)  "Home opens to the turbine and the yard plate at once."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
