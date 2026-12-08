@@ -4,7 +4,7 @@
 // the other walks under. Air and Earth each have a key on the far bank (Air's turbine opens Air's
 // home in the west, Earth's heavy plate opens Earth's home in the east), so they go out and come
 // back; Fire and Water each cross once. Three windows: Air/Earth out, Fire/Water, Air/Earth home.
-import { FOREVER, TILE, go, interact, jump, until } from '../../kit.mjs';
+import { FOREVER, TILE, go, holdAt, interact, jump, run, until } from '../../kit.mjs';
 
 const P = (c, el) => c.player(el);
 const tx = (c, el) => (P(c, el).x + 11) / TILE;
@@ -32,28 +32,27 @@ function* eastbound(c, round, other, x) {
   yield* until(c, () => tx(c, other) < 18.3, 0, FOREVER, `${other} past`);
   yield* go(c, 19, { noHop: true }); // off the loft, down the column
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 17 * TILE - 1, 0, 120, 'back in the crawl');
-  yield* go(c, x, { noHop: true });
+  yield* run(c, x);
   c.flag(`out${round}:${c.slot}`);
 }
 
 /** West-bound: in at the east mouth, wait beside the loft until the other is up, on west. */
 function* westbound(c, round, x) {
   yield* until(c, () => on(c, 'ge'), 0, 120, 'the east mouth');
-  yield* go(c, 21.6, { noHop: true });
-  yield* until(c, () => c.has(`up${round}`), 0, FOREVER, 'the other up in the loft');
-  yield* go(c, x, { noHop: true });
+  yield* holdAt(c, 21.6, () => c.has(`up${round}`), FOREVER, 'the other up in the loft');
+  yield* run(c, x);
   c.flag(`out${round}:${c.slot}`);
 }
 
 /** @type {import('../../kit.mjs').Script} */
 function* air(c) {
-  yield* press(c, 'air', 10, 1);
-  yield* eastbound(c, 1, 'earth', 30);
+  yield* press(c, 'air', 8, 1);
+  yield* eastbound(c, 1, 'earth', 31.5);
   yield* go(c, 38); // the turbine in the nook: my home in the west is open now
   yield* until(c, () => on(c, 'home_air'), 0, 60, 'my home to open');
   yield* press(c, 'air', 35, 2);
-  yield* press(c, 'air', 29, 3);
-  yield* westbound(c, 3, 9.5);
+  yield* press(c, 'air', 31, 3);
+  yield* westbound(c, 3, 8.5);
   yield* go(c, 4);
   yield* jump(c, -1, { steerUntil: 1.5 }); // up onto my ledge, home
   yield* go(c, 1);
@@ -62,14 +61,14 @@ function* air(c) {
 
 /** @type {import('../../kit.mjs').Script} */
 function* earth(c) {
-  yield* press(c, 'earth', 29, 1);
-  yield* westbound(c, 1, 9);
+  yield* press(c, 'earth', 31, 1);
+  yield* westbound(c, 1, 7);
   yield* jump(c, 0); // my gem
   yield* go(c, 1); // the heavy plate in the nook: my home in the east is open now
   yield* until(c, () => on(c, 'home_earth'), 0, 60, 'my home to open');
   yield* press(c, 'earth', 5, 2);
-  yield* press(c, 'earth', 10, 3);
-  yield* eastbound(c, 3, 'air', 30);
+  yield* press(c, 'earth', 8, 3);
+  yield* eastbound(c, 3, 'air', 31.5);
   yield* until(c, () => c.has('fire:aside'), 0, FOREVER, 'Fire out of the way');
   yield* go(c, 35);
   yield* jump(c, 1, { steerUntil: 38 }); // up onto my ledge, home
@@ -80,12 +79,12 @@ function* earth(c) {
 /** @type {import('../../kit.mjs').Script} */
 function* fire(c) {
   yield* press(c, 'fire', 5, 1);
-  yield* press(c, 'fire', 10, 2);
-  yield* eastbound(c, 2, 'water', 30);
+  yield* press(c, 'fire', 8, 2);
+  yield* eastbound(c, 2, 'water', 31.5);
   yield* go(c, 32);
   yield* jump(c, 0); // my gem
   yield* press(c, 'fire', 35, 3);
-  yield* until(c, () => c.has('out3:' + 2) || P(c, 'earth').x / TILE > 28, 0, FOREVER, 'Earth on the way');
+  yield* until(c, () => P(c, 'earth').x / TILE > 30, 0, FOREVER, 'Earth on the way');
   yield* go(c, 33);
   c.flag('fire:aside');
   yield* idle(c);
@@ -94,9 +93,9 @@ function* fire(c) {
 /** @type {import('../../kit.mjs').Script} */
 function* water(c) {
   yield* press(c, 'water', 35, 1);
-  yield* press(c, 'water', 29, 2);
-  yield* westbound(c, 2, 9.5);
-  yield* go(c, 7);
+  yield* press(c, 'water', 31, 2);
+  yield* westbound(c, 2, 8.5);
+  yield* go(c, 6);
   yield* jump(c, 0); // my gem
   yield* press(c, 'water', 5, 3);
   yield* until(c, () => P(c, 'air').y + 30 <= 15 * TILE + 1 && tx(c, 'air') < 3, 0, FOREVER, 'Air home');
