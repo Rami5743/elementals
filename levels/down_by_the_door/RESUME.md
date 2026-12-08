@@ -16,7 +16,7 @@ Map validates. Probes: door push-down works; Earth falls through 2.7; Earth on h
 both (blocked by the crawl: Earth is always in front).
 
 ## Fails
-No solution yet.
+Companion solution passes check: 25.4 s, no gems yet. Too short (<30 s).
 
 ## Next
-solution.mjs (companions), check, shortcuts, recovery.mjs, gems, NOTES, meta, novelty.
+lengthen (need >=30 s), gems, shortcuts, recovery.mjs, gems, NOTES, meta, novelty.
