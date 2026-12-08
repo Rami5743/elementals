@@ -9,10 +9,10 @@ stone in, Earth steps up on the shelf, the shelf scrapes the stone onto the post
 open.
 
 ## Passes
-check says No problems (solve 14.6 s) on the committed level.json.
+check says No problems (solve 14.3 s) with the ladder phase; shortcuts and partners pass.
 
 ## Fails
 solve far below 30 s.
 
 ## Next
-add phase: Earth reaches the attic only on Water's head (ladder), lengthen; notes, recovery, idea key.
+notes, idea key, recovery.mjs, novelty, audit, build, catalog. Length is the open weakness.
