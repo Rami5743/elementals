@@ -10,7 +10,7 @@ const bottom = (c, id) => { const e = c.ent(id); return e.def.y + e.def.h - e.s.
 const clear = (c, n, px = 72) => bottom(c, `g${n}A`) <= FLOOR_Y - px && bottom(c, `g${n}B`) <= FLOOR_Y - px;
 const shut = (c, n) => bottom(c, `g${n}A`) > FLOOR_Y - 40 || bottom(c, `g${n}B`) > FLOOR_Y - 40;
 const past = (p, col) => p.x > (col + 1) * TILE + 2;
-const at = (p, col) => p.grounded === 1 && Math.abs(p.x + 11 - (col + 0.5) * TILE) < 12;
+const at = (p, col) => p.grounded === 1 && Math.abs(p.x + 11 - (col + 0.5) * TILE) < 18;
 const fullyUp = (c, n) => c.ent(`g${n}A`).s.open >= 544;
 
 // a hopping run to tile x: the belts run west faster than anyone walks comfortably against them, and
@@ -40,6 +40,11 @@ function* hopRight(c, pred, hold, max, what) {
 }
 
 function* toGate(c, n, what) {
+  if (c.cx < FAN * TILE && X[n] > FAN) {
+    // hop the belt, but walk under the breeze: a hop there would be caught by it
+    yield* bound(c, FAN - 2);
+    yield* until(c, () => c.cx > (FAN + 2) * TILE, IN_RIGHT, 200, 'under the breeze');
+  }
   yield* bound(c, X[n] - 1);
   yield* until(c, () => clear(c, n), 0, FOREVER, what);
 }
@@ -231,3 +236,6 @@ export const solutions = {
     },
   ],
 };
+
+// shared with recovery.mjs
+export { FLOOR_Y, G1, G2, G3, G4, X, bottom, clear, past, at, fullyUp, bound, hopRight, hopThrough, dipThrough, turnKeyFor, rideToTurbine, getDown };

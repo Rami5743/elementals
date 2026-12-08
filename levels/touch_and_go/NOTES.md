@@ -1,9 +1,10 @@
 # Touch and Go
 
-**Introduces:** one turbine touch as a press *and* a release. Air flies past the turbine (a press) and it
+**Introduces:** one touch as a press *and* a release, used both ways round. Air flies past the turbine (a press) and it
 runs down two and a half seconds later with nobody there (a release); on a line of changeover gates
 whose phases alternate, that one touch lets Fire through a raised gate at once and a lowered gate
-further on when it runs down, and Fire has to hop a westward belt to get there in time.
+further on when it runs down, and Fire has to hop a westward belt to get there in time. At the end
+the roles swap: Fire's timed button is Air's clock, and she runs the same race.
 
 ## The map
 
@@ -17,9 +18,9 @@ up**, and that is the only way through. Under every gate is a one-tile hole and 
 | gate | x | portcullis at rest | opens just after its key is | keys |
 |---|---|---|---|---|
 | 1 | 6 | up (inverted) | **pressed** | Fire's lava seat K (x1, under a one-tile roof), Air's turbine T |
-| 2 | 18 | down | **let go** | T, the far plate K4 |
-| 3 | 21 | up (inverted) | **pressed** | T, K4 |
-| 4 | 32 | down | **let go** | T, K4 |
+| 2 | 18 | down | **let go** | T, Fire's timed button B |
+| 3 | 21 | up (inverted) | **pressed** | T, B |
+| 4 | 32 | down | **let go** | T, B |
 
 - **T** is a two-wide turbine halfway up a breeze shaft (x15–16, strength 0.9, lifts Air only). The
   breeze starts two tiles above the floor, so Air jumps into it; it carries her past T to a loft, and
@@ -28,13 +29,14 @@ up**, and that is the only way through. Under every gate is a one-tile hole and 
   she likes.
 - **K** is a light plate over a one-tile lava basin in a nook one tile high: only Fire can sit on it
   (Air cannot jump in the nook and would drown in the lava).
-- **K4** is a plate at the far east end of the exit room.
+- **B** is a timed button (150 ticks) at the far east end of the exit room: Fire's version of the
+  turbine, a press now and a release two and a half seconds later.
 - The floors of the two rooms Fire has to cross in a hurry (x7–14 and x22–30) are **westward belts**
   (speed 2.2): walking nets Fire 1 px a tick, hopping leaves the belt behind.
 
 ## The intended solution
 
-The recorded solution takes 21.9 s; par is 45 s.
+The recorded solution takes 24.3 s; par is 50 s. **This is under the 30 s floor; see HOLD.md.**
 
 1. **Fire sits on the lava seat.** Gate 1's shutter rises, its portcullis starts down; Air, waiting at
    gate 1, hops through. Fire must stay on the seat until she is through: a raised gate shuts the
@@ -48,17 +50,17 @@ The recorded solution takes 21.9 s; par is 45 s.
    Fire is at gate 3 and its portcullis is right up again.
 5. **Air rides the breeze a second time.** Gate 3 opens for Fire; 2.5 s later gate 4 opens, across
    the second belt. Fire hops the belt and goes through.
-6. Air comes round and waits at gate 2. **Fire stands on K4** (the plate is a press: gate 2's
-   portcullis rises), waits until it is right up, and **steps off**: gate 2 opens for Air.
-7. Air walks to gate 3 and waits for its portcullis to come right back up; **Fire steps on K4 again**:
-   gate 3 opens. Air can dip into its pocket for her gem and jump out on the far side.
-8. Air crosses the second belt to gate 4 while Fire stays on the plate (gate 4's portcullis rises);
-   **Fire steps off**: gate 4 opens. Both go home.
+6. **The roles swap.** Air comes round and waits at gate 2. Fire presses the timed button; when it
+   runs out, gate 2 opens for her.
+7. Air walks to gate 3 and waits for its portcullis to come right back up. **Fire presses the button
+   again**: gate 3 opens at once (Air can dip into its pocket for her gem), and when the button runs
+   out gate 4 opens, across the second belt. Now Air is the runner: walking she is too late, hopping
+   she is in time. Both go home.
 
 ## Why each player is needed
 
 - **Fire** is the only one who can sit on the lava seat, so without him Air never gets past gate 1;
-  and at the end he is the one on the far side of every gate, the only one who can work K4 for her.
+  and at the end he is the one on the far side of every gate, the only one who can work the button for her: the last two gates are his turbine for her.
 - **Air** is the only one the breeze lifts and the only one who turns the turbine, which is the only
   key on Fire's side of gates 1 and 3 and the only thing that lets go of gates 2 and 4 for him.
 - Nobody can open a gate for themselves: a raised gate shuts when its key is let go, so the presser
@@ -72,7 +74,8 @@ The tall door tells you the phase. A gate whose portcullis is **up** at rest ope
 **pressed**; one whose portcullis is **down** opens when a key is **let go**. Air's turbine is both:
 her touch is a press now and a release in two and a half seconds, so one flight carries Fire through
 a raised gate and the next lowered one, if he runs. At the end Fire has to work a plain plate the same
-way, by hand: on, wait, off for a lowered gate; off, wait, on for a raised one.
+way, and then it is his button that is her clock: the same press-and-run-down, with the runner and
+the key-holder swapped.
 
 ## Likely failures and how players recover
 
@@ -82,8 +85,9 @@ way, by hand: on, wait, off for a lowered gate; off, wait, on for a raised one.
 - **Air flies before Fire is at the gate**, or **Fire walks the belt** and reaches gate 2 or 4 after
   it has shut: Air goes round again (about five seconds) and touches the turbine again; the run-down
   reopens the lowered gate he is waiting at. The press of that touch opens nothing he needs.
-- **Fire lets go of K4 too soon** (before the portcullis is right up): the window is short or never
-  comes. He presses again, waits, and lets go again. Same for the press at gate 3.
+- **Fire presses the button before Air is at the gate**, or **Air walks the second belt**: she is
+  late or not there; he waits for the button to run out and the portcullis to reset, and presses
+  again. A timed button can be pressed again at any time, so nothing is lost.
 - **Somebody falls into a pocket** (a mistimed hop, a gem dip that took too long, or standing idle on
   a belt, which carries you west into the hole of the gate behind you): the pocket is safe and a body
   in it cannot hold a door. It is let out by the next window of that gate, on either side, so the
@@ -93,6 +97,14 @@ way, by hand: on, wait, off for a lowered gate; off, wait, on for a raised one.
 - Nothing in the level can be lost for good and nobody can die: the only liquid is the lava seat,
   under a roof Air cannot get into.
 
+## Recovery, proved
+
+`node levels/touch_and_go/recovery.mjs` plays two mistakes and then wins (tick 2181): Fire walks into
+gate 1's hole instead of hopping it and stays in the pocket until the gate has shut over him (Air goes
+round again; the next press opens gate 1 and he jumps out on the far side), and then Fire walks the
+first belt instead of hopping it and reaches gate 2 after it has shut (Air goes round a third time;
+the run-down opens it for him where he waits). The rest of the level is then played as usual.
+
 ## Motor challenge, measured
 
 - **The window** of every gate, for someone already waiting at its edge: a hop started 10 to 110 ticks
@@ -101,7 +113,9 @@ way, by hand: on, wait, off for a lowered gate; off, wait, on for a raised one.
   after about 167 ticks and the gate then stays passable for 110 more. Hopping the belt, Fire reaches
   the second gate just as it opens, with the whole window in hand (he can lose about 1.5 s on the way
   and still make it); walking, he arrives 2.2 to 2.4 s after the turbine let go, a third to half a second after the gate shut. It
-  is the same for both runs. A miss costs one more trip round for Air, never the level.
+  is the same for both of Fire's runs. A miss costs one more trip round for Air, never the level.
+- **Air's run** from gate 3 to gate 4 on Fire's button: hopping, she reaches gate 4 10 ticks before it
+  opens; walking, 120 ticks after, just after it has shut. A miss costs one more press.
 
 ## Shortcuts that were closed
 
