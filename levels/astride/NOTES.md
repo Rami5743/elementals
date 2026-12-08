@@ -90,7 +90,9 @@ answers to board C in the wing, and only Earth and Water can get there.
 - **One body per plate**: shortcut script, fails at Gate A.
 - **Plates pressed from the bank.** The pit plates hang a tile below the floor everyone else walks
   on, so a body on the bank (even overhanging the pit's edge by its 4 px) is a whole tile above
-  their sensors; a jump across a pit goes up, never down into them.
+  their sensors; a jump across a pit goes up, never down into them. The pit plates hang over
+  liquid rather than standing on rock, but nothing can be underneath them (the liquid tile is solid
+  below its surface), so nobody presses one from below either. The rock plate stands on rock.
 - **Gate B can be held open with a head** (check's ? note). It skips nothing: Gate B is only ever
   opened by Fire and Air standing in their upstairs pits at once, and someone standing under it
   only lets the partner behind through on that same opening. Holding it does not let Fire and Air

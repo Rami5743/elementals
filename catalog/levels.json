@@ -2934,6 +2934,44 @@
   ]
  },
  {
+  "id": "astride",
+  "name": "Astride",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-pit-is-two-keys-only-its-owner-can-hold",
+  "ideas": [
+   "pit-pair-is-the-owners-double-key",
+   "seam-is-two-keys",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 390,
+  "line": "two plates sunk side by side in a pit one tile deep, over a two-tile pool of one element's liquid. Only the pool's owner can stand down there, and standing astride the join presses both: every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "opt:fan:lifts-fire-water",
+   "opt:required:4",
+   "opt:required:5",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "attendance",
   "name": "Attendance",
   "source": "mine",

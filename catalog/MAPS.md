@@ -16209,3 +16209,63 @@ Entities:
   *  gemEarth     gem        at (37,5)  earth
   *  gemAir       gem        at (7,3)  air
 ```
+
+## Astride (`astride`) — 4p, core `each-pit-is-two-keys-only-its-owner-can-hold`
+
+```
+Astride (astride) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ####################*..*.............^^#
+ 4  ####################.................^^#
+ 5  ####################.t...............^^#
+ 6  ###########################pp##pp##=#^^#
+ 7  ###########################VV##LL##.#^^#
+ 8  ###################################.#^^#
+ 9  ###################################.#^^#
+10  ###################################.#^^#
+11  ###################################.#^^#
+12  ###################################.#^^#
+13  ###################################.#^^#
+14  #...*...*D..............D............^^#
+15  #X.....X.D...XX.........D............^^#
+16  #X.....X.D@..XX@...p@.@.D............^^#
+17  ##pp#pp####pp###pp######S###############
+18  ##WW#MM####MM###WW######################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (10,16)  water (15,16)  air (20,16)  fire (22,16)
+Entities:
+  p  a_m1         plate      at (11,17)  -> gate_a
+  p  a_m2         plate      at (12,17)  -> gate_a
+  p  a_w1         plate      at (16,17)  -> gate_a
+  p  a_w2         plate      at (17,17)  -> gate_a
+  p  a_r          plate      at (19,16)  -> gate_a
+  p  c_w1         plate      at (2,17)  -> gate_a
+  p  c_w2         plate      at (3,17)  -> gate_a
+  p  c_m1         plate      at (5,17)  -> gate_a
+  p  c_m2         plate      at (6,17)  -> gate_a
+  t  torch        torch      at (21,5)  -> gate_a
+  D  gate_a       door       at (24,14)  1x3  <- a_m1, a_m2, a_w1, a_w2, a_r, c_w1, c_w2, c_m1, c_m2, torch (needs 5)
+  p  b_v1         plate      at (27,6)  -> gate_b
+  p  b_v2         plate      at (28,6)  -> gate_b
+  p  b_l1         plate      at (31,6)  -> gate_b
+  p  b_l2         plate      at (32,6)  -> gate_b
+  D  gate_b       door       at (9,14)  1x3  <- b_v1, b_v2, b_l1, b_l2 (needs 4)
+  ^  updraft      fan        at (37,3)  2x14  strength 2
+  *  gem_fire     gem        at (20,3)  fire
+  *  gem_air      gem        at (23,3)  air
+  *  gem_earth    gem        at (8,14)  earth
+  *  gem_water    gem        at (4,14)  water
+  "  sign_21      sign       at (10,14)  "Two plates over one pit: only its owner can stand on both."
+  X  exit_22      exit       at (1,15)  water
+  X  exit_23      exit       at (7,15)  earth
+  X  exit_24      exit       at (13,15)  fire
+  X  exit_25      exit       at (14,15)  air
+```
