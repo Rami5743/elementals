@@ -1,6 +1,6 @@
 // Astride: each pair of plates hangs over a two-tile pit of one element's liquid, so only the
 // pit's owner can stand on both at once (astride the join). Written as each player's steps.
-import { FOREVER, IN_LEFT, IN_DOWN, TILE, go, gone, goHome, jump, leap, runJump, until } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, IN_DOWN, TILE, companionScript, go, gone, goHome, jump, leap, runJump, until } from '../../kit.mjs';
 
 const openFull = (c, id) => c.ent(id).s.open >= 90;
 const lit = (c) => c.ent('torch').s.on === 1;
@@ -8,6 +8,7 @@ const inPit = (c) => c.me.grounded === 1 && c.bottom % TILE === 0 && [7, 18].inc
 const upstairs = (p) => p.y < 12 * TILE;
 const pastA = (p) => p.x > 25 * TILE;
 const wing = (p) => p.x < 9 * TILE;
+const bothWest = (c) => wing(c.player('earth')) && wing(c.player('water'));
 
 /** Stand in your pit astride the join of its two plates until `release` holds. */
 function straddle(say, seam, release) {
@@ -21,8 +22,9 @@ function straddle(say, seam, release) {
   };
 }
 
-/** Ride the updraft from the east hall and step off onto the upper floor. */
+/** From the east hall, ride the updraft and step off onto the upper floor. */
 function* rideUp(c) {
+  if (upstairs(c.me)) return;
   yield* go(c, 37.5);
   yield* until(c, () => c.bottom < 4 * TILE, 0, 600, 'rising');
   yield* until(c, () => upstairs(c.me) && c.me.grounded === 1, IN_LEFT, 300, 'stepping off');
@@ -35,7 +37,10 @@ function* dropDown(c) {
   yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
 }
 
-const bothWest = (c) => wing(c.player('earth')) && wing(c.player('water'));
+/** Walk left towards x while Gate B lets you, waiting at it while it is shut. */
+function* throughGateB(c, x) {
+  for (let t = 0; t < 20000 && c.tx > x; t++) yield openFull(c, 'gate_b') || c.tx < 9.6 || c.tx > 11 ? IN_LEFT : 0;
+}
 
 /** @type {import('../../kit.mjs').Companion} */
 const earth = [
@@ -45,7 +50,7 @@ const earth = [
     done: (c) => wing(c.me),
     *run(c) {
       if (inPit(c)) yield* leap(c, 10);
-      yield* go(c, 7.5);
+      yield* throughGateB(c, 7.8);
     },
   },
   {
@@ -76,8 +81,8 @@ const water = [
     done: (c) => wing(c.me),
     *run(c) {
       if (inPit(c)) yield* leap(c, 15);
-      if (c.tx > 12) yield* runJump(c, 15.6, 13.3, 10);
-      yield* go(c, 8.5);
+      if (c.tx > 12.5) yield* runJump(c, 15.6, 13.3, 10);
+      yield* throughGateB(c, 8.5);
     },
   },
   {
@@ -118,28 +123,20 @@ const air = [
     },
   },
   {
-    say: 'Through Gate A and up the updraft',
-    done: (c) => upstairs(c.me),
+    say: 'Through Gate A',
+    done: (c) => pastA(c.me) || bothWest(c),
     *run(c) {
-      if (!pastA(c.me)) {
-        yield* until(c, () => openFull(c, 'gate_a'), 0, FOREVER, 'gate A');
-        yield* go(c, 23);
-        yield* leap(c, 25.5);
-      }
+      yield* until(c, () => openFull(c, 'gate_a'), 0, FOREVER, 'gate A');
+      yield* go(c, 23);
+      yield* leap(c, 25.5);
+    },
+  },
+  {
+    say: 'Up the updraft and over to my gem',
+    done: (c) => gone(c, 'gem_air') || bothWest(c),
+    *run(c) {
       yield* rideUp(c);
-    },
-  },
-  {
-    say: 'Over the lava pit',
-    done: (c) => c.tx < 30.5 || gone(c, 'gem_air'),
-    *run(c) {
-      yield* runJump(c, 35, 33.4, 29.5);
-    },
-  },
-  {
-    say: 'Taking my gem',
-    done: (c) => gone(c, 'gem_air'),
-    *run(c) {
+      if (c.tx > 30.5) yield* runJump(c, 35, 33.4, 29.5);
       if (c.tx > 26) {
         yield* go(c, 27.5, { tol: 3 });
         yield* leap(c, 25);
@@ -148,7 +145,16 @@ const air = [
       yield* jump(c, 0);
     },
   },
-  straddle('Holding both mist plates for Gate B', 28, (c) => !upstairs(c.me) || bothWest(c)),
+  {
+    say: 'Holding both mist plates for Gate B',
+    done: (c) => bothWest(c),
+    *run(c) {
+      yield* rideUp(c);
+      if (c.tx > 30.5) yield* runJump(c, 35, 33.4, 29.5);
+      if (Math.abs(c.cx - 28 * TILE) > 6 || !inPit(c)) yield* go(c, 27.5, { tol: 3 });
+      yield* until(c, () => bothWest(c), 0, FOREVER, 'Earth and Water through Gate B');
+    },
+  },
   {
     say: 'Down the grating and back through Gate A',
     done: (c) => !pastA(c.me),
@@ -180,7 +186,7 @@ const air = [
 const fire = [
   {
     say: 'Through Gate A while three hold it',
-    done: (c) => pastA(c.me),
+    done: (c) => pastA(c.me) || bothWest(c),
     *run(c) {
       yield* until(c, () => openFull(c, 'gate_a'), 0, FOREVER, 'gate A');
       yield* go(c, 23);
@@ -188,16 +194,10 @@ const fire = [
     },
   },
   {
-    say: 'Up the updraft',
-    done: (c) => upstairs(c.me) || lit(c),
-    *run(c) {
-      yield* rideUp(c);
-    },
-  },
-  {
-    say: 'Lighting the torch',
+    say: 'Up the updraft to light the torch',
     done: (c) => lit(c),
     *run(c) {
+      yield* rideUp(c);
       if (c.tx > 30.5) {
         yield* go(c, 31.5);
         yield* leap(c, 30);
@@ -215,13 +215,15 @@ const fire = [
     },
   },
   {
-    say: 'Back over the mist pit',
-    done: (c) => c.tx > 29 || bothWest(c),
+    say: 'Holding both lava plates for Gate B',
+    done: (c) => bothWest(c),
     *run(c) {
-      yield* runJump(c, 23, 26.6, 30);
+      yield* rideUp(c);
+      if (c.tx < 29) yield* runJump(c, 23, 26.6, 30);
+      if (Math.abs(c.cx - 32 * TILE) > 6 || !inPit(c)) yield* go(c, 31.5, { tol: 3 });
+      yield* until(c, () => bothWest(c), 0, FOREVER, 'Earth and Water through Gate B');
     },
   },
-  straddle('Holding both lava plates for Gate B', 32, (c) => !upstairs(c.me) || bothWest(c)),
   {
     say: 'Down the grating and back through Gate A',
     done: (c) => !pastA(c.me),
@@ -244,21 +246,75 @@ const fire = [
   goHome(13),
 ];
 
+// ---- Shortcuts that must fail -------------------------------------------------------------------
+const hold = (x) => function* (c) { yield* go(c, x, { tol: 3 }); yield* until(c, () => false, 0, FOREVER, 'nothing'); };
+
+/** Fire stands at the sludge's edge under Gate A so it shuts on his head; Air leaves the rock plate and tries to follow him east (no torch). */
+const fireDoorstop = function* (c) {
+  yield* until(c, () => openFull(c, 'gate_a'), 0, 600, 'gate A');
+  yield* go(c, 22.6, { tol: 2 });
+  for (let t = 0; t < 600 && c.cx < 758; t++) yield t % 4 === 0 ? IN_RIGHT : 0; // creep to the sludge's lip
+  if (c.me.dead) throw new Error('fire fell in the sludge (the script, not the block)');
+  yield* until(c, () => c.ent('gate_a').s.open < 90, 0, 900, 'gate A to come down on his head');
+  for (let t = 0; t < 200; t++) yield 0;
+  yield* go(c, 30); // try to pass under it
+};
+const airFollows = function* (c) {
+  yield* go(c, 19);
+  yield* until(c, () => c.player('fire').x > 22.5 * TILE, 0, 900, 'Fire under the gate');
+  for (let t = 0; t < 60; t++) yield 0;
+  yield* go(c, 30); // off the rock plate and after him
+};
+
+/** Water leaves board A for the far side as soon as the torch burns, while Air stays on the rock plate. */
+const waterLeavesEarly = function* (c) {
+  yield* go(c, 16.5, { tol: 3 });
+  yield* until(c, () => lit(c), 0, 3000, 'the torch');
+  yield* leap(c, 18.2);
+  yield* go(c, 23);
+  yield* leap(c, 25.5);
+  yield* go(c, 30);
+};
+
+/** The wrong first plan: everybody on one plate each (Earth and Water in the middle of a plate, not astride). */
+const fireTriesTheGate = function* (c) {
+  for (let t = 0; t < 300; t++) yield 0;
+  yield* go(c, 23);
+  yield* leap(c, 25.5);
+  yield* go(c, 30);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       companions: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        {
+          name: 'Fire holds Gate A on his head and Air follows him, so the torch is never needed',
+          scripts: { earth: hold(11.5), water: hold(16.5), fire: fireDoorstop, air: airFollows },
+          maxTicks: 3000,
+        },
+        {
+          name: 'Water leaves for the far side once the torch burns (Air stays on the rock plate)',
+          scripts: { earth: hold(11.5), water: waterLeavesEarly, fire: companionScript(fire), air: hold(19) },
+          maxTicks: 4000,
+        },
+        {
+          name: 'One body per plate: Earth and Water stand in the middle of one plate each',
+          scripts: { earth: hold(11), water: hold(16), fire: fireTriesTheGate, air: hold(19) },
+          maxTicks: 2000,
+        },
+      ],
     },
   ],
   roles: {
     'fire,water,earth,air': {
-      fire: 'Runs through Gate A while the others hold it, lights the torch upstairs (a key that never lets go), then holds both lava plates for Gate B.',
-      water: 'Holds both water plates for Gate A, then, from the wing, both water plates that open Gate A again.',
-      earth: 'Holds both mud plates for Gate A, then, from the wing, both mud plates that open Gate A again.',
-      air: 'Holds the rock plate until the torch takes over its key, then holds both mist plates for Gate B.',
+      fire: 'Runs through Gate A while the others hold it, rides the updraft to light the torch (a key that never lets go), holds both lava plates for Gate B, then comes back through Gate A.',
+      water: 'Holds both water plates for Gate A, goes through Gate B behind Earth, and holds both water plates in the wing that open Gate A again.',
+      earth: 'Holds both mud plates for Gate A, goes through Gate B, and holds both mud plates in the wing that open Gate A again.',
+      air: 'Holds the rock plate until the torch takes over its key, holds both mist plates for Gate B, then comes back through Gate A.',
     },
   },
 };
