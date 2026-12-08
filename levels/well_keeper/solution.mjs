@@ -13,12 +13,24 @@ const lakeFrozen = (c) => c.ent('lake').s.on === 1;
 const galeOn = (c) => c.ent('key').s.on === 1;
 const onB = (p, row) => Math.abs(tileX(p) - 8) < 0.9 && Math.abs(feet(p) - row) < 3;
 const onA = (p) => tileX(p) > 2 && tileX(p) < 4 && p.grounded === 1;
+// How far Fire has got: 0 in the hall, 1 down in the pocket, 2 out on the belt/room/ramp,
+// 3 at the foot of the gale, 4 home. Steps read it so a character handed back mid-level
+// carries on from where it is instead of starting over.
+const fireStage = (c) => {
+  const f = P(c, 'fire'), x = tileX(f), y = feet(f);
+  if (f.inDoor === 1 || (x >= 24.5 && y <= BANK + 1)) return 4;
+  if (x >= 22.8 && y <= HALL + 1) return 3;
+  if ((x >= 7.5 && y > HALL + 1) || (x >= 17 && y <= HALL + 1)) return 2;
+  if (y >= POCKET - 1 && x < 7.5) return 1;
+  return 0;
+};
+const fireHome = (c) => fireStage(c) === 4;
 
 /** @type {import('../../kit.mjs').Companion} */
 const earth = [
   {
     say: 'Riding the right pan up to the bank',
-    done: (c) => feet(c.me) <= BANK + 1,
+    done: (c) => feet(c.me) <= BANK + 1 || fireHome(c),
     *run(c) {
       yield* go(c, 7.5);
       yield* until(c, () => feet(c.me) <= BANK + 1, 0, FOREVER, 'the rope to lift Earth');
@@ -26,7 +38,7 @@ const earth = [
   },
   {
     say: 'Crossing the ice to the gale key',
-    done: (c) => c.ent('key').s.on === 1,
+    done: (c) => c.ent('key').s.on === 1 || fireHome(c),
     *run(c) {
       yield* until(c, () => lakeFrozen(c), 0, FOREVER, 'the lake to freeze');
       yield* go(c, 18); // the gem
@@ -35,9 +47,9 @@ const earth = [
   },
   {
     say: 'Holding the gale for Fire',
-    done: (c) => P(c, 'fire').inDoor === 1,
+    done: (c) => fireHome(c),
     *run(c) {
-      yield* until(c, () => P(c, 'fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
+      yield* until(c, () => fireHome(c), 0, FOREVER, 'Fire to get home');
     },
   },
   {
@@ -81,7 +93,7 @@ const earth = [
 const water = [
   {
     say: 'Sinking with Fire to lift Earth',
-    done: (c) => feet(c.me) >= POCKET - 1,
+    done: (c) => feet(c.me) >= POCKET - 1 || fireHome(c),
     *run(c) {
       yield* until(c, () => onB(P(c, 'earth'), HALL), 0, FOREVER, 'Earth to board the right pan');
       yield* go(c, 2);
@@ -119,7 +131,7 @@ const water = [
 const fire = [
   {
     say: 'Sinking with Water to lift Earth',
-    done: (c) => feet(c.me) >= POCKET - 1,
+    done: (c) => fireStage(c) >= 1,
     *run(c) {
       yield* until(c, () => onB(P(c, 'earth'), HALL), 0, FOREVER, 'Earth to board the right pan');
       yield* go(c, 3);
@@ -128,7 +140,7 @@ const fire = [
   },
   {
     say: 'Out along the belt once Earth is off his pan',
-    done: (c) => c.tx >= 8 && feet(c.me) >= POCKET - 1,
+    done: (c) => fireStage(c) >= 2,
     *run(c) {
       // leaving before Earth is off the right pan would hand the rope back to him
       yield* until(c, () => feet(P(c, 'earth')) <= BANK + 1 && tileX(P(c, 'earth')) > 9.2, 0, FOREVER, 'Earth to step onto the bank');
@@ -137,7 +149,7 @@ const fire = [
   },
   {
     say: 'Up the ramp to the gale',
-    done: (c) => feet(c.me) <= HALL + 1 && c.tx >= 22.8,
+    done: (c) => fireStage(c) >= 3,
     *run(c) {
       yield* go(c, 22); // the gem
       yield* go(c, 23);
