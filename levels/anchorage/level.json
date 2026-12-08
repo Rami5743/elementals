@@ -1,0 +1,190 @@
+{
+  "id": "anchorage",
+  "name": "Anchorage",
+  "order": 295,
+  "description": "The bridge and the cage hang on one rope: nobody crosses unless someone across sits in the cage, and only Earth is heavy enough to send it up.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Watch the cage on the far bank when somebody steps onto the bridge.",
+    "The torch at the top of the shaft opens the door to the freeze pad as well as the exit gate.",
+    "The bridge holds you only while the cage holds at least as much as you. One seat is never enough for Earth.",
+    "Water goes round underneath and sits in the cage for Fire. Then Fire sits in the cage alone and Earth steps onto the bridge on purpose; Earth climbs out and does it again for Water."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "###############################....#####",
+    "##################################.#####",
+    "##################################.#####",
+    "##################################.#####",
+    "#................................#.#...#",
+    "#................................#.#...#",
+    "#......................................#",
+    "##=#########=.....###S#######=#=##.#####",
+    "##.#########......###########.#.########",
+    "##=#########=.....###########=#=########",
+    "##.#########......###########.#.########",
+    "##=#########=.....###########=#=########",
+    "##.#########..................#.########",
+    "##=#################WWW##MM####=########",
+    "##..............................########",
+    "####WWW#################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      9,
+      10
+    ],
+    "water": [
+      4,
+      10
+    ],
+    "earth": [
+      6,
+      10
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 13,
+      "y": 11,
+      "w": 5,
+      "to": [
+        34,
+        11,
+        1
+      ],
+      "range": 6,
+      "weights": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 18,
+      "y": 10,
+      "w": 3,
+      "targets": [
+        "weighgate"
+      ]
+    },
+    {
+      "id": "weighgate",
+      "type": "door",
+      "x": 21,
+      "y": 8,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 34,
+      "y": 4,
+      "targets": [
+        "gate",
+        "loftdoor"
+      ]
+    },
+    {
+      "id": "loftdoor",
+      "type": "door",
+      "x": 33,
+      "y": 4,
+      "h": 1
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 35,
+      "y": 10,
+      "h": 1
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 20,
+      "y": 17,
+      "w": 3,
+      "duration": 600
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 32,
+      "y": 4,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "gemFire",
+      "type": "gem",
+      "element": "fire",
+      "x": 31,
+      "y": 4
+    },
+    {
+      "id": "gemWater",
+      "type": "gem",
+      "element": "water",
+      "x": 34,
+      "y": 7
+    },
+    {
+      "id": "gemEarth",
+      "type": "gem",
+      "element": "earth",
+      "x": 28,
+      "y": 8
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 1,
+      "y": 8,
+      "text": "The bridge and the cage hang on one rope."
+    },
+    {
+      "id": "sign2",
+      "type": "sign",
+      "x": 22,
+      "y": 8,
+      "text": "This gate shuts while anything heavy is on the scale."
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 36,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 38,
+      "y": 9
+    }
+  ]
+}

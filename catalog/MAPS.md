@@ -10595,6 +10595,56 @@ Entities:
   X  exit_earth   exit       at (27,2)  earth
 ```
 
+## Anchorage (`anchorage`) — 3p, core `the-seat-that-holds-the-bridge-is-the-only-lift`
+
+```
+Anchorage (anchorage) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ###############################*fDt#####
+ 5  ##################################.#####
+ 6  ##################################.#####
+ 7  ##################################*#####
+ 8  #....................D......*....#.#...#
+ 9  #....................D...........#.#XXX#
+10  #...@.@..@........pppD.............DXXX#
+11  ##=#########=uuuuu###S#######=#=##u#####
+12  ##.#########......###########.#.########
+13  ##=#########=.....###########=#=########
+14  ##.#########......###########.#.########
+15  ##=#########=.....###########=#=########
+16  ##.#########..................#.########
+17  ##=#################WWW##MM####=########
+18  ##..............................########
+19  ####WWW#################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (9,10)  water (4,10)  earth (6,10)
+Entities:
+  u  rope         pulley     at (13,11)  5x1  range 6  second platform at (34,11)  platforms weigh 0 and 0.5
+  p  scale        plate      at (18,10)  3x1  -> weighgate  weight heavy
+  D  weighgate    door       at (21,8)  1x3  <- scale  invert
+  t  torch        torch      at (34,4)  -> gate, loftdoor
+  D  loftdoor     door       at (33,4)  <- torch
+  D  gate         door       at (35,10)  <- torch
+  W  pool         pool       at (20,17)  3x1  <- pad  duration 600
+  f  pad          freezepad  at (32,4)  -> pool
+  *  gemFire      gem        at (31,4)  fire
+  *  gemWater     gem        at (34,7)  water
+  *  gemEarth     gem        at (28,8)  earth
+  "  sign         sign       at (1,8)  "The bridge and the cage hang on one rope."
+  "  sign2        sign       at (22,8)  "This gate shuts while anything heavy is on the scale."
+  X  exit_13      exit       at (36,9)  earth
+  X  exit_14      exit       at (37,9)  water
+  X  exit_15      exit       at (38,9)  fire
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
