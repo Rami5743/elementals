@@ -73,7 +73,7 @@ const air = [
       // Touch the turbine only while Earth rides on Fire; otherwise stand off it so the gale dies
       // and anyone it took up comes back down.
       while (!on(c, 'lock2')) {
-        if (earthOn(c, 'fire')) yield* go(c, 14);
+        if (earthOn(c, 'fire')) yield* go(c, 12);
         else if (c.tx < 15.6) yield* go(c, 16);
         yield 0;
       }
@@ -152,7 +152,7 @@ const fire = [
     say: 'Starting the wind, then running for gate 1',
     done: (c) => pastGate1(c, 'fire'),
     *run(c) {
-      yield* go(c, 16);
+      yield* go(c, 19);
       yield* until(c, () => earthOn(c, 'air') && tileX(c, 'air') < 3, 0, FOREVER, 'Earth on Air in the shaft');
       yield* interact(c);
       yield* go(c, 27);
@@ -198,13 +198,120 @@ const fire = [
   },
 ];
 
+// Plays a list of companion steps as a plain script: always the first step that is not done.
+function* playSteps(c, steps) {
+  for (;;) {
+    const s = steps.find((st) => !st.done(c));
+    if (s) yield* s.run(c);
+    yield 0;
+  }
+}
+
+// --- Shortcuts that must fail -------------------------------------------------------------------
+
+// 1. Air starts the first wind itself and Fire just waits at the gate: Air runs from the button
+//    back to the shaft, Earth climbs on beside it, and Air steps in. The wind runs out first.
+const s1air = function* (c) {
+  yield* go(c, 19);
+  yield* interact(c);
+  yield* go(c, 3);
+  yield* until(c, () => earthOn(c, 'air'), 0, 300, 'Earth on my head');
+  yield* go(c, 2, { tol: 4 });
+  yield* playSteps(c, air.slice(1));
+};
+const s1earth = function* (c) {
+  yield* go(c, 5);
+  yield* until(c, () => on(c, 'start1') && tileX(c, 'air') < 4.2 && P(c, 'air').grounded === 1, 0, FOREVER, 'Air back by the shaft');
+  yield* climbOnto(c, 'air', 1);
+  yield* playSteps(c, earth.slice(1));
+};
+const s1fire = function* (c) {
+  yield* go(c, 27);
+  yield* until(c, () => open(c, 'gate1'), 0, FOREVER, 'gate 1 to open while I wait at it');
+  yield* overGate1(c);
+  yield* playSteps(c, fire.slice(1));
+};
+
+// 2. Fire skips the toggle and holds gate 1 on his head as the stack comes down; the others try
+//    to walk through under him. The sludge under the gate leaves nobody room to pass.
+const s2walk = (el) => function* (c) {
+  // ride the first wind as intended, then walk at the held gate
+  const steps = el === 'air' ? air : earth;
+  while (!pastGate1(c, 'fire')) { const s = steps.find((st) => !st.done(c)); if (s) yield* s.run(c); yield 0; }
+  yield* until(c, () => !on(c, 'wind1') && c.me.grounded === 1 && P(c, 'earth').grounded === 1, 0, FOREVER, 'landing');
+  if (el === 'earth') yield* go(c, 8);
+  yield* until(c, () => c.ent('gate1').s.open > 0, 0, FOREVER, 'gate 1 held up');
+  if (el === 'air') yield* until(c, () => tileX(c, 'earth') > 26, 0, FOREVER, 'Earth first');
+  yield* runJump(c, 26, 29, 33);
+  yield* playSteps(c, steps.slice(3));
+};
+const s2fire2 = function* (c) {
+  yield* fire[0].run(c);
+  // turn round and stand at the gate's far edge, over the sludge, until it comes down on me
+  yield* go(c, 30.75, { tol: 1 });
+  yield* until(c, () => false, 0, FOREVER, 'holding gate 1 on my head');
+};
+
+// 3. Round two the familiar way round: Air carries Earth up the gale and Fire waits at gate 2.
+//    Only Air can touch the turbine, and its 2.5 s run-down is spent before Air is back at the
+//    shaft with Earth on its head.
+const toRound2 = (steps, n) => function* (c) {
+  while (true) { const s = steps.slice(0, n).find((st) => !st.done(c)); if (!s) break; yield* s.run(c); yield 0; }
+};
+const s3airFull = function* (c) {
+  yield* toRound2(air, 4)(c);                 // through round one and up to the turbine
+  yield* until(c, () => tileX(c, 'earth') > 28.9 && upstairs(c, 'earth') && P(c, 'earth').grounded === 1, 0, FOREVER, 'Earth waiting by the shaft');
+  yield* go(c, 12);                            // start the gale
+  yield* go(c, 27.5);                          // back to the shaft, left of it
+  yield* until(c, () => earthOn(c, 'air'), 0, 300, 'Earth on my head');
+  yield* until(c, () => c.tx > 28.3, IN_RIGHT, 60, 'into the gale');
+  yield* holdAt(c, 28.5, () => pastGate2(c, 'fire'), FOREVER, 'Fire through gate 2');
+  yield* playSteps(c, air.slice(5));
+};
+const s3earth = function* (c) {
+  yield* toRound2(earth, 3)(c);
+  yield* until(c, () => upstairs(c, 'air'), 0, FOREVER, 'Air upstairs');
+  yield* climbRoom(c, 35);
+  yield* runJump(c, 31, 29.6, 29.6);
+  yield* go(c, 29.5);
+  yield* until(c, () => tileX(c, 'air') < 28.2 && tileX(c, 'air') > 26.8 && on(c, 'wind2'), 0, FOREVER, 'Air back beside the shaft');
+  yield* climbOnto(c, 'air', 1);
+  yield* until(c, () => on(c, 'lock2') || !on(c, 'wind2'), 0, FOREVER, 'the lock');
+  yield* until(c, () => false, 0, FOREVER, 'riding');
+};
+const s3fire = function* (c) {
+  yield* toRound2(fire, 2)(c);
+  yield* climbRoom(c, 37);
+  yield* until(c, () => upstairs(c, 'air') && tileX(c, 'air') < 17 && upstairs(c, 'earth'), 0, FOREVER, 'the others upstairs');
+  yield* runJump(c, 31, 29.6, 26);
+  yield* go(c, 15);
+  yield* until(c, () => open(c, 'gate2'), 0, FOREVER, 'gate 2 to open');
+  yield* overGate2(c);
+  yield* go(c, 8);
+};
+
+// Recovery: Fire presses the button and dawdles, so the wind dies with the stack in the air and
+// gate 1 shuts. Air and Earth come down where they went up, and Fire simply starts it again.
+const recFire = function* (c) {
+  yield* go(c, 19);
+  yield* until(c, () => earthOn(c, 'air') && tileX(c, 'air') < 3, 0, FOREVER, 'Earth on Air in the shaft');
+  yield* interact(c);
+  yield* until(c, () => on(c, 'lock1'), 0, 400, 'the key in the lock');
+  yield* until(c, () => !on(c, 'wind1'), 0, 600, 'the wind to die (I missed it)');
+  yield* playSteps(c, fire);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'earth', 'air'],
       companions: { fire, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air starts the first wind itself while Fire waits at gate 1', scripts: { fire: s1fire, earth: s1earth, air: s1air } },
+        { name: 'Fire holds gate 1 on his head instead of opening it', scripts: { fire: s2fire2, earth: s2walk('earth'), air: s2walk('air') } },
+        { name: 'Air carries Earth up the gale and Fire waits at gate 2', scripts: { fire: s3fire, earth: s3earth, air: s3airFull } },
+      ],
     },
   ],
   roles: {

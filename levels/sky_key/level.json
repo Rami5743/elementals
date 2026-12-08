@@ -73,8 +73,8 @@
       "id": "start1",
       "type": "button",
       "mode": "timed",
-      "duration": 300,
-      "x": 16,
+      "duration": 270,
+      "x": 19,
       "y": 18,
       "targets": [
         "wind1"
@@ -119,8 +119,8 @@
     {
       "id": "start2",
       "type": "turbine",
-      "duration": 150,
-      "x": 14,
+      "duration": 130,
+      "x": 12,
       "y": 12,
       "targets": [
         "wind2"

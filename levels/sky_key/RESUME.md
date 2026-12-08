@@ -11,9 +11,9 @@ below is open, and the third player — whoever started the wind — has to run 
   Fire stands in the pit, Earth drops on him, Air starts the gale, runs through gate2 (x=10), toggles
   open2 for the others. Exits air 6, earth 7, fire 8.
 ## Passes
-- check: solved 33.5 s, all partner tests pass (par provisional 4200)
+- check: No problems, 33.9 s; 3 shortcuts fail for the right reasons; gate1 fully open 116 ticks (1.9 s)
 ## Fails
-- nothing yet; no gems, no shortcuts, no NOTES
+- no gems, no NOTES/meta yet; button now x=19 (270 ticks), turbine x=12 (130 ticks)
 ## Next
 - gems (gem-spots), shortcut scripts (Air presses button 1; head-hold gate1/gate2; Air carries in round 2),
   window probe, recovery script, NOTES/meta/ideas, novelty, audit
