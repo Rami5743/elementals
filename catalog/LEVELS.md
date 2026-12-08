@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 284 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 285 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (96)
+## 2 players — this repo (97)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -411,6 +411,10 @@ Totals: 79 campaign levels, 284 in this repo, of which 11 now ship in the campai
   - idea: the one who sits on the lift's seat has to get up again, so that the lift carries his relief up to him.
   - ideas: seat-keeper-stands-up-to-send-his-relief-up, machine-strands-operator, twist-undo
   - features: ent:box ent:door ent:elevator ent:fan ent:plate opt:elevator:powered opt:fan:lifts-fire-water tile:lava tile:one-way tile:water
+- **Ice Lid** `ice_lid` (2p: fire+air) core=`each-notch-the-rider-is-held-at-opens-the-melters-next-gate` challenge=mind par=4200
+  - idea: a lift that stops under whatever is shut over its rider. Loaded, it waits for good the moment the top of its load meets a shut lid or a block of ice in its shaft; empty, it runs straight through both. Fire, who never rides it, opens the lid from a plate beside the shaft and melts the ice from a pocket on the far side, and each release lets the rider up one notch.
+  - ideas: ice-over-the-rider-is-a-ratchet-fire-releases, machine-strands-operator, lift-as-floor
+  - features: ent:door ent:elevator ent:ice ent:plate opt:elevator:loop tile:one-way
 
 ## 2 players — campaign (34)
 

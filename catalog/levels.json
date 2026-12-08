@@ -6909,6 +6909,36 @@
   ]
  },
  {
+  "id": "ice_lid",
+  "name": "Ice Lid",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-notch-the-rider-is-held-at-opens-the-melters-next-gate",
+  "ideas": [
+   "ice-over-the-rider-is-a-ratchet-fire-releases",
+   "machine-strands-operator",
+   "lift-as-floor"
+  ],
+  "order": 196,
+  "line": "a lift that stops under whatever is shut over its rider. Loaded, it waits for good the moment the top of its load meets a shut lid or a block of ice in its shaft; empty, it runs straight through both. Fire, who never rides it, opens the lid from a plate beside the shaft and melts the ice from a pocket on the far side, and each release lets the rider up one notch.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:ice",
+   "ent:plate",
+   "opt:elevator:loop",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "intermediate_stop",
   "name": "Intermediate Stop",
   "source": "mine",

@@ -2,7 +2,7 @@
   "id": "ice_lid",
   "name": "Ice Lid",
   "order": 196,
-  "description": "The lift stops under the ice and waits there with whoever rides it.",
+  "description": "The lift stops under the lid and under the ice, and waits there with whoever rides it.",
   "supports": [
     [
       "fire",
@@ -12,8 +12,8 @@
   "parTicks": 4200,
   "hints": [
     "Ride the lift and see where it stops, and what the stop holds down.",
-    "A loaded lift waits under ice for as long as it is loaded. Fire melts ice by touching it, from the side too.",
-    "Air stays on the lift. Each time Fire melts the block over her head, she rises to the next one, and that opens his next door."
+    "A lift with someone on it waits under a shut lid or a block of ice for as long as she stays on it; empty, it runs straight through both. The plate beside the lid opens it, and Fire melts ice by touching it, from the side too.",
+    "Air stays on the lift. Her first stop opens Fire's cell; he stands on the plate by the lid to let her up to the ice, and that stop opens his way round to the far side of the ice."
   ],
   "tiles": [
     "########################################",
@@ -154,7 +154,7 @@
       "type": "sign",
       "x": 22,
       "y": 15,
-      "text": "The lift waits under ice."
+      "text": "A rider waits under the lid or the ice."
     }
   ]
 }

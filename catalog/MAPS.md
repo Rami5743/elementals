@@ -5068,6 +5068,53 @@ Entities:
   "  sign_12      sign       at (3,3)  "The lift goes down only while the seat is held."
 ```
 
+## Ice Lid (`ice_lid`) — 2p, core `each-notch-the-rider-is-held-at-opens-the-melters-next-gate`
+
+```
+Ice Lid (ice_lid) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########...........................#####
+ 2  ########.......................X.X.#####
+ 3  ########.......................X.X.#####
+ 4  #########==#########=#==################
+ 5  #########..#########.#...*##############
+ 6  #########==#########.#==..##############
+ 7  #########..#########I.....##############
+ 8  #########==#########p###################
+ 9  #########....D.....#.###################
+10  #########==..D.....#.###################
+11  #########....D.....pD###################
+12  ###############==###p###################
+13  ###############..###.###################
+14  ###############==###.###################
+15  ##.....D.........###........*..#########
+16  ##.....D.......==###...........#########
+17  ##.@...D...............@.......#########
+18  ####################E###################
+19  ####################.###################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (3,17)  air (23,17)
+Entities:
+  E  lift         elevator   at (20,18)  mode loop  speed 1.5  pause 90  path (20,18)-(20,4)
+  D  lid          door       at (20,11)  <- lidplate
+  p  lidplate     plate      at (19,11)  -> lid
+  I  high         ice        at (20,7)
+  p  seat1        plate      at (20,12)  -> cellgate
+  p  seat2        plate      at (20,8)  -> gate2
+  D  cellgate     door       at (7,15)  1x3  <- seat1
+  D  gate2        door       at (13,9)  1x3  <- seat2
+  X  exit_8       exit       at (31,2)  fire
+  X  exit_9       exit       at (33,2)  air
+  *  airgem       gem        at (28,15)  air
+  *  firegem      gem        at (25,5)  fire
+  "  sign_12      sign       at (22,15)  "A rider waits under the lid or the ice."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

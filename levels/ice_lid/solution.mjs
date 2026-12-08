@@ -1,9 +1,9 @@
-// Ice Lid — a loaded lift stops for good under ice in its shaft (an empty one passes straight
-// through), and Fire, who never rides it, melts the ice from pockets beside the shaft. Air rides
-// and waits under the low block: her seat plate opens Fire's cell. Fire climbs to the pocket
-// beside that block and melts it over her head: she rises one tile to wait under the high block,
-// and that seat opens his next gate (while the cell gate shuts behind him). He goes round over the
-// loft and down to the pocket beside the high block, melts it, and she rides on up to the loft.
+// Ice Lid — a loaded lift stops for good under a shut door or a block of ice in its shaft (an empty
+// one passes straight through both). Air rides and waits under the lid: her seat plate opens Fire's
+// cell. Fire climbs to the pocket beside the lid and stands on its plate: the lid opens over her
+// head, she rises to wait under the ice, and that seat opens his next gate (while the cell gate
+// shuts behind him, and the lid shuts under her when he walks off). He goes round over the loft and
+// down to the pocket beside the ice, melts it, and she rides on up to the loft.
 import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, leap, until, wait } from '../../kit.mjs';
 
 const grounded = (c) => c.me.grounded === 1;
@@ -135,7 +135,7 @@ function* airRidesHuggingThePocket(c) {
   yield* until(c, () => false, 0, 6000, 'home');
 }
 
-/** Fire melts the low block and keeps walking (and hopping) east, onto Air's head as she rises. */
+/** Fire stands on the lid plate and keeps walking (and hopping) east, onto Air's head as she rises through the open lid. */
 function* fireStepsOntoHerHead(c) {
   yield* until(c, () => c.ent('cellgate').s.open >= 90, 0, 3000, 'the cell gate to open');
   yield* go(c, 15.5);
@@ -211,8 +211,8 @@ export const solutions = {
       elements: ['fire', 'air'],
       companions: { fire, air },
       shortcuts: [
-        { name: 'Fire walks off the pocket onto Air\'s head as the low block goes (Air in the middle of the lift)', scripts: { fire: fireStepsOntoHerHead, air: airRidesNormally } },
-        { name: 'Fire walks off the pocket onto Air\'s head as the low block goes (Air at the pocket edge of the lift)', scripts: { fire: fireStepsOntoHerHead, air: airRidesHuggingThePocket } },
+        { name: 'Fire walks off the pocket onto Air\'s head as the lid opens (Air in the middle of the lift)', scripts: { fire: fireStepsOntoHerHead, air: airRidesNormally } },
+        { name: 'Fire walks off the pocket onto Air\'s head as the lid opens (Air at the pocket edge of the lift)', scripts: { fire: fireStepsOntoHerHead, air: airRidesHuggingThePocket } },
         { name: 'Air hops at the foot of the shaft to flick the low seat, Fire slips out and rides', scripts: { fire: fireSlipsOutAndRides, air: airHopsAtTheFoot } },
         { name: 'Air walks round into Fire\'s side and climbs his road to the loft', scripts: { fire: fireWaitsInHisCell, air: airClimbsFiresRoad } },
       ],
@@ -220,8 +220,8 @@ export const solutions = {
   ],
   roles: {
     'fire,air': {
-      air: 'Rides the lift and waits under the ice: the plate under her opens Fire\'s next gate.',
-      fire: 'Melts the ice over Air\'s head from the pockets beside the shaft, one block at a time.',
+      air: 'Rides the lift and waits under the lid, then under the ice: each seat she holds opens Fire\'s next gate.',
+      fire: 'Opens the lid over Air\'s head from the plate beside it, then goes the long way round to melt the ice over her from the far side.',
     },
   },
 };
