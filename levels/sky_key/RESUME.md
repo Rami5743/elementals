@@ -4,15 +4,16 @@
 Earth is the key: a heavy plate hangs at the top of an updraft shaft, and only Earth riding on a
 flier's head reaches it (no wind lifts Earth, no flier is heavy). While the key hangs there the gate
 below is open, and the third player — whoever started the wind — has to run it before the wind stops.
-- Round 1 (lower hall): fan 1.54 (lifts Air, not Fire) on a timed button far from the gate. Air carries
-  Earth, Fire presses the button and runs ~14 tiles through D1 (motor window), then toggles D1 open
-  from the far side for the others.
-- Round 2 (upper hall): gale 2.7 on a turbine (Air only), so Air must start it and Fire must carry
-  Earth. Air runs through D2, toggles it from the exits room.
-- Sludge under both gates (no head-holding).
+- Round 1 (lower hall): fan 1.54 (lifts Air, not Fire) on a timed button (300 ticks) at x=16. Air carries
+  Earth up shaft x=2 into lock1, Fire presses the button and runs 14 tiles to gate1 (x=30, sludge
+  under it), then toggles open1 at x=35 so the others follow.
+- Round 2 (upper hall): gale 2.7 in shaft x=28 with a 1-wide pit; turbine (Air only, 150 ticks) at x=14.
+  Fire stands in the pit, Earth drops on him, Air starts the gale, runs through gate2 (x=10), toggles
+  open2 for the others. Exits air 6, earth 7, fire 8.
 ## Passes
-- scaffold only
+- check: solved 33.5 s, all partner tests pass (par provisional 4200)
 ## Fails
-- n/a
+- nothing yet; no gems, no shortcuts, no NOTES
 ## Next
-- generator, level.json, solution
+- gems (gem-spots), shortcut scripts (Air presses button 1; head-hold gate1/gate2; Air carries in round 2),
+  window probe, recovery script, NOTES/meta/ideas, novelty, audit
