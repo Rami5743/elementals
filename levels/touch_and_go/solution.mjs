@@ -1,9 +1,10 @@
 // Touch and Go: each player's steps (see docs/SOLUTIONS.md). They record the replay `check` tests
 // and play as computer partners.
-import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, jump, until } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, until } from '../../kit.mjs';
 
 const FLOOR_Y = 18 * TILE;
 const G1 = 6, G2 = 18, G3 = 21, G4 = 32, FAN = 15;
+const X = { 1: G1, 2: G2, 3: G3, 4: G4 };
 // a gate's two doors share one column; it is passable while both bottoms are well above the floor
 const bottom = (c, id) => { const e = c.ent(id); return e.def.y + e.def.h - e.s.open; };
 const clear = (c, n, px = 72) => bottom(c, `g${n}A`) <= FLOOR_Y - px && bottom(c, `g${n}B`) <= FLOOR_Y - px;
@@ -11,26 +12,51 @@ const shut = (c, n) => bottom(c, `g${n}A`) > FLOOR_Y - 40 || bottom(c, `g${n}B`)
 const past = (p, col) => p.x > (col + 1) * TILE + 2;
 const at = (p, col) => p.grounded === 1 && Math.abs(p.x + 11 - (col + 0.5) * TILE) < 12;
 const fullyUp = (c, n) => c.ent(`g${n}A`).s.open >= 480;
-const X = { 1: G1, 2: G2, 3: G3, 4: G4 };
+
+// a hopping run to tile x: the belts run west faster than anyone walks comfortably against them, and
+// a jump leaves the belt's push behind
+function* bound(c, x, max = 900) {
+  const goal = (x + 0.5) * TILE;
+  let h = 0, held = true; // the jump bit may still be held from the step before: release it first
+  for (let t = 0; t < max; t++) {
+    const d = goal - c.cx;
+    if (Math.abs(d) < 24 && c.me.grounded === 1) return;
+    if (c.me.grounded === 1 && !held) h = 12;
+    const jumpNow = h-- > 0 && Math.abs(d) > 40;
+    held = jumpNow;
+    yield (d > 0 ? IN_RIGHT : IN_LEFT) | (jumpNow ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element} could not bound to ${x} (at ${c.tx.toFixed(1)})`);
+}
+
+// run right, jumping for the first `hold` ticks, until pred()
+function* hopRight(c, pred, hold, max, what) {
+  yield 0; // release Jump first: it is edge-triggered
+  for (let t = 0; t < max; t++) {
+    if (pred()) return;
+    yield IN_RIGHT | (t < hold ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element}: ${what}`);
+}
+
+function* toGate(c, n, what) {
+  yield* bound(c, X[n] - 1);
+  yield* go(c, X[n] - 1, { tol: 3 });
+  yield* until(c, () => clear(c, n), 0, FOREVER, what);
+}
 
 // hop the one-tile hole under gate n, heading right, from the tile left of it
 function* hopThrough(c, n, what) {
-  const col = X[n];
-  yield* go(c, col - 1, { tol: 3 });
-  yield* until(c, () => clear(c, n), 0, FOREVER, what);
-  let t = 0;
-  yield* until(c, () => c.cx > (col + 1) * TILE + 14 && c.me.grounded === 1, IN_RIGHT | (t++ < 10 ? IN_JUMP : 0), 120, `${what}: the hop`);
+  yield* toGate(c, n, what);
+  yield* hopRight(c, () => c.cx > (X[n] + 1) * TILE + 14 && c.me.grounded === 1, 10, 120, `${what}: the hop`);
 }
 
 // the same, but dropping into the pocket under the gate for the gem there and jumping out of it on the
 // far side before the gate shuts again
 function* dipThrough(c, n, what) {
-  const col = X[n];
-  yield* go(c, col - 1, { tol: 3 });
-  yield* until(c, () => clear(c, n), 0, FOREVER, what);
+  yield* toGate(c, n, what);
   yield* until(c, () => c.me.y > 18.5 * TILE && c.me.grounded === 1, IN_RIGHT, 60, `${what}: into the pocket`);
-  let t = 0;
-  yield* until(c, () => c.cx > (col + 1) * TILE + 14 && c.me.grounded === 1 && c.me.y < 18 * TILE, IN_RIGHT | (t++ < 12 ? IN_JUMP : 0), 120, `${what}: out of the pocket`);
+  yield* hopRight(c, () => c.cx > (X[n] + 1) * TILE + 14 && c.me.grounded === 1 && c.me.y < 18 * TILE, 12, 120, `${what}: out of the pocket`);
 }
 
 // a key turned for a partner waiting at gate n: wait until the portcullis is right up and the partner
@@ -56,7 +82,7 @@ const fire = [
     *run(c) { yield* hopThrough(c, 1, 'gate 1 to open'); },
   },
   {
-    say: 'Racing to the second gate before the turbine runs down, and the gem under it',
+    say: 'Hopping against the belt to the second gate before the turbine runs down, gem on the way',
     done: (c) => past(c.me, G2) && c.me.y < 18 * TILE,
     *run(c) { yield* dipThrough(c, 2, 'gate 2 to open'); },
   },
@@ -66,7 +92,7 @@ const fire = [
     *run(c) { yield* hopThrough(c, 3, 'gate 3 to open'); },
   },
   {
-    say: 'Racing to the last gate before the turbine runs down',
+    say: 'Hopping against the belt to the last gate before the turbine runs down',
     done: (c) => past(c.me, G4),
     *run(c) { yield* hopThrough(c, 4, 'gate 4 to open'); },
   },
@@ -88,21 +114,28 @@ const fire = [
   goHome(36),
 ];
 
-// Air: from the loft, west along it and down the chute into the first middle room
+// Air: from the breeze or the loft, west along the loft and down the chute into the first middle room
 function* getDown(c) {
   if (c.me.y < 13 * TILE) yield* until(c, () => c.me.y > 13 * TILE && c.me.grounded === 1, IN_LEFT, 900, 'the chute');
 }
 
+// one trip round: jump into the breeze (past the turbine) when ready(), then back down the chute
 function* rideToTurbine(c, ready, what) {
-  yield* getDown(c);
-  yield* go(c, FAN + 1, { tol: 4 });
+  // restart-safe: wherever Air is, finish the loop she is on before starting a new one
+  yield* until(c, () => c.me.grounded === 1 || c.me.y < 13 * TILE, 0, 300, 'landing');
+  if (c.me.y < 13 * TILE) { yield* getDown(c); return; }
+  // hop only as far as the belt goes: a hop under the breeze would be caught by it
+  if (c.cx < (FAN - 2) * TILE) yield* bound(c, FAN - 2);
+  yield* go(c, FAN + 0.5, { tol: 4 });
   yield* until(c, () => ready(c) && c.ent('T').s.on === 0, 0, FOREVER, what);
-  // jump up into the breeze; it carries Air past the turbine to the loft
+  yield 0;
   yield* until(c, () => c.ent('T').s.on === 1, IN_JUMP, 400, 'the turbine');
   yield* until(c, () => c.me.y < 4.4 * TILE, 0, 400, 'the top of the breeze');
+  yield* getDown(c);
 }
 
 const fireAt = (c, n) => at(c.player('fire'), X[n] - 1);
+const inHall = (c) => c.me.grounded === 1 && c.me.y > 13 * TILE;
 
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
@@ -113,12 +146,12 @@ const air = [
   },
   {
     say: 'Riding the breeze past the turbine once Fire is at the first gate',
-    done: (c) => past(c.player('fire'), G1),
+    done: (c) => past(c.player('fire'), G1) && inHall(c),
     *run(c) { yield* rideToTurbine(c, (c) => fireAt(c, 1) && fullyUp(c, 1), 'Fire at gate 1'); },
   },
   {
     say: 'Coming round again to touch the turbine for Fire',
-    done: (c) => past(c.player('fire'), G4),
+    done: (c) => past(c.player('fire'), G4) && inHall(c),
     *run(c) {
       yield* rideToTurbine(c, (c) =>
         (fireAt(c, 2) && !fullyUp(c, 2)) || (fireAt(c, 3) && fullyUp(c, 3)) || (fireAt(c, 4) && !fullyUp(c, 4)),
