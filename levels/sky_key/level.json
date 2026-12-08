@@ -1,0 +1,192 @@
+{
+  "id": "sky_key",
+  "name": "Sky Key",
+  "order": 296,
+  "description": "The key is Earth, and the lock is up in the wind.",
+  "supports": [
+    [
+      "fire",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5100,
+  "tiles": [
+    "########################################",
+    "############################.###########",
+    "############################.###########",
+    "##.#########################.###########",
+    "##.#########################.###########",
+    "##.#########################.###########",
+    "##.#########################.###########",
+    "##.#########################.###########",
+    "##.#########################.###########",
+    "##.#########################.###########",
+    "##.##..................................#",
+    "##.##..................................#",
+    "##.##..................................#",
+    "##.#######S#################.####======#",
+    "##.#########################.####......#",
+    "##.##############################======#",
+    "##.....................................#",
+    "##...............................======#",
+    "##.....................................#",
+    "##############################S#########",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      2,
+      18
+    ],
+    "earth": [
+      5,
+      18
+    ],
+    "fire": [
+      9,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "wind1",
+      "type": "fan",
+      "x": 2,
+      "y": 3,
+      "w": 1,
+      "h": 16,
+      "strength": 1.54
+    },
+    {
+      "id": "lock1",
+      "type": "plate",
+      "x": 2,
+      "y": 3,
+      "weight": "heavy",
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
+      "id": "start1",
+      "type": "button",
+      "mode": "timed",
+      "duration": 270,
+      "x": 19,
+      "y": 18,
+      "targets": [
+        "wind1"
+      ]
+    },
+    {
+      "id": "gate1",
+      "type": "door",
+      "x": 30,
+      "y": 16,
+      "h": 3
+    },
+    {
+      "id": "open1",
+      "type": "button",
+      "mode": "toggle",
+      "x": 35,
+      "y": 18,
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
+      "id": "wind2",
+      "type": "fan",
+      "x": 28,
+      "y": 1,
+      "w": 1,
+      "h": 14,
+      "strength": 2.7
+    },
+    {
+      "id": "lock2",
+      "type": "plate",
+      "x": 28,
+      "y": 1,
+      "weight": "heavy",
+      "targets": [
+        "gate2"
+      ]
+    },
+    {
+      "id": "start2",
+      "type": "turbine",
+      "duration": 130,
+      "x": 12,
+      "y": 12,
+      "targets": [
+        "wind2"
+      ]
+    },
+    {
+      "id": "gate2",
+      "type": "door",
+      "x": 10,
+      "y": 10,
+      "h": 3
+    },
+    {
+      "id": "open2",
+      "type": "button",
+      "mode": "toggle",
+      "x": 5,
+      "y": 12,
+      "targets": [
+        "gate2"
+      ]
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 6,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 7,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 8,
+      "y": 11
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 23,
+      "y": 16
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 12,
+      "y": 16
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 38,
+      "y": 10
+    }
+  ],
+  "hints": [
+    "Look at the top of each shaft: those plates are heavy, so only Earth can press them, and no wind lifts Earth.",
+    "Earth rides up standing on someone's head. The weak wind lifts only Air with a rider; the gale lifts Fire with one too.",
+    "Whoever starts the wind has to run through the gate while Earth is up there, then press the button behind it for the other two.",
+    "Upstairs only Air can turn the turbine, so this time Air runs and Fire carries Earth. Stand in the pit first, Earth on top, and only then start the gale."
+  ]
+}

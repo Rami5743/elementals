@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 289 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (98)
@@ -561,7 +561,7 @@ Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (96)
+## 3 players — this repo (98)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -944,6 +944,14 @@ Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campai
   - idea: a counterweight you push out of your own cage. The rope's cage and its pan hang side by side, flush with one floor, so the heavy player can stand in the cage and push the stone across onto the pan beside it: the moment it leaves his cage, the rope carries him up. Nobody else can ever send Earth up, so he sends himself, last.
   - ideas: push-your-counterweight-off-your-own-cage, old-ballast-hangs-the-cage-out-of-reach
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:pulley opt:pool-timed opt:required:2 opt:seesaw-range tile:lava tile:one-way tile:water
+- **Anchorage** `anchorage` (3p: fire+water+earth) core=`the-seat-that-holds-the-bridge-is-the-only-lift` challenge=mind par=3900
+  - idea: the far-bank seat that holds a rope bridge is also the only lift to the torch and the freeze pad above it, so a crossing that fails on purpose is how anybody goes up.
+  - ideas: anchor-seat-is-the-only-lift, freeze-bridge, twist-stranding
+  - features: ent:door ent:freezepad ent:plate ent:pool ent:pulley ent:torch opt:heavy-plate opt:invert:door opt:pool-timed opt:seesaw-range tile:mud tile:one-way tile:sludge tile:water
+- **Sky Key** `sky_key` (3p: fire+earth+air) core=`earth-is-the-key-flown-into-the-lock-while-the-wind-starter-runs-the-gate` challenge=motor par=5100
+  - idea: a heavy plate hung at the top of an updraft is a lock only Earth fits, and Earth only gets there standing on a flier's head; while the key hangs in the lock a gate far down the hall is open, and the one who started the wind has to run it.
+  - ideas: key-flown-into-the-lock, switch-picks-the-runner, fan-passenger, timed-window
+  - features: ent:button ent:door ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:button:toggle opt:fan:hang-time opt:fan:lifts-all opt:heavy-plate opt:turbine-timed tile:one-way tile:sludge
 
 ## 3 players — campaign (30)
 
@@ -1069,7 +1077,7 @@ Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (92)
+## 4 players — this repo (93)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1432,6 +1440,10 @@ Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campai
   - idea: a rolling stone in a valley comes back. Sent down into the halfpipe it crosses the bottom, climbs about a tile up the far slope and rolls back down, so it stays on the far side only against somebody who followed it in and is *below* it when it turns (`halfpipe-catch-from-behind`).
   - ideas: halfpipe-catch-from-behind, belt-cargo, twist-stranding
   - features: ent:belt ent:boulder ent:box ent:door ent:elevator ent:freezepad ent:lever ent:plate ent:pool ent:turbine opt:belt:walkable opt:elevator:powered opt:heavy-plate opt:invert:door opt:pool-timed opt:rolling-boulder opt:turbine-timed opt:wide-door tile:one-way tile:slope tile:sludge tile:water
+- **Astride** `astride` (4p: fire+water+earth+air) core=`each-pit-is-two-keys-only-its-owner-can-hold` challenge=mind par=4200
+  - idea: two plates side by side in a pit under a grating, over two tiles of one element's liquid. Only the liquid's owner can go down there (Down through the grating; anyone else would die), and standing on the join between the two plates presses both. Every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.
+  - ideas: pit-pair-is-the-owners-double-key, seam-is-two-keys, machine-strands-operator, twist-order
+  - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:required:4 opt:required:5 tile:lava tile:mist tile:mud tile:one-way tile:sludge tile:water
 
 ## 4 players — campaign (23)
 
