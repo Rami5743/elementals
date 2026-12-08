@@ -13,10 +13,10 @@ reaches, which opens Earth's exit. The stone has two claims: the scale and the i
 Idea key (to coin): stone-hat-relieves-the-rider.
 
 ## Passes
-nothing yet (scaffold only)
+level.json valid; solution reaches phase 2 (Water carries the stone inside).
 
 ## Fails
 -
 
 ## Next
-generator, level.json, solution.
+fix Earth climbing onto the shelf; then shortcuts, recovery, notes.
