@@ -1,0 +1,137 @@
+{
+  "id": "parole",
+  "name": "Parole",
+  "order": 198,
+  "description": "Water's cell is under the ice she makes, and its key is on top.",
+  "supports": [
+    [
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "The plate in the middle of the ice tunnel opens the door of the cell under it.",
+    "Water can only leave the cell by stepping off the freeze pad, so the ice starts to go while Air holds the door.",
+    "Air releases Water on the way out and runs east before the thaw; later Water goes back down and Air releases her again on the way home."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##########################...........###",
+    "##########################...........###",
+    "#.........################===........###",
+    "#.........################.............#",
+    "#.........################.............#",
+    "#......................................#",
+    "########=#WWWWWWWWWWWWWWWW########=#####",
+    "########.###...........................#",
+    "########........................==.....#",
+    "########WWWW...........................#",
+    "############..................==.......#",
+    "############...........................#",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      6,
+      11
+    ],
+    "water": [
+      7,
+      11
+    ]
+  },
+  "entities": [
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 3,
+      "y": 8,
+      "h": 4,
+      "latch": true
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 1,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 10,
+      "y": 12,
+      "w": 16,
+      "duration": 420
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 13,
+      "y": 17,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "x": 17,
+      "y": 11,
+      "targets": [
+        "cell"
+      ]
+    },
+    {
+      "id": "cell",
+      "type": "door",
+      "x": 24,
+      "y": 13,
+      "h": 5
+    },
+    {
+      "id": "flames",
+      "type": "firewall",
+      "x": 37,
+      "y": 9,
+      "h": 3
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 38,
+      "y": 11,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 27,
+      "y": 7
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 21,
+      "y": 14
+    }
+  ]
+}
