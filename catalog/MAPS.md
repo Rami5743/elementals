@@ -16521,3 +16521,51 @@ Entities:
   X  exit_28      exit       at (13,15)  fire
   X  exit_29      exit       at (16,15)  air
 ```
+
+## Casting Vote (`casting_vote`) — 4p, core `air-casts-the-half-that-lifts-earth-and-the-ballast-becomes-waters-stand-in`
+
+```
+Casting Vote (casting_vote) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  #..............^^*.....................#
+ 8  #..............^^...*..................#
+ 9  #.*............^^..............X.X.X.X.#
+10  ##########...x.^^.....O........X.X.X.X.#
+11  ############.##^^##.########.###########
+12  ############.##^^##.########.###########
+13  ############u##^^##.########.###########
+14  ############.##^^##.########.###########
+15  ############.##^^##.########.###########
+16  ##########.....^^............###########
+17  ##########*....^^............###########
+18  ##########.....^^...@@@..@.pp###########
+19  ##########p#.######u####################
+20  ##########W#############################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (21,18)  water (20,18)  earth (25,18)  air (22,18)
+Entities:
+  u  rope         pulley     at (12,13)  speed 0.5  range 6  second platform at (19,19)
+  ^  wind         fan        at (15,7)  2x12  <- anvil, float (needs 2)  strength 2
+  p  anvil        plate      at (27,18)  2x1  -> wind  weight heavy
+  p  float        plate      at (10,19)  -> wind
+  x  crate        box        at (13,10)
+  O  stone        boulder    at (22,10)
+  *  gemFire      gem        at (2,9)  fire
+  *  gemWater     gem        at (10,17)  water
+  *  gemEarth     gem        at (20,8)  earth
+  *  gemAir       gem        at (17,7)  air
+  X  exit_10      exit       at (31,9)  earth
+  X  exit_11      exit       at (33,9)  fire
+  X  exit_12      exit       at (35,9)  water
+  X  exit_13      exit       at (37,9)  air
+```

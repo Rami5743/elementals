@@ -1,0 +1,171 @@
+{
+  "id": "casting_vote",
+  "name": "Casting Vote",
+  "order": 391,
+  "description": "Earth weighs what Fire and the crate weigh together. Air decides.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "The wind only blows while both plates are held, and Earth cannot ride it. How does Earth get upstairs?",
+    "On the rope Fire weighs 1, the crate 1, Earth 2 and Air only a half. Equal sides do not move.",
+    "Crate and Fire on the rope tie with Earth; Air on top decides. The crate then stays below on Water's plate, and Earth drops the stone onto his."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "##########.............................#",
+    "############.##..##.########.###########",
+    "############.##..##.########.###########",
+    "############.##..##.########.###########",
+    "############.##..##.########.###########",
+    "############.##..##.########.###########",
+    "##########...................###########",
+    "##########...................###########",
+    "##########...................###########",
+    "##########.#.######.####################",
+    "##########W#############################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      21,
+      18
+    ],
+    "water": [
+      20,
+      18
+    ],
+    "earth": [
+      25,
+      18
+    ],
+    "air": [
+      22,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "type": "pulley",
+      "id": "rope",
+      "x": 12,
+      "y": 13,
+      "w": 1,
+      "to": [
+        19,
+        19
+      ],
+      "range": 6,
+      "speed": 0.5
+    },
+    {
+      "type": "fan",
+      "id": "wind",
+      "x": 15,
+      "y": 7,
+      "w": 2,
+      "h": 12,
+      "strength": 2,
+      "required": 2
+    },
+    {
+      "type": "plate",
+      "id": "anvil",
+      "x": 27,
+      "y": 18,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "wind"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "float",
+      "x": 10,
+      "y": 19,
+      "targets": [
+        "wind"
+      ]
+    },
+    {
+      "type": "box",
+      "id": "crate",
+      "x": 13,
+      "y": 10
+    },
+    {
+      "type": "boulder",
+      "id": "stone",
+      "x": 22,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "id": "gemFire",
+      "element": "fire",
+      "x": 2,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "id": "gemWater",
+      "element": "water",
+      "x": 10,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "id": "gemEarth",
+      "element": "earth",
+      "x": 20,
+      "y": 8
+    },
+    {
+      "type": "gem",
+      "id": "gemAir",
+      "element": "air",
+      "x": 17,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 31,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 33,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 35,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 37,
+      "y": 9
+    }
+  ]
+}
