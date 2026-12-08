@@ -1,22 +1,18 @@
 # RESUME: hatted_scale (Water + Earth, motor off)
 
-## Design (concept milestone)
-A heavy plate (the "scale") hangs one body above the middle of a pool of water, out of reach of
-every bank. Only Water can wade out under it, and only something heavy riding on her head weighs
-it. The obvious key is Earth on Water's head, and it opens the gate, but then nobody is free to
-walk through it. The stone (only Earth can push it) has to be worn by Water as a hat instead
-(Earth pushes it onto a grating, Water jumps up under it), so the stone holds the scale while
-Earth goes through. Phase 2: Earth holds the gate from inside on a heavy plate, Water walks the
-hat through and has it scraped off by a lintel onto a second heavy plate on an island only she
-reaches, which opens Earth's exit. The stone has two claims: the scale and the island.
-
-Idea key (to coin): stone-hat-relieves-the-rider.
+## Design
+Scale (heavy plate) hung one body above a trapdoor that drops anything heavy on its feet. Only a heavy
+rider on Water presses it. Earth on her head is the obvious key and useless (nobody free). The stone,
+pushed by Earth out of the attic onto a grating floor, is worn by Water (she comes up under it from
+the cellar). Stone holds the scale, Earth goes in and holds the gate on the post, Water carries the
+stone in, Earth steps up on the shelf, the shelf scrapes the stone onto the post: gate and Earth door
+open.
 
 ## Passes
-level.json valid; solution reaches phase 2 (Water carries the stone inside).
+check says No problems (solve 14.6 s) on the committed level.json.
 
 ## Fails
--
+solve far below 30 s.
 
 ## Next
-fix Earth climbing onto the shelf; then shortcuts, recovery, notes.
+add phase: Earth reaches the attic only on Water's head (ladder), lengthen; notes, recovery, idea key.

@@ -2,7 +2,7 @@
   "id": "hatted_scale",
   "name": "Hatted Scale",
   "order": 199,
-  "description": "The scale over the trapdoor wants something heavy on Water's head. Earth is the obvious hat.",
+  "description": "A scale hangs over a trapdoor that drops anything heavy. Earth is the obvious weight for it, and the wrong one.",
   "supports": [
     [
       "water",
@@ -13,7 +13,7 @@
   "hints": [
     "With Earth on Water's head the gate opens, but then who walks through it?",
     "A stone lying on a grating goes onto the head of whoever jumps up under it.",
-    "Stone on Water at the scale, Earth through and onto the plate inside, then Water carries the stone in and walks it under the low shelf."
+    "Stone on Water at the scale, Earth through and onto the plate inside. Then Water carries the stone in and walks it under the low shelf."
   ],
   "tiles": [
     "########################################",
@@ -27,52 +27,52 @@
     "########################################",
     "########################################",
     "########################################",
+    "#........########......................#",
+    "#........########......................#",
     "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#.........#..#####..#..................#",
-    "#..........==.....==..............####.#",
-    "#......................................#",
-    "#....=##################################",
-    "#.....##################################",
+    "#........#########.....................#",
+    "#................................#####.#",
+    "#.....#................................#",
+    "##....#=================################",
+    "##......................################",
     "########################################",
     "########################################",
     "########################################"
   ],
   "spawns": {
     "water": [
-      9,
+      13,
       16
     ],
     "earth": [
-      11,
-      16
+      10,
+      13
     ]
   },
   "entities": [
     {
-      "id": "bridge",
+      "id": "trapdoor",
       "type": "door",
-      "x": 1,
+      "x": 2,
       "y": 17,
       "w": 4,
       "h": 1
     },
     {
-      "id": "floor_scale",
+      "id": "trap_plate",
       "type": "plate",
-      "x": 1,
+      "x": 2,
       "y": 16,
       "w": 4,
       "weight": "heavy",
       "targets": [
-        "bridge"
+        "trapdoor"
       ]
     },
     {
       "id": "scale",
       "type": "plate",
-      "x": 2,
+      "x": 3,
       "y": 15,
       "w": 2,
       "weight": "heavy",
@@ -83,7 +83,7 @@
     {
       "id": "stone",
       "type": "boulder",
-      "x": 15,
+      "x": 12,
       "y": 13
     },
     {
@@ -96,18 +96,26 @@
     {
       "id": "post",
       "type": "plate",
-      "x": 33,
+      "x": 32,
       "y": 16,
       "weight": "heavy",
       "targets": [
-        "gate"
+        "gate",
+        "earth_door"
       ]
+    },
+    {
+      "id": "earth_door",
+      "type": "door",
+      "x": 35,
+      "y": 11,
+      "h": 4
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 7,
-      "y": 15
+      "x": 36,
+      "y": 13
     },
     {
       "type": "exit",
@@ -119,7 +127,7 @@
       "type": "sign",
       "x": 1,
       "y": 11,
-      "text": "The floor gives way under anything heavy."
+      "text": "The trapdoor drops anything heavy."
     }
   ]
 }
