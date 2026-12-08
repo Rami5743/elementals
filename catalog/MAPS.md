@@ -10748,6 +10748,54 @@ Entities:
   *  gem_air      gem        at (38,10)  air
 ```
 
+## Well Keeper (`well_keeper`) — 3p, core `water-freezes-the-lake-by-sinking-as-counterweight`
+
+```
+Well Keeper (well_keeper) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ######....*..........###^..#############
+ 2  ######...........X...###^..#############
+ 3  ######...........X..p###^.X#############
+ 4  #######..#WWWWW#########^.X#############
+ 5  #######..###############^###############
+ 6  #######..###############^###############
+ 7  #.....*.................^..#############
+ 8  #.......................^..#############
+ 9  #...@@.uu@..............^..#############
+10  #puu##############==####################
+11  #W..#############../####################
+12  ##..############../#####################
+13  ##..###########../######################
+14  ##..##########../#######################
+15  ##..#########../########################
+16  ##..####...#../#########################
+17  ##..####..*../##########################
+18  ##..X###..../###########################
+19  ##ffX....../############################
+20  ##..#>>>################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (4,9)  fire (5,9)  earth (9,9)
+Entities:
+  u  rope         pulley     at (2,10)  2x1  range 10  ratio 2  second platform at (7,9)  platforms weigh 0 and 1
+  f  pad          freezepad  at (2,19)  2x1  -> lake
+  W  lake         pool       at (10,4)  5x1  <- pad  duration 300
+  >  belt         belt       at (5,20)  3x1  speed 4
+  ^  gale         fan        at (24,1)  1x9  <- seat, key (needs 2)  strength 2
+  p  seat         plate      at (1,10)  -> gale
+  p  key          plate      at (20,3)  -> gale  weight heavy
+  X  exit_7       exit       at (4,18)  earth
+  X  exit_8       exit       at (17,2)  water
+  X  exit_9       exit       at (26,3)  fire
+  *  gem_10       gem        at (10,17)  fire
+  *  gem_11       gem        at (6,7)  water
+  *  gem_12       gem        at (10,1)  earth
+  "  sign_13      sign       at (10,7)  "Geared rope: the right pan pulls half."
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

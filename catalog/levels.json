@@ -12460,6 +12460,45 @@
   ]
  },
  {
+  "id": "well_keeper",
+  "name": "Well Keeper",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "water-freezes-the-lake-by-sinking-as-counterweight",
+  "ideas": [
+   "freezer-is-the-counterweight",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 297,
+  "line": "the freezer is the counterweight. The only freeze pad hangs at the bottom of a rope well that nobody can walk into, so the lake upstairs freezes only when Water rides down there as weight, and the rope is geared so that it takes both light players to lift Earth.",
+  "tokens": [
+   "ent:belt",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "opt:belt:blocks-all",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "wellspring",
   "name": "Wellspring",
   "source": "mine",
