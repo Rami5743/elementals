@@ -1,7 +1,7 @@
 // Astride: each pair of plates lies in a pit under a grating, over two tiles of one element's
 // liquid, so only the pit's owner can drop in and stand on both at once (astride the join).
 // Written as each player's steps.
-import { FOREVER, IN_LEFT, IN_RIGHT, IN_DOWN, TILE, companionScript, go, gone, goHome, jump, leap, runJump, until } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, IN_DOWN, IN_JUMP, TILE, companionScript, go, gone, goHome, jump, leap, runJump, until } from '../../kit.mjs';
 
 const openFull = (c, id) => c.ent(id).s.open >= 90;
 const lit = (c) => c.ent('torch').s.on === 1;
@@ -66,31 +66,32 @@ function* eastThroughA(c) {
 
 const gateBOpenForUs = (c) => openFull(c, 'gate_b') && pastA(c.player('fire')) && pastA(c.player('air'));
 
+/** Water, in the wing: through her own pit (one deep) and out of it onto the pad at x=1. */
+function* toThePad(c) {
+  if (c.tx < 1.6 && c.me.grounded === 1) return;
+  if (!inPit(c)) yield* go(c, 2.5, { tol: 4 });
+  for (let t = 0; t < 120 && !(c.me.grounded === 1 && c.tx < 1.7 && c.bottom <= 17 * TILE); t++) yield IN_LEFT | (t < 14 ? IN_JUMP : 0);
+  if (c.tx > 1.7) throw new Error('water could not climb out onto the pad');
+}
+
 /** @type {import('../../kit.mjs').Companion} */
 const earth = [
-  straddle('Holding both mud plates for Gate A', 16, (c) => wing(c.me) || c.tx < 14 || (gateBOpenForUs(c) && frozen(c))),
+  straddle('Holding both mud plates for Gate A', 15, (c) => wing(c.me) || c.tx > 16.5 || gateBOpenForUs(c)),
   {
-    say: 'Over the frozen ford onto the heavy plate',
-    done: (c) => wing(c.me) || earthOnWeight(c) || c.player('water').x < 4 * TILE,
+    say: 'On the heavy plate: my weight opens the wing gate for Water',
+    done: (c) => wing(c.me) || c.player('water').x < 5 * TILE,
     *run(c) {
       yield* outOfPit(c);
-      yield* until(c, () => frozen(c), 0, FOREVER, 'the ford to freeze');
-      yield* go(c, 10);
+      yield* go(c, 23);
+      yield* until(c, () => c.player('water').x < 5 * TILE, 0, FOREVER, 'Water inside the wing gate');
     },
   },
   {
-    say: 'Holding the wing gate open for Water with my weight',
-    done: (c) => wing(c.me) || c.player('water').x < 4 * TILE,
-    *run(c) {
-      yield* go(c, 10);
-      yield* until(c, () => c.player('water').x < 4 * TILE, 0, FOREVER, 'Water through the wing gate');
-    },
-  },
-  {
-    say: 'Through Gate B into the wing',
+    say: 'Back west over the ford Water froze, through Gate B',
     done: (c) => wing(c.me),
     *run(c) {
-      yield* until(c, () => openFull(c, 'gate_b'), 0, FOREVER, 'gate B');
+      yield* go(c, 13.2);
+      yield* until(c, () => frozen(c) && openFull(c, 'gate_b'), 0, FOREVER, 'the ford frozen and Gate B open');
       yield* go(c, 8.4);
     },
   },
@@ -115,30 +116,29 @@ const earth = [
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
-  straddle('Holding both water plates for Gate A', 20, (c) => c.tx < 17.5 || gateBOpenForUs(c)),
+  straddle('Holding both water plates for Gate A', 19, (c) => wing(c.me) || c.tx < 16.5 || (earthOnWeight(c) && openFull(c, 'gate_w'))),
   {
-    say: 'On the freeze pad until Earth is over the ford',
-    done: (c) => c.tx < 17.5 || c.player('earth').x < 10.6 * TILE,
+    say: 'Through Gate B and the wing gate Earth holds, onto the freeze pad',
+    done: (c) => c.tx < 1.6 || c.player('earth').x < 9 * TILE,
     *run(c) {
       yield* outOfPit(c);
-      yield* go(c, 18);
-      yield* until(c, () => c.player('earth').x < 10.6 * TILE, 0, FOREVER, 'Earth over the ford');
+      yield* until(c, () => openFull(c, 'gate_w') && openFull(c, 'gate_b'), 0, FOREVER, 'the wing gate');
+      yield* toThePad(c);
     },
   },
   {
-    say: 'Through Gate B and the wing gate',
-    done: (c) => c.tx < 4.5,
+    say: 'On the freeze pad until Earth is over the ford',
+    done: (c) => c.player('earth').x < 9 * TILE,
     *run(c) {
-      yield* until(c, () => earthOnWeight(c) && openFull(c, 'gate_w') && openFull(c, 'gate_b'), 0, FOREVER, 'Earth on the heavy plate');
-      yield* go(c, 3.5, { tol: 4 });
+      yield* toThePad(c);
+      yield* until(c, () => c.player('earth').x < 9 * TILE, 0, FOREVER, 'Earth over the ford');
     },
   },
   {
     say: 'Taking my gem',
     done: (c) => gone(c, 'gem_water'),
     *run(c) {
-      if (c.tx > 1.6) yield* leap(c, 1); // over (or out of) her own pit
-      yield* go(c, 1);
+      yield* toThePad(c);
       yield* jump(c, 0);
     },
   },
@@ -147,8 +147,8 @@ const water = [
     say: 'Out of the pit and home',
     done: (c) => c.me.inDoor === 1,
     *run(c) {
-      if (inPit(c)) yield* leap(c, 1);
-      yield* go(c, 1);
+      if (inPit(c)) yield* leap(c, 4);
+      yield* go(c, 4);
       yield* until(c, () => c.me.inDoor === 1, 0, FOREVER, 'home');
     },
   },
@@ -200,7 +200,7 @@ const air = [
       yield* westThroughA(c, (c) => c.player('fire').x < 24 * TILE);
     },
   },
-  goHome(17),
+  goHome(16),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -245,7 +245,7 @@ const fire = [
       yield* westThroughA(c, () => true);
     },
   },
-  goHome(14),
+  goHome(13),
 ];
 
 // ---- Shortcuts that must fail -------------------------------------------------------------------
@@ -275,7 +275,7 @@ const airFollows = function* (c) {
 
 /** Water leaves board A for the far side as soon as the torch burns, while Air stays on the rock plate. */
 const waterLeavesEarly = function* (c) {
-  yield* go(c, 19.5, { tol: 3 });
+  yield* go(c, 18.5, { tol: 3 });
   yield* until(c, () => inPit(c), IN_DOWN, 120, 'dropping into the pit');
   yield* until(c, () => lit(c), 0, 3000, 'the torch');
   yield* outOfPit(c);
@@ -292,20 +292,13 @@ const fireTriesTheGate = function* (c) {
   yield* go(c, 32);
 };
 
-/** Water skips the ford job: she goes west on her own (she can wade her own ford) and Earth has no way over. */
+/** Water skips the ford job: once in the wing she goes straight to her pit, never to the freeze pad. */
 const waterAlone = function* (c) {
   yield* companionScript(water.slice(0, 1))(c);
   yield* outOfPit(c);
-  yield* go(c, 8.4);
+  yield* until(c, () => openFull(c, 'gate_w') && openFull(c, 'gate_b'), 0, 3000, 'the wing gate');
+  yield* go(c, 2.5, { tol: 4 });
   yield* until(c, () => false, 0, FOREVER, 'nothing');
-};
-/** Earth walks west only on frozen ford, else waits at its edge. */
-const earthWaits = function* (c) {
-  yield* companionScript(earth.slice(0, 1))(c);
-  yield* outOfPit(c);
-  yield* go(c, 14);
-  yield* until(c, () => frozen(c), 0, FOREVER, 'the ford to freeze');
-  yield* go(c, 8.4);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -317,22 +310,22 @@ export const solutions = {
       shortcuts: [
         {
           name: 'Fire holds Gate A on his head and Air follows him, so the torch is never needed',
-          scripts: { earth: hold(15.5, true), water: hold(19.5, true), fire: fireDoorstop, air: airFollows },
+          scripts: { earth: hold(14.5, true), water: hold(18.5, true), fire: fireDoorstop, air: airFollows },
           maxTicks: 3000,
         },
         {
           name: 'Water leaves for the far side once the torch burns (Air stays on the rock plate)',
-          scripts: { earth: hold(15.5, true), water: waterLeavesEarly, fire: companionScript(fire), air: hold(21) },
+          scripts: { earth: hold(14.5, true), water: waterLeavesEarly, fire: companionScript(fire), air: hold(21) },
           maxTicks: 4000,
         },
         {
           name: 'One body per plate: Earth and Water stand in the middle of one plate each',
-          scripts: { earth: hold(15, true), water: hold(19, true), fire: fireTriesTheGate, air: hold(21) },
+          scripts: { earth: hold(14, true), water: hold(18, true), fire: fireTriesTheGate, air: hold(21) },
           maxTicks: 2000,
         },
         {
           name: 'Water goes west without freezing the ford for Earth',
-          scripts: { earth: earthWaits, water: waterAlone, fire: companionScript(fire), air: companionScript(air) },
+          scripts: { earth: companionScript(earth), water: waterAlone, fire: companionScript(fire), air: companionScript(air) },
           maxTicks: 6000,
         },
       ],
