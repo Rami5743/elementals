@@ -25,9 +25,10 @@ export const outOfCell = (p) => (p.x + 11) / T > 24.9 && p.y > 12 * T;
 /** Down through the ledge, along the crawl and into the cell, onto the pad. */
 export function* intoCell(c) {
   if (c.me.y < 12 * T) {
-    yield* go(c, 8);
-    yield* until(c, () => c.me.y > 13 * T, IN_DOWN, 120, 'the drop into the crawl');
-    yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the crawl');
+    yield* go(c, 8, { tol: 3 });
+    // Down through the ledge onto the trapdoor, which sinks under Water (not under Air) to the crawl
+    yield* until(c, () => c.me.y > 12.3 * T, IN_DOWN, 60, 'down through the ledge');
+    yield* until(c, () => c.me.y + 30 >= 15 * T - 2, 0, 240, 'the trapdoor down to the crawl');
   }
   yield* until(c, () => inCell(c.me) && c.me.grounded === 1, IN_RIGHT, 300, 'the cell');
   yield* go(c, 13);

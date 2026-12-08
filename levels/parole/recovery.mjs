@@ -1,16 +1,20 @@
 // Recovery proof for Parole: `node levels/parole/recovery.mjs` from the kit folder.
-// It plays the two mistakes players make first, recovers from both and wins. Exits non-zero if it fails.
+// It plays the three mistakes players make first, recovers from each and wins. Exits non-zero if it fails.
 //
 // 1. Water swims straight through the tunnel at the start (it is her own water) and stands on the
 //    yard plate beside the cell door, waiting for the turbine. Air cannot follow: nobody is freezing
 //    the tunnel. Water swims back, goes down the crawl into the cell and freezes it after all.
+// 0. When Water goes down through the ledge, Air follows her down. The trapdoor under the ledge
+//    sinks only under Water (a snatch block makes its counterweight pull 3/4: Water 1 sinks it, Air
+//    1/2 does not), so once Water has walked off into the crawl it carries Air back up, and Air jumps
+//    out through the ledge. She never reaches the water.
 // 2. Air stands on the key and lets Water out, but then walks home WEST, the way she came, and the
 //    ice thaws behind her: Air is stranded at home, Water in the east room. Water swims back, goes down
 //    the crawl again and freezes the tunnel; Air crosses to the key again, lets her out a second time
 //    and this time runs EAST. From there the level is played as usual: yard plate and turbine
 //    together, Water back down a third time, Air on the key on her way home.
 import fs from 'node:fs';
-import { Director, FOREVER, TILE, go, jump, until } from '../../kit.mjs';
+import { Director, FOREVER, IN_DOWN, TILE, go, jump, until } from '../../kit.mjs';
 import { airOnKey, frozen, gateOpen, intoCell, outOfCell, releaseMe, upToHall, waterOnPad, yardHeld } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
@@ -46,6 +50,17 @@ const water = function* (c) {
 const air = function* (c) {
   yield* until(c, () => c.has('water-swam-east'), 0, FOREVER, 'Water to swim off east');
   if (frozen(c)) throw new Error('the tunnel froze with Water out of the cell');
+  // mistake 0: when Water comes back and goes down through the ledge, Air follows her down
+  yield* until(c, () => c.player('water').y > 12.3 * T && c.player('water').x < 9 * T, 0, FOREVER, 'Water going down');
+  yield* go(c, 8, { tol: 3 });
+  yield* until(c, () => c.me.y > 12 * T, IN_DOWN, 60, 'down through the ledge after Water');
+  // the trapdoor does not sink under Air alone: once Water has walked off into the crawl it carries Air back up
+  yield* until(c, () => c.me.grounded === 1 && c.me.y < 12.5 * T && c.player('water').y > 15 * T, 0, 600, 'the trapdoor back up');
+  if (c.me.dead) throw new Error('air died following Water down');
+  yield* jump(c, 0); // up through the ledge again
+  yield* until(c, () => c.me.grounded === 1 && c.me.y < 12 * T, 0, 120, 'back on the hall floor');
+  c.flag('air-followed-and-climbed-out');
+  yield* go(c, 6);
   yield* until(c, () => frozen(c), 0, FOREVER, 'the ice');
   yield* go(c, 17.5);
   yield* until(c, () => outOfCell(c.player('water')), 0, FOREVER, 'Water out of the cell');
@@ -72,7 +87,7 @@ const d = new Director(level, ['water', 'air']);
 try {
   d.run({ water, air }, { maxTicks: 20000 });
   if (d.state.deaths) throw new Error(`${d.state.deaths} death(s)`);
-  console.log(`recovery ok: Water swimming east too early, and Air running home west after the first release (won at tick ${d.state.tick})`);
+  console.log(`recovery ok: Water swimming east too early, Air following Water down the trapdoor, and Air running home west after the first release (won at tick ${d.state.tick})`);
 } catch (e) {
   console.error(`recovery FAILED: ${e.message}`);
   process.exit(1);
