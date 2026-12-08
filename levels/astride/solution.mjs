@@ -1,10 +1,10 @@
 // Astride: each pair of plates hangs over a two-tile pit of one element's liquid, so only the
 // pit's owner can stand on both at once (astride the join). Written as each player's steps.
-import { FOREVER, IN_LEFT, IN_DOWN, TILE, go, goHome, leap, runJump, until } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_DOWN, TILE, go, gone, goHome, jump, leap, runJump, until } from '../../kit.mjs';
 
 const openFull = (c, id) => c.ent(id).s.open >= 90;
 const lit = (c) => c.ent('torch').s.on === 1;
-const inPit = (c) => c.me.grounded === 1 && c.bottom % TILE === 0 && [10, 18].includes(c.bottom / TILE);
+const inPit = (c) => c.me.grounded === 1 && c.bottom % TILE === 0 && [7, 18].includes(c.bottom / TILE);
 const upstairs = (p) => p.y < 12 * TILE;
 const pastA = (p) => p.x > 25 * TILE;
 const wing = (p) => p.x < 9 * TILE;
@@ -24,7 +24,7 @@ function straddle(say, seam, release) {
 /** Ride the updraft from the east hall and step off onto the upper floor. */
 function* rideUp(c) {
   yield* go(c, 37.5);
-  yield* until(c, () => c.bottom < 7 * TILE, 0, 600, 'rising');
+  yield* until(c, () => c.bottom < 4 * TILE, 0, 600, 'rising');
   yield* until(c, () => upstairs(c.me) && c.me.grounded === 1, IN_LEFT, 300, 'stepping off');
 }
 
@@ -46,6 +46,14 @@ const earth = [
     *run(c) {
       if (inPit(c)) yield* leap(c, 10);
       yield* go(c, 7.5);
+    },
+  },
+  {
+    say: 'Taking my gem',
+    done: (c) => gone(c, 'gem_earth'),
+    *run(c) {
+      yield* go(c, 8);
+      yield* jump(c, 0);
     },
   },
   straddle('Holding both mud plates in the wing: Gate A again', 6, (c) => c.player('fire').inDoor === 1 && c.player('air').inDoor === 1),
@@ -77,6 +85,14 @@ const water = [
     done: (c) => c.tx < 4.95,
     *run(c) {
       yield* runJump(c, 8.5, 7.3, 3);
+    },
+  },
+  {
+    say: 'Taking my gem',
+    done: (c) => gone(c, 'gem_water'),
+    *run(c) {
+      yield* go(c, 4);
+      yield* jump(c, 0);
     },
   },
   straddle('Holding both water plates in the wing: Gate A again', 3, (c) => c.player('fire').inDoor === 1 && c.player('air').inDoor === 1),
@@ -115,9 +131,21 @@ const air = [
   },
   {
     say: 'Over the lava pit',
-    done: (c) => c.tx < 30.5 || bothWest(c),
+    done: (c) => c.tx < 30.5 || gone(c, 'gem_air'),
     *run(c) {
       yield* runJump(c, 35, 33.4, 29.5);
+    },
+  },
+  {
+    say: 'Taking my gem',
+    done: (c) => gone(c, 'gem_air'),
+    *run(c) {
+      if (c.tx > 26) {
+        yield* go(c, 27.5, { tol: 3 });
+        yield* leap(c, 25);
+      }
+      yield* go(c, 23);
+      yield* jump(c, 0);
     },
   },
   straddle('Holding both mist plates for Gate B', 28, (c) => !upstairs(c.me) || bothWest(c)),
@@ -137,7 +165,15 @@ const air = [
       yield* runJump(c, 27.5, 25.4, 22.5);
     },
   },
-  goHome(21),
+  {
+    say: 'Over the water pit',
+    done: (c) => c.tx < 15.95,
+    *run(c) {
+      yield* until(c, () => c.player('fire').x < 15 * TILE, 0, FOREVER, 'Fire over the pit');
+      yield* runJump(c, 21.5, 18.2, 14.5);
+    },
+  },
+  goHome(14),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -171,6 +207,14 @@ const fire = [
     },
   },
   {
+    say: 'Taking my gem',
+    done: (c) => gone(c, 'gem_fire'),
+    *run(c) {
+      yield* go(c, 20.4, { tol: 4 });
+      yield* jump(c, 0);
+    },
+  },
+  {
     say: 'Back over the mist pit',
     done: (c) => c.tx > 29 || bothWest(c),
     *run(c) {
@@ -197,7 +241,7 @@ const fire = [
       yield* runJump(c, 21.5, 18.2, 14);
     },
   },
-  goHome(14),
+  goHome(13),
 ];
 
 /** @type {import('../../kit.mjs').Solutions} */
