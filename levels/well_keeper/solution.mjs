@@ -21,6 +21,7 @@ const onB = (p, row) => Math.abs(tileX(p) - 8) < 0.9 && Math.abs(feet(p) - row) 
 const onA = (p) => tileX(p) > 2 && tileX(p) < 4 && p.grounded === 1;
 // The right pan rests a tile above the hall floor: hop onto it from either side.
 function* boardB(c) {
+  if (c.tx > 10.6) yield* go(c, 9.7);
   // (landing on a partner's head on the way is fine: hop again from there)
   for (let i = 0; i < 3 && !onB(c.me, BLOW); i++) yield* jump(c, c.tx > 8 ? -1 : 1, { steerUntil: 8 });
   yield* go(c, 7.5);
@@ -174,8 +175,10 @@ const water = [
     *run(c) {
       yield* until(c, () => feet(c.me) <= HALL + 1, 0, FOREVER, 'the rope to lift Water');
       yield* go(c, 4.4);
-      yield* until(c, () => tileX(P(c, 'earth')) < 6.9 && feet(P(c, 'earth')) === HALL, 0, FOREVER, 'Earth to step off the right pan');
-      yield* boardB(c); // over Earth's head and onto the pan
+      while (!onB(c.me, BLOW)) {
+        yield* until(c, () => c.ent('rope').s.d === 0 && tileX(P(c, 'earth')) < 6.9 && feet(P(c, 'earth')) === HALL, 0, FOREVER, 'Earth to step off the right pan');
+        yield* boardB(c); // over Earth's head and onto the pan
+      }
       yield* until(c, () => feet(c.me) <= BANK + 1, 0, FOREVER, 'the rope to lift Water');
     },
   },
@@ -311,6 +314,8 @@ const fireOffEarthsHead = {
   },
   water: forever,
 };
+
+export { boardB, hopOverB, onA, onB, feet, tileX, BLOW, BANK, HALL, POCKET };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
