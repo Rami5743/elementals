@@ -2,7 +2,7 @@
 // both held, and Earth goes up only on the rope, against more than his own weight. The crate and Fire
 // weigh what Earth weighs; Air's half decides. The crate comes down as the ballast and stays down as
 // Water's stand-in; Earth, once up, drops the boulder onto his own plate as his.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, leap, steerTo, until } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, runJump, steerTo, until } from '../../kit.mjs';
 
 const P = (c, el) => c.player(el);
 const W = { fire: 22, water: 22, earth: 26, air: 20 };
@@ -15,6 +15,7 @@ export const crateOnRope = (c) => Math.abs(ent(c, 'crate').x - (12 * TILE + 2)) 
 export const crateOnFloat = (c) => ent(c, 'crate').y > 17 * TILE && Math.abs(ent(c, 'crate').x - (11 * TILE + 2)) <= 8;
 export const stoneDropped = (c) => ent(c, 'stone').y > 12 * TILE;
 export const windOn = (c) => ent(c, 'wind').on === 1;
+export const gotGem = (c, el) => c.state.gems[el] >= 1;
 // The ride has happened: the rope is down, or something that only follows it has. Every step
 // before the ride is done once this is true, so a partner handed back mid-level picks up after it.
 export const afterRide = (c) => ropeDown(c) || stoneDropped(c) || crateOnFloat(c) || upstairs(c, 'earth');
@@ -40,9 +41,10 @@ export function* toTheWind(c) {
 }
 /** Along the top floor to the door at x. */
 export function* home(c, x) {
+  if (c.tx < 7) { yield* go(c, 6); yield* leap(c, 9.5); } // from the left ledge over the wind's mouth
   if (c.tx < 12) { yield* go(c, 11); yield* leap(c, 13.5); } // over the rope's well
   if (c.tx < 20) { yield* go(c, 18); yield* leap(c, 20.5); } // over the far end of the rope
-  if (c.tx < 25) { yield* go(c, 24); yield* leap(c, 26.5); } // over the stone shaft
+  if (c.tx < 28) { yield* go(c, 27); yield* leap(c, 29.5); } // over the stone shaft
   yield* go(c, x);
   yield* until(c, () => false, 0, FOREVER, 'everyone home');
 }
@@ -55,6 +57,14 @@ const water = [
     *run(c) {
       yield* go(c, 11);
       yield* until(c, () => upstairs(c, 'fire') && upstairs(c, 'air'), 0, FOREVER, 'Fire and Air to go up');
+    },
+  },
+  {
+    say: 'Jumping for my gem over the pool',
+    done: (c) => gotGem(c, 'water') || crateOnFloat(c),
+    *run(c) {
+      yield* go(c, 10);
+      yield* jump(c, 0);
     },
   },
   {
@@ -123,6 +133,8 @@ const air = [
     done: () => false,
     *run(c) {
       yield* until(c, () => tileX(c, 'fire') > 16 || P(c, 'fire').inDoor === 1, 0, FOREVER, 'Fire ahead of me');
+      if (c.tx < 12) { yield* go(c, 11); yield* leap(c, 13.5); }
+      if (!gotGem(c, 'air')) { yield* go(c, 17); yield* jump(c, 0); }
       yield* home(c, 37);
     },
   },
@@ -177,7 +189,14 @@ const fire = [
     *run(c) {
       yield* until(c, () => windOn(c), 0, FOREVER, 'the wind (both stand-ins)');
       yield* toTheWind(c);
-      yield* fly(c, 10);
+      yield* fly(c, 3); // onto the left ledge, where my gem is
+    },
+  },
+  {
+    say: 'Taking my gem on the left ledge',
+    done: (c) => gotGem(c, 'fire'),
+    *run(c) {
+      yield* go(c, 2);
     },
   },
   {
@@ -195,7 +214,7 @@ const earth = [
     say: 'Holding the heavy plate for the wind until Fire and Air are up',
     done: (c) => (upstairs(c, 'fire') && upstairs(c, 'air')) || earthOnD(c) || afterRide(c),
     *run(c) {
-      yield* go(c, 24);
+      yield* go(c, 27);
       yield* until(c, () => upstairs(c, 'fire') && upstairs(c, 'air'), 0, FOREVER, 'Fire and Air to go up');
     },
   },
@@ -209,11 +228,19 @@ const earth = [
     },
   },
   {
+    say: 'Jumping for my gem',
+    done: (c) => gotGem(c, 'earth') || stoneDropped(c),
+    *run(c) {
+      yield* go(c, 20);
+      yield* jump(c, 0);
+    },
+  },
+  {
     say: 'Dropping the stone onto my plate as my stand-in',
     done: (c) => stoneDropped(c),
     *run(c) {
-      yield* go(c, 23);
-      yield* until(c, () => stoneDropped(c) || c.me.x + 26 >= 25 * TILE - 1, IN_RIGHT, 400, 'the stone into the shaft');
+      yield* go(c, 21);
+      yield* until(c, () => stoneDropped(c) || c.me.x + 26 >= 28 * TILE - 1, IN_RIGHT, 400, 'the stone into the shaft');
       yield* until(c, () => stoneDropped(c), 0, 120, 'the stone to fall');
     },
   },
@@ -226,13 +253,73 @@ const earth = [
   },
 ];
 
+// ---- Shortcuts that must fail --------------------------------------------------------------
+// Water holds her plate and Earth his until Fire and Air are up; then Earth stands on the far end
+// of the rope, and the ballast is tried without one of its three parts.
+function* holdPlate(c, x) {
+  yield* go(c, x);
+  yield* until(c, () => upstairs(c, 'fire') && upstairs(c, 'air'), 0, 3000, 'Fire and Air up');
+}
+function* waterHolds(c) { yield* holdPlate(c, 11); yield* until(c, () => false, 0, FOREVER, 'forever'); }
+function* earthWaitsOnTheRope(c) {
+  yield* holdPlate(c, 27);
+  yield* go(c, 19);
+  yield* until(c, () => upstairs(c, 'earth'), 0, 2500, 'the rope to lift Earth');
+  yield* home(c, 31);
+}
+/** Fire and Air both stand on the rope without the crate: 1.5 against Earth's 2. */
+function* fireNoCrate(c) {
+  yield* until(c, () => upstairs(c, 'air'), 0, 1200, 'Air up');
+  yield* fly(c, 9);
+  yield* until(c, () => earthOnD(c), 0, 1200, 'Earth on the far end');
+  yield* go(c, 11.4);
+  yield* go(c, 12); // drop into the well onto the rope itself
+  yield* until(c, () => upstairs(c, 'earth'), 0, 2500, 'Earth lifted');
+}
+function* airOnFire(c) {
+  yield* fly(c, 14, true);
+  yield* until(c, () => onTopOf(c, 'fire', 13 * TILE, 12), 0, 2500, 'Fire on the rope');
+  yield* go(c, 13.2);
+  yield* go(c, 12);
+  yield* until(c, () => upstairs(c, 'earth'), 0, 2500, 'Earth lifted');
+}
+/** Crate and Fire on the rope, but Air goes home instead of voting: 2 against 2 stands still. */
+function* fireWithCrate(c) {
+  yield* until(c, () => upstairs(c, 'air'), 0, 1200, 'Air up');
+  yield* fly(c, 9);
+  yield* until(c, () => earthOnD(c), 0, 1200, 'Earth on the far end');
+  yield* go(c, 10);
+  yield* until(c, () => crateOnRope(c), IN_RIGHT, 300, 'the crate onto the rope');
+  yield* go(c, 11);
+  yield* leap(c, 12);
+  yield* until(c, () => upstairs(c, 'earth'), 0, 2500, 'Earth lifted');
+}
+function* airAbstains(c) { yield* fly(c, 14, true); yield* home(c, 37); }
+/** Earth rides Air up the wind (a 2.0 draught carries Air with Earth on her head), Water holding her plate. */
+function* earthOnAir(c) {
+  yield* go(c, 8);
+  yield* until(c, () => P(c, 'earth').y < 11 * TILE, 0, 1500, 'Earth carried up the wind');
+}
+function* earthClimbsOnAir(c) {
+  yield* runJump(c, 17, 13, 8.5); // a running jump off the raised floor, over Water's pool
+  yield* go(c, 6);
+  yield* until(c, () => Math.abs(tileX(c, 'air') - 8) < 0.4 && P(c, 'air').grounded === 1, 0, 600, 'Air in the wind');
+  yield* leap(c, 8);
+  yield* until(c, () => upstairs(c, 'earth'), 0, 1500, 'Earth carried up the wind');
+}
+function* idle(c) { yield* until(c, () => false, 0, FOREVER, 'forever'); }
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       companions: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire and Air lift Earth without the crate', scripts: { fire: fireNoCrate, air: airOnFire, water: waterHolds, earth: earthWaitsOnTheRope }, maxTicks: 4000 },
+        { name: 'crate and Fire lift Earth without Air', scripts: { fire: fireWithCrate, air: airAbstains, water: waterHolds, earth: earthWaitsOnTheRope }, maxTicks: 4000 },
+        { name: 'Earth crosses to the wind to ride up on Air', scripts: { air: earthOnAir, earth: earthClimbsOnAir, water: waterHolds, fire: idle }, maxTicks: 2500 },
+      ],
     },
   ],
   roles: {
