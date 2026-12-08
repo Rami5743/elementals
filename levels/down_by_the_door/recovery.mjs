@@ -2,16 +2,17 @@
 // Each plays a plausible mistake, then hands over to the level's own companion steps (which pick
 // up from wherever the players are), and must still win. Exits non-zero if any fails.
 //
-// 1. Air lets go of the turbine at once, before anyone is in shaft 1: the door shuts with Fire and
-//    Earth still in the crawl. She comes back to the turbine and it goes on.
+// 1. Air steps off her plate at once, before anyone is in shaft 1: the door shuts with Fire and
+//    Earth still in the crawl. She goes back to the plate and it goes on.
 // 2. Fire rides up shaft 3 the moment it first opens (Earth on the scale for Air's descent), before
 //    Air is down. Nothing is lost: the gale of shaft 3 carries him clear of its mouth, so the door
 //    shuts under him, not on him, and he waits in the loft.
-// 3. Earth leaves the scale for the foot of shaft 3 before Air has gone up and wound the loft
-//    turbine (the plan "Air carries me up now"): shaft 3 is shut. He goes back to the scale.
-// 4. Air winds the loft turbine and is sent down, then dawdles until it has run down: shaft 3 is
-//    shut, Earth is off the scale and Air is below. Earth goes back to the scale, Air rides up and
-//    winds it again, Fire sends her down again, and Air carries Earth up.
+// 3. Earth leaves the scale for the foot of shaft 3 before Air has gone up and pulled the loft
+//    lever (the plan "Air carries me up now"): shaft 3 is shut. He goes back to the scale.
+// 4. Fire stands on the loft plate as soon as he is up, so shaft 4 is open when Air crosses it on
+//    her way to the lever: she drops into its gale and Fire sends her down before the lever is
+//    pulled. Earth is still on the scale, so shaft 3 is open: she rides up again, pulls the lever,
+//    and Fire sends her down again.
 import fs from 'node:fs';
 import { Director, companionScript, go, until, TILE, IN_RIGHT } from '../../kit.mjs';
 import { solutions } from './solution.mjs';
@@ -21,7 +22,7 @@ const set = solutions.sets[0];
 const T = TILE;
 const P = (c, el) => c.player(el);
 const open = (c, id) => c.ent(id).s.open;
-const wound = (c) => c.ent('turbine3').s.on === 1;
+const wound = (c) => c.ent('lever3').s.on === 1;
 const below = (c, el) => P(c, el).y > 12.5 * T;
 
 /** Play the companion steps until `stop` holds, then return (the rest is the mistake). */
@@ -39,7 +40,7 @@ const normal = (el) => companionScript(set.companions[el]);
 const wait = function* (c, n) { for (let i = 0; i < n; i++) yield 0; };
 
 const traps = {
-  'Air lets go of the turbine before anyone is in shaft 1': {
+  'Air steps off her plate before anyone is in shaft 1': {
     air: then(function* (c) {
       yield* go(c, 21);
       yield* until(c, () => open(c, 'door1') >= 200, 0, 300, 'shaft 1 opening');
@@ -70,22 +71,16 @@ const traps = {
     fire: normal('fire'),
     air: normal('air'),
   },
-  'Air dawdles below until the loft turbine has run down': {
-    air: then(function* (c) {
-      yield* stepsUntil(c, 'air', (c) => below(c, 'air') && wound(c) && P(c, 'air').grounded === 1);
-      yield* go(c, 31);
-      yield* until(c, () => !wound(c), 0, 1200, 'the turbine to run down');
-    }, 'air'),
-    fire: function* (c) {
-      // the normal steps, until the turbine has run down with Air below; then back to the loft plate
-      let wasWound = false;
-      yield* stepsUntil(c, 'fire', (c) => { wasWound ||= wound(c); return wasWound && !wound(c) && below(c, 'air'); });
+  'Fire stands on the loft plate early and sends Air down before she has pulled the lever': {
+    fire: then(function* (c) {
+      yield* stepsUntil(c, 'fire', (c) => P(c, 'fire').y < 5 * T && P(c, 'fire').x > 28.5 * T && c.me.grounded === 1);
       yield* go(c, 35);
-      yield* until(c, () => P(c, 'air').y < 12 * T && P(c, 'air').x > 28.5 * T && P(c, 'air').x < 30 * T && P(c, 'air').y > 5 * T, 0, 3000, 'Air hanging in shaft 4 again');
+      yield* until(c, () => P(c, 'air').y > 5.5 * T && P(c, 'air').y < 12 * T && P(c, 'air').x > 28.5 * T && P(c, 'air').x < 30 * T, 0, 6000, 'Air dropping into shaft 4');
       yield* go(c, 37);
-      yield* until(c, () => below(c, 'air'), 0, 600, 'Air sent down again');
-      yield* companionScript(set.companions.fire)(c);
-    },
+      yield* until(c, () => below(c, 'air'), 0, 600, 'Air sent down');
+      if (wound(c)) throw new Error('the mistake did not happen: the lever was already pulled');
+    }, 'fire'),
+    air: normal('air'),
     earth: normal('earth'),
   },
 };
@@ -96,7 +91,7 @@ for (const [name, scripts] of Object.entries(traps)) {
   let err = null;
   try { d.run(scripts, { maxTicks: 12000 }); } catch (e) { err = e.message; }
   if (!err && d.state.phase !== 'won') err = `not won (phase ${d.state.phase})`;
-  if (err) failed++;
+  if (err) { failed++; err += ' | ' + d.state.players.map((p) => (p.x / TILE).toFixed(1) + ',' + (p.y / TILE).toFixed(1)).join(' ') + ' lever ' + d.state.ents[level.entities.findIndex((e) => e.id === 'lever3')].on; }
   console.log(`${err ? '✗' : '✓'} ${name}: ${err ?? `won at tick ${d.state.tick}`}`);
 }
 process.exit(failed ? 1 : 0);

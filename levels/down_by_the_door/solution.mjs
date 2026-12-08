@@ -1,5 +1,5 @@
 // Down by the Door: each player's steps (docs/SOLUTIONS.md, "Computer partners").
-import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, companionScript, go, goHome, gone, leap, until } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, companionScript, go, goHome, gone, interact, leap, until } from '../../kit.mjs';
 
 const T = TILE;
 const P = (c, el) => c.player(el);
@@ -27,8 +27,18 @@ function* jumpFor(c, id) {
   }
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing after the gem');
 }
-const wound = (c) => c.ent('turbine3').s.on === 1;
-// the loft turbine is wound and Air has gone back down for Earth (or Earth is up already)
+const wound = (c) => c.ent('lever3').s.on === 1;
+/** Up onto the pillar at x27 (only Air jumps that high), pull the lever, and drop back to x28. */
+function* pullLever(c) {
+  yield* go(c, 28);
+  for (let n = 0; n < 4 && c.bottom > 2.2 * T; n++) {
+    for (let k = 0; k < 18; k++) yield IN_JUMP | (P(c, 'air').y < 2.5 * T ? IN_LEFT : 0);
+    yield* until(c, () => c.me.grounded === 1, IN_LEFT, 120, 'landing on the pillar');
+  }
+  if (!wound(c)) yield* interact(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom > 4.8 * T, IN_RIGHT, 120, 'back down off the pillar');
+}
+// the lever is pulled and Air has gone back down for Earth (or Earth is up already)
 const sentDown = (c) => inLoft(c, 'earth') || (wound(c) && !inLoft(c, 'air'));
 /** Into the foot of shaft 3 and up its gale, then out left onto the loft floor. */
 function* rideUp(c) {
@@ -74,7 +84,7 @@ const earth = [
     done: (c) => wound(c) || inLoft(c, 'earth'),
     *run(c) {
       yield* go(c, 26);
-      yield* until(c, () => wound(c), 0, FOREVER, 'Air to wind the loft turbine');
+      yield* until(c, () => wound(c), 0, FOREVER, 'Air to pull the loft lever');
       yield* go(c, 33);
     },
   },
@@ -107,7 +117,7 @@ const earth = [
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
   {
-    say: 'Holding shaft 1 open, then letting go to send Fire down',
+    say: 'Holding shaft 1 open on my plate, then stepping off to send Fire down',
     done: (c) => below(c, 'fire') || below(c, 'air') || inLoft(c, 'air'),
     *run(c) {
       yield* go(c, 21);
@@ -139,18 +149,18 @@ const air = [
     },
   },
   {
-    say: 'Winding the loft turbine, then hanging in shaft 4 for Fire to send me down',
+    say: 'Pulling the lever on the pillar, then hanging in shaft 4 for Fire to send me down',
     undoable: true,
     done: (c) => sentDown(c),
     *run(c) {
+      if (!wound(c)) yield* pullLever(c);
       yield* until(c, () => open(c, 'door4') >= 250, 0, FOREVER, 'Fire to open shaft 4');
-      yield* go(c, 32);
       yield* into(c, 29);
       yield* until(c, () => below(c, 'air'), 0, FOREVER, 'the door to push me down');
     },
   },
   {
-    say: 'Carrying Earth up shaft 3 before the turbine runs down',
+    say: 'Carrying Earth up shaft 3',
     done: (c) => inLoft(c, 'air') && inLoft(c, 'earth') && onLoftFloor(c, 'earth'),
     *run(c) {
       if (!inLoft(c, 'air')) {
@@ -205,13 +215,15 @@ const fire = [
     undoable: true,
     done: (c) => sentDown(c),
     *run(c) {
+      // off the plate (shaft 4 shut) until Air has pulled the lever, or she drops in on her way to it
+      if (!wound(c)) { yield* go(c, 33); yield* until(c, () => wound(c), 0, FOREVER, 'Air to pull the lever'); }
       yield* go(c, 35);
       yield* until(c, () => hanging(c, 'air', 29), 0, FOREVER, 'Air hanging in shaft 4');
       yield* go(c, 37);
       yield* until(c, () => below(c, 'air'), 0, 600, 'Air pushed down');
     },
   },
-  goHome(30),
+  goHome(31),
 ];
 
 // ---- Shortcuts that must fail -------------------------------------------------------------
@@ -226,7 +238,7 @@ const fireFirst = function* (c) {
 const earthWaits = function* (c) { yield* until(c, () => false, 0, 5000, 'Fire to come past'); };
 const airHolds = function* (c) { yield* go(c, 21); yield* until(c, () => false, 0, 5000, 'nothing'); };
 
-/** B: no second trip for Air. She rides up and winds the loft turbine while Earth holds the
+/** B: no second trip for Air. She rides up and pulls the loft lever while Earth holds the
  *  scale; then Earth climbs onto FIRE instead and Fire walks into the gale of shaft 3. */
 const fireCarries = companionScript([
   fire[0], fire[1],
@@ -235,20 +247,20 @@ const fireCarries = companionScript([
     done: (c) => inLoft(c, 'fire'),
     *run(c) {
       yield* go(c, 29);
-      yield* until(c, () => wound(c), 0, FOREVER, 'Air to wind the turbine');
+      yield* until(c, () => wound(c), 0, FOREVER, 'Air to pull the lever');
       yield* go(c, 36);
       yield* until(c, () => onHead(c, 'earth', 'fire'), 0, 1200, 'Earth aboard');
       yield* until(c, () => P(c, 'fire').y < 4.6 * T, IN_RIGHT, 900, 'up shaft 3 with Earth');
     },
   },
-  goHome(30),
+  goHome(31),
 ]);
 const earthRidesFire = companionScript([
   earth[0], earth[1], earth[2],
   {
-    say: 'On the scale until Air has wound the turbine',
+    say: 'On the scale until Air has pulled the lever',
     done: (c) => wound(c) || inLoft(c, 'earth'),
-    *run(c) { yield* go(c, 26); yield* until(c, () => wound(c), 0, FOREVER, 'the turbine'); },
+    *run(c) { yield* go(c, 26); yield* until(c, () => wound(c), 0, FOREVER, 'the lever'); },
   },
   {
     say: 'Onto Fire',
@@ -265,14 +277,14 @@ const earthRidesFire = companionScript([
 const airWindsOnly = companionScript([
   air[0], air[1],
   {
-    say: 'Up shaft 3 and wind the turbine, then wait',
+    say: 'Up shaft 3 and pull the lever, then wait',
     done: () => false,
     *run(c) {
       yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
       yield* go(c, 33);
       yield* until(c, () => open(c, 'door3') >= 250, 0, 3000, 'shaft 3 open');
       yield* rideUp(c);
-      yield* go(c, 32);
+      yield* pullLever(c);
       yield* go(c, 36);
       yield* until(c, () => false, 0, 5000, 'Earth');
     },
@@ -280,14 +292,14 @@ const airWindsOnly = companionScript([
 ]);
 
 /** C: Air tries to come back down shaft 3 itself (it is her own way up) instead of having Fire
- *  shut shaft 4 on her: she winds the turbine and stands in the mouth of shaft 3 until it shuts. */
+ *  shut shaft 4 on her: she pulls the lever and stands in the mouth of shaft 3 until it shuts. */
 const airDownShaft3 = companionScript([
   air[0], air[1], air[2],
   {
     say: 'Down shaft 3 when it shuts',
     done: (c) => below(c, 'air'),
     *run(c) {
-      yield* go(c, 32);
+      if (!wound(c)) yield* pullLever(c);
       for (let t = 0; t < 600 && cx(c, 'air') < 37.9; t++) yield IN_RIGHT | (t % 20 < 10 ? IN_JUMP : 0);
       yield* until(c, () => below(c, 'air'), IN_RIGHT, 2400, 'going down shaft 3');
     },
@@ -312,9 +324,9 @@ export const solutions = {
   ],
   roles: {
     'fire,earth,air': {
-      fire: 'Hangs in the gale until Air shuts the door on him, melts the ice, and holds the plate for the climb.',
+      fire: 'Hangs in the gale until Air shuts the door on him, melts the ice, and in the loft steps off his plate to send Air down.',
       earth: 'Falls through the gale, sends Air down by stepping off the scale, and rides up on her head.',
-      air: 'Lets go of the turbine to send Fire down, carries Earth up the last shaft and holds it for Fire.',
+      air: 'Steps off her plate to send Fire down, pulls the loft lever, is sent back down by Fire, and carries Earth up.',
     },
   },
 };
