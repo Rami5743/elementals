@@ -10,7 +10,8 @@
 // the repo's. It never runs anything it downloaded: the comparison reads bytes, and the version
 // number is read from the type declarations as text.
 //
-// CLAUDE.md and kit.config.json are this repo's own and are never overwritten.
+// kit.config.json is this repo's own and is never overwritten. (The root CLAUDE.md is the kit's since
+// 2026-12-08: kit.mjs rewrites it itself; this repo's instructions are in .claude/CLAUDE.md.)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
