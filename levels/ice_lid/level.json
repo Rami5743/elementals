@@ -71,10 +71,20 @@
       "speed": 1.5
     },
     {
-      "id": "low",
-      "type": "ice",
+      "id": "lid",
+      "type": "door",
       "x": 20,
-      "y": 11
+      "y": 11,
+      "h": 1
+    },
+    {
+      "id": "lidplate",
+      "type": "plate",
+      "x": 19,
+      "y": 11,
+      "targets": [
+        "lid"
+      ]
     },
     {
       "id": "high",

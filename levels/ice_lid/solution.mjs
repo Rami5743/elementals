@@ -70,15 +70,15 @@ const fire = [
     },
   },
   {
-    say: 'Melting the low block over Air\'s head',
-    done: (c) => gone(c, 'low'),
+    say: 'Standing on the lid plate until Air rises to the ice',
+    done: (c) => c.ent('gate2').s.open >= 90,
     *run(c) {
       yield* go(c, 15.5);
       yield* upThrough(c, 16);
       yield* upThrough(c, 14);
       yield* upThrough(c, 12);
-      yield* go(c, 18);
-      yield* until(c, () => gone(c, 'low'), IN_RIGHT, 300, 'the low block to melt');
+      yield* go(c, 19, { tol: 3 });
+      yield* until(c, () => c.ent('gate2').s.open >= 90, 0, 600, 'Air to rise to the ice and open gate 2');
     },
   },
   {
