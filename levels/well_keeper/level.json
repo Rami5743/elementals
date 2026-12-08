@@ -1,0 +1,164 @@
+{
+ "id": "well_keeper",
+ "name": "Well Keeper",
+ "order": 297,
+ "description": "The lake freezes only from the bottom of the well, and only the rope goes down there.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 6000,
+ "hints": [
+  "The freeze pad is at the bottom of the rope, under the left pan. Only the rope goes there.",
+  "The rope is geared: Earth on the right pan pulls one and a half. Neither of you light ones lifts him alone.",
+  "Earth boards first, then Fire and Water sink together. Later Earth has to come back and be the weight himself."
+ ],
+ "tiles": [
+  "########################################",
+  "######..............####...#############",
+  "######..............####...#############",
+  "######..............####...#############",
+  "######..............####...#############",
+  "#######.#WWWWW##########.###############",
+  "#######.################.###############",
+  "#..........................#############",
+  "#..........................#############",
+  "#..........................#############",
+  "##..###.##########../###################",
+  "##..#############../####################",
+  "##..############../#####################",
+  "##..###########../######################",
+  "##..##########../#######################",
+  "##..#########../########################",
+  "##..####...#../#########################",
+  "##..####...../##########################",
+  "##...###..../###########################",
+  "##........./############################",
+  "##..#...################################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   4,
+   9
+  ],
+  "fire": [
+   5,
+   9
+  ],
+  "earth": [
+   9,
+   9
+  ]
+ },
+ "entities": [
+  {
+   "id": "rope",
+   "type": "pulley",
+   "x": 2,
+   "y": 10,
+   "w": 2,
+   "to": [
+    7,
+    10,
+    1
+   ],
+   "range": 10,
+   "ratio": 2,
+   "weights": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 2,
+   "y": 19,
+   "w": 2,
+   "targets": [
+    "lake"
+   ]
+  },
+  {
+   "id": "lake",
+   "type": "pool",
+   "x": 9,
+   "y": 5,
+   "w": 5,
+   "duration": 300
+  },
+  {
+   "id": "belt",
+   "type": "belt",
+   "x": 5,
+   "y": 20,
+   "w": 3,
+   "speed": 4
+  },
+  {
+   "id": "gale",
+   "type": "fan",
+   "x": 24,
+   "y": 1,
+   "w": 1,
+   "h": 9,
+   "strength": 2
+  },
+  {
+   "id": "key",
+   "type": "plate",
+   "x": 19,
+   "y": 4,
+   "weight": "heavy",
+   "targets": [
+    "gale"
+   ]
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 22,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 7,
+   "text": "Geared rope: the right pan pulls half."
+  }
+ ]
+}
