@@ -1,5 +1,5 @@
 // Anchorage: each player's steps (docs/SOLUTIONS.md, "Computer partners").
-import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, companionScript, go, goHome, gone, jump, until, wait, waitFlag } from '../../kit.mjs';
+import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, companionScript, go, goHome, gone, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
 
 const T = TILE;
 const rope = (c) => c.ent('rope').s;
@@ -9,10 +9,40 @@ const P = (c, el) => c.player(el);
 const cx = (c, el) => (P(c, el).x + (el === 'earth' ? 13 : 11)) / T;
 const bottom = (c, el) => (P(c, el).y + 30) / T;
 // standing in the far hall (or the cage, or the exit room): right of the pit, up on the floor
-const across = (c, el) => cx(c, el) > 18 && bottom(c, el) <= 11.05;
+const across = (c, el) => cx(c, el) > 21.6 && bottom(c, el) <= 11.05;
 // sitting in the cage while it is down at the floor
 const inCage = (c, el) => Math.abs(cx(c, el) - 34.5) < 0.4 && bottom(c, el) > 10.9 && bottom(c, el) <= 11.05;
 const cageClear = (c) => ['fire', 'water', 'earth'].every((el) => cx(c, el) < 32.6 || cx(c, el) > 35.5 || bottom(c, el) < 10);
+
+const inPit = (c) => c.me.y > 12 * T && c.me.x < 18 * T;
+const earthOnBridge = (c) => cx(c, 'earth') > 12.6 && cx(c, 'earth') < 18.4 && bottom(c, 'earth') <= 11.05;
+
+/** Out of the pit by the ladder of one-way rungs at its near wall. */
+function* outOfPit(c) {
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing in the pit');
+  // one at a time up the ladder, Fire first, so nobody climbs onto a head
+  const busy = (el) => c.playing(el) && el !== c.me.element && bottom(c, el) > 11.05 && cx(c, el) > 11.2 && cx(c, el) < 12.8;
+  const fireIn = () => c.me.element === 'earth' && P(c, 'fire').y > 11.5 * T && cx(c, 'fire') < 18;
+  yield* until(c, () => !busy('fire') && !busy('earth') && !fireIn(), 0, FOREVER, 'the ladder free');
+  yield* go(c, 12, { tol: 2 });
+  yield* climb(c, 11);
+  yield* go(c, c.me.element === 'earth' ? 6 : 9);
+}
+
+/** Walk right to tile x over the bridge; if it sinks, stand still and let the step start again. */
+function* crossBridge(c, x) {
+  for (let t = 0; t < 600; t++) {
+    if (c.bottom > 11.3 * T) { yield* until(c, () => c.me.grounded === 1 && rope(c).d >= 190 || c.me.y > 15 * T, 0, 400, 'the bridge down'); return; }
+    if (c.tx >= x + 0.5) return;
+    yield IN_RIGHT;
+  }
+}
+
+/** Over the sludge sill under the weigh-gate (x21), in either direction. */
+function* hopSill(c, dir) {
+  yield* go(c, dir > 0 ? 20 : 22, { tol: 4 });
+  yield* leap(c, dir > 0 ? 23 : 19);
+}
 
 /** Climb a one-tile shaft of one-way rungs, two rows apart, until standing on `row`. */
 function* climb(c, row) {
@@ -34,11 +64,16 @@ function* descend(c, row) {
   throw new Error(`${c.me.element} could not drop to row ${row}`);
 }
 
+// Water has been hoisted to the loft at the top of the cage shaft (where the freeze pad is)
+const waterUp = (c) => P(c, 'water').y < 6 * T;
+// Earth is through the pit corridor, past the pool
+const earthPastPool = (c) => across(c, 'earth') || (cx(c, 'earth') > 23.5 && P(c, 'earth').y > 14 * T);
+
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
   {
     say: 'Round underneath by my water crawl',
-    done: (c) => across(c, 'water'),
+    done: (c) => across(c, 'water') || waterUp(c),
     *run(c) {
       if (c.bottom <= 11.05 * T && c.tx < 12) {
         yield* go(c, 2, { tol: 3 });
@@ -51,7 +86,7 @@ const water = [
   },
   {
     say: 'Sitting in the cage so the bridge holds Fire',
-    done: (c) => across(c, 'fire'),
+    done: (c) => across(c, 'fire') || waterUp(c),
     *run(c) {
       yield* go(c, 34, { tol: 2 });
       if (!gone(c, 'gemWater')) yield* jump(c, 0); // up the cage shaft for the gem, and back into the seat
@@ -59,21 +94,40 @@ const water = [
     },
   },
   {
-    say: 'Out of the cage and onto the freeze pad, for Earth in the pit',
-    done: (c) => across(c, 'earth') || cx(c, 'earth') > 23.5,
+    say: 'Out of the cage: Fire goes up first',
+    done: (c) => (torchLit(c) && rope(c).d === 0 && cx(c, 'fire') > 35.3) || waterUp(c),
     *run(c) {
-      yield* go(c, 23);
-      yield* until(c, () => across(c, 'earth') || cx(c, 'earth') > 23.5, 0, FOREVER, 'Earth over the ice');
+      yield* go(c, 26);
+      yield* until(c, () => torchLit(c) && rope(c).d === 0 && cx(c, 'fire') > 35.3, 0, FOREVER, 'Fire up and down again');
     },
   },
   {
-    say: 'Home, once the gate is open',
-    done: (c) => c.me.inDoor === 1,
+    say: 'In the cage myself, for Earth to pull me up to the freeze pad',
+    done: (c) => waterUp(c) || across(c, 'earth'),
     *run(c) {
-      yield* until(c, () => torchLit(c) && rope(c).d === 0, 0, FOREVER, 'the cage back down');
-      yield* go(c, 37);
+      yield* go(c, 34, { tol: 2 });
+      yield* until(c, () => waterUp(c), 0, FOREVER, 'Earth on the bridge');
     },
   },
+  {
+    say: 'On the freeze pad until Earth is across',
+    done: (c) => across(c, 'earth'),
+    *run(c) {
+      yield* until(c, () => rope(c).d >= 190 && c.me.grounded === 1, 0, 300, 'the top');
+      yield* go(c, 33, { tol: 4 });
+      yield* until(c, () => across(c, 'earth'), 0, FOREVER, 'Earth across');
+    },
+  },
+  {
+    say: 'Stuck up here: back onto the cage when Earth sends it up for me',
+    done: (c) => c.me.y > 9 * T && c.me.grounded === 1,
+    *run(c) {
+      yield* until(c, () => rope(c).d >= 190, 0, FOREVER, 'the cage up');
+      yield* go(c, 34, { tol: 2 });
+      yield* until(c, () => c.me.y > 9 * T && c.me.grounded === 1, 0, FOREVER, 'the cage down');
+    },
+  },
+  goHome(37),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -82,26 +136,30 @@ const fire = [
     say: 'Across the bridge once somebody sits in the cage',
     done: (c) => across(c, 'fire'),
     *run(c) {
-      yield* until(c, () => inCage(c, 'water') || inCage(c, 'earth'), 0, FOREVER, 'an anchor in the cage');
+      if (inPit(c)) yield* outOfPit(c);
+      yield* until(c, () => (inCage(c, 'water') || inCage(c, 'earth')) && rope(c).d === 0 && !earthOnBridge(c), 0, FOREVER, 'an anchor in the cage');
       if (!gone(c, 'gemFire')) {
-        yield* go(c, 15, { tol: 4 });
+        yield* crossBridge(c, 15);
+        if (c.bottom > 11.3 * T) return;
         yield* jump(c, 0); // the gem hangs over the middle of the bridge
       }
-      yield* go(c, 20);
+      yield* crossBridge(c, 19);
+      if (c.bottom > 11.3 * T) return;
+      yield* hopSill(c, 1);
     },
   },
   {
-    say: 'Into the cage myself, for Earth to pull me up',
+    say: 'Into the cage myself, for Earth to pull me up to the torch',
     done: (c) => torchLit(c),
     *run(c) {
-      yield* until(c, () => cageClear(c) && cx(c, 'water') < 32.6, 0, FOREVER, 'the cage free');
+      yield* until(c, () => cageClear(c) && (cx(c, 'water') < 26.6 || !across(c, 'water')), 0, FOREVER, 'the cage free');
       yield* go(c, 34, { tol: 2 });
       yield* until(c, () => torchLit(c), 0, FOREVER, 'Earth on the bridge');
     },
   },
   {
     say: 'Riding the cage back down',
-    done: (c) => torchLit(c) && rope(c).d === 0 && c.me.grounded === 1,
+    done: (c) => torchLit(c) && rope(c).d === 0 && c.me.grounded === 1 && c.me.y > 9 * T,
     *run(c) {
       yield* until(c, () => rope(c).d === 0 && c.me.grounded === 1, 0, FOREVER, 'the cage down');
     },
@@ -113,20 +171,32 @@ const fire = [
 const earth = [
   {
     say: 'Onto the bridge on purpose, once Fire sits alone in the cage',
-    done: (c) => torchLit(c) || c.me.y > 13 * T,
+    done: (c) => torchLit(c) || across(c, 'earth'),
     *run(c) {
-      yield* until(c, () => inCage(c, 'fire') && !inCage(c, 'water'), 0, FOREVER, 'Fire alone in the cage');
+      // sunk without Fire in the cage (or fallen in): wait for the cage to come down, climb out, try again
+      if (inPit(c)) yield* outOfPit(c);
+      yield* until(c, () => inCage(c, 'fire') && !inCage(c, 'water') && rope(c).d === 0, 0, FOREVER, 'Fire alone in the cage');
       yield* go(c, 15);
+      yield* until(c, () => torchLit(c) || rope(c).d >= 190, 0, 400, 'the bridge down');
     },
   },
   {
-    say: 'Sinking with the bridge while the cage lifts Fire',
-    done: (c) => c.me.x > 18 * T,
+    say: 'Fire is up: off the bridge and out of the pit by the ladder',
+    done: (c) => across(c, 'earth') || waterUp(c) || (c.me.y < 11 * T && c.me.x < 12 * T),
     *run(c) {
-      yield* until(c, () => torchLit(c) && rope(c).d >= 190, 0, FOREVER, 'Fire at the torch');
+      yield* until(c, () => rope(c).d >= 190, 0, 300, 'the bottom');
       if (!gone(c, 'gemEarth')) yield* go(c, 13, { tol: 6 }); // the gem at the foot of the pit wall
-      yield* until(c, () => frozen(c), 0, FOREVER, 'Water on the freeze pad');
-      yield* until(c, () => c.me.x > 18 * T, IN_RIGHT, 200, 'off the bridge');
+      yield* outOfPit(c);
+    },
+  },
+  {
+    say: 'Onto the bridge again, once Water sits alone in the cage',
+    done: (c) => across(c, 'earth') || (waterUp(c) && c.me.y > 13 * T),
+    *run(c) {
+      if (inPit(c)) yield* outOfPit(c);
+      yield* until(c, () => inCage(c, 'water') && !inCage(c, 'fire') && rope(c).d === 0, 0, FOREVER, 'Water alone in the cage');
+      yield* go(c, 15);
+      yield* until(c, () => waterUp(c) || rope(c).d >= 190, 0, 400, 'the bridge down');
     },
   },
   {
@@ -134,7 +204,25 @@ const earth = [
     done: (c) => across(c, 'earth'),
     *run(c) {
       if (c.me.y > 13 * T) {
-        yield* until(c, () => frozen(c) || c.tx > 23, 0, FOREVER, 'the pool frozen');
+        yield* until(c, () => frozen(c), 0, FOREVER, 'the pool frozen');
+        yield* go(c, 29, { tol: 2 });
+        yield* climb(c, 11);
+      }
+    },
+  },
+  {
+    say: 'Back onto the bridge to send the cage up for Water, then over the ice before it thaws',
+    done: (c) => across(c, 'earth') && !waterUp(c) && P(c, 'water').y > 9 * T,
+    *run(c) {
+      const waterAboard = () => Math.abs(cx(c, 'water') - 34.5) < 0.4 && waterUp(c) && rope(c).d >= 190;
+      if (across(c, 'earth') && !waterAboard()) {
+        yield* until(c, () => waterUp(c), 0, FOREVER, 'Water in the loft');
+        yield* hopSill(c, -1);
+        yield* go(c, 16, { tol: 6 });
+      }
+      yield* until(c, () => waterAboard(), 0, FOREVER, 'Water back on the cage');
+      if (c.me.y > 13 * T) {
+        yield* until(c, () => c.me.x > 19 * T, IN_RIGHT, 300, 'off the bridge');
         yield* go(c, 29, { tol: 2 });
         yield* climb(c, 11);
       }
@@ -163,14 +251,16 @@ function* overTheBridge(c, x) {
 /** Earth walks the bridge while Water sits in the cage (Fire stays at the start). */
 const earthOnWater = function* (c) {
   yield* until(c, () => inCage(c, 'water'), 0, FOREVER, 'Water in the cage');
-  yield* overTheBridge(c, 20);
+  yield* overTheBridge(c, 19);
+  yield* hopSill(c, 1);
   yield* go(c, 36);
 };
 const fireStays = function* (c) { yield* go(c, 1); yield* wait(c, 3000); };
 /** Fire tries to add his weight in the cage: into the alcove behind Water, jumping for her head. */
 const fireStacks = function* (c) {
   yield* until(c, () => inCage(c, 'water'), 0, FOREVER, 'Water in the cage');
-  yield* go(c, 20);
+  yield* crossBridge(c, 19);
+  yield* hopSill(c, 1);
   yield* until(c, () => c.tx >= 33.2, IN_RIGHT, 300, 'into the alcove');
   c.flag('stacked');
   for (let t = 0; t < 2000; t++) yield (t % 20 < 10 ? IN_JUMP : 0) | IN_RIGHT;
@@ -178,27 +268,30 @@ const fireStacks = function* (c) {
 const earthAfterStack = function* (c) {
   yield* waitFlag(c, 'stacked');
   yield* wait(c, 60);
-  yield* overTheBridge(c, 20);
+  yield* overTheBridge(c, 19);
+  yield* hopSill(c, 1);
   yield* go(c, 36);
 };
-/** Fire lights the torch by jumping from the cage instead of being hoisted. */
+/** Fire tries to light the torch by jumping from the cage instead of being hoisted. */
 const fireJumpsForTorch = function* (c) {
   yield* until(c, () => inCage(c, 'water'), 0, FOREVER, 'Water in the cage');
-  yield* go(c, 20);
-  yield* until(c, () => cageClear(c) && cx(c, 'water') < 32.6, 0, FOREVER, 'the cage free');
+  yield* crossBridge(c, 19);
+  yield* hopSill(c, 1);
+  yield* until(c, () => cageClear(c) && (cx(c, 'water') < 26.6 || !across(c, 'water')), 0, FOREVER, 'the cage free');
   yield* go(c, 34, { tol: 2 });
   for (let t = 0; t < 600 && !torchLit(c); t++) yield t % 30 < 20 ? IN_JUMP : 0;
   if (!torchLit(c)) throw new Error('fire could not reach the torch from the cage');
   yield* go(c, 38);
 };
-/** Earth goes round by the pit on Water's ice, never stepping on the bridge. */
-const earthByThePit = function* (c) {
-  yield* go(c, 12, { tol: 3 });
-  yield* descend(c, 17);
-  yield* until(c, () => frozen(c), 0, FOREVER, 'the pool frozen');
-  yield* go(c, 29, { tol: 2 });
+const earthStays = function* (c) { yield* go(c, 3); yield* wait(c, 4000); };
+/** Water goes round and sits in the cage, and stays there. */
+const waterSitsOn = function* (c) {
+  yield* go(c, 2, { tol: 3 });
+  yield* descend(c, 19);
+  yield* go(c, 31, { tol: 2 });
   yield* climb(c, 11);
-  yield* go(c, 36);
+  yield* go(c, 34, { tol: 2 });
+  yield* wait(c, 4000);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -210,8 +303,8 @@ export const solutions = {
       shortcuts: [
         { name: 'Fire crosses with nobody in the cage', scripts: { fire: fireAlone, water: W, earth: companionScript(earth) }, maxTicks: 2400 },
         { name: 'Earth crosses the bridge on Water in the cage', scripts: { fire: fireStays, water: W, earth: earthOnWater }, maxTicks: 3000 },
-        { name: 'Fire adds his weight on Water\'s head so Earth can cross', scripts: { fire: fireStacks, water: W, earth: earthAfterStack }, maxTicks: 3000 },
-        { name: 'Fire jumps for the torch from the cage; Earth goes round by the pit', scripts: { fire: fireJumpsForTorch, water: W, earth: earthByThePit }, maxTicks: 4000 },
+        { name: 'Fire adds his weight on Water\'s head so Earth can cross', scripts: { fire: fireStacks, water: waterSitsOn, earth: earthAfterStack }, maxTicks: 3000 },
+        { name: 'Fire jumps for the torch from the cage', scripts: { fire: fireJumpsForTorch, water: W, earth: earthStays }, maxTicks: 3000 },
       ],
     },
   ],

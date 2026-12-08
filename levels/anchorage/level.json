@@ -10,25 +10,25 @@
       "earth"
     ]
   ],
-  "parTicks": 5700,
+  "parTicks": 5400,
   "hints": [
     "Watch the cage on the far bank when somebody steps onto the bridge.",
     "The bridge holds you only while the cage holds at least as much as you. One seat is never enough for Earth.",
-    "Water goes round underneath and sits in the cage for Fire. Then Fire sits in the cage, and Earth steps onto the bridge on purpose."
+    "Water goes round underneath and sits in the cage for Fire. After that, whoever has to go up sits in the cage alone, and Earth steps onto the bridge on purpose. To bring Water down again, Earth sinks once more."
   ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
     "########################################",
-    "##################################.#####",
+    "################################...#####",
     "##################################.#####",
     "##################################.#####",
     "##################################.#####",
     "#................................#.#...#",
     "#................................#.#...#",
     "#......................................#",
-    "##=#########=.....###########=#=##.#####",
+    "##=#########=.....###S#######=#=##.#####",
     "##.#########......###########.#.########",
     "##=#########=.....###########=#=########",
     "##.#########......###########.#.########",
@@ -73,6 +73,25 @@
       ]
     },
     {
+      "id": "scale",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 18,
+      "y": 10,
+      "w": 3,
+      "targets": [
+        "weighgate"
+      ]
+    },
+    {
+      "id": "weighgate",
+      "type": "door",
+      "x": 21,
+      "y": 8,
+      "h": 3,
+      "invert": true
+    },
+    {
       "id": "torch",
       "type": "torch",
       "x": 34,
@@ -94,13 +113,13 @@
       "x": 20,
       "y": 17,
       "w": 3,
-      "duration": 300
+      "duration": 600
     },
     {
       "id": "pad",
       "type": "freezepad",
-      "x": 23,
-      "y": 10,
+      "x": 33,
+      "y": 4,
       "targets": [
         "pool"
       ]
