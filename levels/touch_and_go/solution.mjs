@@ -13,7 +13,7 @@ const past = (p, col) => p.x > (col + 1) * TILE + 2;
 const at = (p, col) => p.grounded === 1 && Math.abs(p.x + 11 - (col + 0.5) * TILE) < 18;
 const fullyUp = (c, n) => c.ent(`g${n}A`).s.open >= 544;
 // Air in the high passage over gates 3 and 4 (rows 7-8, x17 eastward: the breeze shaft is walled off at x16)
-const high = (p) => p.y < 9 * TILE && p.x > 17 * TILE;
+const high = (p) => p.y < 8 * TILE && p.x > 17 * TILE;
 
 // a hopping run to tile x: the belts run west faster than anyone walks comfortably against them, and
 // a jump leaves the belt's push behind
@@ -144,28 +144,11 @@ const fire = [
       yield* until(c, () => c.player('air').x < G2 * TILE - 4 || (c.ent('B').s.on === 0 && closedHigh(c, 2)), 0, FOREVER, 'Air over the last slot');
     },
   },
-  {
-    say: 'Back west through gate 4 on that run-down, to the exit beside it',
-    done: (c) => c.cx < G4 * TILE - 4 && c.me.grounded === 1,
-    *run(c) {
-      for (;;) {
-        yield* go(c, G4 + 1.5, { tol: 4 });
-        yield* until(c, () => clear(c, 4) || (c.ent('B').s.on === 0 && shut(c, 4) && !fullyUp(c, 4) && c.ent(`g4A`).s.open === 0), 0, FOREVER, 'gate 4 to open');
-        if (clear(c, 4)) {
-          yield* hopLeft(c, () => c.cx < G4 * TILE - 4 && c.me.grounded === 1, 10, 120, 'the hop west through gate 4');
-          return;
-        }
-        // missed it: press again (the press opens nothing down here, its run-down opens gate 4)
-        yield* go(c, 38);
-        yield 0; yield IN_INTERACT; yield 0;
-      }
-    },
-  },
-  goHome(31.5),
+  goHome(36),
 ];
 
 // ---- the high passage: rows 7-8, floor row 9, over the portcullis slots of gates 4, 3 and 2 ----
-const HIGH_FLOOR = 9 * TILE;
+const HIGH_FLOOR = 8 * TILE;
 // up there only the portcullis is in the way, and its slot is a one-tile hole down to the gate's
 // pocket: it can be hopped while the portcullis is up against the passage's roof
 const openHigh = (c, n) => bottom(c, `g${n}A`) <= HIGH_FLOOR - 64;
