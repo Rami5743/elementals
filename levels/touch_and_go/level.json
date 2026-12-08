@@ -79,10 +79,12 @@
       ]
     },
     {
-      "id": "K4",
-      "type": "plate",
+      "id": "B",
+      "type": "button",
       "x": 38,
       "y": 17,
+      "mode": "timed",
+      "duration": 150,
       "targets": [
         "g2A",
         "g2B",
@@ -194,7 +196,7 @@
     {
       "type": "exit",
       "element": "air",
-      "x": 34,
+      "x": 35,
       "y": 16
     },
     {

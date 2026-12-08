@@ -1,6 +1,6 @@
 // Touch and Go: each player's steps (see docs/SOLUTIONS.md). They record the replay `check` tests
 // and play as computer partners.
-import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, until } from '../../kit.mjs';
+import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, until } from '../../kit.mjs';
 
 const FLOOR_Y = 18 * TILE;
 const G1 = 6, G2 = 18, G3 = 21, G4 = 32, FAN = 15;
@@ -41,7 +41,6 @@ function* hopRight(c, pred, hold, max, what) {
 
 function* toGate(c, n, what) {
   yield* bound(c, X[n] - 1);
-  yield* go(c, X[n] - 1, { tol: 3 });
   yield* until(c, () => clear(c, n), 0, FOREVER, what);
 }
 
@@ -97,19 +96,26 @@ const fire = [
     *run(c) { yield* hopThrough(c, 4, 'gate 4 to open'); },
   },
   {
-    say: 'On the plate, then letting it go for Air at gate 2',
+    say: 'Pressing the timed button: when it runs out, gate 2 opens for Air',
     done: (c) => past(c.player('air'), G2),
-    *run(c) { yield* turnKeyFor(c, 'air', 2, 38, 36); },
+    *run(c) {
+      yield* go(c, 38);
+      yield* until(c, () => c.ent('B').s.on === 0 && !fullyUp(c, 2) && at(c.player('air'), G2 - 1), 0, FOREVER, 'Air at gate 2');
+      yield 0; yield IN_INTERACT; yield 0; // one press
+      yield* until(c, () => c.ent('B').s.on === 0, 0, FOREVER, 'the button to run out');
+      yield* until(c, () => past(c.player('air'), G2) || bottom(c, 'g2A') > FLOOR_Y - 40, 0, FOREVER, 'Air through gate 2');
+    },
   },
   {
-    say: 'Pressing the plate again for Air at gate 3',
-    done: (c) => past(c.player('air'), G3),
-    *run(c) { yield* turnKeyFor(c, 'air', 3, 36, 38); },
-  },
-  {
-    say: 'Letting the plate go for Air at the last gate',
+    say: 'Pressing it again: gate 3 opens now, gate 4 when it runs out. Run, Air!',
     done: (c) => past(c.player('air'), G4),
-    *run(c) { yield* turnKeyFor(c, 'air', 4, 38, 36); },
+    *run(c) {
+      yield* go(c, 38);
+      yield* until(c, () => c.ent('B').s.on === 0 && fullyUp(c, 3) && !fullyUp(c, 4) && at(c.player('air'), G3 - 1), 0, FOREVER, 'Air at gate 3');
+      yield 0; yield IN_INTERACT; yield 0; // one press
+      yield* until(c, () => c.ent('B').s.on === 0, 0, FOREVER, 'the button to run out');
+      yield* until(c, () => past(c.player('air'), G4) || bottom(c, 'g4A') > FLOOR_Y - 40, 0, FOREVER, 'Air through gate 4');
+    },
   },
   goHome(36),
 ];
@@ -167,16 +173,16 @@ const air = [
     },
   },
   {
-    say: 'Waiting at gate 3 for Fire to press the plate, then the gem under it',
+    say: 'Waiting at gate 3 for Fire to press the button, then the gem under it',
     done: (c) => past(c.me, G3) && c.me.y < 18 * TILE,
     *run(c) { yield* dipThrough(c, 3, 'gate 3 to open'); },
   },
   {
-    say: 'Waiting at the last gate for Fire to let the plate go',
+    say: 'Hopping against the belt to the last gate before the button runs out',
     done: (c) => past(c.me, G4),
     *run(c) { yield* hopThrough(c, 4, 'gate 4 to open'); },
   },
-  goHome(34),
+  goHome(35),
 ];
 
 // ---- shortcuts that must fail ----
