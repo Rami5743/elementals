@@ -56,6 +56,22 @@ export function* outOfTheWell(c) {
   }
   if (c.bottom > 17 * T + 2 && c.tx > 13.5 && c.tx < 17.2) yield* climbUp(c, 17.6, 17);
 }
+/** Out of the well to the left, onto the floor under the attic: a low hop (the roof is two tiles up there). */
+export function* outOfTheWellLeft(c) {
+  if (inCellar(c)) {
+    yield* go(c, stone(c).x < 15 * T ? 15.6 : 13.8, { tol: 4 });
+    yield* wait(c, 2);
+    yield* jump(c, 0);
+    yield* wait(c, 2);
+  }
+  if (c.bottom > 17 * T + 2 && c.tx > 13.5 && c.tx < 17.2) {
+    yield* wait(c, 2);
+    for (let i = 0; i < 90; i++) {
+      yield IN_LEFT | (i < 8 ? IN_JUMP : 0);
+      if (i > 4 && c.me.grounded === 1) break;
+    }
+  }
+}
 /** Earth, from the attic or anywhere left of the gate, to the floor at x 23-24 beside the gate. */
 export function* earthToTheGate(c) {
   if (c.bottom <= 14 * T + 2) {
@@ -71,7 +87,8 @@ export function* earthToTheGate(c) {
   if (inPit(c)) {
     yield* go(c, 21.2, { tol: 4 });
     yield* hopTo(c, 22.4, 1); // onto the step
-    yield* climbUp(c, 23.7, 17); // and up into the hall
+    yield* go(c, 22, { tol: 3 });
+    yield* jump(c, 0); // and up through the grating into the hall
   }
   yield* go(c, 23.6, { tol: 4 });
 }
@@ -81,9 +98,9 @@ export function* waterToScale(c) {
   if (inPit(c)) {
     yield* go(c, 21.2, { tol: 4 });
     yield* hopTo(c, 22.4, 1);
-    yield* climbUp(c, 23.7, 17);
+    yield* go(c, 22, { tol: 3 });
+    yield* jump(c, 0);
   }
-  if (c.tx > 22.5) yield* hopTo(c, 21, -1); // back over the hole
   yield* go(c, 19.5, { tol: 3 });
 }
 /** Water, from the well's floor, down into the cellar and up under the stone so that it lands on her head. */
@@ -104,6 +121,7 @@ const earth = [
     say: 'Climbing onto Water\'s head and up into the attic',
     done: (c) => c.bottom <= 14 * T + 2 || !onGallery(c),
     *run(c) {
+      yield* outOfTheWellLeft(c);
       if (c.tx > 1.6) yield* go(c, 0.8, { tol: 4 });
       yield* until(c, () => waterAtLadder(c), 0, FOREVER, 'Water under the attic\'s ledge');
       if (c.bottom > 16.5 * T) yield* climbUp(c, 2.5, 16); // onto Water's head
@@ -122,6 +140,15 @@ const earth = [
     done: (c) => c.bottom >= 17 * T - 1 && c.tx > 23.2,
     *run(c) {
       yield* earthToTheGate(c);
+    },
+  },
+  {
+    say: 'Jumping for the gem by the gate',
+    done: (c) => c.ent('gem_earth').s.gone === 1 || earthIn(c),
+    *run(c) {
+      yield* go(c, 23, { tol: 3 });
+      yield* jump(c, 0);
+      yield* go(c, 23.6, { tol: 4 });
     },
   },
   {
@@ -157,6 +184,7 @@ const water = [
     say: 'Standing under the attic\'s ledge as Earth\'s ladder',
     done: (c) => c.player('earth').y < 13.5 * T || !onGallery(c),
     *run(c) {
+      yield* outOfTheWellLeft(c);
       yield* until(c, () => c.player('earth').x < 1.6 * T, 0, FOREVER, 'Earth to get past');
       yield* go(c, 1.6, { tol: 3 });
       yield* until(c, () => c.player('earth').y < 13.5 * T, 0, FOREVER, 'Earth to climb into the attic');
@@ -185,9 +213,9 @@ const water = [
     done: (c) => waterIn(c),
     *run(c) {
       yield* until(c, () => gateOpen(c) > 150, 0, FOREVER, 'Earth on the post');
-      if (c.tx < 22.5) {
-        yield* go(c, 21.2, { tol: 4 });
-        yield* hopTo(c, 23.6, 1); // over the hole
+      if (c.ent('gem_water').s.gone !== 1 && c.tx < 22.5) {
+        yield* go(c, 19.6, { tol: 3 });
+        yield* jump(c, -1, { steerUntil: 18.4 }); // up for the gem over the trapdoor
       }
       yield* go(c, 29.5);
     },
@@ -204,47 +232,58 @@ const water = [
 
 // ---------- shortcuts that must fail ----------
 
-/** The obvious plan: Earth rides Water to the scale, then jumps off and runs for the gate. */
+/** The obvious plan: Earth rides Water out to the scale, then jumps off and runs for the gate. */
 const waterCarriesEarth = function* (c) {
-  for (const step of water.slice(0, 1)) if (!step.done(c)) yield* step.run(c);
-  yield* go(c, 17.5);
-  yield* until(c, () => c.has('aboard'), 0, 2500, 'Earth aboard');
+  yield* go(c, 15, { tol: 4 }); // into the well and out of it, beside the trapdoor
+  yield* outOfTheWell(c);
+  yield* go(c, 17, { tol: 3 });
+  yield* until(c, () => c.has('aboard'), 0, 1500, 'Earth aboard');
   yield* go(c, 19.5, { tol: 3 });
   yield* wait(c, 2000);
 };
 const earthRidesToTheScale = function* (c) {
-  for (const step of earth.slice(0, 2)) if (!step.done(c)) yield* step.run(c);
-  yield* earthToTheGate(c);
-  // back over the hole, and up onto Water's head beside the trapdoor
-  yield* hopTo(c, 22.6, -1);
-  yield* until(c, () => c.me.grounded === 1, 0, 60);
-  yield* until(c, () => c.player('water').x > 17 * T && c.player('water').x < 18 * T, 0, 2000, 'Water beside the trapdoor');
-  yield* go(c, 16.4, { tol: 4 });
-  yield* climbUp(c, 17.6, 16);
+  yield* until(c, () => c.player('water').x > 16.8 * T && c.player('water').grounded === 1, 0, 1500, 'Water beside the trapdoor');
+  yield* go(c, 16.1, { tol: 3 }); // down into the well beside her
+  yield* climbUp(c, 17.45, 16); // onto her head
   c.flag('aboard');
   yield* until(c, () => gateOpen(c) > 180, 0, 900, 'the gate to open');
-  yield* hopTo(c, 23.6, 1);
+  yield* hopTo(c, 24, 1); // off her head towards the gate
+  yield* earthToTheGate(c);
   yield* go(c, 31.85);
   yield* wait(c, 1200);
 };
 
-/** Earth props the gate open with his head, so nobody has to stand on the post. */
-const waterHattedSkipsThePost = function* (c) {
-  for (const step of water.slice(0, 3)) if (!step.done(c)) yield* step.run(c);
-  yield* until(c, () => c.has('propped'), 0, 1200, 'Earth under the gate');
-  yield* go(c, 21.2, { tol: 4 });
-  yield* hopTo(c, 23.6, 1);
-  yield* go(c, 37.5);
+/** Earth leaps at the scale from the rim beside the trapdoor, again and again, while Water waits at the gate. */
+const waterWaitsAtTheGate = function* (c) {
+  if (!water[0].done(c)) yield* water[0].run(c);
+  yield* go(c, 12.3);
+  yield* until(c, () => !onGallery(c) && c.player('earth').x > 17 * T, 0, 1500, 'the stone in the well');
+  yield* waterPutsTheStoneOn(c);
+  yield* outOfTheWell(c);
+  yield* go(c, 24.2, { tol: 4 });
+  yield* until(c, () => gateOpen(c) > 40, 0, 4000, 'the gate to open');
+  yield* go(c, 29.5);
   yield* wait(c, 600);
 };
-const earthPropsTheGate = function* (c) {
-  for (const step of earth.slice(0, 3)) if (!step.done(c)) yield* step.run(c);
-  yield* until(c, () => gateOpen(c) > 150, 0, 1200, 'the gate');
-  yield* go(c, 25);
-  c.flag('propped');
-  yield* wait(c, 900);
-  yield* go(c, 31.85);
-  yield* wait(c, 900);
+const earthLeapsAtTheScale = function* (c) {
+  for (const step of earth.slice(0, 2)) if (!step.done(c)) yield* step.run(c);
+  for (let n = 0; n < 1; n++) {
+    if (c.bottom <= 14 * T + 2) {
+      yield* until(c, () => c.bottom > 14 * T + 8, IN_RIGHT, 600, 'Earth to step off the attic');
+      yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 90, 'Earth to land');
+    }
+    yield* outOfTheWell(c);
+    if (inPit(c)) { // round through the pit and back over the hole to the rim
+      yield* go(c, 21.2, { tol: 4 });
+      yield* hopTo(c, 22.4, 1);
+      yield* go(c, 22, { tol: 3 });
+      yield* jump(c, 0);
+    }
+    yield* go(c, 17, { tol: 4 });
+    if (n === 0) yield* until(c, () => c.player('water').x > 23 * T, 0, 1500, 'Water at the gate');
+    yield* hopTo(c, 19.6, 1); // up into the scale, and down onto the trapdoor
+    yield* wait(c, 40);
+  }
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -255,7 +294,7 @@ export const solutions = {
       companions: { water, earth },
       shortcuts: [
         { name: 'Earth rides Water to the scale and runs for the gate', scripts: { water: waterCarriesEarth, earth: earthRidesToTheScale }, maxTicks: 5000 },
-        { name: 'Earth props the gate with his head instead of the post', scripts: { water: waterHattedSkipsThePost, earth: earthPropsTheGate }, maxTicks: 5000 },
+        { name: 'Earth leaps at the scale from the rim while Water waits at the gate', scripts: { water: waterWaitsAtTheGate, earth: earthLeapsAtTheScale }, maxTicks: 6000 },
       ],
     },
   ],

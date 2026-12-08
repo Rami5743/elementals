@@ -9,7 +9,7 @@ stone in, Earth steps up on the shelf, the shelf scrapes the stone onto the post
 open.
 
 ## Passes
-check says No problems (solve 14.3 s) with the ladder phase; shortcuts and partners pass.
+check No problems (solve 14.9 s, 2 gems); novelty PASS (invented); recovery.mjs 3/3 pass.
 
 ## Fails
 solve far below 30 s.
