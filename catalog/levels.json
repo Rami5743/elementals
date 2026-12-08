@@ -2904,6 +2904,44 @@
   ]
  },
  {
+  "id": "anchorage",
+  "name": "Anchorage",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-seat-that-holds-the-bridge-is-the-only-lift",
+  "ideas": [
+   "anchor-seat-is-the-only-lift",
+   "freeze-bridge",
+   "twist-stranding"
+  ],
+  "order": 295,
+  "line": "the far-bank seat that holds a rope bridge is also the only lift to the torch and the freeze pad above it, so a crossing that fails on purpose is how anybody goes up.",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "ent:torch",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:seesaw-range",
+   "tile:mud",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "aqueduct",
   "name": "Aqueduct",
   "source": "mine",

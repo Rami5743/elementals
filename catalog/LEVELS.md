@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 284 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 285 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (96)
@@ -553,7 +553,7 @@ Totals: 79 campaign levels, 284 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (96)
+## 3 players — this repo (97)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -936,6 +936,10 @@ Totals: 79 campaign levels, 284 in this repo, of which 11 now ship in the campai
   - idea: a counterweight you push out of your own cage. The rope's cage and its pan hang side by side, flush with one floor, so the heavy player can stand in the cage and push the stone across onto the pan beside it: the moment it leaves his cage, the rope carries him up. Nobody else can ever send Earth up, so he sends himself, last.
   - ideas: push-your-counterweight-off-your-own-cage, old-ballast-hangs-the-cage-out-of-reach
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:pulley opt:pool-timed opt:required:2 opt:seesaw-range tile:lava tile:one-way tile:water
+- **Anchorage** `anchorage` (3p: fire+water+earth) core=`the-seat-that-holds-the-bridge-is-the-only-lift` challenge=mind par=3900
+  - idea: the far-bank seat that holds a rope bridge is also the only lift to the torch and the freeze pad above it, so a crossing that fails on purpose is how anybody goes up.
+  - ideas: anchor-seat-is-the-only-lift, freeze-bridge, twist-stranding
+  - features: ent:door ent:freezepad ent:plate ent:pool ent:pulley ent:torch opt:heavy-plate opt:invert:door opt:pool-timed opt:seesaw-range tile:mud tile:one-way tile:sludge tile:water
 
 ## 3 players — campaign (30)
 
