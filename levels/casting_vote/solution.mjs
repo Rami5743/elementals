@@ -2,7 +2,7 @@
 // both held, and Earth goes up only on the rope, against more than his own weight. The crate and Fire
 // weigh what Earth weighs; Air's half decides. The crate comes down as the ballast and stays down as
 // Water's stand-in; Earth, once up, drops the boulder onto his own plate as his.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, runJump, steerTo, until } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, leap, runJump, steerTo, until } from '../../kit.mjs';
 
 const P = (c, el) => c.player(el);
 const W = { fire: 22, water: 22, earth: 26, air: 20 };
@@ -10,9 +10,9 @@ const tileX = (c, el) => (P(c, el).x + W[el] / 2) / TILE - 0.5; // same conventi
 const ent = (c, id) => c.ent(id).s;
 // Upstairs: feet on the top floor (row 11), the ledges (row 10) or on somebody up there.
 export const upstairs = (c, el) => P(c, el).grounded === 1 && P(c, el).y + 30 <= 11 * TILE + 2;
-export const ropeDown = (c) => ent(c, 'rope').d >= 4 * TILE - 1;
+export const ropeDown = (c) => ent(c, 'rope').d >= 6 * TILE - 1;
 export const crateOnRope = (c) => Math.abs(ent(c, 'crate').x - (12 * TILE + 2)) <= 6 && ent(c, 'crate').y >= 12 * TILE && ent(c, 'crate').y < 14 * TILE;
-export const crateOnFloat = (c) => ent(c, 'crate').y > 17 * TILE && Math.abs(ent(c, 'crate').x - (10 * TILE + 2)) <= 8;
+export const crateOnFloat = (c) => ent(c, 'crate').y > 19 * TILE && Math.abs(ent(c, 'crate').x - (10 * TILE + 2)) <= 8;
 export const stoneDropped = (c) => ent(c, 'stone').y > 12 * TILE;
 export const windOn = (c) => ent(c, 'wind').on === 1;
 export const gotGem = (c, el) => c.state.gems[el] >= 1;
@@ -21,7 +21,7 @@ export const gotGem = (c, el) => c.state.gems[el] >= 1;
 export const afterRide = (c) => ropeDown(c) || stoneDropped(c) || crateOnFloat(c) || upstairs(c, 'earth');
 export const earthOnD = (c) => {
   const e = P(c, 'earth');
-  return e.grounded === 1 && tileX(c, 'earth') > 18.6 && tileX(c, 'earth') < 19.4 && e.y + 30 >= 17 * TILE - 2;
+  return e.grounded === 1 && tileX(c, 'earth') > 18.6 && tileX(c, 'earth') < 19.4 && e.y + 30 >= 19 * TILE - 2;
 };
 /** a stands on something whose top is at bY, around tile bX. */
 const onTopOf = (c, a, bY, bX) => Math.abs(P(c, a).y + 30 - bY) < 4 && Math.abs(tileX(c, a) - bX) < 0.6;
@@ -30,7 +30,7 @@ export const fireOnCrate = (c) => crateOnRope(c) && onTopOf(c, 'fire', ent(c, 'c
 /** Ride the wind in the fan column (x7-8) up to the roof, then steer onto the top floor at x. */
 export function* fly(c, x, glide = false) {
   yield* until(c, () => windOn(c), 0, FOREVER, 'the wind to blow');
-  if (c.tx < 10.8 && c.me.y + 30 > 16 * TILE) yield* leap(c, 11.2); // off the crate in the pool (its top sits a lip below the dry tile)
+  if (c.tx < 10.8 && c.me.y + 30 > 18 * TILE) yield* leap(c, 11.2); // off the crate in the pool (its top sits a lip below the dry tile)
   yield* go(c, 15.6);
   yield* until(c, () => c.me.y < 8 * TILE + 8, 0, FOREVER, 'the wind to lift me');
   yield* steerTo(c, x, glide);
@@ -39,7 +39,6 @@ export function* fly(c, x, glide = false) {
 }
 /** Water, from the bottom room into her pool at the end of the dead end left of the rope's foot. */
 export function* toPool(c) {
-  if (c.tx > 16.5) { yield* go(c, 15.6); yield* leap(c, 14); } // down into the wind's dip and out of it
   if (c.tx > 12.5) { yield* go(c, 13.2); yield* leap(c, 11); } // over the rope's foot onto the dry tile
   yield* go(c, 10);
 }
@@ -47,7 +46,6 @@ export function* toPool(c) {
 export function* outOfTheDeadEnd(c) {
   if (c.tx < 10.6) yield* leap(c, 11); // up out of the pool onto the dry tile
   if (c.tx < 12.6) yield* leap(c, 13.4); // over the rope's foot
-  if (c.tx < 15) { yield* go(c, 15.4); yield* leap(c, 17.4); } // down into the wind's dip and out of it
   yield* go(c, 17.6);
 }
 /** Along the top floor to the door at x. */
@@ -314,6 +312,28 @@ function* earthClimbsOnAir(c) {
   yield* leap(c, 15.6);
   yield* until(c, () => upstairs(c, 'earth'), 0, 1500, 'Earth carried up the wind');
 }
+/** The wind is off (Earth is not on his plate): Fire stands in its column, Water on Fire, Earth on
+ *  Water (two partners is as high as Earth can climb), and all three jump on the same tick. */
+const T_BOOST = 700;
+const EARTH_DELAY = 15; // Earth jumps 15 ticks after his partners: the strongest throw measured (feet 7.1 tiles up)
+function* boostBase(c) { yield* go(c, 15.5); yield* until(c, () => c.state.tick >= T_BOOST, 0, FOREVER, 'the count'); yield* until(c, () => c.state.tick >= T_BOOST + 12, IN_JUMP, 30, 'jump'); yield* until(c, () => false, 0, FOREVER, 'forever'); }
+function* boostMiddle(c) {
+  yield* until(c, () => Math.abs(tileX(c, 'fire') - 15.5) < 0.3 && P(c, 'fire').grounded === 1, 0, 600, 'Fire in the wind');
+  yield* go(c, 17); yield* leap(c, 15.5);
+  yield* until(c, () => c.state.tick >= T_BOOST, 0, FOREVER, 'the count');
+  yield* until(c, () => c.state.tick >= T_BOOST + 12, IN_JUMP, 30, 'jump');
+  yield* until(c, () => false, 0, FOREVER, 'forever');
+}
+function* boostTop(c) {
+  yield* until(c, () => onTopOf(c, 'water', P(c, 'fire').y, tileX(c, 'fire')), 0, 650, 'Water on Fire');
+  yield* go(c, 16.6);
+  yield* until(c, () => c.me.grounded === 0 && tileX(c, 'earth') <= tileX(c, 'water') + 0.1, IN_JUMP | IN_LEFT, 60, 'over Water');
+  yield* until(c, () => c.me.grounded === 1, IN_JUMP, 60, 'onto Water');
+  yield* until(c, () => c.state.tick >= T_BOOST + EARTH_DELAY, 0, FOREVER, 'the count');
+  // straight up the hole (no rock over any part of me), sideways only once level with the top floor
+  yield* until(c, () => c.me.y + 30 < 11 * TILE - 2, IN_JUMP, 60, 'Earth up level with the top floor');
+  yield* until(c, () => upstairs(c, 'earth'), IN_JUMP | IN_LEFT, 120, 'Earth on the top floor');
+}
 function* idle(c) { yield* until(c, () => false, 0, FOREVER, 'forever'); }
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -325,6 +345,7 @@ export const solutions = {
       shortcuts: [
         { name: 'Fire and Air lift Earth without the crate', scripts: { fire: fireNoCrate, air: airOnFire, water: waterHolds, earth: earthWaitsOnTheRope }, maxTicks: 4000 },
         { name: 'crate and Fire lift Earth without Air', scripts: { fire: fireWithCrate, air: airAbstains, water: waterHolds, earth: earthWaitsOnTheRope }, maxTicks: 4000 },
+        { name: 'Earth is boosted up the wind hole off Water on Fire', scripts: { fire: boostBase, water: boostMiddle, earth: boostTop, air: idle }, maxTicks: 1200 },
         { name: 'Earth crosses to the wind to ride up on Air', scripts: { air: earthOnAir, earth: earthClimbsOnAir, water: waterHolds, fire: idle }, maxTicks: 2500 },
       ],
     },
