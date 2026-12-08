@@ -8,8 +8,8 @@ by her own water crawl and sits in the cage for Fire. Earth (2) can never be anc
 rider 6 tiles to the torch that opens the exit gate. From the pit bottom Earth's way across is a
 corridor with a pool (Water's freeze pad, far bank) and mud (Earth only).
 
-**Passes.** `check`: No problems, 38.9 s, 3/3 gems, four shortcuts fail; novelty PASS (invented). Two lifts (Fire to the torch, Water to the pad loft) and a fetch; weigh-gate after the bridge stops Earth crossing on a straddled cage.
+**Passes.** `check`: No problems, 31.0 s, 3/3 gems, five shortcuts fail for the right reasons; probes prove recovery; novelty PASS (invented).
 
 **Fails.** Nothing. Missing: NOTES.md, recoverability probes, audit, build + catalog.
 
-**Next.** gem-spots for Earth (his gem is on his path), NOTES.md, audit, build + catalog.
+**Next.** build + catalog, delete this file.
