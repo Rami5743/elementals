@@ -1,0 +1,160 @@
+{
+  "id": "ice_lid",
+  "name": "Ice Lid",
+  "order": 196,
+  "description": "The lift stops under the lid and under the ice, and waits there with whoever rides it.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Ride the lift and see where it stops, and what the stop holds down.",
+    "A lift with someone on it waits under a shut lid or a block of ice for as long as she stays on it; empty, it runs straight through both. The plate beside the lid opens it, and Fire melts ice by touching it, from the side too.",
+    "Air stays on the lift. Her first stop opens Fire's cell; he stands on the plate by the lid to let her up to the ice, and that stop opens his way round to the far side of the ice."
+  ],
+  "tiles": [
+    "########################################",
+    "########...........................#####",
+    "########...........................#####",
+    "########...........................#####",
+    "#########==#########=#==################",
+    "#########..#########.#....##############",
+    "#########==#########.#==..##############",
+    "#########..#########......##############",
+    "#########==#########.###################",
+    "#########..........#.###################",
+    "#########==........#.###################",
+    "#########............###################",
+    "###############==###=###################",
+    "###############..###.###################",
+    "###############==###.###################",
+    "##...............###...........#########",
+    "##.............==###...........#########",
+    "##.............................#########",
+    "####################.###################",
+    "####################.###################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      3,
+      17
+    ],
+    "air": [
+      23,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 20,
+      "y": 18,
+      "w": 1,
+      "path": [
+        [
+          20,
+          18
+        ],
+        [
+          20,
+          4
+        ]
+      ],
+      "mode": "loop",
+      "pause": 90,
+      "speed": 1.5
+    },
+    {
+      "id": "lid",
+      "type": "door",
+      "x": 20,
+      "y": 11,
+      "h": 1
+    },
+    {
+      "id": "lidplate",
+      "type": "plate",
+      "x": 19,
+      "y": 11,
+      "targets": [
+        "lid"
+      ]
+    },
+    {
+      "id": "high",
+      "type": "ice",
+      "x": 20,
+      "y": 7
+    },
+    {
+      "id": "seat1",
+      "type": "plate",
+      "x": 20,
+      "y": 12,
+      "targets": [
+        "cellgate"
+      ]
+    },
+    {
+      "id": "seat2",
+      "type": "plate",
+      "x": 20,
+      "y": 8,
+      "targets": [
+        "gate2"
+      ]
+    },
+    {
+      "id": "cellgate",
+      "type": "door",
+      "x": 7,
+      "y": 15,
+      "h": 3
+    },
+    {
+      "id": "gate2",
+      "type": "door",
+      "x": 13,
+      "y": 9,
+      "h": 3
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 31,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 33,
+      "y": 2
+    },
+    {
+      "id": "airgem",
+      "type": "gem",
+      "element": "air",
+      "x": 28,
+      "y": 15
+    },
+    {
+      "id": "firegem",
+      "type": "gem",
+      "element": "fire",
+      "x": 25,
+      "y": 5
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 15,
+      "text": "A rider waits under the lid or the ice."
+    }
+  ]
+}
