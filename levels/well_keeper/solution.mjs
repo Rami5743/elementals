@@ -1,30 +1,38 @@
 // Well Keeper: the solution as each player's steps (see docs/SOLUTIONS.md).
 //
-// The rope: left pan (A) at x=2-3, from the hall floor (row 10) down to the pocket (row 20);
-// right pan (B) at x=7, geared 2:1, from the hall floor up to the bank (row 5).
-// `rope.s.d` is how far A has sunk, 0..320 px.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, goHome, until, wait } from '../../kit.mjs';
+// The rope: left pan at x=2-3, from the hall floor (row 10) down to the pocket (row 20), where
+// the freeze pad hangs; right pan at x=7-8, geared 2:1 and weighing 1 of its own, from the hall
+// floor up to the bank (row 5). On this rope Fire + Water lift Earth, Earth lifts Water, and
+// nobody light lifts Earth alone. `rope.s.d` is how far the left pan has sunk, 0..320 px.
+// The gale (x=24) needs Earth on the far plate AND Water in her seat (the pit at x=1) at once.
+import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, goHome, jump, until } from '../../kit.mjs';
 
-const HALL = 10 * TILE, BANK = 5 * TILE, POCKET = 20 * TILE;
+const HALL = 10 * TILE, BANK = 5 * TILE, POCKET = 20 * TILE, SEAT = 11 * TILE;
 const P = (c, el) => c.player(el);
 const tileX = (p) => (p.x + (p.element === 'earth' ? 13 : p.element === 'air' ? 10 : 11)) / TILE;
 const feet = (p) => p.y + (p.element === 'air' ? 28 : 30);
 const lakeFrozen = (c) => c.ent('lake').s.on === 1;
-const galeOn = (c) => c.ent('key').s.on === 1;
+const keyOn = (c) => c.ent('key').s.on === 1;
+const galeOn = (c) => c.ent('gale').s.on === 1;
+const ropeDown = (c) => c.ent('rope').s.d >= 318;
 const onB = (p, row) => Math.abs(tileX(p) - 8) < 0.9 && Math.abs(feet(p) - row) < 3;
 const onA = (p) => tileX(p) > 2 && tileX(p) < 4 && p.grounded === 1;
+const inSeat = (p) => tileX(p) < 1.9 && Math.abs(feet(p) - SEAT) < 3;
+
 // How far Fire has got: 0 in the hall, 1 down in the pocket, 2 out on the belt/room/ramp,
-// 3 at the foot of the gale, 4 home. Steps read it so a character handed back mid-level
-// carries on from where it is instead of starting over.
+// 3 at the foot of the gale, 4 home. Steps read the game, so a character handed back
+// mid-level carries on from where it is instead of starting over.
 const fireStage = (c) => {
   const f = P(c, 'fire'), x = tileX(f), y = feet(f);
-  if (f.inDoor === 1 || (x >= 24.5 && y <= BANK + 1)) return 4;
+  if (f.inDoor === 1 || (x >= 25.3 && y <= BANK + 1 && f.grounded === 1)) return 4;
   if (x >= 22.8 && y <= HALL + 1) return 3;
   if ((x >= 7.5 && y > HALL + 1) || (x >= 17 && y <= HALL + 1)) return 2;
   if (y >= POCKET - 1 && x < 7.5) return 1;
   return 0;
 };
 const fireHome = (c) => fireStage(c) === 4;
+// Earth is back on the near side of the lake (in the hall or below) after Fire got home.
+const earthBack = (c) => fireHome(c) && feet(P(c, 'earth')) >= HALL - 1 && tileX(P(c, 'earth')) < 12;
 
 /** @type {import('../../kit.mjs').Companion} */
 const earth = [
@@ -37,8 +45,8 @@ const earth = [
     },
   },
   {
-    say: 'Crossing the ice to the gale key',
-    done: (c) => c.ent('key').s.on === 1 || fireHome(c),
+    say: 'Crossing the ice to the far plate',
+    done: (c) => keyOn(c) || fireHome(c),
     *run(c) {
       yield* until(c, () => lakeFrozen(c), 0, FOREVER, 'the lake to freeze');
       yield* go(c, 18); // the gem
@@ -46,17 +54,17 @@ const earth = [
     },
   },
   {
-    say: 'Holding the gale for Fire',
+    say: 'Holding the far plate until Fire is home',
     done: (c) => fireHome(c),
     *run(c) {
       yield* until(c, () => fireHome(c), 0, FOREVER, 'Fire to get home');
     },
   },
   {
-    say: 'Back over the ice and down on the right pan',
-    done: (c) => feet(c.me) >= HALL - 1 && c.tx < 12,
+    say: 'Back over the ice once Water has frozen it again, and down on the right pan',
+    done: (c) => earthBack(c),
     *run(c) {
-      yield* until(c, () => lakeFrozen(c), 0, FOREVER, 'the lake to be frozen');
+      yield* until(c, () => lakeFrozen(c) && ropeDown(c), 0, FOREVER, 'Water to ride down and freeze the lake');
       yield* go(c, 7.5);
       yield* until(c, () => feet(c.me) >= HALL - 1, 0, FOREVER, 'the rope to lower Earth');
     },
@@ -72,7 +80,7 @@ const earth = [
     },
   },
   {
-    say: 'Sinking into the well as Water\'s counterweight',
+    say: "Sinking into the well as Water's counterweight",
     done: (c) => feet(c.me) >= POCKET - 1,
     *run(c) {
       yield* go(c, 2.6);
@@ -93,7 +101,7 @@ const earth = [
 const water = [
   {
     say: 'Sinking with Fire to lift Earth',
-    done: (c) => feet(c.me) >= POCKET - 1 || fireHome(c),
+    done: (c) => feet(c.me) >= POCKET - 1 || keyOn(c) || fireHome(c),
     *run(c) {
       yield* until(c, () => onB(P(c, 'earth'), HALL), 0, FOREVER, 'Earth to board the right pan');
       yield* go(c, 2);
@@ -101,16 +109,53 @@ const water = [
     },
   },
   {
-    say: 'Keeping the lake frozen from the pad',
-    done: (c) => feet(c.me) <= HALL + 1,
+    say: 'Keeping the lake frozen until Earth is on the far plate',
+    done: (c) => keyOn(c) || fireHome(c),
     *run(c) {
-      yield* until(c, () => feet(c.me) <= HALL + 1, 0, FOREVER, 'Earth to ride down and lift Water');
+      yield* until(c, () => keyOn(c), 0, FOREVER, 'Earth to stand on the far plate');
+    },
+  },
+  {
+    say: 'Out by the belt, up the ramp and into my seat',
+    done: (c) => inSeat(c.me) || fireHome(c),
+    *run(c) {
+      if (feet(c.me) > HALL + 1) {
+        yield* go(c, 9); // the belt carries Water out of the pocket
+        yield* go(c, 19); // up the ramp
+        yield* jump(c, -1, { steerUntil: 17.5 }); // up through the ledge into the hall
+      }
+      yield* go(c, 1); // into the pit
+      yield* until(c, () => inSeat(c.me), IN_LEFT, 120, 'Water to sit in her seat');
+    },
+  },
+  {
+    say: 'Sitting in my seat until Fire is home',
+    done: (c) => fireHome(c),
+    *run(c) {
+      yield* until(c, () => fireHome(c), 0, FOREVER, 'Fire to ride the gale home');
+    },
+  },
+  {
+    say: 'Riding down alone to freeze the lake for Earth',
+    done: (c) => feet(c.me) >= POCKET - 1 || earthBack(c),
+    *run(c) {
+      if (inSeat(c.me)) yield* jump(c, 1, { hold: 12, steerUntil: 2 });
+      yield* go(c, 2);
+      yield* until(c, () => feet(c.me) >= POCKET - 1, 0, FOREVER, 'the rope to lower Water');
+    },
+  },
+  {
+    say: 'Keeping the lake frozen until Earth rides down',
+    done: (c) => earthBack(c),
+    *run(c) {
+      yield* until(c, () => earthBack(c), 0, FOREVER, 'Earth to ride down and lift Water');
     },
   },
   {
     say: 'Taking the right pan up',
     done: (c) => feet(c.me) <= BANK + 1,
     *run(c) {
+      yield* until(c, () => feet(c.me) <= HALL + 1, 0, FOREVER, 'the rope to lift Water');
       yield* go(c, 5);
       yield* until(c, () => tileX(P(c, 'earth')) >= 9.4, 0, FOREVER, 'Earth to step off the right pan');
       yield* go(c, 7.5);
@@ -151,6 +196,10 @@ const fire = [
     say: 'Up the ramp to the gale',
     done: (c) => fireStage(c) >= 3,
     *run(c) {
+      if (feet(c.me) > HALL + 1) {
+        yield* go(c, 19); // up the ramp
+        yield* jump(c, 1, { steerUntil: 21 }); // up through the ledge into the hall
+      }
       yield* go(c, 22); // the gem
       yield* go(c, 23);
     },
@@ -159,7 +208,7 @@ const fire = [
     say: 'Riding the gale to my door',
     done: (c) => c.me.inDoor === 1,
     *run(c) {
-      yield* until(c, () => galeOn(c), 0, FOREVER, 'Earth to hold the gale key');
+      yield* until(c, () => galeOn(c), 0, FOREVER, 'Earth and Water to hold the gale');
       yield* go(c, 24, { tol: 4 });
       yield* until(c, () => c.me.y < 2 * TILE, 0, 600, 'the gale to lift Fire');
       yield* until(c, () => c.tx >= 25.6 && c.me.grounded === 1, IN_RIGHT, 300, 'Fire to step into the chamber');
@@ -179,9 +228,9 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth': {
-      earth: 'Rides the geared rope up, holds the gale key across the lake, then comes back and sinks as Water\'s counterweight.',
-      water: 'Sinks with Fire to lift Earth, and her landing on the pad freezes the lake; later rides up on Earth\'s weight.',
-      fire: 'The second half of Earth\'s counterweight, then out along the belt and up the gale to his door.',
+      earth: "Rides the geared rope up, holds the far plate, then comes back over the ice and sinks into the well as Water's counterweight.",
+      water: 'Sinks with Fire to lift Earth and freeze the lake, leaves the pad to sit in her seat for the gale, rides down alone to freeze it again, and is lifted last.',
+      fire: "The other half of Earth's counterweight, then out along the belt and up the gale to his door.",
     },
   },
 };

@@ -14,7 +14,8 @@
  "hints": [
   "The freeze pad is at the bottom of the rope, under the left pan. Only the rope goes there.",
   "The rope is geared: Earth on the right pan pulls one and a half. Neither of you light ones lifts him alone.",
-  "Earth boards first, then Fire and Water sink together. Later Earth has to come back and be the weight himself."
+  "The gale needs Earth on the far plate and Water in her seat at once. Water has to leave the pad, so the ice goes; she can always ride back down alone.",
+  "At the end Earth is the only weight that lifts Water, so he comes back over the ice, rides down, and sinks into the well while she goes up."
  ],
  "tiles": [
   "########################################",
@@ -27,8 +28,8 @@
   "#..........................#############",
   "#..........................#############",
   "#..........................#############",
-  "##..###..#########../###################",
-  "##..#############../####################",
+  "#...###..#########==####################",
+  "#W..#############../####################",
   "##..############../#####################",
   "##..###########../######################",
   "##..##########../#######################",
@@ -106,7 +107,17 @@
    "y": 1,
    "w": 1,
    "h": 9,
-   "strength": 2
+   "strength": 2,
+   "required": 2
+  },
+  {
+   "id": "seat",
+   "type": "plate",
+   "x": 1,
+   "y": 10,
+   "targets": [
+    "gale"
+   ]
   },
   {
    "id": "key",
