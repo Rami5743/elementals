@@ -11,27 +11,27 @@
       "air"
     ]
   ],
-  "parTicks": 3900,
+  "parTicks": 4500,
   "hints": [
     "Count what Gate A needs, and count how many plates each of you can stand on at once.",
-    "A pit only its owner can stand in has two plates: standing on the join presses both. The torch upstairs is a key too, and it never lets go.",
-    "Earth, Water and Air hold Gate A; Fire runs and lights the torch, which frees Air. Upstairs, Fire and Air open Gate B; Earth and Water go west and open Gate A again from the wing."
+    "Only a pit's owner can drop through its grating, and standing on the join of its two plates presses both. The torch upstairs is a key too, and it never lets go.",
+    "Earth, Water and Air hold Gate A; Fire runs and lights the torch, which frees Air. Upstairs, Fire and Air open Gate B. Water freezes the ford for Earth, Earth's weight opens the wing for Water, and from the wing the two of them open Gate A again."
   ],
   "spawns": {
     "earth": [
-      10,
+      14,
       16
     ],
     "water": [
-      15,
+      18,
       16
     ],
     "air": [
-      20,
+      22,
       16
     ],
     "fire": [
-      22,
+      24,
       16
     ]
   },
@@ -42,20 +42,20 @@
     "####################...................#",
     "####################...................#",
     "####################...................#",
-    "###########################..##..##=#..#",
+    "###########################==##==##=#..#",
+    "###########################..##..##.#..#",
     "###########################VV##LL##.#..#",
     "###################################.#..#",
     "###################################.#..#",
     "###################################.#..#",
     "###################################.#..#",
     "###################################.#..#",
-    "###################################.#..#",
     "#......................................#",
     "#......................................#",
     "#......................................#",
-    "##..#..####..###..######S###############",
-    "##WW#MM####MM###WW######################",
-    "########################################",
+    "##..##==###WWW#==##==#####S#############",
+    "##WW##..#######..##..###################",
+    "######MM#######MM##WW###################",
     "########################################",
     "########################################"
   ],
@@ -63,8 +63,8 @@
     {
       "id": "a_m1",
       "type": "plate",
-      "x": 11,
-      "y": 17,
+      "x": 15,
+      "y": 18,
       "targets": [
         "gate_a"
       ]
@@ -72,8 +72,8 @@
     {
       "id": "a_m2",
       "type": "plate",
-      "x": 12,
-      "y": 17,
+      "x": 16,
+      "y": 18,
       "targets": [
         "gate_a"
       ]
@@ -81,8 +81,8 @@
     {
       "id": "a_w1",
       "type": "plate",
-      "x": 16,
-      "y": 17,
+      "x": 19,
+      "y": 18,
       "targets": [
         "gate_a"
       ]
@@ -90,8 +90,8 @@
     {
       "id": "a_w2",
       "type": "plate",
-      "x": 17,
-      "y": 17,
+      "x": 20,
+      "y": 18,
       "targets": [
         "gate_a"
       ]
@@ -99,7 +99,7 @@
     {
       "id": "a_r",
       "type": "plate",
-      "x": 19,
+      "x": 21,
       "y": 16,
       "targets": [
         "gate_a"
@@ -126,8 +126,8 @@
     {
       "id": "c_m1",
       "type": "plate",
-      "x": 5,
-      "y": 17,
+      "x": 6,
+      "y": 18,
       "targets": [
         "gate_a"
       ]
@@ -135,8 +135,8 @@
     {
       "id": "c_m2",
       "type": "plate",
-      "x": 6,
-      "y": 17,
+      "x": 7,
+      "y": 18,
       "targets": [
         "gate_a"
       ]
@@ -153,7 +153,7 @@
     {
       "id": "gate_a",
       "type": "door",
-      "x": 24,
+      "x": 26,
       "y": 14,
       "w": 1,
       "h": 3,
@@ -163,7 +163,7 @@
       "id": "b_v1",
       "type": "plate",
       "x": 27,
-      "y": 6,
+      "y": 7,
       "targets": [
         "gate_b"
       ]
@@ -172,7 +172,7 @@
       "id": "b_v2",
       "type": "plate",
       "x": 28,
-      "y": 6,
+      "y": 7,
       "targets": [
         "gate_b"
       ]
@@ -181,7 +181,7 @@
       "id": "b_l1",
       "type": "plate",
       "x": 31,
-      "y": 6,
+      "y": 7,
       "targets": [
         "gate_b"
       ]
@@ -190,7 +190,7 @@
       "id": "b_l2",
       "type": "plate",
       "x": 32,
-      "y": 6,
+      "y": 7,
       "targets": [
         "gate_b"
       ]
@@ -203,6 +203,41 @@
       "w": 1,
       "h": 3,
       "required": 4
+    },
+    {
+      "id": "ford",
+      "type": "pool",
+      "x": 11,
+      "y": 17,
+      "w": 3,
+      "duration": 1200
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 18,
+      "y": 16,
+      "targets": [
+        "ford"
+      ]
+    },
+    {
+      "id": "h",
+      "type": "plate",
+      "x": 10,
+      "y": 16,
+      "targets": [
+        "gate_w"
+      ],
+      "weight": "heavy"
+    },
+    {
+      "id": "gate_w",
+      "type": "door",
+      "x": 4,
+      "y": 14,
+      "w": 1,
+      "h": 3
     },
     {
       "id": "updraft",
@@ -238,14 +273,14 @@
       "id": "gem_water",
       "type": "gem",
       "element": "water",
-      "x": 4,
+      "x": 1,
       "y": 14
     },
     {
       "type": "sign",
-      "x": 10,
+      "x": 13,
       "y": 14,
-      "text": "Two plates over one pit: only its owner can stand on both."
+      "text": "Two plates under one grating: only who can stand below holds both."
     },
     {
       "type": "exit",
@@ -256,19 +291,19 @@
     {
       "type": "exit",
       "element": "earth",
-      "x": 7,
+      "x": 8,
       "y": 15
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 13,
+      "x": 14,
       "y": 15
     },
     {
       "type": "exit",
       "element": "air",
-      "x": 14,
+      "x": 17,
       "y": 15
     }
   ]
