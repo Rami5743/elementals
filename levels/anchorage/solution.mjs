@@ -1,5 +1,5 @@
 // Anchorage: each player's steps (docs/SOLUTIONS.md, "Computer partners").
-import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, companionScript, go, goHome, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, companionScript, go, goHome, gone, jump, until, wait, waitFlag } from '../../kit.mjs';
 
 const T = TILE;
 const rope = (c) => c.ent('rope').s;
@@ -54,6 +54,7 @@ const water = [
     done: (c) => across(c, 'fire'),
     *run(c) {
       yield* go(c, 34, { tol: 2 });
+      if (!gone(c, 'gemWater')) yield* jump(c, 0); // up the cage shaft for the gem, and back into the seat
       yield* until(c, () => across(c, 'fire'), 0, FOREVER, 'Fire across');
     },
   },
@@ -82,6 +83,10 @@ const fire = [
     done: (c) => across(c, 'fire'),
     *run(c) {
       yield* until(c, () => inCage(c, 'water') || inCage(c, 'earth'), 0, FOREVER, 'an anchor in the cage');
+      if (!gone(c, 'gemFire')) {
+        yield* go(c, 15, { tol: 4 });
+        yield* jump(c, 0); // the gem hangs over the middle of the bridge
+      }
       yield* go(c, 20);
     },
   },
@@ -119,6 +124,7 @@ const earth = [
     done: (c) => c.me.x > 18 * T,
     *run(c) {
       yield* until(c, () => torchLit(c) && rope(c).d >= 190, 0, FOREVER, 'Fire at the torch');
+      if (!gone(c, 'gemEarth')) yield* go(c, 13, { tol: 6 }); // the gem at the foot of the pit wall
       yield* until(c, () => frozen(c), 0, FOREVER, 'Water on the freeze pad');
       yield* until(c, () => c.me.x > 18 * T, IN_RIGHT, 200, 'off the bridge');
     },
@@ -147,21 +153,52 @@ const fireAlone = function* (c) {
   yield* wait(c, 150);
   yield* until(c, () => c.tx >= 30, IN_RIGHT, 600, 'through the pit');
 };
-/** Earth walks the bridge while Water sits in the cage. */
+/** Walk right over the bridge, and give up the moment it sinks under you. */
+function* overTheBridge(c, x) {
+  for (let t = 0; t < 600 && c.tx < x; t++) {
+    if (c.bottom > 11.5 * T) throw new Error(`${c.me.element} sank with the bridge`);
+    yield IN_RIGHT;
+  }
+}
+/** Earth walks the bridge while Water sits in the cage (Fire stays at the start). */
 const earthOnWater = function* (c) {
   yield* until(c, () => inCage(c, 'water'), 0, FOREVER, 'Water in the cage');
-  yield* go(c, 22);
+  yield* overTheBridge(c, 20);
   yield* go(c, 36);
 };
-/** Fire follows Water into the cage alcove to add his weight (on her head, if he can). */
+const fireStays = function* (c) { yield* go(c, 1); yield* wait(c, 3000); };
+/** Fire tries to add his weight in the cage: into the alcove behind Water, jumping for her head. */
 const fireStacks = function* (c) {
   yield* until(c, () => inCage(c, 'water'), 0, FOREVER, 'Water in the cage');
   yield* go(c, 20);
-  yield* go(c, 33, { tol: 6 });
-  yield* wait(c, 600, IN_RIGHT | IN_JUMP);
+  yield* until(c, () => c.tx >= 33.2, IN_RIGHT, 300, 'into the alcove');
+  c.flag('stacked');
+  for (let t = 0; t < 2000; t++) yield (t % 20 < 10 ? IN_JUMP : 0) | IN_RIGHT;
 };
-const waterSits = function* (c) {
-  yield* W(c);
+const earthAfterStack = function* (c) {
+  yield* waitFlag(c, 'stacked');
+  yield* wait(c, 60);
+  yield* overTheBridge(c, 20);
+  yield* go(c, 36);
+};
+/** Fire lights the torch by jumping from the cage instead of being hoisted. */
+const fireJumpsForTorch = function* (c) {
+  yield* until(c, () => inCage(c, 'water'), 0, FOREVER, 'Water in the cage');
+  yield* go(c, 20);
+  yield* until(c, () => cageClear(c) && cx(c, 'water') < 32.6, 0, FOREVER, 'the cage free');
+  yield* go(c, 34, { tol: 2 });
+  for (let t = 0; t < 600 && !torchLit(c); t++) yield t % 30 < 20 ? IN_JUMP : 0;
+  if (!torchLit(c)) throw new Error('fire could not reach the torch from the cage');
+  yield* go(c, 38);
+};
+/** Earth goes round by the pit on Water's ice, never stepping on the bridge. */
+const earthByThePit = function* (c) {
+  yield* go(c, 12, { tol: 3 });
+  yield* descend(c, 17);
+  yield* until(c, () => frozen(c), 0, FOREVER, 'the pool frozen');
+  yield* go(c, 29, { tol: 2 });
+  yield* climb(c, 11);
+  yield* go(c, 36);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -172,7 +209,9 @@ export const solutions = {
       companions: { fire, water, earth },
       shortcuts: [
         { name: 'Fire crosses with nobody in the cage', scripts: { fire: fireAlone, water: W, earth: companionScript(earth) }, maxTicks: 2400 },
-        { name: 'Earth crosses the bridge on Water in the cage', scripts: { fire: F, water: W, earth: earthOnWater }, maxTicks: 3000 },
+        { name: 'Earth crosses the bridge on Water in the cage', scripts: { fire: fireStays, water: W, earth: earthOnWater }, maxTicks: 3000 },
+        { name: 'Fire adds his weight on Water\'s head so Earth can cross', scripts: { fire: fireStacks, water: W, earth: earthAfterStack }, maxTicks: 3000 },
+        { name: 'Fire jumps for the torch from the cage; Earth goes round by the pit', scripts: { fire: fireJumpsForTorch, water: W, earth: earthByThePit }, maxTicks: 4000 },
       ],
     },
   ],
