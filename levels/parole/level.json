@@ -2,7 +2,7 @@
   "id": "parole",
   "name": "Parole",
   "order": 198,
-  "description": "Water's cell is under the ice she makes, and its key is on top.",
+  "description": "Water's cell is under the ice she makes, and its key is on the ice.",
   "supports": [
     [
       "water",
@@ -12,8 +12,8 @@
   "parTicks": 6000,
   "hints": [
     "The plate in the middle of the ice tunnel opens the door of the cell under it.",
-    "Water can only leave the cell by stepping off the freeze pad, so the ice starts to go while Air holds the door.",
-    "Air releases Water on the way out and runs east before the thaw; later Water goes back down and Air releases her again on the way home."
+    "Water can only leave the cell by stepping off the freeze pad, so the ice starts to thaw while Air holds the door. Which side of the tunnel should Air be on when it goes?",
+    "The way home needs Water on the plate by the cell door while Air spins the turbine. Then Water goes back down, and Air lets her out again on the way home."
   ],
   "tiles": [
     "########################################",
@@ -22,15 +22,15 @@
     "########################################",
     "########################################",
     "########################################",
-    "##########################...........###",
-    "##########################...........###",
-    "#.........################===........###",
+    "##########################.............#",
+    "##########################.............#",
+    "#.........################===..........#",
     "#.........################.............#",
     "#.........################.............#",
     "#......................................#",
-    "########=#WWWWWWWWWWWWWWWW########=#####",
+    "########=#WWWWWWWWWWWWWWWW########==####",
     "########.###...........................#",
-    "########........................==.....#",
+    "########.........................==....#",
     "########WWWW...........................#",
     "############..................==.......#",
     "############...........................#",
@@ -56,6 +56,7 @@
       "x": 3,
       "y": 8,
       "h": 4,
+      "required": 2,
       "latch": true
     },
     {
@@ -76,7 +77,7 @@
       "x": 10,
       "y": 12,
       "w": 16,
-      "duration": 420
+      "duration": 300
     },
     {
       "id": "pad",
@@ -104,17 +105,19 @@
       "h": 5
     },
     {
-      "id": "flames",
-      "type": "firewall",
-      "x": 37,
-      "y": 9,
-      "h": 3
+      "id": "yard",
+      "type": "plate",
+      "x": 27,
+      "y": 17,
+      "targets": [
+        "gate"
+      ]
     },
     {
       "id": "turbine",
       "type": "turbine",
       "x": 38,
-      "y": 11,
+      "y": 8,
       "targets": [
         "gate"
       ]
@@ -132,6 +135,12 @@
       "element": "water",
       "x": 21,
       "y": 14
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 6,
+      "text": "Home opens to the turbine and the yard plate at once."
     }
   ]
 }

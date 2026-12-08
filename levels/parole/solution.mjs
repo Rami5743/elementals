@@ -1,28 +1,26 @@
 // Parole: Water freezes the tunnel from a freeze pad in a cell under it; the cell's only door is
 // opened by a plate in the middle of the ice, so Air has to stand on the ice while Water steps off
 // the pad and the thaw starts. Written as each player's steps (docs/SOLUTIONS.md).
-import { FOREVER, IN_DOWN, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, leap, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, until, wait } from '../../kit.mjs';
 
 const T = TILE;
 const frozen = (c) => c.ent('lake').s.on === 1;
-const cellOpen = (c) => c.ent('cell').s.open >= 5 * T - 2;
 const gateOpen = (c) => c.ent('gate').s.open >= 4 * T - 2;
-const flamesOut = (c) => gone(c, 'flames');
-const pAt = (p) => ({ tx: (p.x + 10) / T, bottom: p.y + 30 });
+const yardHeld = (c) => c.ent('yard').s.on === 1;
 /** Air standing on the key plate in the middle of the tunnel. */
 const airOnKey = (c) => {
   const a = c.player('air');
   const cx = (a.x + 10) / T;
-  return cx > 16.6 && cx < 18.4 && a.y + 28 <= 12 * T + 1 && a.y + 28 >= 12 * T - 4;
+  return cx > 16.6 && cx < 18.4 && a.grounded === 1 && a.y + 28 <= 12 * T + 1 && a.y + 28 >= 12 * T - 4;
 };
-/** Water inside the cell (under the lake, west of its door). */
+/** Inside the cell (under the lake, west of its door). */
 const inCell = (p) => (p.x + 11) / T < 24 && (p.x + 11) / T > 11.5 && p.y > 13 * T;
 const waterOnPad = (c) => {
   const w = c.player('water');
   const cx = (w.x + 11) / T;
   return inCell(w) && cx > 12.6 && cx < 14.4 && w.grounded === 1;
 };
-const outOfCell = (p) => (p.x + 11) / T > 24.9;
+const outOfCell = (p) => (p.x + 11) / T > 24.9 && p.y > 12 * T;
 
 /** Down through the ledge, along the crawl and into the cell, onto the pad. */
 function* intoCell(c) {
@@ -41,22 +39,29 @@ function* upToHall(c) {
   yield* go(c, 29.3);
   yield* jump(c, 1, { steerUntil: 30.4 });
   yield* go(c, 31.3);
-  yield* jump(c, 1, { steerUntil: 32.4 });
-  yield* go(c, 33.4);
-  yield* jump(c, 1, { steerUntil: 34.5 });
+  yield* jump(c, 1, { steerUntil: 33.4 });
+  yield* go(c, 34.5);
+  yield* jump(c, 0);
   yield* until(c, () => c.me.grounded === 1 && c.me.y < 12 * T, 0, 120, 'the east hall');
+}
+
+/** Wait on the pad until Air stands on the key, then walk out through the cell door. */
+function* releaseMe(c) {
+  yield* go(c, 13);
+  yield* until(c, () => airOnKey(c), 0, FOREVER, 'Air on the key');
+  yield* until(c, () => outOfCell(c.me), IN_RIGHT, 600, 'out through the cell door');
 }
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
   {
     say: 'Down to the freeze pad in the cell',
-    done: (c) => waterOnPad(c) || outOfCell(c.me) || flamesOut(c),
+    done: (c) => waterOnPad(c) || outOfCell(c.me) || gateOpen(c),
     *run(c) { yield* intoCell(c); },
   },
   {
     say: 'Taking my gem while the tunnel freezes',
-    done: (c) => gone(c, 'gem_water') || outOfCell(c.me) || flamesOut(c),
+    done: (c) => gone(c, 'gem_water') || outOfCell(c.me) || gateOpen(c),
     *run(c) {
       yield* go(c, 21);
       yield* jump(c, 0);
@@ -65,45 +70,32 @@ const water = [
   },
   {
     say: 'Holding the ice until Air is on the key',
-    done: (c) => outOfCell(c.me) || flamesOut(c),
-    *run(c) {
-      yield* go(c, 13);
-      yield* until(c, () => airOnKey(c), 0, FOREVER, 'Air on the key');
-      yield* until(c, () => outOfCell(c.me), IN_RIGHT, 600, 'out through the cell door');
-    },
+    done: (c) => outOfCell(c.me) || gateOpen(c),
+    *run(c) { yield* releaseMe(c); },
   },
   {
-    say: 'Up to the east hall',
-    done: (c) => (c.me.y < 12 * T && c.tx > 25.5) || flamesOut(c),
-    *run(c) { yield* upToHall(c); },
-  },
-  {
-    say: 'Putting out the flames by the turbine',
-    done: (c) => flamesOut(c),
+    say: 'On the plate by the cell door while Air spins the turbine',
+    done: (c) => gateOpen(c),
     *run(c) {
-      yield* go(c, 35.5);
-      yield* until(c, () => flamesOut(c), IN_RIGHT, 300, 'the flames to go out');
+      yield* go(c, 27);
+      yield* until(c, () => gateOpen(c), 0, FOREVER, 'the gate home');
     },
   },
   {
     say: 'Swimming home and back down to the pad',
-    done: (c) => waterOnPad(c) && flamesOut(c),
+    done: (c) => waterOnPad(c) && gateOpen(c),
     *run(c) {
-      if (c.me.y > 13 * T && c.tx > 24) yield* upToHall(c);
       if (!inCell(c.me)) {
-        yield* go(c, 9);
+        if (c.me.y > 12 * T && c.tx > 24.5) yield* upToHall(c);
+        if (c.me.y < 12 * T) yield* go(c, 9);
       }
       yield* intoCell(c);
     },
   },
   {
     say: 'Holding the ice until Air is on the key again',
-    done: (c) => outOfCell(c.me) && flamesOut(c),
-    *run(c) {
-      yield* go(c, 13);
-      yield* until(c, () => airOnKey(c) && gateOpen(c), 0, FOREVER, 'Air on the key');
-      yield* until(c, () => outOfCell(c.me), IN_RIGHT, 600, 'out through the cell door');
-    },
+    done: (c) => outOfCell(c.me) && gateOpen(c),
+    *run(c) { yield* releaseMe(c); },
   },
   {
     say: 'Up and home through the tunnel',
@@ -119,7 +111,7 @@ const water = [
 const air = [
   {
     say: 'Out onto the ice, to the key in the middle',
-    done: (c) => airOnKey(c) || c.tx > 25.5 || flamesOut(c),
+    done: (c) => airOnKey(c) || c.tx > 25.5 || gateOpen(c),
     *run(c) {
       yield* until(c, () => frozen(c), 0, FOREVER, 'the ice');
       yield* go(c, 17.5);
@@ -127,14 +119,14 @@ const air = [
   },
   {
     say: 'Holding the cell door while Water gets out',
-    done: (c) => outOfCell(c.player('water')) || c.tx > 25.5 || flamesOut(c),
+    done: (c) => outOfCell(c.player('water')) || c.tx > 25.5 || gateOpen(c),
     *run(c) {
       yield* until(c, () => outOfCell(c.player('water')), 0, FOREVER, 'Water out of the cell');
     },
   },
   {
     say: 'East before the ice thaws, up to my gem',
-    done: (c) => gone(c, 'gem_air') || flamesOut(c),
+    done: (c) => gone(c, 'gem_air') || gateOpen(c),
     *run(c) {
       yield* go(c, 27);
       yield* jump(c, 0);
@@ -142,24 +134,19 @@ const air = [
     },
   },
   {
-    say: 'Waiting for Water to put out the flames',
-    done: (c) => flamesOut(c),
-    *run(c) { yield* until(c, () => flamesOut(c), 0, FOREVER, 'the flames'); },
-  },
-  {
-    say: 'Spinning the turbine: the gate home opens',
+    say: 'Spinning the turbine while Water holds the plate',
     done: (c) => gateOpen(c),
     *run(c) {
-      yield* until(c, () => c.player('water').x < 30 * T || c.player('water').y > 12 * T, 0, FOREVER, 'Water to pass');
       yield* go(c, 38, { tol: 6 });
-      yield* until(c, () => gateOpen(c), IN_RIGHT, 300, 'the gate');
+      yield* until(c, () => yardHeld(c), 0, FOREVER, 'Water on the plate');
+      yield* jump(c, 0);
+      yield* until(c, () => gateOpen(c), 0, 120, 'the gate');
     },
   },
   {
     say: 'Back onto the key when the ice comes again',
     done: (c) => airOnKey(c) && waterOnPad(c),
     *run(c) {
-      yield* go(c, 27);
       yield* until(c, () => frozen(c) && waterOnPad(c), 0, FOREVER, 'the ice again');
       yield* go(c, 17.5);
     },
@@ -174,19 +161,58 @@ const air = [
   goHome(1),
 ];
 
+// ---- Shortcuts that must fail -------------------------------------------------------------
+
+/** Water swims the tunnel at once and waits on the plate by the cell door: nobody freezes it. */
+const waterSwimsEastFirst = function* (c) {
+  yield* go(c, 33);
+  yield* go(c, 34.5);
+  yield* until(c, () => c.me.y > 13 * T, IN_DOWN, 60, 'down the stair');
+  yield* until(c, () => c.me.grounded === 1 && c.me.y > 16 * T, IN_LEFT, 300, 'the yard floor');
+  yield* go(c, 27);
+  yield* wait(c, 5000);
+};
+const airWaitsForIce = function* (c) {
+  yield* until(c, () => frozen(c), 0, 5500, 'ice nobody is making');
+  yield* go(c, 1);
+};
+
+/** After the first release, Air spins the turbine and races home on the ice that is left. */
+const waterOnce = function* (c) {
+  yield* intoCell(c);
+  yield* releaseMe(c);
+  yield* go(c, 27);
+  yield* until(c, () => gateOpen(c), 0, FOREVER, 'the gate');
+  yield* wait(c, 600);
+  yield* upToHall(c);
+  yield* go(c, 2);
+};
+const airRacesTheThaw = function* (c) {
+  yield* until(c, () => frozen(c), 0, FOREVER, 'the ice');
+  yield* go(c, 17.5);
+  yield* until(c, () => outOfCell(c.player('water')), 0, FOREVER, 'Water out');
+  yield* go(c, 37.6, { tol: 4 });
+  yield* until(c, () => yardHeld(c), 0, FOREVER, 'the plate');
+  yield* jump(c, 0);
+  yield* go(c, 1); // west through the tunnel at a run, as fast as Air goes
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['water', 'air'],
       companions: { water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Water swims east first and holds the plate by the cell', scripts: { water: waterSwimsEastFirst, air: airWaitsForIce } },
+        { name: 'Air races home on the ice left over from the first release', scripts: { water: waterOnce, air: airRacesTheThaw } },
+      ],
     },
   ],
   roles: {
     'water,air': {
-      water: 'Freezes the tunnel from the pad in the cell under it, twice, and puts out the flames at the turbine.',
-      air: 'Holds the key in the middle of the ice while Water steps off the pad, then outruns the thaw; spins the turbine.',
+      water: 'Freezes the tunnel from the pad in the cell under it, twice, and holds the plate by the cell door while Air spins the turbine.',
+      air: 'Stands on the key in the middle of the ice while Water steps off the pad, then outruns the thaw: east the first time, west the second. Spins the turbine.',
     },
   },
 };
