@@ -10,11 +10,11 @@ Order: Earth+Water straddle, Air holds rock plate, Fire runs east and lights the
 never lets go), which frees Air; Fire+Air straddle their pits east, opening gate B for Earth+Water.
 
 ## Passes
-check: solution 18.5 s, co-op tests, partner tests except hand-back.
+check: No problems (30.6 s, 4/4 gems, 3 shortcuts fail for the right reasons); novelty PASS (invented);
+audit --fast ok; recovery.mjs 2/2 win.
 
 ## Fails
-- partners 'handed back and forth': Air ends at 15.8 not in door.
-- too short (18.5 s, need >=30); no gems; no shortcuts; no NOTES/meta.
+- nothing open.
 
 ## Next
-Add a phase for depth/time, gems, shortcuts, NOTES, meta, novelty key.
+Final commit: delete RESUME.md, node tools/build.mjs, node tools/catalog.mjs.

@@ -12,6 +12,11 @@
     ]
   ],
   "parTicks": 3900,
+  "hints": [
+    "Count what Gate A needs, and count how many plates each of you can stand on at once.",
+    "A pit only its owner can stand in has two plates: standing on the join presses both. The torch upstairs is a key too, and it never lets go.",
+    "Earth, Water and Air hold Gate A; Fire runs and lights the torch, which frees Air. Upstairs, Fire and Air open Gate B; Earth and Water go west and open Gate A again from the wing."
+  ],
   "spawns": {
     "earth": [
       10,

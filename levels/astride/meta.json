@@ -1,0 +1,11 @@
+{
+  "order": 390,
+  "challenge": "mind",
+  "core": "each-pit-is-two-keys-only-its-owner-can-hold",
+  "ideas": [
+    "pit-pair-is-the-owners-double-key",
+    "seam-is-two-keys",
+    "machine-strands-operator",
+    "twist-order"
+  ]
+}
