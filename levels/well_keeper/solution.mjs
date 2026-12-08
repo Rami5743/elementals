@@ -7,7 +7,9 @@
 // The gale (x=24) needs Earth on the far plate AND Water in her seat (the pit at x=1) at once.
 import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, drop, go, goHome, jump, until, wait } from '../../kit.mjs';
 
-const HALL = 10 * TILE, BANK = 5 * TILE, POCKET = 20 * TILE, SEAT = 11 * TILE;
+// HALL: the hall floor; BLOW: the right pan resting a tile above it; BANK: the bank upstairs;
+// CHAMBER: the floor of Fire's chamber; POCKET: the bottom of the well; SEAT: Water's seat.
+const HALL = 10 * TILE, BLOW = 9 * TILE, BANK = 4 * TILE, CHAMBER = 5 * TILE, POCKET = 20 * TILE, SEAT = 11 * TILE;
 const P = (c, el) => c.player(el);
 const tileX = (p) => (p.x + (p.element === 'earth' ? 13 : p.element === 'air' ? 10 : 11)) / TILE;
 const feet = (p) => p.y + (p.element === 'air' ? 28 : 30);
@@ -17,6 +19,18 @@ const galeOn = (c) => c.ent('gale').s.on === 1;
 const ropeDown = (c) => c.ent('rope').s.d >= 318;
 const onB = (p, row) => Math.abs(tileX(p) - 8) < 0.9 && Math.abs(feet(p) - row) < 3;
 const onA = (p) => tileX(p) > 2 && tileX(p) < 4 && p.grounded === 1;
+// The right pan rests a tile above the hall floor: hop onto it from either side.
+function* boardB(c) {
+  // (landing on a partner's head on the way is fine: hop again from there)
+  for (let i = 0; i < 3 && !onB(c.me, BLOW); i++) yield* jump(c, c.tx > 8 ? -1 : 1, { steerUntil: 8 });
+  yield* go(c, 7.5);
+}
+// Hop over the right pan while it rests in the hall (dir 1: from the left side to the right).
+function* hopOverB(c, dir) {
+  yield* go(c, dir > 0 ? 5.3 : 9.7);
+  yield* jump(c, dir, { steerUntil: dir > 0 ? 10 : 6 });
+  if (onB(c.me, BLOW)) yield* go(c, dir > 0 ? 9.7 : 6); // landed on it: walk off the far side
+}
 const inSeat = (p) => tileX(p) < 1.9 && Math.abs(feet(p) - SEAT) < 3;
 
 // How far Fire has got: 0 in the hall, 1 down in the pocket, 2 out on the belt/room/ramp,
@@ -24,7 +38,7 @@ const inSeat = (p) => tileX(p) < 1.9 && Math.abs(feet(p) - SEAT) < 3;
 // mid-level carries on from where it is instead of starting over.
 const fireStage = (c) => {
   const f = P(c, 'fire'), x = tileX(f), y = feet(f);
-  if (f.inDoor === 1 || (x >= 25.3 && y <= BANK + 1 && f.grounded === 1)) return 4;
+  if (f.inDoor === 1 || (x >= 25.3 && y <= CHAMBER + 1 && f.grounded === 1)) return 4;
   if (x >= 22.8 && y <= HALL + 1) return 3;
   if ((x >= 7.5 && y > HALL + 1) || (x >= 17 && y <= HALL + 1)) return 2;
   if (y >= POCKET - 1 && x < 7.5) return 1;
@@ -32,7 +46,7 @@ const fireStage = (c) => {
 };
 const fireHome = (c) => fireStage(c) === 4;
 // Earth is back on the near side of the lake (in the hall or below) after Fire got home.
-const earthBack = (c) => fireHome(c) && feet(P(c, 'earth')) >= HALL - 1 && tileX(P(c, 'earth')) < 12;
+const earthBack = (c) => fireHome(c) && feet(P(c, 'earth')) >= BLOW - 1 && tileX(P(c, 'earth')) < 12;
 
 /** @type {import('../../kit.mjs').Companion} */
 const earth = [
@@ -40,7 +54,7 @@ const earth = [
     say: 'Riding the right pan up to the bank',
     done: (c) => feet(c.me) <= BANK + 1 || fireHome(c),
     *run(c) {
-      yield* go(c, 7.5);
+      yield* boardB(c);
       yield* until(c, () => feet(c.me) <= BANK + 1, 0, FOREVER, 'the rope to lift Earth');
     },
   },
@@ -66,17 +80,17 @@ const earth = [
       yield* until(c, () => lakeFrozen(c) && ropeDown(c), 0, FOREVER, 'Water to ride down and freeze the lake');
       if (c.tx > 11) { yield* go(c, 10); yield* jump(c, 0); } // the gem, over the ice
       yield* go(c, 7.5);
-      yield* until(c, () => feet(c.me) >= HALL - 1, 0, FOREVER, 'the rope to lower Earth');
+      yield* until(c, () => feet(c.me) >= BLOW - 1, 0, FOREVER, 'the rope to lower Earth');
     },
   },
   {
     say: 'Getting off the pan so Water can take it',
-    done: (c) => onB(P(c, 'water'), HALL) || feet(P(c, 'water')) <= BANK + 1 || feet(c.me) >= POCKET - 1,
+    done: (c) => onB(P(c, 'water'), BLOW) || feet(P(c, 'water')) <= BANK + 1 || feet(c.me) >= POCKET - 1,
     *run(c) {
       // Water must be off the left pan first, or she sinks again the moment Earth steps off.
       yield* until(c, () => !onA(P(c, 'water')) && feet(P(c, 'water')) === HALL, 0, FOREVER, 'Water to step off her pan');
-      yield* go(c, 9.7);
-      yield* until(c, () => onB(P(c, 'water'), HALL), 0, FOREVER, 'Water to take the right pan');
+      yield* go(c, 6); // off to the left, between the pans: Water hops over
+      yield* until(c, () => onB(P(c, 'water'), BLOW), 0, FOREVER, 'Water to take the right pan');
     },
   },
   {
@@ -103,7 +117,7 @@ const water = [
     say: 'Sinking with Fire to lift Earth',
     done: (c) => feet(c.me) >= POCKET - 1 || keyOn(c) || fireHome(c),
     *run(c) {
-      yield* until(c, () => onB(P(c, 'earth'), HALL), 0, FOREVER, 'Earth to board the right pan');
+      yield* until(c, () => onB(P(c, 'earth'), BLOW), 0, FOREVER, 'Earth to board the right pan');
       yield* go(c, 2);
       yield* until(c, () => feet(c.me) >= POCKET - 1, 0, FOREVER, 'the rope to lower Water');
     },
@@ -124,7 +138,9 @@ const water = [
         yield* go(c, 19); // up the ramp
         yield* jump(c, -1, { steerUntil: 17.5 }); // up through the ledge into the hall
       }
-      if (c.tx > 6.5) { yield* go(c, 6); yield* jump(c, 0); } // the gem, under the hall roof
+      if (c.tx > 9.2) { yield* go(c, 9.7); yield* jump(c, -1, { steerUntil: 6 }); } // over the right pan, down in the hall
+      if (c.tx > 6.5 || c.tx < 5.5) yield* go(c, 6);
+      yield* jump(c, 0); // the gem, under the hall roof
       yield* go(c, 1); // into the pit
       yield* until(c, () => inSeat(c.me), IN_LEFT, 120, 'Water to sit in her seat');
     },
@@ -157,9 +173,9 @@ const water = [
     done: (c) => feet(c.me) <= BANK + 1,
     *run(c) {
       yield* until(c, () => feet(c.me) <= HALL + 1, 0, FOREVER, 'the rope to lift Water');
-      yield* go(c, 5);
-      yield* until(c, () => tileX(P(c, 'earth')) >= 9.4, 0, FOREVER, 'Earth to step off the right pan');
-      yield* go(c, 7.5);
+      yield* go(c, 4.4);
+      yield* until(c, () => tileX(P(c, 'earth')) < 6.9 && feet(P(c, 'earth')) === HALL, 0, FOREVER, 'Earth to step off the right pan');
+      yield* boardB(c); // over Earth's head and onto the pan
       yield* until(c, () => feet(c.me) <= BANK + 1, 0, FOREVER, 'the rope to lift Water');
     },
   },
@@ -178,7 +194,7 @@ const fire = [
     say: 'Sinking with Water to lift Earth',
     done: (c) => fireStage(c) >= 1,
     *run(c) {
-      yield* until(c, () => onB(P(c, 'earth'), HALL), 0, FOREVER, 'Earth to board the right pan');
+      yield* until(c, () => onB(P(c, 'earth'), BLOW), 0, FOREVER, 'Earth to board the right pan');
       yield* go(c, 3);
       yield* until(c, () => feet(c.me) >= POCKET - 1, 0, FOREVER, 'the rope to lower Fire');
     },
@@ -227,20 +243,21 @@ const forever = function* (c) { yield* until(c, () => false, 0, FOREVER, 'nothin
 //    chamber at the top of the gale, and nothing on the bank leads there.
 const fireRidesFirst = {
   fire: function* (c) {
-    yield* go(c, 7.5);
+    yield* until(c, () => tileX(P(c, 'earth')) < 7 && P(c, 'earth').grounded === 1, 0, 900, 'Earth over the pan');
+    yield* boardB(c);
     yield* until(c, () => feet(c.me) <= BANK + 1, 0, 900, 'the rope to lift Fire');
     yield* until(c, () => lakeFrozen(c), 0, 600, 'the lake to freeze');
     yield* go(c, 26); // walls off the chamber
   },
   earth: function* (c) {
-    yield* go(c, 12);
-    yield* until(c, () => onB(P(c, 'fire'), HALL), 0, 900, 'Fire on the right pan');
-    yield* go(c, 3);
+    yield* hopOverB(c, -1); // to the pans' side of the hall while the right pan is empty
+    yield* until(c, () => onA(P(c, 'water')), 0, 900, 'Water on the left pan');
+    yield* go(c, 3); // Water + Earth outweigh Fire: Fire goes up, Water freezes the lake
     yield* forever(c);
   },
   water: function* (c) {
-    yield* until(c, () => onB(P(c, 'fire'), HALL), 0, 900, 'Fire on the right pan');
-    yield* go(c, 2);
+    yield* until(c, () => onB(P(c, 'fire'), BLOW), 0, 900, 'Fire on the right pan');
+    yield* go(c, 2); // Water alone ties with Fire, so nothing moves yet
     yield* forever(c);
   },
 };
@@ -248,10 +265,10 @@ const fireRidesFirst = {
 // 2. Water never leaves the pad: Earth holds the far plate and Fire waits in the gale, which
 //    needs Water's seat as well and never blows.
 const galeWithoutTheSeat = {
-  earth: function* (c) { yield* go(c, 7.5); yield* until(c, () => feet(c.me) <= BANK + 1, 0, 900, 'lift'); yield* until(c, () => lakeFrozen(c), 0, 600, 'ice'); yield* go(c, 20); yield* forever(c); },
-  water: function* (c) { yield* until(c, () => onB(P(c, 'earth'), HALL), 0, 900, 'Earth aboard'); yield* go(c, 2); yield* forever(c); },
+  earth: function* (c) { yield* boardB(c); yield* until(c, () => feet(c.me) <= BANK + 1, 0, 900, 'lift'); yield* until(c, () => lakeFrozen(c), 0, 600, 'ice'); yield* go(c, 20); yield* forever(c); },
+  water: function* (c) { yield* until(c, () => onB(P(c, 'earth'), BLOW), 0, 900, 'Earth aboard'); yield* go(c, 2); yield* forever(c); },
   fire: function* (c) {
-    yield* until(c, () => onB(P(c, 'earth'), HALL), 0, 900, 'Earth aboard');
+    yield* until(c, () => onB(P(c, 'earth'), BLOW), 0, 900, 'Earth aboard');
     yield* go(c, 3);
     yield* until(c, () => feet(c.me) >= POCKET - 1, 0, 900, 'the rope to lower Fire');
     yield* until(c, () => keyOn(c), 0, 900, 'Earth on the far plate');
@@ -267,6 +284,9 @@ const galeWithoutTheSeat = {
 //    into the pocket against the belt, which runs faster than anybody walks.
 const waterWalksToThePad = {
   water: function* (c) {
+    yield* until(c, () => tileX(P(c, 'earth')) > 20, 0, 900, 'Earth out of the way');
+    yield* boardB(c); // over Fire's head and onto the right pan...
+    yield* go(c, 9.7); // ...and off its far side
     yield* go(c, 18);
     yield* drop(c);
     yield* go(c, 9);
@@ -274,7 +294,7 @@ const waterWalksToThePad = {
     yield* until(c, () => lakeFrozen(c), 0, 300, 'the lake to freeze');
   },
   fire: forever,
-  earth: forever,
+  earth: function* (c) { yield* go(c, 22); yield* forever(c); },
 };
 
 // 4. Fire jumps off Earth's head in the gale column to reach his chamber with the gale off.
@@ -282,11 +302,12 @@ const fireOffEarthsHead = {
   earth: function* (c) { yield* go(c, 24, { tol: 3 }); yield* forever(c); },
   fire: function* (c) {
     yield* until(c, () => tileX(P(c, 'earth')) > 23.7 && P(c, 'earth').grounded === 1, 0, 900, 'Earth in the column');
+    yield* hopOverB(c, 1);
     yield* go(c, 22);
     yield* climbOnto(c, 'earth');
     yield* wait(c, 10);
     yield* jump(c, 1, { steerUntil: 25.6 });
-    yield* until(c, () => c.tx >= 25.3 && feet(c.me) <= BANK + 1, 0, 120, "Fire to reach the chamber from Earth's head");
+    yield* until(c, () => c.tx >= 25.3 && feet(c.me) <= CHAMBER + 1, 0, 120, "Fire to reach the chamber from Earth's head");
   },
   water: forever,
 };
