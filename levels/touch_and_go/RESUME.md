@@ -1,14 +1,16 @@
 # RESUME — Touch and Go (2p Fire+Air, motor)
 
-Design: four rooms in a row joined by three "changeover" doorways (a 15-tile portcullis and a 4-tile
-shutter in ONE column, one of them inverted, over a one-tile hole with a pocket under it).
-Gate 1 (x11) and gate 3 (x32) open just after a key is PRESSED; gate 2 (x26) just after it is LET GO.
-Keys: Fire-only lava seat K (gate 1), Air's turbine T in the breeze shaft (x24, duration 150, all
-gates), plate K3 at the far east end (gates 2 and 3).
-Fire holds K -> Air through gate 1; Air rides past T -> Fire through gate 1, then sprints to gate 2
-before T runs down (release); Air loops loft+chute and touches T again -> Fire through gate 3;
-Fire on K3: let go -> Air through gate 2, press -> Air through gate 3.
+Design: five rooms in a row joined by four "changeover" gates (a 15-tile portcullis and a 4-tile
+shutter in ONE column, one inverted, over a one-tile hole with a one-tile pocket under it).
+Gates 1 (x6) and 3 (x21) open just after a key is PRESSED; gates 2 (x18) and 4 (x32) just after it is
+LET GO. Keys: Fire-only lava seat K (gate 1); Air's turbine T in the breeze shaft (x15-16, duration
+150, all gates); plate K4 at the far east end (gates 2-4). Westward belts on the two sprint rooms.
+Fire sits on K -> Air through g1; Air jumps into the breeze past T -> Fire through g1 and sprints to
+g2 before T runs down; Air loops (loft, chute) and touches T again -> Fire through g3, sprints to g4;
+Fire on K4: let go (g2), press (g3), let go (g4) for Air. Gems in the pockets under g2 (Fire) and g3
+(Air): dip in and jump out before the gate shuts.
 
-Passes: check "No problems", 35.3 s, partners ok. ? notes for the six doors to answer.
-Fails: -
-Next: gems, shortcut scripts (holds, self-serve K, flicker), NOTES, meta, ideas key, build/catalog.
+Passes: check "No problems", 23.9 s, 2/2 gems, partners ok. Six ? notes (eight doors) to answer.
+Sprint slack measured: walking ~55 ticks, hopping the belt ~118 ticks after the touch.
+Fails: solve time under the 30 s target.
+Next: shortcut scripts, NOTES, meta, ideas key, build/catalog, novelty, audit.
