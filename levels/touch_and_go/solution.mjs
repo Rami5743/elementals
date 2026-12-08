@@ -11,7 +11,7 @@ const clear = (c, n, px = 72) => bottom(c, `g${n}A`) <= FLOOR_Y - px && bottom(c
 const shut = (c, n) => bottom(c, `g${n}A`) > FLOOR_Y - 40 || bottom(c, `g${n}B`) > FLOOR_Y - 40;
 const past = (p, col) => p.x > (col + 1) * TILE + 2;
 const at = (p, col) => p.grounded === 1 && Math.abs(p.x + 11 - (col + 0.5) * TILE) < 12;
-const fullyUp = (c, n) => c.ent(`g${n}A`).s.open >= 480;
+const fullyUp = (c, n) => c.ent(`g${n}A`).s.open >= 544;
 
 // a hopping run to tile x: the belts run west faster than anyone walks comfortably against them, and
 // a jump leaves the belt's push behind
@@ -179,11 +179,49 @@ const air = [
   goHome(34),
 ];
 
+// ---- shortcuts that must fail ----
+
+// Fire presses his own lava key and runs for gate 1 himself: a press-type gate shuts the moment its
+// key is let go, so stepping off the seat closes it behind him.
+function* fireSelfServes(c) {
+  yield* go(c, 1);
+  yield* until(c, () => fullyUp(c, 1) === false && clear(c, 1), 0, 300, 'gate 1 to open');
+  yield* bound(c, G1 - 1);
+  yield* until(c, () => clear(c, 1), IN_RIGHT, 30, 'gate 1 still open when Fire got there');
+  yield* hopRight(c, () => past(c.me, G1) && c.me.grounded === 1, 10, 120, 'the hop');
+  yield* until(c, () => false, 0, FOREVER, 'nothing more');
+}
+function* airWaits(c) { yield* until(c, () => false, 0, FOREVER, 'nothing'); }
+
+// Air touches the turbine and races its run-down to gate 2 herself (loft, chute, the belt): the loop is
+// too long for the window, so she never gets a gate Fire has not opened for her.
+function* airRacesHerOwnTurbine(c) {
+  yield* hopThrough(c, 1, 'gate 1 to open');
+  yield* go(c, FAN + 0.5, { tol: 4 });
+  yield 0;
+  yield* until(c, () => c.ent('T').s.on === 1, IN_JUMP, 400, 'the turbine');
+  yield* until(c, () => c.me.y < 4.4 * TILE, 0, 400, 'the top of the breeze');
+  yield* getDown(c);
+  yield* bound(c, FAN - 2); // hop the belt, walk under the breeze
+  yield* go(c, G2 - 1, { tol: 3 });
+  yield* until(c, () => clear(c, 2), IN_RIGHT, 20, 'gate 2 to be open when Air got there');
+  yield* hopRight(c, () => past(c.me, G2) && c.me.grounded === 1, 10, 120, 'the hop');
+  yield* until(c, () => false, 0, FOREVER, 'nothing more');
+}
+function* fireHoldsTheSeat(c) {
+  yield* go(c, 1);
+  yield* until(c, () => false, 0, FOREVER, 'nothing');
+}
+
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'air'],
       companions: { fire, air },
+      shortcuts: [
+        { name: 'Fire steps off his own lava key and runs for gate 1', scripts: { fire: fireSelfServes, air: airWaits }, maxTicks: 1200 },
+        { name: 'Air touches the turbine and races it to gate 2 herself', scripts: { fire: fireHoldsTheSeat, air: airRacesHerOwnTurbine }, maxTicks: 1500 },
+      ],
     },
   ],
 };

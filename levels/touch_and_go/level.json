@@ -9,12 +9,16 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 2700,
+  "hints": [
+    "Look at the tall portcullises: two hang up when nobody is touching anything, two hang down.",
+    "A gate with its portcullis up lets you through for a moment just after its key is pressed; one with its portcullis down, just after its key is let go. Whoever works a key is too far away to use that moment.",
+    "Fire sits on the lava seat for Air. Air's turbine runs on for a moment after she flies past it: the touch opens Fire's next raised gate, the run-down his next lowered one, so he must hop the belt to get there in time. At the end, Fire works the far plate for Air: off, on, off."
+  ],
   "tiles": [
     "########################################",
-    "########################################",
-    "########################################",
+    "######.###########.##.##########.#######",
+    "######.###########.##.##########.#######",
     "######.#.........#.##.##########.#######",
     "######.#.........#.##.##########.#######",
     "######.#.######..#.##.##########.#######",
@@ -117,8 +121,8 @@
       "id": "g1A",
       "type": "door",
       "x": 6,
-      "y": 3,
-      "h": 15,
+      "y": 1,
+      "h": 17,
       "invert": true
     },
     {
@@ -132,8 +136,8 @@
       "id": "g2A",
       "type": "door",
       "x": 18,
-      "y": 3,
-      "h": 15
+      "y": 1,
+      "h": 17
     },
     {
       "id": "g2B",
@@ -147,8 +151,8 @@
       "id": "g3A",
       "type": "door",
       "x": 21,
-      "y": 3,
-      "h": 15,
+      "y": 1,
+      "h": 17,
       "invert": true
     },
     {
@@ -162,8 +166,8 @@
       "id": "g4A",
       "type": "door",
       "x": 32,
-      "y": 3,
-      "h": 15
+      "y": 1,
+      "h": 17
     },
     {
       "id": "g4B",

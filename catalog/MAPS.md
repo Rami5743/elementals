@@ -5115,6 +5115,58 @@ Entities:
   "  sign_12      sign       at (22,15)  "A rider waits under the lid or the ice."
 ```
 
+## Touch and Go (`touch_and_go`) — 2p, core `one-turbine-touch-presses-then-releases-two-gates`
+
+```
+Touch and Go (touch_and_go) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ######D###########D##D##########D#######
+ 2  ######D###########D##D##########D#######
+ 3  ######D#.........#D##D##########D#######
+ 4  ######D#.........#D##D##########D#######
+ 5  ######D#.######^^#D##D##########D#######
+ 6  ######D#.######^^#D##D##########D#######
+ 7  ######D#.######^^#D##D##########D#######
+ 8  ######D#.######^^#D##D##########D#######
+ 9  ######D#.######^^#D##D##########D#######
+10  ######D#.######^^#D##D##########D#######
+11  ######D#.######^^#D##D##########D#######
+12  ######D#.######^^#D##D##########D#######
+13  ######D#.######^^#D##D##########D#######
+14  ###...D........^^.D..D..........D......#
+15  ###...D........^^.D..D..........D......#
+16  ###...D...........D..D..........D.X.X..#
+17  #p..@@D...........D..D..........D.X.X.p#
+18  #L####.<<<<<<<<###.##.<<<<<<<<<#.#######
+19  ######.###########*##*##########.#######
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (4,17)  air (5,17)
+Entities:
+  p  K            plate      at (1,17)  -> g1A, g1B
+  T  T            turbine    at (15,10)  2x1  -> g1A, g1B, g2A, g2B, g3A, g3B, g4A, g4B  duration 150
+  p  K4           plate      at (38,17)  -> g2A, g2B, g3A, g3B, g4A, g4B
+  >  belt1        belt       at (7,18)  8x1  speed -2.2
+  >  belt2        belt       at (22,18)  9x1  speed -2.2
+  ^  breeze       fan        at (15,5)  2x11  strength 0.9
+  D  g1A          door       at (6,1)  1x17  <- K, T  invert
+  D  g1B          door       at (6,14)  1x4  <- K, T
+  D  g2A          door       at (18,1)  1x17  <- T, K4
+  D  g2B          door       at (18,14)  1x4  <- T, K4  invert
+  D  g3A          door       at (21,1)  1x17  <- T, K4  invert
+  D  g3B          door       at (21,14)  1x4  <- T, K4
+  D  g4A          door       at (32,1)  1x17  <- T, K4
+  D  g4B          door       at (32,14)  1x4  <- T, K4  invert
+  *  gemFire      gem        at (18,19)  fire
+  *  gemAir       gem        at (21,19)  air
+  X  exit_16      exit       at (34,16)  air
+  X  exit_17      exit       at (36,16)  fire
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```

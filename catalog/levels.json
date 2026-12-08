@@ -11399,6 +11399,41 @@
   ]
  },
  {
+  "id": "touch_and_go",
+  "name": "Touch and Go",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "motor",
+  "core": "one-turbine-touch-presses-then-releases-two-gates",
+  "ideas": [
+   "one-touch-is-a-press-then-a-release",
+   "slow-door-outlives-its-signal",
+   "turbine-self-timer",
+   "hop-beats-belt"
+  ],
+  "order": 197,
+  "line": "one turbine touch as a press *and* a release. Air flies past the turbine (a press) and it runs down two and a half seconds later with nobody there (a release); on a line of changeover gates whose phases alternate, that one touch lets Fire through a raised gate at once and a lowered gate further on when it runs down, and Fire has to hop a westward belt to get there in time.",
+  "tokens": [
+   "ent:belt",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:fan:lifts-air",
+   "opt:invert:door",
+   "opt:turbine-timed",
+   "tile:lava"
+  ]
+ },
+ {
   "id": "trapdoor_keeper",
   "name": "Trapdoor Keeper",
   "source": "mine",

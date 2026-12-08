@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 285 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 286 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (97)
+## 2 players — this repo (98)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -415,6 +415,10 @@ Totals: 79 campaign levels, 285 in this repo, of which 11 now ship in the campai
   - idea: a lift that stops under whatever is shut over its rider. Loaded, it waits for good the moment the top of its load meets a shut lid or a block of ice in its shaft; empty, it runs straight through both. Fire, who never rides it, opens the lid from a plate beside the shaft and melts the ice from a pocket on the far side, and each release lets the rider up one notch.
   - ideas: ice-over-the-rider-is-a-ratchet-fire-releases, machine-strands-operator, lift-as-floor
   - features: ent:door ent:elevator ent:ice ent:plate opt:elevator:loop tile:one-way
+- **Touch and Go** `touch_and_go` (2p: fire+air) core=`one-turbine-touch-presses-then-releases-two-gates` challenge=motor par=2700
+  - idea: one turbine touch as a press *and* a release. Air flies past the turbine (a press) and it runs down two and a half seconds later with nobody there (a release); on a line of changeover gates whose phases alternate, that one touch lets Fire through a raised gate at once and a lowered gate further on when it runs down, and Fire has to hop a westward belt to get there in time.
+  - ideas: one-touch-is-a-press-then-a-release, slow-door-outlives-its-signal, turbine-self-timer, hop-beats-belt
+  - features: ent:belt ent:door ent:fan ent:plate ent:turbine opt:belt:walkable opt:fan:lifts-air opt:invert:door opt:turbine-timed tile:lava
 
 ## 2 players — campaign (34)
 
