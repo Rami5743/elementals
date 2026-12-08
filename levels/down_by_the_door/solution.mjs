@@ -9,7 +9,7 @@ const open = (c, id) => c.ent(id).s.open;
 // in the bottom hall (rows 13-15, floor row 16)
 const below = (c, el) => P(c, el).y > 12.5 * T;
 // up in the exit loft, out of shaft 3
-const inLoft = (c, el) => P(c, el).y < 5 * T && cx(c, el) > 28.5 && cx(c, el) < 37.6;
+const inLoft = (c, el) => P(c, el).y < 5 * T && cx(c, el) > 28.5;
 // hanging in the gale of a shaft (below its mouth, above the bottom hall)
 const hanging = (c, el, x) => Math.abs(cx(c, el) - (x + 0.5)) < 0.5 && P(c, el).y > 4.5 * T && P(c, el).y < 12.5 * T;
 const onLoftFloor = (c, el) => Math.abs(P(c, el).y + 30 - 5 * T) < 3;
@@ -28,6 +28,8 @@ function* jumpFor(c, id) {
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing after the gem');
 }
 const wound = (c) => c.ent('turbine3').s.on === 1;
+// the loft turbine is wound and Air has gone back down for Earth (or Earth is up already)
+const sentDown = (c) => inLoft(c, 'earth') || (wound(c) && !inLoft(c, 'air'));
 /** Into the foot of shaft 3 and up its gale, then out left onto the loft floor. */
 function* rideUp(c) {
   yield* until(c, () => P(c, c.me.element).y < 4.6 * T, IN_RIGHT, 600, 'up shaft 3');
@@ -68,6 +70,7 @@ const earth = [
   },
   {
     say: 'Back on the scale while Fire and Air ride up shaft 3',
+    undoable: true,
     done: (c) => wound(c) || inLoft(c, 'earth'),
     *run(c) {
       yield* go(c, 26);
@@ -81,7 +84,7 @@ const earth = [
     *run(c) {
       if (!inLoft(c, 'earth')) {
         for (;;) {
-          if (inLoft(c, 'earth') && c.me.grounded === 1 && P(c, 'air').grounded === 1) break;
+          if (inLoft(c, 'earth') && P(c, 'air').grounded === 1 && P(c, 'air').y < 5 * T && onHead(c, 'earth', 'air')) break;
           if (below(c, 'earth') && c.me.grounded === 1 && !onHead(c, 'earth', 'air')) {
             // (again) up onto Air, from whichever side of her Earth is on
             yield* until(c, () => cx(c, 'air') > 35.5 && P(c, 'air').grounded === 1 && below(c, 'air'), 0, FOREVER, 'Air at the foot of shaft 3');
@@ -94,8 +97,9 @@ const earth = [
           yield cx(c, 'air') > 37.9 ? IN_RIGHT : 0;
         }
       }
-      // hop down off Air's head onto the loft floor, toward home
-      yield* leap(c, 34);
+      // hop down off Air's head onto the loft floor, toward home (a low hop: the loft is 3 tiles high)
+      for (let t = 0; t < 8; t++) yield IN_JUMP | IN_LEFT;
+      yield* until(c, () => onLoftFloor(c, 'earth') && c.me.grounded === 1, IN_LEFT, 120, 'off Air onto the loft floor');
     },
   },
   goHome(34),
@@ -124,6 +128,7 @@ const air = [
   },
   {
     say: 'Up shaft 3 while Earth holds the scale',
+    undoable: true,
     done: (c) => inLoft(c, 'air') || wound(c) || inLoft(c, 'earth'),
     *run(c) {
       if (below(c, 'air')) {
@@ -136,7 +141,8 @@ const air = [
   },
   {
     say: 'Winding the loft turbine, then hanging in shaft 4 for Fire to send me down',
-    done: (c) => (below(c, 'air') && wound(c)) || inLoft(c, 'earth'),
+    undoable: true,
+    done: (c) => sentDown(c),
     *run(c) {
       yield* until(c, () => open(c, 'door4') >= 250, 0, FOREVER, 'Fire to open shaft 4');
       yield* go(c, 32);
@@ -193,7 +199,8 @@ const fire = [
   },
   {
     say: 'On the loft plate to open shaft 4, then off it to send Air down',
-    done: (c) => (below(c, 'air') && wound(c)) || inLoft(c, 'earth'),
+    undoable: true,
+    done: (c) => sentDown(c),
     *run(c) {
       yield* go(c, 35);
       yield* until(c, () => hanging(c, 'air', 29), 0, FOREVER, 'Air hanging in shaft 4');
