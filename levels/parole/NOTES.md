@@ -5,8 +5,10 @@ thaw under the one who turns it, and which bank they run for decides who is stra
 
 Water + Air. A flooded tunnel one tile high, sixteen tiles long, is the only way between the west
 hall (both exits, behind a gate) and the east side. Under the tunnel is a cell with the level's only
-freeze pad. Water gets into the cell by dropping through the ledge in the west hall into a
-water-floored crawl and off its end, a drop she cannot climb back. The cell's only door (east, into
+freeze pad. Water gets into the cell by dropping through the ledge in the west hall onto a one-tile
+**trapdoor** (a pulley platform whose counterweight hangs from a snatch block, so it pulls 3/4:
+Water's 1 sinks it, Air's 1/2 does not), which lowers her two tiles to a water-floored crawl; off
+the crawl's end is a drop into the cell she cannot climb back. The cell's only door (east, into
 the yard) opens while somebody presses the **key**, a plate in the middle of the tunnel. The gate
 home opens, and latches, only while the **turbine** in the east hall spins and the **yard plate**
 beside the cell door is held, at once.
@@ -24,7 +26,7 @@ beside the cell door is held, at once.
 6. **Release two, run west.** Air walks onto the key, Water steps off the pad and out into the yard,
    Air walks west off the ice and home. Water climbs up, swims home and steps into her door.
 
-Recorded solution: 1995 ticks (33.3 s), par 4200.
+Recorded solution: 2055 ticks (34.3 s), par 4200.
 
 ## Why each player is needed
 
@@ -56,17 +58,22 @@ down a second time to bring Air back.
 - **Water steps off the pad before Air is on the key**: the ice starts to go with Air on it or still
   on the bank. Air walks off (the tunnel is crossed in about 2.5 s, the ice lasts 7 s), Water steps
   back on. Costs a few seconds.
-- **Air drops through the ledge into the crawl**: the crawl is water, which kills Air (it shows
-  plainly), so the level restarts.
+- **Air follows Water down through the ledge.** The trapdoor does not sink under Air alone (she
+  stands one tile down, under the ledge, and jumps back up through it). If she lands with Water, or
+  on Water's head, they sink together, but the moment Water walks off into the crawl the trapdoor
+  is too heavy for Air and carries her back up to just under the ledge: she never reaches the water
+  and jumps out. Costs a second or two. (Measured with Air following 0 to 90 ticks behind Water:
+  every time Air ends up standing on the risen trapdoor, alive.) Walking on the ledge is always
+  safe for both, so Water's walk home over it never sends her back down.
 
 Nothing can be lost: the gate latches, the pad can be stood on again any time Water goes back down
 the crawl, and the crawl is always reachable from the west hall through Water's own water.
-`levels/parole/recovery.mjs` plays the first two mistakes and then wins (tick 3170).
+`levels/parole/recovery.mjs` plays three of these mistakes (swimming east first, Air following Water down, running home after the first release) and then wins (tick 3454).
 
 ## Shortcuts that were closed
 
 - **Air rides Water's head through the tunnel** while it is water: the tunnel is one tile high, so
-  there is no room for a rider (the same in the crawl, which also scrapes Air off into the water).
+  there is no room for a rider (the same in the crawl: riding down on Water's head, Air is scraped off onto the trapdoor, which carries her back up).
 - **Water goes east first and nobody needs the ice**: Air never gets across. Shortcut script
   "Water swims east first and holds the plate by the cell" fails (Air waits for ice nobody makes).
 - **One release instead of two**: after the first release Air spins the turbine and tries to race

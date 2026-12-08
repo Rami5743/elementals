@@ -5187,11 +5187,11 @@ Parole (parole) for water+air
 10  #XXD......################.............#
 11  #XXD..@@.........p.....................#
 12  ########=#WWWWWWWWWWWWWWWW########==####
-13  ########.###............D..............#
-14  ########.............*..D........==....#
-15  ########WWWW............D..............#
-16  ############............D.....==.......#
-17  ############.f..........D..p...........#
+13  #####.##u###............D..............#
+14  #####.##.............*..D........==....#
+15  #####.##.WWW............D..............#
+16  #####.######............D.....==.......#
+17  #####u######.f..........D..p...........#
 18  ########################################
 19  ########################################
 20  ########################################
@@ -5204,6 +5204,7 @@ Entities:
   X  exit_1       exit       at (1,10)  air
   X  exit_2       exit       at (2,10)  water
   W  lake         pool       at (10,12)  16x1  <- pad  duration 420
+  u  trapdoor     pulley     at (8,13)  range 2  ratio 2  second platform at (5,17)  platforms weigh 0 and 1.5
   f  pad          freezepad  at (13,17)  -> lake
   p  key          plate      at (17,11)  -> cell
   D  cell         door       at (24,13)  1x5  <- key
@@ -5211,7 +5212,7 @@ Entities:
   T  turbine      turbine    at (38,8)  -> gate
   *  gem_air      gem        at (27,7)  air
   *  gem_water    gem        at (21,14)  water
-  "  sign_11      sign       at (27,6)  "Home opens to the turbine and the yard plate at once."
+  "  sign_12      sign       at (27,6)  "Home opens to the turbine and the yard plate at once."
 ```
 
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`

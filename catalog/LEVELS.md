@@ -422,7 +422,7 @@ Totals: 79 campaign levels, 290 in this repo, of which 11 now ship in the campai
 - **Parole** `parole` (2p: water+air) core=`the-cell-key-is-on-the-ice-its-prisoner-makes` challenge=mind par=4200
   - idea: the key to the bridge-maker's cell lies on her bridge, so every release starts the thaw under the one who turns it, and which bank they run for decides who is stranded next.
   - ideas: key-on-the-bridge-starts-the-thaw, bridge-maker-stranded-below, twist-stranding
-  - features: ent:door ent:freezepad ent:plate ent:pool ent:turbine opt:latch opt:pool-timed opt:required:2 tile:one-way tile:water
+  - features: ent:door ent:freezepad ent:plate ent:pool ent:pulley ent:turbine opt:latch opt:pool-timed opt:required:2 opt:seesaw-range tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

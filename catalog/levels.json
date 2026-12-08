@@ -8406,10 +8406,12 @@
    "ent:freezepad",
    "ent:plate",
    "ent:pool",
+   "ent:pulley",
    "ent:turbine",
    "opt:latch",
    "opt:pool-timed",
    "opt:required:2",
+   "opt:seesaw-range",
    "tile:one-way",
    "tile:water"
   ]
