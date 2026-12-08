@@ -5,7 +5,7 @@
 // floor up to the bank (row 5). On this rope Fire + Water lift Earth, Earth lifts Water, and
 // nobody light lifts Earth alone. `rope.s.d` is how far the left pan has sunk, 0..320 px.
 // The gale (x=24) needs Earth on the far plate AND Water in her seat (the pit at x=1) at once.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, goHome, jump, until } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, drop, go, goHome, jump, until, wait } from '../../kit.mjs';
 
 const HALL = 10 * TILE, BANK = 5 * TILE, POCKET = 20 * TILE, SEAT = 11 * TILE;
 const P = (c, el) => c.player(el);
@@ -49,7 +49,6 @@ const earth = [
     done: (c) => keyOn(c) || fireHome(c),
     *run(c) {
       yield* until(c, () => lakeFrozen(c), 0, FOREVER, 'the lake to freeze');
-      yield* go(c, 18); // the gem
       yield* go(c, 20);
     },
   },
@@ -65,6 +64,7 @@ const earth = [
     done: (c) => earthBack(c),
     *run(c) {
       yield* until(c, () => lakeFrozen(c) && ropeDown(c), 0, FOREVER, 'Water to ride down and freeze the lake');
+      if (c.tx > 11) { yield* go(c, 10); yield* jump(c, 0); } // the gem, over the ice
       yield* go(c, 7.5);
       yield* until(c, () => feet(c.me) >= HALL - 1, 0, FOREVER, 'the rope to lower Earth');
     },
@@ -124,6 +124,7 @@ const water = [
         yield* go(c, 19); // up the ramp
         yield* jump(c, -1, { steerUntil: 17.5 }); // up through the ledge into the hall
       }
+      if (c.tx > 6.5) { yield* go(c, 6); yield* jump(c, 0); } // the gem, under the hall roof
       yield* go(c, 1); // into the pit
       yield* until(c, () => inSeat(c.me), IN_LEFT, 120, 'Water to sit in her seat');
     },
@@ -166,7 +167,6 @@ const water = [
     say: 'Swimming home',
     done: (c) => c.me.inDoor === 1,
     *run(c) {
-      yield* go(c, 16); // the gem
       yield* go(c, 17);
     },
   },
@@ -189,7 +189,7 @@ const fire = [
     *run(c) {
       // leaving before Earth is off the right pan would hand the rope back to him
       yield* until(c, () => feet(P(c, 'earth')) <= BANK + 1 && tileX(P(c, 'earth')) > 9.2, 0, FOREVER, 'Earth to step onto the bank');
-      yield* go(c, 9);
+      yield* go(c, 8.6);
     },
   },
   {
@@ -197,10 +197,11 @@ const fire = [
     done: (c) => fireStage(c) >= 3,
     *run(c) {
       if (feet(c.me) > HALL + 1) {
+        yield* go(c, 10);
+        yield* jump(c, 0); // the gem, high in the room
         yield* go(c, 19); // up the ramp
         yield* jump(c, 1, { steerUntil: 21 }); // up through the ledge into the hall
       }
-      yield* go(c, 22); // the gem
       yield* go(c, 23);
     },
   },
@@ -217,13 +218,91 @@ const fire = [
   },
 ];
 
+
+// ---- Shortcuts that must fail -------------------------------------------------------------
+const forever = function* (c) { yield* until(c, () => false, 0, FOREVER, 'nothing'); };
+
+// 1. The obvious plan: Earth is the heavy one, so Earth (with Water, for the ice) is the
+//    counterweight and light Fire rides up. Fire crosses the ice, but his door is in the sealed
+//    chamber at the top of the gale, and nothing on the bank leads there.
+const fireRidesFirst = {
+  fire: function* (c) {
+    yield* go(c, 7.5);
+    yield* until(c, () => feet(c.me) <= BANK + 1, 0, 900, 'the rope to lift Fire');
+    yield* until(c, () => lakeFrozen(c), 0, 600, 'the lake to freeze');
+    yield* go(c, 26); // walls off the chamber
+  },
+  earth: function* (c) {
+    yield* go(c, 12);
+    yield* until(c, () => onB(P(c, 'fire'), HALL), 0, 900, 'Fire on the right pan');
+    yield* go(c, 3);
+    yield* forever(c);
+  },
+  water: function* (c) {
+    yield* until(c, () => onB(P(c, 'fire'), HALL), 0, 900, 'Fire on the right pan');
+    yield* go(c, 2);
+    yield* forever(c);
+  },
+};
+
+// 2. Water never leaves the pad: Earth holds the far plate and Fire waits in the gale, which
+//    needs Water's seat as well and never blows.
+const galeWithoutTheSeat = {
+  earth: function* (c) { yield* go(c, 7.5); yield* until(c, () => feet(c.me) <= BANK + 1, 0, 900, 'lift'); yield* until(c, () => lakeFrozen(c), 0, 600, 'ice'); yield* go(c, 20); yield* forever(c); },
+  water: function* (c) { yield* until(c, () => onB(P(c, 'earth'), HALL), 0, 900, 'Earth aboard'); yield* go(c, 2); yield* forever(c); },
+  fire: function* (c) {
+    yield* until(c, () => onB(P(c, 'earth'), HALL), 0, 900, 'Earth aboard');
+    yield* go(c, 3);
+    yield* until(c, () => feet(c.me) >= POCKET - 1, 0, 900, 'the rope to lower Fire');
+    yield* until(c, () => keyOn(c), 0, 900, 'Earth on the far plate');
+    yield* go(c, 8.6);
+    yield* go(c, 19);
+    yield* jump(c, 1, { steerUntil: 21 });
+    yield* go(c, 24, { tol: 4 });
+    yield* until(c, () => c.me.y < 2 * TILE, IN_JUMP, 900, 'Fire to rise with only Earth on the far plate');
+  },
+};
+
+// 3. Water walks down to the pad instead of riding: down through the ledge, down the ramp, and
+//    into the pocket against the belt, which runs faster than anybody walks.
+const waterWalksToThePad = {
+  water: function* (c) {
+    yield* go(c, 18);
+    yield* drop(c);
+    yield* go(c, 9);
+    yield* until(c, () => c.tx < 4, IN_LEFT, 600, 'Water to walk up the belt into the pocket');
+    yield* until(c, () => lakeFrozen(c), 0, 300, 'the lake to freeze');
+  },
+  fire: forever,
+  earth: forever,
+};
+
+// 4. Fire jumps off Earth's head in the gale column to reach his chamber with the gale off.
+const fireOffEarthsHead = {
+  earth: function* (c) { yield* go(c, 24, { tol: 3 }); yield* forever(c); },
+  fire: function* (c) {
+    yield* until(c, () => tileX(P(c, 'earth')) > 23.7 && P(c, 'earth').grounded === 1, 0, 900, 'Earth in the column');
+    yield* go(c, 22);
+    yield* climbOnto(c, 'earth');
+    yield* wait(c, 10);
+    yield* jump(c, 1, { steerUntil: 25.6 });
+    yield* until(c, () => c.tx >= 25.3 && feet(c.me) <= BANK + 1, 0, 120, "Fire to reach the chamber from Earth's head");
+  },
+  water: forever,
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       companions: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire rides up first, with Earth and Water as the weight', scripts: fireRidesFirst },
+        { name: 'The gale with only Earth on the far plate (Water stays on the pad)', scripts: galeWithoutTheSeat },
+        { name: 'Water walks down to the pad instead of riding the rope', scripts: waterWalksToThePad },
+        { name: "Fire jumps off Earth's head into the gale chamber", scripts: fireOffEarthsHead },
+      ],
     },
   ],
   roles: {

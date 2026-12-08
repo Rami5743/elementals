@@ -10,7 +10,7 @@
    "earth"
   ]
  ],
- "parTicks": 6000,
+ "parTicks": 4200,
  "hints": [
   "The freeze pad is at the bottom of the rope, under the left pan. Only the rope goes there.",
   "The rope is geared: Earth on the right pan pulls one and a half. Neither of you light ones lifts him alone.",
@@ -150,20 +150,20 @@
   {
    "type": "gem",
    "element": "fire",
-   "x": 22,
-   "y": 9
+   "x": 10,
+   "y": 17
   },
   {
    "type": "gem",
    "element": "water",
-   "x": 16,
-   "y": 4
+   "x": 6,
+   "y": 7
   },
   {
    "type": "gem",
    "element": "earth",
-   "x": 18,
-   "y": 4
+   "x": 10,
+   "y": 2
   },
   {
    "type": "sign",
