@@ -12,8 +12,8 @@ const shut = (c, n) => bottom(c, `g${n}A`) > FLOOR_Y - 40 || bottom(c, `g${n}B`)
 const past = (p, col) => p.x > (col + 1) * TILE + 2;
 const at = (p, col) => p.grounded === 1 && Math.abs(p.x + 11 - (col + 0.5) * TILE) < 18;
 const fullyUp = (c, n) => c.ent(`g${n}A`).s.open >= 544;
-// Air in the high passage over gates 3 and 4 (rows 9-10, east of the eyrie's wall at x18)
-const high = (p) => p.y < 11 * TILE && p.x > 18 * TILE;
+// Air in the high passage over gates 3 and 4 (rows 7-8, x17 eastward: the breeze shaft is walled off at x16)
+const high = (p) => p.y < 9 * TILE && p.x > 17 * TILE;
 
 // a hopping run to tile x: the belts run west faster than anyone walks comfortably against them, and
 // a jump leaves the belt's push behind
@@ -125,26 +125,66 @@ const fire = [
     },
   },
   {
-    say: 'Pressing it a third time for Air up in the high passage: up there the gates read backwards',
-    done: (c) => c.player('air').x < (G3) * TILE - 4,
+    say: 'Pressing it a third time for Air up in the high passage: up there gate 4 opens on the press, gate 3 on the run-down',
+    done: (c) => c.player('air').x < G3 * TILE - 4 && high(c.player('air')),
     *run(c) {
       yield* go(c, 38);
-      yield* until(c, () => c.ent('B').s.on === 0 && fullyUp(c, 3) && closedHigh(c, 4) && atHigh(c.player('air'), G4 + 1), 0, FOREVER, 'Air up at the high gate');
+      yield* until(c, () => c.ent('B').s.on === 0 && fullyUp(c, 3) && closedHigh(c, 4) && atHigh(c.player('air'), G4 + 1), 0, FOREVER, 'Air up at the high slot of gate 4');
       yield 0; yield IN_INTERACT; yield 0; // one press
-      yield* until(c, () => c.player('air').x < G3 * TILE - 4 || (c.ent('B').s.on === 0 && closedHigh(c, 3) === false && fullyUp(c, 3)), 0, FOREVER, 'Air through both high gates');
+      yield* until(c, () => c.player('air').x < G3 * TILE - 4 || (c.ent('B').s.on === 0 && fullyUp(c, 3)), 0, FOREVER, 'Air over both slots');
     },
   },
-  goHome(36),
+  {
+    say: 'And once more: the press lifts gate 2 out of her way up there',
+    done: (c) => c.player('air').x < G2 * TILE - 4 && high(c.player('air')),
+    *run(c) {
+      yield* go(c, 38);
+      yield* until(c, () => c.ent('B').s.on === 0 && closedHigh(c, 2) && atHigh(c.player('air'), G2 + 1), 0, FOREVER, 'Air up at the high slot of gate 2');
+      yield 0; yield IN_INTERACT; yield 0; // one press
+      yield* until(c, () => c.player('air').x < G2 * TILE - 4 || (c.ent('B').s.on === 0 && closedHigh(c, 2)), 0, FOREVER, 'Air over the last slot');
+    },
+  },
+  {
+    say: 'Back west through gate 4 on that run-down, to the exit beside it',
+    done: (c) => c.cx < G4 * TILE - 4 && c.me.grounded === 1,
+    *run(c) {
+      for (;;) {
+        yield* go(c, G4 + 1.5, { tol: 4 });
+        yield* until(c, () => clear(c, 4) || (c.ent('B').s.on === 0 && shut(c, 4) && !fullyUp(c, 4) && c.ent(`g4A`).s.open === 0), 0, FOREVER, 'gate 4 to open');
+        if (clear(c, 4)) {
+          yield* hopLeft(c, () => c.cx < G4 * TILE - 4 && c.me.grounded === 1, 10, 120, 'the hop west through gate 4');
+          return;
+        }
+        // missed it: press again (the press opens nothing down here, its run-down opens gate 4)
+        yield* go(c, 38);
+        yield 0; yield IN_INTERACT; yield 0;
+      }
+    },
+  },
+  goHome(31.5),
 ];
 
-// ---- the high passage: rows 9-10, floor row 11, over the portcullis columns of gates 4 and 3 ----
-const HIGH_FLOOR = 11 * TILE;
+// ---- the high passage: rows 7-8, floor row 9, over the portcullis slots of gates 4, 3 and 2 ----
+const HIGH_FLOOR = 9 * TILE;
 // up there only the portcullis is in the way, and its slot is a one-tile hole down to the gate's
 // pocket: it can be hopped while the portcullis is up against the passage's roof
 const openHigh = (c, n) => bottom(c, `g${n}A`) <= HIGH_FLOOR - 64;
 const closedHigh = (c, n) => bottom(c, `g${n}A`) > HIGH_FLOOR - 4;
 const atHigh = (p, col) => p.grounded === 1 && p.y < HIGH_FLOOR && Math.abs(p.x + 11 - (col + 0.5) * TILE) < 18;
 const UPDRAFT = 36;
+
+// the breeze shaft is one tile wide: jump into it and keep to its middle until past the turbine and up
+const steer = (c) => (c.cx > (FAN + 0.5) * TILE + 2 ? IN_LEFT : c.cx < (FAN + 0.5) * TILE - 2 ? IN_RIGHT : 0);
+function* chimney(c) {
+  for (let t = 0; c.ent('T').s.on !== 1; t++) {
+    if (t > 400) throw new Error('air: the turbine');
+    yield IN_JUMP | steer(c);
+  }
+  for (let t = 0; c.me.y >= 4.4 * TILE; t++) {
+    if (t > 400) throw new Error('air: the top of the breeze');
+    yield steer(c);
+  }
+}
 
 // Air: from the breeze or the loft, west along the loft and down the chute into the first middle room
 function* getDown(c) {
@@ -161,8 +201,7 @@ function* rideToTurbine(c, ready, what) {
   yield* go(c, FAN + 0.5, { tol: 4 });
   yield* until(c, () => ready(c) && c.ent('T').s.on === 0, 0, FOREVER, what);
   yield 0;
-  yield* until(c, () => c.ent('T').s.on === 1, IN_JUMP, 400, 'the turbine');
-  yield* until(c, () => c.me.y < 4.4 * TILE, 0, 400, 'the top of the breeze');
+  yield* chimney(c);
   yield* getDown(c);
 }
 
@@ -249,7 +288,8 @@ function* highRun(c) {
   yield* hopHigh(c, 4);
   yield* go(c, G3 + 1.5, { tol: 4 });
   yield* hopHigh(c, 3);
-  yield* until(c, () => c.cx < 19.7 * TILE, IN_LEFT, 120, "the eyrie exit");
+  yield* hopHigh(c, 2);
+  yield* until(c, () => c.cx < 17.7 * TILE, IN_LEFT, 120, 'the eyrie exit');
   yield* until(c, () => false, 0, FOREVER, 'home');
 }
 
@@ -273,8 +313,7 @@ function* airRacesHerOwnTurbine(c) {
   yield* hopThrough(c, 1, 'gate 1 to open');
   yield* go(c, FAN + 0.5, { tol: 4 });
   yield 0;
-  yield* until(c, () => c.ent('T').s.on === 1, IN_JUMP, 400, 'the turbine');
-  yield* until(c, () => c.me.y < 4.4 * TILE, 0, 400, 'the top of the breeze');
+  yield* chimney(c);
   yield* getDown(c);
   yield* bound(c, FAN - 2); // hop the belt, walk under the breeze
   yield* go(c, G2 - 1, { tol: 3 });
@@ -301,4 +340,4 @@ export const solutions = {
 };
 
 // shared with recovery.mjs
-export { FLOOR_Y, G1, G2, G3, G4, X, bottom, clear, past, at, fullyUp, bound, hopRight, hopThrough, dipThrough, turnKeyFor, rideToTurbine, getDown };
+export { chimney, FLOOR_Y, G1, G2, G3, G4, X, bottom, clear, past, at, fullyUp, bound, hopRight, hopThrough, dipThrough, turnKeyFor, rideToTurbine, getDown };
