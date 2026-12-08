@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 292 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 293 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (99)
@@ -1085,7 +1085,7 @@ Totals: 79 campaign levels, 292 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (94)
+## 4 players — this repo (95)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1456,6 +1456,10 @@ Totals: 79 campaign levels, 292 in this repo, of which 11 now ship in the campai
   - idea: a rope where Air's half-weight is the casting vote, and a crate that has to be spent as ballast before it can be anybody's stand-in.
   - ideas: air-casts-the-deciding-half, twist-undo, machine-strands-operator
   - features: ent:boulder ent:box ent:fan ent:plate ent:pulley opt:fan:lifts-fire-water opt:heavy-plate opt:required:2 opt:seesaw-range tile:water
+- **Head-On** `head_on` (4p: fire+water+earth+air) core=`every-crossing-takes-four-presses-and-two-runners-head-on` challenge=motor par=4200
+  - idea: a crawl one tile high whose two ends each open only from the far bank, on two timed buttons at once, so every crossing takes all four players, and the two who cross run at each other down a tunnel where nobody can pass anybody, except at one single-body loft.
+  - ideas: far-bank-clocks-send-the-crossers-head-on, quorum, timed-window, twist-backwards
+  - features: ent:belt ent:button ent:door ent:plate ent:turbine opt:belt:walkable opt:button-timed opt:button:timed opt:heavy-plate opt:latch opt:required:2
 
 ## 4 players — campaign (23)
 

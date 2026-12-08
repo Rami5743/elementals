@@ -16569,3 +16569,57 @@ Entities:
   X  exit_12      exit       at (35,9)  water
   X  exit_13      exit       at (37,9)  air
 ```
+
+## Head-On (`head_on`) — 4p, core `every-crossing-takes-four-presses-and-two-runners-head-on`
+
+```
+Head-On (head_on) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ########################################
+13  #X.D..*..##########..##########.*.*.D.X#
+14  #X.D...*.##########..##########.....D.X#
+15  ###X.....##########.###########..X...###
+16  #p.X.b@.@D....................D@.X@b..T#
+17  #########>>>>>>>>>>##>>>>>>>>>>#########
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (8,16)  fire (6,16)  water (34,16)  earth (31,16)
+Entities:
+  b  bw1          button     at (5,16)  -> ge  mode timed  duration 780
+  b  bw2          button     at (8,16)  -> ge  mode timed  duration 780
+  b  be1          button     at (31,16)  -> gw  mode timed  duration 780
+  b  be2          button     at (35,16)  -> gw  mode timed  duration 780
+  >  belt_w       belt       at (9,17)  10x1  speed 1.5
+  >  belt_e       belt       at (21,17)  10x1  speed 1.5
+  D  gw           door       at (9,16)  <- be1, be2 (needs 2)
+  D  ge           door       at (30,16)  <- bw1, bw2 (needs 2)
+  p  key_earth    plate      at (1,16)  -> home_earth  weight heavy
+  T  key_air      turbine    at (38,16)  -> home_air
+  D  home_air     door       at (3,13)  1x2  <- key_air  latch
+  D  home_earth   door       at (36,13)  1x2  <- key_earth  latch
+  X  exit_12      exit       at (1,13)  air
+  X  exit_13      exit       at (3,15)  water
+  X  exit_14      exit       at (33,15)  fire
+  X  exit_15      exit       at (38,13)  earth
+  *  gem_fire     gem        at (32,13)  fire
+  *  gem_water    gem        at (6,13)  water
+  *  gem_earth    gem        at (7,14)  earth
+  *  gem_air      gem        at (34,13)  air
+```

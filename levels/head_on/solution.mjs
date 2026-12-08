@@ -50,6 +50,8 @@ function* air(c) {
   yield* eastbound(c, 1, 'earth', 31.5);
   yield* go(c, 38); // the turbine in the nook: my home in the west is open now
   yield* until(c, () => on(c, 'home_air'), 0, 60, 'my home to open');
+  yield* go(c, 34);
+  yield* jump(c, 0); // my gem
   yield* press(c, 'air', 35, 2);
   yield* press(c, 'air', 31, 3);
   yield* westbound(c, 3, 8.5);
@@ -103,13 +105,34 @@ function* water(c) {
   yield* idle(c);
 }
 
+// Shortcuts that must fail.
+// 1. A light player holds Earth's heavy key, so Earth never has to go west: Fire stands in the
+//    nook on the plate and Earth climbs straight to his ledge. The plate wants mass 2; the door
+//    stays shut.
+const lightKey = {
+  fire: function* (c) { yield* go(c, 1); yield* idle(c); },
+  earth: function* (c) { yield* go(c, 35); yield* jump(c, 1, { steerUntil: 38 }); yield* go(c, 38); yield* idle(c); },
+  water: function* (c) { yield* idle(c); },
+  air: function* (c) { yield* idle(c); },
+};
+// 2. The two crossers ignore the loft and run straight at each other down the crawl.
+const noLoft = {
+  fire: function* (c) { yield* press(c, 'fire', 5, 1); yield* idle(c); },
+  water: function* (c) { yield* press(c, 'water', 35, 1); yield* idle(c); },
+  air: function* (c) { yield* press(c, 'air', 8, 1); yield* go(c, 31.5); yield* go(c, 38); yield* idle(c); },
+  earth: function* (c) { yield* press(c, 'earth', 31, 1); yield* go(c, 7); yield* go(c, 1); yield* idle(c); },
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire holds Earth\'s heavy key for him', scripts: lightKey, maxTicks: 1500 },
+        { name: 'Air and Earth pass each other in the crawl without the loft', scripts: noLoft, maxTicks: 2000 },
+      ],
     },
   ],
 };

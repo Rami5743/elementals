@@ -6625,6 +6625,42 @@
   ]
  },
  {
+  "id": "head_on",
+  "name": "Head-On",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "motor",
+  "core": "every-crossing-takes-four-presses-and-two-runners-head-on",
+  "ideas": [
+   "far-bank-clocks-send-the-crossers-head-on",
+   "quorum",
+   "timed-window",
+   "twist-backwards"
+  ],
+  "order": 392,
+  "line": "a crawl one tile high whose two ends each open only from the far bank, on two timed buttons at once, so every crossing takes all four players, and the two who cross run at each other down a tunnel where nobody can pass anybody, except at one single-body loft.",
+  "tokens": [
+   "ent:belt",
+   "ent:button",
+   "ent:door",
+   "ent:plate",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:2"
+  ]
+ },
+ {
   "id": "headlong",
   "name": "Headlong",
   "source": "mine",

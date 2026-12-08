@@ -2,7 +2,12 @@
   "id": "head_on",
   "name": "Head-On",
   "order": 392,
-  "description": "Each end of the crawl opens only from the other bank, so all four of you go at once.",
+  "description": "Each end of the crawl opens only from the far bank, so every crossing takes all four of you.",
+  "hints": [
+    "Look at what opens each end of the crawl: the two buttons on the OTHER bank, and both at once.",
+    "Air and Earth each have a key on the far side (the turbine, the heavy plate) and a home on their own side, so they go over and come back. Fire and Water cross once.",
+    "Press all four together, then one goes each way. The one going east hops up into the loft in the middle while the other walks under. West is against the belt: the slow way, so the west-bound runner leaves at once."
+  ],
   "supports": [
     [
       "fire",
@@ -215,7 +220,7 @@
       "id": "gem_air",
       "type": "gem",
       "element": "air",
-      "x": 20,
+      "x": 34,
       "y": 13
     }
   ]
