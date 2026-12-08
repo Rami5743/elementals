@@ -1,0 +1,134 @@
+{
+  "id": "anchorage",
+  "name": "Anchorage",
+  "order": 295,
+  "description": "The bridge and the cage hang on one rope. Nobody crosses unless someone across weighs as much.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "Watch the cage on the far bank when somebody steps onto the bridge.",
+    "The bridge holds you only while the cage holds at least as much as you. One seat is never enough for Earth.",
+    "Water goes round underneath and sits in the cage for Fire. Then Fire sits in the cage, and Earth steps onto the bridge on purpose."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##################################.#####",
+    "##################################.#####",
+    "##################################.#####",
+    "##################################.#####",
+    "#................................#.#...#",
+    "#................................#.#...#",
+    "#......................................#",
+    "##=#########=.....###########=#=##.#####",
+    "##.#########......###########.#.########",
+    "##=#########=.....###########=#=########",
+    "##.#########......###########.#.########",
+    "##=#########=.....###########=#=########",
+    "##.#########..................#.########",
+    "##=##########.....##WWW##MM####=########",
+    "##.############################.########",
+    "##..............................########",
+    "####WWW#################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      7,
+      10
+    ],
+    "water": [
+      4,
+      10
+    ],
+    "earth": [
+      10,
+      10
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 13,
+      "y": 11,
+      "w": 5,
+      "to": [
+        34,
+        11,
+        1
+      ],
+      "range": 6,
+      "weights": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 34,
+      "y": 4,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 35,
+      "y": 10,
+      "h": 1
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 20,
+      "y": 17,
+      "w": 3,
+      "duration": 300
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 23,
+      "y": 10,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 1,
+      "y": 8,
+      "text": "The bridge and the cage hang on one rope."
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 36,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 38,
+      "y": 9
+    }
+  ]
+}
