@@ -332,13 +332,61 @@ At every heartbeat, for each chain:
   `git log --oneline -3 origin/{branch}` to see whether it has pushed anything. If it is clearly
   still working (recent tool calls, commits appearing), give it one more heartbeat.
 - **Agent over 80 minutes, or plainly stuck** (no progress between two heartbeats, repeating the
-  same failing command, waiting on something that will not come) → `TaskStop` it, read enough of
-  its transcript to see *why* (a solution script that cannot be made to pass is the usual cause),
-  then spawn a replacement for the same chain with a short note in the prompt saying what the
-  previous attempt got stuck on and that it should pick a different idea. Record the incident for
-  the summary.
-- **Agent returned a failure** → do not merge; spawn a fresh one for that chain with the same
-  note, and record it.
+  same failing command, waiting on something that will not come) → `TaskStop` it, make sure its
+  branch is pushed with an up-to-date `RESUME.md`, and **decide** its level as in section 4½.
+- **Agent returned a failure, or reports it cannot make its level work** → do not merge; decide
+  the level as in section 4½.
+
+## 4½. A stuck level is decided, never just frozen
+
+A level is **stuck** when an agent building it is stopped for being stuck, returns a failure, or
+reports that the design does not work. It is not stuck when only the budget, the window or the
+weekly cap interrupted it — that level is simply finished (see "Rules that hold all night").
+
+A stuck level gets a decision at once, the same night: **fix it, or close it**. Parking it on a
+branch with no decision is not an outcome.
+
+**1. Count its history**, from `RESUME.md` and the branch log: `n` = how many times it has been
+stuck, this time included, and `h` = the hours agents have spent on it in all.
+
+**2. Triage, by a fresh agent.** Spawn one short agent (not the builder, and not you: a read that
+is not anchored on the builder's) with the branch name, and ask it, from `RESUME.md`, the probes and
+the level files:
+- What exactly blocks the level? Is it a **proof** that no layout works (a search over the whole
+  abstract model, an argument like "counterweight never comes back up"), or a **difficulty** (no
+  layout found yet, a player without a job, a restart trap, too short)?
+- Is there a **concrete fix**: a named change that removes that block (another player count, a
+  different element group, a second machine, dropping a mechanism, a measured fact that opens a
+  layout)? "Try harder" or "find another layout" is not a fix.
+- `p` = its honest estimate (0–1) that one more agent with that fix produces a level that passes
+  `check`, `novelty.mjs` and the review checklist.
+
+**3. Decide by the rule:**
+
+| stuck count `n` | close unless `p` is at least |
+|---|---|
+| 1 | 0.25 |
+| 2 | 0.45 |
+| 3 | 0.65 |
+| 4 or more | close |
+
+Add **0.1 to the bar for every full hour of `h` past the first two**. A proof that no layout works
+closes the level at any `n`. So the longer a level has been stuck, and the more often, the more
+certain a fix has to be to keep it.
+
+**4. Act on the decision.**
+- **Fix:** write the decision into `RESUME.md` (n, h, the block, the fix, `p`, the bar) and resume
+  the level **next on that chain** — tonight if the window is open, otherwise first thing on the
+  next night, before any new level, as section 0 says. The resuming agent gets the fix in its prompt.
+- **Close:** commit `levels/<id>/CLOSED.md` on the branch (n, h, the block, why the fix was not good
+  enough, and what was measured that is worth keeping), copy any measured engine fact that is new
+  into the `new-level` skill's `references/engine-facts.md` on `main`, then tag the branch
+  `closed/<id>` and delete the branch — the tag keeps every commit, and preflight no longer finds
+  it. Its order number and idea key are free again.
+- Write the decision, either way, into the night's summary and its `ops/night-log.tsv` line.
+
+**A resumed level that gets stuck again is decided again**, with `n` one higher and `h` counting
+all its hours.
 
 Never leave a chain without an agent while the window is open.
 
@@ -348,7 +396,7 @@ Never leave a chain without an agent while the window is open.
 2. **Let every agent finish the level it is on, however long that takes.** There is no fixed grace
    period: a level twenty minutes from done is worth twenty minutes past the hour, and a half-built
    level is worth nothing. Stop an agent past 23:00 only if it is stuck rather than working, and
-   then freeze its branch as in the section below rather than discarding it.
+   then decide its level as in section 4½ rather than discarding it.
 3. Merge every finished branch as in section 3, one at a time.
 4. Final check on `main`:
    ```
@@ -438,8 +486,9 @@ give it the branch name and tell it to read `RESUME.md` first — instead of sta
 The motor cycle continues from where the counter left off, which `RESUME.md` should state.
 
 Resuming never lowers the bar: a frozen level merges only when it passes `check` cleanly and gets
-through `novelty.mjs`, exactly like one built from scratch. If a resumed level turns out to be
-built on a dead idea, say so, delete nothing, and start a fresh one on a new branch name.
+through `novelty.mjs`, exactly like one built from scratch. If a resumed level gets stuck, it is
+decided again as in section 4½ — never left parked, and never sidestepped by opening a fresh branch
+for the same chain while it waits.
 
 ## Leave a measurement behind
 
@@ -484,8 +533,8 @@ basis for changing the width of the run. Until then, do not change it on a hunch
   (at 25 s, one phase short) and liquid_brake (half an hour in) were frozen that way, against this
   rule. Only the hard weekly cap can stop a build, and then the first thing after the reset is to
   finish it, before any new level.
-- A level frozen for its **design** (no layout forces the idea, a role that is not needed) is a
-  different matter: that is a verdict on the idea, and `RESUME.md` says so.
+- A level stuck on its **design** (no layout forces the idea, a role that is not needed) is not
+  frozen either: it is decided, fix or close, by section 4½.
 - `main` is never force-pushed and nothing is ever deleted from `levels/`.
 - A level that does not pass `kit.mjs check` cleanly is not merged, however late it is.
 - Quantity never buys quality: the bar is the one in the `new-level` skill, and a night with
