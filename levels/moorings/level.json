@@ -1,0 +1,258 @@
+{
+  "id": "moorings",
+  "name": "Moorings",
+  "order": 394,
+  "description": "Whatever the thaw finds on the lake stays there: the stone, and anybody who has nowhere else to stand.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "Water can walk her own lake; nobody else can, and a stone floating in it stays wherever it is.",
+    "The stone moves only on ice, with Earth beside it. On the plate under the shelf it runs the lift to the loft; on the far plate it holds the exit gate. A thaw leaves it wherever it is.",
+    "In the loft Earth holds the plate, Fire melts the ice and Air glides to the winch that opens the stone's lane. Then Water climbs the stone back to her pad, Earth pushes it on, and Water stays below to be the last step up."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "#............#...............###########",
+    "#............#...............###########",
+    "#............#...............###########",
+    "#............#...............###########",
+    "#............................###########",
+    "#.#####################....#############",
+    "#............................###########",
+    "#............................###########",
+    "#............................###########",
+    "#............................###########",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#.........==============...=##.#########",
+    "#.............#........................#",
+    "#....#.................................#",
+    "######WWWWWWWWWWWWWWWW##################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      2,
+      18
+    ],
+    "earth": [
+      3,
+      18
+    ],
+    "water": [
+      4,
+      18
+    ],
+    "air": [
+      5,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 6,
+      "y": 19,
+      "w": 16,
+      "duration": 900
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 11,
+      "y": 15,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 22,
+      "y": 15,
+      "targets": [
+        "bridge"
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "door",
+      "x": 6,
+      "y": 12,
+      "w": 4,
+      "h": 1,
+      "latch": true
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 9,
+      "y": 11
+    },
+    {
+      "id": "mark",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 17,
+      "y": 18,
+      "targets": [
+        "gate",
+        "sill"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 30,
+      "y": 13,
+      "h": 3
+    },
+    {
+      "id": "sill",
+      "type": "door",
+      "x": 30,
+      "y": 16,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 17,
+      "y": 4
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 6,
+      "y": 4
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 9,
+      "y": 16
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 29,
+      "y": 13
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 33,
+      "y": 14
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 14
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 37,
+      "y": 14
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 17
+    },
+    {
+      "id": "lane",
+      "type": "door",
+      "x": 14,
+      "y": 18,
+      "h": 1,
+      "latch": true
+    },
+    {
+      "id": "markA",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 12,
+      "y": 18,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 1,
+      "y": 18,
+      "w": 1,
+      "path": [
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "mode": "loop",
+      "speed": 4,
+      "pause": 40
+    },
+    {
+      "id": "anchor",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 4,
+      "y": 7,
+      "targets": [
+        "inner"
+      ]
+    },
+    {
+      "id": "inner",
+      "type": "door",
+      "x": 9,
+      "y": 3,
+      "h": 5,
+      "latch": true
+    },
+    {
+      "id": "loftice",
+      "type": "ice",
+      "x": 13,
+      "y": 7
+    },
+    {
+      "id": "winch",
+      "type": "lever",
+      "x": 28,
+      "y": 7,
+      "targets": [
+        "lane"
+      ]
+    }
+  ]
+}
