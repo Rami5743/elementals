@@ -7048,6 +7048,46 @@
   ]
  },
  {
+  "id": "hop_to_it",
+  "name": "Hop to It",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-hops-air-up-the-breeze-and-sits-still-to-sink-her-down-the-well",
+  "ideas": [
+   "rider-hops-to-climb-and-sits-to-sink",
+   "quorum",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 393,
+  "line": "a breeze that Air can carry Earth up only while he keeps jumping on her head, and that only Earth, sitting still on her head, can take her down.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:3",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "hot_foot",
   "name": "Hot Foot",
   "source": "mine",

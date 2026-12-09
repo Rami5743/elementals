@@ -827,3 +827,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'clock-sweeps-its-presser-out': { kind: 'twist', note: "A timed button at the dead end of a one-tile pocket whose floor is a belt the button itself runs, faster than anyone walks (6 px a tick). The press sweeps the presser out of the pocket, and nobody can walk back in, or jump in under the one-tile roof, until the clock has run out and the belt stops. So the clock cannot be renewed while it runs (measured: mashing Interact against the belt gains 8 ticks at most, while still being carried off the button), and a late runner costs a whole clock, never the level: once it has run out, anyone on that bank presses again." },
 });
+
+// Coined while building Hop to It (2026-12-09).
+Object.assign(IDEAS, {
+  'rider-hops-to-climb-and-sits-to-sink': { kind: 'spine', note: "A breeze (0.9) lifts only Air, and Air cannot lift Earth standing on her head: in a one-tile shaft the pair stays on the floor. But while Earth keeps hopping, Air rises under him and catches him on the way up, so the pair climbs as fast as Air alone; and as soon as he sits still they sink (measured both ways; a light rider, Fire or Water, rises with her sitting). So Earth is the only passenger who has to WORK to be carried up, and the only weight that can take Air DOWN a breeze, where alone she is always blown back up. In Hop to It one rider does both, in opposite ways: Earth hops Air up the first shaft, then must stop hopping to sink her down the turbine well (its mouth lies beyond a strip of mist only Air walks), and hop again to bring them both back. Fire, ferried over the same mist, simply drops down the well: the breeze cannot hold him, and it cannot be sunk by him either." },
+});

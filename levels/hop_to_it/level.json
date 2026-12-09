@@ -1,0 +1,215 @@
+{
+  "id": "hop_to_it",
+  "name": "Hop to It",
+  "order": 393,
+  "description": "The breeze lifts only Air. Earth goes up on her head by jumping, and comes down by sitting still.",
+  "hints": [
+    "Air cannot carry Earth up the first breeze while he stands on her head. Watch what happens when he keeps jumping.",
+    "Nobody can follow Air down the well, and alone the breeze throws her back up. Fire and Water riding on her rise with her; only Earth, sitting still, weighs her down. Fire can simply drop down the well.",
+    "Earth holds the scale while Fire and Water ride the gale up. Air ferries Fire over the mist and he drops down the well to his lava. Then Earth sits on Air down the well, Air spins the rotor while Water holds her plate, Earth hops them back up and holds the scale again for Fire."
+  ],
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#######............................#####",
+    "#######............................#####",
+    "#######............................#####",
+    "#######.#....#####.##=######VVVVV#.#####",
+    "#######.#....#####.##.############.#####",
+    "#######.#....#####.##W############.#####",
+    "#######.#....#####.###############.#####",
+    "#######.##########.###############.#####",
+    "#######.##########.###############.#####",
+    "#######.##########.###############.#####",
+    "#######.##########.###############.#####",
+    "#######.######.............#######.#####",
+    "#######.######.............#######.#####",
+    "#######....................#######.#####",
+    "#######....VVV===.....................##",
+    "#######....###........................##",
+    "#######...............................##",
+    "###########MMM############=######=##=###",
+    "##########################........##.###",
+    "##########################MMMMMMMM##L###"
+  ],
+  "spawns": {
+    "air": [
+      16,
+      18
+    ],
+    "earth": [
+      19,
+      18
+    ],
+    "water": [
+      21,
+      18
+    ],
+    "fire": [
+      24,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "type": "fan",
+      "id": "breezeA",
+      "x": 7,
+      "y": 2,
+      "w": 1,
+      "h": 17,
+      "strength": 0.9
+    },
+    {
+      "type": "fan",
+      "id": "gale",
+      "x": 18,
+      "y": 2,
+      "w": 1,
+      "h": 17,
+      "strength": 2
+    },
+    {
+      "type": "fan",
+      "id": "breezeW",
+      "x": 34,
+      "y": 2,
+      "w": 1,
+      "h": 17,
+      "strength": 0.9
+    },
+    {
+      "type": "plate",
+      "id": "scale",
+      "x": 14,
+      "y": 4,
+      "weight": "heavy",
+      "targets": [
+        "gale"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "waterPost",
+      "x": 21,
+      "y": 6,
+      "targets": [
+        "gateE",
+        "wellDoor"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "firePost",
+      "x": 36,
+      "y": 20,
+      "targets": [
+        "gateE",
+        "wellDoor"
+      ]
+    },
+    {
+      "type": "turbine",
+      "id": "rotor",
+      "x": 37,
+      "y": 18,
+      "targets": [
+        "gateE",
+        "wellDoor"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "gateE",
+      "x": 9,
+      "y": 5,
+      "w": 4,
+      "h": 1,
+      "required": 3,
+      "latch": true
+    },
+    {
+      "type": "door",
+      "id": "wellDoor",
+      "x": 32,
+      "y": 16,
+      "w": 1,
+      "h": 3,
+      "required": 3,
+      "latch": true
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 9,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 10,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 11,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 12,
+      "y": 7
+    },
+    {
+      "type": "gem",
+      "id": "gemFire",
+      "element": "fire",
+      "x": 37,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "id": "gemWater",
+      "element": "water",
+      "x": 20,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "id": "gemEarth",
+      "element": "earth",
+      "x": 21,
+      "y": 2
+    },
+    {
+      "type": "gem",
+      "id": "gemAir",
+      "element": "air",
+      "x": 13,
+      "y": 2
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 13,
+      "text": "Air lifts Earth only while he keeps jumping."
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 2,
+      "text": "Sitting still, he weighs her down."
+    }
+  ]
+}

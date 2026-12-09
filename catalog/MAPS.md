@@ -16733,3 +16733,56 @@ Entities:
   ^  draught      fan        at (34,9)  1x4
   t  torch        torch      at (35,14)  -> home_air
 ```
+
+## Hop to It (`hop_to_it`) — 4p, core `earth-hops-air-up-the-breeze-and-sits-still-to-sink-her-down-the-well`
+
+```
+Hop to It (hop_to_it) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #######^.....*....^..*............^#####
+ 3  #######^..........^...............^#####
+ 4  #######^......p...^...............^#####
+ 5  #######^#DDDD#####^##=######VVVVV#^#####
+ 6  #######^#....#####^##p############^#####
+ 7  #######^#XXXX#####^##W############^#####
+ 8  #######^#XXXX#####^###############^#####
+ 9  #######^##########^###############^#####
+10  #######^##########^###############^#####
+11  #######^##########^###############^#####
+12  #######^##########^###############^#####
+13  #######^######....^........#######^#####
+14  #######^######....^........#######^#####
+15  #######^..........^.*......#######^#####
+16  #######^...VVV===.^.............D.^..*##
+17  #######^...###....^.............D.^...##
+18  #######^........@.^@.@..@.......D.^..T##
+19  ###########MMM############=######=##=###
+20  ##########################........##p###
+21  ##########################MMMMMMMM##L###
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (16,18)  earth (19,18)  water (21,18)  fire (24,18)
+Entities:
+  ^  breezeA      fan        at (7,2)  1x17  strength 0.9
+  ^  gale         fan        at (18,2)  1x17  <- scale  strength 2
+  ^  breezeW      fan        at (34,2)  1x17  strength 0.9
+  p  scale        plate      at (14,4)  -> gale  weight heavy
+  p  waterPost    plate      at (21,6)  -> gateE, wellDoor
+  p  firePost     plate      at (36,20)  -> gateE, wellDoor
+  T  rotor        turbine    at (37,18)  -> gateE, wellDoor
+  D  gateE        door       at (9,5)  4x1  <- waterPost, firePost, rotor (needs 3)  latch
+  D  wellDoor     door       at (32,16)  1x3  <- waterPost, firePost, rotor (needs 3)  latch
+  X  exit_9       exit       at (9,7)  water
+  X  exit_10      exit       at (10,7)  air
+  X  exit_11      exit       at (11,7)  fire
+  X  exit_12      exit       at (12,7)  earth
+  *  gemFire      gem        at (37,16)  fire
+  *  gemWater     gem        at (20,15)  water
+  *  gemEarth     gem        at (21,2)  earth
+  *  gemAir       gem        at (13,2)  air
+  "  sign_17      sign       at (17,13)  "Air lifts Earth only while he keeps jumping."
+  "  sign_18      sign       at (22,2)  "Sitting still, he weighs her down."
+```
