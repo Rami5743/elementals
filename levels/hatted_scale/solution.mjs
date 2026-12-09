@@ -26,20 +26,24 @@ export const waterAtLadder = (c) => { const w = c.player('water'); return w.grou
 export const earthIn = (c) => c.player('earth').x > 26.5 * T;
 export const waterIn = (c) => c.player('water').x > 27 * T;
 /** This player is in the pit under the second trapdoor, up in the loft. */
-export const inPit2 = (c) => c.bottom > 8 * T && c.bottom <= 10 * T + 1 && c.tx > 0.9 && c.tx < 15.95;
-/** A body standing on the loft's floor east of the second trapdoor (its grating included). */
-export const onFar = (p) => p.grounded === 1 && p.x > 15 * T && p.y + 30 <= 7 * T + 1 && p.y + 30 > 6 * T;
-/** Water stands still on the loft just east of the grating, where Earth climbs onto her. */
-export const waterAtGrating = (c) => { const w = c.player('water'); return w.grounded === 1 && Math.abs(w.x + 11 - 17.9 * T) < 5 && w.y + 30 <= 7 * T + 1 && w.y + 30 > 6 * T; };
-/** Home: through the door into the cell at pit2's west end. */
-export const inHome = (c) => c.tx < 4.6 && c.bottom > 8 * T && c.bottom <= 10 * T + 1;
+export const inPit2 = (c) => c.bottom > 8 * T && c.bottom <= 10 * T + 1 && c.tx > 13.9 && c.tx < 25.1;
+/** A body standing on the loft east of the second trapdoor (its grating included). */
+export const onLoftEast = (p) => p.grounded === 1 && p.x > 24 * T && p.y + 30 <= 7 * T + 1 && p.y + 30 > 6 * T;
+/** Water stands still on the loft where Earth climbs onto her (centre x 27). */
+export const waterAtMount = (c) => { const w = c.player('water'); return onLoftEast(w) && Math.abs(w.x + 11 - 27 * T) < 5; };
+/** This player stands on the hall floor by the gate (x 21.5-25), under the hole in pit2's floor. */
+export const inHallByGate = (c) => c.me.grounded === 1 && Math.abs(c.bottom - 17 * T) <= 1 && c.tx > 21.5 && c.tx < 25;
+/** Water stands still by the gate where Earth climbs onto her for the ride home (centre x 22.6). */
+export const waterAtGateSpot = (c) => { const w = c.player('water'); return w.grounded === 1 && Math.abs(w.y + 30 - 17 * T) <= 1 && Math.abs(w.x + 11 - 22.6 * T) < 5; };
+/** Water stands in the well's dip (on its grating), west of the first trapdoor. */
+export const waterInWell = (c) => { const w = c.player('water'); return w.grounded === 1 && w.y + 30 >= 18 * T - 1 && w.y + 30 <= 18 * T + 1 && w.x + 11 < 16.9 * T; };
 /** The door home has opened (it latches). */
-export const homeOpen = (c) => c.ent('home_door').s.open >= 64;
+export const homeOpen = (c) => c.ent('home_door').s.open >= 32;
 /** Earth rides on Water's head. */
 export const riding = (c) => { const w = c.player('water'); const e = c.player('earth'); return Math.abs(e.x + 13 - (w.x + 11)) < 22 && Math.abs(e.y + 30 - w.y) < 4; };
 /** Under the shelf and up its stairs (x 37 down to 33, two rows a step) onto the loft. */
 export function* upTheStairs(c) {
-  if (c.bottom > 16 * T && c.tx < 37.9) yield* go(c, 38.2, { tol: 3 });
+  if (c.bottom > 16 * T && c.tx < 38.45) { yield* until(c, () => c.tx >= 38.45, IN_RIGHT, 600, 'the foot of the stairs'); yield* wait(c, 2); }
   const steps = [[37, 15], [36, 13], [35, 11], [34, 9], [33, 7]];
   for (const [x, row] of steps) {
     if (c.bottom <= row * T + 1) continue;
@@ -55,18 +59,18 @@ export function* outOfPit2(c) {
   yield* jump(c, 0); // up through the grating onto the loft
   yield* wait(c, 2);
 }
-/** Down into the second pit: off her head onto the trapdoor (it drops Earth), or Down through the grating. */
-export function* intoPit2(c, dropsMe) {
-  if (inPit2(c)) return;
-  if (dropsMe) yield* until(c, () => inPit2(c), c.tx < 8 ? IN_RIGHT : 0, 200, 'down through the second trapdoor');
-  if (!inPit2(c)) {
-    yield* until(c, () => inPit2(c) || onFar(c.me), IN_RIGHT, 400, 'off the trapdoor to the grating');
-    if (!inPit2(c)) {
-      yield* go(c, 15, { tol: 3 });
-      yield* until(c, () => inPit2(c), IN_DOWN, 120, 'a drop through the grating');
+/** From the loft down into pit2 and out through the hole in its floor into the hall by the gate:
+ *  Earth walks onto the trapdoor (it drops him), Water drops through the grating at its east rim. */
+export function* downToTheGate(c, heavy) {
+  if (c.bottom <= 7 * T + 1) {
+    if (heavy) yield* until(c, () => inPit2(c) || c.bottom > 10 * T, IN_RIGHT, 300, 'down through the second trapdoor');
+    else {
+      yield* go(c, 24, { tol: 4 });
+      yield* until(c, () => inPit2(c) || c.bottom > 10 * T, IN_DOWN, 120, 'a drop through the grating');
     }
   }
-  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the pit');
+  yield* until(c, () => c.bottom > 10.5 * T, c.tx < 22.8 ? IN_RIGHT : c.tx > 23.2 ? IN_LEFT : 0, 400, 'down the hole by the gate');
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing by the gate');
 }
 /** A full jump steering in `dir` until the centre passes tile x, then on until landing. */
 export function* hopTo(c, x, dir) {
@@ -218,18 +222,17 @@ const earth = [
     },
   },
   {
-    say: 'Along the loft to the grating, to wait for Water there',
-    done: (c) => onFar(c.me) && c.tx < 17.2,
+    say: 'Along the loft to the trapdoor\'s edge, to wait for Water there',
+    done: (c) => onLoftEast(c.me) && c.tx < 26.2 || riding(c) || homeOpen(c),
     *run(c) {
-      yield* outOfPit2(c); // if the trapdoor has dropped me, out by the step and the grating
-      yield* go(c, 16.2, { tol: 3 });
+      yield* go(c, 25.3, { tol: 3 });
     },
   },
   {
     say: 'Climbing onto Water\'s head: with the stone on the post, I am the only weight left',
     done: (c) => homeOpen(c) || riding(c),
     *run(c) {
-      yield* until(c, () => waterAtGrating(c), 0, FOREVER, 'Water to stop beside me at the grating');
+      yield* until(c, () => waterAtMount(c), 0, FOREVER, 'Water to stop beside me');
       yield* wait(c, 4);
       yield* climbUp(c, (c.player('water').x + 11) / T, 6);
     },
@@ -242,14 +245,44 @@ const earth = [
     },
   },
   {
-    say: 'Off her head onto the trapdoor, which drops me into the pit by the open door',
-    done: (c) => inPit2(c),
+    say: 'Off her head onto the trapdoor, which drops me; out through the hole by the gate',
+    done: (c) => inHallByGate(c) && !riding(c),
     *run(c) {
-      yield* until(c, () => !riding(c), IN_RIGHT | IN_JUMP, 30, 'off her head');
-      yield* intoPit2(c, true);
+      if (riding(c)) yield* until(c, () => !riding(c) && (c.me.grounded === 1 || c.bottom > 7.5 * T), IN_RIGHT, 120, 'off her head'); // walk off: a jump only bonks the loft's roof
+      yield* downToTheGate(c, true);
     },
   },
-  goHome(1),
+  {
+    say: 'The first trapdoor drops me: onto Water\'s head by the gate for the ride home',
+    done: (c) => riding(c) || waterInWell(c) && c.tx < 17,
+    *run(c) {
+      yield* go(c, 23.9, { tol: 3 });
+      yield* until(c, () => waterAtGateSpot(c), 0, FOREVER, 'Water to stop beside me');
+      yield* wait(c, 4);
+      yield* climbUp(c, (c.player('water').x + 11) / T, 16);
+    },
+  },
+  {
+    say: 'Riding home over the first trapdoor, down into the well',
+    done: (c) => waterInWell(c) || c.bottom > 19 * T,
+    *run(c) {
+      yield* until(c, () => waterInWell(c), 0, FOREVER, 'Water in the well');
+    },
+  },
+  {
+    say: 'Off her head into the well, and down its grating into the cellar',
+    done: (c) => c.bottom > 19 * T,
+    *run(c) {
+      if (riding(c)) {
+        for (let i = 0; i < 90; i++) {
+          yield (c.tx > 14.45 ? IN_LEFT : 0) | (i < 8 ? IN_JUMP : 0);
+          if (i > 4 && c.me.grounded === 1) break;
+        }
+      }
+      yield* until(c, () => c.bottom > 19 * T, IN_DOWN, 120, 'a drop through the grating');
+    },
+  },
+  goHome(9),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -317,11 +350,11 @@ const water = [
     },
   },
   {
-    say: 'Along the loft to fetch Earth at the grating',
+    say: 'Along the loft to fetch Earth at the trapdoor\'s edge',
     done: (c) => homeOpen(c) || riding(c),
     *run(c) {
-      yield* until(c, () => onFar(c.player('earth')) && c.player('earth').x < 17 * T, 0, FOREVER, 'Earth out of the pit');
-      yield* go(c, 17.4, { tol: 3 });
+      yield* until(c, () => onLoftEast(c.player('earth')) && c.player('earth').x < 26 * T, 0, FOREVER, 'Earth at the trapdoor\'s edge');
+      yield* go(c, 26.5, { tol: 3 });
       yield* until(c, () => riding(c), 0, FOREVER, 'Earth on my head');
     },
   },
@@ -330,21 +363,46 @@ const water = [
     done: (c) => homeOpen(c),
     *run(c) {
       yield* wait(c, 10);
-      yield* go(c, 5.5, { tol: 3 });
+      yield* go(c, 14.5, { tol: 3 });
       yield* until(c, () => homeOpen(c), 0, FOREVER, 'the door home to open');
     },
   },
   {
-    say: 'Down into the pit after Earth, and home behind him',
-    done: (c) => inPit2(c) && c.player('earth').x < 2.5 * T,
+    say: 'Down through the grating and the hole after Earth',
+    done: (c) => inHallByGate(c) || c.bottom > 17.5 * T,
     *run(c) {
       yield* until(c, () => !riding(c), 0, 600, 'Earth off my head');
-      yield* wait(c, 20);
-      yield* intoPit2(c, false);
-      yield* until(c, () => c.player('earth').x < 2.5 * T, 0, FOREVER, 'Earth into the cell first');
+      yield* until(c, () => c.player('earth').y > 10 * T, 0, 600, 'Earth down the hole');
+      yield* downToTheGate(c, false);
     },
   },
-  goHome(3),
+  {
+    say: 'Ferrying Earth home over the first trapdoor: it reads only my feet',
+    done: (c) => waterInWell(c) && !riding(c) || c.bottom > 19 * T,
+    *run(c) {
+      yield* go(c, 22.1, { tol: 3 });
+      yield* until(c, () => riding(c), 0, FOREVER, 'Earth on my head');
+      yield* wait(c, 10);
+      yield* go(c, 15.4, { tol: 4 });
+      yield* until(c, () => !riding(c), 0, FOREVER, 'Earth off my head');
+    },
+  },
+  {
+    say: 'Down the grating after him and home',
+    done: (c) => c.bottom > 19 * T,
+    *run(c) {
+      yield* until(c, () => c.player('earth').y > 18.5 * T, 0, FOREVER, 'Earth in the cellar');
+      yield* until(c, () => c.bottom > 19 * T, IN_DOWN, 120, 'a drop through the grating');
+    },
+  },
+  {
+    say: 'Letting Earth into the cell first',
+    done: (c) => c.player('earth').x < 10.2 * T,
+    *run(c) {
+      yield* until(c, () => c.player('earth').x < 10.2 * T, 0, FOREVER, 'Earth into the cell first');
+    },
+  },
+  goHome(11),
 ];
 
 // ---------- shortcuts that must fail ----------
@@ -403,6 +461,70 @@ const earthLeapsAtTheScale = function* (c) {
   }
 };
 
+/** Runs a player's own steps from the first up to (not including) step `n`. */
+function* stepsUntil(c, steps, n) {
+  for (const s of steps.slice(0, n)) if (!s.done(c)) yield* s.run(c);
+}
+
+/** The gate held on a head: Earth stands in the gateway, so the gate rests on him when Water leaves
+ *  the scale; Water drops the stone in the well, comes back hatless and follows him through. Then
+ *  both go up and do the stack at the second scale, with the stone left outside. */
+const waterLeavesTheStoneOutside = function* (c) {
+  yield* stepsUntil(c, water, 2); // the ladder, and the stone on her head
+  yield* until(c, () => c.player('earth').x > 22.5 * T, 0, 3000, 'Earth by the gate');
+  yield* waterToScale(c);
+  yield* until(c, () => c.has('underGate'), 0, 3000, 'Earth under the gate');
+  yield* go(c, 16.6, { tol: 3 });
+  yield* go(c, 15, { tol: 4 }); // into the well
+  yield* until(c, () => inCellar(c) && c.me.grounded === 1, IN_DOWN, 120, 'Water to drop into the cellar');
+  if (hatted(c)) throw new Error('the stone stayed on her head');
+  yield* outOfTheWell(c);
+  yield* go(c, 24.15, { tol: 2 }); // right behind Earth in the gateway
+  c.flag('behind');
+  yield* until(c, () => c.me.x > 27 * T, IN_RIGHT, 600, 'Water through the held gate');
+  yield* until(c, () => c.player('earth').x > 33.5 * T, 0, 1500, 'Earth under the shelf');
+  yield* upTheStairs(c);
+  yield* go(c, 26.5, { tol: 3 });
+  yield* until(c, () => riding(c), 0, 1500, 'Earth on my head');
+  yield* wait(c, 10);
+  yield* go(c, 14.5, { tol: 3 });
+  yield* until(c, () => homeOpen(c), 0, 900, 'the door home to open');
+};
+const earthHoldsTheGateOnHisHead = function* (c) {
+  yield* stepsUntil(c, earth, 4); // the ladder, the stone into the well, round to the gate, the gem
+  yield* until(c, () => gateOpen(c) > 150, 0, 3000, 'the gate to open');
+  yield* go(c, 25, { tol: 3 }); // into the gateway, and stays there
+  c.flag('underGate');
+  yield* until(c, () => c.has('behind'), 0, 3000, 'Water behind me');
+  yield* until(c, () => c.tx > 29, IN_RIGHT, 300, 'Earth on into the room');
+  yield* until(c, () => c.player('water').x > 27 * T, 0, 900, 'Water in');
+  yield* upTheStairs(c);
+  yield* go(c, 25.3, { tol: 3 });
+  yield* until(c, () => waterAtMount(c), 0, 1500, 'Water beside me');
+  yield* wait(c, 4);
+  yield* climbUp(c, (c.player('water').x + 11) / T, 6);
+  yield* until(c, () => homeOpen(c), 0, 1500, 'the door home to open');
+};
+
+/** Earth, with the stone on the post, tries to reach the second scale without a ride: a running leap
+ *  from the grating at the trapdoor's east rim, or a jump from the trapdoor itself before it drops him.
+ *  Water waits on the loft, away from the scale. */
+const waterWaitsOnTheLoft = function* (c) {
+  yield* stepsUntil(c, water, 7); // as intended, up to the loft
+  yield* go(c, 28, { tol: 4 });
+  yield* until(c, () => homeOpen(c), 0, 2500, 'the door home to open');
+};
+const earthLeaps = (takeOff) => function* (c) {
+  yield* stepsUntil(c, earth, 7); // as intended, up onto the loft
+  yield* go(c, 26.5, { tol: 4 }); // a run-up
+  yield* until(c, () => c.tx <= takeOff, IN_LEFT, 300, 'the take-off');
+  for (let i = 0; i < 90; i++) {
+    yield IN_LEFT | (i < 16 ? IN_JUMP : 0);
+    if (i > 4 && c.me.grounded === 1) break;
+  }
+  yield* until(c, () => homeOpen(c), 0, 900, 'the door home to open');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -412,6 +534,9 @@ export const solutions = {
       shortcuts: [
         { name: 'Earth rides Water to the scale and runs for the gate', scripts: { water: waterCarriesEarth, earth: earthRidesToTheScale }, maxTicks: 5000 },
         { name: 'Earth leaps at the scale from the rim while Water waits at the gate', scripts: { water: waterWaitsAtTheGate, earth: earthLeapsAtTheScale }, maxTicks: 6000 },
+        { name: 'The gate held open on a head: Water leaves the stone outside and follows Earth in', scripts: { water: waterLeavesTheStoneOutside, earth: earthHoldsTheGateOnHisHead }, maxTicks: 6000 },
+        { name: 'Earth leaps at the second scale from the grating', scripts: { water: waterWaitsOnTheLoft, earth: earthLeaps(24.6) }, maxTicks: 6000 },
+        { name: 'Earth jumps at the second scale from the trapdoor before it drops him', scripts: { water: waterWaitsOnTheLoft, earth: earthLeaps(23.6) }, maxTicks: 6000 },
       ],
     },
   ],
