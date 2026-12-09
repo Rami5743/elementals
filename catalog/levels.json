@@ -12304,6 +12304,42 @@
   ]
  },
  {
+  "id": "two_wells",
+  "name": "Two Wells",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-well-lifts-what-can-stand-on-it",
+  "ideas": [
+   "well-lifts-what-can-stand-on-it",
+   "twist-undo",
+   "freeze-bridge",
+   "hold-switch"
+  ],
+  "order": 201,
+  "line": "a lift parked under a one-tile well, which carries up only what can stand on the well's surface: Water's well takes Fire only on her ice, Fire's lava well takes Water only on a floating crate.",
+  "tokens": [
+   "ent:box",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "opt:elevator:powered",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "under_the_ice",
   "name": "Under the Ice",
   "source": "mine",

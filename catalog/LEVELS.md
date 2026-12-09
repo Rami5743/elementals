@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 298 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 299 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (101)
+## 2 players — this repo (102)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -431,6 +431,10 @@ Totals: 79 campaign levels, 298 in this repo, of which 11 now ship in the campai
   - idea: a stone that falls off the end of a belt lands on whoever stands under the drop, so Fire has to start the belt himself and then outrun the stone to the bottom of the drop.
   - ideas: outrun-the-cargo-to-the-drop, the-cargo-loop-carries-the-courier-home, belt-reverse, boulder-carry, timed-window
   - features: ent:belt ent:boulder ent:button ent:door ent:elevator ent:fan ent:lever ent:plate opt:belt:blocks-earth opt:belt:reverse opt:button-timed opt:button:timed opt:elevator:powered opt:fan:lifts-all opt:heavy-plate opt:invert:elevator opt:rolling-boulder tile:lava tile:one-way
+- **Two Wells** `two_wells` (2p: fire+water) core=`each-well-lifts-what-can-stand-on-it` challenge=mind par=4500
+  - idea: a lift parked under a one-tile well, which carries up only what can stand on the well's surface: Water's well takes Fire only on her ice, Fire's lava well takes Water only on a floating crate.
+  - ideas: well-lifts-what-can-stand-on-it, twist-undo, freeze-bridge, hold-switch
+  - features: ent:box ent:elevator ent:freezepad ent:lever ent:plate ent:pool opt:elevator:powered opt:pool-timed tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

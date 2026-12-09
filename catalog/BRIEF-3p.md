@@ -111,13 +111,13 @@ together. `twist-undo`×43, `twist-order`×34, `quorum`×30, `timed-window`×15,
 - `rider-hops-to-climb-and-sits-to-sink` — A breeze (0.9) lifts only Air, and Air cannot lift Earth standing on her head: in a one-tile shaft the pair stays on the floor. But while Earth keeps hopping, Air rises under him and catches him on the way up, so the pair climbs as fast as Air alone; and as soon as he sits still they sink (measured both ways; a light rider, Fire or Water, rises with her sitting). So Earth is the only passenger who has to WORK to be carried up, and the only weight that can take Air DOWN a breeze, where alone she is always blown back up. In Hop to It one rider does both, in opposite ways: Earth hops Air up the first shaft, then must stop hopping to sink her down the turbine well (its mouth lies beyond a strip of mist only Air walks), and hop again to bring them both back. Fire, ferried over the same mist, simply drops down the well: the breeze cannot hold him, and it cannot be sunk by him either.
 - `outrun-the-cargo-to-the-drop` — A stone that falls off the end of a belt lands on the head of whoever stands under the drop and rides there (measured: a catch zone about 1.4 tiles wide), and that is the only way it ever gets onto a head. Only Fire can stand in the lava at the foot of the drop and only Fire can wade it from there to the scale, but the button that turns the belt toward the drop is far up Fire's own lane: so the catcher has to start the cargo himself and then outrun it, over the kerbs, to be under the drop before it falls (a clean run has 120 ticks to spare). The belt normally runs away from the drop faster than Earth walks, so Earth cannot push the stone over the edge onto a waiting Fire, and letting the belt wind the stone to its far end first is what buys the head start: the obvious move, pressing the moment the stone is on the belt, sends it back before Fire can get there. A miss floats the stone on the lava, where the lift parked under it fishes it out when the window closes.
 - `the-cargo-loop-carries-the-courier-home` — The machinery that brings the stone round (a lift out of the lava well, a belt back to the far end) is also the only way back up for the player who delivered it: Fire gets home by standing in the well as a missed stone would, letting Earth crank the lift down past him and then up under him, and riding the belt to the gratings as the stone did. Whoever works the crank has to bring it down while Fire waits beside the shaft, never onto him: a lift that meets Fire's head (or his stone, against the roof) stops there until it is cranked the other way.
+- `well-lifts-what-can-stand-on-it` — A lift parked just under a one-tile pool at the foot of its shaft rises up through the liquid and carries whatever is standing on the surface (measured: the pool's own element, a crate floating there, and anybody at all while the pool is frozen), and sinking back through it leaves them on the surface again; nothing rides it up from underneath, and a wrong element carried down into it drowns. So each element's well is a lift only its owner can board, and the partner boards it only on something the owner provides: Fire rides Water's well on her ice, Water rides Fire's lava well on a floating crate. In Two Wells the freeze pad and the lift's plate share one tile, so standing there freezes the well and sends the lift up empty: Water has to step OFF to let the lift sink back under the ice, and back ON once Fire stands on it; later she works the same tile to send him up his lava well, and he sends the crate down a chute to her and pulls the lever that lifts her on it. One-way mouths at the top of both shafts leave every rider at the top, so nobody is ever carried back down.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - loader-and-load-take-turns + twist-self-block
-- moat-picks-the-carrier + timed-window
 - ice-over-the-rider-is-a-ratchet-fire-releases + twist-stranding
 - cap-plate-stills-its-own-draught + machine-strands-operator
 - trigger-from-above + wide-door
@@ -128,6 +128,7 @@ target.
 - low-column-sets-down-the-unloader + machine-strands-operator
 - object-as-permanent-switch + wide-door
 - lift-corner-path + wader-is-the-ladder
+- freeze-bridge + wide-door
 
 ## This repo's 3-player levels
 
