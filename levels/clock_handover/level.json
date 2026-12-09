@@ -2,7 +2,7 @@
   "id": "clock_handover",
   "name": "Clock Handover",
   "order": 299,
-  "description": "Whoever stays behind keeps the wind blowing; somebody already over has to keep it for them.",
+  "description": "Whoever keeps a wind can never ride it: somebody already across has to keep the next one.",
   "supports": [
     [
       "fire",
@@ -14,30 +14,30 @@
   "hints": [
     "Every wind runs on a clock that only one of you can wind, standing in your own pool. A fresh press winds it back to full.",
     "The keeper can never be the one who rides. Somebody already across has to keep the next wind for them.",
-    "Air keeps the first lift for Fire and Water, Water keeps the drop for Air. Then Fire goes down first, because only Fire can keep the last drop open for Water."
+    "Air keeps the lift, Water keeps both drops below her, Fire keeps the two below him, and Air, first into the vault, keeps the last one for Fire."
   ],
   "tiles": [
     "########################################",
     "########################################",
-    "#############.................##########",
-    "#############.................##########",
-    "#############.................##########",
-    "#############..#############..##########",
-    "#############..#############..##########",
-    "#############..#############..##########",
-    "#############..#############..##########",
-    "#############..######..................#",
-    "#############..######..................#",
-    "#############..######..................#",
+    "#############.....................######",
+    "#############..#################..######",
+    "#############..#################..######",
+    "#############..##..########............#",
+    "#############..##..########............#",
+    "#############..##......................#",
     "#############..#######..#############..#",
     "#############..#######..#############WW#",
-    "#############..#######..################",
-    "#############..#######..################",
+    "#############..#######..............####",
+    "#############..#######.................#",
+    "#############..##......................#",
+    "#############..###..#################..#",
+    "#############..###..#################LL#",
+    "#############..##...................####",
     "#..............##......................#",
     "#..............##......................#",
-    "#..............##......................#",
-    "#..##################################..#",
-    "#VV##################################LL#",
+    "#..............######################..#",
+    "#..##################################VV#",
+    "#VV#####################################",
     "########################################"
   ],
   "spawns": {
@@ -71,7 +71,7 @@
       "id": "wclock",
       "type": "button",
       "x": 38,
-      "y": 12,
+      "y": 8,
       "mode": "timed",
       "duration": 90,
       "targets": [
@@ -83,11 +83,23 @@
       "id": "fclock",
       "type": "button",
       "x": 38,
-      "y": 19,
+      "y": 13,
       "mode": "timed",
       "duration": 90,
       "targets": [
-        "drop2"
+        "drop2",
+        "drop3"
+      ]
+    },
+    {
+      "id": "vclock",
+      "type": "button",
+      "x": 38,
+      "y": 18,
+      "mode": "timed",
+      "duration": 90,
+      "targets": [
+        "drop3"
       ]
     },
     {
@@ -102,10 +114,10 @@
     {
       "id": "drop1",
       "type": "fan",
-      "x": 28,
-      "y": 5,
+      "x": 32,
+      "y": 3,
       "w": 2,
-      "h": 5,
+      "h": 2,
       "strength": 2.7,
       "invert": true
     },
@@ -113,32 +125,42 @@
       "id": "drop2",
       "type": "fan",
       "x": 22,
-      "y": 12,
+      "y": 8,
       "w": 2,
-      "h": 5,
+      "h": 2,
       "strength": 2.7,
       "invert": true
     },
     {
-      "id": "exit_air",
-      "type": "exit",
-      "element": "air",
+      "id": "drop3",
+      "type": "fan",
       "x": 18,
-      "y": 17
-    },
-    {
-      "id": "exit_water",
-      "type": "exit",
-      "element": "water",
-      "x": 20,
-      "y": 17
+      "y": 13,
+      "w": 2,
+      "h": 2,
+      "strength": 2.7,
+      "invert": true
     },
     {
       "id": "exit_fire",
       "type": "exit",
       "element": "fire",
-      "x": 27,
-      "y": 17
+      "x": 21,
+      "y": 16
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 25,
+      "y": 16
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 30,
+      "y": 16
     }
   ]
 }
