@@ -98,6 +98,7 @@ together. `twist-undo`×48, `machine-strands-operator`×22, `twist-order`×20, `
 - `shut-door-sends-you-down-the-gale` — A strength-2 gale filling a drop shaft below its mouth holds Fire, Water and Air up for ever and lets Earth fall straight through, but a portcullis hung over the shaft drives whoever hangs in the gale down through the wind as it shuts (measured: a closing door does not rest on a body in mid-air, it pushes it; eight tiles in about 45 ticks). So a light player goes down only when a partner LETS GO of the shaft's key while they hang there: the door that is open for the ride up must be shut on you for the ride down, and nobody can shut it on themselves.
 - `clock-sweeps-its-presser-out` — A timed button at the dead end of a one-tile pocket whose floor is a belt the button itself runs, faster than anyone walks (6 px a tick). The press sweeps the presser out of the pocket, and nobody can walk back in, or jump in under the one-tile roof, until the clock has run out and the belt stops. So the clock cannot be renewed while it runs (measured: mashing Interact against the belt gains 8 ticks at most, while still being carried off the button), and a late runner costs a whole clock, never the level: once it has run out, anyone on that bank presses again.
 - `rider-hops-to-climb-and-sits-to-sink` — A breeze (0.9) lifts only Air, and Air cannot lift Earth standing on her head: in a one-tile shaft the pair stays on the floor. But while Earth keeps hopping, Air rises under him and catches him on the way up, so the pair climbs as fast as Air alone; and as soon as he sits still they sink (measured both ways; a light rider, Fire or Water, rises with her sitting). So Earth is the only passenger who has to WORK to be carried up, and the only weight that can take Air DOWN a breeze, where alone she is always blown back up. In Hop to It one rider does both, in opposite ways: Earth hops Air up the first shaft, then must stop hopping to sink her down the turbine well (its mouth lies beyond a strip of mist only Air walks), and hop again to bring them both back. Fire, ferried over the same mist, simply drops down the well: the breeze cannot hold him, and it cannot be sunk by him either.
+- `thaw-moors-the-stone` — A stone floats on Water's lake, and nothing can push a float in open water, so the lake moves the stone only while it is ice (Water on her pad, Earth walking beside it) and the thaw moors it wherever it finds it. Moored, the stone does two things no body can: it holds a heavy plate hung over the lake through the thaw (Earth can stand there only while the ice lasts), and it is a step in the middle of the water that only Water can wade out to. So the same stone is first the only way Water reaches her pad (it falls in beside her shelf), then the gate's key that Earth must push away from under her, and wherever a thaw strands it, still her way back up to refreeze.
 
 ## Pairings not yet seen at this count
 
@@ -113,8 +114,8 @@ target.
 - invert-door + lift-sorts-by-weight
 - ferry-only-flies-downhill + shared-switch-two-gates
 - glide-dismount + lintel-unloads-the-glider
+- glide-dismount + thaw-moors-the-stone
 - gale-is-one-way-by-weight + twist-undo
-- lock-per-element + object-as-permanent-switch
 
 ## This repo's 2-player levels
 

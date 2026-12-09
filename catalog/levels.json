@@ -8326,6 +8326,44 @@
   ]
  },
  {
+  "id": "moorings",
+  "name": "Moorings",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-thaw-moors-the-stone-as-the-gates-key-and-water-is-the-last-ladder",
+  "ideas": [
+   "thaw-moors-the-stone",
+   "freeze-bridge",
+   "twist-order"
+  ],
+  "order": 394,
+  "line": "a stone that only moves on Water's ice and is moored by the thaw wherever it was left, so that, floating in her lake, it holds a plate through the thaw that no body can hold, and is a step in the water that only Water can wade out to.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:latch",
+   "opt:pool-timed",
+   "opt:wide-door",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "one_plank_each",
   "name": "One Plank Each",
   "source": "mine",

@@ -16786,3 +16786,54 @@ Entities:
   "  sign_17      sign       at (17,13)  "Air lifts Earth only while he keeps jumping."
   "  sign_18      sign       at (22,2)  "Sitting still, he weighs her down."
 ```
+
+## Moorings (`moorings`) — 4p, core `the-thaw-moors-the-stone-as-the-gates-key-and-water-is-the-last-ladder`
+
+```
+Moorings (moorings) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  #............................###########
+ 9  #............................###########
+10  #............................###########
+11  #........O...................###########
+12  #.....DDDD.....*.............###########
+13  #............................*D........#
+14  #.............................D..X.X.X.#
+15  #..........f.........*l.......D..X.X.X.#
+16  #........*==============...=##D#########
+17  #.............#......................X.#
+18  #@@@@#........I..p...................X.#
+19  ######WWWWWWWWWWWWWWWW##################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (1,18)  earth (2,18)  water (3,18)  air (4,18)
+Entities:
+  W  lake         pool       at (6,19)  16x1  <- pad  duration 900
+  f  pad          freezepad  at (11,15)  -> lake
+  l  lever        lever      at (22,15)  -> bridge
+  D  bridge       door       at (6,12)  4x1  <- lever  latch
+  O  stone        boulder    at (9,11)
+  I  floe         ice        at (14,18)
+  p  mark         plate      at (17,18)  -> gate, sill  weight heavy
+  D  gate         door       at (30,13)  1x3  <- mark
+  D  sill         door       at (30,16)  <- mark  invert
+  *  gem_fire     gem        at (21,15)  fire
+  *  gem_water    gem        at (15,12)  water
+  *  gem_earth    gem        at (9,16)  earth
+  *  gem_air      gem        at (29,13)  air
+  X  exit_fire    exit       at (33,14)  fire
+  X  exit_earth   exit       at (35,14)  earth
+  X  exit_air     exit       at (37,14)  air
+  X  exit_water   exit       at (37,17)  water
+```
