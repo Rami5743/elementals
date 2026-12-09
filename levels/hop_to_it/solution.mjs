@@ -3,7 +3,7 @@
 // up the first shaft, holds the scale that blows the gale for Fire and Water, and then sits on her
 // all the way down the turbine well, where Air spins the rotor while Fire and Water hold their
 // plates in their own liquids. The rotor latches the gate to the exits and the door out of the well.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, FOREVER, go, gone, jump, leap, until, waitFor } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, FOREVER, go, gone, jump, leap, until, waitFor, companionScript } from '../../kit.mjs';
 
 const W = { fire: 22, water: 22, earth: 26, air: 20 };
 const H = { fire: 30, water: 30, earth: 30, air: 28 };
@@ -429,12 +429,72 @@ const fire = [
   },
 ];
 
+
+// ---------------------------------------------------------------------------------------------
+// Shortcuts that must fail.
+
+/** Play a companion's steps in order until the step whose `say` starts with `stop`. */
+function* stepsUntil(c, steps, stop) {
+  const idx = steps.findIndex((st) => st.say.startsWith(stop));
+  if (idx < 0) throw new Error(`no step "${stop}"`);
+  for (;;) {
+    const st = steps.slice(0, idx).find((x) => !x.done(c));
+    if (!st) return;
+    yield* st.run(c);
+    yield 0;
+  }
+}
+const asScript = (steps) => companionScript(steps);
+const thenSteps = (first, steps) => function* (c) { yield* first(c); yield* companionScript(steps)(c); };
+
+/** 1. Air tries the well on her own while Earth simply stays on the scale. */
+function* airDivesAlone(c) {
+  yield* stepsUntil(c, air, 'Back over the mist for Earth');
+  yield* until(c, () => on(c, 'waterPost') && on(c, 'firePost'), 0, 3000, 'Fire and Water on their plates');
+  yield* until(c, () => c.tx >= 34.35, IN_RIGHT, 300, 'the well');
+  yield* until(c, () => inWell(c, 'air'), IN_DOWN, 1200, 'the foot of the well, alone');
+  yield* go(c, 37, { tol: 4 });
+}
+function* earthNeverSits(c) {
+  yield* stepsUntil(c, earth, 'Over the drop');
+  yield* go(c, 14, { tol: 3 });
+  yield* until(c, () => latched(c) && fireUp(c), 0, 6000, 'the gate, without ever leaving the scale');
+}
+
+/** 2. Fire, not Earth, sits on Air down the well: a light rider does not sink her. */
+function* airSinksUnderFire(c) {
+  yield* stepsUntil(c, air, 'Carrying Fire over the mist');
+  yield* until(c, () => c.tx >= 34.35, IN_RIGHT, 300, 'the well');
+  yield* until(c, () => inWell(c, 'air'), 0, 1200, 'the foot of the well under Fire');
+  yield* until(c, () => on(c, 'waterPost') && on(c, 'firePost'), 0, 3000, 'Fire and Water on their plates');
+  yield* go(c, 37, { tol: 4 });
+}
+function* fireIsTheBallast(c) {
+  yield* stepsUntil(c, fire, 'Off her head');
+  yield* sitOnAir(c, () => inWell(c, 'fire') && P(c, 'air').grounded === 1, 'the foot of the well on Air');
+  yield* until(c, () => c.tx <= 34.2, IN_LEFT, 120, 'off Air');
+}
+
+/** 3. Earth jumps the mist to the well on his own. */
+function* earthJumpsTheMist(c) {
+  yield* stepsUntil(c, earth, 'Over the drop');
+  yield* overTheDrop(c, 25.6);
+  yield* go(c, 26.6, { tol: 3 });
+  yield* jump(c, 1, { steerUntil: 34.4 });
+  yield* until(c, () => inWell(c, 'earth'), 0, 900, 'the foot of the well');
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       companions: { fire, water, earth, air },
+      shortcuts: [
+        { name: 'Air dives down the well alone while Earth stays on the scale', scripts: { fire: asScript(fire), water: asScript(water), earth: earthNeverSits, air: airDivesAlone } },
+        { name: 'Fire, not Earth, sits on Air down the well', scripts: { fire: thenSteps(fireIsTheBallast, fire), water: asScript(water), earth: asScript(earth), air: thenSteps(airSinksUnderFire, air) } },
+        { name: 'Earth jumps the mist to the well on his own', scripts: { fire: asScript(fire), water: asScript(water), earth: earthJumpsTheMist, air: asScript(air) } },
+      ],
     },
   ],
   roles: {

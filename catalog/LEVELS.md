@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 295 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 296 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (100)
@@ -1093,7 +1093,7 @@ Totals: 79 campaign levels, 295 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (95)
+## 4 players — this repo (96)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1468,6 +1468,10 @@ Totals: 79 campaign levels, 295 in this repo, of which 11 now ship in the campai
   - idea: a crawl one tile high whose two ends each open only from the far bank, on two clocks that nobody can press again while they run, so every crossing takes all four players, and the two who cross run at each other down a tunnel where nobody can pass anybody, except at one single-body loft.
   - ideas: far-bank-clocks-send-the-crossers-head-on, clock-sweeps-its-presser-out, quorum, timed-window
   - features: ent:belt ent:button ent:door ent:fan ent:firewall ent:plate ent:torch opt:belt:blocks-all opt:belt:walkable opt:button-timed opt:button:timed opt:heavy-plate opt:latch opt:required:2
+- **Hop to It** `hop_to_it` (4p: fire+water+earth+air) core=`earth-hops-air-up-the-breeze-and-sits-still-to-sink-her-down-the-well` challenge=mind par=4200
+  - idea: a breeze that Air can carry Earth up only while he keeps jumping on her head, and that only Earth, sitting still on her head, can take her down.
+  - ideas: rider-hops-to-climb-and-sits-to-sink, quorum, twist-backwards, twist-order
+  - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:required:3 opt:wide-door tile:lava tile:mist tile:mud tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

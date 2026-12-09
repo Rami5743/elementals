@@ -3,6 +3,11 @@
   "name": "Hop to It",
   "order": 393,
   "description": "The breeze lifts only Air. Earth goes up on her head by jumping, and comes down by sitting still.",
+  "hints": [
+    "Air cannot carry Earth up the first breeze while he stands on her head. Watch what happens when he keeps jumping.",
+    "Nobody can follow Air down the well, and alone the breeze throws her back up. Fire and Water riding on her rise with her; only Earth, sitting still, weighs her down. Fire can simply drop down the well.",
+    "Earth holds the scale while Fire and Water ride the gale up. Air ferries Fire over the mist and he drops down the well to his lava. Then Earth sits on Air down the well, Air spins the rotor while Water holds her plate, Earth hops them back up and holds the scale again for Fire."
+  ],
   "supports": [
     [
       "fire",
