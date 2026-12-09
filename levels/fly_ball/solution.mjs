@@ -153,14 +153,6 @@ const earth = [
     },
   },
   {
-    say: 'Taking my gem',
-    done: (c) => c.ent('earth_gem').s.gone === 1 || c.me.x > (WELL - 1) * TILE,
-    *run(c) {
-      yield* go(c, WELL - 2);
-      yield* hopUp(c);
-    },
-  },
-  {
     say: 'Going down to the lift',
     done: (c) => c.me.y > 11.5 * TILE && c.me.x > (WELL + 0.5) * TILE,
     *run(c) {
@@ -170,10 +162,20 @@ const earth = [
   },
   {
     say: 'Cranking the lift up out of the lava',
-    done: (c) => c.ent('crank').s.on === 0 || scaleDown(c),
+    undoable: true,
+    // done unless the stone is floating in the lava with the lift parked under it
+    done: (c) => c.ent('crank').s.on === 0 || scaleDown(c) || stone(c).y < 17.5 * TILE,
     *run(c) {
       yield* go(c, WELL + 3);
       yield* until(c, () => c.ent('crank').s.on === 0, IN_INTERACT, 10, 'the lever');
+    },
+  },
+  {
+    say: 'Taking my gem while the lift comes up',
+    done: (c) => c.ent('earth_gem').s.gone === 1,
+    *run(c) {
+      yield* go(c, WELL + 3);
+      yield* hopUp(c);
     },
   },
   {
@@ -222,13 +224,57 @@ const earth = [
   goHome(WELL + 6),
 ];
 
+// ---- Shortcuts that must fail -------------------------------------------------------------
+
+/** Fire waits in the well; Earth raises the lift with the stone and cranks it down onto him. */
+const fireWaitsInTheWell = function* (c) {
+  yield* until(c, () => c.me.y > 14 * TILE, IN_LEFT, 600, 'the shaft');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'the lane floor');
+  yield* go(c, 3);
+  yield* until(c, () => c.player('earth').x > 16.5 * TILE, 0, 3000, 'Earth through the gallery door');
+  yield* dash(c, WELL);
+  // stand under the lift and wait for the stone to come down with it, then wade to the scale
+  yield* until(c, () => c.ent('crank').s.on === 1 && c.ent('lift').s.d < 150, 0, 3000, 'the lift coming down');
+  yield* wait(c, 120);
+  yield* until(c, () => false, IN_RIGHT, 600, 'the scale');
+};
+/** Earth's half: crank the stone up, then crank it straight back down onto Fire. */
+const earthSinksTheStoneOntoFire = function* (c) {
+  yield* go(c, 14);
+  yield* until(c, () => c.ent('pass').s.open >= 120, 0, 3000, 'the gallery door');
+  yield* go(c, 18);
+  yield* go(c, WELL + 3);
+  yield* until(c, () => c.ent('crank').s.on === 0, IN_INTERACT, 10, 'the lever');
+  yield* until(c, () => c.ent('lift').s.d >= 224 && Math.abs(c.player('fire').x + 11 - (WELL + 0.5) * TILE) < 10, 0, 3000, 'Fire in the well');
+  yield* wait(c, 3);
+  yield* until(c, () => c.ent('crank').s.on === 1, IN_INTERACT, 10, 'the lever');
+  yield* wait(c, 1200);
+};
+
+/** Earth tries to reach Fire's button himself, through the lava crawl, so Fire can wait at the drop. */
+const earthTakesTheCrawl = function* (c) {
+  yield* until(c, () => c.me.y > 14 * TILE, IN_LEFT, 600, 'the lane');
+  yield* go(c, BUTTON);
+  yield* until(c, () => c.ent('send').s.on === 1, IN_INTERACT, 10, 'the button');
+};
+const fireWaitsAtTheDrop = function* (c) {
+  yield* wait(c, 200);
+  yield* until(c, () => c.me.y > 14 * TILE, IN_LEFT, 600, 'the shaft');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'the lane floor');
+  yield* dash(c, WELL);
+  yield* wait(c, 2000);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'earth'],
       companions: { fire, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth cranks the lift down with the stone onto Fire waiting in the well', scripts: { fire: fireWaitsInTheWell, earth: earthSinksTheStoneOntoFire }, maxTicks: 3600 },
+        { name: 'Earth goes through the lava crawl to press the button while Fire waits at the drop', scripts: { fire: fireWaitsAtTheDrop, earth: earthTakesTheCrawl }, maxTicks: 2400 },
+      ],
     },
   ],
   roles: {

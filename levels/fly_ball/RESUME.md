@@ -13,11 +13,11 @@ Earth's lever (which also starts the level with the stone floating in the lava) 
 and raises it with Fire on it; the belt carries Fire home to the gratings. Map widened (well x=29).
 
 ## Passes
-check: No problems (28.6 s, 2/2 gems, all four partner games).
+check: No problems, 30.8 s, par 3900, 2/2 gems, 2 shortcuts fail for the right reasons,
+all four partner games. recovery.mjs: 4/4 mistakes win. Motor window 120 ticks (2.0 s).
 
 ## Fails
-- solve 28.6 s: needs >= 30.
-- no shortcuts scripted yet; no NOTES/meta/recovery.mjs.
+- nothing in check; NOTES/meta/ideas key/novelty/audit/build/catalog not done yet.
 
 ## Next
-Measure race slack; lengthen to 30+; shortcuts; NOTES; meta; ideas key; recovery.mjs; build+catalog.
+NOTES.md, meta.json (order 200), ideas.mjs key, novelty, audit, build + catalog, delete RESUME.

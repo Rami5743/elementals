@@ -9,7 +9,7 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3900,
   "hints": [
     "Fire is the only one who can cross the lava, and he cannot push the stone. Where could it ride?",
     "Whatever falls off the end of the belt lands on whoever stands under the drop.",
@@ -30,7 +30,7 @@
     "#.L#==########################......####",
     "#.##................................####",
     "#.##..........................##########",
-    "#.###########################........###",
+    "#.###########################.#####..###",
     "#....................................###",
     "#.............................######.###",
     "#.................................#..###",
@@ -76,6 +76,7 @@
         ]
       ],
       "mode": "powered",
+      "speed": 1,
       "invert": true
     },
     {
@@ -91,8 +92,16 @@
       "x": 30,
       "y": 12,
       "w": 1,
-      "h": 1,
-      "invert": true
+      "h": 1
+    },
+    {
+      "id": "lift_top",
+      "type": "plate",
+      "x": 29,
+      "y": 12,
+      "targets": [
+        "hatch"
+      ]
     },
     {
       "id": "send",
@@ -103,8 +112,7 @@
       "duration": 360,
       "targets": [
         "belt",
-        "lift",
-        "hatch"
+        "lift"
       ]
     },
     {
@@ -114,8 +122,7 @@
       "y": 12,
       "on": true,
       "targets": [
-        "lift",
-        "hatch"
+        "lift"
       ]
     },
     {
@@ -173,8 +180,8 @@
       "id": "earth_gem",
       "type": "gem",
       "element": "earth",
-      "x": 27,
-      "y": 8
+      "x": 32,
+      "y": 10
     },
     {
       "type": "exit",
