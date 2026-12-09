@@ -58,7 +58,7 @@
     {
       "id": "stone",
       "type": "boulder",
-      "x": 16,
+      "x": 20,
       "y": 16
     },
     {
@@ -77,7 +77,7 @@
           9
         ]
       ],
-      "speed": 3
+      "speed": 2
     },
     {
       "id": "turbine",
@@ -95,16 +95,16 @@
       "type": "belt",
       "x": 21,
       "y": 17,
-      "w": 2,
-      "speed": -0.25,
+      "w": 4,
+      "speed": -0.5,
       "invert": true
     },
     {
       "id": "belt",
       "type": "belt",
-      "x": 23,
+      "x": 25,
       "y": 17,
-      "w": 5,
+      "w": 3,
       "speed": -2
     },
     {
@@ -163,6 +163,27 @@
       "element": "earth",
       "x": 4,
       "y": 7
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 32,
+      "y": 13
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 12,
+      "y": 14
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 14,
+      "y": 16
     },
     {
       "type": "sign",

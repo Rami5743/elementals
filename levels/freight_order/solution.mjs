@@ -4,7 +4,7 @@
 // stone is brought to the lift afterwards by the belt that only Water can switch on. The stone's
 // plate upstairs lays the bridge to the exits, but it also stills Air's draught, so it waits
 // beside its plate until Air has flown up.
-import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, until } from '../../kit.mjs';
+import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, jump, until } from '../../kit.mjs';
 
 export const W = { water: 22, earth: 26, air: 20 };
 export const up = (p) => p.y < 9 * TILE;
@@ -22,7 +22,8 @@ export const onGrating = (p, w) => p.y > 15 * TILE && p.x >= 20 * TILE - 2 && p.
 export const earthUp = (c) => up(c.player('earth')) && playerOff(c, 'earth');
 export const waterUp = (c) => up(c.player('water')) && playerOff(c, 'water');
 export const stoneDelivered = (c) => stoneUp(c) && stoneOffShaft(c);
-export const bridgeLaid = (c) => ent(c, 'scale').on === 1 && ent(c, 'bridge').open === 0;
+export const gotGem = (c, el) => ent(c, `gem_${el}`).gone === 1;
+export const bridgeLaid =(c) => ent(c, 'scale').on === 1 && ent(c, 'bridge').open === 0;
 
 /** Air: keep the turbine spinning (a jump into it every 90 ticks) until `pred`. */
 export function* spin(c, pred) {
@@ -45,13 +46,21 @@ export function* hopTo(c, x, max = 1500) {
   const goal = x * TILE + TILE / 2;
   let hold = 0;
   let stuck = 0;
+  let cool = 0;
+  let lastX = c.me.x;
   for (let t = 0; t < max; t++) {
     const d = goal - (c.me.x + W[c.me.element] / 2);
     if (Math.abs(d) < 6 && c.me.grounded === 1) return;
-    stuck = c.me.grounded === 1 && Math.abs(c.me.vx) < 0.5 ? stuck + 1 : 0;
-    if (stuck > 3 && hold <= 0) hold = 16;
+    const moved = (c.me.x - lastX) * Math.sign(d);
+    lastX = c.me.x;
+    stuck = c.me.grounded === 1 && moved < 1 ? stuck + 1 : 0;
+    const s = stone(c);
+    const gap = d > 0 ? s.x - (c.me.x + W[c.me.element]) : c.me.x - (s.x + 30);
+    const stoneAhead = Math.abs(s.y - c.me.y) < 8 && gap >= -2 && gap < 24;
+    if ((stuck > 3 || stoneAhead) && c.me.grounded === 1 && hold <= 0 && cool <= 0) { hold = 16; cool = 24; }
     const jumpBit = hold > 0 ? IN_JUMP : 0;
     if (hold > 0) hold--;
+    cool--;
     yield (d > 0 ? IN_RIGHT : IN_LEFT) | jumpBit;
   }
   throw new Error(`${c.me.element} could not get to ${x} (at ${(c.me.x / TILE).toFixed(1)})`);
@@ -96,11 +105,19 @@ export function* rideUp(c, x) {
 const earth = [
   climbOut,
   {
-    say: 'Pushing the stone through to the belt',
-    done: (c) => stone(c).x >= 24 * TILE || stoneUp(c) || up(c.me),
+    say: 'Jumping for my gem',
+    done: (c) => gotGem(c, 'earth') || c.me.x > 14 * TILE,
     *run(c) {
-      yield* go(c, 15);
-      yield* until(c, () => stone(c).x >= 24 * TILE, IN_RIGHT, 900, 'the stone onto the belt');
+      yield* go(c, 12);
+      yield* jump(c, 0);
+    },
+  },
+  {
+    say: 'Pushing the stone off the lift and onto the belt',
+    done: (c) => stone(c).x >= 25 * TILE || stoneUp(c) || up(c.me),
+    *run(c) {
+      yield* go(c, 19);
+      yield* until(c, () => stone(c).x >= 25 * TILE, IN_RIGHT, 900, 'the stone onto the belt');
     },
   },
   {
@@ -156,9 +173,18 @@ const water = [
     },
   },
   {
+    say: 'Jumping for my gem while I wait',
+    done: (c) => gotGem(c, 'water') || ent(c, 'lever').on === 1 || stoneUp(c),
+    *run(c) {
+      yield* go(c, 32);
+      yield* jump(c, 0);
+    },
+  },
+  {
     say: 'Starting the belt',
     done: (c) => ent(c, 'lever').on === 1 || stoneUp(c),
     *run(c) {
+      yield* go(c, 33);
       yield* until(c, () => earthUp(c), 0, FOREVER, 'Earth upstairs');
       yield IN_INTERACT;
       yield 0;
@@ -198,8 +224,16 @@ const air = [
     done: (c) => earthUp(c),
     *run(c) {
       yield* go(c, 11, { tol: 4 });
-      yield* until(c, () => onGrating(c.player('earth'), 26) && c.player('earth').grounded === 1 && stone(c).x >= 23.9 * TILE && liftDown(c), 0, FOREVER, 'Earth on the lift');
+      yield* until(c, () => onGrating(c.player('earth'), 26) && c.player('earth').grounded === 1 && stone(c).x >= 24.9 * TILE && liftDown(c), 0, FOREVER, 'Earth on the lift');
       yield* spin(c, () => earthUp(c));
+    },
+  },
+  {
+    say: 'Fetching my gem while the belt runs',
+    done: (c) => gotGem(c, 'air') || stoneUp(c),
+    *run(c) {
+      yield* go(c, 14);
+      yield* go(c, 11, { tol: 4 });
     },
   },
   {
