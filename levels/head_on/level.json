@@ -2,11 +2,11 @@
   "id": "head_on",
   "name": "Head-On",
   "order": 392,
-  "description": "Each end of the crawl opens only from the far bank, so every crossing takes all four of you.",
+  "description": "Each end of the crawl opens only from the far bank, on clocks nobody can press again while they run.",
   "hints": [
-    "Look at what opens each end of the crawl: the two buttons on the OTHER bank, and both at once.",
-    "Air and Earth each have a key on the far side (the turbine, the heavy plate) and a home on their own side, so they go over and come back. Fire and Water cross once.",
-    "Press all four together, then one goes each way. The one going east hops up into the loft in the middle while the other walks under. West is against the belt: the slow way, so the west-bound runner leaves at once."
+    "Each end of the crawl opens only while BOTH clocks on the OTHER bank run. A clock's belt throws you out of its pocket and keeps you out until it has run out: press together, then go.",
+    "Air's turbine is under ice and Earth's heavy plate under a fire wall, each on the far bank. Fire has to be over there to melt the ice, Water to put out the fire.",
+    "One goes each way per opening. The east-bound runner hops up into the loft in the middle and the other walks under. West is against the belt: the slow way, so the west-bound runner leaves at once."
   ],
   "supports": [
     [
@@ -27,16 +27,16 @@
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
+    "##################################..####",
+    "##################################..####",
+    "##################################..####",
+    "##################################..####",
     "#........###########.##########........#",
     "#...........#######..#######...........#",
     "###.....#...#######.########...#.....###",
     "#......................................#",
-    "#..#.####..........##..........###.##..#",
-    "####.#############################.#####",
+    "#..#.####..........##..........######..#",
+    "####.###################################",
     "########################################",
     "########################################",
     "########################################"
@@ -157,21 +157,6 @@
       "y": 17
     },
     {
-      "id": "key_air",
-      "type": "turbine",
-      "x": 34,
-      "y": 18,
-      "targets": [
-        "home_air"
-      ]
-    },
-    {
-      "id": "lid_air",
-      "type": "ice",
-      "x": 34,
-      "y": 17
-    },
-    {
       "id": "belt_w",
       "type": "belt",
       "x": 9,
@@ -209,7 +194,8 @@
       "x": 3,
       "y": 13,
       "h": 2,
-      "latch": true
+      "latch": true,
+      "required": 2
     },
     {
       "id": "home_earth",
@@ -270,6 +256,32 @@
       "element": "air",
       "x": 34,
       "y": 13
+    },
+    {
+      "id": "key_air",
+      "type": "plate",
+      "x": 34,
+      "y": 9,
+      "targets": [
+        "home_air"
+      ]
+    },
+    {
+      "id": "draught",
+      "type": "fan",
+      "x": 34,
+      "y": 9,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 35,
+      "y": 14,
+      "targets": [
+        "home_air"
+      ]
     }
   ]
 }

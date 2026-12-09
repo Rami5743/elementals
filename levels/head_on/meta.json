@@ -4,8 +4,8 @@
   "core": "every-crossing-takes-four-presses-and-two-runners-head-on",
   "ideas": [
     "far-bank-clocks-send-the-crossers-head-on",
+    "clock-sweeps-its-presser-out",
     "quorum",
-    "timed-window",
-    "twist-backwards"
+    "timed-window"
   ]
 }

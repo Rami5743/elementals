@@ -7,9 +7,10 @@
 // runs, faster than anyone walks: the press sweeps the presser out, and nobody gets back to the
 // button until its clock has run out. So a clock cannot be renewed while it runs.
 //
-// Fire must cross east first, because only he melts the ice over the cell of Air's turbine; Water
-// must cross west first, because only she puts out the fire wall in the cell of Earth's heavy
-// plate. Then Air and Earth go out to their keys and come home. Three windows:
+// Fire must cross east first, because Air's home opens only to her plate (up a draught that lifts
+// nobody else) while the torch beside it burns, and only Fire lights it; Water must cross west
+// first, because only she puts out the fire wall over the pit of Earth's heavy plate. Then Air and
+// Earth go out to their keys and come home. Three windows:
 //   1. Fire east, Water west.   2. Air east, Earth west.   3. Earth east, Air west.
 // In each, the runner presses the near pocket over the crawl's mouth, and the stayer the far one.
 import {
@@ -201,8 +202,8 @@ export const westbound = (el, w, other) => ({
   },
 });
 
-// The two key pits, each one tile wide and two deep, under a lid only one element removes.
-const PITS = [{ x: 4, lid: 'lid_earth' }, { x: 34, lid: 'lid_air' }];
+// Earth's key pit, one tile wide and two deep, under a fire wall only Water puts out.
+const PITS = [{ x: 4, lid: 'lid_earth' }];
 const inPit = (c) => c.bottom > 17 * TILE + 2;
 
 /** Walk to x on the hall floors, hopping the open key pits and climbing out of one if fallen in. */
@@ -260,10 +261,12 @@ const gem = (id, x) => ({
 const fire = [
   eastbound('fire', 1, 'water'),
   {
-    say: "Melting the ice in front of Air's turbine",
-    done: (c) => gone(c, 'lid_air'),
+    say: "Lighting the torch Air's home needs",
+    done: (c) => on(c, 'torch'),
     *run(c) {
-      yield* pit(c, 34, 32.6, function* () {}); // standing on the ice melts it: down he goes
+      yield* walkTo(c, 35.5);
+      yield* jump(c, 0); // the torch hangs a jump above the floor
+      yield* until(c, () => c.me.grounded === 1, 0, 60, 'landing');
     },
   },
   gem('gem_fire', 32.5),
@@ -293,16 +296,17 @@ const air = [
   stay('air', 1, 'bw1'),
   eastbound('air', 2, 'earth'),
   {
-    say: 'Turning my turbine: my home in the west opens',
+    say: 'Up the draught to my plate: my home in the west opens',
     done: (c) => on(c, 'home_air'),
     *run(c) {
-      yield* until(c, () => gone(c, 'lid_air'), 0, FOREVER, 'Fire to melt the ice');
-      yield* pit(c, 34, 32.6, function* (c) {
-        yield* until(c, () => on(c, 'home_air'), 0, 60, 'my home to open');
-      });
+      yield* until(c, () => on(c, 'torch'), 0, FOREVER, 'Fire to light the torch');
+      yield* walkTo(c, 34.5);
+      yield* wait(c, 6);
+      yield* jump(c, 0); // into the draught: it carries me up to the plate
+      for (let i = 0; i < 200 && !on(c, 'home_air'); i++) yield 0;
+      for (let i = 0; i < 120 && c.me.grounded !== 1; i++) yield IN_RIGHT; // out of the draught, down
     },
   },
-  gem('gem_air', 34.5),
   westbound('air', 3, 'earth'),
   {
     say: 'Up onto my ledge',
