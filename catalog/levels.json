@@ -4167,6 +4167,44 @@
   ]
  },
  {
+  "id": "clock_handover",
+  "name": "Clock Handover",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-keeper-is-always-last-and-wound-across-by-the-first-over",
+  "ideas": [
+   "keeper-is-wound-across-by-the-first-over",
+   "wind-off-enables-descent",
+   "twist-two-clocks",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 299,
+  "line": "a crossing whose wind runs on clocks on *both* sides of it, each clock in a place only one element can stand, so whoever keeps the wind for the others can never ride it and can only follow while somebody already over keeps the far clock; and a last drop that wants **two clocks at once**, so the vault is entered on overlapping clocks in a fixed order: the one who was last everywhere goes first, and the last keeper has to wind his own clock and race it through two drops while the first one keeps hers.",
+  "tokens": [
+   "ent:button",
+   "ent:fan",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-all",
+   "opt:invert:fan",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:water"
+  ]
+ },
+ {
   "id": "clockwinder",
   "name": "Clockwinder",
   "source": "mine",
