@@ -2,35 +2,36 @@
   "id": "hatted_scale",
   "name": "Hatted Scale",
   "order": 199,
-  "description": "A scale hangs over a trapdoor that drops anything heavy. Earth is the obvious weight for it, and the wrong one.",
+  "description": "A scale hangs over a trapdoor that drops anything heavy. Earth is the obvious weight for it, and the wrong one, until the stone is somewhere else.",
   "supports": [
     [
       "water",
       "earth"
     ]
   ],
-  "parTicks": 2700,
+  "parTicks": 3600,
   "hints": [
     "With Earth on Water's head the gate opens, but then who walks through it?",
     "A stone lying on a grating goes onto the head of whoever jumps up under it.",
-    "Stone on Water at the scale, Earth through and onto the plate inside. Then Water carries the stone in and walks it under the low shelf."
+    "Stone on Water at the scale, Earth through and onto the plate inside. Then Water carries the stone in and walks it under the low shelf.",
+    "The stone cannot follow you past the shelf, and the door home wants it on the post. Who is left to ride Water to the second scale?"
   ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "#....########..........................#",
-    "#....########..........................#",
-    "#......................................#",
-    "#...##########.........................#",
+    "#####..................................#",
+    "#####..................................#",
+    "#####..................................#",
+    "#####..........=##################.....#",
+    "#...............##################.....#",
+    "#..............####################....#",
+    "###################################....#",
+    "#....########....................###...#",
+    "#....########....................###...#",
+    "#................................####..#",
+    "#...##########...................####..#",
     "#................................#####.#",
     "#......................................#",
     "##############...#....=#################",
@@ -101,35 +102,59 @@
       "weight": "heavy",
       "targets": [
         "gate",
-        "earth_door",
-        "water_door"
+        "home_door"
       ]
     },
     {
-      "id": "water_door",
+      "id": "trapdoor2",
       "type": "door",
-      "x": 1,
-      "y": 11,
-      "h": 6
+      "x": 5,
+      "y": 7,
+      "w": 10,
+      "h": 1
     },
     {
-      "id": "earth_door",
+      "id": "trap_plate2",
+      "type": "plate",
+      "x": 5,
+      "y": 6,
+      "w": 10,
+      "weight": "heavy",
+      "targets": [
+        "trapdoor2"
+      ]
+    },
+    {
+      "id": "scale2",
+      "type": "plate",
+      "x": 5,
+      "y": 5,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "home_door"
+      ]
+    },
+    {
+      "id": "home_door",
       "type": "door",
-      "x": 35,
-      "y": 11,
-      "h": 4
+      "x": 4,
+      "y": 8,
+      "h": 2,
+      "required": 2,
+      "latch": true
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 36,
-      "y": 13
+      "x": 1,
+      "y": 8
     },
     {
       "type": "exit",
       "element": "water",
-      "x": 1,
-      "y": 15
+      "x": 3,
+      "y": 8
     },
     {
       "id": "gem_water",

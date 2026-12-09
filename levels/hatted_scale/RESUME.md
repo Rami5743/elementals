@@ -1,10 +1,12 @@
 # RESUME — hatted_scale (2026-12-09)
 
-Design in progress: phase 3 "the stack's turn". The shelf becomes solid to the ceiling, so the only way
-on is the one-tile passage under it, which scrapes the stone onto the post: the stone can never reach
-the bay beyond. In the bay a second scale hangs at rider height over a wide trapdoor and LATCHES the
-door to the way home (a one-way upper corridor back to the start, where both exits now are). With the
-stone committed to the post, the only heavy rider left is Earth: the stack that was useless at the
-first scale is the key at the second.
+Design (built): phase 3 "the stack's turn". The shelf is now a staircase (x 33-37) over the one-tile
+passage, which is the only way on and scrapes the stone onto the post. Up the stairs is a loft running
+west to a second scale hung at rider height over a ten-wide trapdoor (x 5-14, wall at its west end);
+the door to the exits' cell at pit2's west end opens (latched) only with the post AND the second scale
+weighed together. The stone is on the post, so the only rider left is Earth, on Water's head.
+Generator: levels/hatted_scale/gen.mjs.
 
-Passes: (old) check clean at 21.5 s. Fails: not yet built. Next: generator, solution, check.
+Passes: check clean, 52.8 s (par 60 s), computer partners 4/4, both old shortcuts fail.
+Fails: nothing known. Next: gate-held-on-a-head shortcut, Earth-leaps-at-scale2 shortcut, recovery.mjs,
+NOTES.md, novelty, audit, build + catalog, delete HOLD/RESUME.
