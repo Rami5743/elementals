@@ -229,6 +229,28 @@ checked against `kit.mjs`.
 - **A death restarts the whole level** in the game's default mode; checkpoints matter only in the
   checkpoint mode. Design for the default: a mistake that kills costs everyone the whole run.
 
+## Measured in levels that were closed
+
+Measured while building levels that were later closed as unworkable (section 4½ of
+`ops/MONDAY_LEVEL_NIGHT.md`); the probes are on the tags `closed/<id>`.
+
+- **A rolling stone parks in the cell just uphill of the first body in its path**, and stays where
+  it is parked when that body leaves — also over a liquid, where nobody can push it again: **Water
+  cannot push a floating boulder in her own pool** (the "floats" rule in the docs does not hold for
+  boulders). A brake who hops as it arrives is carried along on it. (`closed/liquid_brake`)
+- **A stone released from rest on the last slope tile rolls about 1.8 tiles and stalls.** A one-tile
+  roof over the slope's foot jams it on the roof's corner: give a foot two tiles of headroom.
+- **A powered lift resting just under a liquid tile rises through it and lifts a stone floating on
+  it**; lowered onto a floating stone, it jams for good.
+- **A player stands on the surface of their own liquid**, as on a floor. So a one-tile stripe of
+  liquid with other liquids on both sides cannot be entered on foot at all.
+- **A parked stone overlaps the next column's plate sensor by 3–14 px**, depending on where its brake
+  stood: keep plates two columns apart.
+- **A balance that is the only lift cannot raise anyone more than its counterweight has fallen**, and
+  only Air comes back up to re-lift it: a puzzle where people must be raised repeatedly by a seesaw
+  or pulley alone has no solution (`closed/takeoff_weight`, exhaustive search). Air's jump is
+  3.75 tiles with or without a rider, and fans never move crates or boulders at any strength.
+
 ## Holes found in playtests
 
 - **A rope trapdoor in a one-tile corridor cannot hold anyone in.** As it starts to sink there is

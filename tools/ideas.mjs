@@ -807,3 +807,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'far-bank-clocks-send-the-crossers-head-on': { kind: 'spine', note: "A crawl one tile high whose two mouth doors each open only while BOTH timed buttons on the FAR bank run (required 2), so nobody can open their own way in or out: every opening takes all four presses, two on each bank, and the useful crossing is an exchange, one runner each way on the same clock. The two runners meet head-on in a tunnel where nobody passes anybody; the one place to pass is a single-body loft over the crawl, so one has to hop up and wait while the other walks under. Air's and Earth's keys (a turbine, a heavy plate) lie on the far bank from their homes, so they go out and come back while Fire and Water cross once: three windows, and a belt under the crawl makes the west-bound run the slow one that sets each clock." },
 });
+
+// Coined while building Down by the Door (2026-12-08).
+Object.assign(IDEAS, {
+  'shut-door-sends-you-down-the-gale': { kind: 'spine', note: "A strength-2 gale filling a drop shaft below its mouth holds Fire, Water and Air up for ever and lets Earth fall straight through, but a portcullis hung over the shaft drives whoever hangs in the gale down through the wind as it shuts (measured: a closing door does not rest on a body in mid-air, it pushes it; eight tiles in about 45 ticks). So a light player goes down only when a partner LETS GO of the shaft's key while they hang there: the door that is open for the ride up must be shut on you for the ride down, and nobody can shut it on themselves." },
+});
