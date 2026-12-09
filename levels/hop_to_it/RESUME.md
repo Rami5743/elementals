@@ -10,7 +10,7 @@ up the well, holds the scale again for Fire, everyone drops through the trapdoor
 Generator: scratchpad/hop_to_it/gen.mjs.
 
 ## Passes
-- check: No problems, solved 32.8 s, all partner tests incl. hand-back.
+- check: No problems, 33.1 s, 4/4 gems, all partner tests; recovery.mjs 3/3 (Air up alone, Earth into the well alone, wrong order).
 
 ## Fails
 - wellDoor jump warning only (false positive: rock rows 6-15 above).

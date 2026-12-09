@@ -3,7 +3,7 @@
 // up the first shaft, holds the scale that blows the gale for Fire and Water, and then sits on her
 // all the way down the turbine well, where Air spins the rotor while Fire and Water hold their
 // plates in their own liquids. The rotor latches the gate to the exits and the door out of the well.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, FOREVER, go, leap, until, goHome, waitFor } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, FOREVER, go, gone, jump, leap, until, waitFor } from '../../kit.mjs';
 
 const W = { fire: 22, water: 22, earth: 26, air: 20 };
 const H = { fire: 30, water: 30, earth: 30, air: 28 };
@@ -95,7 +95,7 @@ function* hopUp(c, col, carrierClear = false) {
 function* centre(c, col) {
   for (let t = 0; t < 300; t++) {
     const d = (col + 0.5) * TILE - c.cx;
-    if (Math.abs(d) < 2.5 && Math.abs(c.me.vx) < 0.5 && c.me.grounded === 1) return;
+    if (Math.abs(d) < 2.5 && Math.abs(c.me.vx) < 0.5) return;
     yield c.me.grounded !== 1 ? 0 : d > 2.5 ? IN_RIGHT : d < -2.5 ? IN_LEFT : 0;
   }
   throw new Error(`${c.me.element} could not stand in the middle of the shaft at ${col}`);
@@ -115,7 +115,7 @@ const inVault = (c, el) => bot(c, el) > 8.5 && bot(c, el) < 9.1 && mid(c, el) > 
 /** Fire is up for the second gale (or already home). */
 const fireUp = (c) => inGallery(c, 'fire') || inVault(c, 'fire');
 /** Air and Earth are back on the rock by the mist, after the rotor. */
-const backFromWell = (c) => latched(c) && bot(c, 'air') <= 5.05 && mid(c, 'air') < 29 && mid(c, 'air') > 19;
+const backFromWell = (c) => latched(c) && bot(c, 'air') <= 5.05 && mid(c, 'air') < 28 && mid(c, 'air') > 19;
 
 // ---------------------------------------------------------------------------------------------
 const fireOnAir = (c) => onHead(c, 'fire', 'air') && (P(c, 'fire').grounded === 1 || P(c, 'air').grounded === 0);
@@ -161,9 +161,9 @@ const air = [
   },
   {
     say: 'Waiting at the mist to ferry Fire',
-    done: (c) => (fireOnAir(c) && c.tx > 26.8) || fireDown(c) || latched(c),
+    done: (c) => (fireOnAir(c) && c.tx > 25.8) || fireDown(c) || latched(c),
     *run(c) {
-      yield* overTheDrop(c, 27.6);
+      yield* overTheDrop(c, 26.6);
       yield* until(c, () => fireOnAir(c), 0, FOREVER, 'Fire on my head');
     },
   },
@@ -177,9 +177,9 @@ const air = [
   },
   {
     say: 'Back over the mist for Earth',
-    done: (c) => (earthOnAir(c) && c.tx > 26.8 && c.tx < 29) || inWell(c, 'air') || latched(c),
+    done: (c) => (earthOnAir(c) && c.tx > 25.8 && c.tx < 28) || inWell(c, 'air') || latched(c),
     *run(c) {
-      yield* go(c, 27.6, { tol: 3 });
+      yield* go(c, 26.6, { tol: 3 });
       yield* until(c, () => earthOnAir(c), 0, FOREVER, 'Earth on my head');
     },
   },
@@ -202,7 +202,7 @@ const air = [
   },
   {
     say: 'Back under the well. Earth has to jump again',
-    done: (c) => latched(c) && bot(c, 'air') <= 9.1 && mid(c, 'air') < 28.7,
+    done: (c) => latched(c) && bot(c, 'air') <= 9.1 && mid(c, 'air') < 27.7,
     *run(c) {
       if (c.bottom > 15 * TILE) {
         yield* until(c, () => earthOnAir(c), 0, FOREVER, 'Earth on my head');
@@ -211,7 +211,7 @@ const air = [
       }
       yield* until(c, () => c.tx <= 33.4, IN_LEFT, 300, 'the mist');
       yield* until(c, () => c.me.grounded === 1, 0, 300, 'standing on the mist');
-      yield* go(c, 27.6, { tol: 3 });
+      yield* go(c, 26.6, { tol: 3 });
     },
   },
   {
@@ -219,8 +219,9 @@ const air = [
     done: (c) => c.me.inDoor === 1,
     *run(c) {
       yield* until(c, () => !earthOnAir(c), 0, FOREVER, 'Earth to get off');
-      yield* until(c, () => mid(c, 'earth') < 18 || mid(c, 'earth') > 28.5, 0, FOREVER, 'Earth to go ahead');
-      yield* backOverTheDrop(c, 13.4);
+      yield* until(c, () => mid(c, 'earth') < 18 || mid(c, 'earth') > 27.5, 0, FOREVER, 'Earth to go ahead');
+      yield* backOverTheDrop(c, 13);
+      if (!gone(c, 'gemAir')) yield* jump(c, 0); // the gem under the roof by the trapdoor
       yield* until(c, () => c.bottom > 6 * TILE, IN_LEFT, 200, 'the trapdoor');
       yield* until(c, () => c.me.grounded === 1, 0, 200, 'the vault');
       yield* go(c, 10, { tol: 3 });
@@ -265,11 +266,15 @@ const earth = [
   },
   {
     say: 'Over the drop, then onto Air at the mist once Fire is down the well',
-    done: (c) => (earthOnAir(c) && mid(c, 'air') > 26.8 && mid(c, 'air') < 29) || inWell(c, 'earth') || latched(c),
+    done: (c) => (earthOnAir(c) && mid(c, 'air') > 25.8 && mid(c, 'air') < 28) || inWell(c, 'earth') || latched(c),
     *run(c) {
-      yield* overTheDrop(c, 25.6);
-      yield* until(c, () => fireDown(c) && nobodyOnAir(c) && mid(c, 'air') > 27 && mid(c, 'air') < 28.6 && P(c, 'air').grounded === 1, 0, FOREVER, 'Air back at the mist');
-      yield* go(c, 26.2, { tol: 3 });
+      if (!gone(c, 'gemEarth')) {
+        yield* overTheDrop(c, 21);
+        yield* jump(c, 0); // the gem under the gallery roof
+      }
+      yield* overTheDrop(c, 24.4);
+      yield* until(c, () => fireDown(c) && nobodyOnAir(c) && mid(c, 'air') > 26 && mid(c, 'air') < 27.6 && P(c, 'air').grounded === 1, 0, FOREVER, 'Air back at the mist');
+      yield* go(c, 25.2, { tol: 3 });
       yield* climbOn(c, 'air');
     },
   },
@@ -289,7 +294,7 @@ const earth = [
   },
   {
     say: 'Jumping again: up the well on Air',
-    done: (c) => backFromWell(c) || (latched(c) && inGallery(c, 'earth') && !earthOnAir(c) && mid(c, 'earth') < 29),
+    done: (c) => backFromWell(c) || (latched(c) && inGallery(c, 'earth') && !earthOnAir(c) && mid(c, 'earth') < 28),
     *run(c) {
       const inShaft = () => Math.abs(mid(c, 'air') - 34.5) < 0.4 && bot(c, 'air') > 5.5;
       for (;;) {
@@ -304,7 +309,7 @@ const earth = [
     say: 'Back on the scale, for Fire',
     done: (c) => latched(c) && fireUp(c),
     *run(c) {
-      if (earthOnAir(c)) yield* until(c, () => c.me.grounded === 1 && c.bottom >= 5 * TILE - 1 && c.tx < 27.5, IN_LEFT, 200, 'off Air');
+      if (earthOnAir(c)) yield* until(c, () => c.me.grounded === 1 && c.bottom >= 5 * TILE - 1 && c.tx < 26.5, IN_LEFT, 200, 'off Air');
       yield* backOverTheDrop(c, 14);
       yield* until(c, () => fireUp(c), 0, FOREVER, 'Fire up the gale');
     },
@@ -328,6 +333,7 @@ const water = [
     done: (c) => up(c, 'water') || latched(c),
     *run(c) {
       yield* go(c, 20, { tol: 4 });
+      if (!gone(c, 'gemWater')) yield* jump(c, 0); // the gem high in the hall
       yield* until(c, () => on(c, 'gale'), 0, FOREVER, 'the gale');
       yield* until(c, () => c.tx <= 18.6, IN_LEFT, 200, 'the gale');
       yield* rideOut(c, 19.6, 18);
@@ -371,8 +377,8 @@ const fire = [
     say: 'Onto Air at the mist: she can carry me over it',
     done: (c) => fireOnAir(c) || fireDown(c) || latched(c),
     *run(c) {
-      yield* go(c, 26.4, { tol: 3 });
-      yield* until(c, () => mid(c, 'air') > 27 && mid(c, 'air') < 28.6 && P(c, 'air').grounded === 1 && nobodyOnAir(c), 0, FOREVER, 'Air at the mist');
+      yield* go(c, 25.2, { tol: 3 });
+      yield* until(c, () => mid(c, 'air') > 26 && mid(c, 'air') < 27.6 && P(c, 'air').grounded === 1 && nobodyOnAir(c), 0, FOREVER, 'Air at the mist');
       yield* climbOn(c, 'air');
     },
   },
@@ -389,6 +395,10 @@ const fire = [
     say: 'Down through the grating onto my lava',
     done: (c) => on(c, 'firePost') || latched(c),
     *run(c) {
+      if (!gone(c, 'gemFire')) {
+        yield* go(c, 37, { tol: 3 });
+        yield* jump(c, 0); // the gem over the rotor
+      }
       yield* go(c, 36, { tol: 3 });
       yield* until(c, () => on(c, 'firePost'), IN_DOWN, 120, 'the plate in my sump');
     },
@@ -436,3 +446,6 @@ export const solutions = {
     },
   },
 };
+
+// Helpers shared with recovery.mjs.
+export { P, mid, bot, jumpOnto, rideOut, climbOn, overTheDrop, hopUp, centre, sitOnAir, earthOnAir, inGallery, atFoot, inWell, latched };
