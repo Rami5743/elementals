@@ -423,10 +423,10 @@ Totals: 79 campaign levels, 294 in this repo, of which 11 now ship in the campai
   - idea: the key to the bridge-maker's cell lies on her bridge, so every release starts the thaw under the one who turns it, and which bank they run for decides who is stranded next.
   - ideas: key-on-the-bridge-starts-the-thaw, bridge-maker-stranded-below, twist-stranding
   - features: ent:door ent:freezepad ent:plate ent:pool ent:pulley ent:turbine opt:latch opt:pool-timed opt:required:2 opt:seesaw-range tile:one-way tile:water
-- **Hatted Scale** `hatted_scale` (2p: water+earth) core=`the-stone-takes-the-riders-seat-on-the-scale` challenge=mind par=2700
-  - idea: the stone takes the rider's seat. A heavy plate hangs one body above a trapdoor that drops anything heavy on its feet, so only a heavy rider on Water's head can weigh it. Earth on her head is the obvious rider, and it opens the gate with nobody free to use it; the stone, worn as a hat, is the rider that lets Earth walk.
-  - ideas: stone-hat-relieves-the-rider, weighbridge-weighs-only-the-feet, head-stack, twist-sacrifice
-  - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:wide-door tile:one-way
+- **Hatted Scale** `hatted_scale` (2p: water+earth) core=`the-stone-takes-the-riders-seat-on-the-scale` challenge=mind par=3600
+  - idea: the stone takes the rider's seat, and then gives it back. A heavy plate hangs one body above a trapdoor that drops anything heavy, so only a heavy rider on Water's head can weigh it. Earth on her head is the obvious rider, and at the first scale it opens the gate with nobody free to use it; the stone, worn as a hat, is the rider that lets Earth walk. Once the stone has gone onto the post, a second scale (whose door latches) wants a rider again, and Earth is the only weight left: the stack that was wrong at the first scale is the answer at the second, and it carries Earth home over the first trapdoor as well.
+  - ideas: stone-hat-relieves-the-rider, stone-on-the-post-leaves-earth-the-rider, weighbridge-weighs-only-the-feet, head-stack, twist-sacrifice
+  - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:latch opt:required:2 opt:wide-door tile:one-way
 
 ## 2 players — campaign (34)
 

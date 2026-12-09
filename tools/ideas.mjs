@@ -812,3 +812,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'shut-door-sends-you-down-the-gale': { kind: 'spine', note: "A strength-2 gale filling a drop shaft below its mouth holds Fire, Water and Air up for ever and lets Earth fall straight through, but a portcullis hung over the shaft drives whoever hangs in the gale down through the wind as it shuts (measured: a closing door does not rest on a body in mid-air, it pushes it; eight tiles in about 45 ticks). So a light player goes down only when a partner LETS GO of the shaft's key while they hang there: the door that is open for the ride up must be shut on you for the ride down, and nobody can shut it on themselves." },
 });
+
+// Coined while finishing Hatted Scale (2026-12-09).
+Object.assign(IDEAS, {
+  'stone-on-the-post-leaves-earth-the-rider': { kind: 'twist', note: "Two heavy locks that must be weighed at the same moment, and only two heavy things in the level: a post below and a scale hung at rider height over a trapdoor above. The stone can only ever reach the post (the one way up is a one-tile passage that scrapes a worn stone off onto it), so the rider at the second scale has to be Earth, on Water's head: the stack that opened the first gate uselessly, with nobody free to walk through it, is the only answer once the stone is spent, because this lock latches. The way home then crosses the first trapdoor again, which drops Earth and whose pit lets him out only on the far side, so the stack is used a third time, as a ferry." },
+});

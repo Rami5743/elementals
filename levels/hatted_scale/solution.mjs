@@ -546,8 +546,8 @@ export const solutions = {
   ],
   roles: {
     'water,earth': {
-      earth: 'Climbs into the attic on Water\'s head, pushes the stone into the well, goes round through the trapdoor, holds the gate from inside.',
-      water: 'Is the ladder, wears the stone to the scale, then carries it in and leaves it on the post.',
+      earth: 'Climbs into the attic on Water\'s head, pushes the stone into the well, goes round through the trapdoor, holds the gate from the post, then rides Water to the second scale and home over the first trapdoor.',
+      water: 'Is the ladder, wears the stone to the scale and in under the stairs, where it is scraped onto the post; then carries Earth to the second scale and home.',
     },
   },
 };
