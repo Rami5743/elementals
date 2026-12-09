@@ -10946,6 +10946,55 @@ Entities:
   *  gemF         gem        at (36,13)  fire
 ```
 
+## Clock Handover (`clock_handover`) — 3p, core `the-keeper-is-always-last-and-wound-across-by-the-first-over`
+
+```
+Clock Handover (clock_handover) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ############*^^......................###
+ 3  #############^^####################^^###
+ 4  #############^^####################^^###
+ 5  #############^^##..########...*........#
+ 6  #############^^##..########............#
+ 7  #############^^##......................#
+ 8  #############^^#######^^#############.b#
+ 9  #############^^#######^^#############WW#
+10  #############^^#######...........*..####
+11  #############^^#######.................#
+12  #############^^##......................#
+13  #############^^###^^#################.b#
+14  #############^^###^^#################LL#
+15  #############^^##...................####
+16  #............^^##....X...X....X........#
+17  #............^^##....X...X....X........#
+18  #...@.@.@....^^######################.b#
+19  #b.##################################VV#
+20  #VV#####################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (4,18)  fire (6,18)  water (8,18)
+Entities:
+  b  aclock       button     at (1,19)  -> lift, drop1  mode timed  duration 345
+  b  wclock       button     at (38,8)  -> drop1, drop2  mode timed  duration 90
+  b  fclock       button     at (38,13)  -> drop2, drop3  mode timed  duration 90
+  b  vclock       button     at (38,18)  -> drop3  mode timed  duration 90
+  ^  lift         fan        at (13,2)  2x17  <- aclock  strength 2.7
+  ^  drop1        fan        at (35,3)  2x2  <- aclock, wclock  strength 2.7  invert
+  ^  drop2        fan        at (22,8)  2x2  <- wclock, fclock  strength 2.7  invert
+  ^  drop3        fan        at (18,13)  2x2  <- fclock, vclock  strength 2.7  invert
+  "  sign_clock   sign       at (3,16)  "Each fresh press winds a clock back to full."
+  *  gem_air      gem        at (12,2)  air
+  *  gem_water    gem        at (33,10)  water
+  *  gem_fire     gem        at (30,5)  fire
+  X  exit_fire    exit       at (21,16)  fire
+  X  exit_water   exit       at (25,16)  water
+  X  exit_air     exit       at (30,16)  air
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```

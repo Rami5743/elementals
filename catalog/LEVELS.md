@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 295 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 296 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (100)
@@ -569,7 +569,7 @@ Totals: 79 campaign levels, 295 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (100)
+## 3 players — this repo (101)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -968,6 +968,10 @@ Totals: 79 campaign levels, 295 in this repo, of which 11 now ship in the campai
   - idea: a gale you cannot go down, and a door that takes you down it. Four one-tile shafts are filled with a strength-2 updraft from two rows below their mouths. Fire and Air hang in it for ever; Earth falls straight through. Each shaft has a portcullis hanging over it, and a shutting door does not rest on a body in mid-air: it drives it down through the wind to the floor below. So the door that is *open* when you ride a shaft up has to be *shut on you* to take you down, and nobody can shut it on themselves.
   - ideas: shut-door-sends-you-down-the-gale, twist-backwards, twist-order
   - features: ent:door ent:fan ent:ice ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate
+- **Clock Handover** `clock_handover` (3p: fire+water+air) core=`the-keeper-is-always-last-and-wound-across-by-the-first-over` challenge=motor par=3900
+  - idea: a crossing whose wind runs on a clock on *each* side of it, each clock standing in one element's own pool, so whoever keeps the wind for the others can never ride it, and can only follow while somebody already over keeps the far clock for them: the clock changes hands at every crossing, and round the ring the one who was last everywhere has to be first into the last room.
+  - ideas: keeper-is-wound-across-by-the-first-over, wind-off-enables-descent, timed-window, twist-order
+  - features: ent:button ent:fan opt:button-timed opt:button:timed opt:fan:lifts-all opt:invert:fan tile:lava tile:mist tile:water
 
 ## 3 players — campaign (30)
 

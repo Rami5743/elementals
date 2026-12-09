@@ -99,12 +99,12 @@ const air = [
 const fire = [
   { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c); } },
   { say: 'Dropping into the pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
-  { say: 'Dropping on while Water keeps the wind down', done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
   {
-    say: 'Taking my gem',
-    done: (c) => c.ent('gem_fire').s.gone === 1 || inVault(c.me),
-    *run(c) { yield* outOfPit(c); yield* go(c, 30, { tol: 3 }); yield* jump(c, 0); },
+    say: 'Taking my gem on the way',
+    done: (c) => c.ent('gem_fire').s.gone === 1 || pastDrop2(c.me),
+    *run(c) { yield* go(c, 30, { tol: 3 }); yield* jump(c, 0); },
   },
+  { say: 'Dropping on while Water keeps the wind down', done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
   {
     say: 'Keeping both drops for Water and Air',
     done: (c) => inVault(P(c, 'water')) && inVault(P(c, 'air')),
@@ -122,11 +122,6 @@ const water = [
   { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c); } },
   { say: 'Dropping into my pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
   {
-    say: 'Taking my gem',
-    done: (c) => c.ent('gem_water').s.gone === 1 || pastDrop2(c.me),
-    *run(c) { yield* outOfPit(c); yield* go(c, 30, { tol: 3 }); yield* jump(c, 0); },
-  },
-  {
     say: 'Keeping both drops for Air and Fire',
     done: (c) => pastDrop2(P(c, 'air')) && pastDrop2(P(c, 'fire')),
     *run(c) {
@@ -136,6 +131,11 @@ const water = [
     },
   },
   { say: "Going down on Fire's clock", done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
+  {
+    say: 'Taking my gem in the fire hall',
+    done: (c) => c.ent('gem_water').s.gone === 1 || inVault(c.me),
+    *run(c) { yield* go(c, 33, { tol: 3 }); yield* jump(c, 0); },
+  },
   { say: "Into the vault on Fire's clock", done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 18.5, () => inVault(c.me)); } },
   goHome(25),
 ];
@@ -167,10 +167,13 @@ const cheatA = {
       yield* go(c, 35.5, { tol: 3 });
       yield* until(c, () => pastDrop1(c.me), 0, 240, 'air through the first drop on her own clock');
     }),
-    ...air.slice(3),
+    ...air.filter((st) => ['Dropping on while Water keeps the wind down', "Dropping into the vault on Fire's clock", 'Keeping the last drop for Fire', 'Going home'].includes(st.say)),
   ]),
   fire: companionScript(fire),
-  water: companionScript([...water.slice(0, 3), waitUntil('Not winding for Air', (c) => pastDrop1(P(c, 'air'))), ...water.slice(3)]),
+  water: companionScript((() => {
+    const k = water.findIndex((st) => st.say === 'Keeping both drops for Air and Fire');
+    return [...water.slice(0, k), waitUntil('Not winding for Air', (c) => pastDrop1(P(c, 'air'))), ...water.slice(k)];
+  })()),
 };
 
 // B. Water winds her own drop and runs for it, so Fire need not be below first to keep it for her.

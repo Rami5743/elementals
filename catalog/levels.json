@@ -4167,6 +4167,40 @@
   ]
  },
  {
+  "id": "clock_handover",
+  "name": "Clock Handover",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-keeper-is-always-last-and-wound-across-by-the-first-over",
+  "ideas": [
+   "keeper-is-wound-across-by-the-first-over",
+   "wind-off-enables-descent",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 299,
+  "line": "a crossing whose wind runs on a clock on *each* side of it, each clock standing in one element's own pool, so whoever keeps the wind for the others can never ride it, and can only follow while somebody already over keeps the far clock for them: the clock changes hands at every crossing, and round the ring the one who was last everywhere has to be first into the last room.",
+  "tokens": [
+   "ent:button",
+   "ent:fan",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-all",
+   "opt:invert:fan",
+   "tile:lava",
+   "tile:mist",
+   "tile:water"
+  ]
+ },
+ {
   "id": "clockwinder",
   "name": "Clockwinder",
   "source": "mine",
