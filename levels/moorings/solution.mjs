@@ -508,6 +508,29 @@ const stepWater = function* (c) {
   yield* goHome(37).run(c);
 };
 
+/** 6. Fire jumps the loft's gap to the winch from Earth's head, so Air never has to. */
+const gapFire = function* (c) {
+  yield* stepsUntil(c, 'fire', 'Taking my gem');
+  yield* go(c, 19, { tol: 4 });
+  yield* waitT(c, () => Math.abs(tx(c, 'earth') - 22.5) < 0.3 && P(c, 'earth').grounded === 1);
+  yield* climbOnto(c, 'earth');
+  for (let t = 0; t < 4; t++) yield 0;
+  for (let t = 0; t < 30; t++) yield IN_JUMP | IN_RIGHT;
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'landing');
+  if (!(inLoft(c) && c.tx > 27)) throw new Error(`fire fell short of the winch ledge (at ${c.tx.toFixed(2)})`);
+  yield* interact(c);
+};
+const gapEarth = function* (c) {
+  yield* stepsUntil(c, 'earth', 'Back down the lift shaft');
+  yield* go(c, 22, { tol: 3 });
+  yield* waitT(c, () => false);
+};
+const gapAirWaits = function* (c) {
+  yield* stepsUntil(c, 'air', 'Over the gap to the winch');
+  yield* go(c, 6, { tol: 4 });
+  yield* waitT(c, () => false);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -520,6 +543,7 @@ export const solutions = {
         { name: 'Air reaches the winch through the gap from below, without the lift', scripts: { fire: whole('fire'), water: whole('water'), earth: whole('earth'), air: gapAir } },
         { name: 'Earth holds mark B himself and Fire holds the gate on his head', scripts: { fire: bFire, water: bWater, earth: bEarth, air: whole('air') } },
         { name: 'The stone is pushed on to the foot of the gallery as a step', scripts: { fire: stepFire, water: stepWater, earth: stepEarth, air: whole('air') } },
+        { name: "Fire jumps the loft's gap to the winch from Earth's head", scripts: { fire: gapFire, water: whole('water'), earth: gapEarth, air: gapAirWaits } },
       ],
     },
   ],
