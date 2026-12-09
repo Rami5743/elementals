@@ -16638,41 +16638,48 @@ Head-On (head_on) for fire+water+earth+air
  6  ########################################
  7  ########################################
  8  ########################################
- 9  ########################################
-10  ########################################
-11  ########################################
-12  ########################################
-13  #X.D..*..##########..##########.*.*.D.X#
-14  #X.D...*.##########..##########.....D.X#
-15  ###X.....##########.###########..X...###
-16  #p.X.b@.@D....................D@.X@b..T#
-17  #########>>>>>>>>>>##>>>>>>>>>>#########
-18  ########################################
+ 9  ##################################^.####
+10  ##################################^.####
+11  ##################################^.####
+12  ##################################^.####
+13  #X.D..*..###########.##########.*.*.D.X#
+14  #X.D...*...b#######..#######b......tD.X#
+15  ###X....#<<<#######.########>>>#.X...###
+16  #b.X.@@........D...........D.....@..@.b#
+17  #>>#F####>>>>>>>>>>##>>>>>>>>>>######<<#
+18  ####p###################################
 19  ########################################
 20  ########################################
 21  ########################################
 
 Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
-Spawns (@): air (8,16)  fire (6,16)  water (34,16)  earth (31,16)
+Spawns (@): air (5,16)  fire (6,16)  water (33,16)  earth (36,16)
 Entities:
-  b  bw1          button     at (5,16)  -> ge  mode timed  duration 780
-  b  bw2          button     at (8,16)  -> ge  mode timed  duration 780
-  b  be1          button     at (31,16)  -> gw  mode timed  duration 780
-  b  be2          button     at (35,16)  -> gw  mode timed  duration 780
+  b  bw1          button     at (1,16)  -> ge, pk_w1  mode timed  duration 640
+  >  pk_w1        belt       at (1,17)  2x1  <- bw1  speed 6
+  b  bw2          button     at (11,14)  -> ge, pk_w2  mode timed  duration 640
+  >  pk_w2        belt       at (9,15)  3x1  <- bw2  speed -6
+  b  be1          button     at (28,14)  -> gw, pk_e1  mode timed  duration 640
+  >  pk_e1        belt       at (28,15)  3x1  <- be1  speed 6
+  b  be2          button     at (38,16)  -> gw, pk_e2  mode timed  duration 640
+  >  pk_e2        belt       at (37,17)  2x1  <- be2  speed -6
+  p  key_earth    plate      at (4,18)  -> home_earth  weight heavy
+  F  lid_earth    firewall   at (4,17)
   >  belt_w       belt       at (9,17)  10x1  speed 1.5
   >  belt_e       belt       at (21,17)  10x1  speed 1.5
-  D  gw           door       at (9,16)  <- be1, be2 (needs 2)
-  D  ge           door       at (30,16)  <- bw1, bw2 (needs 2)
-  p  key_earth    plate      at (1,16)  -> home_earth  weight heavy
-  T  key_air      turbine    at (38,16)  -> home_air
-  D  home_air     door       at (3,13)  1x2  <- key_air  latch
+  D  gw           door       at (15,16)  <- be1, be2 (needs 2)
+  D  ge           door       at (27,16)  <- bw1, bw2 (needs 2)
+  D  home_air     door       at (3,13)  1x2  <- key_air, torch (needs 2)  latch
   D  home_earth   door       at (36,13)  1x2  <- key_earth  latch
-  X  exit_12      exit       at (1,13)  air
-  X  exit_13      exit       at (3,15)  water
-  X  exit_14      exit       at (33,15)  fire
-  X  exit_15      exit       at (38,13)  earth
+  X  exit_16      exit       at (1,13)  air
+  X  exit_17      exit       at (3,15)  water
+  X  exit_18      exit       at (33,15)  fire
+  X  exit_19      exit       at (38,13)  earth
   *  gem_fire     gem        at (32,13)  fire
   *  gem_water    gem        at (6,13)  water
   *  gem_earth    gem        at (7,14)  earth
   *  gem_air      gem        at (34,13)  air
+  p  key_air      plate      at (34,9)  -> home_air
+  ^  draught      fan        at (34,9)  1x4
+  t  torch        torch      at (35,14)  -> home_air
 ```

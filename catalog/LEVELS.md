@@ -1460,10 +1460,10 @@ Totals: 79 campaign levels, 294 in this repo, of which 11 now ship in the campai
   - idea: a rope where Air's half-weight is the casting vote, and a crate that has to be spent as ballast before it can be anybody's stand-in.
   - ideas: air-casts-the-deciding-half, twist-undo, machine-strands-operator
   - features: ent:boulder ent:box ent:fan ent:plate ent:pulley opt:fan:lifts-fire-water opt:heavy-plate opt:required:2 opt:seesaw-range tile:water
-- **Head-On** `head_on` (4p: fire+water+earth+air) core=`every-crossing-takes-four-presses-and-two-runners-head-on` challenge=motor par=4200
-  - idea: a crawl one tile high whose two ends each open only from the far bank, on two timed buttons at once, so every crossing takes all four players, and the two who cross run at each other down a tunnel where nobody can pass anybody, except at one single-body loft.
-  - ideas: far-bank-clocks-send-the-crossers-head-on, quorum, timed-window, twist-backwards
-  - features: ent:belt ent:button ent:door ent:plate ent:turbine opt:belt:walkable opt:button-timed opt:button:timed opt:heavy-plate opt:latch opt:required:2
+- **Head-On** `head_on` (4p: fire+water+earth+air) core=`every-crossing-takes-four-presses-and-two-runners-head-on` challenge=motor par=5100
+  - idea: a crawl one tile high whose two ends each open only from the far bank, on two clocks that nobody can press again while they run, so every crossing takes all four players, and the two who cross run at each other down a tunnel where nobody can pass anybody, except at one single-body loft.
+  - ideas: far-bank-clocks-send-the-crossers-head-on, clock-sweeps-its-presser-out, quorum, timed-window
+  - features: ent:belt ent:button ent:door ent:fan ent:firewall ent:plate ent:torch opt:belt:blocks-all opt:belt:walkable opt:button-timed opt:button:timed opt:heavy-plate opt:latch opt:required:2
 
 ## 4 players — campaign (23)
 
