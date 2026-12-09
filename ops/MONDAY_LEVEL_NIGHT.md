@@ -474,6 +474,18 @@ basis for changing the width of the run. Until then, do not change it on a hunch
 
 ## Rules that hold all night
 
+- **A level that has started is finished. Budget stops spawning, never building.** The owner's
+  words (2026-12-09): past the set share of the linear allowance, start no new level, but finish
+  the ones already started. So the surplus test, the 0.95 guard and the 00:04 window each decide
+  only whether a chain *spawns its next level*. An agent in flight runs to the end — merged, or
+  sent back and fixed, or held with `HOLD.md` for a reason in the level itself (a trap, a shortcut,
+  too short) — however negative the surplus and however late. Never freeze a level, and never
+  close a night, because the surplus ran out while it was being built: on 2026-12-06 crossed_hatches
+  (at 25 s, one phase short) and liquid_brake (half an hour in) were frozen that way, against this
+  rule. Only the hard weekly cap can stop a build, and then the first thing after the reset is to
+  finish it, before any new level.
+- A level frozen for its **design** (no layout forces the idea, a role that is not needed) is a
+  different matter: that is a verdict on the idea, and `RESUME.md` says so.
 - `main` is never force-pushed and nothing is ever deleted from `levels/`.
 - A level that does not pass `kit.mjs check` cleanly is not merged, however late it is.
 - Quantity never buys quality: the bar is the one in the `new-level` skill, and a night with
