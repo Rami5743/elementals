@@ -4176,7 +4176,7 @@
   "groups": [
    "fire+water+air"
   ],
-  "parTicks": 3300,
+  "parTicks": 3900,
   "dark": false,
   "challenge": "motor",
   "core": "the-keeper-is-always-last-and-wound-across-by-the-first-over",
@@ -4188,7 +4188,7 @@
    "twist-order"
   ],
   "order": 299,
-  "line": "a crossing whose wind runs on clocks on *both* sides of it, each clock in a place only one element can stand, so whoever keeps the wind for the others can never ride it and can only follow while somebody already over keeps the far clock; and a last drop that wants **two clocks at once**, so the vault is entered on overlapping clocks in a fixed order: the one who was last everywhere goes first, and the last keeper has to wind his own clock and race it while the first one keeps hers.",
+  "line": "a crossing whose wind runs on clocks on *both* sides of it, each clock in a place only one element can stand, so whoever keeps the wind for the others can never ride it and can only follow while somebody already over keeps the far clock; and a last drop that wants **two clocks at once**, so the vault is entered on overlapping clocks in a fixed order: the one who was last everywhere goes first, and the last keeper has to wind his own clock and race it through two drops while the first one keeps hers.",
   "tokens": [
    "ent:button",
    "ent:fan",

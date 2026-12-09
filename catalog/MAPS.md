@@ -10957,43 +10957,43 @@ Clock Handover (clock_handover) for fire+water+air
  2  ############*^^......................###
  3  #############^^####################^^###
  4  #############^^####################^^###
- 5  #############^^##..########............#
- 6  #############^^##..########............#
+ 5  #############^^##.......########.*.....#
+ 6  #############^^##.......########.......#
  7  #############^^##......................#
- 8  #############^^#######^^#############.b#
- 9  #############^^#######^^#############WW#
-10  #############^^#######......######..####
-11  #############^^#######...*..######.....#
+ 8  #############^^##b.########^^########.b#
+ 9  #############^^##WW########^^########LL#
+10  #############^^#######..........########
+11  #############^^#######..........########
 12  #############^^#######.................#
-13  #############^^###############^^#####.b#
-14  #############^^###############^^#####LL#
-15  #############^^###*.................####
-16  #............^^..#..X..X...X...........#
-17  #............^^..#..X..X...X...........#
-18  #..@.@..@....^^.T####################.b#
-19  #####################################VV#
+13  #############^^####################^^###
+14  #############^^####################^^###
+15  #############^^###.............*.......#
+16  #............^^..#...X...X...X.........#
+17  #............^^..#...X...X...X.........#
+18  #T.@..@.@....^^..#b.####################
+19  ##################VV####################
 20  ########################################
 21  ########################################
 
 Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
-Spawns (@): fire (3,18)  water (5,18)  air (8,18)
+Spawns (@): air (3,18)  fire (6,18)  water (8,18)
 Entities:
-  T  aclock       turbine    at (16,18)  -> lift, drop1  duration 220
-  b  wclock       button     at (38,8)  -> drop1, drop2, drop3  mode timed  duration 60
-  b  fclock       button     at (38,13)  -> drop2, drop3  mode timed  duration 180
-  b  vclock       button     at (38,18)  -> drop3  mode timed  duration 90
+  T  aclock       turbine    at (1,18)  -> lift, drop1  duration 300
+  b  wclock       button     at (17,8)  -> drop1, drop2, drop3  mode timed  duration 60
+  b  fclock       button     at (38,8)  -> drop2, drop3  mode timed  duration 320
+  b  vclock       button     at (18,18)  -> drop3  mode timed  duration 90
   ^  lift         fan        at (13,2)  2x17  <- aclock  strength 2.7
   ^  drop1        fan        at (35,3)  2x2  <- aclock, wclock  strength 2.7  invert
-  ^  drop2        fan        at (22,8)  2x2  <- wclock, fclock  strength 2.7  invert
-  ^  drop3        fan        at (30,13)  2x2  <- wclock, fclock, vclock (needs 2)  strength 2.7  invert
-  "  sign_clock   sign       at (2,16)  "Each fresh press winds a clock back to full."
+  ^  drop2        fan        at (27,8)  2x2  <- wclock, fclock  strength 2.7  invert
+  ^  drop3        fan        at (35,13)  2x2  <- wclock, fclock, vclock (needs 2)  strength 2.7  invert
+  "  sign_clock   sign       at (3,16)  "Each fresh press winds a clock back to full."
   "  sign_two     sign       at (22,12)  "This drop wants two clocks."
   *  gem_air      gem        at (12,2)  air
-  *  gem_water    gem        at (18,15)  water
-  *  gem_fire     gem        at (25,11)  fire
-  X  exit_fire    exit       at (23,16)  fire
-  X  exit_water   exit       at (20,16)  water
-  X  exit_air     exit       at (27,16)  air
+  *  gem_water    gem        at (31,15)  water
+  *  gem_fire     gem        at (33,5)  fire
+  X  exit_fire    exit       at (29,16)  fire
+  X  exit_water   exit       at (25,16)  water
+  X  exit_air     exit       at (21,16)  air
 ```
 
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`

@@ -11,11 +11,11 @@ export const inCorridor = (p) => p.y + 30 <= 3 * TILE + 1 && p.x >= 15 * TILE;
 export const inPool = (p) => p.y >= 4.5 * TILE && p.y < 9.5 * TILE && p.x >= 17 * TILE;
 export const inFireHall = (p) => p.y >= 9.5 * TILE && p.y < 14.5 * TILE && p.x >= 17 * TILE;
 export const inVault = (p) => p.y >= 14.5 * TILE && p.x >= 17.5 * TILE;
-export const atTurbine = (p) => p.x + 20 > 16 * TILE && p.y >= 17 * TILE && p.x < 17 * TILE;
+export const atTurbine = (p) => p.x < 2 * TILE && p.y >= 17 * TILE;
+export const inNookPit = (p) => p.x >= 17 * TILE && p.x < 19 * TILE && p.y >= 7.5 * TILE && p.y < 9.5 * TILE;
 const pastDrop2 = (p) => inFireHall(p) || inVault(p);
 const pastDrop1 = (p) => inPool(p) || pastDrop2(p);
 const pastLift = (p) => inCorridor(p) || pastDrop1(p);
-const inPit = (p) => p.x >= 36.5 * TILE;
 
 /** Stand in the pit and keep the clock wound: a fresh press every 40 ticks, until `pred`. */
 export function* keep(c, pred, max = FOREVER) {
@@ -33,11 +33,22 @@ export function* outOfPit(c) {
   yield* until(c, () => c.me.grounded === 1 && c.me.x < 36 * TILE, IN_LEFT, 120, 'out of the pit');
 }
 
-/** Air to her turbine, right of the lift's foot (crossing the column only while it is still). */
+/** Air to her turbine at the far left of the start hall. */
 export function* toTurbine(c) {
   if (atTurbine(c.me)) return;
-  yield* until(c, () => c.ent('lift').s.on === 0 || c.me.x > 15 * TILE, 0, FOREVER, 'the lift to be still');
-  yield* until(c, () => atTurbine(c.me) && c.me.grounded === 1, IN_RIGHT, 300, 'at the turbine');
+  yield* until(c, () => atTurbine(c.me) && c.me.grounded === 1, IN_LEFT, 600, 'at the turbine');
+}
+
+/** Out of a one-deep pit at the left-hand wall (Water's in the pool room, Air's in the vault). */
+export function* outOfLeftPit(c) {
+  const low = (c.me.y >= 7.6 * TILE && c.me.y < 9 * TILE) || c.me.y >= 17.6 * TILE;
+  if (c.me.x >= 19.5 * TILE || !low) return;
+  for (let t = 0; t < 14; t++) yield (c.me.x < 19.2 * TILE ? IN_RIGHT : 0) | (t < 12 ? IN_JUMP : 0);
+  for (let t = 0; t < 160; t++) {
+    if (c.me.grounded === 1 && c.me.x >= 19.2 * TILE && Math.abs(c.me.vx) < 0.3) return;
+    yield c.me.x < 19.2 * TILE ? IN_RIGHT : 0;
+  }
+  throw new Error(`${c.me.element} could not get out of the pit`);
 }
 
 /** Rising in the lift: hands off until near the top, then right into the corridor. Returns early
@@ -68,22 +79,21 @@ export function* takeDrop(c, x, pred) {
 /** From the fire hall back up into the pool room: under drop2, wait for it to blow, jump into it,
  *  and step off onto the pool-room floor to the right at the top. */
 export function* upTheGale(c) {
-  yield* outOfPit(c);
-  yield* go(c, 22.5, { tol: 3 });
+  yield* go(c, 27.5, { tol: 3 });
   yield* until(c, () => c.ent('drop2').s.on === 1, 0, FOREVER, 'the drop to blow again');
   for (let t = 0; t < 14; t++) yield IN_JUMP;
   yield* until(c, () => c.me.y + 30 < 8 * TILE + 4, 0, 200, 'lifted up the gale');
-  yield* until(c, () => inPool(c.me) && c.me.grounded === 1 && c.me.x > 24 * TILE, IN_RIGHT, 200, 'back on the pool-room floor');
+  yield* until(c, () => inPool(c.me) && c.me.grounded === 1 && c.me.x > 29 * TILE, IN_RIGHT, 200, 'back on the pool-room floor');
 }
 
-/** Air's sprint: off the turbine to the left into the lift (its clock starts as she lets go), hands
+/** Air's sprint: off the turbine and right along the hall into the lift (its clock starts as she lets go), hands
  *  off while it lifts her, into the gem niche on the left at the very top if the gem is still there,
  *  then off into the corridor. */
 export function* airSprint(c) {
   yield* toTurbine(c);
   yield 0;
   c.flag('air-left@' + c.state.tick);
-  yield* until(c, () => c.me.x + 10 < 14.6 * TILE, IN_LEFT, 120, 'into the lift');
+  yield* until(c, () => c.me.x + 11 >= 13.4 * TILE, IN_RIGHT, 300, 'into the lift');
   for (let t = 0; t < 600; t++) {
     if (c.me.y < 4 * TILE) break;
     if (c.ent('lift').s.on === 0 && c.me.grounded === 1) return; // too late: back down, and again
@@ -94,15 +104,21 @@ export function* airSprint(c) {
   c.flag('air-top@' + c.state.tick);
 }
 
-/** Fire's race: once Air's vault clock runs, one fresh press of his own and a run to the last drop. */
+/** Fire's race: once Air's vault clock runs, one fresh press of his own and a run through both
+ *  drops (his clock stills the second alone, the last only together with Air's). */
 export function* fireRace(c) {
   yield* until(c, () => c.ent('vclock').s.on === 1, 0, FOREVER, "Air's clock in the vault");
-  if (!inPit(c.me)) yield* go(c, 38.2, { tol: 4 });
+  if (inFireHall(c.me)) yield* upTheGale(c); // too late at the last drop: back up to rewind
+  if (c.me.x < 36.5 * TILE) yield* go(c, 38.2, { tol: 4 });
   yield IN_INTERACT;
   yield 0;
   c.flag('fire-pressed@' + c.state.tick);
   yield* outOfPit(c);
-  yield* go(c, 30.5, { tol: 3 });
+  yield* go(c, 27.5, { tol: 3 });
+  yield* until(c, () => inFireHall(c.me) || c.ent('drop2').s.on === 1, 0, 120, 'down the second drop');
+  if (!inFireHall(c.me)) return;
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landed');
+  yield* go(c, 35.5, { tol: 3 });
   yield* until(c, () => inVault(c.me) || c.ent('drop3').s.on === 1, 0, 300, 'down the last drop');
   if (inVault(c.me)) c.flag('fire-down@' + c.state.tick);
 }
@@ -111,47 +127,53 @@ export function* fireRace(c) {
 const air = [
   {
     say: 'Keeping the lift for Fire and Water at my turbine',
-    done: (c) => pastLift(c.me) || (pastDrop1(P(c, 'fire')) && inPool(P(c, 'water')) && inPit(P(c, 'water'))),
+    done: (c) => pastLift(c.me) || (pastDrop1(P(c, 'fire')) && inPool(P(c, 'water')) && inNookPit(P(c, 'water'))),
     *run(c) {
       yield* toTurbine(c);
-      yield* keep(c, () => pastDrop1(P(c, 'fire')) && inPool(P(c, 'water')) && inPit(P(c, 'water')));
+      yield* keep(c, () => pastDrop1(P(c, 'fire')) && inPool(P(c, 'water')) && inNookPit(P(c, 'water')));
     },
   },
   { say: 'Letting go of my turbine and racing its clock up the lift', done: (c) => pastLift(c.me), *run(c) { yield* airSprint(c); } },
   { say: 'Waiting for Water to keep the drop for me', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
-  { say: 'Dropping on while Water keeps the wind down', done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
-  { say: 'Into the vault while Water and Fire both wind', done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 30.5, () => inVault(c.me)); } },
+  { say: 'Dropping on while Water keeps the wind down', done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 27.5, () => pastDrop2(c.me)); } },
+  { say: 'Into the vault while Water and Fire both wind', done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 35.5, () => inVault(c.me)); } },
   {
     say: 'Keeping my clock in the vault for Water and Fire',
     done: (c) => inVault(P(c, 'fire')),
     *run(c) {
-      yield* go(c, 38.2, { tol: 4 });
+      yield* go(c, 18.4, { tol: 4 });
       yield* keep(c, () => inVault(P(c, 'fire')));
     },
   },
-  { say: 'Going home', done: (c) => c.me.inDoor === 1, *run(c) { yield* outOfPit(c); yield* go(c, 27, { tol: 3 }); } },
+  { say: 'Going home', done: (c) => c.me.inDoor === 1, *run(c) { yield* outOfLeftPit(c); yield* go(c, 21, { tol: 3 }); } },
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
   { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c, 13); } },
   { say: 'Dropping into the pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
-  { say: 'Dropping on while Water keeps the wind down', done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
   {
     say: 'Taking my gem on the way to my lava',
-    done: (c) => c.ent('gem_fire').s.gone === 1 || inVault(c.me),
-    *run(c) { yield* outOfPit(c); yield* go(c, 25, { tol: 3 }); yield* jump(c, 0); },
+    done: (c) => c.ent('gem_fire').s.gone === 1 || pastDrop2(c.me),
+    *run(c) { yield* go(c, 33, { tol: 3 }); yield* jump(c, 0); },
   },
   {
     say: 'Keeping my clock for Air and Water',
     done: (c) => inVault(P(c, 'water')) && inVault(P(c, 'air')),
     *run(c) {
+      // not before Water is at her pool: his clock stills the drop she has to walk over
+      yield* until(c, () => inNookPit(P(c, 'water')), 0, FOREVER, 'Water at her pool');
       yield* go(c, 38.2, { tol: 4 });
-      yield* keep(c, () => inVault(P(c, 'water')) && inVault(P(c, 'air')));
+      for (let t = 0; ; t++) {
+        if (inVault(P(c, 'water')) && inVault(P(c, 'air'))) return;
+        // Water stranded below before Air is in the vault: stop, so the drop blows and lifts her back
+        const stranded = inFireHall(P(c, 'water')) && !inVault(P(c, 'air'));
+        yield !stranded && t % 40 === 0 ? IN_INTERACT : 0;
+      }
     },
   },
-  { say: "Winding my clock and racing it to the last drop while Air keeps hers", done: (c) => inVault(c.me), *run(c) { yield* fireRace(c); } },
-  { say: 'Going home', done: (c) => c.me.inDoor === 1, *run(c) { yield* go(c, 23, { tol: 3 }); } },
+  { say: 'Winding my clock and racing it through both drops while Air keeps hers', done: (c) => inVault(c.me), *run(c) { yield* fireRace(c); } },
+  { say: 'Going home', done: (c) => c.me.inDoor === 1, *run(c) { yield* go(c, 29, { tol: 3 }); } },
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -160,21 +182,21 @@ const water = [
   { say: 'Dropping into my pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
   {
     say: 'Keeping my clock until Air is in the vault',
-    done: (c) => inVault(P(c, 'air')) && pastDrop2(P(c, 'fire')),
+    done: (c) => inVault(P(c, 'air')),
     *run(c) {
       if (inFireHall(c.me)) yield* upTheGale(c); // went down too early: back up through the wind
-      yield* go(c, 38.2, { tol: 4 });
-      yield* keep(c, () => inVault(P(c, 'air')) && pastDrop2(P(c, 'fire')));
+      yield* go(c, 17.4, { tol: 4 });
+      yield* keep(c, () => inVault(P(c, 'air')));
     },
   },
-  { say: "Going down on Fire's clock", done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
-  { say: "Into the vault on Fire's and Air's clocks", done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 30.5, () => inVault(c.me)); } },
+  { say: "Going down on Fire's clock", done: (c) => pastDrop2(c.me), *run(c) { yield* outOfLeftPit(c); yield* takeDrop(c, 27.5, () => pastDrop2(c.me)); } },
+  { say: "Into the vault on Fire's and Air's clocks", done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 35.5, () => inVault(c.me)); } },
   {
-    say: 'Taking my gem at the far end of the vault while Fire races',
+    say: 'Taking my gem in the vault while Fire races',
     done: (c) => c.ent('gem_water').s.gone === 1,
-    *run(c) { yield* go(c, 18, { tol: 3 }); yield* jump(c, 0); },
+    *run(c) { yield* go(c, 31, { tol: 3 }); yield* jump(c, 0); },
   },
-  goHome(20),
+  goHome(25),
 ];
 
 // ---- Shortcuts that must fail. ----
@@ -182,26 +204,15 @@ const step = (say, done, run) => ({ say, done, run });
 const waitUntil = (say, pred) => step(say, pred, function* (c) { yield* until(c, () => pred(c), 0, FOREVER, say); });
 const swap = (steps, say, repl) => { if (!steps.some((s) => s.say === say)) throw new Error('no step ' + say); return steps.map((s) => (s.say === say ? repl : s)); };
 const before = (steps, say, extra) => { const k = steps.findIndex((s) => s.say === say); if (k < 0) throw new Error('no step ' + say); return [...steps.slice(0, k), extra, ...steps.slice(k)]; };
-/** One fresh press of the clock under me, then out of the pit and straight for a drop, no partner keeping it. */
-const raceOwnClock = (x, pred, what) => function* (c) {
-  yield* go(c, 38.2, { tol: 4 });
-  yield IN_INTERACT;
-  yield 0;
-  yield* outOfPit(c);
-  yield* go(c, x, { tol: 3, max: 400 });
-  yield* until(c, () => pred(c), 0, 240, what);
-};
-
 // A. Fire and Water race the lift and corridor on a single press, already standing in the lift's
 //    column when Air presses, and Air never presses again.
 const inColumn = (p) => p.x >= 13 * TILE - 2 && p.x + 22 <= 15 * TILE + 6 && p.y > 15 * TILE;
 const cheatA = {
   air: companionScript([
     step('One touch only, then ride with them', (c) => pastLift(c.me), function* (c) {
-      // wait beside the turbine (not on it) until both stand in the still column, then one touch
-      yield* until(c, () => c.me.x > 14.9 * TILE, IN_RIGHT, 300, 'past the column');
+      // wait off the turbine until both stand in the still column, then one touch
       yield* until(c, () => inColumn(P(c, 'fire')) && inColumn(P(c, 'water')) && P(c, 'fire').grounded === 1 && P(c, 'water').grounded === 1, 0, 900, 'both in the column');
-      yield* until(c, () => atTurbine(c.me), IN_RIGHT, 60, 'onto the turbine');
+      yield* until(c, () => atTurbine(c.me), IN_LEFT, 90, 'onto the turbine');
       yield* airSprint(c);
     }),
     ...air.slice(2),
@@ -228,7 +239,13 @@ const cheatA = {
 
 // B. Air beats her own clock past the first drop: Water does not wind it for her.
 const cheatB = {
-  air: companionScript(air),
+  air: companionScript([
+    step('Keeping the lift until both are over the first drop', (c) => pastLift(c.me) || (pastDrop1(P(c, 'fire')) && pastDrop1(P(c, 'water'))), function* (c) {
+      yield* toTurbine(c);
+      yield* keep(c, () => pastDrop1(P(c, 'fire')) && pastDrop1(P(c, 'water')));
+    }),
+    ...air.slice(1),
+  ]),
   fire: companionScript(fire),
   water: companionScript(before(water, 'Keeping my clock until Air is in the vault', waitUntil('Not winding for Air', (c) => pastDrop1(P(c, 'air'))))),
 };
@@ -239,9 +256,9 @@ const cheatC = {
   air: companionScript(air),
   fire: companionScript(fire),
   water: companionScript(swap(water, 'Keeping my clock until Air is in the vault',
-    step('Keeping only until Air is past the second drop', (c) => pastDrop2(P(c, 'air')) && pastDrop2(P(c, 'fire')), function* (c) {
-      yield* go(c, 38.2, { tol: 4 });
-      yield* keep(c, () => pastDrop2(P(c, 'air')) && pastDrop2(P(c, 'fire')));
+    step('Keeping only until Air is past the second drop', (c) => pastDrop2(P(c, 'air')), function* (c) {
+      yield* go(c, 17.4, { tol: 4 });
+      yield* keep(c, () => pastDrop2(P(c, 'air')));
     }))),
 };
 
@@ -255,15 +272,37 @@ const cheatD = {
       yield* keep(c, () => inVault(P(c, 'water')) && inVault(P(c, 'air')));
     }))),
   water: companionScript(swap(water, "Going down on Fire's clock",
-    step('Down on my own clock', (c) => pastDrop2(c.me), raceOwnClock(22.5, (c) => pastDrop2(c.me), 'water down the second drop on her own clock')))),
+    step('Down on my own clock', (c) => pastDrop2(c.me), function* (c) {
+      if (!inNookPit(c.me)) yield* go(c, 17.4, { tol: 4 });
+      yield IN_INTERACT;
+      yield 0;
+      yield* outOfLeftPit(c);
+      yield* go(c, 27.5, { tol: 3, max: 400 });
+      yield* until(c, () => pastDrop2(c.me), 0, 240, 'water down the second drop on her own clock');
+    }))),
 };
 
 // E. Fire races his own clock to the last drop with nobody keeping a second one (Air goes home).
 const cheatE = {
   air: companionScript(swap(air, 'Keeping my clock in the vault for Water and Fire',
-    waitUntil('Not keeping for Fire', (c) => inVault(P(c, 'water')) ? inVault(P(c, 'fire')) : false))),
-  fire: companionScript(swap(fire, "Winding my clock and racing it to the last drop while Air keeps hers",
-    step('Down on my own clock', (c) => inVault(c.me), raceOwnClock(30.5, (c) => inVault(c.me), 'fire down the last drop on his own clock')))),
+    step('Keeping only for Water, not for Fire', (c) => inVault(P(c, 'fire')), function* (c) {
+      yield* go(c, 18.4, { tol: 4 });
+      yield* keep(c, () => inVault(P(c, 'water')));
+      yield* outOfLeftPit(c);
+      yield* until(c, () => inVault(P(c, 'fire')), 0, FOREVER, 'Fire on his own clock');
+    }))),
+  fire: companionScript(swap(fire, 'Winding my clock and racing it through both drops while Air keeps hers',
+    step('Down on my own clock', (c) => inVault(c.me), function* (c) {
+      if (c.me.x < 36.5 * TILE) yield* go(c, 38.2, { tol: 4 });
+      yield IN_INTERACT;
+      yield 0;
+      yield* outOfPit(c);
+      yield* go(c, 27.5, { tol: 3 });
+      yield* until(c, () => inFireHall(c.me), 0, 120, 'down the second drop');
+      yield* until(c, () => c.me.grounded === 1, 0, 120, 'landed');
+      yield* go(c, 35.5, { tol: 3 });
+      yield* until(c, () => inVault(c.me), 0, 240, 'fire down the last drop on his own clock');
+    }))),
   water: companionScript(water),
 };
 
