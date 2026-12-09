@@ -5265,6 +5265,57 @@ Entities:
   "  sign_15      sign       at (15,11)  "The trapdoor drops anything heavy."
 ```
 
+## Fly Ball (`fly_ball`) — 2p, core `outrun-the-stone-to-the-drop`
+
+```
+Fly Ball (fly_ball) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ####...........D.................#######
+ 8  ####...........D.................#######
+ 9  ####...X.......D.................#######
+10  #....@.X.@.....D................*#######
+11  #.L#==########################...D.X####
+12  #.##.........................pD.lD.X####
+13  #.##<<<<<<<<<<<<<<<<<<<<<<<<<.##########
+14  #.###########################.#####.^###
+15  #......*............................^###
+16  #.............................######^###
+17  #.................................#.^###
+18  #..p........b....#....#......O...p..^###
+19  #############################LLLL#######
+20  #############################E##########
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (5,10)  earth (9,10)
+Entities:
+  >  belt         belt       at (4,13)  25x1  <- send  mode reverse  speed -3
+  E  lift         elevator   at (29,20)  <- send, crank  mode powered  speed 1  invert  path (29,20)-(29,13)
+  O  stone        boulder    at (29,18)
+  D  hatch        door       at (30,12)  <- lift_top
+  p  lift_top     plate      at (29,12)  -> hatch
+  b  send         button     at (12,18)  -> belt, lift  mode timed  duration 320
+  l  crank        lever      at (32,12)  -> lift  on
+  ^  draught      fan        at (36,14)  1x5  strength 2.7
+  D  pass         door       at (15,7)  1x4  <- pass_plate
+  p  pass_plate   plate      at (3,18)  -> pass
+  D  home         door       at (33,11)  1x2  <- scale
+  p  scale        plate      at (33,18)  -> home  weight heavy
+  *  fire_gem     gem        at (7,15)  fire
+  *  earth_gem    gem        at (32,10)  earth
+  X  exit_14      exit       at (35,11)  earth
+  X  exit_15      exit       at (7,9)  fire
+  "  sign_16      sign       at (2,15)  "It falls on whoever stands under the drop."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
@@ -5310,6 +5361,53 @@ Entities:
   X  exit_10      exit       at (35,10)  fire
   X  exit_11      exit       at (37,10)  water
   X  exit_12      exit       at (33,10)  earth
+```
+
+## Two Wells (`two_wells`) — 2p, core `each-well-lifts-what-can-stand-on-it`
+
+```
+Two Wells (two_wells) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #################......................#
+ 3  #################......................#
+ 4  #################.................X..X.#
+ 5  #################...x.......l.....X..X.#
+ 6  ##################.#####=###############
+ 7  #......................#.###############
+ 8  #..............*.......#.###############
+ 9  #..........p...........#.###############
+10  #.........###............###############
+11  #........................###############
+12  ######=#################L###############
+13  ######.#################E###############
+14  ######.#################################
+15  ######.#.*.............................#
+16  ######.#...............................#
+17  ######.#...............................#
+18  ######.....p@..@.......................#
+19  ######W#################################
+20  ######E#################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (12,18)  fire (15,18)
+Entities:
+  W  well         pool       at (6,19)  <- pad  duration 3000
+  E  lift_w       elevator   at (6,20)  <- call, pk  mode powered  speed 1  path (6,20)-(6,12)
+  E  lift_l       elevator   at (24,13)  <- pk, lever  mode powered  speed 1  path (24,13)-(24,6)
+  p  call         plate      at (11,18)  -> lift_w
+  f  pad          freezepad  at (11,9)  -> well
+  p  pk           plate      at (11,9)  -> lift_w, lift_l
+  l  lever        lever      at (28,5)  -> lift_l
+  x  crate        box        at (20,5)
+  *  gem_8        gem        at (9,15)  fire
+  *  gem_9        gem        at (15,8)  water
+  X  exit_10      exit       at (34,4)  water
+  X  exit_11      exit       at (37,4)  fire
+  "  sign_12      sign       at (9,16)  "A well lifts what can stand on it."
 ```
 
 ## Aqueduct (`aqueduct`) — 3p, core `mutual-stranding-machines`
@@ -10944,6 +11042,106 @@ Entities:
   *  gemA         gem        at (31,2)  air
   *  gemE         gem        at (19,13)  earth
   *  gemF         gem        at (36,13)  fire
+```
+
+## Clock Handover (`clock_handover`) — 3p, core `the-keeper-is-always-last-and-wound-across-by-the-first-over`
+
+```
+Clock Handover (clock_handover) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ############*^^......................###
+ 3  #############^^####################^^###
+ 4  #############^^####################^^###
+ 5  #############^^##.......########.*.....#
+ 6  #############^^##.......########.......#
+ 7  #############^^##......................#
+ 8  #############^^##b.########^^########.b#
+ 9  #############^^##WW########^^########LL#
+10  #############^^#######..........########
+11  #############^^#######..........########
+12  #############^^#######.................#
+13  #############^^####################^^###
+14  #############^^####################^^###
+15  #############^^###.............*.......#
+16  #............^^..#...X...X...X.........#
+17  #............^^..#...X...X...X.........#
+18  #T.@..@.@....^^..#b.####################
+19  ##################VV####################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (3,18)  fire (6,18)  water (8,18)
+Entities:
+  T  aclock       turbine    at (1,18)  -> lift, drop1  duration 300
+  b  wclock       button     at (17,8)  -> drop1, drop2, drop3  mode timed  duration 60
+  b  fclock       button     at (38,8)  -> drop2, drop3  mode timed  duration 320
+  b  vclock       button     at (18,18)  -> drop3  mode timed  duration 90
+  ^  lift         fan        at (13,2)  2x17  <- aclock  strength 2.7
+  ^  drop1        fan        at (35,3)  2x2  <- aclock, wclock  strength 2.7  invert
+  ^  drop2        fan        at (27,8)  2x2  <- wclock, fclock  strength 2.7  invert
+  ^  drop3        fan        at (35,13)  2x2  <- wclock, fclock, vclock (needs 2)  strength 2.7  invert
+  "  sign_clock   sign       at (3,16)  "Each fresh press winds a clock back to full."
+  "  sign_two     sign       at (22,12)  "This drop wants two clocks."
+  *  gem_air      gem        at (12,2)  air
+  *  gem_water    gem        at (31,15)  water
+  *  gem_fire     gem        at (33,5)  fire
+  X  exit_fire    exit       at (29,16)  fire
+  X  exit_water   exit       at (25,16)  water
+  X  exit_air     exit       at (21,16)  air
+```
+
+## Freight Order (`freight_order`) — 3p, core `the-pusher-rides-up-before-his-own-stone`
+
+```
+Freight Order (freight_order) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ##########.....................#########
+ 6  #^...#####.....................#########
+ 7  #^XXX#####.....................#########
+ 8  #^XXX.........p................#########
+ 9  #^####DDD###########.###################
+10  #^####...###########.###################
+11  #^####...###########.###################
+12  #^####...###########.###################
+13  #^####.....T.......#.#........##*..#####
+14  #^####......*......#.#........##...#####
+15  #^####.............#.#........##...#####
+16  #^......@..@.@*.....O............l.#####
+17  ####################=<<<<<<<##WW########
+18  ####################E###################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (8,16)  earth (13,16)  air (11,16)
+Entities:
+  O  stone        boulder    at (20,16)
+  E  lift         elevator   at (20,18)  <- turbine  speed 2  path (20,18)-(20,9)
+  T  turbine      turbine    at (11,13)  -> lift, creep  duration 120
+  >  creep        belt       at (21,17)  4x1  <- turbine  speed -0.5  invert
+  >  belt         belt       at (25,17)  3x1  <- lever  speed -2
+  l  lever        lever      at (33,16)  -> belt
+  p  scale        plate      at (14,8)  -> bridge, breeze  weight heavy
+  D  bridge       door       at (6,9)  3x1  <- scale  invert
+  ^  breeze       fan        at (1,6)  1x11  <- scale  strength 0.9  invert
+  X  exit_9       exit       at (2,7)  air
+  X  exit_10      exit       at (3,7)  water
+  X  exit_11      exit       at (4,7)  earth
+  *  gem_water    gem        at (32,13)  water
+  *  gem_earth    gem        at (12,14)  earth
+  *  gem_air      gem        at (14,16)  air
+  "  sign_15      sign       at (22,13)  "The lift takes one at a time."
 ```
 
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`

@@ -4167,6 +4167,44 @@
   ]
  },
  {
+  "id": "clock_handover",
+  "name": "Clock Handover",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-keeper-is-always-last-and-wound-across-by-the-first-over",
+  "ideas": [
+   "keeper-is-wound-across-by-the-first-over",
+   "wind-off-enables-descent",
+   "twist-two-clocks",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 299,
+  "line": "a crossing whose wind runs on clocks on *both* sides of it, each clock in a place only one element can stand, so whoever keeps the wind for the others can never ride it and can only follow while somebody already over keeps the far clock; and a last drop that wants **two clocks at once**, so the vault is entered on overlapping clocks in a fixed order: the one who was last everywhere goes first, and the last keeper has to wind his own clock and race it through two drops while the first one keeps hers.",
+  "tokens": [
+   "ent:button",
+   "ent:fan",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-all",
+   "opt:invert:fan",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:water"
+  ]
+ },
+ {
   "id": "clockwinder",
   "name": "Clockwinder",
   "source": "mine",
@@ -6092,6 +6130,51 @@
   ]
  },
  {
+  "id": "fly_ball",
+  "name": "Fly Ball",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "outrun-the-stone-to-the-drop",
+  "ideas": [
+   "outrun-the-cargo-to-the-drop",
+   "the-cargo-loop-carries-the-courier-home",
+   "belt-reverse",
+   "boulder-carry",
+   "timed-window"
+  ],
+  "order": 200,
+  "line": "a stone that falls off the end of a belt lands on whoever stands under the drop, so Fire has to start the belt himself and then outrun the stone to the bottom of the drop.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:lever",
+   "ent:plate",
+   "opt:belt:blocks-earth",
+   "opt:belt:reverse",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:elevator:powered",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:invert:elevator",
+   "opt:rolling-boulder",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "flyover",
   "name": "Flyover",
   "source": "mine",
@@ -6361,6 +6444,49 @@
    "opt:latch",
    "opt:required:2",
    "opt:seesaw-range"
+  ]
+ },
+ {
+  "id": "freight_order",
+  "name": "Freight Order",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-pusher-rides-up-before-his-own-stone",
+  "ideas": [
+   "unloader-rides-ahead-of-the-cargo",
+   "belt-cargo",
+   "lift-sheds-its-load",
+   "twist-order"
+  ],
+  "order": 300,
+  "line": "the pusher has to ride up ahead of his own load. One lift, one tile wide, takes one thing at a time; only Earth can push the stone off it at the top, so Earth must already be upstairs when the stone arrives, and the stone is then put on the lift by a belt only Water can start.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:lever",
+   "ent:plate",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:invert:belt",
+   "opt:invert:door",
+   "opt:invert:fan",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:one-way",
+   "tile:water"
   ]
  },
  {
@@ -12256,6 +12382,42 @@
    "opt:latch",
    "opt:required:1",
    "opt:required:2"
+  ]
+ },
+ {
+  "id": "two_wells",
+  "name": "Two Wells",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-well-lifts-what-can-stand-on-it",
+  "ideas": [
+   "well-lifts-what-can-stand-on-it",
+   "twist-undo",
+   "freeze-bridge",
+   "hold-switch"
+  ],
+  "order": 201,
+  "line": "a lift parked under a one-tile well, which carries up only what can stand on the well's surface: Water's well takes Fire only on her ice, Fire's lava well takes Water only on a floating crate.",
+  "tokens": [
+   "ent:box",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "opt:elevator:powered",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
   ]
  },
  {

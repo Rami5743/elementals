@@ -1,0 +1,205 @@
+{
+  "id": "fly_ball",
+  "name": "Fly Ball",
+  "order": 200,
+  "description": "The stone crosses the lava only on Fire's head, and it only lands on his head if he beats it to the drop.",
+  "supports": [
+    [
+      "fire",
+      "earth"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Fire is the only one who can cross the lava, and he cannot push the stone. Where could it ride?",
+    "Whatever falls off the end of the belt lands on whoever stands under the drop.",
+    "Let the belt carry the stone all the way to its far end first: the longer its ride back, the bigger Fire's head start. Press, and run."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "####.............................#######",
+    "####.............................#######",
+    "####.............................#######",
+    "#................................#######",
+    "#.L#==########################......####",
+    "#.##................................####",
+    "#.##..........................##########",
+    "#.###########################.#####..###",
+    "#....................................###",
+    "#.............................######.###",
+    "#.................................#..###",
+    "#................#....#..............###",
+    "#############################LLLL#######",
+    "#############################.##########",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      5,
+      10
+    ],
+    "earth": [
+      9,
+      10
+    ]
+  },
+  "entities": [
+    {
+      "id": "belt",
+      "type": "belt",
+      "x": 4,
+      "y": 13,
+      "w": 25,
+      "speed": -3,
+      "mode": "reverse"
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 29,
+      "y": 20,
+      "w": 1,
+      "path": [
+        [
+          29,
+          20
+        ],
+        [
+          29,
+          13
+        ]
+      ],
+      "mode": "powered",
+      "speed": 1,
+      "invert": true
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 29,
+      "y": 18,
+      "rolls": true
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 30,
+      "y": 12,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "lift_top",
+      "type": "plate",
+      "x": 29,
+      "y": 12,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "send",
+      "type": "button",
+      "x": 12,
+      "y": 18,
+      "mode": "timed",
+      "duration": 320,
+      "targets": [
+        "belt",
+        "lift"
+      ]
+    },
+    {
+      "id": "crank",
+      "type": "lever",
+      "x": 32,
+      "y": 12,
+      "on": true,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "draught",
+      "type": "fan",
+      "x": 36,
+      "y": 14,
+      "w": 1,
+      "h": 5,
+      "strength": 2.7
+    },
+    {
+      "id": "pass",
+      "type": "door",
+      "x": 15,
+      "y": 7,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "id": "pass_plate",
+      "type": "plate",
+      "x": 3,
+      "y": 18,
+      "targets": [
+        "pass"
+      ]
+    },
+    {
+      "id": "home",
+      "type": "door",
+      "x": 33,
+      "y": 11,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 33,
+      "y": 18,
+      "weight": "heavy",
+      "targets": [
+        "home"
+      ]
+    },
+    {
+      "id": "fire_gem",
+      "type": "gem",
+      "element": "fire",
+      "x": 7,
+      "y": 15
+    },
+    {
+      "id": "earth_gem",
+      "type": "gem",
+      "element": "earth",
+      "x": 32,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 7,
+      "y": 9
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 15,
+      "text": "It falls on whoever stands under the drop."
+    }
+  ]
+}

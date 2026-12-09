@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 297 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (100)
+## 2 players — this repo (102)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -427,6 +427,14 @@ Totals: 79 campaign levels, 297 in this repo, of which 11 now ship in the campai
   - idea: the stone takes the rider's seat, and then gives it back. A heavy plate hangs one body above a trapdoor that drops anything heavy, so only a heavy rider on Water's head can weigh it. Earth on her head is the obvious rider, and at the first scale it opens the gate with nobody free to use it; the stone, worn as a hat, is the rider that lets Earth walk. Once the stone has gone onto the post, a second scale (whose door latches) wants a rider again, and Earth is the only weight left: the stack that was wrong at the first scale is the answer at the second, and it carries Earth home over the first trapdoor as well.
   - ideas: stone-hat-relieves-the-rider, stone-on-the-post-leaves-earth-the-rider, weighbridge-weighs-only-the-feet, head-stack, twist-sacrifice
   - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:latch opt:required:2 opt:wide-door tile:one-way
+- **Fly Ball** `fly_ball` (2p: fire+earth) core=`outrun-the-stone-to-the-drop` challenge=motor par=3900
+  - idea: a stone that falls off the end of a belt lands on whoever stands under the drop, so Fire has to start the belt himself and then outrun the stone to the bottom of the drop.
+  - ideas: outrun-the-cargo-to-the-drop, the-cargo-loop-carries-the-courier-home, belt-reverse, boulder-carry, timed-window
+  - features: ent:belt ent:boulder ent:button ent:door ent:elevator ent:fan ent:lever ent:plate opt:belt:blocks-earth opt:belt:reverse opt:button-timed opt:button:timed opt:elevator:powered opt:fan:lifts-all opt:heavy-plate opt:invert:elevator opt:rolling-boulder tile:lava tile:one-way
+- **Two Wells** `two_wells` (2p: fire+water) core=`each-well-lifts-what-can-stand-on-it` challenge=mind par=4500
+  - idea: a lift parked under a one-tile well, which carries up only what can stand on the well's surface: Water's well takes Fire only on her ice, Fire's lava well takes Water only on a floating crate.
+  - ideas: well-lifts-what-can-stand-on-it, twist-undo, freeze-bridge, hold-switch
+  - features: ent:box ent:elevator ent:freezepad ent:lever ent:plate ent:pool opt:elevator:powered opt:pool-timed tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 
@@ -569,7 +577,7 @@ Totals: 79 campaign levels, 297 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (100)
+## 3 players — this repo (102)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -968,6 +976,14 @@ Totals: 79 campaign levels, 297 in this repo, of which 11 now ship in the campai
   - idea: a gale you cannot go down, and a door that takes you down it. Four one-tile shafts are filled with a strength-2 updraft from two rows below their mouths. Fire and Air hang in it for ever; Earth falls straight through. Each shaft has a portcullis hanging over it, and a shutting door does not rest on a body in mid-air: it drives it down through the wind to the floor below. So the door that is *open* when you ride a shaft up has to be *shut on you* to take you down, and nobody can shut it on themselves.
   - ideas: shut-door-sends-you-down-the-gale, twist-backwards, twist-order
   - features: ent:door ent:fan ent:ice ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate
+- **Clock Handover** `clock_handover` (3p: fire+water+air) core=`the-keeper-is-always-last-and-wound-across-by-the-first-over` challenge=motor par=3900
+  - idea: a crossing whose wind runs on clocks on *both* sides of it, each clock in a place only one element can stand, so whoever keeps the wind for the others can never ride it and can only follow while somebody already over keeps the far clock; and a last drop that wants **two clocks at once**, so the vault is entered on overlapping clocks in a fixed order: the one who was last everywhere goes first, and the last keeper has to wind his own clock and race it through two drops while the first one keeps hers.
+  - ideas: keeper-is-wound-across-by-the-first-over, wind-off-enables-descent, twist-two-clocks, timed-window, twist-order
+  - features: ent:button ent:fan ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-all opt:invert:fan opt:required:2 opt:turbine-timed tile:lava tile:mist tile:water
+- **Freight Order** `freight_order` (3p: water+earth+air) core=`the-pusher-rides-up-before-his-own-stone` challenge=mind par=4200
+  - idea: the pusher has to ride up ahead of his own load. One lift, one tile wide, takes one thing at a time; only Earth can push the stone off it at the top, so Earth must already be upstairs when the stone arrives, and the stone is then put on the lift by a belt only Water can start.
+  - ideas: unloader-rides-ahead-of-the-cargo, belt-cargo, lift-sheds-its-load, twist-order
+  - features: ent:belt ent:boulder ent:door ent:elevator ent:fan ent:lever ent:plate ent:turbine opt:belt:walkable opt:fan:lifts-air opt:heavy-plate opt:invert:belt opt:invert:door opt:invert:fan opt:turbine-timed opt:wide-door tile:one-way tile:water
 
 ## 3 players — campaign (30)
 
