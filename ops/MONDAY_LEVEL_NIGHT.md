@@ -380,9 +380,11 @@ certain a fix has to be to keep it.
   next night, before any new level, as section 0 says. The resuming agent gets the fix in its prompt.
 - **Close:** commit `levels/<id>/CLOSED.md` on the branch (n, h, the block, why the fix was not good
   enough, and what was measured that is worth keeping), copy any measured engine fact that is new
-  into the `new-level` skill's `references/engine-facts.md` on `main`, then tag the branch
-  `closed/<id>` and delete the branch — the tag keeps every commit, and preflight no longer finds
-  it. Its order number and idea key are free again.
+  into the `new-level` skill's `references/engine-facts.md` on `main`, and push the branch. The
+  branch stays, with its history: this repo's git proxy refuses tag pushes, so there is nothing
+  else to keep its commits. **Preflight skips any branch whose level folder holds `CLOSED.md`**, and
+  a chain whose branch holds a closed level starts its next level on a fresh branch name. Its order
+  number and idea key are free again.
 - Write the decision, either way, into the night's summary and its `ops/night-log.tsv` line.
 
 **A resumed level that gets stuck again is decided again**, with `n` one higher and `h` counting
@@ -481,7 +483,8 @@ git ls-remote --heads origin 'refs/heads/claude/levels-*'
 git log --oneline origin/main..origin/claude/levels-2p    # and -3p, -4p
 ```
 
-A branch with unmerged commits is an unfinished level. The first agent on that chain resumes it —
+A branch with unmerged commits is an unfinished level — unless its level folder holds `CLOSED.md`
+(section 4½), in which case it is closed: skip it. The first agent on that chain resumes it —
 give it the branch name and tell it to read `RESUME.md` first — instead of starting something new.
 The motor cycle continues from where the counter left off, which `RESUME.md` should state.
 
