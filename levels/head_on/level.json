@@ -16,7 +16,7 @@
       "air"
     ]
   ],
-  "parTicks": 4200,
+  "parTicks": 5100,
   "tiles": [
     "########################################",
     "########################################",
@@ -64,7 +64,7 @@
       "id": "bw1",
       "type": "button",
       "mode": "timed",
-      "duration": 780,
+      "duration": 640,
       "x": 1,
       "y": 16,
       "targets": [
@@ -78,13 +78,13 @@
       "x": 1,
       "y": 17,
       "w": 2,
-      "speed": 4
+      "speed": 6
     },
     {
       "id": "bw2",
       "type": "button",
       "mode": "timed",
-      "duration": 780,
+      "duration": 640,
       "x": 11,
       "y": 14,
       "targets": [
@@ -98,13 +98,13 @@
       "x": 9,
       "y": 15,
       "w": 3,
-      "speed": -4
+      "speed": -6
     },
     {
       "id": "be1",
       "type": "button",
       "mode": "timed",
-      "duration": 780,
+      "duration": 640,
       "x": 28,
       "y": 14,
       "targets": [
@@ -118,13 +118,13 @@
       "x": 28,
       "y": 15,
       "w": 3,
-      "speed": 4
+      "speed": 6
     },
     {
       "id": "be2",
       "type": "button",
       "mode": "timed",
-      "duration": 780,
+      "duration": 640,
       "x": 38,
       "y": 16,
       "targets": [
@@ -138,7 +138,7 @@
       "x": 37,
       "y": 17,
       "w": 2,
-      "speed": -4
+      "speed": -6
     },
     {
       "id": "key_earth",
@@ -190,7 +190,7 @@
     {
       "id": "gw",
       "type": "door",
-      "x": 12,
+      "x": 15,
       "y": 16,
       "h": 1,
       "required": 2
