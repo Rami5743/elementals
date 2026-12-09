@@ -1,19 +1,20 @@
 # RESUME — freight_order (3p: Water, Earth, Air; motor off)
 
-## Design (concept milestone)
-Two storeys. The stone starts downstairs and must end on a heavy plate upstairs; only Earth can
-push it, and the only way up for Earth or the stone is a one-tile lift (Air's turbine, downstairs)
-whose bottom stop sits in a one-tile-high bay, so nobody rides on the stone and nobody rides beside it.
-Whoever unloads the stone upstairs must already be upstairs, so Earth goes up FIRST, and the stone
-is loaded downstairs by a belt that only Water can switch on (her lever is down a water crawlway).
-Phase 2: the heavy plate upstairs also stills Air's breeze (her own way up), so the stone must be
-parked beside its plate, not on it, until Air is up.
+## Design
+Two storeys. One lift (1 wide, Air's turbine downstairs) is the only way up for Earth, Water
+and the stone. Its foot is a grating in a one-tile pocket, so nobody rides on or beside the
+stone. Only Earth pushes the stone off at the top, so Earth rides up FIRST; the stone then
+comes to the lift on a belt only Water can start (lever down a water crawl). The last two belt
+cells creep and run only while the turbine is off, so the stone never reaches the grating while
+the lift is away (a lift coming down on the grating pushes whatever is there into the slot under
+it: measured). Upstairs the stone's plate lays the bridge to the exits AND stills Air's draught
+(her only way up), so it is parked beside the plate until Air is up.
 
 ## Passes
-- nothing yet (scaffold only)
+- check: No problems, 29.8 s, all companion variants.
 
 ## Fails
-- n/a
+- none. Missing: gems, shortcuts, recovery.mjs, NOTES, meta, novelty, audit; length ~30 s (want 35-40).
 
 ## Next
-- generator + level.json, then solution companions.
+- gems via gem-spots, shortcut scripts, recovery.mjs, NOTES/meta/ideas key.
