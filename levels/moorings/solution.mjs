@@ -216,7 +216,7 @@ const water = [
   },
   {
     say: 'Down through the gap, back to the stone and up it to my pad',
-    done: (c) => frozen(c) && onShelf(c) && Math.abs(c.tx - 11.5) < 0.5 && laneOpen(c),
+    done: (c) => (frozen(c) && onShelf(c) && Math.abs(c.tx - 11.5) < 0.5 && laneOpen(c)) || (offLake(c, 'fire') && offLake(c, 'earth') && marked(c)),
     *run(c) {
       yield* until(c, () => laneOpen(c), 0, FOREVER);
       if (inLoft(c)) yield* dropEast(c);

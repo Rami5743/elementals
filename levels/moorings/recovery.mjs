@@ -5,15 +5,18 @@
 // 1. Water goes home before she has been Earth's step: Earth is left on the floor under the
 //    gallery's lip with nobody to climb. Water walks back out of her door (it is on the same
 //    floor), stands at the lip, and Earth goes up.
-// 2. The lake thaws with the stone half-way to the mark: Water leaves her pad too soon and Earth
+// 2. The lake thaws with the stone half-way to mark A: Water leaves her pad too soon and Earth
 //    steps back onto the bank in time. The stone is moored where the thaw found it, under the
-//    shelf, so it is now a step only Water can reach: she wades out, climbs it, goes up through
+//    shelf, so it is now a step only Water can reach: she wades to it, climbs it, goes up through
 //    the shelf to her pad, and the lake freezes again for Earth to finish the push.
-// 3. Earth pushes the stone past the mark and on along the rock towards the gallery's foot. The
-//    gate shuts again; he hops over the stone (open sky there) and pushes it back onto the mark
+// 3. Earth pushes the stone past mark B and on along the rock towards the gallery's foot. The
+//    gate shuts again; he hops over the stone (open sky there) and pushes it back onto mark B
 //    while Water still holds the lake frozen.
+// 4. Air falls through the loft's gap before she has thrown the winch: she lands on the east
+//    floor with the lane door still shut. She jumps onto the shelf's end, glides back over the
+//    lake to the bank, rides the lift again (the stone still holds mark A) and throws it.
 import fs from 'node:fs';
-import { Director, companionScript, go, jump, leap, until, wait, IN_LEFT, IN_RIGHT, TILE, FOREVER } from '../../kit.mjs';
+import { Director, companionScript, go, jump, leap, until, wait, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, FOREVER } from '../../kit.mjs';
 import { solutions } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
@@ -35,6 +38,9 @@ function* stepsUntil(c, el, stop) {
   }
 }
 
+const frozen = (c) => c.ent('lake').s.on === 1;
+const stoneX = (c) => c.ent('stone').s.x / TILE;
+
 // ---- 1 -------------------------------------------------------------------------------------
 function* waterHomeTooSoon(c) {
   yield* stepsUntil(c, 'water', "Being Earth's step");
@@ -43,51 +49,76 @@ function* waterHomeTooSoon(c) {
 }
 
 // ---- 2 -------------------------------------------------------------------------------------
-const frozen = (c) => c.ent('lake').s.on === 1;
 function* waterLeavesEarly(c) {
   yield* stepsUntil(c, 'water', 'Keeping the lake frozen');
-  yield* until(c, () => c.ent('stone').s.x >= 11.8 * TILE, 0, FOREVER);
-  yield* go(c, 20, { tol: 4 }); // off the pad, along the shelf: the ice now has fifteen seconds
+  yield* until(c, () => stoneX(c) >= 10.3, 0, FOREVER);
+  yield* go(c, 13, { tol: 4 }); // off the pad, along the shelf: the ice now has fifteen seconds
+  yield* until(c, () => c.me.grounded === 0, IN_DOWN, 30, 'dropping through the shelf');
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on the ice');
   yield* until(c, () => !frozen(c), 0, FOREVER);
   c.flag('thawed');
+  // the stone is moored under the shelf: wade to it, climb it, up through the shelf
+  const west = c.tx < stoneX(c) + 0.5;
+  const sx = c.ent('stone').s.x;
+  if (west) yield* until(c, () => c.me.x + 22 >= sx - 2, IN_RIGHT, 300, 'the moored stone');
+  else yield* until(c, () => c.me.x <= sx + TILE + 2, IN_LEFT, 300, 'the moored stone');
+  yield* jump(c, west ? 1 : -1, { hold: 10, steerUntil: west ? Math.floor(stoneX(c)) : Math.ceil(stoneX(c)) });
+  if (c.bottom > 18.2 * TILE) throw new Error(`water did not get onto the stone: ${c.tx.toFixed(2)},${(c.bottom / TILE).toFixed(2)} stone ${stoneX(c).toFixed(2)},${(c.ent('stone').s.y / TILE).toFixed(2)}`);
+  yield* jump(c, 0, { hold: 30 });
+  if (c.bottom > 16 * TILE + 1) throw new Error('water did not get up through the shelf');
 }
 function* earthBacksOff(c) {
   yield* until(c, () => frozen(c) && c.ent('stone').s.y >= 17 * TILE, 0, FOREVER);
   yield* go(c, 4, { tol: 4 }); yield* jump(c, 1, { hold: 12 });
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'the lake');
   yield* go(c, 8, { tol: 3 });
-  yield* until(c, () => c.ent('stone').s.x >= 12 * TILE, IN_RIGHT, 300, 'the stone half-way');
+  yield* until(c, () => stoneX(c) >= 10.3, IN_RIGHT, 300, 'the stone half-way');
   yield* go(c, 6, { tol: 4 });
-  yield* leap(c, 4); // back over the curb onto the bank before the thaw
-  yield* until(c, () => c.has('thawed'), 0, FOREVER);
-}
-function* fireWaitsForSecondFreeze(c) {
+  yield* leap(c, 3); // back over the curb onto the bank before the thaw
   yield* until(c, () => c.has('thawed') && frozen(c), 0, FOREVER);
 }
 
 // ---- 3 -------------------------------------------------------------------------------------
 function* earthOverpushes(c) {
-  yield* until(c, () => frozen(c) && c.ent('stone').s.y >= 17 * TILE && c.ent('floe').s.gone === 1 && c.has('fireClear'), 0, FOREVER);
+  yield* stepsUntil(c, 'earth', 'Pushing the stone from mark A');
+  yield* until(c, () => frozen(c) && c.ent('pad').s.on === 1 && c.has('fireClear'), 0, FOREVER);
   yield* go(c, 4, { tol: 4 }); yield* jump(c, 1, { hold: 12 });
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'the lake');
-  yield* go(c, 8, { tol: 3 });
-  yield* until(c, () => c.ent('stone').s.x >= 24.5 * TILE, IN_RIGHT, 1200, 'the stone past the mark');
+  yield* go(c, 11, { tol: 3 });
+  yield* until(c, () => stoneX(c) >= 24.5, IN_RIGHT, 1500, 'the stone past mark B');
   yield* leap(c, 27); // over the stone: open sky here
-  if (c.tx < c.ent('stone').s.x / TILE + 1) throw new Error('earth did not get past the stone');
-  yield* until(c, () => c.ent('stone').s.x <= 16.4 * TILE, IN_LEFT, 1500, 'the stone back onto the mark');
+  if (c.tx < stoneX(c) + 1) throw new Error('earth did not get past the stone');
+  yield* until(c, () => stoneX(c) <= 16.4, IN_LEFT, 1500, 'the stone back onto mark B');
   c.flag('stoneBack');
 }
 function* fireWaitsInTheCorridor(c) {
-  yield* stepsUntil(c, 'fire', "Up to the gallery");
+  yield* stepsUntil(c, 'fire', 'Up to the gallery');
   yield* go(c, 32, { tol: 4 });
   c.flag('fireClear');
   yield* until(c, () => c.has('stoneBack'), 0, FOREVER);
 }
 
+// ---- 4 -------------------------------------------------------------------------------------
+function* airFallsEarly(c) {
+  yield* stepsUntil(c, 'air', 'Over the gap to the winch');
+  yield* until(c, () => c.ent('loftice').s.gone === 1, 0, FOREVER);
+  yield* until(c, () => c.player('fire').x / TILE > 15, 0, 600, 'fire to move on');
+  yield* go(c, 21, { tol: 4 });
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 120, 'into the gap');
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 300, 'landing below');
+  yield* go(c, 24, { tol: 4 });
+  yield* leap(c, 23); // up onto the shelf's end
+  if (c.bottom > 16 * TILE + 1) throw new Error('air did not get onto the shelf');
+  yield* go(c, 10, { tol: 4 });
+  for (let t = 0; t < 14; t++) yield IN_JUMP | IN_LEFT;
+  for (let t = 0; t < 400 && c.me.grounded !== 1; t++) yield IN_JUMP | (c.tx > 4 ? IN_LEFT : 0);
+}
+
 const cases = [
-  ['Water goes home before being Earth\'s step', { water: then(waterHomeTooSoon, 'water') }],
-  ['Earth pushes the stone past the mark, onto the rock', { earth: then(earthOverpushes, 'earth'), fire: then(fireWaitsInTheCorridor, 'fire') }],
-  ['The lake thaws with the stone half-way', { water: then(waterLeavesEarly, 'water'), earth: then(earthBacksOff, 'earth'), fire: then(fireWaitsForSecondFreeze, 'fire') }],
+  ["Water goes home before being Earth's step", { water: then(waterHomeTooSoon, 'water') }],
+  ['The lake thaws with the stone half-way to mark A', { water: then(waterLeavesEarly, 'water'), earth: then(earthBacksOff, 'earth') }],
+  ['Earth pushes the stone past mark B, onto the rock', { earth: then(earthOverpushes, 'earth'), fire: then(fireWaitsInTheCorridor, 'fire') }],
+  ['Air falls through the gap before throwing the winch', { air: then(airFallsEarly, 'air') }],
 ];
 
 let bad = 0;
