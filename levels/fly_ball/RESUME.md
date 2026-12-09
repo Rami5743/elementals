@@ -8,12 +8,16 @@ Fire outruns the stone to the drop column and it lands on his head; he wades it 
 heavy plate behind a lintel, which opens Earth's door. A miss floats the stone on the lava; the
 lift brings it back up when the window ends and Earth pushes it on again.
 
+Phase 2 added: after the delivery Fire rides an updraft to a corridor, drops into the well, and
+Earth's lever (which also starts the level with the stone floating in the lava) sinks the lift
+and raises it with Fire on it; the belt carries Fire home to the gratings. Map widened (well x=29).
+
 ## Passes
-check: valid, solved, co-op, computer partners (3 of 4 games).
+check: No problems (28.6 s, 2/2 gems, all four partner games).
 
 ## Fails
-- solve 13.2 s (need >= 30, aim 35-40): needs a real first phase.
-- earth gem at 19,8 not taken; handback partner game not finished.
+- solve 28.6 s: needs >= 30.
+- no shortcuts scripted yet; no NOTES/meta/recovery.mjs.
 
 ## Next
-Add a first phase with a different demand; gems; shortcuts; NOTES; recovery.mjs.
+Measure race slack; lengthen to 30+; shortcuts; NOTES; meta; ideas key; recovery.mjs; build+catalog.
