@@ -83,6 +83,19 @@ const climbOut = {
   },
 };
 
+/** Standing on the grating, not aboard, while the lift is up the shaft: it will come down on you. */
+export const underLift = (c) => !pinned(c.me) && c.me.x < 21 * TILE && c.me.x + W[c.me.element] > 20 * TILE && c.me.y >= 16 * TILE - 1 && ent(c, 'lift').d > 48;
+const stepAside = {
+  say: 'Off the grating until the lift is back down',
+  undoable: true,
+  done: (c) => !underLift(c),
+  *run(c) {
+    const x = c.me.element === 'earth' ? 18.6 : 21.6;
+    yield* until(c, () => Math.abs(c.me.x + W[c.me.element] / 2 - x * TILE) < 6, x * TILE > c.me.x ? IN_RIGHT : IN_LEFT, 120, 'off the grating');
+    yield* until(c, () => liftDown(c), 0, FOREVER, 'the lift back down');
+  },
+};
+
 /** Earth: over the stone to the left without pushing it (a running jump from two tiles out). */
 export function* vaultLeft(c) {
   yield* go(c, 17.5, { tol: 4 });
@@ -104,6 +117,7 @@ export function* rideUp(c, x) {
 /** @type {import('../../kit.mjs').Companion} */
 const earth = [
   climbOut,
+  stepAside,
   {
     say: 'Jumping for my gem',
     done: (c) => gotGem(c, 'earth') || c.me.x > 14 * TILE,
@@ -114,10 +128,18 @@ const earth = [
   },
   {
     say: 'Pushing the stone off the lift and onto the belt',
-    done: (c) => stone(c).x >= 25 * TILE || stoneUp(c) || up(c.me),
+    done: (c) => stone(c).x >= 25 * TILE || up(c.me),
     *run(c) {
-      yield* go(c, 19);
-      yield* until(c, () => stone(c).x >= 25 * TILE, IN_RIGHT, 900, 'the stone onto the belt');
+      // behind the stone (to its left): it is on the lift, or back in the start hall
+      yield* go(c, Math.min(18, stone(c).x / TILE - 1));
+      // if the stone has been sent up, wait for it to come back down onto the grating
+      yield* until(c, () => liftDown(c) && stone(c).y > 15 * TILE, 0, FOREVER, 'the stone back on the lift');
+      for (let t = 0; t < 1500; t++) {
+        if (stone(c).x >= 25 * TILE) return;
+        if (c.me.x > stone(c).x) throw new Error('earth is not behind the stone');
+        yield IN_RIGHT;
+      }
+      throw new Error('earth could not push the stone onto the belt');
     },
   },
   {
@@ -137,6 +159,7 @@ const earth = [
   },
   {
     say: 'Waiting for Water and Air: the plate stills the draught',
+    undoable: true,
     done: (c) => (waterUp(c) && up(c.player('air')) && c.player('water').x < 13 * TILE) || ent(c, 'scale').on === 1,
     *run(c) {
       yield* go(c, 17);
@@ -145,6 +168,7 @@ const earth = [
   },
   {
     say: 'Setting the stone on its plate',
+    undoable: true,
     done: (c) => ent(c, 'scale').on === 1,
     *run(c) {
       yield* until(c, () => ent(c, 'scale').on === 1, IN_LEFT, 600, 'the plate');
@@ -164,9 +188,10 @@ const earth = [
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
   climbOut,
+  stepAside,
   {
     say: 'Going to the belt lever once Earth has gone up',
-    done: (c) => c.me.x >= 32.6 * TILE || ent(c, "lever").on === 1 || stoneUp(c),
+    done: (c) => c.me.x >= 32.6 * TILE || ent(c, "lever").on === 1 || stoneDelivered(c),
     *run(c) {
       yield* until(c, () => earthUp(c) || ent(c, 'lift').d > 2 * TILE, 0, FOREVER, 'Earth to leave the lift');
       yield* hopTo(c, 33);
@@ -174,7 +199,7 @@ const water = [
   },
   {
     say: 'Jumping for my gem while I wait',
-    done: (c) => gotGem(c, 'water') || ent(c, 'lever').on === 1 || stoneUp(c),
+    done: (c) => gotGem(c, 'water') || ent(c, 'lever').on === 1 || stoneDelivered(c),
     *run(c) {
       yield* go(c, 32);
       yield* jump(c, 0);
@@ -182,7 +207,7 @@ const water = [
   },
   {
     say: 'Starting the belt',
-    done: (c) => ent(c, 'lever').on === 1 || stoneUp(c),
+    done: (c) => ent(c, 'lever').on === 1 || stoneDelivered(c),
     *run(c) {
       yield* go(c, 33);
       yield* until(c, () => earthUp(c), 0, FOREVER, 'Earth upstairs');
@@ -230,7 +255,7 @@ const air = [
   },
   {
     say: 'Fetching my gem while the belt runs',
-    done: (c) => gotGem(c, 'air') || stoneUp(c),
+    done: (c) => gotGem(c, 'air') || stoneDelivered(c),
     *run(c) {
       yield* go(c, 14);
       yield* go(c, 11, { tol: 4 });
@@ -266,13 +291,87 @@ const air = [
   goHome(2),
 ];
 
+// ---------------------------------------------------------------------------------------------
+// Shortcuts that must fail.
+
+const idle = function* () {
+  for (;;) yield 0;
+};
+
+// 1. The obvious first move: the stone is already on the lift, so send it up. Nobody is upstairs
+//    to push it off, so it rides back down when the turbine stops; Earth can never board while it
+//    sits on the grating. Air keeps sending it, Earth waits beside the pocket for a chance.
+const airSendsStoneFirst = function* (c) {
+  yield* go(c, 11, { tol: 4 });
+  for (let k = 0; k < 6; k++) {
+    yield* until(c, () => liftDown(c) && onGrating(stone(c), 30), 0, 900, 'the stone back on the lift');
+    yield* spin(c, () => liftTop(c));
+  }
+  yield* idle();
+};
+const earthWaitsForAGap = function* (c) {
+  yield* go(c, 18);
+  // step onto the lift the moment the stone is not on it (it never leaves for good)
+  yield* until(c, () => !onGrating(stone(c), 30) && liftDown(c) && stone(c).y > 15 * TILE, 0, 2400, "a free lift");
+  yield* rideUp(c, 21.7);
+  yield* idle();
+};
+
+// 2. Earth stands on the plate himself and lets the others over his bridge, then follows. The
+//    bridge is gone as soon as he steps off, and the tunnel is one tile high: nobody can jump it.
+const earthHoldsPlate = function* (c) {
+  yield* go(c, 19);
+  yield* until(c, () => stone(c).x >= 25 * TILE, IN_RIGHT, 900, 'the stone onto the belt');
+  yield* rideUp(c, 21.7);
+  yield* until(c, () => waterUp(c) && up(c.player('air')), 0, 2400, 'Water and Air upstairs');
+  if (!liftTop(c)) yield* jump(c, -1); // over the open shaft
+  yield* go(c, 14, { tol: 3 });
+  yield* until(c, () => c.player('water').inDoor === 1 && c.player('air').inDoor === 1, 0, 3000, 'the others home');
+  yield* goHome(4).run(c);
+};
+const waterCrossesOnEarth = function* (c) {
+  yield* until(c, () => earthUp(c), 0, 1500, 'Earth upstairs');
+  yield* hopTo(c, 18);
+  yield* until(c, () => liftDown(c), 0, 900, 'the lift back down');
+  for (let t = 0; t < 300; t++) { const x = c.me.x; if (x >= 641 && x <= 650 && Math.abs(c.me.vx) < 0.1) break; yield x < 641 ? IN_RIGHT : x > 650 ? IN_LEFT : 0; }
+  yield* until(c, () => liftTop(c) && up(c.me), 0, 900, 'the lift to reach the top');
+  yield* go(c, 12, { tol: 4 });
+  yield* until(c, () => bridgeLaid(c), 0, 3000, 'Earth on the plate');
+  yield* goHome(3).run(c);
+};
+const airHelpsThenCrosses = function* (c) {
+  yield* go(c, 11, { tol: 4 });
+  yield* until(c, () => onGrating(c.player('earth'), 26) && c.player('earth').grounded === 1 && stone(c).x >= 24.9 * TILE && liftDown(c), 0, 900, 'Earth on the lift');
+  yield* spin(c, () => earthUp(c));
+  yield* until(c, () => onGrating(c.player('water'), 22) && liftDown(c), 0, 1500, 'Water on the lift');
+  yield* spin(c, () => waterUp(c));
+  for (let t = 0; t < 1500; t++) {
+    if (up(c.me) && c.me.grounded === 1) break;
+    yield c.me.y < 8.2 * TILE ? IN_RIGHT : IN_LEFT;
+  }
+  yield* goHome(2).run(c);
+};
+
+// 3. Earth rides up on top of the stone. Both sides of the grating are one tile high, so nobody
+//    can jump onto the stone there: he presses into it with Jump held while Air sends the lift.
+const earthClimbsOnStone = function* (c) {
+  yield* go(c, 19);
+  // (pressing right would only push the stone off the lift: he jumps against the roof instead)
+  for (let t = 0; t < 1500; t++) yield (c.tx < 19.4 ? IN_RIGHT : 0) | (t % 30 < 15 ? IN_JUMP : 0);
+  yield* idle();
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['water', 'earth', 'air'],
       companions: { water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air sends the stone up first, with nobody upstairs to push it off', scripts: { air: airSendsStoneFirst, earth: earthWaitsForAGap, water: idle }, maxTicks: 3000 },
+        { name: 'Earth holds the plate himself and follows the others over the bridge', scripts: { earth: earthHoldsPlate, water: waterCrossesOnEarth, air: airHelpsThenCrosses }, maxTicks: 6000 },
+        { name: 'Earth climbs onto the stone on the lift and rides up with it', scripts: { earth: earthClimbsOnStone, air: airSendsStoneFirst, water: idle }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {

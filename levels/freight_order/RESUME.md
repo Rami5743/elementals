@@ -11,10 +11,10 @@ it: measured). Upstairs the stone's plate lays the bridge to the exits AND still
 (her only way up), so it is parked beside the plate until Air is up.
 
 ## Passes
-- check: No problems, 34.3 s, 3/3 gems, all companion variants. Stone now starts ON the lift.
+- check: No problems, 34.3 s, 3/3 gems, 3 shortcuts fail for the right reasons; recovery.mjs 4/4 win.
 
 ## Fails
-- none. Missing: gems, shortcuts, recovery.mjs, NOTES, meta, novelty, audit; length ~30 s (want 35-40).
+- none. Missing: NOTES, meta, ideas key, novelty, audit, build+catalog.
 
 ## Next
 - gems via gem-spots, shortcut scripts, recovery.mjs, NOTES/meta/ideas key.
