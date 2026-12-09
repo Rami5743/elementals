@@ -7,11 +7,10 @@ until Water freezes the lake again, and it stands in her water as both a key (a 
 over it) and the only pier a non-Water body can stand on. One stone, two moorings wanted; every
 move of it costs Water a trip back to her pad.
 
-**Passes:** check solves it in 20.2 s with the companion steps; computer on everyone, and each
-player idle for 10 s, all finish.
+**Passes:** check says No problems: solved in 20.6 s; all five partner tests pass; two shortcuts
+(Earth holds the mark + Fire holds the gate; stone used as the step) fail at the gate.
 
-**Fails:** "characters handed back and forth" (Water ends at x9.5 on the stone, Earth waiting at
-x25); floe "can jump over" warnings (the floe stops the stone, not walkers); gate ? note needs a
-shortcut script (the sill drops when the stone leaves the mark).
+**Fails:** nothing in check. Warnings: floe "can jump over" (it stops the stone, not walkers: answer
+in NOTES). Solve time 20.6 s is under the 30 s target.
 
-**Next:** fix the hand-over, shortcuts, gems, NOTES, recovery.mjs, solve time is short (20 s).
+**Next:** gems (gem-spots), meta.json, ideas.mjs key, NOTES, recovery.mjs, par, hints, build/catalog.
