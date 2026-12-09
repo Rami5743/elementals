@@ -1,0 +1,287 @@
+{
+  "id": "head_on",
+  "name": "Head-On",
+  "order": 392,
+  "description": "Each end of the crawl opens only from the far bank, on clocks nobody can press again while they run.",
+  "hints": [
+    "Each end of the crawl opens only while BOTH clocks on the OTHER bank run. A clock's belt throws you out of its pocket and keeps you out until it has run out: press together, then go.",
+    "Air's turbine is under ice and Earth's heavy plate under a fire wall, each on the far bank. Fire has to be over there to melt the ice, Water to put out the fire.",
+    "One goes each way per opening. The east-bound runner hops up into the loft in the middle and the other walks under. West is against the belt: the slow way, so the west-bound runner leaves at once."
+  ],
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5100,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##################################..####",
+    "##################################..####",
+    "##################################..####",
+    "##################################..####",
+    "#........###########.##########........#",
+    "#...........#######..#######...........#",
+    "###.....#...#######.########...#.....###",
+    "#......................................#",
+    "#..#.####..........##..........######..#",
+    "####.###################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      5,
+      16
+    ],
+    "fire": [
+      6,
+      16
+    ],
+    "water": [
+      33,
+      16
+    ],
+    "earth": [
+      36,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "bw1",
+      "type": "button",
+      "mode": "timed",
+      "duration": 640,
+      "x": 1,
+      "y": 16,
+      "targets": [
+        "ge",
+        "pk_w1"
+      ]
+    },
+    {
+      "id": "pk_w1",
+      "type": "belt",
+      "x": 1,
+      "y": 17,
+      "w": 2,
+      "speed": 6
+    },
+    {
+      "id": "bw2",
+      "type": "button",
+      "mode": "timed",
+      "duration": 640,
+      "x": 11,
+      "y": 14,
+      "targets": [
+        "ge",
+        "pk_w2"
+      ]
+    },
+    {
+      "id": "pk_w2",
+      "type": "belt",
+      "x": 9,
+      "y": 15,
+      "w": 3,
+      "speed": -6
+    },
+    {
+      "id": "be1",
+      "type": "button",
+      "mode": "timed",
+      "duration": 640,
+      "x": 28,
+      "y": 14,
+      "targets": [
+        "gw",
+        "pk_e1"
+      ]
+    },
+    {
+      "id": "pk_e1",
+      "type": "belt",
+      "x": 28,
+      "y": 15,
+      "w": 3,
+      "speed": 6
+    },
+    {
+      "id": "be2",
+      "type": "button",
+      "mode": "timed",
+      "duration": 640,
+      "x": 38,
+      "y": 16,
+      "targets": [
+        "gw",
+        "pk_e2"
+      ]
+    },
+    {
+      "id": "pk_e2",
+      "type": "belt",
+      "x": 37,
+      "y": 17,
+      "w": 2,
+      "speed": -6
+    },
+    {
+      "id": "key_earth",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 4,
+      "y": 18,
+      "targets": [
+        "home_earth"
+      ]
+    },
+    {
+      "id": "lid_earth",
+      "type": "firewall",
+      "x": 4,
+      "y": 17
+    },
+    {
+      "id": "belt_w",
+      "type": "belt",
+      "x": 9,
+      "y": 17,
+      "w": 10,
+      "speed": 1.5
+    },
+    {
+      "id": "belt_e",
+      "type": "belt",
+      "x": 21,
+      "y": 17,
+      "w": 10,
+      "speed": 1.5
+    },
+    {
+      "id": "gw",
+      "type": "door",
+      "x": 15,
+      "y": 16,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "ge",
+      "type": "door",
+      "x": 27,
+      "y": 16,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "home_air",
+      "type": "door",
+      "x": 3,
+      "y": 13,
+      "h": 2,
+      "latch": true,
+      "required": 2
+    },
+    {
+      "id": "home_earth",
+      "type": "door",
+      "x": 36,
+      "y": 13,
+      "h": 2,
+      "latch": true
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 1,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 3,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 33,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
+      "y": 13
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 32,
+      "y": 13
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 6,
+      "y": 13
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 7,
+      "y": 14
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 34,
+      "y": 13
+    },
+    {
+      "id": "key_air",
+      "type": "plate",
+      "x": 34,
+      "y": 9,
+      "targets": [
+        "home_air"
+      ]
+    },
+    {
+      "id": "draught",
+      "type": "fan",
+      "x": 34,
+      "y": 9,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 35,
+      "y": 14,
+      "targets": [
+        "home_air"
+      ]
+    }
+  ]
+}
