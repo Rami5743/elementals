@@ -7,6 +7,6 @@ the door to the exits' cell at pit2's west end opens (latched) only with the pos
 weighed together. The stone is on the post, so the only rider left is Earth, on Water's head.
 Generator: levels/hatted_scale/gen.mjs.
 
-Passes: check clean, 30.0 s (par 60 s), computer partners 4/4, five shortcuts fail (incl. gate held on a head).
-Fails: nothing known. Next: gate-held-on-a-head shortcut, Earth-leaps-at-scale2 shortcut, recovery.mjs,
+Passes: check clean 31.0 s, partners 4/4, five shortcuts fail for the right reason, recovery.mjs 6/6.
+Fails: nothing known.
 NOTES.md, novelty, audit, build + catalog, delete HOLD/RESUME.

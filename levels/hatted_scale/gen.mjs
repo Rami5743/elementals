@@ -26,9 +26,10 @@ fill(33, 38, 4, 16);
 // ---- the loft (rows 4-6, floor row 7) from the top of the stairs west to the second scale ----
 fill(14, 32, 4, 6);
 fill(14, 23, 7, 7);  // trapdoor2 (a door), its west end against the wall
-fill(14, 24, 8, 9);  // pit2 under it
-g[7][24] = '=';      // a grating at its east rim: Down drops anyone into pit2
-fill(22, 23, 10, 10); // pit2's floor has a hole by the gate: down into the hall, east of the first trapdoor
+fill(14, 23, 8, 9);  // pit2 under it
+g[8][24] = '.';      // the step out of pit2 on its east side (x 24, row 9 is rock) ...
+g[7][24] = '=';      // ... and the grating above it: out of the pit, or Down into it
+fill(22, 23, 10, 10); // the hatch in pit2's floor (a door): down into the hall by the gate, east of the first trapdoor
 
 // ---- home: a cell west of the cellar (x 9-11, rows 18-19), through a one-tile tunnel and a door ----
 fill(9, 13, 19, 19);
@@ -55,11 +56,12 @@ const level = {
     { id: 'scale', type: 'plate', x: 19, y: 15, w: 2, weight: 'heavy', targets: ['gate'] },
     { id: 'stone', type: 'boulder', x: 6, y: 13 },
     { id: 'gate', type: 'door', x: 25, y: 11, h: 6 },
-    { id: 'post', type: 'plate', x: 32, y: 16, weight: 'heavy', targets: ['gate', 'home_door'] },
+    { id: 'post', type: 'plate', x: 32, y: 16, weight: 'heavy', targets: ['gate', 'home_door', 'hatch'] },
     { id: 'trapdoor2', type: 'door', x: 14, y: 7, w: 10, h: 1 },
     { id: 'trap_plate2', type: 'plate', x: 14, y: 6, w: 10, weight: 'heavy', targets: ['trapdoor2'] },
-    { id: 'scale2', type: 'plate', x: 14, y: 5, w: 2, weight: 'heavy', targets: ['home_door'] },
+    { id: 'scale2', type: 'plate', x: 14, y: 5, w: 2, weight: 'heavy', targets: ['home_door', 'hatch'] },
     { id: 'home_door', type: 'door', x: 12, y: 19, h: 1, required: 2, latch: true },
+    { id: 'hatch', type: 'door', x: 22, y: 10, w: 2, h: 1, required: 2, latch: true },
     { type: 'exit', element: 'earth', x: 9, y: 18 },
     { type: 'exit', element: 'water', x: 11, y: 18 },
     { id: 'gem_water', type: 'gem', element: 'water', x: 18, y: 13 },

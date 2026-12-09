@@ -12,9 +12,17 @@
 // 3. Water, wearing the stone, presses Down on the pit's grating by the gate: she drops into the
 //    pit and the stone stays on the grating. She jumps up under it from the step and wears it
 //    again.
+// 4. Earth, up on the loft, walks out over the second trapdoor towards its scale by himself. It drops
+//    him into the pit under it (its hatch stays shut until the door home opens); he climbs out by the
+//    step and the grating at its east end and waits for Water at the trapdoor's edge as intended.
+// 5. Water goes down the grating at the second trapdoor's edge before giving Earth his ride: she
+//    lands in the shut pit and climbs out the same way.
+// 6. On the way home Earth walks onto the first trapdoor himself instead of riding: it drops him into
+//    its pit, he climbs out by the gate again, and climbs onto Water's head there after all.
 import fs from 'node:fs';
 import { Director, companionScript, go, jump, until, wait, TILE } from '../../kit.mjs';
-import { solutions, climbUp, earthToTheGate, hatted, hopTo, inPit, onGallery, outOfTheWell } from './solution.mjs';
+import { solutions, climbUp, earthToTheGate, hatted, hopTo, inPit, inPit2, onGallery, outOfTheWell } from './solution.mjs';
+import { IN_DOWN, IN_LEFT } from '../../kit.mjs';
 
 const T = TILE;
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
@@ -84,10 +92,41 @@ function* waterDropsThroughTheGratingWithTheStone(c) {
   if (!hatted(c)) throw new Error('the stone did not go back on');
 }
 
+/** A player's own steps from the first up to (not including) step `n`. */
+function* stepsUntil(c, el, n) {
+  for (const s of set.companions[el].slice(0, n)) if (!s.done(c)) yield* s.run(c);
+}
+
+// ---- 4 -------------------------------------------------------------------------------------
+function* earthWalksOverTheSecondTrapdoor(c) {
+  yield* stepsUntil(c, 'earth', 7); // as intended, up the stairs onto the loft
+  yield* until(c, () => inPit2(c) || c.bottom > 10 * T, IN_LEFT, 600, 'Earth onto the second trapdoor');
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Earth landing in the pit');
+  if (!inPit2(c)) throw new Error('the trapdoor did not drop Earth into its pit');
+}
+
+// ---- 5 -------------------------------------------------------------------------------------
+function* waterGoesDownTooSoon(c) {
+  yield* stepsUntil(c, 'water', 7); // as intended, up the stairs onto the loft
+  yield* go(c, 24, { tol: 4 });
+  yield* until(c, () => inPit2(c), IN_DOWN, 120, 'Water down the grating');
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Water landing in the pit');
+}
+
+// ---- 6 -------------------------------------------------------------------------------------
+function* earthWalksHomeOverTheFirstTrapdoor(c) {
+  yield* stepsUntil(c, 'earth', 11); // as intended, down by the gate after the door home has opened
+  yield* until(c, () => inPit(c) && c.me.grounded === 1, IN_LEFT, 300, 'Earth onto the first trapdoor');
+  yield* earthToTheGate(c); // out of its pit by the gate again
+}
+
 const traps = {
   'The stack at the scale, then Water ferries Earth back over the trapdoor': { water: then(waterCarriesEarthThenFerriesHimBack, 'water'), earth: then(earthRidesThenIsFerried, 'earth') },
   'Earth walks out under the scale himself': { water: normal('water'), earth: then(earthWalksOutUnderTheScale, 'earth') },
   'Water drops through the pit\'s grating wearing the stone': { water: then(waterDropsThroughTheGratingWithTheStone, 'water'), earth: normal('earth') },
+  'Earth walks out over the second trapdoor by himself': { water: normal('water'), earth: then(earthWalksOverTheSecondTrapdoor, 'earth') },
+  'Water goes down to the gate before giving Earth his ride': { water: then(waterGoesDownTooSoon, 'water'), earth: normal('earth') },
+  'Earth walks home over the first trapdoor instead of riding': { water: normal('water'), earth: then(earthWalksHomeOverTheFirstTrapdoor, 'earth') },
 };
 
 let failed = 0;
