@@ -7,9 +7,11 @@ until Water freezes the lake again, and it stands in her water as both a key (a 
 over it) and the only pier a non-Water body can stand on. One stone, two moorings wanted; every
 move of it costs Water a trip back to her pad.
 
-**Passes:** probe: Earth pushes a boulder across a frozen pool; after the thaw it stays put and keeps
-a heavy plate over it pressed.
+**Passes:** check solves it in 20.2 s with the companion steps; computer on everyone, and each
+player idle for 10 s, all finish.
 
-**Fails:** nothing built yet (starter level only).
+**Fails:** "characters handed back and forth" (Water ends at x9.5 on the stone, Earth waiting at
+x25); floe "can jump over" warnings (the floe stops the stone, not walkers); gate ? note needs a
+shortcut script (the sill drops when the stone leaves the mark).
 
-**Next:** layout in a generator, first valid level.json.
+**Next:** fix the hand-over, shortcuts, gems, NOTES, recovery.mjs, solve time is short (20 s).
