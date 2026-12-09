@@ -6,8 +6,6 @@ Fire rides Water's well only on her ice (freeze pad + plate on one shelf tile: s
 the lift down, back on with Fire on the ice); Water rides Fire's lava well only on the crate,
 which Fire sends down a chute from the attic, while Fire pulls the lever.
 
-Passes: `node kit.mjs check two_wells` = No problems, 30.8 s, all partner games.
-Fails: nothing yet. No gems, no shortcuts scripted, no NOTES, no recovery.mjs, idea key not
-yet added to tools/ideas.mjs.
-Next: gems (tools/gem-spots.mjs), shortcut scripts, recovery.mjs, NOTES.md, idea key, novelty,
-audit, lengthen toward 35 s if honest, par = 2x.
+Passes: check = No problems, 34.4 s, 2/2 gems, 3 shortcuts fail for the right reasons; novelty PASS (invented).
+Fails: nothing. Still missing: recovery.mjs, NOTES.md, audit, build+catalog.
+Next: recovery.mjs (plausible mistakes then win), NOTES.md, audit --fast, build + catalog.

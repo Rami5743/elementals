@@ -3,7 +3,7 @@
 // shelf (step off to let the lift down, back on once Fire stands on the ice) to bring Fire up;
 // she works it again to send him up his lava well; Fire pushes the crate down the chute to her,
 // she floats it in the lava and rides it while Fire pulls the lever. Written as each player's steps.
-import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, goHome, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, companionScript, goHome, until, wait } from '../../kit.mjs';
 
 const GALLERY = 12 * TILE;  // feet of someone standing on the gallery floor
 const ATTIC = 6 * TILE;     // ... on the attic floor
@@ -45,6 +45,21 @@ function* walk(c, x, max = 1500) {
   throw new Error(`${c.me.element} could not walk to ${x} (at ${c.tx.toFixed(1)})`);
 }
 
+/** A full jump straight up, from standing (Jump is edge-triggered: release first). */
+function* hopUp(c) {
+  yield* wait(c, 3, 0);
+  yield* wait(c, 16, IN_JUMP);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+}
+const gemStep = (x, say) => ({
+  say,
+  done: (c) => c.state.gems[c.me.element] >= 1,
+  *run(c) {
+    yield* walk(c, x);
+    yield* hopUp(c);
+  },
+});
+
 /** Up onto the shelf from the floor beside it. */
 function* ontoShelf(c) {
   if (onShelf(c)) return;
@@ -82,6 +97,7 @@ const fire = [
       }
     },
   },
+  gemStep(9, 'Jumping for my gem while you get ready'),
   {
     say: 'Waiting by the well for your ice and the lift',
     done: (c) => upGallery(c.me),
@@ -144,6 +160,7 @@ const water = [
       yield* walk(c, 8);
     },
   },
+  gemStep(15, 'Jumping for my gem'),
   {
     say: 'Freezing my well and bringing the lift down under your feet',
     done: (c) => upGallery(p(c, 'fire')),
@@ -207,12 +224,66 @@ const water = [
   goHome(34),
 ];
 
+// Shortcuts that must fail. Each plays the intended steps up to the point of the cheat.
+/** Play a player's own steps until `stop` holds. */
+function* stepsUntil(c, steps, stop) {
+  const g = companionScript(steps)(c);
+  for (;;) {
+    if (stop(c)) return;
+    const r = g.next();
+    if (r.done) return;
+    yield r.value;
+  }
+}
+const idle = function* () { for (;;) yield 0; };
+
+/** Fire holds the call plate for Water, then walks onto her well while it is still water. */
+const fireOnTheWater = function* (c) {
+  yield* stepsUntil(c, fire, (c) => upGallery(p(c, 'water')));
+  yield* walk(c, WELL_W + 1);
+  yield* walk(c, WELL_W);
+  yield* until(c, () => upGallery(c.me), 0, 600, 'a ride up the water well');
+};
+/** Once Fire is in the attic, Water walks straight onto his lava well, no crate. */
+const waterOnTheLava = function* (c) {
+  yield* stepsUntil(c, water, (c) => inAttic(p(c, 'fire')));
+  yield* walk(c, WELL_L - 1);
+  yield* walk(c, WELL_L);
+  yield* until(c, () => inAttic(c.me), 0, 600, 'a ride up the lava well');
+};
+/** Fire sends the crate down, then drops down the chute after it, climbs onto Water standing on the
+ * floating crate in the lava shaft, and jumps for the attic's one-way mouth from her head. */
+const fireJumpsFromTheCrateStack = function* (c) {
+  yield* stepsUntil(c, fire, (c) => crateDown(c));
+  yield* until(c, () => crateInLava(c) && onTile(p(c, 'water'), WELL_L) && p(c, 'water').grounded === 1 && feet(p(c, 'water')) < GALLERY - 20, 0, 3000, 'Water on the floating crate');
+  yield* walk(c, 19);
+  yield* until(c, () => feet(c.me) > 11 * TILE, IN_LEFT, 300, 'down the chute');
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the gallery');
+  yield* walk(c, WELL_L - 1);
+  yield* climbOnto(c, 'water');
+  for (let i = 0; i < 6 && !inAttic(c.me); i++) {
+    yield* wait(c, 4, 0);
+    for (let t = 0; t < 40; t++) yield IN_JUMP | (t > 20 ? IN_RIGHT : 0);
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+  }
+  if (!inAttic(c.me)) throw new Error('fire could not reach the attic from the stack');
+};
+const waterWaitsOnTheCrate = function* (c) {
+  yield* stepsUntil(c, water, (c) => crateInLava(c) && onTile(c.me, WELL_L) && c.me.grounded === 1 && feet(c.me) < GALLERY - 20);
+  yield* idle();
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water'],
       companions: { fire, water },
+      shortcuts: [
+        { name: 'Fire rides Water\'s well while it is water', scripts: { fire: fireOnTheWater, water: companionScript(water) }, maxTicks: 3000 },
+        { name: 'Water walks onto the lava well without the crate', scripts: { fire: companionScript(fire), water: waterOnTheLava }, maxTicks: 4000 },
+        { name: 'Fire jumps for the attic from Water standing on the floating crate', scripts: { fire: fireJumpsFromTheCrateStack, water: waterWaitsOnTheCrate }, maxTicks: 6000 },
+      ],
     },
   ],
   roles: {

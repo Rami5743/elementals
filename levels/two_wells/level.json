@@ -9,7 +9,7 @@
       "water"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 4200,
   "hints": [
     "Look at what is standing on each well when its lift comes up.",
     "Water can stand on her own well, and Fire on his. Fire can stand on Water's well only while it is ice, and Water on Fire's only on something that floats.",
@@ -75,7 +75,7 @@
         ]
       ],
       "mode": "powered",
-      "speed": 1.2
+      "speed": 1
     },
     {
       "id": "lift_l",
@@ -94,7 +94,7 @@
         ]
       ],
       "mode": "powered",
-      "speed": 1.2
+      "speed": 1
     },
     {
       "id": "call",
@@ -138,6 +138,18 @@
       "type": "box",
       "x": 20,
       "y": 5
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 9,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 15,
+      "y": 8
     },
     {
       "type": "exit",
