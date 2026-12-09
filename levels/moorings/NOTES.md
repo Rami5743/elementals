@@ -95,7 +95,7 @@ she does, a stone moored anywhere under the shelf is still her step: see below).
   the same floor; she walks back out. Played and won in `recovery.mjs` (case 1).
 - **Earth pushes the stone past the mark**, on to the rock: the gate shuts again. The rock east of the
   lake has open sky; he hops over the stone and pushes it back while the lake is still ice (Water is
-  still on her pad, since he is not yet off the lake).
+  still on her pad, since he is not yet off the lake). Played and won in `recovery.mjs` (case 3).
 - **Fire and Earth stack up on each other without Water**: Fire gets up from Earth's head, Earth has
   nobody. Water comes to the lip when she leaves her pad.
 

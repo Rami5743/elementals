@@ -9,8 +9,11 @@
 //    steps back onto the bank in time. The stone is moored where the thaw found it, under the
 //    shelf, so it is now a step only Water can reach: she wades out, climbs it, goes up through
 //    the shelf to her pad, and the lake freezes again for Earth to finish the push.
+// 3. Earth pushes the stone past the mark and on along the rock towards the gallery's foot. The
+//    gate shuts again; he hops over the stone (open sky there) and pushes it back onto the mark
+//    while Water still holds the lake frozen.
 import fs from 'node:fs';
-import { Director, companionScript, go, jump, leap, until, wait, IN_RIGHT, TILE, FOREVER } from '../../kit.mjs';
+import { Director, companionScript, go, jump, leap, until, wait, IN_LEFT, IN_RIGHT, TILE, FOREVER } from '../../kit.mjs';
 import { solutions } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
@@ -62,8 +65,28 @@ function* fireWaitsForSecondFreeze(c) {
   yield* until(c, () => c.has('thawed') && frozen(c), 0, FOREVER);
 }
 
+// ---- 3 -------------------------------------------------------------------------------------
+function* earthOverpushes(c) {
+  yield* until(c, () => frozen(c) && c.ent('stone').s.y >= 17 * TILE && c.ent('floe').s.gone === 1 && c.has('fireClear'), 0, FOREVER);
+  yield* go(c, 4, { tol: 4 }); yield* jump(c, 1, { hold: 12 });
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'the lake');
+  yield* go(c, 8, { tol: 3 });
+  yield* until(c, () => c.ent('stone').s.x >= 24.5 * TILE, IN_RIGHT, 1200, 'the stone past the mark');
+  yield* leap(c, 27); // over the stone: open sky here
+  if (c.tx < c.ent('stone').s.x / TILE + 1) throw new Error('earth did not get past the stone');
+  yield* until(c, () => c.ent('stone').s.x <= 16.4 * TILE, IN_LEFT, 1500, 'the stone back onto the mark');
+  c.flag('stoneBack');
+}
+function* fireWaitsInTheCorridor(c) {
+  yield* stepsUntil(c, 'fire', "Up to the gallery");
+  yield* go(c, 32, { tol: 4 });
+  c.flag('fireClear');
+  yield* until(c, () => c.has('stoneBack'), 0, FOREVER);
+}
+
 const cases = [
   ['Water goes home before being Earth\'s step', { water: then(waterHomeTooSoon, 'water') }],
+  ['Earth pushes the stone past the mark, onto the rock', { earth: then(earthOverpushes, 'earth'), fire: then(fireWaitsInTheCorridor, 'fire') }],
   ['The lake thaws with the stone half-way', { water: then(waterLeavesEarly, 'water'), earth: then(earthBacksOff, 'earth'), fire: then(fireWaitsForSecondFreeze, 'fire') }],
 ];
 
