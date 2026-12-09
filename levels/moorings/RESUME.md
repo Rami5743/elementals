@@ -7,10 +7,10 @@ until Water freezes the lake again, and it stands in her water as both a key (a 
 over it) and the only pier a non-Water body can stand on. One stone, two moorings wanted; every
 move of it costs Water a trip back to her pad.
 
-**Passes:** check says No problems: solved in 20.6 s; all five partner tests pass; two shortcuts
-(Earth holds the mark + Fire holds the gate; stone used as the step) fail at the gate.
+**Passes:** check: No problems, 22.0 s, 4/4 gems; partner tests all pass; two shortcuts fail at the
+gate; recovery.mjs 2/2; novelty PASS (invented: thaw-moors-the-stone). Rotor replaced by a lever
+(audit counted the turbine as a second element barrier).
 
-**Fails:** nothing in check. Warnings: floe "can jump over" (it stops the stone, not walkers: answer
-in NOTES). Solve time 20.6 s is under the 30 s target.
+**Fails:** nothing. Solve time 22 s is under the 30 s target.
 
-**Next:** gems (gem-spots), meta.json, ideas.mjs key, NOTES, recovery.mjs, par, hints, build/catalog.
+**Next:** try a second phase for length; then build.mjs + catalog.mjs, delete RESUME.md.

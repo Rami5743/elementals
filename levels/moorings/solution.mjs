@@ -1,11 +1,11 @@
 // Moorings: each player's steps (see docs/SOLUTIONS.md, "Computer partners").
 //
-// Air crosses the thawed lake by the shelf and spins the rotor, which drops the stone into the
+// Air crosses the thawed lake by the shelf and throws the lever, which drops the stone into the
 // lake beside the shelf. Water wades out, climbs the stone and reaches her freeze pad. On the ice
 // Fire melts the floe and Earth pushes the stone to the mark under the shelf, where it holds the
 // exit gate. Off the ice, Earth is Fire's step up to the gallery and Water, leaving her pad, is
 // Earth's. The thaw moors the stone on the mark for good.
-import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, PHYSIQUE, TILE, climbOnto, go, goHome, jump, leap, until } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, PHYSIQUE, TILE, climbOnto, go, goHome, interact, jump, leap, until } from '../../kit.mjs';
 
 const frozen = (c) => c.ent('lake').s.on === 1;
 const stone = (c) => c.ent('stone').s;
@@ -45,7 +45,7 @@ function* overCurb(c) {
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
   {
-    say: 'Over the lake by the shelf, to spin the rotor',
+    say: 'Over the lake by the shelf, to throw the lever',
     done: (c) => c.ent('bridge').s.on === 1,
     *run(c) {
       if (!onShelf(c)) {
@@ -53,7 +53,9 @@ const air = [
         yield* leap(c, 5); // onto the curb
         yield* leap(c, 11); // and over the lake onto the shelf
       }
-      yield* until(c, () => c.ent('bridge').s.on === 1, IN_RIGHT, 600, 'the rotor');
+      yield* go(c, 22, { tol: 4 });
+      yield* interact(c); // the lever
+      yield* until(c, () => c.ent('bridge').s.on === 1, 0, 60, 'the bridge to open');
     },
   },
   {
@@ -62,6 +64,14 @@ const air = [
     *run(c) {
       yield* go(c, 23, { tol: 6 });
       yield* leap(c, 29);
+    },
+  },
+  {
+    say: 'Taking my gem over the gallery',
+    done: (c) => c.ent('gem_air').s.gone === 1,
+    *run(c) {
+      yield* go(c, 29, { tol: 4 });
+      yield* jump(c, 0, { hold: 20 });
     },
   },
   goHome(37),
@@ -88,9 +98,19 @@ const water = [
     },
   },
   {
+    say: 'Taking my gem over the shelf (the ice outlasts me by fifteen seconds)',
+    done: (c) => c.ent('gem_water').s.gone === 1,
+    *run(c) {
+      yield* go(c, 15, { tol: 4 });
+      yield* jump(c, 0, { hold: 20 });
+      yield* go(c, 11, { tol: 3 });
+    },
+  },
+  {
     say: 'Keeping the lake frozen while you are on it',
     done: (c) => offLake(c, 'fire') && offLake(c, 'earth') && marked(c),
     *run(c) {
+      if (!onShelf(c) || Math.abs(c.tx - 11.5) > 0.4) yield* go(c, 11, { tol: 3 });
       yield* until(c, () => offLake(c, 'fire') && offLake(c, 'earth') && marked(c), 0, FOREVER);
     },
   },
@@ -118,6 +138,14 @@ const fire = [
     },
   },
   {
+    say: 'Taking my gem through the shelf',
+    done: (c) => c.ent('gem_fire').s.gone === 1,
+    *run(c) {
+      yield* go(c, 21, { tol: 4 });
+      yield* jump(c, 0, { hold: 20 });
+    },
+  },
+  {
     say: "Up to the gallery from Earth's head",
     done: (c) => up(c, 'fire'),
     *run(c) {
@@ -138,7 +166,14 @@ const earth = [
     *run(c) {
       yield* until(c, () => frozen(c) && stoneIn(c) && c.ent('floe').s.gone === 1 && tx(c, 'fire') > 19, 0, FOREVER);
       yield* overCurb(c);
-      yield* go(c, 8, { tol: 3 });
+      if (c.ent('gem_earth').s.gone !== 1) {
+        if (stone(c).x < 10.5 * TILE) {
+          yield* go(c, 8, { tol: 3 });
+          yield* until(c, () => stone(c).x >= 11 * TILE, IN_RIGHT, 300, 'the stone off the drop');
+        }
+        yield* go(c, 9, { tol: 4 });
+        yield* jump(c, 0, { hold: 20 }); // my gem, where the stone fell
+      }
       yield* until(c, () => stone(c).x >= 16.95 * TILE, IN_RIGHT, 900, 'the stone onto the mark');
     },
   },
@@ -171,7 +206,8 @@ const earthOn = (c, x) => Math.abs(tx(c, 'earth') - x) < 0.4;
  *  gateway to hold the gate on his head; then Earth leaves the mark and climbs up behind him. */
 const holdAir = function* (c) {
   yield* go(c, 4, { tol: 4 }); yield* leap(c, 5); yield* leap(c, 11);
-  yield* until(c, () => c.ent('bridge').s.on === 1, IN_RIGHT, 600, 'the rotor');
+  yield* go(c, 22, { tol: 4 }); yield* interact(c);
+  yield* until(c, () => c.ent('bridge').s.on === 1, 0, 60, 'the bridge to open');
   yield* go(c, 23, { tol: 6 }); yield* leap(c, 29);
   yield* waitT(c, () => c.ent('gate').s.open >= 90);
   yield* goHome(37).run(c);
