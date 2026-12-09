@@ -151,18 +151,13 @@ const fire = [
     },
   },
   { say: "Winding my clock and racing it to the last drop while Air keeps hers", done: (c) => inVault(c.me), *run(c) { yield* fireRace(c); } },
-  { say: 'Going home', done: (c) => c.me.inDoor === 1, *run(c) { yield* go(c, 21, { tol: 3 }); } },
+  { say: 'Going home', done: (c) => c.me.inDoor === 1, *run(c) { yield* go(c, 23, { tol: 3 }); } },
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
   { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c, 14); } },
   { say: 'Dropping into my pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
-  {
-    say: 'Taking my gem',
-    done: (c) => c.ent('gem_water').s.gone === 1 || pastDrop2(c.me),
-    *run(c) { yield* outOfPit(c); yield* go(c, 30, { tol: 3 }); yield* jump(c, 0); },
-  },
   {
     say: 'Keeping my clock until Air is in the vault',
     done: (c) => inVault(P(c, 'air')) && pastDrop2(P(c, 'fire')),
@@ -174,7 +169,12 @@ const water = [
   },
   { say: "Going down on Fire's clock", done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
   { say: "Into the vault on Fire's and Air's clocks", done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 30.5, () => inVault(c.me)); } },
-  goHome(24),
+  {
+    say: 'Taking my gem at the far end of the vault while Fire races',
+    done: (c) => c.ent('gem_water').s.gone === 1,
+    *run(c) { yield* go(c, 18, { tol: 3 }); yield* jump(c, 0); },
+  },
+  goHome(20),
 ];
 
 // ---- Shortcuts that must fail. ----

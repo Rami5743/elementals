@@ -5,8 +5,8 @@
 // 1. Air is late on her sprint: she lets go of her turbine and dawdles before the lift, so it dies with her
 //    halfway up. She falls back to the start hall unhurt (a gale that stops is just a shaft), winds
 //    the clock again and makes it the second time. It costs one clock, never the level.
-// 2. Water goes down the second drop on Fire's clock before Air is over the first. Air is left
-//    hovering over the first drop, which only Air's or Water's clock can still. Fire stops winding,
+// 2. Water goes down the second drop on Fire's clock before Air is in the vault. Air is left
+//    waiting at a drop only Water's clock can still for her (the first, or the last with Fire's). Fire stops winding,
 //    the gale under the pool room blows again, Water jumps into it from below, is carried back up,
 //    and winds for Air from her pool as she should have.
 // 3. Air hangs back in the fire hall, thinking she should be last again. Nothing is lost: Fire
@@ -69,7 +69,7 @@ const cases = [
     name: 'Water goes down the second drop before Air is over; Fire stops, Water rides the gale back up',
     scripts: {
       air: normal('air'),
-      fire: wrap('fire', (c) => inFireHall(P(c, 'water')) && !inPool(P(c, 'air')) && !inFireHall(P(c, 'air')),
+      fire: wrap('fire', (c) => inFireHall(P(c, 'water')) && !inVault(P(c, 'air')),
         function* (c) { // stop winding until Water is back in her pool room
           for (let t = 0; t < 2000 && !(inPool(P(c, 'water')) && P(c, 'water').x > 36.5 * TILE); t++) yield 0;
           notes.back = inPool(P(c, 'water')) ? c.state.tick : 0;

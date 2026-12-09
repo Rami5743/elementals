@@ -968,10 +968,10 @@ Totals: 79 campaign levels, 296 in this repo, of which 11 now ship in the campai
   - idea: a gale you cannot go down, and a door that takes you down it. Four one-tile shafts are filled with a strength-2 updraft from two rows below their mouths. Fire and Air hang in it for ever; Earth falls straight through. Each shaft has a portcullis hanging over it, and a shutting door does not rest on a body in mid-air: it drives it down through the wind to the floor below. So the door that is *open* when you ride a shaft up has to be *shut on you* to take you down, and nobody can shut it on themselves.
   - ideas: shut-door-sends-you-down-the-gale, twist-backwards, twist-order
   - features: ent:door ent:fan ent:ice ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate
-- **Clock Handover** `clock_handover` (3p: fire+water+air) core=`the-keeper-is-always-last-and-wound-across-by-the-first-over` challenge=motor par=3900
-  - idea: a crossing whose wind runs on a clock on *each* side of it, each clock standing in one element's own pool, so whoever keeps the wind for the others can never ride it, and can only follow while somebody already over keeps the far clock for them: the clock changes hands at every crossing, and round the ring the one who was last everywhere has to be first into the last room.
-  - ideas: keeper-is-wound-across-by-the-first-over, wind-off-enables-descent, timed-window, twist-order
-  - features: ent:button ent:fan opt:button-timed opt:button:timed opt:fan:lifts-all opt:invert:fan tile:lava tile:mist tile:water
+- **Clock Handover** `clock_handover` (3p: fire+water+air) core=`the-keeper-is-always-last-and-wound-across-by-the-first-over` challenge=motor par=3300
+  - idea: a crossing whose wind runs on clocks on *both* sides of it, each clock in a place only one element can stand, so whoever keeps the wind for the others can never ride it and can only follow while somebody already over keeps the far clock; and a last drop that wants **two clocks at once**, so the vault is entered on overlapping clocks in a fixed order: the one who was last everywhere goes first, and the last keeper has to wind his own clock and race it while the first one keeps hers.
+  - ideas: keeper-is-wound-across-by-the-first-over, wind-off-enables-descent, twist-two-clocks, timed-window, twist-order
+  - features: ent:button ent:fan ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-all opt:invert:fan opt:required:2 opt:turbine-timed tile:lava tile:mist tile:water
 
 ## 3 players — campaign (30)
 

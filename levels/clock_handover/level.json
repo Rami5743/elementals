@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 4200,
+  "parTicks": 3300,
   "hints": [
     "Every wind runs on a clock that only one of you can wind, standing in your own pool. A fresh press winds it back to full.",
     "The keeper can never be the one who rides. Somebody already across has to keep the next wind for them. The last drop wants two clocks running at once.",
@@ -167,8 +167,8 @@
       "id": "gem_water",
       "type": "gem",
       "element": "water",
-      "x": 30,
-      "y": 5
+      "x": 18,
+      "y": 15
     },
     {
       "id": "gem_fire",
@@ -181,14 +181,14 @@
       "id": "exit_fire",
       "type": "exit",
       "element": "fire",
-      "x": 21,
+      "x": 23,
       "y": 16
     },
     {
       "id": "exit_water",
       "type": "exit",
       "element": "water",
-      "x": 24,
+      "x": 20,
       "y": 16
     },
     {
