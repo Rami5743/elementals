@@ -19,7 +19,7 @@ well, where she cannot go alone.
 - probe: hopping Earth rides Air up a 0.9 breeze; still Earth does not lift.
 
 ## Fails
-- nothing built yet
+- level.json valid (show OK); solution not written yet
 
 ## Next
-generator, level.json, show
+companion solution, then check
