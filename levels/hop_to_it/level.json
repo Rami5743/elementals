@@ -32,9 +32,9 @@
     "#######....VVV===.....................##",
     "#######....###........................##",
     "#######...............................##",
-    "###########MMM#########=################",
-    "#######################.################",
-    "#######################L################"
+    "###########MMM############=######=##=###",
+    "##########################........##.###",
+    "##########################MMMMMMMM##L###"
   ],
   "spawns": {
     "air": [
@@ -98,16 +98,18 @@
       "x": 21,
       "y": 6,
       "targets": [
-        "gateE"
+        "gateE",
+        "wellDoor"
       ]
     },
     {
       "type": "plate",
       "id": "firePost",
-      "x": 23,
+      "x": 36,
       "y": 20,
       "targets": [
-        "gateE"
+        "gateE",
+        "wellDoor"
       ]
     },
     {
@@ -137,6 +139,7 @@
       "y": 16,
       "w": 1,
       "h": 3,
+      "required": 3,
       "latch": true
     },
     {
@@ -153,13 +156,13 @@
     },
     {
       "type": "exit",
-      "element": "earth",
+      "element": "fire",
       "x": 11,
       "y": 7
     },
     {
       "type": "exit",
-      "element": "fire",
+      "element": "earth",
       "x": 12,
       "y": 7
     },
@@ -167,7 +170,7 @@
       "type": "sign",
       "x": 17,
       "y": 13,
-      "text": "Air lifts Earth in the breeze only while he keeps jumping."
+      "text": "Air lifts Earth only while he keeps jumping."
     },
     {
       "type": "sign",
