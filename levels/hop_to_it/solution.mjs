@@ -1,94 +1,377 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Hop to It: a breeze lifts only Air. Earth rides up on her head only while he keeps jumping, and
+// sitting still on her head he is the only thing that takes her DOWN a breeze. So Earth hops her
+// up the first shaft, holds the scale that blows the gale for Fire and Water, and then sits on her
+// all the way down the turbine well, where Air spins the rotor while Fire and Water hold their
+// plates in their own liquids. The rotor latches the gate to the exits and the door out of the well.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, FOREVER, go, leap, until, goHome, waitFor } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const W = { fire: 22, water: 22, earth: 26, air: 20 };
+const H = { fire: 30, water: 30, earth: 30, air: 28 };
+const P = (c, el) => c.player(el);
+const mid = (c, el) => (P(c, el).x + W[el] / 2) / TILE;
+const bot = (c, el) => (P(c, el).y + H[el]) / TILE;
+const on = (c, id) => !!c.ent(id).s.on;
+const latched = (c) => c.ent('gateE').s.open > 0;
+const wellOpen = (c) => c.ent('wellDoor').s.open >= 90;
+
+/** Standing (or riding) in the gallery, off the shafts. */
+const inGallery = (c, el) => bot(c, el) <= 5.05 && mid(c, el) >= 8.1 && Math.abs(mid(c, el) - 18.5) > 0.6;
+/** Up there for good: in the gallery or down in a sump under it. */
+const up = (c, el) => bot(c, el) <= 7.05 && mid(c, el) >= 8.1 && Math.abs(mid(c, el) - 18.5) > 0.6;
+const atFoot = (c, el) => mid(c, el) < 11 && bot(c, el) > 15;
+const inWell = (c, el) => mid(c, el) > 32.6 && bot(c, el) > 15.5;
+const onHead = (c, top, base) => Math.abs(bot(c, top) - P(c, base).y / TILE) < 0.2 && Math.abs(mid(c, top) - mid(c, base)) < 0.9;
+const earthOnAir = (c) => onHead(c, 'earth', 'air') && (P(c, 'earth').grounded === 1 || P(c, 'air').grounded === 0);
+
+/** Jump straight up (or steering) and land on the floor whose top is at row `row`. */
+function* jumpOnto(c, row, dir = 0, max = 120) {
+  for (let t = 0; t < max; t++) {
+    if (t > 4 && c.me.grounded === 1 && Math.abs(c.bottom - row * TILE) < 3) return;
+    yield (t < 14 ? IN_JUMP : 0) | (t > 6 ? dir : 0);
+  }
+  throw new Error(`${c.me.element} could not jump onto row ${row} (bottom ${(c.bottom / TILE).toFixed(2)})`);
+}
+
+/** In a gale: rise until my feet are above the gallery floor, then steer onto it at `land`. */
+function* rideOut(c, land, col, max = 600) {
+  for (let t = 0; c.bottom >= 4.6 * TILE; t++) { // rise, keeping to the middle of the one-tile shaft
+    if (t > max) throw new Error(`${c.me.element} was not carried up the wind`);
+    const d = (col + 0.5) * TILE - c.cx;
+    yield d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0;
+  }
+  const dir = land > c.tx ? IN_RIGHT : IN_LEFT;
+  yield* until(c, () => (dir === IN_RIGHT ? c.tx >= land : c.tx <= land), dir, 300, `the gallery at ${land}`);
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
+}
+
+/** Climb onto a partner standing still beside me. */
+function* climbOn(c, el) {
+  for (let t = 0; t < 200; t++) {
+    const p = P(c, el);
+    const pcx = p.x + W[el] / 2;
+    if (t > 4 && c.me.grounded === 1 && Math.abs(c.bottom - p.y) < 3) return;
+    const high = c.bottom < p.y - 2;
+    const dir = !high ? 0 : pcx > c.cx + 2 ? IN_RIGHT : pcx < c.cx - 2 ? IN_LEFT : 0;
+    yield dir | (t < 16 ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element} could not climb onto ${el}`);
+}
+
+/** Across the one-tile drop at x=18 in the gallery floor, from whichever side. */
+function* overTheDrop(c, to) {
+  if (c.tx < 18 && to > 18) {
+    yield* go(c, 16.9, { tol: 3 });
+    yield* leap(c, 19.2);
+  }
+  yield* go(c, to, { tol: 4 });
+}
+
+
+/** Westward over the same drop. */
+function* backOverTheDrop(c, to) {
+  if (c.tx > 18.9 && to < 18) {
+    yield* go(c, 19.1, { tol: 3 });
+    yield* leap(c, 16.8);
+  }
+  yield* go(c, to, { tol: 4 });
+}
+
+/** Hop on Air's head until we are above the gallery floor, keeping to the middle of her head. */
+function* hopUp(c, col, carrierClear = false) {
+  for (let t = 0; t < 2400; t++) {
+    if (carrierClear ? bot(c, 'air') < 4.5 : c.bottom < 4.7 * TILE) return;
+    if (!earthOnAir(c) && c.me.grounded === 1) throw new Error('earth fell off Air');
+    const a = P(c, 'air');
+    const acx = a.x + W.air / 2;
+    const steer = acx > c.cx + 2 ? IN_RIGHT : acx < c.cx - 2 ? IN_LEFT : 0;
+    // sit still until she is in the breeze, and walk to the middle of her head: the shaft is one tile wide
+    if (Math.abs(mid(c, 'air') - (col + 0.5)) > 0.12 || a.vx !== 0 || (c.me.grounded === 1 && steer)) { yield c.me.grounded === 1 ? steer : 0; t = 0; continue; }
+    yield ((t % 20) < 10 ? IN_JUMP : 0) | steer;
+  }
+  throw new Error('earth did not get up the breeze');
+}
+
+/** Stand still in the middle of the one-tile shaft at `col`. */
+function* centre(c, col) {
+  for (let t = 0; t < 300; t++) {
+    const d = (col + 0.5) * TILE - c.cx;
+    if (Math.abs(d) < 2.5 && c.me.vx === 0 && c.me.grounded === 1) return;
+    yield d > 2.5 ? IN_RIGHT : d < -2.5 ? IN_LEFT : 0;
+  }
+  throw new Error(`${c.me.element} could not stand in the middle of the shaft at ${col}`);
+}
+
+/** Sit on Air's head, walking back to the middle of it whenever she carries me off it, until `pred`. */
+function* sitOnAir(c, pred, what) {
+  for (;;) {
+    if (pred()) return;
+    const a = P(c, 'air');
+    const d = a.x + W.air / 2 - c.cx;
+    yield c.me.grounded === 1 ? (d > 2 ? IN_RIGHT : d < -2 ? IN_LEFT : 0) : 0;
+  }
+}
+
+const inVault = (c, el) => bot(c, el) > 8.5 && bot(c, el) < 9.1 && mid(c, el) > 9 && mid(c, el) < 13;
+/** Fire is up for the second gale (or already home). */
+const fireUp = (c) => inGallery(c, 'fire') || inVault(c, 'fire');
+/** Air and Earth are back on the rock by the mist, after the rotor. */
+const backFromWell = (c) => latched(c) && bot(c, 'air') <= 5.05 && mid(c, 'air') < 29 && mid(c, 'air') > 19;
+
+// ---------------------------------------------------------------------------------------------
+/** @type {import('../../kit.mjs').Companion} */
+const air = [
+  {
+    say: 'Up the step and over the mist to the foot of the breeze',
+    done: (c) => atFoot(c, 'air') || inGallery(c, 'earth') || up(c, 'air'),
+    *run(c) {
+      if (c.bottom > 17 * TILE && c.tx > 13.5) {
+        yield* go(c, 15.2, { tol: 4 });
+        yield* jumpOnto(c, 16);
+      }
+      yield* until(c, () => c.tx <= 9.3, IN_LEFT, 300, 'the mist crawl');
+      yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, 0, 200, 'the foot of the breeze');
+    },
+  },
+  {
+    say: 'Waiting for Earth to climb on',
+    done: (c) => earthOnAir(c) || inGallery(c, 'earth'),
+    *run(c) {
+      yield* go(c, 8.8, { tol: 3 });
+      yield* until(c, () => earthOnAir(c), 0, FOREVER, 'Earth on my head');
+    },
+  },
+  {
+    say: 'Into the breeze with Earth. He has to keep jumping',
+    done: (c) => inGallery(c, 'earth') && inGallery(c, 'air'),
+    *run(c) {
+      if (!inGallery(c, 'earth')) {
+        yield* until(c, () => c.tx <= 7.9, IN_LEFT, 200, 'the breeze');
+        yield* centre(c, 7);
+        yield* until(c, () => inGallery(c, 'earth'), 0, FOREVER, 'Earth to get off in the gallery');
+      }
+      yield* rideOut(c, 9.6, 7);
+    },
+  },
+  {
+    say: 'Waiting at the edge of the mist',
+    done: (c) => (earthOnAir(c) && c.tx > 26.8) || inWell(c, 'air') || latched(c),
+    *run(c) {
+      yield* overTheDrop(c, 27.6);
+      yield* until(c, () => earthOnAir(c), 0, FOREVER, 'Earth on my head');
+    },
+  },
+  {
+    say: 'Walking the mist and sinking down the well under Earth',
+    done: (c) => (inWell(c, 'air') && c.me.grounded === 1) || latched(c),
+    *run(c) {
+      yield* until(c, () => c.tx >= 34.35, IN_RIGHT, 300, 'the well');
+      yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, 0, 1500, 'the foot of the well');
+    },
+  },
+  {
+    say: 'Spinning the rotor while Fire and Water hold their plates',
+    done: (c) => latched(c),
+    *run(c) {
+      yield* until(c, () => on(c, 'firePost') && on(c, 'waterPost'), 0, FOREVER, 'Fire and Water on their plates');
+      yield* go(c, 37, { tol: 4 });
+      yield* until(c, () => latched(c), 0, 120, 'the gate to latch');
+    },
+  },
+  {
+    say: 'Back under the well. Earth has to jump again',
+    done: (c) => backFromWell(c),
+    *run(c) {
+      if (c.bottom > 15 * TILE) {
+        yield* until(c, () => earthOnAir(c), 0, FOREVER, 'Earth on my head');
+        yield* centre(c, 34);
+        yield* until(c, () => bot(c, 'air') < 4.5 && P(c, 'earth').grounded === 1 && onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth to hop us up');
+      }
+      yield* until(c, () => c.tx <= 33.4, IN_LEFT, 300, 'the mist');
+      yield* until(c, () => c.me.grounded === 1, 0, 300, 'standing on the mist');
+      yield* go(c, 27.6, { tol: 3 });
+    },
+  },
+  {
+    say: 'Home, once Earth is off my head',
+    done: (c) => c.me.inDoor === 1,
+    *run(c) {
+      yield* until(c, () => !earthOnAir(c), 0, FOREVER, 'Earth to get off');
+      yield* until(c, () => mid(c, 'earth') < 18 || mid(c, 'earth') > 28.5, 0, FOREVER, 'Earth to go ahead');
+      yield* backOverTheDrop(c, 13.4);
+      yield* until(c, () => c.bottom > 6 * TILE, IN_LEFT, 200, 'the trapdoor');
+      yield* until(c, () => c.me.grounded === 1, 0, 200, 'the vault');
+      yield* go(c, 10, { tol: 3 });
+    },
+  },
+];
 
 /** @type {import('../../kit.mjs').Companion} */
-const fire = [
+const earth = [
   {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
+    say: 'Through the mud to the foot of the breeze',
+    done: (c) => (atFoot(c, 'earth') && mid(c, 'earth') < 10.25) || earthOnAir(c) || up(c, 'earth'),
     *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
+      yield* go(c, 12.4, { tol: 4 });
+      yield* until(c, () => atFoot(c, 'air') && P(c, 'air').grounded === 1 && mid(c, 'air') < 9.6, 0, FOREVER, 'Air at the foot');
+      yield* go(c, 9.6, { tol: 3 });
     },
   },
   {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
+    say: 'Climbing onto Air',
+    done: (c) => earthOnAir(c) || up(c, 'earth'),
     *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
+      yield* until(c, () => P(c, 'air').grounded === 1 && mid(c, 'air') < 9.6 && mid(c, 'air') > 7.7, 0, FOREVER, 'Air standing still');
+      yield* climbOn(c, 'air');
     },
   },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
+  {
+    say: 'Jumping, jumping: Air carries me up only while I hop',
+    done: (c) => inGallery(c, 'earth'),
+    *run(c) {
+      yield* hopUp(c, 7);
+      yield* until(c, () => c.me.grounded === 1 && c.tx >= 8.4, IN_RIGHT, 200, 'the gallery floor');
+    },
+  },
+  {
+    say: 'On the scale: the gale blows while I stand here',
+    done: (c) => up(c, 'water') || latched(c),
+    *run(c) {
+      yield* go(c, 14, { tol: 3 });
+      yield* until(c, () => up(c, 'water'), 0, FOREVER, 'Water up the gale');
+    },
+  },
+  {
+    say: 'Over the drop and onto Air at the mist',
+    done: (c) => (earthOnAir(c) && mid(c, 'air') > 26.8) || inWell(c, 'earth') || latched(c),
+    *run(c) {
+      yield* overTheDrop(c, 26.2);
+      yield* until(c, () => mid(c, 'air') > 27 && mid(c, 'air') < 28.6 && P(c, 'air').grounded === 1, 0, FOREVER, 'Air at the mist');
+      yield* climbOn(c, 'air');
+    },
+  },
+  {
+    say: 'Sitting still: now I weigh her down the well',
+    done: (c) => inWell(c, 'earth') || latched(c),
+    *run(c) {
+      yield* sitOnAir(c, () => inWell(c, 'earth') && c.me.grounded === 1 && P(c, 'air').grounded === 1, 'the foot of the well');
+    },
+  },
+  {
+    say: 'Riding Air to the rotor',
+    done: (c) => latched(c),
+    *run(c) {
+      yield* sitOnAir(c, () => latched(c), 'the rotor');
+    },
+  },
+  {
+    say: 'Jumping again: up the well on Air',
+    done: (c) => backFromWell(c) || fireUp(c) || (latched(c) && inGallery(c, 'earth') && !earthOnAir(c) && mid(c, 'earth') < 29),
+    *run(c) {
+      if (c.bottom > 15 * TILE) yield* hopUp(c, 34, true);
+      yield* sitOnAir(c, () => backFromWell(c), 'Air to carry me off the mist');
+    },
+  },
+  {
+    say: 'Back on the scale, for Fire',
+    done: (c) => fireUp(c),
+    *run(c) {
+      yield* until(c, () => c.me.grounded === 1 && c.bottom >= 5 * TILE - 1 && c.tx < 27.5, IN_LEFT, 200, 'off Air');
+      yield* backOverTheDrop(c, 14);
+      yield* until(c, () => fireUp(c), 0, FOREVER, 'Fire up the gale');
+    },
+  },
+  {
+    say: 'Down through the trapdoor and home',
+    done: (c) => c.me.inDoor === 1,
+    *run(c) {
+      yield* until(c, () => c.bottom > 6 * TILE, IN_LEFT, 200, 'the trapdoor');
+      yield* until(c, () => c.me.grounded === 1, 0, 200, 'the vault');
+      yield* go(c, 11, { tol: 3 });
+    },
+  },
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
   {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
+    say: 'Up the gale while Earth stands on the scale',
+    done: (c) => up(c, 'water') || latched(c),
     *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
+      yield* go(c, 20, { tol: 4 });
+      yield* until(c, () => on(c, 'gale'), 0, FOREVER, 'the gale');
+      yield* until(c, () => c.tx <= 18.6, IN_LEFT, 200, 'the gale');
+      yield* rideOut(c, 19.6, 18);
     },
   },
   {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
+    say: 'Down through the grating onto my water',
+    done: (c) => on(c, 'waterPost') || latched(c),
     *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
+      yield* go(c, 21, { tol: 3 });
+      yield* until(c, () => on(c, 'waterPost'), IN_DOWN, 120, 'the plate in my sump');
     },
   },
+  waitFor('Holding my plate until Air spins the rotor', (c) => latched(c)),
   {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
+    say: 'Out of the sump, over the drop and down through the trapdoor',
     done: (c) => c.me.inDoor === 1,
     *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
+      if (c.bottom > 5.1 * TILE && c.bottom < 8 * TILE) yield* jumpOnto(c, 5);
+      yield* backOverTheDrop(c, 13.4);
+      yield* until(c, () => c.bottom > 6 * TILE, IN_LEFT, 200, 'the trapdoor');
+      yield* until(c, () => c.me.grounded === 1, 0, 200, 'the vault');
+      yield* go(c, 9, { tol: 3 });
     },
   },
 ];
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
-};
+/** @type {import('../../kit.mjs').Companion} */
+const fire = [
+  {
+    say: 'Down through the grating onto my lava',
+    done: (c) => on(c, 'firePost') || latched(c),
+    *run(c) {
+      yield* go(c, 23, { tol: 3 });
+      yield* until(c, () => on(c, 'firePost'), IN_DOWN, 120, 'the plate in my sump');
+    },
+  },
+  waitFor('Holding my plate until Air spins the rotor', (c) => latched(c)),
+  {
+    say: 'Out of the sump, and up the gale when Earth is back on the scale',
+    done: (c) => fireUp(c),
+    *run(c) {
+      if (c.bottom > 19.1 * TILE) yield* jumpOnto(c, 19);
+      yield* go(c, 19.6, { tol: 4 });
+      yield* until(c, () => on(c, 'gale'), 0, FOREVER, 'the gale');
+      yield* until(c, () => c.tx <= 18.6, IN_LEFT, 200, 'the gale');
+      yield* rideOut(c, 17.4, 18);
+    },
+  },
+  {
+    say: 'Down through the trapdoor and home',
+    done: (c) => c.me.inDoor === 1,
+    *run(c) {
+      yield* until(c, () => c.bottom > 6 * TILE, IN_LEFT, 200, 'the trapdoor');
+      yield* until(c, () => c.me.grounded === 1, 0, 200, 'the vault');
+      yield* go(c, 12, { tol: 3 });
+    },
+  },
+];
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      companions: { fire, water, earth, air },
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth,air': {
+      air: 'The only one the breezes lift: carries Earth up the first shaft, down the well and up it again, and spins the rotor at its foot.',
+      earth: 'Hops on Air\'s head to ride a breeze up, sits still on her to sink her down the well, and holds the scale that blows the gale, once for Water and once for Fire.',
+      fire: 'Holds the plate in the lava sump in the hall while the rotor turns, then rides the gale up when Earth is back on the scale.',
+      water: 'Rides the gale up early and holds the plate in the water sump under the gallery while the rotor turns.',
     },
   },
 };
