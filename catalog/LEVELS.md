@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 295 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 296 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (100)
+## 2 players — this repo (101)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -427,6 +427,10 @@ Totals: 79 campaign levels, 295 in this repo, of which 11 now ship in the campai
   - idea: the stone takes the rider's seat, and then gives it back. A heavy plate hangs one body above a trapdoor that drops anything heavy, so only a heavy rider on Water's head can weigh it. Earth on her head is the obvious rider, and at the first scale it opens the gate with nobody free to use it; the stone, worn as a hat, is the rider that lets Earth walk. Once the stone has gone onto the post, a second scale (whose door latches) wants a rider again, and Earth is the only weight left: the stack that was wrong at the first scale is the answer at the second, and it carries Earth home over the first trapdoor as well.
   - ideas: stone-hat-relieves-the-rider, stone-on-the-post-leaves-earth-the-rider, weighbridge-weighs-only-the-feet, head-stack, twist-sacrifice
   - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:latch opt:required:2 opt:wide-door tile:one-way
+- **Fly Ball** `fly_ball` (2p: fire+earth) core=`outrun-the-stone-to-the-drop` challenge=motor par=3900
+  - idea: a stone that falls off the end of a belt lands on whoever stands under the drop, so Fire has to start the belt himself and then outrun the stone to the bottom of the drop.
+  - ideas: outrun-the-cargo-to-the-drop, the-cargo-loop-carries-the-courier-home, belt-reverse, boulder-carry, timed-window
+  - features: ent:belt ent:boulder ent:button ent:door ent:elevator ent:fan ent:lever ent:plate opt:belt:blocks-earth opt:belt:reverse opt:button-timed opt:button:timed opt:elevator:powered opt:fan:lifts-all opt:heavy-plate opt:invert:elevator opt:rolling-boulder tile:lava tile:one-way
 
 ## 2 players — campaign (34)
 

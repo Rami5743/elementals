@@ -5265,6 +5265,57 @@ Entities:
   "  sign_15      sign       at (15,11)  "The trapdoor drops anything heavy."
 ```
 
+## Fly Ball (`fly_ball`) — 2p, core `outrun-the-stone-to-the-drop`
+
+```
+Fly Ball (fly_ball) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ####...........D.................#######
+ 8  ####...........D.................#######
+ 9  ####...X.......D.................#######
+10  #....@.X.@.....D................*#######
+11  #.L#==########################...D.X####
+12  #.##.........................pD.lD.X####
+13  #.##<<<<<<<<<<<<<<<<<<<<<<<<<.##########
+14  #.###########################.#####.^###
+15  #......*............................^###
+16  #.............................######^###
+17  #.................................#.^###
+18  #..p........b....#....#......O...p..^###
+19  #############################LLLL#######
+20  #############################E##########
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (5,10)  earth (9,10)
+Entities:
+  >  belt         belt       at (4,13)  25x1  <- send  mode reverse  speed -3
+  E  lift         elevator   at (29,20)  <- send, crank  mode powered  speed 1  invert  path (29,20)-(29,13)
+  O  stone        boulder    at (29,18)
+  D  hatch        door       at (30,12)  <- lift_top
+  p  lift_top     plate      at (29,12)  -> hatch
+  b  send         button     at (12,18)  -> belt, lift  mode timed  duration 360
+  l  crank        lever      at (32,12)  -> lift  on
+  ^  draught      fan        at (36,14)  1x5  strength 2.7
+  D  pass         door       at (15,7)  1x4  <- pass_plate
+  p  pass_plate   plate      at (3,18)  -> pass
+  D  home         door       at (33,11)  1x2  <- scale
+  p  scale        plate      at (33,18)  -> home  weight heavy
+  *  fire_gem     gem        at (7,15)  fire
+  *  earth_gem    gem        at (32,10)  earth
+  X  exit_14      exit       at (35,11)  earth
+  X  exit_15      exit       at (7,9)  fire
+  "  sign_16      sign       at (2,15)  "It falls on whoever stands under the drop."
+```
+
 ## The Crossing (`the_crossing`) — 3p, core `shuttle-whose-path-turns-a-corner`
 
 ```
