@@ -20,3 +20,14 @@ while it must be held; (b) moving the stone strands Earth only if the first door
 - Shortcuts to script: stone into the wing; Earth holds A while the others go in; Air's lever
   without going through gate A.
 - Target 30 s+ (est. 15 + 10–15 + 12–15 s). Fire and Air get real jobs in the wing.
+
+## Progress (2026-12-09, fix session)
+
+- The grid is fixed at 40x22, so the wing is a **loft** carved into the rock above the hall (rows
+  3-7). Gate A is a **one-tile lift** on the west bank (x1) wired to mark A (x12, under the shelf):
+  it shuttles only while something heavy is on A. Loft: anchor plate (Earth-only, latches the inner
+  door), Fire's ice (the level's only element barrier, the floe is gone), a four-tile gap only Air
+  glides to the winch (x28), which latches the lane door (x14) across the stone's lane. The gap is
+  the one-way drop onto the east rock. Earth rides back down; Water climbs the stone moored on A.
+- check: no problems, solved 47.8 s, 4/4 gems, all partner variants finish. Next: shortcuts,
+  recovery.mjs, NOTES, novelty/audit, build+catalog.
