@@ -16994,44 +16994,50 @@ Moorings (moorings) for fire+water+earth+air
  0  ########################################
  1  ########################################
  2  ########################################
- 3  ########################################
- 4  ########################################
- 5  ########################################
- 6  ########################################
- 7  ########################################
- 8  #............................###########
+ 3  #........D...#...............###########
+ 4  #.....*..D...#...*...........###########
+ 5  #........D...#...............###########
+ 6  #........D...#...............###########
+ 7  #...p....D...I..............l###########
+ 8  #.#####################....#############
  9  #............................###########
 10  #............................###########
 11  #........O...................###########
-12  #.....DDDD.....*.............###########
+12  #.....DDDD...................###########
 13  #............................*D........#
 14  #.............................D..X.X.X.#
-15  #..........f.........*l.......D..X.X.X.#
+15  #..........f..........l.......D..X.X.X.#
 16  #........*==============...=##D#########
-17  #.............#......................X.#
-18  #@@@@#........I..p...................X.#
+17  #....@........#......................X.#
+18  #E@@@#......p.D..p...................X.#
 19  ######WWWWWWWWWWWWWWWW##################
 20  ########################################
 21  ########################################
 
 Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
-Spawns (@): fire (1,18)  earth (2,18)  water (3,18)  air (4,18)
+Spawns (@): fire (2,18)  earth (3,18)  water (4,18)  air (5,17)
 Entities:
   W  lake         pool       at (6,19)  16x1  <- pad  duration 900
   f  pad          freezepad  at (11,15)  -> lake
   l  lever        lever      at (22,15)  -> bridge
   D  bridge       door       at (6,12)  4x1  <- lever  latch
   O  stone        boulder    at (9,11)
-  I  floe         ice        at (14,18)
   p  mark         plate      at (17,18)  -> gate, sill  weight heavy
   D  gate         door       at (30,13)  1x3  <- mark
   D  sill         door       at (30,16)  <- mark  invert
-  *  gem_fire     gem        at (21,15)  fire
-  *  gem_water    gem        at (15,12)  water
+  *  gem_fire     gem        at (17,4)  fire
+  *  gem_water    gem        at (6,4)  water
   *  gem_earth    gem        at (9,16)  earth
   *  gem_air      gem        at (29,13)  air
   X  exit_fire    exit       at (33,14)  fire
   X  exit_earth   exit       at (35,14)  earth
   X  exit_air     exit       at (37,14)  air
   X  exit_water   exit       at (37,17)  water
+  D  lane         door       at (14,18)  <- winch  latch
+  p  markA        plate      at (12,18)  -> lift  weight heavy
+  E  lift         elevator   at (1,18)  <- markA  mode loop  speed 4  pause 40  path (1,18)-(1,8)
+  p  anchor       plate      at (4,7)  -> inner  weight heavy
+  D  inner        door       at (9,3)  1x5  <- anchor  latch
+  I  loftice      ice        at (13,7)
+  l  winch        lever      at (28,7)  -> lane
 ```

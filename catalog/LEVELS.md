@@ -1488,10 +1488,10 @@ Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campai
   - idea: a breeze that Air can carry Earth up only while he keeps jumping on her head, and that only Earth, sitting still on her head, can take her down.
   - ideas: rider-hops-to-climb-and-sits-to-sink, quorum, twist-backwards, twist-order
   - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:required:3 opt:wide-door tile:lava tile:mist tile:mud tile:one-way tile:water
-- **Moorings** `moorings` (4p: fire+water+earth+air) core=`the-thaw-moors-the-stone-as-the-gates-key-and-water-is-the-last-ladder` challenge=mind par=2700
-  - idea: a stone that only moves on Water's ice and is moored by the thaw wherever it was left, so that, floating in her lake, it holds a plate through the thaw that no body can hold, and is a step in the water that only Water can wade out to.
+- **Moorings** `moorings` (4p: fire+water+earth+air) core=`the-thaw-moors-the-stone-as-the-gates-key-and-water-is-the-last-ladder` challenge=mind par=3600
+  - idea: a stone that only moves on Water's ice and is moored by the thaw wherever it was left, so that, floating in her lake, it holds a plate through the thaw that no body can hold, and is a step in the water that only Water can wade out to. Here it is moored twice: first where it runs the lift to the loft, then where it holds the exit gate.
   - ideas: thaw-moors-the-stone, freeze-bridge, twist-order
-  - features: ent:boulder ent:door ent:freezepad ent:ice ent:lever ent:plate ent:pool opt:heavy-plate opt:invert:door opt:latch opt:pool-timed opt:wide-door tile:one-way tile:water
+  - features: ent:boulder ent:door ent:elevator ent:freezepad ent:ice ent:lever ent:plate ent:pool opt:elevator:loop opt:heavy-plate opt:invert:door opt:latch opt:pool-timed opt:wide-door tile:one-way tile:water
 
 ## 4 players — campaign (23)
 
