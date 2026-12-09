@@ -265,6 +265,41 @@ const fireWaitsAtTheDrop = function* (c) {
   yield* wait(c, 2000);
 };
 
+/** Play a player's own steps (from `list`, before the one starting with `say`) until `ready`. */
+function* ownStepsUntil(c, list, say, ready) {
+  const idx = list.findIndex((st) => st.say.startsWith(say));
+  for (let g = 0; g < 20000 && !ready(c); g++) {
+    const st = list.slice(0, idx).find((x) => !x.done(c));
+    if (st) yield* st.run(c); else yield 0;
+  }
+}
+/** Earth brakes the stone at the drop: as far out over the shaft as the ledge still holds him,
+ *  waiting for the stone to come back to him, and steps aside only once Fire is under the drop.
+ *  (He stays where he pushed from, half over the shaft: the hatch shuts on him there.) */
+const earthBrakesAtTheDrop = function* (c) {
+  yield* ownStepsUntil(c, earth, 'Stepping back off the lift', (x) => stone(x).x < (WELL - 0.4) * TILE && stone(x).y < 12.5 * TILE && stone(x).y > 11.5 * TILE);
+  // He does not step back: this is as far out as he can ever stand, because once the stone has
+  // left the lift the hatch shuts (it rests on his head here) and nobody can walk back out to it.
+  yield* until(c, () => c.ent('send').s.on === 1, 0, 3000, 'Fire to press');
+  yield* until(c, () => Math.abs(c.player('fire').x + 11 - (WELL + 0.5) * TILE) < 16 && c.player('fire').y > 17 * TILE, 0, 900, 'Fire under the drop');
+  yield* until(c, () => c.me.x > (WELL + 2) * TILE, IN_RIGHT, 120, 'out of the way');
+  yield* wait(c, 600);
+};
+/** Fire presses, then sets off `delay` ticks later (null: only once the stone has reached the end
+ *  of the belt, treating it as no race at all), walks to the drop and waits for the stone. */
+const fireRunsAfter = (delay) => function* (c) {
+  yield* ownStepsUntil(c, fire, 'Turning the belt round', atFarEnd);
+  yield* go(c, BUTTON);
+  yield* until(c, () => c.ent('send').s.on === 1, IN_INTERACT, 10, 'the button');
+  if (delay === null) yield* until(c, () => stone(c).x > (WELL - 1.8) * TILE, 0, 600, 'the stone at the end of the belt');
+  else yield* wait(c, delay);
+  yield* dash(c, WELL);
+  yield* until(c, () => onHead(c), 0, 600, 'the stone on his head');
+  yield* until(c, () => scaleDown(c), IN_RIGHT, 400, 'the scale');
+};
+const fireStrollsToTheDrop = fireRunsAfter(null);
+export { fireRunsAfter, earthBrakesAtTheDrop };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -273,6 +308,7 @@ export const solutions = {
       companions: { fire, earth },
       shortcuts: [
         { name: 'Earth cranks the lift down with the stone onto Fire waiting in the well', scripts: { fire: fireWaitsInTheWell, earth: earthSinksTheStoneOntoFire }, maxTicks: 3600 },
+        { name: 'Earth brakes the stone at the drop so Fire need not race', scripts: { fire: fireStrollsToTheDrop, earth: earthBrakesAtTheDrop }, maxTicks: 4000 },
         { name: 'Earth goes through the lava crawl to press the button while Fire waits at the drop', scripts: { fire: fireWaitsAtTheDrop, earth: earthTakesTheCrawl }, maxTicks: 2400 },
       ],
     },

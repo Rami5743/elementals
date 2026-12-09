@@ -109,7 +109,7 @@
       "x": 12,
       "y": 18,
       "mode": "timed",
-      "duration": 360,
+      "duration": 320,
       "targets": [
         "belt",
         "lift"

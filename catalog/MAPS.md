@@ -5302,7 +5302,7 @@ Entities:
   O  stone        boulder    at (29,18)
   D  hatch        door       at (30,12)  <- lift_top
   p  lift_top     plate      at (29,12)  -> hatch
-  b  send         button     at (12,18)  -> belt, lift  mode timed  duration 360
+  b  send         button     at (12,18)  -> belt, lift  mode timed  duration 320
   l  crank        lever      at (32,12)  -> lift  on
   ^  draught      fan        at (36,14)  1x5  strength 2.7
   D  pass         door       at (15,7)  1x4  <- pass_plate

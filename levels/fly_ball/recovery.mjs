@@ -14,9 +14,12 @@
 //    off back into the well.)
 // 4. Earth, having cranked the lift up, cranks it straight back down with the stone on it: the
 //    stone sinks back into the lava and floats, and cranking up again brings it back.
+// 5. Fire presses the moment the stone leaves the lift, while Earth still stands half on it: the
+//    lift sinks from under Earth, who stays up on the sliver of him over the ledge's rock.
 import fs from 'node:fs';
 import { Director, companionScript, go, until, wait, TILE, IN_INTERACT } from '../../kit.mjs';
 import { solutions } from './solution.mjs';
+const LIFT_TOP = 224;
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
 const set = solutions.sets[0];
@@ -36,7 +39,15 @@ function* stepsUntil(c, el, say) {
     yield 0;
   }
 }
-const then = (mistake, el) => function* (c) { yield* mistake(c); yield* companionScript(steps(el))(c); };
+const then = (mistake, el) => function* (c) {
+  yield* mistake(c);
+  const g = companionScript(steps(el))(c);
+  for (;;) {
+    const r = g.next();
+    if (r.done) return;
+    yield r.value;
+  }
+};
 const normal = (el) => companionScript(steps(el));
 
 // ---- 1 ----------------------------------------------------------------------------------------
@@ -78,7 +89,7 @@ function* earthFreesTheJam(c) {
     const d = c.ent('lift').s.d;
     still = Math.abs(d - lastD) < 0.3 ? still + 1 : 0;
     lastD = d;
-    if (still > 60 && d > 100 && d < 224) break; // the lift has stopped short of the top
+    if (still > 60 && d > 100 && d < LIFT_TOP) break; // the lift has stopped short of the top
     yield 0;
   }
   yield* go(c, 32);
@@ -88,14 +99,40 @@ function* earthFreesTheJam(c) {
 // ---- 4 ----------------------------------------------------------------------------------------
 function* earthCranksItBackDown(c) {
   yield* stepsUntil(c, 'earth', 'Taking my gem while');
-  yield* until(c, () => c.ent('lift').s.d >= 224, 0, 600, 'the lift at the top');
+  yield* until(c, () => c.ent('lift').s.d >= LIFT_TOP, 0, 600, 'the lift at the top');
   yield* until(c, () => c.ent('crank').s.on === 1, IN_INTERACT, 10, 'the lever');
   yield* until(c, () => c.ent('lift').s.d === 0, 0, 600, 'the lift back under the lava');
   yield* wait(c, 20);
   yield* until(c, () => c.ent('crank').s.on === 0, IN_INTERACT, 10, 'the lever again');
 }
 
+// ---- 5 ----------------------------------------------------------------------------------------
+// Fire presses the instant the stone leaves the lift, while Earth still stands half on it. The
+// lift sinks from under Earth; he must stay up on the ledge's edge (the stone, turned round at
+// once, falls into the lava and is fished out again).
+function* fireHalfOnPress(c) {
+  yield* stepsUntil(c, 'fire', 'Waiting for the stone');
+  yield* go(c, 12);
+  yield* until(c, () => c.player('earth').x > 28 * TILE && stone(c).x < 28.6 * TILE && stone(c).y < 12.5 * TILE, 0, 3000, 'the stone just off the lift');
+  yield* until(c, () => c.ent('send').s.on === 1, IN_INTERACT, 10, 'the button');
+}
+function* earthHalfOnTheLift(c) {
+  const list = steps('earth');
+  const idx = list.findIndex((x) => x.say.startsWith('Stepping back'));
+  while (!(stone(c).x < 28.6 * TILE && stone(c).y < 12.5 * TILE)) {
+    const st = list.slice(0, idx).find((x) => !x.done(c));
+    if (st) yield* st.run(c); else yield 0;
+  }
+  const ex = c.me.x;
+  if ((c.me.x + 13) / TILE > 30) throw new Error(`Earth is not half on the lift (centre ${((c.me.x + 13) / TILE).toFixed(2)})`);
+  yield* until(c, () => c.ent('send').s.on === 1, 0, 600, 'Fire to press');
+  yield* until(c, () => c.ent('lift').s.d === 0, 0, 600, 'the lift to sink');
+  if (c.me.dead || c.me.y > 12.5 * TILE) throw new Error('Earth fell off the ledge');
+  if (Math.abs(c.me.x - ex) > 2) throw new Error('Earth moved');
+}
+
 const traps = {
+  'Fire presses while Earth is still half on the lift': { fire: then(fireHalfOnPress, 'fire'), earth: then(earthHalfOnTheLift, 'earth') },
   'Fire presses before the stone reaches the far end': { fire: then(firePressesEarly, 'fire'), earth: normal('earth') },
   'Fire starts his run too late': { fire: then(fireStartsLate, 'fire'), earth: normal('earth') },
   'Fire lingers in the well with the stone until the lift comes up': { fire: then(fireLingersInTheWell, 'fire'), earth: then(earthFreesTheJam, 'earth') },
