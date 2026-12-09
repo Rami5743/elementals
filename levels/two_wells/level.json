@@ -9,11 +9,11 @@
       "water"
     ]
   ],
-  "parTicks": 4200,
+  "parTicks": 4500,
   "hints": [
     "Look at what is standing on each well when its lift comes up.",
-    "Water can stand on her own well, and Fire on his. Fire can stand on Water's well only while it is ice, and Water on Fire's only on something that floats.",
-    "Water: step on the pad to freeze the well, step off to let the lift come down, then step back on once Fire is on the ice. Later, float the crate in the lava and ride it up while Fire pulls the lever."
+    "Fire can stand on Water's well only while it is ice. Water can stand on Fire's lava only on something that floats.",
+    "Water: standing on the shelf freezes the well but sends its lift up empty. Step off to let it sink under the ice, and back on once Fire stands there. Later Fire pushes the crate down the hole in the attic floor, Water floats it in the lava and stands on it, and Fire pulls the lever."
   ],
   "tiles": [
     "########################################",
@@ -21,7 +21,7 @@
     "#################......................#",
     "#################......................#",
     "#################......................#",
-    "#################.....#................#",
+    "#################......................#",
     "##################.#####=###############",
     "#......................#.###############",
     "#......................#.###############",
@@ -56,7 +56,7 @@
       "x": 6,
       "y": 19,
       "w": 1,
-      "duration": 900
+      "duration": 3000
     },
     {
       "id": "lift_w",

@@ -27,6 +27,7 @@ const crateDown = (c) => crate(c).y > 7 * TILE;                       // in the 
 // floating in the lava well, pushed right up against its far wall (a crate left overhanging the doorway
 // catches on the rock above it when the lift comes up)
 const crateInLava = (c) => crate(c).x >= WELL_L * TILE + 2 && crate(c).x < (WELL_L + 1) * TILE && crate(c).y > 10 * TILE && crate(c).y < 13 * TILE;
+const onShelfAt = (pl) => pl.grounded === 1 && Math.abs(feet(pl) - 10 * TILE) < 3 && onTile(pl, SHELF);
 const onShelf = (c) => c.me.grounded === 1 && Math.abs(c.bottom - 10 * TILE) < 3 && onTile(c.me, SHELF);
 
 /** Walk to the middle of tile x, hopping anything that stops us (a kerb, a partner). Walks into liquids. */
@@ -129,7 +130,7 @@ const fire = [
     done: (c) => crateDown(c),
     *run(c) {
       yield* walk(c, 23);
-      yield* walk(c, 21); // over the kerb
+      yield* walk(c, 21);
       yield* until(c, () => crateDown(c), IN_LEFT, 300, 'the crate to drop down the chute');
       yield* walk(c, 20);
     },
@@ -184,6 +185,7 @@ const water = [
   {
     say: 'Sending the lava lift down, then up with you on it',
     done: (c) => inAttic(p(c, 'fire')),
+    undoable: true, // Fire can fall back down the chute
     *run(c) {
       yield* offShelf(c);
       yield* until(c, () => onTile(p(c, 'fire'), WELL_L) && llDown(c), 0, FOREVER, 'Fire on the lava well');
@@ -193,19 +195,31 @@ const water = [
   },
   {
     say: 'Floating the crate in the lava',
-    done: (c) => crateInLava(c),
+    done: (c) => crateInLava(c) || inAttic(c.me),
+    undoable: true, // the crate can go up the lava well without me, and come back down the chute
     *run(c) {
       yield* offShelf(c);
-      yield* until(c, () => crateDown(c) && crate(c).y > 11 * TILE - 30 && crate(c).vy === 0, 0, FOREVER, 'the crate to come down the chute');
-      const cx = Math.round(crate(c).x / TILE);
-      if (c.tx > cx) yield* walk(c, cx + 1);
-      yield* walk(c, cx - 1);
-      yield* until(c, () => crateInLava(c), IN_RIGHT, 900, 'the crate to float in the lava');
+      if (onTile(c.me, WELL_L)) yield* walk(c, WELL_L - 2); // off a crate that is not right in the well
+      // the crate resting on the gallery floor (or floating, not yet right in), with the lava lift down
+      const ready = () => Math.abs(crate(c).y - (GALLERY - 28)) < 4 && crate(c).x < WELL_L * TILE + 2 && llDown(c);
+      yield* until(c, ready, 0, FOREVER, 'the crate to come down the chute');
+      // get behind (left of) the crate: hop over it if we are on its right
+      for (let i = 0; i < 4 && c.cx > crate(c).x; i++) {
+        yield* walk(c, Math.round(crate(c).x / TILE) + 1.2);
+        yield* wait(c, 2, 0);
+        for (let t = 0; t < 50; t++) { yield IN_LEFT | (t < 14 ? IN_JUMP : 0); if (t > 6 && c.me.grounded === 1) break; }
+        yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+      }
+      yield* walk(c, Math.round(crate(c).x / TILE) - 1);
+      // push it right in; never walk past the doorway
+      yield* until(c, () => crateInLava(c) || c.tx > 23.76, IN_RIGHT, 900, 'the crate to float in the lava');
+      if (!crateInLava(c)) throw new Error('the crate is not in the lava');
     },
   },
   {
     say: 'Riding the crate up the lava well',
     done: (c) => inAttic(c.me),
+    undoable: true,
     *run(c) {
       if (!onTile(c.me, WELL_L)) {
         yield* walk(c, WELL_L - 1);
@@ -268,6 +282,22 @@ const fireJumpsFromTheCrateStack = function* (c) {
   }
   if (!inAttic(c.me)) throw new Error('fire could not reach the attic from the stack');
 };
+/** Once Fire is up in the gallery, he climbs onto Water standing on the shelf and leaps for the chute. */
+const fireLeapsFromTheShelfStack = function* (c) {
+  yield* stepsUntil(c, fire, (c) => upGallery(c.me) && c.me.grounded === 1 && onShelfAt(p(c, 'water')));
+  for (let i = 0; i < 4 && !inAttic(c.me); i++) {
+    yield* walk(c, SHELF + 2);
+    yield* climbOnto(c, 'water');
+    yield* wait(c, 4, 0);
+    for (let t = 0; t < 60; t++) yield IN_JUMP | (t > 3 ? IN_RIGHT : 0);
+    yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
+  }
+  if (!inAttic(c.me)) throw new Error('fire could not reach the attic from the shelf');
+};
+const waterStaysOnTheShelf = function* (c) {
+  yield* stepsUntil(c, water, (c) => upGallery(p(c, 'fire')) && onShelfAt(c.me));
+  yield* idle();
+};
 const waterWaitsOnTheCrate = function* (c) {
   yield* stepsUntil(c, water, (c) => crateInLava(c) && onTile(c.me, WELL_L) && c.me.grounded === 1 && feet(c.me) < GALLERY - 20);
   yield* idle();
@@ -279,9 +309,13 @@ export const solutions = {
     {
       elements: ['fire', 'water'],
       companions: { fire, water },
+      // Water dropped back into the hall through the water lift's one-way mouth, with Fire upstairs and
+      // the well no longer frozen: nobody can stand on the call plate for her, and Fire cannot come down.
+      stuck: (c) => feet(p(c, 'water')) > 15 * TILE && feet(p(c, 'fire')) <= GALLERY + 2 && !wellIce(c),
       shortcuts: [
         { name: 'Fire rides Water\'s well while it is water', scripts: { fire: fireOnTheWater, water: companionScript(water) }, maxTicks: 3000 },
         { name: 'Water walks onto the lava well without the crate', scripts: { fire: companionScript(fire), water: waterOnTheLava }, maxTicks: 4000 },
+        { name: 'Fire leaps for the chute from Water standing on the shelf', scripts: { fire: fireLeapsFromTheShelfStack, water: waterStaysOnTheShelf }, maxTicks: 4000 },
         { name: 'Fire jumps for the attic from Water standing on the floating crate', scripts: { fire: fireJumpsFromTheCrateStack, water: waterWaitsOnTheCrate }, maxTicks: 6000 },
       ],
     },
