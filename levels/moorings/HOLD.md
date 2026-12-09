@@ -13,4 +13,5 @@ Every version tried failed one of two ways:
   must then pass shuts the moment the stone leaves its plate.
 
 A real fix needs a key Earth cannot stand in for (for example a plate he cannot reach, or one that
-must be held through a thaw) on the second mooring. It was not built and tested by 19:45.
+must be held through a thaw) on the second mooring. I found no such key that keeps every route safe
+and every mistake recoverable, so none was built.
