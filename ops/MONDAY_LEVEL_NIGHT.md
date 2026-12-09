@@ -376,8 +376,11 @@ certain a fix has to be to keep it.
 
 **4. Act on the decision.**
 - **Fix:** write the decision into `RESUME.md` (n, h, the block, the fix, `p`, the bar) and resume
-  the level **next on that chain** — tonight if the window is open, otherwise first thing on the
-  next night, before any new level, as section 0 says. The resuming agent gets the fix in its prompt.
+  the level **at once**, with the fix in the agent's prompt. A level decided FIX is a level already
+  started, so its resumption is not a new level: it never waits for surplus, the 0.95 guard or the
+  window (on 2026-12-09 moorings was decided FIX and then left for the next night because its chain
+  had stopped on budget — against this rule). Only the hard weekly cap defers it, and then it comes
+  first after the reset.
 - **Close:** commit `levels/<id>/CLOSED.md` on the branch (n, h, the block, why the fix was not good
   enough, and what was measured that is worth keeping), copy any measured engine fact that is new
   into the `new-level` skill's `references/engine-facts.md` on `main`, and push the branch. The
