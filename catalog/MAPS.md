@@ -10890,6 +10890,59 @@ Entities:
   "  sign_13      sign       at (10,7)  "Geared rope: the right pan pulls half."
 ```
 
+## Down by the Door (`down_by_the_door`) — 3p, core `the-door-must-shut-on-you-to-go-down`
+
+```
+Down by the Door (down_by_the_door) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###########################l...........#
+ 2  ########..............######...*.......#
+ 3  ########..............######...X..X.X..#
+ 4  #..@.@.#..@..........p######...X..XpX..#
+ 5  ######D##########D###########D########^#
+ 6  ######D##########D###########D########^#
+ 7  ######^##########^###########^########^#
+ 8  ######^##########^###########^########^#
+ 9  ######^##########^###########^########^#
+10  ######^##########^###########^########^#
+11  ######^##########^###########^########^#
+12  ######^##########^###########^########^#
+13  #........I.........*................*.^#
+14  #........I............................^#
+15  #........I................p...........^#
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (5,4)  fire (3,4)  air (10,4)
+Entities:
+  p  key1         plate      at (21,4)  -> door1
+  D  door1        door       at (6,5)  1x8  <- key1
+  ^  gale1        fan        at (6,7)  1x6  strength 2
+  D  door2        door       at (17,5)  1x8  <- scale
+  ^  gale2        fan        at (17,7)  1x6  strength 2
+  D  door3        door       at (38,5)  1x8  <- scale, lever3
+  ^  gale3        fan        at (38,5)  1x11  strength 2
+  I  ice          ice        at (9,13)  1x3
+  p  scale        plate      at (26,15)  -> door2, door3  weight heavy
+  l  lever3       lever      at (27,1)  -> door3
+  p  loftplate    plate      at (35,4)  -> door4
+  D  door4        door       at (29,5)  1x8  <- loftplate
+  ^  gale4        fan        at (29,7)  1x6  strength 2
+  X  exitA        exit       at (36,3)  air
+  X  exitE        exit       at (34,3)  earth
+  X  exitF        exit       at (31,3)  fire
+  *  gemA         gem        at (31,2)  air
+  *  gemE         gem        at (19,13)  earth
+  *  gemF         gem        at (36,13)  fire
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
@@ -16567,4 +16620,52 @@ Entities:
   X  exit_27      exit       at (8,15)  earth
   X  exit_28      exit       at (13,15)  fire
   X  exit_29      exit       at (16,15)  air
+```
+
+## Casting Vote (`casting_vote`) — 4p, core `air-casts-the-half-that-lifts-earth-and-the-ballast-becomes-waters-stand-in`
+
+```
+Casting Vote (casting_vote) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  #..............^^*.....................#
+ 8  #..............^^...*..................#
+ 9  #.*............^^..............X.X.X.X.#
+10  ##########...x.^^.....O........X.X.X.X.#
+11  ############.##^^##.########.###########
+12  ############.##^^##.########.###########
+13  ############u##^^##.########.###########
+14  ############.##^^##.########.###########
+15  ############.##^^##.########.###########
+16  ##########.....^^............###########
+17  ##########*....^^............###########
+18  ##########.....^^...@@@..@.pp###########
+19  ##########p#.######u####################
+20  ##########W#############################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (21,18)  water (20,18)  earth (25,18)  air (22,18)
+Entities:
+  u  rope         pulley     at (12,13)  speed 0.5  range 6  second platform at (19,19)
+  ^  wind         fan        at (15,7)  2x12  <- anvil, float (needs 2)  strength 2
+  p  anvil        plate      at (27,18)  2x1  -> wind  weight heavy
+  p  float        plate      at (10,19)  -> wind
+  x  crate        box        at (13,10)
+  O  stone        boulder    at (22,10)
+  *  gemFire      gem        at (2,9)  fire
+  *  gemWater     gem        at (10,17)  water
+  *  gemEarth     gem        at (20,8)  earth
+  *  gemAir       gem        at (17,7)  air
+  X  exit_10      exit       at (31,9)  earth
+  X  exit_11      exit       at (33,9)  fire
+  X  exit_12      exit       at (35,9)  water
+  X  exit_13      exit       at (37,9)  air
 ```

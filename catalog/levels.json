@@ -3719,6 +3719,40 @@
   ]
  },
  {
+  "id": "casting_vote",
+  "name": "Casting Vote",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "air-casts-the-half-that-lifts-earth-and-the-ballast-becomes-waters-stand-in",
+  "ideas": [
+   "air-casts-the-deciding-half",
+   "twist-undo",
+   "machine-strands-operator"
+  ],
+  "order": 391,
+  "line": "a rope where Air's half-weight is the casting vote, and a crate that has to be spent as ballast before it can be anybody's stand-in.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "tile:water"
+  ]
+ },
+ {
   "id": "cataract",
   "name": "Cataract",
   "source": "mine",
@@ -5210,6 +5244,37 @@
    "opt:latch",
    "opt:required:3",
    "tile:one-way"
+  ]
+ },
+ {
+  "id": "down_by_the_door",
+  "name": "Down by the Door",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-door-must-shut-on-you-to-go-down",
+  "ideas": [
+   "shut-door-sends-you-down-the-gale",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 298,
+  "line": "a gale you cannot go down, and a door that takes you down it. Four one-tile shafts are filled with a strength-2 updraft from two rows below their mouths. Fire and Air hang in it for ever; Earth falls straight through. Each shaft has a portcullis hanging over it, and a shutting door does not rest on a body in mid-air: it drives it down through the wind to the floor below. So the door that is *open* when you ride a shaft up has to be *shut on you* to take you down, and nobody can shut it on themselves.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:ice",
+   "ent:lever",
+   "ent:plate",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate"
   ]
  },
  {

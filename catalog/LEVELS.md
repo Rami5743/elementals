@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 292 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 294 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (100)
@@ -569,7 +569,7 @@ Totals: 79 campaign levels, 292 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (99)
+## 3 players — this repo (100)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -964,6 +964,10 @@ Totals: 79 campaign levels, 292 in this repo, of which 11 now ship in the campai
   - idea: the freezer is the counterweight. The only freeze pad hangs at the bottom of a rope well that nobody can walk into, so the lake upstairs freezes only when Water rides down there as weight, and the rope is geared so that it takes both light players to lift Earth.
   - ideas: freezer-is-the-counterweight, twist-backwards, twist-order
   - features: ent:belt ent:fan ent:freezepad ent:plate ent:pool ent:pulley opt:belt:blocks-all opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:required:2 opt:seesaw-range tile:one-way tile:slope tile:water
+- **Down by the Door** `down_by_the_door` (3p: fire+earth+air) core=`the-door-must-shut-on-you-to-go-down` challenge=mind par=3900
+  - idea: a gale you cannot go down, and a door that takes you down it. Four one-tile shafts are filled with a strength-2 updraft from two rows below their mouths. Fire and Air hang in it for ever; Earth falls straight through. Each shaft has a portcullis hanging over it, and a shutting door does not rest on a body in mid-air: it drives it down through the wind to the floor below. So the door that is *open* when you ride a shaft up has to be *shut on you* to take you down, and nobody can shut it on themselves.
+  - ideas: shut-door-sends-you-down-the-gale, twist-backwards, twist-order
+  - features: ent:door ent:fan ent:ice ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate
 
 ## 3 players — campaign (30)
 
@@ -1089,7 +1093,7 @@ Totals: 79 campaign levels, 292 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (93)
+## 4 players — this repo (94)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1456,6 +1460,10 @@ Totals: 79 campaign levels, 292 in this repo, of which 11 now ship in the campai
   - idea: two plates side by side in a pit under a grating, over two tiles of one element's liquid. Only the liquid's owner can go down there (Down through the grating; anyone else would die), and standing on the join between the two plates presses both. Every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.
   - ideas: pit-pair-is-the-owners-double-key, seam-is-two-keys, machine-strands-operator, twist-order
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:required:4 opt:required:5 tile:lava tile:mist tile:mud tile:one-way tile:sludge tile:water
+- **Casting Vote** `casting_vote` (4p: fire+water+earth+air) core=`air-casts-the-half-that-lifts-earth-and-the-ballast-becomes-waters-stand-in` challenge=mind par=3900
+  - idea: a rope where Air's half-weight is the casting vote, and a crate that has to be spent as ballast before it can be anybody's stand-in.
+  - ideas: air-casts-the-deciding-half, twist-undo, machine-strands-operator
+  - features: ent:boulder ent:box ent:fan ent:plate ent:pulley opt:fan:lifts-fire-water opt:heavy-plate opt:required:2 opt:seesaw-range tile:water
 
 ## 4 players — campaign (23)
 
