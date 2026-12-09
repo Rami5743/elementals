@@ -10,10 +10,10 @@ Air keeps the lift for Fire+Water, then winds once more and races it up (motor: 
 300); Water keeps drop1 for Air and drop2 for Air+Fire; Fire keeps drop2 for Water.
 
 ## Passes
-check: No problems, solved 25.3 s with the four-clock ring (A,W,F,A); drops sit under one-tile roofs, pits have rock lids.
+check: No problems, solved 29.2 s, 3/3 gems; Air sprint 253 of 345 ticks (with gem). novelty: PASS (invented).
 
 ## Fails
-Still short (25 s, want 30+); no gems; no meta/NOTES/recovery/shortcuts yet.
+No shortcuts, recovery.mjs, NOTES yet; length borderline (29 s).
 
 ## Next
 second phase, gems, shortcuts, recovery.mjs, notes, novelty key.

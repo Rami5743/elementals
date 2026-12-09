@@ -827,3 +827,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'clock-sweeps-its-presser-out': { kind: 'twist', note: "A timed button at the dead end of a one-tile pocket whose floor is a belt the button itself runs, faster than anyone walks (6 px a tick). The press sweeps the presser out of the pocket, and nobody can walk back in, or jump in under the one-tile roof, until the clock has run out and the belt stops. So the clock cannot be renewed while it runs (measured: mashing Interact against the belt gains 8 ticks at most, while still being carried off the button), and a late runner costs a whole clock, never the level: once it has run out, anyone on that bank presses again." },
 });
+
+// Coined while building Clock Handover (2026-12-09).
+Object.assign(IDEAS, {
+  'keeper-is-wound-across-by-the-first-over': { kind: 'spine', note: "Every way on is a gale wired to timed buttons on both sides of it, and each button stands in a one-deep pit of one element's own liquid against a wall, so only that element can wind it, and only a fresh press winds it back to full (a gale cannot be held open with a head, the way a door can). Whoever stays behind keeps the wind for the others and so can never ride it: the keeper crosses only while somebody already over keeps the far clock, so every crossing ends with its keeper last and the clock changes hands at each one. One button can be the far clock of one crossing and the near clock of the next, so its owner must be over the first before one partner and over the second after the other; and round a ring of keepers, the one who was last everywhere has to be first into the last room, because the last keeper needs somebody below. The one clock a keeper must beat alone (a lift only their own clock runs) is the motor beat." },
+});

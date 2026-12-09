@@ -2,7 +2,7 @@
 // Every wind runs on a timed button standing in its keeper's own pool; a fresh press winds it
 // back to full. Whoever keeps a wind cannot ride it, so somebody already across keeps the next
 // wind for them, and the clock goes round the ring: Air, Water, Fire, Air.
-import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, until } from '../../kit.mjs';
+import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, jump, until } from '../../kit.mjs';
 
 const P = (c, el) => c.player(el);
 const inCorridor = (p) => p.y + 30 <= 3 * TILE + 1 && p.x >= 15 * TILE;
@@ -50,6 +50,11 @@ export function* airSprint(c) {
   yield 0;
   c.flag('air-pressed@' + c.state.tick);
   for (let t = 0; t < 10; t++) yield IN_RIGHT | IN_JUMP;
+  if (!c.ent('gem_air').s.gone) {
+    // up the lift against its right wall, then into the gem niche on the left at the very top
+    yield* until(c, () => c.me.y < 4 * TILE, IN_RIGHT, 400, 'near the top of the lift');
+    yield* until(c, () => c.ent('gem_air').s.gone === 1, IN_LEFT, 200, 'the gem in the niche');
+  }
   yield* until(c, () => pastLift(c.me), IN_RIGHT, 600, 'the top of the lift');
   c.flag('air-top@' + c.state.tick);
 }
@@ -65,7 +70,7 @@ const air = [
     },
   },
   { say: 'Winding my clock one last time and racing it up the lift', done: (c) => pastLift(c.me), *run(c) { yield* airSprint(c); } },
-  { say: 'Waiting for Water to keep the drop for me', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 32.5, () => pastDrop1(c.me)); } },
+  { say: 'Waiting for Water to keep the drop for me', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
   { say: 'Dropping on while Water keeps the wind down', done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
   { say: "Dropping into the vault on Fire's clock", done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 18.5, () => inVault(c.me)); } },
   {
@@ -82,8 +87,13 @@ const air = [
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
   { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c); } },
-  { say: 'Dropping into the pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 32.5, () => pastDrop1(c.me)); } },
+  { say: 'Dropping into the pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
   { say: 'Dropping on while Water keeps the wind down', done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
+  {
+    say: 'Taking my gem',
+    done: (c) => c.ent('gem_fire').s.gone === 1 || inVault(c.me),
+    *run(c) { yield* outOfPit(c); yield* go(c, 30, { tol: 3 }); yield* jump(c, 0); },
+  },
   {
     say: 'Keeping both drops for Water and Air',
     done: (c) => inVault(P(c, 'water')) && inVault(P(c, 'air')),
@@ -99,7 +109,12 @@ const fire = [
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
   { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c); } },
-  { say: 'Dropping into my pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 32.5, () => pastDrop1(c.me)); } },
+  { say: 'Dropping into my pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
+  {
+    say: 'Taking my gem',
+    done: (c) => c.ent('gem_water').s.gone === 1 || pastDrop2(c.me),
+    *run(c) { yield* outOfPit(c); yield* go(c, 30, { tol: 3 }); yield* jump(c, 0); },
+  },
   {
     say: 'Keeping both drops for Air and Fire',
     done: (c) => pastDrop2(P(c, 'air')) && pastDrop2(P(c, 'fire')),
