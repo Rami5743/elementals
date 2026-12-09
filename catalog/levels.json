@@ -6092,6 +6092,51 @@
   ]
  },
  {
+  "id": "fly_ball",
+  "name": "Fly Ball",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "outrun-the-stone-to-the-drop",
+  "ideas": [
+   "outrun-the-cargo-to-the-drop",
+   "the-cargo-loop-carries-the-courier-home",
+   "belt-reverse",
+   "boulder-carry",
+   "timed-window"
+  ],
+  "order": 200,
+  "line": "a stone that falls off the end of a belt lands on whoever stands under the drop, so Fire has to start the belt himself and then outrun the stone to the bottom of the drop.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:lever",
+   "ent:plate",
+   "opt:belt:blocks-earth",
+   "opt:belt:reverse",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:elevator:powered",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:invert:elevator",
+   "opt:rolling-boulder",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "flyover",
   "name": "Flyover",
   "source": "mine",
