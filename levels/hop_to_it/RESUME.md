@@ -10,10 +10,10 @@ up the well, holds the scale again for Fire, everyone drops through the trapdoor
 Generator: scratchpad/hop_to_it/gen.mjs.
 
 ## Passes
-- check: solved 32.9 s (Fire ferried over the mist, sump at well foot; mud escape crawl), co-op tests, 5 of 6 partner tests.
+- check: No problems, solved 32.8 s, all partner tests incl. hand-back.
 
 ## Fails
-- partner hand-back test: earth stuck on the hall ledge (14,16); wellDoor jump warning (false positive: rock rows 6-15 above).
+- wellDoor jump warning only (false positive: rock rows 6-15 above).
 
 ## Next
 lengthen (another phase), gems, shortcuts, recovery.mjs, NOTES, ideas.mjs key, novelty, audit.

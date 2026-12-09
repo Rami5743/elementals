@@ -85,7 +85,7 @@ function* hopUp(c, col, carrierClear = false) {
     const acx = a.x + W.air / 2;
     const steer = acx > c.cx + 2 ? IN_RIGHT : acx < c.cx - 2 ? IN_LEFT : 0;
     // sit still until she is in the breeze, and walk to the middle of her head: the shaft is one tile wide
-    if (Math.abs(mid(c, 'air') - (col + 0.5)) > 0.12 || a.vx !== 0 || (c.me.grounded === 1 && steer)) { yield c.me.grounded === 1 ? steer : 0; t = 0; continue; }
+    if (Math.abs(mid(c, 'air') - (col + 0.5)) > 0.12 || (a.grounded === 1 && Math.abs(a.vx) > 0.5) || (c.me.grounded === 1 && steer)) { yield c.me.grounded === 1 ? steer : 0; t = 0; continue; }
     yield ((t % 20) < 10 ? IN_JUMP : 0) | steer;
   }
   throw new Error('earth did not get up the breeze');
@@ -95,7 +95,7 @@ function* hopUp(c, col, carrierClear = false) {
 function* centre(c, col) {
   for (let t = 0; t < 300; t++) {
     const d = (col + 0.5) * TILE - c.cx;
-    if (Math.abs(d) < 2.5 && c.me.vx === 0 && c.me.grounded === 1) return;
+    if (Math.abs(d) < 2.5 && Math.abs(c.me.vx) < 0.5 && c.me.grounded === 1) return;
     yield c.me.grounded !== 1 ? 0 : d > 2.5 ? IN_RIGHT : d < -2.5 ? IN_LEFT : 0;
   }
   throw new Error(`${c.me.element} could not stand in the middle of the shaft at ${col}`);
@@ -122,12 +122,14 @@ const fireOnAir = (c) => onHead(c, 'fire', 'air') && (P(c, 'fire').grounded === 
 /** Fire has gone down the well (or is already at its foot). */
 const fireDown = (c) => mid(c, 'fire') > 32.6 && bot(c, 'fire') > 7;
 const nobodyOnAir = (c) => !earthOnAir(c) && !fireOnAir(c);
+/** The party is past the first climb: Fire has gone down the well, or someone is at its foot, or the gate has latched. */
+const later1 = (c) => latched(c) || fireDown(c) || inWell(c, 'air') || inWell(c, 'earth');
 
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
   {
     say: 'Up the step and over the mist to the foot of the breeze',
-    done: (c) => atFoot(c, 'air') || inGallery(c, 'earth') || up(c, 'air'),
+    done: (c) => atFoot(c, 'air') || inGallery(c, 'earth') || up(c, 'air') || later1(c),
     *run(c) {
       if (c.bottom > 17 * TILE && c.tx > 13.5) {
         yield* go(c, 15.2, { tol: 4 });
@@ -139,7 +141,7 @@ const air = [
   },
   {
     say: 'Waiting for Earth to climb on',
-    done: (c) => earthOnAir(c) || inGallery(c, 'earth'),
+    done: (c) => (earthOnAir(c) && atFoot(c, 'air')) || inGallery(c, 'earth') || up(c, 'earth') || later1(c),
     *run(c) {
       yield* go(c, 8.8, { tol: 3 });
       yield* until(c, () => earthOnAir(c), 0, FOREVER, 'Earth on my head');
@@ -147,7 +149,7 @@ const air = [
   },
   {
     say: 'Into the breeze with Earth. He has to keep jumping',
-    done: (c) => inGallery(c, 'earth') && inGallery(c, 'air'),
+    done: (c) => (inGallery(c, 'earth') && inGallery(c, 'air')) || later1(c),
     *run(c) {
       if (!inGallery(c, 'earth')) {
         yield* until(c, () => c.tx <= 7.9, IN_LEFT, 200, 'the breeze');
@@ -200,7 +202,7 @@ const air = [
   },
   {
     say: 'Back under the well. Earth has to jump again',
-    done: (c) => backFromWell(c),
+    done: (c) => latched(c) && bot(c, 'air') <= 9.1 && mid(c, 'air') < 28.7,
     *run(c) {
       if (c.bottom > 15 * TILE) {
         yield* until(c, () => earthOnAir(c), 0, FOREVER, 'Earth on my head');
@@ -230,7 +232,7 @@ const air = [
 const earth = [
   {
     say: 'Through the mud to the foot of the breeze',
-    done: (c) => (atFoot(c, 'earth') && mid(c, 'earth') < 10.25) || earthOnAir(c) || up(c, 'earth'),
+    done: (c) => (atFoot(c, 'earth') && mid(c, 'earth') < 10.25) || earthOnAir(c) || up(c, 'earth') || later1(c),
     *run(c) {
       yield* go(c, 12.4, { tol: 4 });
       yield* until(c, () => atFoot(c, 'air') && P(c, 'air').grounded === 1 && mid(c, 'air') < 9.6, 0, FOREVER, 'Air at the foot');
@@ -239,7 +241,7 @@ const earth = [
   },
   {
     say: 'Climbing onto Air',
-    done: (c) => earthOnAir(c) || up(c, 'earth'),
+    done: (c) => earthOnAir(c) || up(c, 'earth') || later1(c),
     *run(c) {
       yield* until(c, () => P(c, 'air').grounded === 1 && mid(c, 'air') < 9.6 && mid(c, 'air') > 7.7, 0, FOREVER, 'Air standing still');
       yield* climbOn(c, 'air');
@@ -247,7 +249,7 @@ const earth = [
   },
   {
     say: 'Jumping, jumping: Air carries me up only while I hop',
-    done: (c) => inGallery(c, 'earth'),
+    done: (c) => inGallery(c, 'earth') || up(c, 'earth') || later1(c),
     *run(c) {
       yield* hopUp(c, 7);
       yield* until(c, () => c.me.grounded === 1 && c.tx >= 8.4, IN_RIGHT, 200, 'the gallery floor');
@@ -289,8 +291,13 @@ const earth = [
     say: 'Jumping again: up the well on Air',
     done: (c) => backFromWell(c) || (latched(c) && inGallery(c, 'earth') && !earthOnAir(c) && mid(c, 'earth') < 29),
     *run(c) {
-      if (c.bottom > 15 * TILE) yield* hopUp(c, 34, true);
-      yield* sitOnAir(c, () => backFromWell(c), 'Air to carry me off the mist');
+      const inShaft = () => Math.abs(mid(c, 'air') - 34.5) < 0.4 && bot(c, 'air') > 5.5;
+      for (;;) {
+        if (inShaft()) yield* hopUp(c, 34, true);
+        // sit while she steps out onto the mist; if she sinks back down the well instead, hop again
+        yield* sitOnAir(c, () => backFromWell(c) || inShaft(), 'Air to carry me off the mist');
+        if (backFromWell(c)) return;
+      }
     },
   },
   {
@@ -373,7 +380,7 @@ const fire = [
     say: 'Off her head and down the well: the breeze cannot hold me',
     done: (c) => (fireDown(c) && c.me.grounded === 1 && c.bottom >= 19 * TILE - 1) || on(c, 'firePost') || latched(c),
     *run(c) {
-      yield* sitOnAir(c, () => mid(c, 'air') >= 33.2 && P(c, 'air').grounded === 1 && P(c, 'air').vx === 0, 'Air at the well');
+      yield* sitOnAir(c, () => mid(c, 'air') >= 33.2 && P(c, 'air').grounded === 1 && Math.abs(P(c, 'air').vx) < 0.5, 'Air at the well');
       yield* until(c, () => c.tx >= 34.3, IN_RIGHT, 120, 'the well');
       yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, 0, 600, 'the foot of the well');
     },
