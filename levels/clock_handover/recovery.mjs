@@ -2,7 +2,7 @@
 // Each plays a plausible mistake, then hands over to the level's own companion steps (which pick up
 // from wherever the players are), and must still win. Exits non-zero if any fails.
 //
-// 1. Air is late on her sprint: she presses and then dawdles in her pit, so the lift dies with her
+// 1. Air is late on her sprint: she lets go of her turbine and dawdles before the lift, so it dies with her
 //    halfway up. She falls back to the start hall unhurt (a gale that stops is just a shaft), winds
 //    the clock again and makes it the second time. It costs one clock, never the level.
 // 2. Water goes down the second drop on Fire's clock before Air is over the first. Air is left
@@ -15,15 +15,15 @@
 //    on and holds her at the brink (it never drops anyone into anything), Fire winds again, she goes.
 import fs from 'node:fs';
 import { Director, IN_LEFT, TILE, companionScript, wait } from '../../kit.mjs';
-import { solutions } from './solution.mjs';
+import { atTurbine, solutions } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
 const set = solutions.sets[0];
 const P = (c, el) => c.player(el);
 const inPool = (p) => p.y >= 4.5 * TILE && p.y < 9.5 * TILE && p.x >= 17 * TILE;
 const inFireHall = (p) => p.y >= 9.5 * TILE && p.y < 14.5 * TILE && p.x >= 17 * TILE;
-const inVault = (p) => p.y >= 14.5 * TILE && p.x >= 17 * TILE;
-const inStartHall = (p) => p.x < 15 * TILE && p.y >= 15 * TILE;
+const inVault = (p) => p.y >= 14.5 * TILE && p.x >= 17.5 * TILE;
+const inStartHall = (p) => p.x < 17 * TILE && p.y > 15.5 * TILE;
 
 /** Play the companion, but the first time `cond` holds, play `detour` first, then carry on. */
 const wrap = (el, cond, detour) => function* (c) {
@@ -45,26 +45,21 @@ const notes = {};
 
 const cases = [
   {
-    name: 'Air dawdles after her last press, the lift dies under her, she winds it again',
+    name: 'Air dawdles between her turbine and the lift, the lift dies under her, she tries again',
     scripts: {
       fire: normal('fire'),
       water: normal('water'),
-      air: wrap('air', (c) => c.has && P(c, 'water').x > 36.5 * TILE && inPool(P(c, 'water')) && inStartHall(c.me) && c.me.x < 3 * TILE,
+      air: wrap('air', (c) => P(c, 'water').x > 36.5 * TILE && inPool(P(c, 'water')) && atTurbine(c.me) && !inStartHall(P(c, 'fire')),
         function* (c) {
-          yield* wait(c, 60); // let the last keep-press age
-          // one press, then dawdle in the pit for 180 ticks before running
-          yield 32; yield 0;
-          yield* wait(c, 180);
-          // run and ride: the clock (345) runs out with her in the shaft
-          for (let t = 0; t < 10; t++) yield 2 | 16;
+          // off the turbine to the left (its clock starts), then dawdle 200 ticks before the lift
+          for (let t = 0; t < 60 && c.me.x > 15.05 * TILE; t++) yield IN_LEFT;
+          yield* wait(c, 200);
           let top = 0;
           for (let t = 0; t < 400; t++) {
             if (c.me.y < 6 * TILE) top = 1;
-            if (top && inStartHall(c.me) && c.me.grounded === 1) break;
             if (!top && c.ent('lift').s.on === 0 && c.me.y < 17.5 * TILE && !notes.fell) notes.fell = c.state.tick;
-            if (notes.fell && inStartHall(c.me) && c.me.grounded === 1) break;
-            if (process.argv[2] && t % 20 === 0) console.log(c.state.tick, (c.me.x / TILE).toFixed(1), (c.me.y / TILE).toFixed(1), c.ent('lift').s.on, c.ent('aclock').s.on);
-            yield 2;
+            if ((top || notes.fell) && inStartHall(c.me) && c.me.grounded === 1) break;
+            yield c.me.x + 10 > 14.6 * TILE ? IN_LEFT : 0;
           }
         }),
     },
@@ -105,6 +100,23 @@ const cases = [
         function* (c) { yield* wait(c, 200); notes.lapsed = c.ent('drop2').s.on === 1 ? c.state.tick : 0; }),
     },
     check: () => notes.lapsed ? true : 'the gale never came back on',
+  },
+  {
+    name: 'Fire dawdles after winding his clock, the last drop blows again, he winds and races once more',
+    scripts: {
+      air: normal('air'),
+      water: normal('water'),
+      fire: wrap('fire', (c) => inVault(P(c, 'water')) && inVault(P(c, 'air')) && c.ent('vclock').s.on === 1 && c.me.x > 36.5 * TILE,
+        function* (c) {
+          yield 32; yield 0;                // one press of his clock...
+          yield* wait(c, 120);              // ...and too long in the lava before running
+          for (let t = 0; t < 300; t++) {
+            if (c.ent('drop3').s.on === 1 && c.me.x < 32 * TILE) { notes.fireHeld = c.state.tick; break; }
+            yield c.me.x > 36 * TILE ? (IN_LEFT | (t < 12 ? 16 : 0)) : (c.me.x > 30.6 * TILE ? IN_LEFT : 0);
+          }
+        }),
+    },
+    check: () => notes.fireHeld ? true : 'the last drop never held Fire up',
   },
 ];
 

@@ -10,11 +10,11 @@
       "air"
     ]
   ],
-  "parTicks": 3900,
+  "parTicks": 4200,
   "hints": [
     "Every wind runs on a clock that only one of you can wind, standing in your own pool. A fresh press winds it back to full.",
-    "The keeper can never be the one who rides. Somebody already across has to keep the next wind for them.",
-    "Air keeps the lift, Water keeps both drops below her, Fire keeps the two below him, and Air, first into the vault, keeps the last one for Fire."
+    "The keeper can never be the one who rides. Somebody already across has to keep the next wind for them. The last drop wants two clocks running at once.",
+    "Air keeps the lift, Water keeps the first drops, and Water and Fire together send Air into the vault first. Fire and Air send Water; then Air keeps hers while Fire winds his and races it."
   ],
   "tiles": [
     "########################################",
@@ -27,29 +27,29 @@
     "#############..##......................#",
     "#############..#######..#############..#",
     "#############..#######..#############WW#",
-    "#############..#######..............####",
+    "#############..#######......######..####",
+    "#############..#######......######.....#",
     "#############..#######.................#",
-    "#############..##......................#",
-    "#############..###..#################..#",
-    "#############..###..#################LL#",
-    "#############..##...................####",
-    "#..............##......................#",
-    "#..............##......................#",
-    "#..............######################..#",
-    "#..##################################VV#",
-    "#VV#####################################",
+    "#############..###############..#####..#",
+    "#############..###############..#####LL#",
+    "#############..###..................####",
+    "#................#.....................#",
+    "#................#.....................#",
+    "#................####################..#",
+    "#####################################VV#",
+    "########################################",
     "########################################"
   ],
   "spawns": {
-    "air": [
-      4,
-      18
-    ],
     "fire": [
-      6,
+      3,
       18
     ],
     "water": [
+      5,
+      18
+    ],
+    "air": [
       8,
       18
     ]
@@ -57,11 +57,10 @@
   "entities": [
     {
       "id": "aclock",
-      "type": "button",
-      "x": 1,
-      "y": 19,
-      "mode": "timed",
-      "duration": 345,
+      "type": "turbine",
+      "x": 16,
+      "y": 18,
+      "duration": 220,
       "targets": [
         "lift",
         "drop1"
@@ -73,10 +72,11 @@
       "x": 38,
       "y": 8,
       "mode": "timed",
-      "duration": 90,
+      "duration": 60,
       "targets": [
         "drop1",
-        "drop2"
+        "drop2",
+        "drop3"
       ]
     },
     {
@@ -85,7 +85,7 @@
       "x": 38,
       "y": 13,
       "mode": "timed",
-      "duration": 90,
+      "duration": 180,
       "targets": [
         "drop2",
         "drop3"
@@ -134,19 +134,27 @@
     {
       "id": "drop3",
       "type": "fan",
-      "x": 18,
+      "x": 30,
       "y": 13,
       "w": 2,
       "h": 2,
       "strength": 2.7,
-      "invert": true
+      "invert": true,
+      "required": 2
     },
     {
       "id": "sign_clock",
       "type": "sign",
-      "x": 3,
+      "x": 2,
       "y": 16,
       "text": "Each fresh press winds a clock back to full."
+    },
+    {
+      "id": "sign_two",
+      "type": "sign",
+      "x": 22,
+      "y": 12,
+      "text": "This drop wants two clocks."
     },
     {
       "id": "gem_air",
@@ -159,15 +167,15 @@
       "id": "gem_water",
       "type": "gem",
       "element": "water",
-      "x": 33,
-      "y": 10
+      "x": 30,
+      "y": 5
     },
     {
       "id": "gem_fire",
       "type": "gem",
       "element": "fire",
-      "x": 30,
-      "y": 5
+      "x": 25,
+      "y": 11
     },
     {
       "id": "exit_fire",
@@ -180,14 +188,14 @@
       "id": "exit_water",
       "type": "exit",
       "element": "water",
-      "x": 25,
+      "x": 24,
       "y": 16
     },
     {
       "id": "exit_air",
       "type": "exit",
       "element": "air",
-      "x": 30,
+      "x": 27,
       "y": 16
     }
   ]

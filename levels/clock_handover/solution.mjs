@@ -1,14 +1,17 @@
 // Clock Handover: each player's steps (see docs/SOLUTIONS.md).
 // Every wind runs on a timed button standing in its keeper's own pool; a fresh press winds it
 // back to full. Whoever keeps a wind cannot ride it, so somebody already across keeps the next
-// wind for them, and the clock goes round the ring: Air, Water, Fire, Air.
+// wind for them. The last drop stills only while two clocks run at once, so the vault is entered
+// on overlapping clocks in a fixed order: Water's and Fire's for Air, Fire's and Air's for Water,
+// and Air's for Fire while he winds his own and races it.
 import { FOREVER, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, companionScript, go, goHome, jump, until } from '../../kit.mjs';
 
 const P = (c, el) => c.player(el);
-const inCorridor = (p) => p.y + 30 <= 3 * TILE + 1 && p.x >= 15 * TILE;
-const inPool = (p) => p.y >= 4.5 * TILE && p.y < 9.5 * TILE && p.x >= 17 * TILE;
-const inFireHall = (p) => p.y >= 9.5 * TILE && p.y < 14.5 * TILE && p.x >= 17 * TILE;
-const inVault = (p) => p.y >= 14.5 * TILE && p.x >= 17 * TILE;
+export const inCorridor = (p) => p.y + 30 <= 3 * TILE + 1 && p.x >= 15 * TILE;
+export const inPool = (p) => p.y >= 4.5 * TILE && p.y < 9.5 * TILE && p.x >= 17 * TILE;
+export const inFireHall = (p) => p.y >= 9.5 * TILE && p.y < 14.5 * TILE && p.x >= 17 * TILE;
+export const inVault = (p) => p.y >= 14.5 * TILE && p.x >= 17.5 * TILE;
+export const atTurbine = (p) => p.x + 20 > 16 * TILE && p.y >= 17 * TILE && p.x < 17 * TILE;
 const pastDrop2 = (p) => inFireHall(p) || inVault(p);
 const pastDrop1 = (p) => inPool(p) || pastDrop2(p);
 const pastLift = (p) => inCorridor(p) || pastDrop1(p);
@@ -30,10 +33,29 @@ export function* outOfPit(c) {
   yield* until(c, () => c.me.grounded === 1 && c.me.x < 36 * TILE, IN_LEFT, 120, 'out of the pit');
 }
 
-/** Walk into the lift's column once it blows and ride it up, stepping off right into the corridor. */
-export function* rideLift(c) {
+/** Air to her turbine, right of the lift's foot (crossing the column only while it is still). */
+export function* toTurbine(c) {
+  if (atTurbine(c.me)) return;
+  yield* until(c, () => c.ent('lift').s.on === 0 || c.me.x > 15 * TILE, 0, FOREVER, 'the lift to be still');
+  yield* until(c, () => atTurbine(c.me) && c.me.grounded === 1, IN_RIGHT, 300, 'at the turbine');
+}
+
+/** Rising in the lift: hands off until near the top, then right into the corridor. Returns early
+ *  (false) if the wind dies under us and we fall back into the hall. */
+export function* riseThenRight(c, max = 900) {
+  for (let t = 0; t < max; t++) {
+    if (inCorridor(c.me)) return true;
+    if (c.ent('lift').s.on === 0 && c.me.y > 15 * TILE && c.me.grounded === 1) return false;
+    yield c.me.y < 4 * TILE ? IN_RIGHT : 0;
+  }
+  throw new Error(`${c.me.element} never reached the corridor`);
+}
+
+/** Ride the lift: stand still in its column once it blows, then step off right into the corridor. */
+export function* rideLift(c, x) {
   yield* until(c, () => c.ent('lift').s.on === 1, 0, FOREVER, 'the lift to blow');
-  yield* until(c, () => inCorridor(c.me), IN_RIGHT, 900, 'the corridor at the top of the lift');
+  if (c.me.y > 15 * TILE) yield* go(c, x, { tol: 3 });
+  yield* riseThenRight(c);
 }
 
 /** Stand over a drop until its gale stops, and fall through. */
@@ -54,96 +76,112 @@ export function* upTheGale(c) {
   yield* until(c, () => inPool(c.me) && c.me.grounded === 1 && c.me.x > 24 * TILE, IN_RIGHT, 200, 'back on the pool-room floor');
 }
 
-/** Air's sprint: one fresh press, out of the pit, into the lift and up before the clock runs down. */
+/** Air's sprint: off the turbine to the left into the lift (its clock starts as she lets go), hands
+ *  off while it lifts her, into the gem niche on the left at the very top if the gem is still there,
+ *  then off into the corridor. */
 export function* airSprint(c) {
-  if (c.me.x > 3 * TILE) yield* go(c, 1.4, { tol: 4 });
+  yield* toTurbine(c);
+  yield 0;
+  c.flag('air-left@' + c.state.tick);
+  yield* until(c, () => c.me.x + 10 < 14.6 * TILE, IN_LEFT, 120, 'into the lift');
+  for (let t = 0; t < 600; t++) {
+    if (c.me.y < 4 * TILE) break;
+    if (c.ent('lift').s.on === 0 && c.me.grounded === 1) return; // too late: back down, and again
+    yield 0;
+  }
+  if (!c.ent('gem_air').s.gone) yield* until(c, () => c.ent('gem_air').s.gone === 1, IN_LEFT, 200, 'the gem in the niche');
+  yield* until(c, () => pastLift(c.me) || (c.ent('lift').s.on === 0 && c.me.y > 5 * TILE), IN_RIGHT, 600, 'the top of the lift');
+  c.flag('air-top@' + c.state.tick);
+}
+
+/** Fire's race: once Air's vault clock runs, one fresh press of his own and a run to the last drop. */
+export function* fireRace(c) {
+  yield* until(c, () => c.ent('vclock').s.on === 1, 0, FOREVER, "Air's clock in the vault");
+  if (!inPit(c.me)) yield* go(c, 38.2, { tol: 4 });
   yield IN_INTERACT;
   yield 0;
-  c.flag('air-pressed@' + c.state.tick);
-  for (let t = 0; t < 10; t++) yield IN_RIGHT | IN_JUMP;
-  if (!c.ent('gem_air').s.gone) {
-    // up the lift against its right wall, then into the gem niche on the left at the very top
-    yield* until(c, () => c.me.y < 4 * TILE, IN_RIGHT, 400, 'near the top of the lift');
-    yield* until(c, () => c.ent('gem_air').s.gone === 1, IN_LEFT, 200, 'the gem in the niche');
-  }
-  yield* until(c, () => pastLift(c.me), IN_RIGHT, 600, 'the top of the lift');
-  c.flag('air-top@' + c.state.tick);
+  c.flag('fire-pressed@' + c.state.tick);
+  yield* outOfPit(c);
+  yield* go(c, 30.5, { tol: 3 });
+  yield* until(c, () => inVault(c.me) || c.ent('drop3').s.on === 1, 0, 300, 'down the last drop');
+  if (inVault(c.me)) c.flag('fire-down@' + c.state.tick);
 }
 
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
   {
-    say: 'Keeping the lift for Fire and Water',
+    say: 'Keeping the lift for Fire and Water at my turbine',
     done: (c) => pastLift(c.me) || (pastDrop1(P(c, 'fire')) && inPool(P(c, 'water')) && inPit(P(c, 'water'))),
     *run(c) {
-      yield* go(c, 1.4, { tol: 4 });
+      yield* toTurbine(c);
       yield* keep(c, () => pastDrop1(P(c, 'fire')) && inPool(P(c, 'water')) && inPit(P(c, 'water')));
     },
   },
-  { say: 'Winding my clock one last time and racing it up the lift', done: (c) => pastLift(c.me), *run(c) { yield* airSprint(c); } },
+  { say: 'Letting go of my turbine and racing its clock up the lift', done: (c) => pastLift(c.me), *run(c) { yield* airSprint(c); } },
   { say: 'Waiting for Water to keep the drop for me', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
   { say: 'Dropping on while Water keeps the wind down', done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
-  { say: "Dropping into the vault on Fire's clock", done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 18.5, () => inVault(c.me)); } },
+  { say: 'Into the vault while Water and Fire both wind', done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 30.5, () => inVault(c.me)); } },
   {
-    say: 'Keeping the last drop for Fire',
+    say: 'Keeping my clock in the vault for Water and Fire',
     done: (c) => inVault(P(c, 'fire')),
     *run(c) {
       yield* go(c, 38.2, { tol: 4 });
       yield* keep(c, () => inVault(P(c, 'fire')));
     },
   },
-  { say: 'Going home', done: (c) => c.me.inDoor === 1, *run(c) { yield* outOfPit(c); yield* go(c, 30, { tol: 3 }); } },
+  { say: 'Going home', done: (c) => c.me.inDoor === 1, *run(c) { yield* outOfPit(c); yield* go(c, 27, { tol: 3 }); } },
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
-  { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c); } },
+  { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c, 13); } },
   { say: 'Dropping into the pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
-  {
-    say: 'Taking my gem on the way',
-    done: (c) => c.ent('gem_fire').s.gone === 1 || pastDrop2(c.me),
-    *run(c) { yield* go(c, 30, { tol: 3 }); yield* jump(c, 0); },
-  },
   { say: 'Dropping on while Water keeps the wind down', done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
   {
-    say: 'Keeping both drops for Water and Air',
+    say: 'Taking my gem on the way to my lava',
+    done: (c) => c.ent('gem_fire').s.gone === 1 || inVault(c.me),
+    *run(c) { yield* outOfPit(c); yield* go(c, 25, { tol: 3 }); yield* jump(c, 0); },
+  },
+  {
+    say: 'Keeping my clock for Air and Water',
     done: (c) => inVault(P(c, 'water')) && inVault(P(c, 'air')),
     *run(c) {
       yield* go(c, 38.2, { tol: 4 });
       yield* keep(c, () => inVault(P(c, 'water')) && inVault(P(c, 'air')));
     },
   },
-  { say: "Waiting for Air's wind, then going down last", done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 18.5, () => inVault(c.me)); } },
+  { say: "Winding my clock and racing it to the last drop while Air keeps hers", done: (c) => inVault(c.me), *run(c) { yield* fireRace(c); } },
   { say: 'Going home', done: (c) => c.me.inDoor === 1, *run(c) { yield* go(c, 21, { tol: 3 }); } },
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
-  { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c); } },
+  { say: "Riding Air's lift", done: (c) => pastLift(c.me), *run(c) { yield* rideLift(c, 14); } },
   { say: 'Dropping into my pool room', done: (c) => pastDrop1(c.me), *run(c) { yield* takeDrop(c, 35.5, () => pastDrop1(c.me)); } },
   {
-    say: 'Keeping both drops for Air and Fire',
-    done: (c) => pastDrop2(P(c, 'air')) && pastDrop2(P(c, 'fire')),
+    say: 'Taking my gem',
+    done: (c) => c.ent('gem_water').s.gone === 1 || pastDrop2(c.me),
+    *run(c) { yield* outOfPit(c); yield* go(c, 30, { tol: 3 }); yield* jump(c, 0); },
+  },
+  {
+    say: 'Keeping my clock until Air is in the vault',
+    done: (c) => inVault(P(c, 'air')) && pastDrop2(P(c, 'fire')),
     *run(c) {
       if (inFireHall(c.me)) yield* upTheGale(c); // went down too early: back up through the wind
       yield* go(c, 38.2, { tol: 4 });
-      yield* keep(c, () => pastDrop2(P(c, 'air')) && pastDrop2(P(c, 'fire')));
+      yield* keep(c, () => inVault(P(c, 'air')) && pastDrop2(P(c, 'fire')));
     },
   },
   { say: "Going down on Fire's clock", done: (c) => pastDrop2(c.me), *run(c) { yield* takeDrop(c, 22.5, () => pastDrop2(c.me)); } },
-  {
-    say: 'Taking my gem in the fire hall',
-    done: (c) => c.ent('gem_water').s.gone === 1 || inVault(c.me),
-    *run(c) { yield* go(c, 33, { tol: 3 }); yield* jump(c, 0); },
-  },
-  { say: "Into the vault on Fire's clock", done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 18.5, () => inVault(c.me)); } },
-  goHome(25),
+  { say: "Into the vault on Fire's and Air's clocks", done: (c) => inVault(c.me), *run(c) { yield* takeDrop(c, 30.5, () => inVault(c.me)); } },
+  goHome(24),
 ];
 
-// ---- Shortcuts that must fail: each skips one handover by having a keeper beat its own clock. ----
+// ---- Shortcuts that must fail. ----
 const step = (say, done, run) => ({ say, done, run });
 const waitUntil = (say, pred) => step(say, pred, function* (c) { yield* until(c, () => pred(c), 0, FOREVER, say); });
-const swap = (steps, say, repl) => steps.map((s) => (s.say === say ? repl : s));
+const swap = (steps, say, repl) => { if (!steps.some((s) => s.say === say)) throw new Error('no step ' + say); return steps.map((s) => (s.say === say ? repl : s)); };
+const before = (steps, say, extra) => { const k = steps.findIndex((s) => s.say === say); if (k < 0) throw new Error('no step ' + say); return [...steps.slice(0, k), extra, ...steps.slice(k)]; };
 /** One fresh press of the clock under me, then out of the pit and straight for a drop, no partner keeping it. */
 const raceOwnClock = (x, pred, what) => function* (c) {
   yield* go(c, 38.2, { tol: 4 });
@@ -154,32 +192,63 @@ const raceOwnClock = (x, pred, what) => function* (c) {
   yield* until(c, () => pred(c), 0, 240, what);
 };
 
-// A. Air beats her own clock past the first drop: she keeps the lift for Fire and Water as usual,
-//    but Water does not wind the drop for Air until Air is through (so she never does).
+// A. Fire and Water race the lift and corridor on a single press, already standing in the lift's
+//    column when Air presses, and Air never presses again.
+const inColumn = (p) => p.x >= 13 * TILE - 2 && p.x + 22 <= 15 * TILE + 6 && p.y > 15 * TILE;
 const cheatA = {
   air: companionScript([
-    step('Keeping the lift', (c) => pastLift(c.me) || (pastDrop1(P(c, 'fire')) && pastDrop1(P(c, 'water'))), function* (c) {
-      yield* go(c, 1.4, { tol: 4 });
-      yield* keep(c, () => pastDrop1(P(c, 'fire')) && pastDrop1(P(c, 'water')));
+    step('One touch only, then ride with them', (c) => pastLift(c.me), function* (c) {
+      // wait beside the turbine (not on it) until both stand in the still column, then one touch
+      yield* until(c, () => c.me.x > 14.9 * TILE, IN_RIGHT, 300, 'past the column');
+      yield* until(c, () => inColumn(P(c, 'fire')) && inColumn(P(c, 'water')) && P(c, 'fire').grounded === 1 && P(c, 'water').grounded === 1, 0, 900, 'both in the column');
+      yield* until(c, () => atTurbine(c.me), IN_RIGHT, 60, 'onto the turbine');
+      yield* airSprint(c);
     }),
-    step('One press, then race', (c) => pastLift(c.me), function* (c) { yield* airSprint(c); }),
-    step('Straight through the first drop', (c) => pastDrop1(c.me), function* (c) {
-      yield* go(c, 35.5, { tol: 3 });
-      yield* until(c, () => pastDrop1(c.me), 0, 240, 'air through the first drop on her own clock');
-    }),
-    ...air.filter((st) => ['Dropping on while Water keeps the wind down', "Dropping into the vault on Fire's clock", 'Keeping the last drop for Fire', 'Going home'].includes(st.say)),
+    ...air.slice(2),
   ]),
-  fire: companionScript(fire),
-  water: companionScript((() => {
-    const k = water.findIndex((st) => st.say === 'Keeping both drops for Air and Fire');
-    return [...water.slice(0, k), waitUntil('Not winding for Air', (c) => pastDrop1(P(c, 'air'))), ...water.slice(k)];
-  })()),
+  fire: companionScript([
+    step('Into the column before the press', (c) => pastLift(c.me) || inColumn(c.me), function* (c) { yield* go(c, 13, { tol: 3 }); }),
+    step('Up and along on one press', (c) => pastDrop1(c.me), function* (c) {
+      yield* until(c, () => c.ent('lift').s.on === 1, 0, 900, 'the single touch');
+      if (!(yield* riseThenRight(c))) throw new Error(`${c.me.element} fell back: the single touch ran out on the lift`);
+      yield* until(c, () => pastDrop1(c.me), IN_RIGHT, 400, 'fire through the first drop on a single press');
+    }),
+    ...fire.slice(2),
+  ]),
+  water: companionScript([
+    step('Into the column before the press', (c) => pastLift(c.me) || inColumn(c.me), function* (c) { yield* go(c, 14, { tol: 3 }); }),
+    step('Up and along on one press', (c) => pastDrop1(c.me), function* (c) {
+      yield* until(c, () => c.ent('lift').s.on === 1, 0, 900, 'the single touch');
+      if (!(yield* riseThenRight(c))) throw new Error(`${c.me.element} fell back: the single touch ran out on the lift`);
+      yield* until(c, () => pastDrop1(c.me), IN_RIGHT, 400, 'water through the first drop on a single press');
+    }),
+    ...water.slice(2),
+  ]),
 };
 
-// B. Water winds her own drop and runs for it, so Fire need not be below first to keep it for her.
+// B. Air beats her own clock past the first drop: Water does not wind it for her.
 const cheatB = {
   air: companionScript(air),
-  fire: companionScript(swap(fire, 'Keeping both drops for Water and Air',
+  fire: companionScript(fire),
+  water: companionScript(before(water, 'Keeping my clock until Air is in the vault', waitUntil('Not winding for Air', (c) => pastDrop1(P(c, 'air'))))),
+};
+
+// C. One clock is enough for the last drop: Water stops winding once Air is past the second drop,
+//    so Air tries the vault on Fire's clock alone.
+const cheatC = {
+  air: companionScript(air),
+  fire: companionScript(fire),
+  water: companionScript(swap(water, 'Keeping my clock until Air is in the vault',
+    step('Keeping only until Air is past the second drop', (c) => pastDrop2(P(c, 'air')) && pastDrop2(P(c, 'fire')), function* (c) {
+      yield* go(c, 38.2, { tol: 4 });
+      yield* keep(c, () => pastDrop2(P(c, 'air')) && pastDrop2(P(c, 'fire')));
+    }))),
+};
+
+// D. Water winds her own way down the second drop, so Fire need not be below first to keep it.
+const cheatD = {
+  air: companionScript(air),
+  fire: companionScript(swap(fire, 'Keeping my clock for Air and Water',
     step('Keeping only once Water is down by herself', (c) => inVault(P(c, 'water')) && inVault(P(c, 'air')), function* (c) {
       yield* until(c, () => pastDrop2(P(c, 'water')), 0, FOREVER, 'Water down by herself');
       yield* go(c, 38.2, { tol: 4 });
@@ -189,11 +258,12 @@ const cheatB = {
     step('Down on my own clock', (c) => pastDrop2(c.me), raceOwnClock(22.5, (c) => pastDrop2(c.me), 'water down the second drop on her own clock')))),
 };
 
-// C. Fire winds the last drop himself, so Air need not be first into the vault to keep it for him.
-const cheatC = {
-  air: companionScript(swap(air, 'Keeping the last drop for Fire', waitUntil('Not keeping for Fire', (c) => inVault(P(c, 'fire'))))),
-  fire: companionScript(swap(fire, "Waiting for Air's wind, then going down last",
-    step('Down on my own clock', (c) => inVault(c.me), raceOwnClock(18.5, (c) => inVault(c.me), 'fire down the last drop on his own clock')))),
+// E. Fire races his own clock to the last drop with nobody keeping a second one (Air goes home).
+const cheatE = {
+  air: companionScript(swap(air, 'Keeping my clock in the vault for Water and Fire',
+    waitUntil('Not keeping for Fire', (c) => inVault(P(c, 'water')) ? inVault(P(c, 'fire')) : false))),
+  fire: companionScript(swap(fire, "Winding my clock and racing it to the last drop while Air keeps hers",
+    step('Down on my own clock', (c) => inVault(c.me), raceOwnClock(30.5, (c) => inVault(c.me), 'fire down the last drop on his own clock')))),
   water: companionScript(water),
 };
 
@@ -204,17 +274,19 @@ export const solutions = {
       elements: ['fire', 'water', 'air'],
       companions: { fire, water, air },
       shortcuts: [
-        { name: 'Air beats her own clock past the first drop, nobody keeping it for her', scripts: cheatA, maxTicks: 4000 },
-        { name: 'Water winds her own way down the second drop', scripts: cheatB, maxTicks: 4000 },
-        { name: 'Fire winds his own way down the last drop', scripts: cheatC, maxTicks: 5000 },
+        { name: 'Fire and Water race the lift and corridor on a single press of Air\'s clock', scripts: cheatA, maxTicks: 3000 },
+        { name: 'Air beats her own clock past the first drop, nobody keeping it for her', scripts: cheatB, maxTicks: 4000 },
+        { name: 'One clock is enough for the last drop (Air tries it on Fire\'s alone)', scripts: cheatC, maxTicks: 5000 },
+        { name: 'Water winds her own way down the second drop', scripts: cheatD, maxTicks: 5000 },
+        { name: 'Fire races his own clock to the last drop with nobody keeping a second', scripts: cheatE, maxTicks: 6000 },
       ],
     },
   ],
   roles: {
     'fire,water,air': {
-      air: 'Keeps the lift for Fire and Water, winds it once more and races it up; first into the vault, keeps the last drop for Fire.',
-      water: 'Keeps the first two drops for Air and Fire from her pool, so she goes down after them.',
-      fire: 'Keeps the second and third drops for Water and Air from his lava, so he goes down last.',
+      air: 'Keeps the lift for Fire and Water, winds it once more and races it up; first into the vault on two partners\' clocks, keeps hers there for Water and Fire.',
+      water: 'Keeps the first drops for Air and Fire from her pool, and with Fire sends Air into the vault, so she goes down after them.',
+      fire: 'Keeps his clock for Air and Water from his lava, then winds it once more and races it to the last drop while Air keeps hers.',
     },
   },
 };
