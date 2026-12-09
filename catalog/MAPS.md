@@ -11047,6 +11047,56 @@ Entities:
   X  exit_air     exit       at (21,16)  air
 ```
 
+## Freight Order (`freight_order`) — 3p, core `the-pusher-rides-up-before-his-own-stone`
+
+```
+Freight Order (freight_order) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ##########.....................#########
+ 6  #^...#####.....................#########
+ 7  #^XXX#####.....................#########
+ 8  #^XXX.........p................#########
+ 9  #^####DDD###########.###################
+10  #^####...###########.###################
+11  #^####...###########.###################
+12  #^####...###########.###################
+13  #^####.....T.......#.#........##*..#####
+14  #^####......*......#.#........##...#####
+15  #^####.............#.#........##...#####
+16  #^......@..@.@*.....O............l.#####
+17  ####################=<<<<<<<##WW########
+18  ####################E###################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (8,16)  earth (13,16)  air (11,16)
+Entities:
+  O  stone        boulder    at (20,16)
+  E  lift         elevator   at (20,18)  <- turbine  speed 2  path (20,18)-(20,9)
+  T  turbine      turbine    at (11,13)  -> lift, creep  duration 120
+  >  creep        belt       at (21,17)  4x1  <- turbine  speed -0.5  invert
+  >  belt         belt       at (25,17)  3x1  <- lever  speed -2
+  l  lever        lever      at (33,16)  -> belt
+  p  scale        plate      at (14,8)  -> bridge, breeze  weight heavy
+  D  bridge       door       at (6,9)  3x1  <- scale  invert
+  ^  breeze       fan        at (1,6)  1x11  <- scale  strength 0.9  invert
+  X  exit_9       exit       at (2,7)  air
+  X  exit_10      exit       at (3,7)  water
+  X  exit_11      exit       at (4,7)  earth
+  *  gem_water    gem        at (32,13)  water
+  *  gem_earth    gem        at (12,14)  earth
+  *  gem_air      gem        at (14,16)  air
+  "  sign_15      sign       at (22,13)  "The lift takes one at a time."
+```
+
 ## Quartet (`quartet`) — 4p, core `one-lock-per-element`
 
 ```
