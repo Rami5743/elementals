@@ -1,0 +1,192 @@
+{
+  "id": "hatted_scale",
+  "name": "Hatted Scale",
+  "order": 199,
+  "description": "A scale hangs over a trapdoor that drops anything heavy. Earth is the obvious weight for it, and the wrong one, until the stone is somewhere else.",
+  "supports": [
+    [
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "With Earth on Water's head the gate opens, but then who walks through it?",
+    "A stone lying on a grating goes onto the head of whoever jumps up under it.",
+    "Stone on Water at the scale, Earth through and onto the plate inside. Then Water carries the stone in and walks it under the low shelf.",
+    "The stone cannot follow you past the shelf, and the door home wants it on the post. Who is left to ride Water to the second scale?"
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##############.........................#",
+    "##############.........................#",
+    "##############.........................#",
+    "##############..........=#########.....#",
+    "##############...........#########.....#",
+    "##############..........###########....#",
+    "######################..###########....#",
+    "#....########....................###...#",
+    "#....########....................###...#",
+    "#................................####..#",
+    "#...##########...................####..#",
+    "#................................#####.#",
+    "#......................................#",
+    "##############...#....=#################",
+    "#########...##===#.....#################",
+    "#########........#....##################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      7,
+      16
+    ],
+    "earth": [
+      5,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "trapdoor",
+      "type": "door",
+      "x": 18,
+      "y": 17,
+      "w": 4,
+      "h": 1
+    },
+    {
+      "id": "trap_plate",
+      "type": "plate",
+      "x": 18,
+      "y": 16,
+      "w": 4,
+      "weight": "heavy",
+      "targets": [
+        "trapdoor"
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 19,
+      "y": 15,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 6,
+      "y": 13
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 25,
+      "y": 11,
+      "h": 6
+    },
+    {
+      "id": "post",
+      "type": "plate",
+      "x": 32,
+      "y": 16,
+      "weight": "heavy",
+      "targets": [
+        "gate",
+        "home_door",
+        "hatch"
+      ]
+    },
+    {
+      "id": "trapdoor2",
+      "type": "door",
+      "x": 14,
+      "y": 7,
+      "w": 10,
+      "h": 1
+    },
+    {
+      "id": "trap_plate2",
+      "type": "plate",
+      "x": 14,
+      "y": 6,
+      "w": 10,
+      "weight": "heavy",
+      "targets": [
+        "trapdoor2"
+      ]
+    },
+    {
+      "id": "scale2",
+      "type": "plate",
+      "x": 14,
+      "y": 5,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "home_door",
+        "hatch"
+      ]
+    },
+    {
+      "id": "home_door",
+      "type": "door",
+      "x": 12,
+      "y": 19,
+      "h": 1,
+      "required": 2,
+      "latch": true
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 22,
+      "y": 10,
+      "w": 2,
+      "h": 1,
+      "required": 2,
+      "latch": true
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 9,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 11,
+      "y": 18
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 18,
+      "y": 13
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 23,
+      "y": 14
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 11,
+      "text": "The trapdoor drops anything heavy."
+    }
+  ]
+}
