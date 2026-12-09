@@ -6447,6 +6447,49 @@
   ]
  },
  {
+  "id": "freight_order",
+  "name": "Freight Order",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-pusher-rides-up-before-his-own-stone",
+  "ideas": [
+   "unloader-rides-ahead-of-the-cargo",
+   "belt-cargo",
+   "lift-sheds-its-load",
+   "twist-order"
+  ],
+  "order": 300,
+  "line": "the pusher has to ride up ahead of his own load. One lift, one tile wide, takes one thing at a time; only Earth can push the stone off it at the top, so Earth must already be upstairs when the stone arrives, and the stone is then put on the lift by a belt only Water can start.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:lever",
+   "ent:plate",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:invert:belt",
+   "opt:invert:door",
+   "opt:invert:fan",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "frost_authority",
   "name": "Frost Authority",
   "source": "mine",

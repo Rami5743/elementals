@@ -1,0 +1,195 @@
+{
+  "id": "freight_order",
+  "name": "Freight Order",
+  "order": 300,
+  "description": "Only Earth can push the stone off the lift upstairs, and the lift takes one at a time.",
+  "supports": [
+    [
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Who is going to push the stone off the lift when it arrives upstairs?",
+    "Earth rides up first. The belt downstairs brings the stone to the lift, and only Water can reach its lever.",
+    "Park the stone next to its plate, not on it: the plate stills the draught Air needs to come up."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##########.....................#########",
+    "#....#####.....................#########",
+    "#....#####.....................#########",
+    "#..............................#########",
+    "#.####...###########.###################",
+    "#.####...###########.###################",
+    "#.####...###########.###################",
+    "#.####...###########.###################",
+    "#.####.............#.#........##...#####",
+    "#.####.............#.#........##...#####",
+    "#.####.............#.#........##...#####",
+    "#..................................#####",
+    "####################=.......##WW########",
+    "####################.###################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      8,
+      16
+    ],
+    "earth": [
+      13,
+      16
+    ],
+    "air": [
+      11,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 20,
+      "y": 16
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 20,
+      "y": 18,
+      "w": 1,
+      "path": [
+        [
+          20,
+          18
+        ],
+        [
+          20,
+          9
+        ]
+      ],
+      "speed": 2
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 11,
+      "y": 13,
+      "duration": 120,
+      "targets": [
+        "lift",
+        "creep"
+      ]
+    },
+    {
+      "id": "creep",
+      "type": "belt",
+      "x": 21,
+      "y": 17,
+      "w": 4,
+      "speed": -0.5,
+      "invert": true
+    },
+    {
+      "id": "belt",
+      "type": "belt",
+      "x": 25,
+      "y": 17,
+      "w": 3,
+      "speed": -2
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 33,
+      "y": 16,
+      "targets": [
+        "belt"
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 14,
+      "y": 8,
+      "targets": [
+        "bridge",
+        "breeze"
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "door",
+      "x": 6,
+      "y": 9,
+      "w": 3,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 1,
+      "y": 6,
+      "w": 1,
+      "h": 11,
+      "strength": 0.9,
+      "invert": true
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 2,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 3,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 32,
+      "y": 13
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 12,
+      "y": 14
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 14,
+      "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 13,
+      "text": "The lift takes one at a time."
+    }
+  ]
+}
