@@ -1,0 +1,161 @@
+{
+  "id": "two_wells",
+  "name": "Two Wells",
+  "order": 201,
+  "description": "Each well lifts only what can stand on it.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Look at what is standing on each well when its lift comes up.",
+    "Water can stand on her own well, and Fire on his. Fire can stand on Water's well only while it is ice, and Water on Fire's only on something that floats.",
+    "Water: step on the pad to freeze the well, step off to let the lift come down, then step back on once Fire is on the ice. Later, float the crate in the lava and ride it up while Fire pulls the lever."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#################......................#",
+    "#################......................#",
+    "#################......................#",
+    "#################.....#................#",
+    "##################.#####=###############",
+    "#......................#.###############",
+    "#......................#.###############",
+    "#......................#.###############",
+    "#.........###............###############",
+    "#........................###############",
+    "######=#################L###############",
+    "######.#################.###############",
+    "######.#################################",
+    "######.#...............................#",
+    "######.#...............................#",
+    "######.#...............................#",
+    "######.................................#",
+    "######W#################################",
+    "######.#################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      12,
+      18
+    ],
+    "fire": [
+      15,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "well",
+      "type": "pool",
+      "x": 6,
+      "y": 19,
+      "w": 1,
+      "duration": 900
+    },
+    {
+      "id": "lift_w",
+      "type": "elevator",
+      "x": 6,
+      "y": 20,
+      "w": 1,
+      "path": [
+        [
+          6,
+          20
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "mode": "powered",
+      "speed": 1.2
+    },
+    {
+      "id": "lift_l",
+      "type": "elevator",
+      "x": 24,
+      "y": 13,
+      "w": 1,
+      "path": [
+        [
+          24,
+          13
+        ],
+        [
+          24,
+          6
+        ]
+      ],
+      "mode": "powered",
+      "speed": 1.2
+    },
+    {
+      "id": "call",
+      "type": "plate",
+      "x": 11,
+      "y": 18,
+      "targets": [
+        "lift_w"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 11,
+      "y": 9,
+      "targets": [
+        "well"
+      ]
+    },
+    {
+      "id": "pk",
+      "type": "plate",
+      "x": 11,
+      "y": 9,
+      "targets": [
+        "lift_w",
+        "lift_l"
+      ]
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 28,
+      "y": 5,
+      "targets": [
+        "lift_l"
+      ]
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 20,
+      "y": 5
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 34,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 4
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 16,
+      "text": "A well lifts what can stand on it."
+    }
+  ]
+}
