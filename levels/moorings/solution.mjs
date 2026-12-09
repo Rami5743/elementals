@@ -168,12 +168,12 @@ const air = [
 const water = [
   {
     say: 'Waiting for the stone to fall',
-    done: (c) => (stoneIn(c) && !shelved(c, 'air')) || onA(c),
+    done: (c) => (stoneIn(c) && !shelved(c, 'air')) || onA(c) || laneOpen(c),
     *run(c) { yield* until(c, () => stoneIn(c) && !shelved(c, 'air'), 0, FOREVER); },
   },
   {
     say: 'Up the stone to my freeze pad',
-    done: (c) => (frozen(c) && onShelf(c)) || onA(c),
+    done: (c) => (frozen(c) && onShelf(c)) || onA(c) || laneOpen(c),
     *run(c) {
       if (!onShelf(c)) {
         yield* overCurb(c);
@@ -186,7 +186,7 @@ const water = [
   },
   {
     say: 'Keeping the lake frozen while Earth pushes the stone onto mark A',
-    done: (c) => onA(c) && lofted(c, 'earth'),
+    done: (c) => (onA(c) && lofted(c, 'earth')) || laneOpen(c),
     *run(c) {
       if (!onShelf(c) || Math.abs(c.tx - 11.5) > 0.4) yield* go(c, 11, { tol: 3 });
       yield* until(c, () => onA(c) && lofted(c, 'earth'), 0, FOREVER);
@@ -378,13 +378,149 @@ const earth = [
   goHome(35),
 ];
 
+// ---- Shortcuts that must fail -------------------------------------------------------------
+const waitT = (c, pred) => until(c, pred, 0, 6000, 'a partner');
+const COMP = { fire, water, earth, air };
+/** Play a player's own steps from the step whose `say` starts with `from`, stopping before the
+ *  step whose `say` starts with `stop` (or at the end). */
+function* steps(c, el, from, stop) {
+  const all = COMP[el];
+  const a = from ? all.findIndex((st) => st.say.startsWith(from)) : 0;
+  const b = stop ? all.findIndex((st) => st.say.startsWith(stop)) : all.length;
+  if (a < 0 || b < 0) throw new Error(`no step "${from}" / "${stop}"`);
+  for (let n = 0; n < 50; n++) {
+    const st = all.slice(a, b).find((x) => !x.done(c));
+    if (!st) return;
+    yield* st.run(c);
+    yield 0;
+  }
+}
+const stepsUntil = (c, el, stop) => steps(c, el, null, stop);
+const whole = (el) => function* (c) { yield* steps(c, el, null, null); };
+
+/** 1. Earth stands on mark A himself (the stone stays where it fell), Fire and Air ride up, and
+ *  Earth then leaves the mark for the lift. The lift stops the moment he steps off. */
+const holdAEarth = function* (c) {
+  yield* waitT(c, () => frozen(c) && stoneIn(c));
+  yield* overCurb(c);
+  yield* go(c, 8, { tol: 3 });
+  yield* leap(c, 10); // over the stone, leaving it where it fell
+  yield* go(c, 12, { tol: 3 }); // on mark A: the lift runs for as long as he stands there
+  yield* waitT(c, () => lofted(c, 'fire') && lofted(c, 'air'));
+  yield* go(c, 7, { tol: 4 });
+  yield* backOverCurb(c);
+  yield* rideUp(c);
+};
+const holdAFire = function* (c) {
+  yield* waitT(c, () => onA(c));
+  yield* rideUp(c);
+  yield* go(c, 8, { tol: 3 });
+  yield* waitT(c, () => c.ent('inner').s.open >= 90);
+};
+const holdAAir = function* (c) {
+  yield* stepsUntil(c, 'air', 'Up the lift');
+  yield* waitT(c, () => onA(c) && lofted(c, 'fire'));
+  yield* rideUp(c);
+  yield* go(c, 6, { tol: 4 });
+  yield* waitT(c, () => c.ent('inner').s.open >= 90);
+};
+const holdAWater = function* (c) {
+  yield* stepsUntil(c, 'water', 'Keeping the lake frozen');
+  yield* waitT(c, () => false);
+};
+
+/** 2. Earth pushes the stone west, towards the bank and the lift, to take it up into the loft. */
+const westEarth = function* (c) {
+  yield* waitT(c, () => frozen(c) && stoneIn(c));
+  yield* overCurb(c);
+  yield* go(c, 8, { tol: 3 });
+  yield* leap(c, 10); // round to the stone's east side
+  yield* until(c, () => stone(c).x <= 6 * TILE + 1, IN_LEFT, 600, 'the stone to the curb');
+  yield* until(c, () => stone(c).x < 5 * TILE, IN_LEFT, 600, 'the stone over the curb onto the bank');
+};
+
+/** 3. Air goes for the winch without the lift: up through the loft's gap from the shelf's end. */
+const gapAir = function* (c) {
+  yield* stepsUntil(c, 'air', 'Back over the lake');
+  yield* go(c, 23, { tol: 4 });
+  for (let t = 0; t < 20; t++) yield IN_JUMP;
+  for (let t = 0; t < 200 && c.me.grounded !== 1; t++) yield IN_JUMP | (c.tx > 22.6 ? IN_LEFT : 0);
+  if (!inLoft(c)) throw new Error('air could not reach the loft from below');
+  yield* go(c, 27, { tol: 4 });
+  yield* interact(c);
+};
+
+/** 4. Earth holds mark B himself while Fire waits in the exit gateway to hold the gate on his head;
+ *  then Earth leaves the mark and climbs up behind him. */
+const bEarth = function* (c) {
+  yield* stepsUntil(c, 'earth', 'Back down the lift shaft');
+  yield* waitT(c, () => laneOpen(c) && lofted(c, 'water') && tx(c, 'water') > 3);
+  yield* dropEast(c); // east, not back down the lift
+  yield* waitT(c, () => frozen(c) && shelved(c, 'water'));
+  yield* go(c, 17, { tol: 3 }); // on mark B: the gate opens for as long as he stands there
+  yield* waitT(c, () => Math.abs(tx(c, 'fire') - 30.5) < 0.4 && P(c, 'fire').grounded === 1);
+  yield* go(c, 25, { tol: 4 });
+  yield* waitT(c, () => Math.abs(tx(c, 'water') - 27.5) < 0.3 && P(c, 'water').grounded === 1);
+  yield* climbOnto(c, 'water'); yield* upOntoGallery(c);
+  yield* goHome(35).run(c);
+};
+const bWater = function* (c) {
+  yield* stepsUntil(c, 'water', 'Keeping the lake frozen while you are on it');
+  yield* waitT(c, () => Math.abs(tx(c, 'earth') - 17.5) < 0.4);
+  yield* go(c, 27, { tol: 3 });
+  yield* waitT(c, () => up(c, 'earth'));
+  yield* goHome(37).run(c);
+};
+const bFire = function* (c) {
+  yield* stepsUntil(c, 'fire', 'Up to the gallery');
+  yield* go(c, 25, { tol: 4 });
+  yield* waitT(c, () => Math.abs(tx(c, 'water') - 27.5) < 0.3 && P(c, 'water').grounded === 1);
+  yield* climbOnto(c, 'water'); yield* upOntoGallery(c);
+  yield* waitT(c, () => c.ent('gate').s.open >= 90);
+  yield* go(c, 30, { tol: 3 }); // stand in the gateway
+  yield* waitT(c, () => up(c, 'earth'));
+  yield* goHome(33).run(c);
+};
+
+/** 5. The stone is pushed on past mark B to the foot of the gallery as everybody's step. */
+const stepEarth = function* (c) {
+  yield* stepsUntil(c, 'earth', 'Pushing the stone from mark A');
+  yield* waitT(c, () => frozen(c) && shelved(c, 'water') && tx(c, 'fire') > 28);
+  yield* overCurb(c); yield* go(c, 11, { tol: 3 });
+  yield* until(c, () => stone(c).x >= 26.95 * TILE, IN_RIGHT, 1500, 'the stone to the gallery foot');
+  yield* waitT(c, () => up(c, 'fire'));
+  yield* leap(c, 27); // onto the stone
+  yield* upOntoGallery(c);
+  yield* goHome(35).run(c);
+};
+const stepFire = function* (c) {
+  yield* stepsUntil(c, 'fire', 'Up to the gallery');
+  yield* go(c, 32, { tol: 4 }); // out of the stone's way, into the corridor
+  yield* waitT(c, () => stone(c).x >= 26.9 * TILE && tx(c, 'earth') < 26.9);
+  yield* go(c, 28, { tol: 4 });
+  yield* leap(c, 27); // onto the stone
+  yield* upOntoGallery(c);
+  yield* goHome(33).run(c);
+};
+const stepWater = function* (c) {
+  yield* stepsUntil(c, 'water', 'Keeping the lake frozen while you are on it');
+  yield* waitT(c, () => up(c, 'fire') && up(c, 'earth'));
+  yield* goHome(37).run(c);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       companions: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth holds mark A himself and rides up after Fire and Air', scripts: { fire: holdAFire, water: holdAWater, earth: holdAEarth, air: holdAAir } },
+        { name: 'The stone is pushed west to go up the lift into the loft', scripts: { fire: whole('fire'), water: whole('water'), earth: westEarth, air: whole('air') } },
+        { name: 'Air reaches the winch through the gap from below, without the lift', scripts: { fire: whole('fire'), water: whole('water'), earth: whole('earth'), air: gapAir } },
+        { name: 'Earth holds mark B himself and Fire holds the gate on his head', scripts: { fire: bFire, water: bWater, earth: bEarth, air: whole('air') } },
+        { name: 'The stone is pushed on to the foot of the gallery as a step', scripts: { fire: stepFire, water: stepWater, earth: stepEarth, air: whole('air') } },
+      ],
     },
   ],
 };
