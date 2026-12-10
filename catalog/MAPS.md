@@ -17041,3 +17041,61 @@ Entities:
   I  loftice      ice        at (13,7)
   l  winch        lever      at (28,7)  -> lane
 ```
+
+## Held Aloft (`held_aloft`) — 4p, core `somebody-holds-water-up-to-the-pad`
+
+```
+Held Aloft (held_aloft) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #p##################.......#####......f#
+ 2  #^##################.XXXX..#####......^#
+ 3  #^##################.XXXX......D......^#
+ 4  #^########################=#WWWW##=###^#
+ 5  #^########################.#######.###^#
+ 6  #^#########.............^#.#######.###^#
+ 7  #^#########.############^#.#######.###^#
+ 8  #^#########.############^#.#######.###t#
+ 9  #^#########.############^#.#######.###^#
+10  #^#########.############^............#^#
+11  #^#########.############^............#^#
+12  #^#########.############^............#^#
+13  #^.......*...###########^............#^#
+14  #^...........###########^............#^#
+15  #^...*..................^.......*....#^#
+16  #^..........#WWWWWWWWWWW..*..........#.#
+17  #^.......##.############...............#
+18  #^@T@.@.O.@...D..............p.........#
+19  ################WWWWWWWW################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (2,18)  air (4,18)  earth (6,18)  fire (10,18)
+Entities:
+  T  turbine      turbine    at (3,18)  -> gale, gate  duration 200
+  ^  gale         fan        at (1,1)  1x18  <- turbine  strength 2
+  f  pad          freezepad  at (1,1)  -> lake
+  p  aloft        plate      at (1,1)  -> gate
+  W  lake         pool       at (16,19)  8x1  <- pad  duration 300
+  D  gate         door       at (14,18)  <- turbine, aloft (needs 2)
+  O  stone        boulder    at (8,18)
+  p  plate        plate      at (29,18)  -> updraft  weight heavy
+  ^  updraft      fan        at (38,1)  1x15  <- plate  strength 1.54
+  t  torch        torch      at (38,8)  -> crawlgate
+  D  crawlgate    door       at (31,3)  <- torch  latch
+  ^  breeze       fan        at (24,6)  1x10  strength 0.9
+  f  pad2         freezepad  at (38,1)  -> moat
+  W  moat         pool       at (28,4)  4x1  <- pad2  duration 200
+  "  sign_14      sign       at (2,13)  "Up against the pad, Water freezes the lake."
+  "  sign_15      sign       at (25,10)  "Only Air rises here. Climb on her."
+  *  gem_fire     gem        at (9,13)  fire
+  *  gem_water    gem        at (32,15)  water
+  *  gem_earth    gem        at (26,16)  earth
+  *  gem_air      gem        at (5,15)  air
+  X  exit_20      exit       at (21,2)  fire
+  X  exit_21      exit       at (24,2)  water
+  X  exit_22      exit       at (22,2)  earth
+  X  exit_23      exit       at (23,2)  air
+```

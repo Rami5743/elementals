@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 302 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (102)
@@ -1109,7 +1109,7 @@ Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (97)
+## 4 players — this repo (98)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1492,6 +1492,10 @@ Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campai
   - idea: a stone that only moves on Water's ice and is moored by the thaw wherever it was left, so that, floating in her lake, it holds a plate through the thaw that no body can hold, and is a step in the water that only Water can wade out to. Here it is moored twice: first where it runs the lift to the loft, then where it holds the exit gate.
   - ideas: thaw-moors-the-stone, freeze-bridge, twist-order
   - features: ent:boulder ent:door ent:elevator ent:freezepad ent:ice ent:lever ent:plate ent:pool opt:elevator:loop opt:heavy-plate opt:invert:door opt:latch opt:pool-timed opt:wide-door tile:one-way tile:water
+- **Held Aloft** `held_aloft` (4p: fire+water+earth+air) core=`somebody-holds-water-up-to-the-pad` challenge=motor par=4500
+  - idea: a freeze pad nobody can stand on. Both pads hang under the roof of a sealed one-wide shaft, and a freeze pad works in mid-air (measured: it holds its pool frozen for as long as Water is pinned against it). Water can never get up there by herself, so the ice is hers but somebody else has to hold her up: on the left the wind of Air's turbine, on the right Air herself, standing under her in an updraft that lifts only Air and whoever rides her. Whoever holds Water up is the one the ice is hardest for.
+  - ideas: water-held-aloft-on-the-pad, fan-passenger, twist-order
+  - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:pool-timed opt:required:2 opt:turbine-timed tile:one-way tile:water
 
 ## 4 players — campaign (23)
 
