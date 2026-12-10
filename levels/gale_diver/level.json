@@ -36,7 +36,7 @@
   ],
   "spawns": {
     "earth": [
-      15,
+      2,
       18
     ],
     "air": [
@@ -57,14 +57,14 @@
     {
       "id": "stone",
       "type": "boulder",
-      "x": 3,
+      "x": 4,
       "y": 18
     },
     {
       "id": "spinner",
       "type": "turbine",
       "x": 10,
-      "y": 17,
+      "y": 18,
       "targets": [
         "pen"
       ]
@@ -139,9 +139,9 @@
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 5,
-      "text": "This gale lifts even Earth. Earth: press Down in it to dive."
+      "x": 21,
+      "y": 15,
+      "text": "This gale lifts Earth too. In it, Down dives."
     }
   ]
 }
