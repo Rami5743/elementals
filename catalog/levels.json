@@ -6526,6 +6526,38 @@
   ]
  },
  {
+  "id": "gale_diver",
+  "name": "Gale Diver",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "mind",
+  "core": "flier-stranded-atop-the-gale-until-earth-dives-to-still-it",
+  "ideas": [
+   "pound-dives-through-the-gale",
+   "object-as-permanent-switch",
+   "twist-undo"
+  ],
+  "order": 395,
+  "line": "a gale strong enough to lift Earth, which Air can only ever go up and Earth can dive straight back down (`pound-dives-through-the-gale`).",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:latch"
+  ]
+ },
+ {
   "id": "gangway",
   "name": "Gangway",
   "source": "mine",

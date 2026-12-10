@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 302 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (102)
+## 2 players — this repo (103)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -435,6 +435,10 @@ Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campai
   - idea: a lift parked under a one-tile well, which carries up only what can stand on the well's surface: Water's well takes Fire only on her ice, Fire's lava well takes Water only on a floating crate.
   - ideas: well-lifts-what-can-stand-on-it, twist-undo, freeze-bridge, hold-switch
   - features: ent:box ent:elevator ent:freezepad ent:lever ent:plate ent:pool opt:elevator:powered opt:pool-timed tile:lava tile:one-way tile:water
+- **Gale Diver** `gale_diver` (2p: earth+air) core=`flier-stranded-atop-the-gale-until-earth-dives-to-still-it` challenge=mind par=4500
+  - idea: a gale strong enough to lift Earth, which Air can only ever go up and Earth can dive straight back down (`pound-dives-through-the-gale`).
+  - ideas: pound-dives-through-the-gale, object-as-permanent-switch, twist-undo
+  - features: ent:boulder ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-all opt:heavy-plate opt:latch
 
 ## 2 players — campaign (34)
 
