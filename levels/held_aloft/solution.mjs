@@ -15,7 +15,9 @@ const onAir = (c, el) => {
   const r = c.player(el), a = c.player('air');
   return Math.abs(r.y + 30 - a.y) < 4 && Math.abs(pcx(c, el) - pcx(c, 'air')) < 16;
 };
-const airBoarding = (c) => Math.abs(pcx(c, 'air') - 36.5 * TILE) < 8 && c.player('air').grounded === 1 && pty(c, 'air') > 15;
+const allThrough = (c) => ptx(c, 'air') > 15 && ptx(c, 'fire') > 16 && ptx(c, 'earth') > 16;
+const airBoarding = (c) => Math.abs(pcx(c, 'air') - 36.5 * TILE) < 8 && c.player('air').grounded === 1 && pty(c, 'air') > 15
+  && !['fire', 'water', 'earth'].some((el) => onAir(c, el));
 
 // The gems: one each, a short detour off the route.
 const gemStep = (id, say, run) => ({ say, done: (c) => gone(c, id), run });
@@ -23,12 +25,20 @@ const gemStep = (id, say, run) => ({ say, done: (c) => gone(c, id), run });
 // ---------------------------------------------------------------- Air
 // Up the updraft with a rider: wait at the doorway for them to climb on, walk in together, jump.
 function* ferry(c, rider) {
+  if (c.me.y < 5 * TILE) yield* downTheChute(c);
   yield* go(c, 36);
   yield* until(c, () => onAir(c, rider), 0, FOREVER, `${rider} to climb on`);
   yield* wait(c, 6);
   yield* until(c, () => c.cx > 38.4 * TILE, IN_RIGHT, 120, 'the foot of the updraft');
   yield* wait(c, 8);
   yield* until(c, () => c.me.y < 14 * TILE, IN_JUMP, 120, 'the updraft');
+}
+function* downTheChute(c) {
+  if (c.tx > 36.7) yield* until(c, () => c.tx < 36.6, IN_LEFT, 200, 'the loft');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
+  yield* go(c, 34);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.me.y > 15 * TILE, 0, 200, 'the floor');
 }
 // Out at the top, back down the trapdoor chute to fetch the next one.
 const backDown = (rider) => ({
@@ -123,7 +133,6 @@ function* rideAir(c, ready) {
   yield* until(c, () => c.me.y < 2.5 * TILE, 0, 400, 'the top');
 }
 function* stepOut(c, x) {
-  yield* until(c, () => c.ent('hatch').s.open >= 90, 0, 200, 'the hatch');
   yield* until(c, () => c.tx < 36.6, IN_LEFT, 200, 'the loft');
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
   yield* go(c, x);
@@ -133,7 +142,7 @@ const waitMoat = (x) => ({
   done: (c) => c.tx < 26.6,
   *run(c) {
     yield* go(c, x);
-    yield* until(c, () => on(c, 'moat'), 0, FOREVER, 'the moat to freeze');
+    yield* until(c, () => on(c, 'moat') && c.ent('crawlgate').s.open >= 30, 0, FOREVER, 'the moat to freeze and the crawl gate to open');
     yield* until(c, () => c.tx < 26.6, IN_LEFT, 300, 'the far side of the moat');
   },
 });
@@ -142,11 +151,11 @@ const waitMoat = (x) => ({
 const water = [
   {
     say: 'Riding the wind up to the freeze pad',
-    done: (c) => ptx(c, 'air') > 15 && !on(c, 'gale'),
+    done: (c) => allThrough(c) && !on(c, 'gale'),
     *run(c) {
       yield* until(c, () => on(c, 'gale'), 0, FOREVER, 'the wind');
       yield* until(c, () => c.tx < 1.6, IN_LEFT, 300, 'the shaft');
-      yield* until(c, () => ptx(c, 'air') > 15 && !on(c, 'gale'), 0, FOREVER, 'Air to get through and the wind to drop');
+      yield* until(c, () => allThrough(c) && !on(c, 'gale'), 0, FOREVER, 'everyone to get through and the wind to drop');
     },
   },
   {
@@ -333,7 +342,7 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth,air': {
-      fire: 'Rides up on Air first and lights the torch in the updraft shaft, which opens the hatch onto the loft.',
+      fire: 'Rides up on Air and lights the torch in the updraft shaft, which opens the gate in the loft crawl.',
       water: 'Rides the wind to the freeze pad under the roof and holds the lake frozen; at the end Air holds her up against the second pad while the others cross the moat.',
       earth: 'Pushes the stone over the ice onto the plate that powers the updraft.',
       air: 'Spins the turbine that makes the wind, leaves it last and beats its run-down to the gate; then carries everyone up the updraft one at a time and holds Water up.',

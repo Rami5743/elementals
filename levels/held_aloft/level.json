@@ -90,6 +90,15 @@
       ]
     },
     {
+      "id": "aloft",
+      "type": "plate",
+      "x": 1,
+      "y": 1,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
       "id": "lake",
       "type": "pool",
       "x": 16,
@@ -103,7 +112,8 @@
       "x": 14,
       "y": 18,
       "w": 1,
-      "h": 1
+      "h": 1,
+      "required": 2
     },
     {
       "id": "stone",
@@ -136,16 +146,16 @@
       "x": 38,
       "y": 8,
       "targets": [
-        "hatch"
+        "crawlgate"
       ]
     },
     {
-      "id": "hatch",
+      "id": "crawlgate",
       "type": "door",
-      "x": 37,
-      "y": 1,
+      "x": 31,
+      "y": 3,
       "w": 1,
-      "h": 3,
+      "h": 1,
       "latch": true
     },
     {
