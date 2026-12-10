@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 302 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (102)
@@ -577,7 +577,7 @@ Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (102)
+## 3 players — this repo (103)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -984,6 +984,10 @@ Totals: 79 campaign levels, 301 in this repo, of which 11 now ship in the campai
   - idea: the pusher has to ride up ahead of his own load. One lift, one tile wide, takes one thing at a time; only Earth can push the stone off it at the top, so Earth must already be upstairs when the stone arrives, and the stone is then put on the lift by a belt only Water can start.
   - ideas: unloader-rides-ahead-of-the-cargo, belt-cargo, lift-sheds-its-load, twist-order
   - features: ent:belt ent:boulder ent:door ent:elevator ent:fan ent:lever ent:plate ent:turbine opt:belt:walkable opt:fan:lifts-air opt:heavy-plate opt:invert:belt opt:invert:door opt:invert:fan opt:turbine-timed opt:wide-door tile:one-way tile:water
+- **Kite Line** `kite_line` (3p: fire+earth+air) core=`the-kite-flies-only-while-somebody-keeps-the-breeze` challenge=mind par=4200
+  - idea: a gate held by Air hanging at the top of a breeze, so the gate really belongs to whoever keeps the breeze blowing, and the keepers (Earth on the scale, Fire in her lava, the stone) must relieve each other without the wind ever stopping.
+  - ideas: kite-holds-the-gate-while-the-wind-is-kept, stone-floats-on-the-fires-key, twist-backwards, twist-undo
+  - features: ent:boulder ent:door ent:fan ent:ice ent:plate opt:fan:lifts-air opt:heavy-plate opt:invert:door tile:lava
 
 ## 3 players — campaign (30)
 

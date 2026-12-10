@@ -7503,6 +7503,40 @@
   ]
  },
  {
+  "id": "kite_line",
+  "name": "Kite Line",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-kite-flies-only-while-somebody-keeps-the-breeze",
+  "ideas": [
+   "kite-holds-the-gate-while-the-wind-is-kept",
+   "stone-floats-on-the-fires-key",
+   "twist-backwards",
+   "twist-undo"
+  ],
+  "order": 396,
+  "line": "a gate held by Air hanging at the top of a breeze, so the gate really belongs to whoever keeps the breeze blowing, and the keepers (Earth on the scale, Fire in her lava, the stone) must relieve each other without the wind ever stopping.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:ice",
+   "ent:plate",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "tile:lava"
+  ]
+ },
+ {
   "id": "lantern",
   "name": "Lantern",
   "source": "mine",
