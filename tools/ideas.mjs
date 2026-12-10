@@ -858,3 +858,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'unloader-rides-ahead-of-the-cargo': { kind: 'spine', note: "A lift one tile wide, whose foot is a grating in a pocket one tile high, carries one thing at a time and nothing on top of anything, and the only cargo (a stone) is the one thing only Earth can push. Whoever pushes it off at the top must already be up there when it arrives, so the pusher has to ride up FIRST, ahead of his own load, and the load must then be put on the lift by somebody who cannot push it: a machine downstairs (a belt) that only a partner can start. The stone even starts on the lift, so the obvious first move is to send it up, and it simply rides back down: the first thing Earth does is take his cargo OFF the lift so that he can leave before it. (Measured: a lift coming down onto anything standing on its grating presses it through into the slot underneath and rests on it, so the belt's last stretch runs only while the lift's turbine is still and creeps slower than the lift comes down.)" },
 });
+
+// Coined while building Gale Diver (2026-12-10).
+Object.assign(IDEAS, {
+  'pound-dives-through-the-gale': { kind: 'spine', note: "A fan of strength 3.7 or more lifts even Earth (measured: from a standstill at 4.0, thirteen tiles in about 140 ticks, where 2.7 never lifts him at all), and a ground pound in it dives him straight back to its foot (thirteen tiles in about 20 ticks), while Air in the same gale is held at its roof whatever she presses. So in the strongest wind the flier and the heavy one swap roles: Earth is the one who goes both ways, and a gale whose switch is at its foot can be stilled only by Earth diving down the wind he rode up." },
+});

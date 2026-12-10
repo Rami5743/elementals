@@ -2,14 +2,19 @@
   "id": "gale_diver",
   "name": "Gale Diver",
   "order": 395,
-  "description": "A gale strong enough to lift Earth, and only Earth can come back down it.",
+  "description": "A gale strong enough to lift Earth. Air can never come down it; Earth can dive.",
   "supports": [
     [
       "earth",
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 4500,
+  "hints": [
+    "Air cannot reach the turbine without the gale, and the stone is shut in: who else is heavy enough for the plate at the gale's foot?",
+    "While the gale blows, Air is held at its top and can never come down it, and only the plate at its foot can still it.",
+    "After the loft, Earth dives, pushes the stone off the plate so the gale dies and Air can drop, then puts it back and rides up to his gate while Air stands on the plate below."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -40,7 +45,7 @@
       18
     ],
     "air": [
-      24,
+      23,
       18
     ]
   },
@@ -80,53 +85,19 @@
       "strength": 4
     },
     {
-      "id": "cap",
+      "id": "step",
       "type": "plate",
-      "x": 19,
-      "y": 4,
-      "w": 2,
+      "x": 25,
+      "y": 18,
       "targets": [
         "earthgate"
-      ]
-    },
-    {
-      "id": "earthgate",
-      "type": "door",
-      "x": 30,
-      "y": 15,
-      "w": 1,
-      "h": 4
-    },
-    {
-      "type": "exit",
-      "element": "earth",
-      "x": 35,
-      "y": 17
-    },
-    {
-      "id": "spinner",
-      "type": "turbine",
-      "x": 25,
-      "y": 7,
-      "targets": [
-        "pen"
-      ]
-    },
-    {
-      "id": "loft",
-      "type": "plate",
-      "x": 4,
-      "y": 7,
-      "weight": "heavy",
-      "targets": [
-        "airgate"
       ]
     },
     {
       "id": "airgate",
       "type": "door",
       "x": 30,
-      "y": 4,
+      "y": 15,
       "w": 1,
       "h": 4,
       "latch": true
@@ -135,14 +106,7 @@
       "type": "exit",
       "element": "air",
       "x": 35,
-      "y": 6
-    },
-    {
-      "id": "airgem",
-      "type": "gem",
-      "element": "air",
-      "x": 27,
-      "y": 5
+      "y": 17
     },
     {
       "id": "earthgem",
@@ -156,6 +120,55 @@
       "x": 21,
       "y": 15,
       "text": "This gale lifts Earth too. In it, Down dives."
+    },
+    {
+      "id": "loftdoor",
+      "type": "door",
+      "x": 10,
+      "y": 4,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "id": "loft",
+      "type": "plate",
+      "x": 3,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "airgate"
+      ]
+    },
+    {
+      "id": "spinner",
+      "type": "turbine",
+      "x": 24,
+      "y": 7,
+      "targets": [
+        "pen",
+        "loftdoor"
+      ]
+    },
+    {
+      "id": "earthgate",
+      "type": "door",
+      "x": 30,
+      "y": 4,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 6
+    },
+    {
+      "id": "airgem",
+      "type": "gem",
+      "element": "air",
+      "x": 27,
+      "y": 5
     }
   ]
 }

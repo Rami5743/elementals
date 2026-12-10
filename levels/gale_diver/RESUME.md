@@ -2,21 +2,21 @@
 
 ## Design
 Earth + Air, motor off. A strength-4 gale (measured: from 3.7 a fan lifts Earth alone) is the only
-link between the lower hall and the upper hall. A Down press dives Earth straight down through it
-(measured: about 13 tiles in 20 ticks); Air is held at its top for ever.
+link between the lower hall and the upper hall. A Down press dives Earth straight down through it;
+Air is held at its top while it blows. It blows while something heavy is on its foot plate.
 
-- Phase 1: Air spins the turbine, which latches the stone's pen open. Earth pushes the stone onto
-  the heavy foot plate that powers the gale, and both ride up. Earth stands on the heavy loft plate,
-  which latches Air's gate in the upper hall.
-- Phase 2: the gale can only be stilled from below, so Earth dives down the wind he rode up. Air
-  hovers at the top of the gale on the cap plate, which holds Earth's door in the lower hall open.
-  Earth goes home, then Air steers off to her own door.
+- Phase 1: Earth stands on the foot plate; Air rides up and spins the turbine (latches the stone's
+  pen). Earth puts the stone on the plate in his place and rides up. Air spins the turbine again to
+  hold the loft door while Earth stands on the loft plate (latches Air's gate, downstairs).
+- Phase 2: Air is stranded up top. Earth dives, pushes the stone off (gale dies, Air drops), pushes
+  it back once she is down, rides up again; Air holds Earth's gate (upstairs) from a plate below.
 
 ## Passes
-Concept and first level.json (generator at scratchpad gust/gen.mjs).
+check: No problems, 35.7 s, 2/2 gems, 3 shortcuts fail for the right reasons; recovery.mjs 6/6;
+novelty PASS (invented) with the earlier draft's tags (re-run).
 
 ## Fails
-No solution yet.
+Nothing at the moment.
 
 ## Next
-solution.mjs as companions, then check.
+NOTES.md, novelty/audit re-run, review checklist, build + catalog, delete this file.
