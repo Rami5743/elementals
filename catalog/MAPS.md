@@ -17041,3 +17041,52 @@ Entities:
   I  loftice      ice        at (13,7)
   l  winch        lever      at (28,7)  -> lane
 ```
+
+## Gale Diver (`gale_diver`) — 2p, core `flier-stranded-atop-the-gale-until-earth-dives-to-still-it`
+
+```
+Gale Diver (gale_diver) for earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  #.........D........^^.........D........#
+ 5  #.........D........^^......*..D........#
+ 6  #.........D........^^.........D....X...#
+ 7  #..p......D........^^...T.....D....X...#
+ 8  ###################^^###################
+ 9  ###################^^###################
+10  ###################^^###################
+11  ###################^^###################
+12  ###################^^###################
+13  ###################^^###################
+14  ###################^^###################
+15  #.....D............^^.........D........#
+16  #.....D...*........^^.........D........#
+17  #.....D............^^.........D....X...#
+18  #.O...D..@...p.....^^..@.p....D....X...#
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (9,18)  air (23,18)
+Entities:
+  D  pen          door       at (6,15)  1x4  <- spinner  latch
+  O  stone        boulder    at (2,18)
+  p  foot         plate      at (13,18)  -> gale  weight heavy
+  ^  gale         fan        at (19,4)  2x15  <- foot  strength 4
+  p  step         plate      at (25,18)  -> earthgate
+  D  airgate      door       at (30,15)  1x4  <- loft  latch
+  X  exit_6       exit       at (35,17)  air
+  *  earthgem     gem        at (10,16)  earth
+  "  sign_8       sign       at (21,15)  "This gale lifts Earth too. In it, Down dives."
+  D  loftdoor     door       at (10,4)  1x4  <- spinner
+  p  loft         plate      at (3,7)  -> airgate  weight heavy
+  T  spinner      turbine    at (24,7)  -> pen, loftdoor
+  D  earthgate    door       at (30,4)  1x4  <- step
+  X  exit_13      exit       at (35,6)  earth
+  *  airgem       gem        at (27,5)  air
+```
