@@ -985,9 +985,9 @@ Totals: 79 campaign levels, 302 in this repo, of which 11 now ship in the campai
   - ideas: unloader-rides-ahead-of-the-cargo, belt-cargo, lift-sheds-its-load, twist-order
   - features: ent:belt ent:boulder ent:door ent:elevator ent:fan ent:lever ent:plate ent:turbine opt:belt:walkable opt:fan:lifts-air opt:heavy-plate opt:invert:belt opt:invert:door opt:invert:fan opt:turbine-timed opt:wide-door tile:one-way tile:water
 - **Kite Line** `kite_line` (3p: fire+earth+air) core=`the-kite-flies-only-while-somebody-keeps-the-breeze` challenge=mind par=4200
-  - idea: a gate held by Air hanging at the top of a breeze, so the gate really belongs to whoever keeps the breeze blowing, and the keepers (Earth on the scale, Fire in her lava, the stone) must relieve each other without the wind ever stopping.
-  - ideas: kite-holds-the-gate-while-the-wind-is-kept, stone-floats-on-the-fires-key, twist-backwards, twist-undo
-  - features: ent:boulder ent:door ent:fan ent:ice ent:plate opt:fan:lifts-air opt:heavy-plate opt:invert:door tile:lava
+  - idea: a gate held by Air hanging at the top of a breeze, so the gate really belongs to whoever keeps the breeze blowing. The keepers (Earth on the scale, Fire in her lava, the stone) must relieve each other without the wind ever stopping. A second kite on a wind only the scale drives takes Air over the roof at the end.
+  - ideas: kite-holds-the-gate-while-the-wind-is-kept, second-kite-blows-only-from-the-scale, twist-backwards, twist-stranding
+  - features: ent:boulder ent:door ent:fan ent:ice ent:plate opt:fan:lifts-air opt:heavy-plate tile:lava tile:one-way
 
 ## 3 players — campaign (30)
 
