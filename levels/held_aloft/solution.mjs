@@ -1,34 +1,47 @@
 // Held Aloft: each player's steps (see docs/SOLUTIONS.md). The same steps record the replay and
 // play as computer partners.
-import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, goHome, leap, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, goHome, leap, until, wait, drop } from '../../kit.mjs';
 
+const HALF = { fire: 11, water: 11, earth: 13, air: 10 };
 const on = (c, id) => c.ent(id).s.on === 1;
-const ptx = (c, el) => (c.player(el).x + 11) / TILE;
+const pcx = (c, el) => c.player(el).x + HALF[el];
+const ptx = (c, el) => pcx(c, el) / TILE;
 const pty = (c, el) => c.player(el).y / TILE;
-const stoneX = (c) => c.ent('stone').s.x / TILE; // left edge, in tiles
-const gemsOf = (c, el) => c.state.gems?.[el] ?? 0;
-const stoneHome = (c) => stoneX(c) >= 28.8;
-const upTop = (c, el) => pty(c, el) < 4; // in the loft (or riding into it)
-
-// Into the updraft: stand in its column (it starts two rows up) and jump.
-function* rideUp(c) {
-  yield* go(c, 38);
-  yield* until(c, () => c.me.y < 14 * TILE, IN_JUMP, 120, 'the updraft');
-}
-
-// On the loft's near bank: wait there until Water has frozen the moat.
-const waitMoat = (x) => ({
-  say: 'Waiting for Water to freeze the moat',
-  done: (c) => c.tx < 29.5,
-  *run(c) {
-    yield* go(c, x);
-    yield* until(c, () => on(c, 'moat'), 0, FOREVER, 'the moat to freeze');
-    yield* until(c, () => c.tx < 29.5, IN_LEFT, 300, 'the far side of the moat');
-  },
-});
-const othersOver = (c) => ['fire', 'earth', 'air'].every((el) => ptx(c, el) < 29.5 && pty(c, el) < 4);
+const stoneHome = (c) => c.ent('stone').s.x / TILE >= 28.8;
+const upTop = (c, el) => pty(c, el) < 4; // in the loft, or riding into it
+const onBank = (c, el) => pty(c, el) < 4 && ptx(c, el) < 36.8 && c.player(el).grounded === 1;
+const inExitRoom = (c, el) => pty(c, el) < 4 && ptx(c, el) < 26.6;
+const onAir = (c, el) => {
+  const r = c.player(el), a = c.player('air');
+  return Math.abs(r.y + 30 - a.y) < 4 && Math.abs(pcx(c, el) - pcx(c, 'air')) < 16;
+};
+const airBoarding = (c) => Math.abs(pcx(c, 'air') - 36.5 * TILE) < 8 && c.player('air').grounded === 1 && pty(c, 'air') > 15;
 
 // The gems: one each, a short detour off the route.
+
+// ---------------------------------------------------------------- Air
+// Up the updraft with a rider: wait at the doorway for them to climb on, walk in together, jump.
+function* ferry(c, rider) {
+  yield* go(c, 36);
+  yield* until(c, () => onAir(c, rider), 0, FOREVER, `${rider} to climb on`);
+  yield* wait(c, 6);
+  yield* until(c, () => c.cx > 38.4 * TILE, IN_RIGHT, 120, 'the foot of the updraft');
+  yield* wait(c, 8);
+  yield* until(c, () => c.me.y < 14 * TILE, IN_JUMP, 120, 'the updraft');
+}
+// Out at the top, back down the trapdoor chute to fetch the next one.
+const backDown = (rider) => ({
+  say: 'Going back down for the next one',
+  done: (c) => pty(c, 'air') > 15,
+  *run(c) {
+    yield* until(c, () => ptx(c, rider) < 34.6, 0, FOREVER, `${rider} to walk clear`);
+    yield* until(c, () => c.tx < 36.6, IN_LEFT, 200, 'the loft');
+    yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
+    yield* go(c, 34);
+    yield* drop(c);
+    yield* until(c, () => c.me.grounded === 1 && c.me.y > 15 * TILE, 0, 200, 'the floor');
+  },
+});
 
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
@@ -51,30 +64,74 @@ const air = [
     },
   },
   {
-    say: 'Waiting for Fire to light the way up',
-    done: (c) => upTop(c, 'fire'),
+    say: 'Carrying Fire up to light the way',
+    done: (c) => onBank(c, 'fire'),
     *run(c) {
-      yield* go(c, 32);
-      yield* until(c, () => upTop(c, 'fire'), 0, FOREVER, 'Fire to go up');
+      yield* until(c, () => on(c, 'updraft'), 0, FOREVER, 'the stone on the plate');
+      yield* ferry(c, 'fire');
+      yield* until(c, () => onBank(c, 'fire'), 0, 600, 'Fire to step off');
+    },
+  },
+  backDown('fire'),
+  {
+    say: 'Carrying Earth up',
+    done: (c) => onBank(c, 'earth'),
+    *run(c) {
+      yield* ferry(c, 'earth');
+      yield* until(c, () => onBank(c, 'earth'), 0, 600, 'Earth to step off');
+    },
+  },
+  backDown('earth'),
+  {
+    say: 'Holding Water up against the pad',
+    done: (c) => inExitRoom(c, 'fire') && inExitRoom(c, 'earth'),
+    *run(c) {
+      yield* ferry(c, 'water');
+      yield* until(c, () => inExitRoom(c, 'fire') && inExitRoom(c, 'earth'), 0, FOREVER, 'Fire and Earth to cross the moat');
     },
   },
   {
-    say: 'Carrying Earth up the updraft',
-    done: (c) => c.bottom <= 4 * TILE && c.tx < 37.6,
+    say: 'Crossing the moat before it thaws',
+    done: (c) => inExitRoom(c, 'air'),
     *run(c) {
-      yield* go(c, 38);
-      const earth = c.player('earth');
-      yield* until(c, () => Math.abs(earth.y + 30 - c.me.y) < 3 && Math.abs(earth.x + 13 - c.cx) < 10, 0, FOREVER, 'Earth to climb on');
-      yield* wait(c, 10);
-      yield* until(c, () => c.me.y < 10 * TILE, IN_JUMP, 120, 'the updraft to take us');
-      yield* until(c, () => ptx(c, 'earth') < 35.6 && pty(c, 'earth') < 4, 0, 600, 'Earth to step off');
-      yield* until(c, () => c.tx < 37.6, IN_LEFT, 200, 'the loft');
+      yield* until(c, () => c.tx < 36.6, IN_LEFT, 200, 'the loft');
       yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
+      yield* until(c, () => inExitRoom(c, 'air'), IN_LEFT, 300, 'the exit room');
     },
   },
-  waitMoat(36),
-  goHome(26),
+  goHome(23),
 ];
+
+// ---------------------------------------------------------------- riders
+// Climb onto Air at the doorway, walk in with her, ride up, step out at the top.
+function* rideAir(c, ready) {
+  yield* until(c, () => ready(c) && airBoarding(c), 0, FOREVER, 'my turn with Air');
+  yield* go(c, 35.2);
+  yield* leap(c, 36.5);
+  yield* until(c, () => onAir(c, c.me.element), 0, 60, 'Air\'s head');
+  // walk along with her, keeping over her head
+  for (let t = 0; t < 200; t++) {
+    if (c.me.y < 15 * TILE) break;
+    const d = pcx(c, 'air') - c.cx;
+    yield d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0;
+  }
+  yield* until(c, () => c.me.y < 2.5 * TILE, 0, 400, 'the top');
+}
+function* stepOut(c, x) {
+  yield* until(c, () => c.ent('hatch').s.open >= 90, 0, 200, 'the hatch');
+  yield* until(c, () => c.tx < 36.6, IN_LEFT, 200, 'the loft');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
+  yield* go(c, x);
+}
+const waitMoat = (x) => ({
+  say: 'Waiting for Water to freeze the moat',
+  done: (c) => c.tx < 26.6,
+  *run(c) {
+    yield* go(c, x);
+    yield* until(c, () => on(c, 'moat'), 0, FOREVER, 'the moat to freeze');
+    yield* until(c, () => c.tx < 26.6, IN_LEFT, 300, 'the far side of the moat');
+  },
+});
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
@@ -99,25 +156,25 @@ const water = [
     },
   },
   {
-    say: 'Going up last, to the second pad',
-    done: (c) => othersOver(c),
+    say: 'Riding up last, on Air, to the second pad',
+    done: (c) => inExitRoom(c, 'fire') && inExitRoom(c, 'earth'),
     *run(c) {
-      yield* go(c, 30);
-      yield* until(c, () => upTop(c, 'fire') && upTop(c, 'earth') && upTop(c, 'air') && c.player('air').grounded === 1, 0, FOREVER, 'the others to go up');
-      yield* rideUp(c);
-      yield* until(c, () => othersOver(c), 0, FOREVER, 'the others to cross the moat');
+      yield* go(c, 31);
+      yield* rideAir(c, (c) => onBank(c, 'fire') && onBank(c, 'earth'));
+      yield* until(c, () => inExitRoom(c, 'fire') && inExitRoom(c, 'earth'), 0, FOREVER, 'Fire and Earth to cross');
     },
   },
   {
     say: 'Following over my own water',
-    done: (c) => c.tx < 29.5 && c.bottom <= 4 * TILE,
+    done: (c) => c.tx < 26.6 && c.bottom <= 4 * TILE,
     *run(c) {
-      yield* until(c, () => c.tx < 37.6, IN_LEFT, 200, 'the loft');
+      yield* until(c, () => ptx(c, 'air') < 36.8, 0, 300, 'Air to step out');
+      yield* until(c, () => c.tx < 36.6, IN_LEFT, 200, 'the loft');
       yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
-      yield* until(c, () => c.tx < 29.5, IN_LEFT, 300, 'the crawl');
+      yield* until(c, () => c.tx < 26.6, IN_LEFT, 300, 'the crawl');
     },
   },
-  goHome(27),
+  goHome(24),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -131,25 +188,16 @@ const fire = [
     },
   },
   {
-    say: 'Waiting for the stone on the plate',
-    done: (c) => on(c, 'updraft'),
+    say: 'Riding up on Air, past the torch',
+    done: (c) => onBank(c, 'fire'),
     *run(c) {
-      yield* go(c, 36);
-      yield* until(c, () => on(c, 'updraft'), 0, FOREVER, 'the updraft');
+      yield* go(c, 33);
+      yield* rideAir(c, (c) => on(c, 'updraft'));
+      yield* stepOut(c, 32);
     },
   },
-  {
-    say: 'Riding up past the torch',
-    done: (c) => c.bottom <= 4 * TILE && c.tx < 37.6,
-    *run(c) {
-      yield* rideUp(c);
-      yield* until(c, () => c.me.y < 2 * TILE, 0, 600, 'the top');
-      yield* until(c, () => c.tx < 37.6, IN_LEFT, 200, 'the loft');
-      yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
-    },
-  },
-  waitMoat(34),
-  goHome(24),
+  waitMoat(32),
+  goHome(21),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -163,27 +211,16 @@ const earth = [
     },
   },
   {
-    say: 'Waiting for Air',
-    done: (c) => upTop(c, 'fire'),
+    say: 'Riding up on Air',
+    done: (c) => onBank(c, 'earth'),
     *run(c) {
       yield* until(c, () => c.tx < 28.6, IN_LEFT, 100, 'stepping back');
-      yield* until(c, () => upTop(c, 'fire'), 0, FOREVER, 'Fire to go up');
+      yield* rideAir(c, (c) => onBank(c, 'fire'));
+      yield* stepOut(c, 33);
     },
   },
-  {
-    say: 'Riding up on Air',
-    done: (c) => c.bottom <= 4 * TILE && c.tx < 37.6,
-    *run(c) {
-      yield* until(c, () => Math.abs(c.player('air').x + 10 - 38.5 * TILE) < 6 && c.player('air').grounded === 1, 0, FOREVER, 'Air at the updraft');
-      yield* go(c, 37.2);
-      yield* leap(c, 38.45);
-      yield* until(c, () => c.me.y < 2 * TILE, 0, 600, 'the top');
-      yield* until(c, () => c.tx < 37.4, IN_LEFT, 200, 'the loft');
-      yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
-    },
-  },
-  waitMoat(35),
-  goHome(25),
+  waitMoat(33),
+  goHome(22),
 ];
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -197,10 +234,10 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth,air': {
-      fire: 'Rides the updraft first and lights the torch in its shaft, which opens the hatch onto the loft.',
-      water: 'Rides the wind to the freeze pad under the roof and holds the lake frozen, then follows by her own canal.',
-      earth: 'Pushes the stone over the ice onto the plate that powers the updraft, then rides up on Air.',
-      air: 'Spins the turbine that makes the wind, leaves it last and beats its run-down to the gate; then carries Earth up the updraft.',
+      fire: 'Rides up on Air first and lights the torch in the updraft shaft, which opens the hatch onto the loft.',
+      water: 'Rides the wind to the freeze pad under the roof and holds the lake frozen; at the end Air holds her up against the second pad while the others cross the moat.',
+      earth: 'Pushes the stone over the ice onto the plate that powers the updraft.',
+      air: 'Spins the turbine that makes the wind, leaves it last and beats its run-down to the gate; then carries everyone up the updraft one at a time and holds Water up.',
     },
   },
 };

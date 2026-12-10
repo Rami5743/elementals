@@ -8,10 +8,10 @@
 - Generator: scratchpad held_aloft/gen.mjs (not in repo).
 
 ## Passes
-- check: all partner games finish; solved 28.2 s, no gems yet.
+- check: No problems; solved 35.6 s; phase 2 = Air ferries each partner up a 1.54 updraft and holds Water against the second pad.
 
 ## Fails
-- under 30 s; second phase thin for Fire/Water. No gems, no shortcuts, no NOTES, no meta.
+- no gems, shortcuts, recovery, NOTES, meta yet.
 
 ## Next
 - deepen phase 2, gems, shortcuts, recovery.mjs, motor probe, NOTES/meta, novelty key.
