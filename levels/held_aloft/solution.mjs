@@ -1,6 +1,6 @@
 // Held Aloft: each player's steps (see docs/SOLUTIONS.md). The same steps record the replay and
 // play as computer partners.
-import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, goHome, leap, until, wait, drop } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, goHome, gone, jump, leap, until, wait, drop } from '../../kit.mjs';
 
 const HALF = { fire: 11, water: 11, earth: 13, air: 10 };
 const on = (c, id) => c.ent(id).s.on === 1;
@@ -18,6 +18,7 @@ const onAir = (c, el) => {
 const airBoarding = (c) => Math.abs(pcx(c, 'air') - 36.5 * TILE) < 8 && c.player('air').grounded === 1 && pty(c, 'air') > 15;
 
 // The gems: one each, a short detour off the route.
+const gemStep = (id, say, run) => ({ say, done: (c) => gone(c, id), run });
 
 // ---------------------------------------------------------------- Air
 // Up the updraft with a rider: wait at the doorway for them to climb on, walk in together, jump.
@@ -45,6 +46,10 @@ const backDown = (rider) => ({
 
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
+  gemStep('gem_air', 'Jumping for my gem', function* (c) {
+    yield* go(c, 5);
+    yield* jump(c, 0);
+  }),
   {
     say: 'Spinning the turbine for the wind',
     done: (c) => c.tx > 15,
@@ -159,6 +164,10 @@ const water = [
     say: 'Riding up last, on Air, to the second pad',
     done: (c) => inExitRoom(c, 'fire') && inExitRoom(c, 'earth'),
     *run(c) {
+      if (!gone(c, 'gem_water')) {
+        yield* go(c, 32);
+        yield* jump(c, 0);
+      }
       yield* go(c, 31);
       yield* rideAir(c, (c) => onBank(c, 'fire') && onBank(c, 'earth'));
       yield* until(c, () => inExitRoom(c, 'fire') && inExitRoom(c, 'earth'), 0, FOREVER, 'Fire and Earth to cross');
@@ -179,6 +188,12 @@ const water = [
 
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
+  gemStep('gem_fire', 'Up the step for my gem', function* (c) {
+    yield* go(c, 11);
+    yield* leap(c, 9.5);
+    yield* jump(c, 0);
+    yield* go(c, 11);
+  }),
   {
     say: 'Crossing the ice',
     done: (c) => c.tx > 25,
@@ -214,7 +229,11 @@ const earth = [
     say: 'Riding up on Air',
     done: (c) => onBank(c, 'earth'),
     *run(c) {
-      yield* until(c, () => c.tx < 28.6, IN_LEFT, 100, 'stepping back');
+      if (!gone(c, 'gem_earth')) {
+        yield* go(c, 26);
+        yield* jump(c, 0);
+      }
+      yield* go(c, 28);
       yield* rideAir(c, (c) => onBank(c, 'fire'));
       yield* stepOut(c, 33);
     },

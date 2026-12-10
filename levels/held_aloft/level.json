@@ -2,7 +2,12 @@
   "id": "held_aloft",
   "name": "Held Aloft",
   "order": 1000,
-  "description": "The lake stays frozen only while the wind holds Water against the roof.",
+  "description": "The pads freeze their water only while somebody holds Water up against them.",
+  "hints": [
+    "Look at the pads at the very top of both shafts, and ask what could ever hold Water up there.",
+    "On the left the wind holds her up, and it blows only while Air's turbine spins; the gate onto the lake is open exactly as long. Air has to cross too.",
+    "Air keeps the turbine spinning until everyone else is through the gate, then runs for it. On the right the stone powers the updraft; Air carries Fire up first, then Earth, then Water, and holds Water against the second pad while the others cross."
+  ],
   "supports": [
     [
       "fire",
@@ -11,7 +16,7 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 4500,
   "tiles": [
     "########################################",
     "#.##################.......#####.......#",
@@ -29,7 +34,7 @@
     "#............###########.............#.#",
     "#............###########.............#.#",
     "#....................................#.#",
-    "#...........WWWWWWWWWWWW.............#.#",
+    "#...........#WWWWWWWWWWW.............#.#",
     "#........##.############...............#",
     "#......................................#",
     "################WWWWWWWW################",
@@ -168,6 +173,46 @@
       "y": 4,
       "w": 4,
       "duration": 200
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 13,
+      "text": "Up against the pad, Water freezes the lake."
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 10,
+      "text": "Only Air rises here. Climb on her."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 9,
+      "y": 13
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 32,
+      "y": 15
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 26,
+      "y": 16
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 5,
+      "y": 15
     },
     {
       "type": "exit",
