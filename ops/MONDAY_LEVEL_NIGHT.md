@@ -16,7 +16,12 @@ A new agent's `git checkout -B claude/levels-2p origin/main` then fails silently
 `git push origin claude/levels-2p` sends the stale copy (2026-12-10: gale_diver's first real push
 came 27 minutes in). Remove a worktree only if no agent is running in it (not `locked`),
 `git -C <wt> status --porcelain` is empty, and `git branch -r --contains $(git -C <wt> rev-parse HEAD)`
-is non-empty; leave any other and list it; then `git worktree prune`. And tell every agent to push
+is non-empty. A worktree that fails only the status test is usually not real work: it checks out a
+shared local branch that a later agent moved, so its old snapshot shows as staged changes. Remove it
+too when nothing is untracked (`git -C <wt> ls-files --others --exclude-standard` empty), nothing is
+unstaged (`git -C <wt> diff --name-only` empty) and `git -C <wt> write-tree` equals the tree of a
+commit on origin (`git log --remotes=origin --format=%T`), using `git worktree remove --force`.
+Leave any other and list it; then `git worktree prune`. And tell every agent to push
 with `git push -u origin HEAD:<branch> --force-with-lease`, which is right whatever its local
 branch is called.
 
