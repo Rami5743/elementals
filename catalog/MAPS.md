@@ -17091,6 +17091,58 @@ Entities:
   *  airgem       gem        at (27,5)  air
 ```
 
+## Kite Line (`kite_line`) — 3p, core `the-kite-flies-only-while-somebody-keeps-the-breeze`
+
+```
+Kite Line (kite_line) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  #######p..............X..p##############
+ 5  #######^..............X..^##############
+ 6  #######^#################^##############
+ 7  #######^.################^##############
+ 8  #######^.################^##############
+ 9  #######^*################^##############
+10  #######^#################^##############
+11  #######^#################^##############
+12  #######^#################^##############
+13  #######^#################^##############
+14  #......^.......###..*.I..^......D......#
+15  #......^.......###....I..*......D......#
+16  #......^.......###....I..^......D..X.X.#
+17  #pp#p@.^@.@.....D.....I..^..O...D..X.X.#
+18  #LL#####################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (10,17)  air (8,17)  earth (5,17)
+Entities:
+  p  lava_key     plate      at (1,17)  2x1  -> breeze
+  p  scale        plate      at (4,17)  -> breeze, breeze2  weight heavy
+  ^  breeze       fan        at (7,4)  1x14  <- lava_key, scale  strength 0.9
+  p  kite         plate      at (7,4)  -> gate
+  D  gate         door       at (16,17)  <- kite
+  I  ice          ice        at (22,14)  1x4
+  O  stone        boulder    at (28,17)
+  ^  breeze2      fan        at (25,4)  1x14  <- scale  strength 0.9
+  p  kite2        plate      at (25,4)  -> outer
+  D  outer        door       at (32,14)  1x4  <- kite2
+  *  gem_air      gem        at (8,9)  air
+  *  gem_fire     gem        at (20,14)  fire
+  *  gem_earth    gem        at (25,15)  earth
+  X  exit_13      exit       at (22,4)  air
+  "  sign_14      sign       at (8,14)  "Air holds the gate up in the wind."
+  "  sign_15      sign       at (26,14)  "Only the scale blows this wind."
+  X  exit_16      exit       at (37,16)  fire
+  X  exit_17      exit       at (35,16)  earth
+```
+
 ## Held Aloft (`held_aloft`) — 4p, core `somebody-holds-water-up-to-the-pad`
 
 ```

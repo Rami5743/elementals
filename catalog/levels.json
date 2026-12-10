@@ -7577,6 +7577,40 @@
   ]
  },
  {
+  "id": "kite_line",
+  "name": "Kite Line",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-kite-flies-only-while-somebody-keeps-the-breeze",
+  "ideas": [
+   "kite-holds-the-gate-while-the-wind-is-kept",
+   "second-kite-blows-only-from-the-scale",
+   "twist-backwards",
+   "twist-stranding"
+  ],
+  "order": 396,
+  "line": "a gate held by Air hanging at the top of a breeze, so the gate really belongs to whoever keeps the breeze blowing. The keepers (Earth on the scale, Fire in her lava, the stone) must relieve each other without the wind ever stopping. A second kite on a wind only the scale drives takes Air over the roof at the end.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:ice",
+   "ent:plate",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "lantern",
   "name": "Lantern",
   "source": "mine",

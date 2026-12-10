@@ -1,0 +1,197 @@
+{
+  "id": "kite_line",
+  "name": "Kite Line",
+  "order": 396,
+  "supports": [
+    [
+      "fire",
+      "earth",
+      "air"
+    ]
+  ],
+  "description": "Air holds the gates from the top of the wind. Somebody has to keep the wind blowing.",
+  "parTicks": 4200,
+  "hints": [
+    "Look at what the gate is wired to: the plate at the very top of the wind shaft. Only Air rides that wind.",
+    "The wind blows while something heavy stands on the scale, or while Fire stands in her lava. Whoever keeps it cannot leave, so the keepers have to take turns.",
+    "Earth keeps the wind while Fire melts the ice; Fire goes back to her lava so Earth can fetch the stone. The far wind blows only from the scale, so the stone stays there while Air walks over the roof to the second kite."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#######...................##############",
+    "#######...................##############",
+    "#######.#################=##############",
+    "#######..################.##############",
+    "#######..################.##############",
+    "#######..################.##############",
+    "#######.#################.##############",
+    "#######.#################.##############",
+    "#######.#################.##############",
+    "#######.#################.##############",
+    "#..............###.....................#",
+    "#..............###.....................#",
+    "#..............###.....................#",
+    "#..#...................................#",
+    "#LL#####################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      10,
+      17
+    ],
+    "air": [
+      8,
+      17
+    ],
+    "earth": [
+      5,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "type": "plate",
+      "id": "lava_key",
+      "x": 1,
+      "y": 17,
+      "w": 2,
+      "targets": [
+        "breeze"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "scale",
+      "x": 4,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "breeze",
+        "breeze2"
+      ]
+    },
+    {
+      "type": "fan",
+      "id": "breeze",
+      "x": 7,
+      "y": 4,
+      "w": 1,
+      "h": 14,
+      "strength": 0.9
+    },
+    {
+      "type": "plate",
+      "id": "kite",
+      "x": 7,
+      "y": 4,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "gate",
+      "x": 16,
+      "y": 17,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "type": "ice",
+      "id": "ice",
+      "x": 22,
+      "y": 14,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "type": "boulder",
+      "id": "stone",
+      "x": 28,
+      "y": 17
+    },
+    {
+      "type": "fan",
+      "id": "breeze2",
+      "x": 25,
+      "y": 4,
+      "w": 1,
+      "h": 14,
+      "strength": 0.9
+    },
+    {
+      "type": "plate",
+      "id": "kite2",
+      "x": 25,
+      "y": 4,
+      "targets": [
+        "outer"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "outer",
+      "x": 32,
+      "y": 14,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "type": "gem",
+      "id": "gem_air",
+      "element": "air",
+      "x": 8,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "id": "gem_fire",
+      "element": "fire",
+      "x": 20,
+      "y": 14
+    },
+    {
+      "type": "gem",
+      "id": "gem_earth",
+      "element": "earth",
+      "x": 25,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 22,
+      "y": 4
+    },
+    {
+      "type": "sign",
+      "text": "Air holds the gate up in the wind.",
+      "x": 8,
+      "y": 14
+    },
+    {
+      "type": "sign",
+      "text": "Only the scale blows this wind.",
+      "x": 26,
+      "y": 14
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 16
+    }
+  ]
+}
