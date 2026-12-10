@@ -9,11 +9,12 @@
 //    Earth steps off to fetch the stone: the breeze stops, Air drops to the floor and the gate shuts
 //    with Fire on the far side. Earth steps back onto the scale, Air rides up again, the gate opens
 //    and Fire comes home to her lava.
-// 3. The stone is left on the scale. Fire and Earth both cross and find the outer door shut (it
-//    wants an empty scale). The stone still keeps the wind, so Earth walks back through the gate and
-//    pushes it on into Fire's lava, and the outer door opens.
+// 3. Air wanders over the roof while Earth is away fetching the stone. The far breeze is still (only
+//    the scale drives it), so she stands on the wooden ledge across the top of its shaft instead of
+//    falling into the far hall; the near gate has shut with Earth on the far side. She walks back over
+//    the roof into the near breeze (Fire keeps it from her lava), the gate opens, and the plan goes on.
 import fs from 'node:fs';
-import { Director, IN_LEFT, IN_RIGHT, TILE, companionScript, go, until, wait } from '../../kit.mjs';
+import { Director, IN_LEFT, IN_RIGHT, TILE, companionScript, go, jump, until, wait } from '../../kit.mjs';
 import { solutions } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
@@ -42,7 +43,6 @@ const tileX = (p) => (p.x + W2[p.element]) / TILE;
 const iceGone = (c) => c.ent('ice').s.gone === 1;
 const gateOpen = (c) => c.ent('gate').s.open >= 32;
 const stoneX = (c) => c.ent('stone').s.x / TILE;
-const onScale = (c) => stoneX(c) > 3.6 && stoneX(c) <= 4.5;
 
 const cases = [
   {
@@ -50,7 +50,9 @@ const cases = [
     scripts: {
       air: normal('air'),
       fire: wrap('fire', (c) => c.state.tick === 0, function* (c) {
-        yield* go(c, 1.5);
+        yield* go(c, 4.5); // over Earth's head
+        yield* jump(c, -1, { steerUntil: 1.5 }); // over the lip into her lava
+        if (tileX(c.me) > 2.6) yield* go(c, 1.5);
         notes.fireKeeps = c.state.tick;
         yield* until(c, () => notes.earthBack > 0, 0, 3000, 'Earth back on the scale');
       }),
@@ -82,27 +84,21 @@ const cases = [
     check: () => (notes.shut && notes.fireStranded && notes.reopened) ? true : 'the gate never shut on Fire',
   },
   {
-    name: 'The stone is left on the scale; both cross, find the outer door shut, and Earth goes back',
+    name: 'Air wanders over the roof while Earth is fetching the stone; the gate shuts on Earth',
     scripts: {
-      air: normal('air'),
-      fire: wrap('fire', (c) => onScale(c) && tileX(c.me) > 6.6, function* (c) {
-        yield* go(c, 30);
-        notes.fireAtDoor = c.ent('outer').s.open === 0 ? c.state.tick : 0;
-        yield* until(c, () => stoneX(c) <= 2.1, 0, 3000, 'the stone in the lava');
-      }),
-      earth: wrap('earth', (c) => onScale(c) && tileX(c.player('fire')) > 6.6, function* (c) {
-        yield* until(c, () => tileX(c.player('fire')) > 18.5, 0, 900, 'Fire through the gate');
-        yield* go(c, 20);
-        yield* go(c, 28);
-        notes.earthAtDoor = c.ent('outer').s.open === 0 ? c.state.tick : 0;
-        yield* wait(c, 60);
-        yield* go(c, 6);
-        yield* until(c, () => stoneX(c) <= 2.0 || tileX(c.me) < 3.43, IN_LEFT, 1200, 'the stone into the lava');
-        notes.inLava = c.state.tick;
-        yield* go(c, 20);
+      earth: normal('earth'),
+      fire: normal('fire'),
+      air: wrap('air', (c) => tileX(c.player('earth')) > 22 && stoneX(c) > 4.5, function* (c) {
+        yield* until(c, () => tileX(c.me) > 25.3, IN_RIGHT, 900, 'the roof');
+        yield* until(c, () => c.ent('gate').s.open === 0, 0, 300, 'the gate to shut');
+        yield* wait(c, 30);
+        notes.onLedge = c.me.grounded === 1 && c.me.y < 6 * TILE && c.ent('breeze2').s.on === 0 ? c.state.tick : 0;
+        notes.earthStranded = tileX(c.player('earth')) > 17 ? 1 : 0;
+        yield* until(c, () => tileX(c.me) < 7.6, IN_LEFT, 900, 'back over the roof');
+        notes.back = c.state.tick;
       }),
     },
-    check: () => (notes.fireAtDoor && notes.earthAtDoor && notes.inLava) ? true : 'the shut outer door was never met',
+    check: () => (notes.onLedge && notes.earthStranded && notes.back) ? true : 'Air was never caught on the ledge with Earth shut out',
   },
 ];
 
