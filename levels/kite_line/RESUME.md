@@ -7,5 +7,5 @@ Earth keeps the wind while Fire crosses to melt the ice; Fire goes BACK to the l
 fetch the stone; the stone on the scale finally keeps the wind so both can cross.
 
 Passes: check "No problems", 33.7 s, 3/3 gems, par 4200, three shortcuts fail for the right reasons; novelty PASS (invented); audit ok.
-Fails: nothing; still missing NOTES.md, recovery.mjs, hints/sign.
-Next: recovery.mjs (Fire holds lava first; Earth leaves scale early), NOTES, hints, review checklist, build+catalog.
+Fails: nothing. NOTES, recovery.mjs (3 cases win), hints, signs done.
+Next: review checklist pass, solo test, build + catalog, delete RESUME.

@@ -9,8 +9,13 @@
       "air"
     ]
   ],
-  "description": "A gate that only Air can hold, up in the wind — and somebody has to keep the wind blowing.",
+  "description": "Air holds the gate from the top of the wind. Somebody has to keep the wind blowing.",
   "parTicks": 4200,
+  "hints": [
+    "Look at what the gate is wired to: the plate at the very top of the wind shaft. Only Air rides that wind.",
+    "The wind blows while something heavy stands on the scale, or while Fire stands in her lava. Whoever keeps it cannot leave, so the keepers have to take turns.",
+    "Earth keeps the wind while Fire melts the ice; Fire goes back to her lava so Earth can fetch the stone. The door to the exits wants the scale empty, so the stone must end in the lava."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -146,6 +151,18 @@
       "element": "air",
       "x": 5,
       "y": 4
+    },
+    {
+      "type": "sign",
+      "text": "Air holds the gate up in the wind.",
+      "x": 8,
+      "y": 14
+    },
+    {
+      "type": "sign",
+      "text": "This door opens when the scale is empty.",
+      "x": 24,
+      "y": 14
     },
     {
       "type": "exit",
