@@ -1,6 +1,6 @@
 // Held Aloft: each player's steps (see docs/SOLUTIONS.md). The same steps record the replay and
 // play as computer partners.
-import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, goHome, gone, jump, leap, until, wait, drop } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, companionScript, go, goHome, gone, jump, leap, until, wait, drop } from '../../kit.mjs';
 
 const HALF = { fire: 11, water: 11, earth: 13, air: 10 };
 const on = (c, id) => c.ent(id).s.on === 1;
@@ -242,13 +242,93 @@ const earth = [
   goHome(22),
 ];
 
+// ---------------------------------------------------------------- shortcuts that must fail
+const STEPS = { fire, water, earth, air };
+const normal = (el) => companionScript(STEPS[el]);
+/** Play an element's own steps until `stop` holds. */
+function* stepsUntil(c, el, stop) {
+  const g = companionScript(STEPS[el])(c);
+  for (;;) {
+    if (stop(c)) return;
+    const r = g.next();
+    if (r.done) return;
+    yield r.value;
+  }
+}
+// Walk along with whoever I stand on until we are rising.
+function* walkAlong(c, under) {
+  for (let t = 0; t < 200; t++) {
+    if (c.me.y < 14 * TILE) return;
+    const d = pcx(c, under) - c.cx;
+    yield d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0;
+  }
+}
+
+// 1. Fire walks into the updraft and jumps without Air: at 1.54 it lifts only Air (and whoever
+//    rides her), so he comes straight back down and the torch is never lit.
+const fireRidesAlone = {
+  name: 'Fire rides the updraft without Air',
+  scripts: {
+    water: normal('water'),
+    earth: normal('earth'),
+    air: normal('air'),
+    fire: function* (c) {
+      yield* stepsUntil(c, 'fire', (c) => on(c, 'updraft') && pty(c, 'fire') > 15 && c.tx > 25);
+      yield* go(c, 38);
+      yield* until(c, () => c.me.y < 2.5 * TILE, IN_JUMP, 300, 'the top of the updraft');
+      yield* stepOut(c, 32);
+      yield* companionScript([waitMoat(32), goHome(21)])(c);
+    },
+  },
+  maxTicks: 6000,
+};
+
+// 2. Two riders at once: Fire climbs on Air and Earth on Fire, and Air walks them into the
+//    updraft. The doorway into its column is two tiles high, so the top rider is scraped off.
+const twoRidersAtOnce = {
+  name: 'Air carries Fire and Earth up together',
+  scripts: {
+    water: normal('water'),
+    fire: function* (c) {
+      yield* stepsUntil(c, 'fire', (c) => on(c, 'updraft') && pty(c, 'fire') > 15);
+      yield* go(c, 33);
+      yield* rideAir(c, () => true);
+      yield* stepOut(c, 32);
+      yield* companionScript([waitMoat(32), goHome(21)])(c);
+    },
+    earth: function* (c) {
+      yield* stepsUntil(c, 'earth', (c) => stoneHome(c));
+      yield* go(c, 28);
+      yield* until(c, () => onAir(c, 'fire'), 0, 3000, 'Fire on Air');
+      yield* go(c, 35.2);
+      yield* leap(c, 36.5); // onto Fire's head
+      yield* walkAlong(c, 'fire');
+      yield* until(c, () => c.me.y < 2.5 * TILE, 0, 400, 'the top');
+      yield* stepOut(c, 33);
+      yield* companionScript([waitMoat(33), goHome(22)])(c);
+    },
+    air: function* (c) {
+      yield* stepsUntil(c, 'air', (c) => on(c, 'updraft') && pty(c, 'air') > 15 && c.tx > 24.5);
+      yield* go(c, 36);
+      yield* until(c, () => onAir(c, 'fire') && Math.abs(c.player('earth').y + 30 - c.player('fire').y) < 4, 0, 3000, 'both to climb on');
+      yield* wait(c, 6);
+      yield* until(c, () => c.cx > 38.4 * TILE, IN_RIGHT, 120, 'the foot of the updraft');
+      yield* wait(c, 8);
+      yield* until(c, () => c.me.y < 14 * TILE, IN_JUMP, 120, 'the updraft');
+      yield* until(c, () => onBank(c, 'fire') && onBank(c, 'earth'), 0, 600, 'both riders to step off at the top');
+      yield* companionScript(air.slice(-5))(c); // back down, then fetch Water as usual
+    },
+  },
+  maxTicks: 6000,
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       companions: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [fireRidesAlone, twoRidersAtOnce],
     },
   ],
   roles: {
