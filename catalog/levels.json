@@ -7027,6 +7027,48 @@
   ]
  },
  {
+  "id": "held_aloft",
+  "name": "Held Aloft",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "motor",
+  "core": "somebody-holds-water-up-to-the-pad",
+  "ideas": [
+   "water-held-aloft-on-the-pad",
+   "fan-passenger",
+   "twist-order"
+  ],
+  "order": 397,
+  "line": "a freeze pad nobody can stand on. Both pads hang under the roof of a sealed one-wide shaft, and a freeze pad works in mid-air (measured: it holds its pool frozen for as long as Water is pinned against it). Water can never get up there by herself, so the ice is hers but somebody else has to hold her up: on the left the wind of Air's turbine, on the right Air herself, standing under her in an updraft that lifts only Air and whoever rides her. Whoever holds Water up is the one the ice is hardest for.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "ent:turbine",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-air",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "hoistway",
   "name": "Hoistway",
   "source": "mine",

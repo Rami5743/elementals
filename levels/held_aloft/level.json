@@ -1,0 +1,260 @@
+{
+  "id": "held_aloft",
+  "name": "Held Aloft",
+  "order": 1000,
+  "description": "The pads freeze their water only while somebody holds Water up against them.",
+  "hints": [
+    "Look at the pads at the very top of both shafts, and ask what could ever hold Water up there.",
+    "On the left the wind holds her up, and it blows only while Air's turbine spins; the gate onto the lake is open exactly as long. Air has to cross too.",
+    "Air keeps the turbine spinning until everyone else is through the gate, then runs for it. On the right the stone powers the updraft; Air carries Fire up first, then Earth, then Water, and holds Water against the second pad while the others cross."
+  ],
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "solo": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4500,
+  "tiles": [
+    "########################################",
+    "#.##################.......#####.......#",
+    "#.##################.......#####.......#",
+    "#.##################...................#",
+    "#.########################=#WWWW##=###.#",
+    "#.########################.#######.###.#",
+    "#.#########..............#.#######.###.#",
+    "#.#########.############.#.#######.###.#",
+    "#.#########.############.#.#######.###.#",
+    "#.#########.############.#.#######.###.#",
+    "#.#########.############.............#.#",
+    "#.#########.############.............#.#",
+    "#.#########.############.............#.#",
+    "#............###########.............#.#",
+    "#............###########.............#.#",
+    "#....................................#.#",
+    "#...........#WWWWWWWWWWW.............#.#",
+    "#........##.############...............#",
+    "#......................................#",
+    "################WWWWWWWW################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      2,
+      18
+    ],
+    "air": [
+      4,
+      18
+    ],
+    "earth": [
+      6,
+      18
+    ],
+    "fire": [
+      10,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 3,
+      "y": 18,
+      "duration": 200,
+      "targets": [
+        "gale",
+        "gate"
+      ]
+    },
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 1,
+      "y": 1,
+      "w": 1,
+      "h": 18,
+      "strength": 2
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 1,
+      "y": 1,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "aloft",
+      "type": "plate",
+      "x": 1,
+      "y": 1,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 16,
+      "y": 19,
+      "w": 8,
+      "duration": 300
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 14,
+      "y": 18,
+      "w": 1,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 8,
+      "y": 18
+    },
+    {
+      "id": "plate",
+      "type": "plate",
+      "x": 29,
+      "y": 18,
+      "weight": "heavy",
+      "targets": [
+        "updraft"
+      ]
+    },
+    {
+      "id": "updraft",
+      "type": "fan",
+      "x": 38,
+      "y": 1,
+      "w": 1,
+      "h": 15,
+      "strength": 1.54
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 38,
+      "y": 8,
+      "targets": [
+        "crawlgate"
+      ]
+    },
+    {
+      "id": "crawlgate",
+      "type": "door",
+      "x": 31,
+      "y": 3,
+      "w": 1,
+      "h": 1,
+      "latch": true
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 24,
+      "y": 6,
+      "w": 1,
+      "h": 10,
+      "strength": 0.9
+    },
+    {
+      "id": "pad2",
+      "type": "freezepad",
+      "x": 38,
+      "y": 1,
+      "targets": [
+        "moat"
+      ]
+    },
+    {
+      "id": "moat",
+      "type": "pool",
+      "x": 28,
+      "y": 4,
+      "w": 4,
+      "duration": 200
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 13,
+      "text": "Up against the pad, Water freezes the lake."
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 10,
+      "text": "Only Air rises here. Climb on her."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 9,
+      "y": 13
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 32,
+      "y": 15
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 26,
+      "y": 16
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 5,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 21,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 24,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 22,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 23,
+      "y": 2
+    }
+  ]
+}

@@ -863,3 +863,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'pound-dives-through-the-gale': { kind: 'spine', note: "A fan of strength 3.7 or more lifts even Earth (measured: from a standstill at 4.0, thirteen tiles in about 140 ticks, where 2.7 never lifts him at all), and a ground pound in it dives him straight back to its foot (thirteen tiles in about 20 ticks), while Air in the same gale is held at its roof whatever she presses. So in the strongest wind the flier and the heavy one swap roles: Earth is the one who goes both ways, and a gale whose switch is at its foot can be stilled only by Earth diving down the wind he rode up." },
 });
+
+// Coined while building Held Aloft (2026-12-10).
+Object.assign(IDEAS, {
+  'water-held-aloft-on-the-pad': { kind: 'spine', note: "A freeze pad works in mid-air (measured: hung under the roof of a sealed one-wide shaft, it holds its pool frozen for as long as Water is pinned there), and Water can never get up there by herself, so the ice is hers but somebody else has to hold her up to make it: the wind of a turbine only Air can spin, or Air herself, standing under her in an updraft that lifts only Air and whoever rides her. Whoever holds her up is the one the ice is hardest for: Air has to leave the turbine last and beat its run-down to the gate onto the lake, and in the updraft she can only cross once Water is done with her." },
+});
