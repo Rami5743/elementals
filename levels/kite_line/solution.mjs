@@ -1,11 +1,13 @@
 // Kite Line: the solution as each player's steps (see docs/SOLUTIONS.md).
 //
 // The gate (x=16, in a tunnel one tile high) is wired to one thing only: the kite plate hung
-// at the very top of the breeze shaft (x=6, rows 4-17). Nobody but Air rides a 0.9 breeze, so
+// at the very top of the breeze shaft (x=7, rows 4-17). Nobody but Air rides a 0.9 breeze, so
 // the gate is open exactly while Air hangs up there AND the breeze blows. The breeze blows while
-// something holds either of its two plates: the scale (x=11, heavy: Earth or the stone) or the
-// lava key (x=1, over Fire's lava, so only Fire stands on it).
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, goHome, jump, runJump, until } from '../../kit.mjs';
+// something holds either of its two plates: the scale (x=3, heavy: Earth or the stone) or the
+// lava key (x=1-2, over Fire's lava: Fire, or the stone floating there). The outer door (x=32)
+// in front of Fire's and Earth's exits is wired to the scale inverted: open only while nothing
+// heavy stands on the scale. So the stone has to end in the lava, not on the scale.
+import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, goHome, runJump, until } from '../../kit.mjs';
 
 const P = (c, el) => c.player(el);
 const W2 = { fire: 11, water: 11, earth: 13, air: 10 };
@@ -13,14 +15,16 @@ const tileX = (p) => (p.x + W2[p.element]) / TILE;
 const iceGone = (c) => c.ent('ice').s.gone === 1;
 const gateOpen = (c) => c.ent('gate').s.open >= 32;
 const stoneX = (c) => c.ent('stone').s.x / TILE;
-// The stone rests on the scale (x=11) or anywhere between it and the lava: it keeps the wind.
-const stoneHome = (c) => stoneX(c) <= 11.5;
-const onLavaKey = (p) => tileX(p) < 2 && p.grounded === 1;
+// The stone keeps the wind: on the scale (x=3) or in the lava beside it.
+const stoneHome = (c) => stoneX(c) <= 3.5;
+// The stone floats in Fire's lava, on the lava key.
+const stoneInLava = (c) => stoneX(c) <= 2.1;
+const onLavaKey = (p) => tileX(p) < 2.6 && p.grounded === 1;
 const across = (p) => tileX(p) > 18.5;
-// Stay in the middle of the breeze column (x=6) until pred(): Air rides to the top and hangs there.
+// Stay in the middle of the breeze column (x=7) until pred(): Air rides to the top and hangs there.
 function* hover(c, pred) {
   while (!pred()) {
-    const d = 6.5 * TILE - c.cx;
+    const d = 7.5 * TILE - c.cx;
     yield Math.abs(d) < 3 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
   }
 }
@@ -31,7 +35,7 @@ const earth = [
     say: 'Standing on the scale to keep the wind up',
     done: (c) => iceGone(c) || stoneHome(c),
     *run(c) {
-      yield* go(c, 11);
+      yield* go(c, 3.5);
       yield* until(c, () => iceGone(c), 0, FOREVER, 'Fire to melt the ice');
     },
   },
@@ -57,17 +61,32 @@ const earth = [
     done: (c) => stoneHome(c),
     *run(c) {
       yield* until(c, () => gateOpen(c), 0, FOREVER, 'the gate to open');
-      yield* until(c, () => stoneX(c) <= 11.1 || tileX(c.me) < 12.4, IN_LEFT, 1800, 'the stone to reach the scale');
+      yield* until(c, () => stoneX(c) <= 3.1 || tileX(c.me) < 4.45, IN_LEFT, 1800, 'the stone to reach the scale');
     },
   },
   {
-    say: 'Back through the gate to my door',
+    say: 'Waiting for Fire to come out of her lava and past me',
+    done: (c) => tileX(P(c, 'fire')) > tileX(c.me) + 0.8 || stoneInLava(c),
+    *run(c) {
+      yield* until(c, () => tileX(P(c, 'fire')) > tileX(c.me) + 0.8, 0, FOREVER, 'Fire to get past');
+    },
+  },
+  {
+    say: "Pushing the stone on, off the scale and into Fire's lava",
+    done: (c) => stoneInLava(c),
+    *run(c) {
+      yield* until(c, () => stoneX(c) <= 2.0 || tileX(c.me) < 3.43, IN_LEFT, 1200, 'the stone to reach the lava');
+    },
+  },
+  {
+    say: 'Back through the gate behind Fire',
     done: (c) => across(c.me),
     *run(c) {
+      yield* until(c, () => across(P(c, 'fire')) && gateOpen(c), 0, FOREVER, 'Fire to get through');
       yield* go(c, 20);
     },
   },
-  goHome(37),
+  goHome(35),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -86,7 +105,7 @@ const fire = [
     done: (c) => onLavaKey(c.me) || stoneHome(c),
     *run(c) {
       yield* until(c, () => gateOpen(c), 0, FOREVER, 'the gate to open');
-      yield* go(c, 1);
+      yield* go(c, 1.5);
     },
   },
   {
@@ -97,49 +116,61 @@ const fire = [
     },
   },
   {
-    say: 'Through the gate behind Earth',
+    say: 'Out of my lava, over the stone and Earth, to wait by the gate',
+    done: (c) => tileX(c.me) > 5.6 || stoneInLava(c),
+    *run(c) {
+      yield* runJump(c, 1.0, 2.0, 6.5);
+      if (tileX(c.me) < 5.6) yield* go(c, 6.5); // landed on Earth's head: walk off
+    },
+  },
+  {
+    say: 'Through the gate once the stone floats in my lava',
     done: (c) => across(c.me),
     *run(c) {
-      yield* until(c, () => across(P(c, 'earth')) && gateOpen(c), 0, FOREVER, 'Earth to get through');
+      yield* until(c, () => stoneInLava(c) && gateOpen(c), 0, FOREVER, 'the stone to reach the lava');
       yield* go(c, 20);
     },
   },
-  goHome(36),
+  goHome(37),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
   {
     say: 'Holding the gate up in the wind until Fire and Earth are through',
-    done: (c) => across(P(c, 'fire')) && across(P(c, 'earth')) && stoneHome(c),
+    done: (c) => across(P(c, 'fire')) && across(P(c, 'earth')) && stoneInLava(c),
     *run(c) {
-      yield* hover(c, () => across(P(c, 'fire')) && across(P(c, 'earth')) && stoneHome(c));
+      yield* hover(c, () => across(P(c, 'fire')) && across(P(c, 'earth')) && stoneInLava(c));
     },
   },
-  goHome(4),
+  goHome(5),
 ];
 
 // ---- Shortcuts that must fail -------------------------------------------------------------
 
+const airHolds = function* (c) {
+  yield* hover(c, () => false);
+};
+const forever = function* (c) {
+  yield* until(c, () => false, 0, FOREVER);
+};
+
 // Nobody fetches the stone: Earth keeps the wind, Fire melts the ice and comes back to keep it,
 // Earth goes home, and then Fire runs from her lava for the gate.
 const noStoneEarth = function* (c) {
-  yield* go(c, 11);
+  yield* go(c, 3.5);
   yield* until(c, () => iceGone(c) && onLavaKey(P(c, 'fire')), 0, 3000, 'Fire back in her lava');
-  yield* go(c, 37);
-  yield* until(c, () => false, 0, FOREVER);
+  yield* go(c, 35);
+  yield* forever(c);
 };
 const noStoneFire = function* (c) {
   yield* until(c, () => gateOpen(c), 0, 3000, 'the gate');
   yield* go(c, 21);
   yield* until(c, () => iceGone(c), IN_RIGHT, 300, 'the ice');
-  yield* go(c, 1);
+  yield* go(c, 1.5);
   yield* until(c, () => tileX(P(c, 'earth')) > 30, 0, 3000, 'Earth home');
-  yield* go(c, 36); // the wind dies the moment she steps off: can she beat the gate?
-  yield* until(c, () => false, 0, FOREVER);
-};
-const airHolds = function* (c) {
-  yield* hover(c, () => false);
+  yield* go(c, 37); // the wind dies the moment she steps off: can she beat the gate?
+  yield* forever(c);
 };
 
 // Fire, already across, stands under the gate as it shuts so Earth can follow her through.
@@ -147,16 +178,33 @@ const headFire = function* (c) {
   yield* until(c, () => gateOpen(c), 0, 3000, 'the gate');
   yield* go(c, 21);
   yield* until(c, () => iceGone(c), IN_RIGHT, 300, 'the ice');
-  yield* go(c, 16.5); // stand in the gateway
-  yield* until(c, () => false, 0, FOREVER);
+  yield* go(c, 18.5);
+  yield* until(c, () => tileX(c.me) < 16.6, IN_LEFT, 200, 'Fire to step into the gateway'); // stand in the gateway
+  yield* forever(c);
 };
 const headEarth = function* (c) {
-  yield* go(c, 11);
-  yield* until(c, () => iceGone(c) && Math.abs(tileX(P(c, 'fire')) - 16.5) < 0.3, 0, 3000, 'Fire under the gate');
+  yield* go(c, 3.5);
+  yield* until(c, () => iceGone(c) && tileX(P(c, 'fire')) < 16.8 && tileX(P(c, 'fire')) > 15.6, 0, 3000, 'Fire under the gate');
   yield* until(c, () => c.ent('gate').s.open < 32, IN_RIGHT, 600, 'the wind to die');
   yield* until(c, () => tileX(c.me) > 20, IN_RIGHT, 1200, 'Earth to get past Fire under the gate');
+  yield* go(c, 35);
+  yield* forever(c);
+};
+
+// The stone is left on the scale (it keeps the wind and the gate, after all): everyone crosses,
+// and the outer door, which wants an empty scale, stays shut.
+const staysEarth = function* (c) {
+  for (const step of earth.slice(0, 4)) yield* step.run(c);
+  yield* until(c, () => across(P(c, 'fire')), 0, 3000, 'Fire across');
+  yield* go(c, 20);
+  yield* go(c, 35);
+  yield* forever(c);
+};
+const staysFire = function* (c) {
+  for (const step of fire.slice(0, 4)) yield* step.run(c);
+  yield* go(c, 20);
   yield* go(c, 37);
-  yield* until(c, () => false, 0, FOREVER);
+  yield* forever(c);
 };
 
 export const solutions = {
@@ -166,6 +214,7 @@ export const solutions = {
     shortcuts: [
       { name: 'Nobody fetches the stone: Fire runs from her lava for the gate', scripts: { fire: noStoneFire, earth: noStoneEarth, air: airHolds } },
       { name: 'Fire holds the shutting gate on her head for Earth', scripts: { fire: headFire, earth: headEarth, air: airHolds } },
+      { name: 'The stone stays on the scale and everyone walks on to the doors', scripts: { fire: staysFire, earth: staysEarth, air: airHolds } },
     ],
   }],
 };
