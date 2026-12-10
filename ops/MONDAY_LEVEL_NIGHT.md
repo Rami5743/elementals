@@ -10,6 +10,16 @@ not, clone it there first and work from it.
 
 ## 0. Preflight (a few minutes, before 18:00)
 
+**Prune finished agent worktrees first.** Every `isolation: "worktree"` agent leaves a checkout
+under `.claude/worktrees/`, and an old one keeps the local `claude/levels-*` branch checked out.
+A new agent's `git checkout -B claude/levels-2p origin/main` then fails silently, and its
+`git push origin claude/levels-2p` sends the stale copy (2026-12-10: gale_diver's first real push
+came 27 minutes in). Remove a worktree only if no agent is running in it (not `locked`),
+`git -C <wt> status --porcelain` is empty, and `git branch -r --contains $(git -C <wt> rev-parse HEAD)`
+is non-empty; leave any other and list it; then `git worktree prune`. And tell every agent to push
+with `git push -u origin HEAD:<branch> --force-with-lease`, which is right whatever its local
+branch is called.
+
 ## Two kinds of night
 
 **Monday, 18:00–23:00** is the big one. It runs the full window at full width and never stops
@@ -251,7 +261,7 @@ prompt built from this template:
 > Done means all of: `node kit.mjs check <id>` reports **no problems**; NOTES.md written as the
 > skill requires; `node tools/novelty.mjs <id>` passes; `node tools/build.mjs` and
 > `node tools/catalog.mjs` both run; everything committed; and the branch pushed with
-> `git push -u origin {branch} --force-with-lease`.
+> `git push -u origin HEAD:{branch} --force-with-lease`.
 >
 > Then stop and report back: the level id, its name, the element group, the solve time from
 > `check`, the novelty tier, and one line on the idea. Do not start a second level.
@@ -473,7 +483,7 @@ already passes; what fails and the exact error; the next thing to try. A commit 
 commit that will mean nothing to whoever picks the branch up.
 
 Pushes are free in the only currency that runs out here, so push after every commit:
-`git push -u origin <branch> --force-with-lease`.
+`git push -u origin HEAD:<branch> --force-with-lease`.
 
 **You**, when an agent stops for any reason — finished, stuck, replaced, killed by the cap — push
 its branch as it stands before doing anything else, and say in the summary whether it holds a
