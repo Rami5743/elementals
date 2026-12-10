@@ -1,19 +1,17 @@
 # RESUME — held_aloft (Held Aloft), 4p, motor on, order 397
 
 ## Design
-- West room: Air's turbine T (duration ~240) powers gale S (strength 2) in a sealed one-wide shaft at the west wall; a freezepad hangs under S's roof (probe: it holds while Water is pinned there by the wind). Water rides S up: the lake freezes.
-- Lake: 8 tiles of W under a one-tile roof between west and east rooms; a one-tile door at its west mouth wired to the turbines, so anyone through the door has the whole thaw time to cross (a miss costs time, never a death).
-- Earth pushes the boulder over the ice; Fire crosses; Air leaves the turbine last and dashes to the door before T runs down (motor window).
-- Water's own canal (always water, roofed) lets her follow.
-- East: boulder onto heavy plate H powers gale S2; Fire rides S2 and melts the ice lid; Air carries Earth up S2 on her head; everyone to exits in the loft.
-- T' turbine on the east bank also drives S and the door: recovery for anyone stranded.
-- Idea key to coin: pad-held-aloft-by-the-wind.
+- West: Air's turbine powers the gale in a sealed one-wide shaft; a freezepad under its roof freezes the lake while Water is pinned there.
+- Lake under a one-tile roof; a one-tile gate at its west mouth is wired to the turbines (anyone through it has the whole thaw to cross).
+- Earth pushes the stone over; Fire crosses; Air leaves its turbine last and beats the run-down to the gate. Water follows by her canal.
+- East: stone on heavy plate powers the updraft (starts two rows up); Fire rides first and melts the ice lid; Water rides; Air carries Earth.
+- Generator: scratchpad held_aloft/gen.mjs (not in repo).
 
 ## Passes
-- concept only
+- check: all partner games finish; solved 28.2 s, no gems yet.
 
 ## Fails
-- nothing built yet
+- under 30 s; second phase thin for Fire/Water. No gems, no shortcuts, no NOTES, no meta.
 
 ## Next
-- generator, level.json, solution as companions
+- deepen phase 2, gems, shortcuts, recovery.mjs, motor probe, NOTES/meta, novelty key.
