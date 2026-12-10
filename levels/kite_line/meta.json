@@ -1,1 +1,6 @@
-{ "order": 396, "challenge": "mind", "core": "the-gate-hangs-on-the-wind-so-its-keepers-must-relieve-each-other", "ideas": [] }
+{
+  "order": 396,
+  "challenge": "mind",
+  "core": "the-kite-flies-only-while-somebody-keeps-the-breeze",
+  "ideas": ["kite-holds-the-gate-while-the-wind-is-kept", "stone-floats-on-the-fires-key", "twist-backwards", "twist-undo"]
+}
