@@ -17,7 +17,7 @@ export const crateDown = (c) => crate(c).y > 12 * T;
 export const crateAfloat = (c) => crate(c).y > 17 * T;
 /** The crate is in the curtain (its left edge inside x12). */
 export const crateIn = (c) => crate(c).x < 13 * T - 20 && crate(c).y > 17 * T;
-export const inLoft = (p) => p.y + 30 <= 5 * T + 1;
+export const inLoft = (p) => p.y < 5 * T;
 const feet = (p) => p.y + (p.element === 'air' ? 28 : 30);
 /** Standing on the window sill (row 16 top, three tiles above the room floor). */
 export const onSill = (p) => feet(p) === 16 * T;
@@ -32,7 +32,7 @@ export function* glideOff(c, x) {
 }
 
 /** Air: jump into the wind from beside the shaft (dir +1 from the west side, -1 from the east). */
-function* intoWind(c, dir) {
+export function* intoWind(c, dir) {
   yield* until(c, () => windOn(c), 0, 3000, 'the wind');
   const side = dir > 0 ? IN_RIGHT : IN_LEFT;
   for (let t = 0; t < 14; t++) yield side | IN_JUMP;
@@ -65,7 +65,7 @@ export function* ledgeToSill(c) {
 }
 
 /** Air: rise in the wind until well above the ledge, then glide west onto it. */
-function* windToWindow(c, x = 15.6) {
+export function* windToWindow(c, x = 15.6) {
   yield* until(c, () => c.me.y < 9 * T, 0, 300, 'well above the ledge');
   yield* steerTo(c, x, true);
 }
@@ -93,23 +93,26 @@ export function* waterGetsOut(c) {
   yield* until(c, () => crateAfloat(c) && c.tx > 15.3 && c.me.grounded === 1, IN_RIGHT | (c.tx > 14.4 && c.tx < 15 ? IN_JUMP : 0), 300, 'the floor east of the crate');
   c.flag('waterOut');
 }
-/** 4. Once Air is out, float the crate west through the doorway into the curtain: the door shuts
- * for good and the wind blows for good. Then east through the wind to where Air waits. */
+/** 4. Float the crate west through the doorway into the curtain: the door shuts for good, the wind
+ * blows for good and her own door stands open. Then out of the way while Air comes out, and back. */
 export function* waterFloats(c) {
-  yield* waitFlag(c, 'airOut');
   yield* until(c, () => crateIn(c), IN_LEFT, 600, 'the crate into the curtain');
   yield* until(c, () => windOn(c), 0, 60, 'the wind');
-  yield* go(c, 16.5, { noHop: true });
+  yield* go(c, 18, { noHop: true });
+  yield* waitFlag(c, 'airDown');
+  yield* go(c, 17, { noHop: true });
   c.flag('ready');
 }
-/** 5. Onto Air beside the shaft, up the wind to the ledge, over the gap to the sill, and home. */
+/** 5. Onto Air beside the shaft and up the wind into the loft; off her there, west into the
+ * crate's shaft, down onto the window sill, and home. */
 export function* waterRidesHome(c) {
   yield* waitFlag(c, 'carry');
   yield* climbOnto(c, 'air');
   c.flag('aboard');
-  yield* rideAlong(c, 'air', () => c.has('landed'), 1200);
-  yield* ledgeToSill(c);
-  yield* until(c, () => c.tx < 12.4, IN_LEFT, 120, 'into the window');
+  yield* rideAlong(c, 'air', () => inLoft(c.player('air')) && c.player('air').grounded === 1, 1200);
+  yield* until(c, () => c.tx < 13.7 && c.me.grounded === 0, IN_LEFT, 300, 'the shaft');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'the sill');
+  if (!onSill(c.me)) throw new Error('water did not land on the sill');
   c.flag('waterIn');
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, IN_LEFT, 200, 'the room floor');
   yield* go(c, 2, { noHop: true });
@@ -136,35 +139,47 @@ export function* airGoesIn(c) {
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'the room floor');
   c.flag('airIn');
 }
-/** 4. Lift Water out through the window, then follow her and glide out over the canal. */
+/** 4. Lift Water out through the window. */
 export function* airLiftsWaterOut(c) {
   yield* go(c, 9.6, { noHop: true });
   yield* until(c, () => !windOn(c) && c.player('water').grounded === 1, 0, 600, 'Water off the curtain');
   c.flag('boost');
   yield* until(c, () => onSill(c.player('water')), 0, 600, 'Water up on the sill');
   yield* waitFlag(c, 'waterOut');
+  // 5. Once the crate is in (the door shut for good), up onto the sill and off it at a run, over
+  // the canal tile onto the dry floor under the ledge.
+  yield* until(c, () => crateIn(c), 0, 900, 'the crate in the curtain');
   yield* jump(c, 1, { hold: 30, steerUntil: 12.6 });
   yield* until(c, () => c.me.grounded === 1 && onSill(c.me), IN_RIGHT, 120, 'the window sill');
-  yield* overTheRoof(c);
-  yield* go(c, 18.4, { noHop: true });
-  c.flag('airOut');
+  yield* offTheSill(c);
+  yield* go(c, 15.4, { noHop: true });
+  c.flag('airDown');
 }
-/** 5-6. When the crate keeps the wind, carry Water up to the ledge, then ride on to the loft. */
+/** 5-6. When the crate keeps the wind: carry Water up into the loft, then her gem in the loft's
+ * east corner, and home. */
 export function* airCarriesThenRides(c) {
   yield* waitFlag(c, 'ready');
   c.flag('carry');
   yield* waitFlag(c, 'aboard');
   yield* wait(c, 10);
+  yield* until(c, () => c.tx >= 19, IN_RIGHT, 200, 'beside the wind'); // under the low roof, Water aboard
   yield* intoWind(c, 1);
-  yield* windToWindow(c, 15.8);
-  c.flag('landed');
+  yield* until(c, () => c.me.y < 2 * T, 0, 900, 'the top of the shaft');
+  yield* until(c, () => c.tx < 19.2, IN_LEFT, 120, 'over the loft floor');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'the loft floor');
+  yield* airRidesHome(c);
+}
+/** 6. Once Water is off and down the shaft: her gem and home. */
+export function* airRidesHome(c) {
   yield* waitFlag(c, 'waterIn');
-  // back into the wind; on the way up, out over the low roof for her gem and back in
-  for (let t = 0; t < 300 && c.me.y > 11.4 * T; t++) yield c.tx < 20.6 ? IN_RIGHT | IN_JUMP : c.tx > 21.4 ? IN_LEFT : 0;
-  yield* until(c, () => c.ent('gem_air').s.gone === 1, IN_RIGHT | IN_JUMP, 200, 'her gem');
-  for (let t = 0; t < 400 && c.me.y > 4 * T; t++) yield c.tx < 20.6 ? IN_RIGHT | IN_JUMP : c.tx > 21.4 ? IN_LEFT | IN_JUMP : 0;
-  yield* until(c, () => c.me.y < 2 * T, 0, 600, 'the top of the shaft');
-  yield* steerTo(c, 24, false);
+  yield* airGemAndHome(c);
+}
+/** In the loft: east over the wind's mouth, her gem up in the corner, back to her exit. */
+export function* airGemAndHome(c) {
+  yield* until(c, () => c.tx > 22.3 && c.me.grounded === 1, IN_RIGHT | (c.tx > 19.3 && c.tx < 22 ? IN_JUMP : 0), 300, 'across the wind');
+  yield* go(c, 26.6, { noHop: true });
+  yield* jump(c, 0, { hold: 30 });
+  if (c.ent('gem_air').s.gone !== 1 && !c.has('gemOptional')) throw new Error('air missed her gem');
   yield* go(c, 24, { noHop: true });
 }
 
@@ -208,10 +223,21 @@ const airPushesTheCrate = {
  * wind: a jump, and a boost (she jumps a moment after Air does), tried at every timing. The low
  * roof over the hall floor keeps both under the ledge. */
 function* boostTries(c, who) {
-  for (let delay = 0; delay <= 20; delay += 2) {
-    for (const ax of [17.3, 18.4, 22.2]) {
+  const spots = [17.3, 22.2]; // under the low roof beside the canal, and east of the wind
+  if (who === 'water') yield* go(c, 24.5, { noHop: true }); // out of Air's way first
+  for (let i = 0; i < spots.length; i++) {
+    const ax = spots[i];
+    if (who === 'air') {
+      yield* waitFlag(c, `clear${i}`);
+      yield* go(c, ax, { noHop: true, tol: 3 });
+      c.flag(`placed${i}`);
+    } else {
+      c.flag(`clear${i}`);
+      yield* waitFlag(c, `placed${i}`);
+      yield* go(c, ax + 1.6, { noHop: true, tol: 4 });
+    }
+    for (let delay = 0; delay <= 20; delay += 2) {
       if (who === 'air') {
-        yield* go(c, ax, { noHop: true, tol: 3 });
         yield* until(c, () => c.player('water').y + 30 === c.me.y, 0, 400, 'Water aboard');
         yield* wait(c, 20);
         for (let t = 0; t < 20; t++) yield IN_JUMP;
@@ -219,16 +245,16 @@ function* boostTries(c, who) {
         yield* until(c, () => c.player('water').grounded === 1, 0, 200, 'Water landing');
         yield* wait(c, 10);
       } else {
-        yield* go(c, ax - 1.6, { noHop: true, tol: 4 });
-        yield* until(c, () => c.player('air').grounded === 1 && Math.abs(c.player('air').x + 10 - (ax + 0.5) * T) < 5, 0, 400, 'Air in place');
         yield* climbOnto(c, 'air');
         yield* until(c, () => c.player('air').grounded === 0, 0, 100, 'Air to jump');
         yield* wait(c, delay);
         for (let t = 0; t < 90; t++) yield (t < 20 ? IN_JUMP : 0) | IN_LEFT;
         if (c.me.grounded === 1 && onLedge(c.me)) { yield* ledgeToSill(c); yield* go(c, 2, { noHop: true }); return; }
         yield* until(c, () => c.me.grounded === 1, IN_LEFT, 200, 'landing');
+        yield* go(c, ax + 1.6, { tol: 4 }); // hops back over Air if she came down west of her
       }
     }
+    if (who === 'water') yield* go(c, 24.5, { noHop: true });
   }
 }
 const waterClimbsBackIn = {
