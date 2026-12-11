@@ -14,13 +14,13 @@ Fire drops to the pocket, Earth climbs the stairs and boards → Fire wears the 
 into the east niche onto H → Fire walks out (the crawl scrapes the stone off), up and home through X.
 
 ## What passes
-`check`: no problems, 23.6 s, 2/2 gems, all four partner tests, four shortcut scripts fail for
-the intended reasons (Fire or Earth jumping from the stone, the tower on Fire's hat, Fire standing
-on the stone so Earth rides first).
+`check`: no problems, 25.4 s (par 55 s), 2/2 gems, all partner tests, four shortcut proofs.
+The cellar crawl was replaced by a tunnel under the gratings, so the stone can never leave the
+foot of the shaft (it could be pushed into the stairwell corner before: a restart trap).
+`novelty.mjs`: PASS (new here).
 
 ## What fails
 Nothing. Warning "fire can jump over door inner" is a false positive (rock rows 9-12 above it).
 
 ## Next
-Decide on a further real phase (aim 30 s, never padding), then par, NOTES, meta, recovery.mjs,
-novelty, build, catalog.
+NOTES.md (with review checklist), recovery.mjs, build + catalog.

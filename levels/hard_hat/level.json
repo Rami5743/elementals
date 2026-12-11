@@ -9,7 +9,7 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3300,
   "hints": [
     "The lift only comes down while something heavy is held one body above the grating at the foot of its shaft, and it lands on whatever that is.",
     "Whoever calls the lift is underneath it and can never ride it. Earth calls it for Fire by standing on the stone. What could call it for Earth?",
@@ -34,9 +34,9 @@
     "########====########.###################",
     "########....########.###################",
     "########====#######..###################",
-    "########.............###################",
-    "###################==###################",
-    "###################....#################",
+    "########....#######..###################",
+    "########====#######==###################",
+    "########...............#################",
     "########################################"
   ],
   "spawns": {

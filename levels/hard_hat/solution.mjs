@@ -20,21 +20,40 @@ export const inWestNiche = (p) => p.y + 30 <= 15 * T + 1 && p.y > 11 * T && at(p
 export const inEastNiche = (p) => p.y + 30 <= 15 * T + 1 && p.y > 11 * T && at(p, 21, 25);
 export const onLift = (p, c) => Math.abs(p.y + 30 - liftY(c)) < 3 && Math.abs(cx(p) - 20.5 * T) < 5;
 export const inPocket = (p) => p.y > 19 * T;
+/** At the foot of the shaft, on the grating or on the stone. */
+export const atFoot = (p) => p.y + 30 <= 19 * T + 1 && p.y + 30 > 16 * T + 20 && at(p, 19, 20);
 /** The stone is on somebody's head (lifted off the grating). */
 export const stoneWorn = (c) => stone(c).y < 18 * T - 8;
 
 export const gemTaken = (c, id) => c.ent(id).s.gone === 1;
 /** A hop sideways: `hold` ticks of jump while walking. */
 export function* hop(c, dir, hold = 12, n = 40) {
+  for (let t = 0; t < 12; t++) yield dir > 0 ? IN_RIGHT : IN_LEFT; // lean on whatever is in the way first
   for (let t = 0; t < n; t++) yield (dir > 0 ? IN_RIGHT : IN_LEFT) | (t < hold ? IN_JUMP : 0);
 }
 /** Down the stairwell's ledges to the cellar floor. */
 export function* downStairs(c) {
   yield* go(c, 9.5, { noHop: true });
-  while (c.bottom < 19 * T) {
+  while (c.bottom < 21 * T) {
     yield* drop(c);
     yield* until(c, () => c.me.grounded === 1, 0, 200, 'the next ledge');
   }
+}
+/** From the top hall down to the foot of the shaft: the stairwell, the tunnel, up through the grating. */
+export function* toFoot(c) {
+  if (inTopHall(c.me)) yield* downStairs(c);
+  if (inPocket(c.me)) {
+    yield* go(c, 19, { noHop: true });
+    yield* jump(c, 0, { hold: 14 });
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'the grating');
+  }
+}
+/** From the foot of the shaft down through the grating into the tunnel. */
+export function* intoTunnel(c) {
+  if (!atFoot(c.me)) return;
+  yield* go(c, 19, { noHop: true });
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'the tunnel floor');
 }
 /** Up the stairwell, one ledge per jump, to the top hall. */
 export function* upStairs(c) {
@@ -70,9 +89,8 @@ const fire = [
         yield* until(c, () => liftUp(c), 0, FOREVER, 'the lift to go back up');
         yield* until(c, () => c.me.grounded === 1 && c.bottom > 18 * T, IN_RIGHT, 300, 'the fall down the shaft');
       }
-      yield* go(c, 19, { noHop: true }); // off the stone onto the grating beside it
-      yield* drop(c);
-      yield* until(c, () => c.me.grounded === 1, 0, 120, 'the pocket floor');
+      if (inTopHall(c.me)) yield* downStairs(c);
+      else yield* intoTunnel(c); // off the stone onto the grating beside it, and down through it
     },
   },
   {
@@ -91,7 +109,7 @@ const fire = [
     done: (c) => c.me.inDoor === 1,
     *run(c) {
       if (!inTopHall(c.me)) {
-        if (c.tx > 12) yield* go(c, 12, { noHop: true }); // west into the crawl: its roof takes the stone off
+        yield* intoTunnel(c); // west under the low roof, which takes the stone off, and down the grating
         yield* upStairs(c);
       }
       yield* go(c, 34, { noHop: true });
@@ -105,7 +123,7 @@ const earth = [
     say: 'Standing on the stone to call the lift for Fire',
     done: (c) => lit(c),
     *run(c) {
-      if (inTopHall(c.me)) yield* downStairs(c);
+      yield* toFoot(c);
       yield* go(c, 19, { noHop: true });
       yield* hop(c, 1); // up onto the stone: weight on shoulders
       yield* until(c, () => lit(c), 0, FOREVER, 'Fire to light the torch');
@@ -116,7 +134,7 @@ const earth = [
     done: (c) => (onLift(c.me, c) && inTopHall(c.me)) || inEastNiche(c.me) || (onLift(c.me, c) && liftDown(c)),
     *run(c) {
       if (!inTopHall(c.me)) {
-        if (c.tx > 17) yield* go(c, 17, { noHop: true }); // off the stone, into the crawl: the lift goes back up
+        yield* intoTunnel(c); // off the stone and down the grating: the lift goes back up
         yield* upStairs(c);
       }
       yield* go(c, 20, { noHop: true });
@@ -169,18 +187,18 @@ function* earthFinish(c) {
   yield* until(c, () => P(c, 'fire').inDoor === 1, 0, 3000, 'Fire to get home');
   yield* go(c, 25, { noHop: true });
 }
-/** Fire, from wherever he is: down the shaft or the crawl, up the stairs, through the gate. */
+/** Fire, from wherever he is: down the shaft or the tunnel, up the stairs, through the gate. */
 function* fireFinish(c) {
   yield* until(c, () => scaleOn(c), 0, 3000, 'the scale (Earth never got there)');
   if (inWestNiche(c.me)) yield* until(c, () => c.me.grounded === 1 && c.bottom > 18 * T, IN_RIGHT, 300, 'the shaft');
-  if (!inTopHall(c.me)) { if (c.tx > 12) yield* go(c, 12, { noHop: true }); yield* upStairs(c); }
+  if (!inTopHall(c.me)) { yield* intoTunnel(c); yield* upStairs(c); }
   yield* go(c, 34, { noHop: true });
 }
 
 /** Fire on the stone (light, so nothing calls the lift) jumps for the torch niche himself. */
 const fireJumpsFromTheStone = {
   fire: function* (c) {
-    yield* downStairs(c);
+    yield* toFoot(c);
     yield* go(c, 19, { noHop: true });
     yield* hop(c, 1);
     yield* keepJumping(c, -1, (c) => inWestNiche(c.me));
@@ -204,7 +222,7 @@ const earthJumpsFromTheStone = {
     yield* earthFinish(c);
   },
 };
-/** Fire wears the stone; Earth climbs onto it from the crawl (a tower) and jumps for the scale. */
+/** Fire wears the stone; Earth climbs onto it from beside it (a tower) and jumps for the scale. */
 const earthClimbsTheHat = {
   fire: function* (c) {
     yield* steps(c, fire, 2);
@@ -214,9 +232,10 @@ const earthClimbsTheHat = {
   },
   earth: function* (c) {
     yield* steps(c, earth, 1);
-    yield* go(c, 16, { noHop: true }); // out of Fire's way to the pocket
+    yield* intoTunnel(c);
+    yield* go(c, 15, { noHop: true }); // out of Fire's way to the pocket
     yield* until(c, () => stoneWorn(c), 0, 3000, 'Fire to put the stone on');
-    yield* go(c, 19, { noHop: true });
+    yield* toFoot(c);
     for (let i = 0; i < 12 && !inEastNiche(c.me); i++) {
       yield* hop(c, 1, 20, 50); // onto the stone on Fire's head...
       yield* keepJumping(c, 1, (c) => inEastNiche(c.me), 1); // ...and up into the niche
@@ -229,7 +248,7 @@ const earthClimbsTheHat = {
 /** Earth boards first, and Fire stands on the stone to call the lift (he is too light). */
 const fireStandsOnTheStone = {
   fire: function* (c) {
-    yield* downStairs(c);
+    yield* toFoot(c);
     yield* go(c, 19, { noHop: true });
     yield* hop(c, 1);
     yield* wait(c, 900);
