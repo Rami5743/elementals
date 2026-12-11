@@ -38,7 +38,7 @@ export function* home(c, x) {
 }
 
 const air = function* (c) {
-  yield* go(c, 4);                                            // the falsework plate
+  yield* go(c, 5);                                            // the falsework plate
   yield* until(c, () => up(c, 'near'), 0, 200, 'the near half');
   c.flag('fw');
   yield* waitFlag(c, 'earthOnFar');                           // Earth holds the near half now
@@ -104,7 +104,7 @@ const onFarBank = (c) => c.me.grounded === 1 && c.tx > 19 && c.bottom <= BANK;
 
 /** Three of them try the first crossing: Air holds the falsework, Fire one plate, Earth walks over. */
 const s1 = {
-  air: function* (c) { yield* go(c, 4); yield* wait(c, 3000); },
+  air: function* (c) { yield* go(c, 5); yield* wait(c, 3000); },
   fire: function* (c) {
     yield* until(c, () => up(c, 'near'), 0, 300, 'the near half');
     yield* go(c, 12);
@@ -152,7 +152,7 @@ const s2 = {
 
 /** With the near half up, Fire runs along it and jumps the gap where the far half should be. */
 const s3 = {
-  air: function* (c) { yield* go(c, 4); yield* wait(c, 3000); },
+  air: function* (c) { yield* go(c, 5); yield* wait(c, 3000); },
   fire: function* (c) {
     yield* until(c, () => up(c, 'near'), 0, 300, 'the near half');
     yield* go(c, 8);
