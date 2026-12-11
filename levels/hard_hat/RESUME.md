@@ -14,13 +14,13 @@ Fire drops to the pocket, Earth climbs the stairs and boards → Fire wears the 
 into the east niche onto H → Fire walks out (the crawl scrapes the stone off), up and home through X.
 
 ## What passes
-`node kit.mjs check hard_hat`: no problems, 23.9 s, all four partner tests. First draft of the
-layout (no gems, no shortcuts, no hints yet).
+`check`: no problems, 23.6 s, 2/2 gems, all four partner tests, four shortcut scripts fail for
+the intended reasons (Fire or Earth jumping from the stone, the tower on Fire's hat, Fire standing
+on the stone so Earth rides first).
 
 ## What fails
-Nothing fails. Warning: "fire can jump over door inner" is the top-hall false positive (rock rows
-9-12 above the door). The gate's ? note (holding skips nothing) still needs answering.
+Nothing. Warning "fire can jump over door inner" is a false positive (rock rows 9-12 above it).
 
 ## Next
-Shortcut scripts (Earth up from the stone, Fire up from Earth, Earth rides first), gems via
-gem-spots, consider a further real phase (aim 30 s), hints/sign, NOTES, recovery.mjs.
+Decide on a further real phase (aim 30 s, never padding), then par, NOTES, meta, recovery.mjs,
+novelty, build, catalog.

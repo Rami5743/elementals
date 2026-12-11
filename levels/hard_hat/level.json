@@ -10,7 +10,11 @@
     ]
   ],
   "parTicks": 3600,
-  "hints": [],
+  "hints": [
+    "The lift only comes down while something heavy is held one body above the grating at the foot of its shaft, and it lands on whatever that is.",
+    "Whoever calls the lift is underneath it and can never ride it. Earth calls it for Fire by standing on the stone. What could call it for Earth?",
+    "From the pocket under the grating, jump up under the stone: it lands on your head. Fire wearing the stone is weight on shoulders."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -32,7 +36,7 @@
     "########====#######..###################",
     "########.............###################",
     "###################==###################",
-    "###################...##################",
+    "###################....#################",
     "########################################"
   ],
   "spawns": {
@@ -119,6 +123,26 @@
       "element": "earth",
       "x": 25,
       "y": 13
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 22,
+      "y": 20
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 24,
+      "y": 13
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 5,
+      "text": "The lift comes down for weight on shoulders."
     },
     {
       "type": "exit",
