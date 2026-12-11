@@ -9,23 +9,23 @@
       "air"
     ]
   ],
-  "parTicks": 4200,
+  "parTicks": 3300,
   "tiles": [
     "########################################",
-    "##############...............###########",
-    "##############...............###########",
-    "##############...............###########",
-    "##############...............###########",
-    "##############.#####..#####.############",
-    "##############..............############",
-    "##############..............############",
-    "##############..............############",
-    "##############..............############",
-    "##############..............############",
-    "##############..............############",
-    "##############..............############",
+    "#############................###########",
+    "#############................###########",
+    "#############................###########",
+    "#############................###########",
+    "#############.######..##################",
+    "#############...............############",
+    "#############...............############",
+    "#############...............############",
+    "#############...............############",
+    "#############...............############",
+    "#############...............############",
+    "#############...............############",
     "############................############",
-    "#####............###..#####.############",
+    "#####............###..##################",
     "#####..........##...........############",
     "#...........##..............############",
     "#...........##..............############",
@@ -37,7 +37,7 @@
   "hints": [
     "Look at what the curtain inside the little room switches: the door in front of it, the wind outside, and the door to Water's exit.",
     "Whoever keeps the wind is shut in: the door cannot be reached from inside. In the end something else has to stand in the curtain, and only Water can bring it there.",
-    "Water keeps the wind while Air drops the crate down the chute. Air gets in over the wall and lifts Water out; Water floats the crate into the curtain from outside; then Air flies Water back up to the window, and rides on to the loft."
+    "Water keeps the wind while Air rides up and drops the crate down onto the window sill, then follows it in. Air lifts Water out; Water tips the crate into the canal and floats it into the curtain from outside; then Air flies Water back up to the window, and rides on to the loft."
   ],
   "spawns": {
     "water": [
@@ -87,7 +87,7 @@
     {
       "id": "crate",
       "type": "box",
-      "x": 15,
+      "x": 14,
       "y": 4
     },
     {
@@ -101,8 +101,8 @@
       "id": "gem_air",
       "type": "gem",
       "element": "air",
-      "x": 14,
-      "y": 7
+      "x": 25,
+      "y": 10
     },
     {
       "type": "exit",

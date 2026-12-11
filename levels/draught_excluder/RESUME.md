@@ -7,13 +7,14 @@ has to be floated into the curtain from outside by Water herself, after which sh
 in over the wall, on Air's head, up the wind the crate now keeps.
 
 ## What passes
-`node kit.mjs check draught_excluder`: no problems, solved in 33.4 s (par 70 s), 2/2 gems; three
-shortcut scripts fail for the right reasons (canal kills Air; a low roof keeps every jump/boost off
-the ledge; propping Water's door leaves nobody to float the crate).
+`node kit.mjs check draught_excluder`: no problems, solved in 25.6 s (par 55 s), 2/2 gems; three
+shortcut scripts fail for the right reasons. `node tools/novelty.mjs draught_excluder`: PASS
+(invented). The crate now drops from the loft onto the window sill (Air follows it in safely) and
+can only ever move toward the curtain.
 
 ## What fails
-Nothing in check. Not done yet: NOTES.md, meta.json, recovery.mjs, review checklist, novelty,
-build/catalog.
+Nothing. Not done yet: NOTES.md, recovery.mjs, review checklist write-up, build/catalog.
 
 ## Next
-NOTES.md, meta.json (order 404) and the invented idea key in tools/ideas.mjs; recovery.mjs.
+NOTES.md; recovery.mjs (Water steps off early; Air rides while nobody keeps; crate sealed with Air
+inside; Water tries the door from inside); build + catalog; audit.
