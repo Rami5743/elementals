@@ -49,27 +49,37 @@ function* windToWindow(c, x = 15.6) {
   yield* steerTo(c, x, true);
 }
 
-const water = function* (c) {
-  // 1. Over the canal (her floor) and through the door tunnel into the curtain: the wind blows.
+// ---- Water's phases ----
+/** 1. Through the door tunnel and the curtain into the room for her gem, then back to stand in the
+ * curtain: the wind blows, the door shuts behind her and her own door opens. */
+export function* waterKeeps(c) {
+  yield* go(c, 6, { noHop: true });
+  yield* jump(c, 0, { hold: 30 });
   yield* go(c, 12, { noHop: true, tol: 3 });
   yield* until(c, () => windOn(c), 0, 120, 'the wind to start');
-  // 2. Keep it until Air has dropped the crate and come in over the wall, then step off.
+  c.flag('keeping');
+}
+/** 2-3. When Air is in, step off the curtain, climb Air, out through the window and down onto the
+ * floating crate, and over it onto the canal east of it. */
+export function* waterGetsOut(c) {
   yield* waitFlag(c, 'airIn');
   yield* go(c, 10.8, { noHop: true, tol: 3 });
-  // 3. Up on Air's head, onto the window sill, and up onto the ledge outside.
   yield* waitFlag(c, 'boost');
   yield* climbOnto(c, 'air');
   yield* jump(c, 1, { hold: 30, steerUntil: 12.6 });
   yield* until(c, () => c.me.grounded === 1 && onSill(c.me), IN_RIGHT, 120, 'the window sill');
-  // 4. Down off the sill onto the floating crate, and over it onto the canal east of it.
   yield* until(c, () => c.tx > 15.3 && c.me.grounded === 1, IN_RIGHT, 200, 'the canal east of the crate');
   c.flag('waterOut');
-  // 5. Float the crate west along the canal, through the doorway, into the curtain.
+}
+/** 4. Float the crate west through the doorway into the curtain: the door shuts for good. */
+export function* waterFloats(c) {
   yield* until(c, () => crateIn(c), IN_LEFT, 600, 'the crate into the curtain');
   yield* until(c, () => windOn(c), 0, 60, 'the wind');
   yield* go(c, 16.2, { noHop: true });
   c.flag('ready');
-  // 6. Onto Air beside the shaft; she flies us up to the window, and I go home inside.
+}
+/** 5. Onto Air beside the shaft, up the wind to the ledge, over the gap to the sill, and home. */
+export function* waterRidesHome(c) {
   yield* waitFlag(c, 'carry');
   yield* climbOnto(c, 'air');
   c.flag('aboard');
@@ -79,40 +89,51 @@ const water = function* (c) {
   c.flag('waterIn');
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, IN_LEFT, 200, 'the room floor');
   yield* go(c, 2, { noHop: true });
-};
+}
 
-const air = function* (c) {
-  // 1. Up the wind Water keeps, out over the loft floor beside the crate.
+// ---- Air's phases ----
+/** 1-2. Up the wind Water keeps, onto the loft floor, the crate west down the chute into the canal. */
+export function* airDropsTheCrate(c) {
   yield* go(c, 18.4, { noHop: true });
+  yield* waitFlag(c, 'keeping');
   yield* intoWind(c, 1);
   yield* until(c, () => c.me.y < 2 * T, 0, 600, 'the top of the shaft');
   yield* until(c, () => c.tx < 19.2, IN_LEFT, 120, 'out of the wind over the loft floor');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'the loft floor');
-  // 2. Push the crate west into the chute: it drops into the canal.
   yield* until(c, () => crateDown(c) || c.tx < 15.1, IN_LEFT, 300, 'the crate down the chute');
   yield* until(c, () => crateDown(c), 0, 120, 'the crate to land');
   c.flag('crateDown');
-  // 3. Down the hole east of the shaft, back into the wind, and over the wall into the room.
+}
+/** 3. Down the hole east of the shaft, back up the wind, her gem in the hall's top corner, onto the
+ * ledge, over the gap to the sill and into the room. */
+export function* airGoesIn(c) {
   yield* go(c, 27, { noHop: true });
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, 0, 300, 'the hall floor');
   yield* go(c, 22.2, { noHop: true });
   yield* intoWind(c, -1);
-  yield* windToWindow(c);
+  yield* until(c, () => c.me.y < 7.2 * T, 0, 300, 'the top of the hall');
+  yield* until(c, () => c.ent('gem_air').s.gone === 1, IN_LEFT | IN_JUMP, 200, 'her gem');
+  yield* steerTo(c, 15.6, true);
+  if (!onLedge(c.me)) throw new Error('air missed the ledge');
   yield* ledgeToSill(c);
   yield* until(c, () => c.tx < 11.6, IN_LEFT, 120, 'into the room');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'the room floor');
   c.flag('airIn');
+}
+/** 4. Lift Water out through the window, then follow her and glide out over the canal. */
+export function* airLiftsWaterOut(c) {
   yield* go(c, 9.6, { noHop: true });
   yield* until(c, () => !windOn(c) && c.player('water').grounded === 1, 0, 600, 'Water off the curtain');
   c.flag('boost');
   yield* until(c, () => onSill(c.player('water')), 0, 600, 'Water up on the sill');
   yield* waitFlag(c, 'waterOut');
-  // 4. Up to the window and glide out over the canal to the dry floor.
   yield* jump(c, 1, { hold: 30, steerUntil: 12.6 });
   yield* until(c, () => c.me.grounded === 1 && onSill(c.me), IN_RIGHT, 120, 'the window sill');
   yield* glideOff(c, 18.4);
   yield* go(c, 18.4, { noHop: true });
-  // 5. Water floats the crate into the curtain; the wind blows for good. Carry her up.
+}
+/** 5-6. When the crate keeps the wind, carry Water up to the ledge, then ride on to the loft. */
+export function* airCarriesThenRides(c) {
   yield* waitFlag(c, 'ready');
   yield* go(c, 18.4, { noHop: true, tol: 3 });
   c.flag('carry');
@@ -122,11 +143,120 @@ const air = function* (c) {
   yield* windToWindow(c, 15.8);
   c.flag('landed');
   yield* waitFlag(c, 'waterIn');
-  // 6. Back into the wind and up to the loft.
   for (let t = 0; t < 300 && c.me.y > 4 * T; t++) yield c.tx < 20.6 ? IN_RIGHT | IN_JUMP : c.tx > 21.4 ? IN_LEFT : 0;
   yield* until(c, () => c.me.y < 2 * T, 0, 600, 'the top of the shaft');
   yield* steerTo(c, 24, false);
   yield* go(c, 24, { noHop: true });
+}
+
+const water = function* (c) {
+  yield* waterKeeps(c);
+  yield* waterGetsOut(c);
+  yield* waterFloats(c);
+  yield* waterRidesHome(c);
+};
+
+const air = function* (c) {
+  yield* airDropsTheCrate(c);
+  yield* airGoesIn(c);
+  yield* airLiftsWaterOut(c);
+  yield* airCarriesThenRides(c);
+};
+
+// ---- Shortcuts that must fail ----
+/** Air pushes the floating crate to the door herself: she cannot stand on the canal. */
+const airPushesTheCrate = {
+  water: function* (c) {
+    yield* waterKeeps(c);
+    yield* waitFlag(c, 'crateDown');
+    yield* go(c, 9, { noHop: true }); // lets the wind drop so Air can come down the shaft
+  },
+  air: function* (c) {
+    yield* airDropsTheCrate(c);
+    yield* until(c, () => !windOn(c), 0, 600, 'the wind to stop');
+    yield* go(c, 20.5, { noHop: true });
+    yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, 0, 300, 'the hall floor');
+    yield* go(c, 17.3, { noHop: true });
+    for (;;) yield IN_LEFT; // into the crate from the bank
+  },
+};
+
+/** After the seal, Water climbs back in from Air's head beside the canal instead of riding the
+ * wind: a jump, and a boost (she jumps a moment after Air does), tried at every timing. The low
+ * roof over the hall floor keeps both under the ledge. */
+function* boostTries(c, who) {
+  for (let delay = 0; delay <= 20; delay += 2) {
+    for (const ax of [17.3, 18.4, 22.2]) {
+      if (who === 'air') {
+        yield* go(c, ax, { noHop: true, tol: 3 });
+        yield* until(c, () => c.player('water').y + 30 === c.me.y, 0, 400, 'Water aboard');
+        yield* wait(c, 20);
+        for (let t = 0; t < 20; t++) yield IN_JUMP;
+        yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
+        yield* until(c, () => c.player('water').grounded === 1, 0, 200, 'Water landing');
+        yield* wait(c, 10);
+      } else {
+        yield* go(c, ax - 1.6, { noHop: true, tol: 4 });
+        yield* until(c, () => c.player('air').grounded === 1 && Math.abs(c.player('air').x + 10 - (ax + 0.5) * T) < 5, 0, 400, 'Air in place');
+        yield* climbOnto(c, 'air');
+        yield* until(c, () => c.player('air').grounded === 0, 0, 100, 'Air to jump');
+        yield* wait(c, delay);
+        for (let t = 0; t < 90; t++) yield (t < 20 ? IN_JUMP : 0) | IN_LEFT;
+        if (c.me.grounded === 1 && onLedge(c.me)) { yield* ledgeToSill(c); yield* go(c, 2, { noHop: true }); return; }
+        yield* until(c, () => c.me.grounded === 1, IN_LEFT, 200, 'landing');
+      }
+    }
+  }
+}
+const waterClimbsBackIn = {
+  water: function* (c) {
+    yield* waterKeeps(c);
+    yield* waterGetsOut(c);
+    yield* waterFloats(c);
+    yield* boostTries(c, 'water');
+  },
+  air: function* (c) {
+    yield* airDropsTheCrate(c);
+    yield* airGoesIn(c);
+    yield* airLiftsWaterOut(c);
+    yield* waitFlag(c, 'ready');
+    yield* boostTries(c, 'air');
+    yield* airCarriesThenRidesAlone(c);
+  },
+};
+/** Air rides to the loft without Water (the end of a failed shortcut). */
+function* airCarriesThenRidesAlone(c) {
+  yield* go(c, 18.4, { noHop: true });
+  yield* intoWind(c, 1);
+  yield* until(c, () => c.me.y < 2 * T, 0, 600, 'the top of the shaft');
+  yield* steerTo(c, 24, false);
+  yield* go(c, 24, { noHop: true });
+}
+
+/** Water holds her own door up with her head while Air stands in the curtain, and walks home:
+ * then nobody is left to float the crate in, so the wind is gone for Air. */
+const waterPropsHerDoor = {
+  water: function* (c) {
+    yield* waterKeeps(c);
+    yield* waitFlag(c, 'airIn');
+    yield* go(c, 4); // over Air and under her door as it starts to shut
+    yield* until(c, () => c.has('airKeeps'), 0, 600, 'Air in the curtain');
+    yield* go(c, 2, { noHop: true });
+  },
+  air: function* (c) {
+    yield* airDropsTheCrate(c);
+    yield* airGoesIn(c);
+    yield* until(c, () => c.player('water').x < 6 * T, 0, 300, 'Water under her door');
+    yield* go(c, 12, { noHop: true, tol: 3 });
+    c.flag('airKeeps');
+    yield* until(c, () => c.player('water').inDoor === 1, 0, 300, 'Water home');
+    // now try every way up: out of the window and into the wind
+    yield* go(c, 9.6, { noHop: true });
+    yield* jump(c, 1, { hold: 30, steerUntil: 12.6 });
+    yield* until(c, () => c.me.grounded === 1 && onSill(c.me), IN_RIGHT, 120, 'the window sill');
+    yield* glideOff(c, 18.4);
+    yield* airCarriesThenRidesAlone(c);
+  },
 };
 
 export const solutions = {
@@ -134,6 +264,11 @@ export const solutions = {
     {
       elements: ['water', 'air'],
       scripts: { water, air },
+      shortcuts: [
+        { name: 'Air pushes the floating crate to the door herself', scripts: airPushesTheCrate, maxTicks: 3000 },
+        { name: "After the seal, Water climbs back in from Air's head (jump or boost) instead of riding the wind", scripts: waterClimbsBackIn, maxTicks: 12000 },
+        { name: 'Water props her own door with her head while Air stands in the curtain', scripts: waterPropsHerDoor, maxTicks: 4000 },
+      ],
     },
   ],
   roles: {

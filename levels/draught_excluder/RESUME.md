@@ -7,13 +7,13 @@ has to be floated into the curtain from outside by Water herself, after which sh
 in over the wall, on Air's head, up the wind the crate now keeps.
 
 ## What passes
-`node kit.mjs check draught_excluder`: no problems, solved in 27.6 s (plain scripts, no gems yet). The chute now drops the crate right outside the door, where it can only ever be pushed west (nobody can stand in the door tile behind it), so the crate can never be lost.
-Generator: scratchpad/draught_excluder/gen.mjs (also reproduced by level.json itself).
+`node kit.mjs check draught_excluder`: no problems, solved in 33.4 s (par 70 s), 2/2 gems; three
+shortcut scripts fail for the right reasons (canal kills Air; a low roof keeps every jump/boost off
+the ledge; propping Water's door leaves nobody to float the crate).
 
 ## What fails
-Nothing in check. Not done yet: gems, NOTES.md, meta.json, shortcut scripts, recovery.mjs,
-companions, novelty, build/catalog.
+Nothing in check. Not done yet: NOTES.md, meta.json, recovery.mjs, review checklist, novelty,
+build/catalog.
 
 ## Next
-gem-spots for one gem each; shortcut scripts (Air keeps / Water rides; Air pushes the crate; Water
-climbs back in from Air's head; head-holding the doors); NOTES.md; recovery.mjs.
+NOTES.md, meta.json (order 404) and the invented idea key in tools/ideas.mjs; recovery.mjs.
