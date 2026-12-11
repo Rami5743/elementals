@@ -89,18 +89,28 @@ const fire = [
         yield* until(c, () => liftUp(c), 0, FOREVER, 'the lift to go back up');
         yield* until(c, () => c.me.grounded === 1 && c.bottom > 18 * T, IN_RIGHT, 300, 'the fall down the shaft');
       }
-      if (inTopHall(c.me)) yield* downStairs(c);
-      else yield* intoTunnel(c); // off the stone onto the grating beside it, and down through it
+      if (inTopHall(c.me)) {
+        // back up top: out of Earth's way, until Earth has climbed the stairs and gone past
+        yield* go(c, 14, { noHop: true });
+        yield* until(c, () => inTopHall(P(c, 'earth')) && P(c, 'earth').x > 16 * T, 0, FOREVER, 'Earth to come up the stairs');
+        yield* downStairs(c);
+      } else yield* intoTunnel(c); // off the stone onto the grating beside it, and down through it
     },
   },
   {
     say: 'Wearing the stone, so the lift comes down for Earth',
     done: (c) => scaleOn(c),
     *run(c) {
-      if (!gemTaken(c, 'gem_fire')) yield* go(c, 22, { noHop: true }); // his gem, at the far end of the pocket
-      yield* go(c, 20, { noHop: true }); // under the stone
-      yield* until(c, () => onLift(P(c, 'earth'), c) && liftUp(c), 0, FOREVER, 'Earth to board the lift');
-      yield* jump(c, 0, { hold: 12 }); // up through the grating: the stone lands on his head
+      if (!stoneWorn(c)) {
+        if (!inPocket(c.me)) yield* intoTunnel(c);
+        if (!gemTaken(c, 'gem_fire')) yield* go(c, 22, { noHop: true }); // his gem, at the far end of the pocket
+        const sx = Math.floor((stone(c).x + 16) / T);
+        yield* go(c, sx, { noHop: true }); // under the stone
+        yield* until(c, () => onLift(P(c, 'earth'), c) && liftUp(c), 0, FOREVER, 'Earth to board the lift');
+        yield* jump(c, 0, { hold: 12 }); // up through the grating: the stone lands on his head
+        yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing under the stone');
+      }
+      if (c.tx < 19.9) yield* go(c, 20, { noHop: true }); // the stone over the shaft: weight on shoulders
       yield* until(c, () => scaleOn(c), 0, FOREVER, 'Earth to reach the scale');
     },
   },
@@ -133,27 +143,31 @@ const earth = [
     say: 'Back up to board the lift',
     done: (c) => (onLift(c.me, c) && inTopHall(c.me)) || inEastNiche(c.me) || (onLift(c.me, c) && liftDown(c)),
     *run(c) {
+      if (onLift(c.me, c)) { // riding: stay aboard until the lift stops at one end
+        yield* until(c, () => liftUp(c) || liftDown(c), 0, FOREVER, 'the lift to stop');
+        return;
+      }
       if (!inTopHall(c.me)) {
         yield* intoTunnel(c); // off the stone and down the grating: the lift goes back up
         yield* upStairs(c);
       }
-      yield* go(c, 20, { noHop: true });
+      yield* go(c, 20); // hops over Fire if he is waiting up here
     },
   },
   {
     say: 'Riding down to the scale',
-    done: (c) => scaleOn(c) && inEastNiche(c.me) && gemTaken(c, 'gem_earth'),
+    done: (c) => inEastNiche(c.me) && gemTaken(c, 'gem_earth'),
     *run(c) {
       yield* until(c, () => liftDown(c) && c.me.grounded === 1, 0, FOREVER, 'Fire to call the lift');
-      yield* jump(c, 1, { steerUntil: 22.5 });
+      if (!inEastNiche(c.me)) yield* jump(c, 1, { steerUntil: 22.5 });
       if (!gemTaken(c, 'gem_earth')) { yield* go(c, 24, { noHop: true }); yield* jump(c, 0, { hold: 10 }); } // his gem, a hop past the scale
-      yield* go(c, 23, { noHop: true });
     },
   },
   {
     say: 'Holding the gate for Fire, then home',
-    done: (c) => c.me.inDoor === 1,
+    done: (c) => c.me.inDoor === 1 && P(c, 'fire').inDoor === 1,
     *run(c) {
+      yield* go(c, 23, { noHop: true }); // on the scale: the gate opens
       yield* until(c, () => P(c, 'fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
       yield* go(c, 25, { noHop: true });
     },

@@ -23,4 +23,4 @@ foot of the shaft (it could be pushed into the stairwell corner before: a restar
 Nothing. Warning "fire can jump over door inner" is a false positive (rock rows 9-12 above it).
 
 ## Next
-NOTES.md (with review checklist), recovery.mjs, build + catalog.
+NOTES.md (with review checklist), build + catalog. recovery.mjs: 5 of 5 pass.
