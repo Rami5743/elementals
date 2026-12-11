@@ -1,18 +1,19 @@
 # Draught Excluder: resume notes
 
 ## The design
-A breeze outside blows only while something stands in a curtain of plates inside the room behind a
-one-tile door, and the curtain shuts that door, so whoever keeps the wind (Water) is shut in away
-from it; the crate that can relieve her has to be floated into the curtain from outside by Water,
-after Air has fetched it from the loft, fetched Water out over the wall, and before Air flies her up.
+The curtain in the room's one-tile door tunnel runs the wind outside, opens Water's exit inside and
+shuts the door in front of it, so whoever keeps the wind is shut in; the crate that relieves Water
+has to be floated into the curtain from outside by Water herself, after which she can only get back
+in over the wall, on Air's head, up the wind the crate now keeps.
 
 ## What passes
-`node kit.mjs check draught_excluder`: no problems; solved in 17.0 s (plain scripts, no gems yet).
+`node kit.mjs check draught_excluder`: no problems, solved in 27.9 s (plain scripts, no gems yet).
+Generator: scratchpad/draught_excluder/gen.mjs (also reproduced by level.json itself).
 
 ## What fails
-Nothing in check. Not done: under the 20 s floor, no gems, no NOTES.md, no shortcut scripts, no
-recovery.mjs, no meta.json, scripts not yet companions.
+Nothing in check. Not done yet: gems, NOTES.md, meta.json, shortcut scripts, recovery.mjs,
+companions, novelty, build/catalog.
 
 ## Next
-Add a real phase (candidate: Air can only get into the room over the wall, so the locked-in keeper
-has to call the wind back for her), gems via tools/gem-spots.mjs, shortcuts, NOTES, recovery.
+gem-spots for one gem each; shortcut scripts (Air keeps / Water rides; Air pushes the crate; Water
+climbs back in from Air's head; head-holding the doors); NOTES.md; recovery.mjs.
