@@ -1,0 +1,148 @@
+{
+  "id": "shoulder_round",
+  "name": "Shoulder Round",
+  "order": 402,
+  "description": "Every key hangs over somebody else's liquid.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 5100,
+  "hints": [
+    "Look at what hangs over each liquid: a scale over the pond, the freeze pad over the lava, the torch over the mud. Nobody can stand in somebody else's liquid.",
+    "Your own liquid is a floor to you, and your head is a floor to a partner: the owner of each pool can carry somebody a body higher, right into the key over it. Whoever is left over walks through what the other two open.",
+    "Water carries Earth to the scale while Fire takes the lava road. Fire carries Water to her pad while Earth crosses the ford. Earth carries Fire to the torch. The gate is back at the start: go home the other way round, Earth over the ford first, then Fire through the door."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#..............#########################",
+    "#..............#########################",
+    "#..............#########################",
+    "#############..########.......##########",
+    "#####........==..######............#####",
+    "#####..............................#####",
+    "#####..........###LLLLL##=====MMMMM#####",
+    "#####............######.......##########",
+    "#............==..######..===.......#####",
+    "#..................................#####",
+    "#WWWW############WWWWWW#######LLLLL#####",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      6,
+      16
+    ],
+    "water": [
+      7,
+      16
+    ],
+    "fire": [
+      9,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "scale",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 2,
+      "y": 15,
+      "targets": [
+        "door"
+      ]
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 17,
+      "y": 12,
+      "h": 1
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 32,
+      "y": 15,
+      "targets": [
+        "ford"
+      ]
+    },
+    {
+      "id": "ford",
+      "type": "pool",
+      "x": 17,
+      "y": 17,
+      "w": 6,
+      "duration": 180
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 32,
+      "y": 11,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 6,
+      "y": 7,
+      "h": 3
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 34,
+      "y": 16
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 25,
+      "y": 14
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 23,
+      "y": 12
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 2,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 3,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 4,
+      "y": 8
+    }
+  ]
+}
