@@ -17367,3 +17367,49 @@ Entities:
   "  sign_lever1  sign       at (14,13)  "Lid 1"
   "  sign_lever2  sign       at (34,9)  "Lids 2-4"
 ```
+
+## Shoulder Round (`shoulder_round`) — 3p, core `each-key-is-worked-by-a-fixed-pair-and-the-one-left-free-goes-through`
+
+```
+Shoulder Round (shoulder_round) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  #.....D........#########################
+ 8  #.XXX.D........#########################
+ 9  #.XXX.D........#########################
+10  #############..########.......##########
+11  #####........==..######.........t..#####
+12  #####............D.....*...........#####
+13  #####..........###LLLLL##=====MMMMM#####
+14  #####............######..*....##########
+15  #.p..........==..######..===....f..#####
+16  #.....@@.@........................*#####
+17  #WWWW############WWWWWW#######LLLLL#####
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (6,16)  water (7,16)  fire (9,16)
+Entities:
+  p  scale        plate      at (2,15)  -> door  weight heavy
+  D  door         door       at (17,12)  <- scale
+  f  pad          freezepad  at (32,15)  -> ford
+  W  ford         pool       at (17,17)  6x1  <- pad  duration 180
+  t  torch        torch      at (32,11)  -> gate
+  D  gate         door       at (6,7)  1x3  <- torch
+  *  gem_fire     gem        at (34,16)  fire
+  *  gem_water    gem        at (25,14)  water
+  *  gem_earth    gem        at (23,12)  earth
+  X  exit_9       exit       at (2,8)  fire
+  X  exit_10      exit       at (3,8)  water
+  X  exit_11      exit       at (4,8)  earth
+```

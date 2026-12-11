@@ -10559,6 +10559,41 @@
   ]
  },
  {
+  "id": "shoulder_round",
+  "name": "Shoulder Round",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 5100,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-key-is-worked-by-a-fixed-pair-and-the-one-left-free-goes-through",
+  "ideas": [
+   "rider-becomes-the-next-carrier",
+   "key-hangs-over-the-other-lake",
+   "twist-order"
+  ],
+  "order": 402,
+  "line": "three keys, each hung a body high over a liquid that is not its owner's, so every key is worked by one fixed pair (Water under Earth, Fire under Water, Earth under Fire) and the player each pair leaves free is the one who goes through what it opens; the exits are back at the start, so the ring is walked out one way and home the other (idea `rider-becomes-the-next-carrier`, coined here, with `key-hangs-over-the-other-lake` and `twist-order`).",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "shoulder_signalman",
   "name": "Shoulder Signalman",
   "source": "mine",
