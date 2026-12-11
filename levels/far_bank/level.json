@@ -13,9 +13,9 @@
  ],
  "parTicks": 3600,
  "hints": [
-  "Each lid is shut only while someone stands on the plate under it, so whoever builds a bridge stays below it.",
-  "Earth is the only one heavy enough for the last two pits, and he cannot be in both. The lever on the far bank shuts every lid.",
-  "Water goes down into the last pit and stands against its far wall. Air climbs onto her head and jumps out onto the far bank."
+  "A lid is shut only while someone stands on the plate under it, so whoever builds a bridge stays below it. You can always crawl back out on the near side.",
+  "The lever down in the second pit shuts the first lid, so whoever holds the second pit can bring the first pier over. The last pit needs someone heavy, and Earth is already busy.",
+  "Water goes down into the last pit and stands against its far wall. Air climbs onto her head and jumps out onto the far bank, where the other lever is."
  ],
  "tiles": [
   "########################################",
@@ -27,14 +27,14 @@
   "########################################",
   "########################################",
   "########################################",
-  "#.....#####....#####....#####..........#",
+  "#.....####....####....####....####.....#",
   "#......................................#",
   "#......................................#",
-  "###==#.....#==#.....#==#.....###########",
-  "###..#.....#..#.....#..#.....###########",
-  "####.#.....##.#.....##.#.....###########",
-  "####.......##.......##.......###########",
-  "##########L#############################",
+  "###==#....#==#....#==#....#==#....######",
+  "###..#....#..#....#..#....#..#....######",
+  "####.#....##.#....##.#....##.#....######",
+  "####......##......##......##......######",
+  "#########################L##############",
   "########################################",
   "########################################",
   "########################################",
@@ -65,32 +65,50 @@
    "type": "door",
    "x": 6,
    "y": 12,
-   "w": 5,
+   "w": 4,
    "h": 1,
    "invert": true
   },
   {
    "id": "lid2",
    "type": "door",
-   "x": 15,
+   "x": 14,
    "y": 12,
-   "w": 5,
+   "w": 4,
    "h": 1,
    "invert": true
   },
   {
    "id": "lid3",
    "type": "door",
-   "x": 24,
+   "x": 22,
    "y": 12,
-   "w": 5,
+   "w": 4,
    "h": 1,
    "invert": true
   },
   {
-   "id": "seat",
+   "id": "lid4",
+   "type": "door",
+   "x": 30,
+   "y": 12,
+   "w": 4,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "plate1",
    "type": "plate",
-   "x": 10,
+   "x": 9,
+   "y": 15,
+   "targets": [
+    "lid1"
+   ]
+  },
+  {
+   "id": "lever1",
+   "type": "lever",
+   "x": 14,
    "y": 15,
    "targets": [
     "lid1"
@@ -99,7 +117,7 @@
   {
    "id": "post2",
    "type": "plate",
-   "x": 18,
+   "x": 16,
    "y": 15,
    "weight": "heavy",
    "targets": [
@@ -107,35 +125,48 @@
    ]
   },
   {
-   "id": "post3",
+   "id": "seat3",
    "type": "plate",
-   "x": 26,
+   "x": 25,
    "y": 15,
-   "weight": "heavy",
    "targets": [
     "lid3"
    ]
   },
   {
-   "id": "lever",
-   "type": "lever",
-   "x": 29,
-   "y": 11,
+   "id": "post4",
+   "type": "plate",
+   "x": 32,
+   "y": 15,
+   "weight": "heavy",
    "targets": [
-    "lid1",
-    "lid2",
-    "lid3",
-    "bar"
+    "lid4"
    ]
   },
   {
-   "id": "bar",
-   "type": "door",
+   "id": "lever2",
+   "type": "lever",
    "x": 34,
-   "y": 9,
-   "w": 1,
-   "h": 3,
-   "invert": true
+   "y": 11,
+   "targets": [
+    "lid2",
+    "lid3",
+    "lid4"
+   ]
+  },
+  {
+   "id": "exit_air",
+   "type": "exit",
+   "element": "air",
+   "x": 38,
+   "y": 10
+  },
+  {
+   "id": "exit_earth",
+   "type": "exit",
+   "element": "earth",
+   "x": 35,
+   "y": 10
   },
   {
    "id": "exit_fire",
@@ -145,24 +176,10 @@
    "y": 10
   },
   {
-   "id": "exit_earth",
-   "type": "exit",
-   "element": "earth",
-   "x": 37,
-   "y": 10
-  },
-  {
    "id": "exit_water",
    "type": "exit",
    "element": "water",
-   "x": 38,
-   "y": 10
-  },
-  {
-   "id": "exit_air",
-   "type": "exit",
-   "element": "air",
-   "x": 35,
+   "x": 37,
    "y": 10
   },
   {

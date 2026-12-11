@@ -4,7 +4,7 @@ import { climbAboard } from '../_lib.mjs';
 
 const STREET = 12 * TILE; // feet on the street
 const FLOOR = 16 * TILE;  // feet on a pit floor
-const PIT = { 1: 6, 2: 15, 3: 24 }; // left column of each pit
+const PIT = { 1: 6, 2: 14, 3: 22, 4: 30 }; // left column of each pit
 
 /** From a pit floor, out by the near side: the crawl, the shaft, the step, up through the grating. */
 function* climbOut(c, pit) {
@@ -18,80 +18,74 @@ function* climbOut(c, pit) {
 }
 
 /** Stand still until somebody's centre is past tile x. */
-const past = (c, who, x) => () => c.player(who).x / TILE + 0.4 > x;
+const past = (c, who, x) => () => c.player(who).x / TILE > x && c.player(who).grounded === 1;
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 10);                                                  // down into pit 1, onto the lava seat
+  yield* go(c, 9);                                                   // down into pit 1, onto its plate
   yield* until(c, () => c.ent('lid1').s.open === 0, 0, 200, 'lid 1 to shut');
   c.flag('lid1');
-  yield* until(c, () => past(c, 'water', 12)() && past(c, 'air', 12)(), 0, 3000, 'everyone over lid 1');
-  yield* climbOut(c, 1);                                             // the pier climbs out behind
-  c.flag('fireOut');
-  yield* go(c, 1);
+  yield* until(c, () => past(c, 'water', 10)() && past(c, 'earth', 10)(), 0, 3000, 'water and earth over lid 1');
+  yield* climbOut(c, 1);                                             // the first pier climbs out behind
+  c.flag('fireOut1');
+  yield* waitFlag(c, 'lid2');                                        // Earth has fetched him with the lever
+  yield* go(c, 25);                                                  // over lids 1 and 2, down onto the lava seat
+  yield* until(c, () => c.ent('lid3').s.open === 0, 0, 300, 'lid 3 to shut');
+  c.flag('lid3');
+  yield* until(c, () => past(c, 'water', 26)() && past(c, 'air', 26)(), 0, 3000, 'water and air over lid 3');
+  yield* climbOut(c, 3);
+  c.flag('fireOut3');
+  yield* go(c, 20);
   yield* waitFlag(c, 'bridged');
-  yield* go(c, 31);
-  yield* waitFlag(c, 'barOpen');
   yield* go(c, 36);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
   yield* waitFlag(c, 'lid1');
-  yield* go(c, 18);                                                  // over lid 1, down into pit 2
+  yield* go(c, 14);                                                  // over lid 1, down into pit 2
+  c.flag('earthIn');
+  yield* waitFlag(c, 'fireOut1');
+  yield* until(c, () => c.ent('lever1').s.on === 1, IN_INTERACT, 30, 'the lever in pit 2');
+  yield* go(c, 16);                                                  // onto the heavy plate
   yield* until(c, () => c.ent('lid2').s.open === 0, 0, 200, 'lid 2 to shut');
   c.flag('lid2');
-  yield* until(c, () => past(c, 'water', 21)() && past(c, 'air', 21)(), 0, 3000, 'water and air over lid 2');
+  yield* until(c, () => past(c, 'fire', 18)() && past(c, 'water', 18)() && past(c, 'air', 18)(), 0, 4000, 'everyone over lid 2');
   yield* climbOut(c, 2);
   c.flag('earthOut');
   yield* waitFlag(c, 'bridged');
-  yield* go(c, 32);
-  yield* waitFlag(c, 'barOpen');
-  yield* go(c, 37);
+  yield* go(c, 35);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* waitFlag(c, 'lid1');
-  yield* go(c, 13);
-  yield* waitFlag(c, 'lid2');
-  yield* go(c, 28);                                                  // down into pit 3, to its far wall
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, 0, 200, 'the floor of pit 3');
+  yield* waitFlag(c, 'earthIn');
+  yield* go(c, 12);
+  yield* waitFlag(c, 'lid3');
+  yield* go(c, 33);                                                  // over lids 2 and 3, down into pit 4
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, 0, 200, 'the floor of pit 4');
   c.flag('ladder');
   yield* waitFlag(c, 'airOut');
-  yield* climbOut(c, 3);
+  yield* climbOut(c, 4);
   c.flag('waterOut');
-  yield* go(c, 21);
   yield* waitFlag(c, 'bridged');
-  yield* go(c, 33);
-  yield* waitFlag(c, 'barOpen');
-  yield* go(c, 38);
+  yield* go(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* waitFlag(c, 'lid1');
-  yield* go(c, 12);
-  yield* waitFlag(c, 'lid2');
-  yield* go(c, 22);
   yield* waitFlag(c, 'ladder');
-  yield* go(c, 26);                                                  // down into pit 3 too
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, 0, 200, 'the floor of pit 3');
+  yield* go(c, 31);                                                  // down into pit 4 too
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, 0, 200, 'the floor of pit 4');
   yield* climbAboard(c, 'water');                                    // onto Water's head
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === STREET && c.tx > 29, IN_RIGHT | IN_JUMP, 200, 'out onto the far bank');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === STREET && c.tx > 34, IN_RIGHT | IN_JUMP, 200, 'out onto the far bank');
   c.flag('airOut');
-  yield* go(c, 29);
-  yield* until(c, () => c.has('fireOut') && c.has('earthOut') && c.has('waterOut'), 0, 3000, 'everyone out of the pits');
-  yield* until(c, () => c.ent('lever').s.on === 1, IN_INTERACT, 30, 'the lever on');
+  yield* go(c, 34);
+  yield* until(c, () => c.has('fireOut3') && c.has('earthOut') && c.has('waterOut'), 0, 3000, 'everyone out of the pits');
+  yield* until(c, () => c.ent('lever2').s.on === 1, IN_INTERACT, 30, 'the far lever');
   c.flag('bridged');
-  yield* until(c, () => c.player('fire').x / TILE > 30.5 && c.player('earth').x / TILE > 31.5
-    && c.player('water').x / TILE > 32.5 && c.player('fire').grounded, 0, 3000, 'everyone across');
-  yield* wait(c, 2);
-  yield* until(c, () => c.ent('lever').s.on === 0, IN_INTERACT, 30, 'the lever off');
-  yield* until(c, () => c.ent('bar').s.open >= 90, 0, 200, 'the bar');
-  c.flag('barOpen');
-  yield* until(c, () => c.player('fire').x / TILE > 35.5, 0, 600, 'fire past');
-  yield* go(c, 35);
+  yield* go(c, 38);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -102,8 +96,8 @@ export const solutions = {
   }],
   roles: {
     'fire,water,earth,air': {
-      fire: 'The pier of the first pit: only he can sit on its lava seat.',
-      earth: 'The pier of the second pit, so he can never be the pier of the third.',
+      fire: 'Pier of the first pit, then of the third: only he can sit on its lava seat.',
+      earth: 'Pier of the second pit, whose lever fetches Fire back over the first; so he can never be the pier of the last.',
       water: 'The ladder: she goes down into the last pit so that Air can climb out of it.',
       air: 'Jumps out of the last pit from Water’s head and works the lever on the far bank.',
     },
