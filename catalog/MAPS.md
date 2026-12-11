@@ -17200,3 +17200,49 @@ Entities:
   X  exit_22      exit       at (22,2)  earth
   X  exit_23      exit       at (23,2)  air
 ```
+
+## Trapeze (`trapeze`) — 2p, core `fire-walks-off-his-counterweight-pan-into-airs-glide`
+
+```
+Trapeze (trapeze) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##..........t.....######################
+ 2  ##.##############u######################
+ 3  ##.#............#.#.......^...##########
+ 4  ##.#............#.#.......^...##########
+ 5  ##.#............#.#.......^...##########
+ 6  ##.#......................^...##########
+ 7  ##.#......................^...##########
+ 8  ##.#......................^...##########
+ 9  ##.#......................^...##########
+10  ##.#*.....................^...##########
+11  ##.#########.#............^...##########
+12  ##.########..#............^...##########
+13  ##.########..#................##########
+14  #............#................##########
+15  #.......T....#......................DXX#
+16  #.......====u#.........@.@..........DXX#
+17  #...*........#.........####.###LLLLL####
+18  #....!......................############
+19  #....!......................############
+20  ##E##########LLLLLLLLLLLLLLL############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (25,16)  air (23,16)
+Entities:
+  u  rope         pulley     at (17,2)  range 5  second platform at (12,16)
+  E  lift         elevator   at (2,20)  <- spinner  mode powered  speed 3  path (2,20)-(2,2)
+  T  spinner      turbine    at (8,15)  -> lift
+  t  torch        torch      at (12,1)  -> gate, updraft
+  ^  updraft      fan        at (26,3)  1x10  <- torch  strength 0.9
+  D  gate         door       at (36,15)  1x2  <- torch
+  !  checkpoint_6 checkpoint at (5,18)
+  "  sign_7       sign       at (19,4)  "Air glides on with whoever lands on her head."
+  *  gem_8        gem        at (4,17)  fire
+  *  gem_9        gem        at (4,10)  air
+  X  exit_10      exit       at (37,15)  fire
+  X  exit_11      exit       at (38,15)  air
+```

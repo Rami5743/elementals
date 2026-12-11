@@ -1,0 +1,157 @@
+{
+  "id": "trapeze",
+  "name": "Trapeze",
+  "order": 398,
+  "description": "Only Fire is heavy enough to send Air up. So how does he get across?",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "You start beside the doors, but the torch that opens their gate is in the corridor on the far side.",
+    "A rope only moves when one side is heavier, and Fire weighs twice what Air does. Nothing else is heavy enough to send her up.",
+    "Fire cannot fly, but he can fall: let Air be underneath when he walks off his pan, and she flies on with him."
+  ],
+  "tiles": [
+    "########################################",
+    "##................######################",
+    "##.##############.######################",
+    "##.#............#.#...........##########",
+    "##.#............#.#...........##########",
+    "##.#............#.#...........##########",
+    "##.#..........................##########",
+    "##.#..........................##########",
+    "##.#..........................##########",
+    "##.#..........................##########",
+    "##.#..........................##########",
+    "##.#########.#................##########",
+    "##.########..#................##########",
+    "##.########..#................##########",
+    "#............#................##########",
+    "#............#.........................#",
+    "#.......====.#.........................#",
+    "#............#.........####.###LLLLL####",
+    "#...........................############",
+    "#...........................############",
+    "##.##########LLLLLLLLLLLLLLL############",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      25,
+      16
+    ],
+    "air": [
+      23,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 17,
+      "y": 2,
+      "w": 1,
+      "to": [
+        12,
+        16,
+        1
+      ],
+      "range": 5
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 2,
+      "y": 20,
+      "w": 1,
+      "path": [
+        [
+          2,
+          20
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "mode": "powered",
+      "speed": 3
+    },
+    {
+      "id": "spinner",
+      "type": "turbine",
+      "x": 8,
+      "y": 15,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 12,
+      "y": 1,
+      "targets": [
+        "gate",
+        "updraft"
+      ]
+    },
+    {
+      "id": "updraft",
+      "type": "fan",
+      "x": 26,
+      "y": 3,
+      "w": 1,
+      "h": 10,
+      "strength": 0.9
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 36,
+      "y": 15,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "type": "checkpoint",
+      "x": 5,
+      "y": 18
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 4,
+      "text": "Air glides on with whoever lands on her head."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 4,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 4,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 38,
+      "y": 15
+    }
+  ]
+}
