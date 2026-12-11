@@ -1,6 +1,6 @@
 import { IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE } from '../../kit.mjs';
 import { go, until, wait, waitFlag } from '../../kit.mjs';
-import { climbAboard } from '../_lib.mjs';
+import { climbAboard, hop } from '../_lib.mjs';
 
 const STREET = 12 * TILE; // feet on the street
 const FLOOR = 16 * TILE;  // feet on a pit floor
@@ -36,6 +36,7 @@ const fire = function* (c) {
   yield* climbOut(c, 3);
   c.flag('fireOut3');
   yield* go(c, 20);
+  yield* hop(c);                                                     // his gem, over the bank
   yield* waitFlag(c, 'bridged');
   yield* go(c, 36);
 };
@@ -52,6 +53,7 @@ const earth = function* (c) {
   c.flag('lid2');
   yield* until(c, () => past(c, 'fire', 18)() && past(c, 'water', 18)() && past(c, 'air', 18)(), 0, 4000, 'everyone over lid 2');
   yield* climbOut(c, 2);
+  yield* hop(c);                                                     // his gem, over the grating
   c.flag('earthOut');
   yield* waitFlag(c, 'bridged');
   yield* go(c, 35);
@@ -63,7 +65,9 @@ const water = function* (c) {
   yield* waitFlag(c, 'earthIn');
   yield* go(c, 12);
   yield* waitFlag(c, 'lid3');
-  yield* go(c, 33);                                                  // over lids 2 and 3, down into pit 4
+  yield* go(c, 28);
+  yield* hop(c);                                                     // her gem, on the last bank
+  yield* go(c, 33);                                                  // down into pit 4
   yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, 0, 200, 'the floor of pit 4');
   c.flag('ladder');
   yield* waitFlag(c, 'airOut');
@@ -85,14 +89,82 @@ const air = function* (c) {
   yield* until(c, () => c.has('fireOut3') && c.has('earthOut') && c.has('waterOut'), 0, 3000, 'everyone out of the pits');
   yield* until(c, () => c.ent('lever2').s.on === 1, IN_INTERACT, 30, 'the far lever');
   c.flag('bridged');
+  yield* go(c, 35);
+  yield* hop(c);                                                     // her gem, by the doors
   yield* go(c, 38);
 };
+
+
+// ---- cheats that must not work ------------------------------------------------
+// 1. No ladder: Water stays on the last bank, and Air takes a running jump at pit 4, then tries
+//    every jump she has from its floor. Four tiles is more than her 3.75, and the roof over the pit
+//    keeps a running jump short.
+const waterStaysOnTheBank = function* (c) {
+  yield* waitFlag(c, 'lid1');
+  yield* waitFlag(c, 'earthIn');
+  yield* go(c, 12);
+  yield* waitFlag(c, 'lid3');
+  yield* go(c, 27);
+  c.flag('ladder');
+  yield* wait(c, 3000);
+};
+const airJumpsAlone = function* (c) {
+  yield* waitFlag(c, 'ladder');
+  yield* go(c, 28);
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT | IN_JUMP, 60, 'a running jump');
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'landing');
+  for (let k = 0; k < 6 && !(c.tx > 34 && c.bottom === STREET); k++) {
+    yield* go(c, 30 + (k % 3));                                      // jump from every spot on the floor
+    for (let t = 0; t < 60; t++) yield IN_RIGHT | (t < 30 ? IN_JUMP : 0);
+  }
+  yield* until(c, () => c.tx > 34 && c.bottom === STREET, 0, 1, 'air out of pit 4 with nobody to stand on');
+};
+
+// 2. Air as the ladder: Water climbs onto Air's head in pit 4 and jumps. Air is shorter, and
+//    from a head Water reaches only 3.6 tiles.
+const airIsTheLadder = function* (c) {
+  yield* waitFlag(c, 'lid3');
+  yield* go(c, 33);
+  c.flag('ladder');
+  yield* wait(c, 3000);
+};
+const waterClimbsOnAir = function* (c) {
+  yield* waitFlag(c, 'lid1');
+  yield* waitFlag(c, 'earthIn');
+  yield* go(c, 12);
+  yield* waitFlag(c, 'ladder');
+  yield* go(c, 32);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, 0, 300, 'the floor of pit 4');
+  yield* climbAboard(c, 'air');
+  for (let k = 0; k < 400; k++) { yield (k % 40 < 25 ? IN_JUMP : 0) | IN_RIGHT; if (c.tx > 34 && c.bottom === STREET) break; }
+  yield* until(c, () => c.tx > 34 && c.bottom === STREET, 0, 1, 'water out of pit 4 off air');
+};
+
+// 3. A light player holds Earth's plate in pit 2 so that Earth can cross: the plate is heavy.
+const waterHoldsPostTwo = function* (c) {
+  yield* waitFlag(c, 'lid1');
+  yield* go(c, 16);                                                  // down into pit 2, onto the heavy plate
+  c.flag('earthIn');
+  yield* wait(c, 3000);
+};
+const earthWalksOver = function* (c) {
+  yield* waitFlag(c, 'lid1');
+  yield* waitFlag(c, 'earthIn');
+  yield* wait(c, 60);
+  yield* go(c, 20);
+};
+const idle = function* (c) { yield* wait(c, 3000); };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
+    shortcuts: [
+      { name: 'Air gets out of the last pit without a ladder', scripts: { fire, earth, water: waterStaysOnTheBank, air: airJumpsAlone } },
+      { name: 'Water gets out of the last pit on Air’s head', scripts: { fire, earth, water: waterClimbsOnAir, air: airIsTheLadder } },
+      { name: 'A light player holds the heavy plate in pit 2 for Earth', scripts: { fire, water: waterHoldsPostTwo, earth: earthWalksOver, air: idle } },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {

@@ -5991,6 +5991,38 @@
   ]
  },
  {
+  "id": "far_bank",
+  "name": "Far Bank",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-last-pit-is-crossed-by-going-down-into-it-two-at-a-time",
+  "ideas": [
+   "far-bank-off-a-head-in-the-pit",
+   "lid-roofs-its-pier",
+   "twist-order"
+  ],
+  "order": 400,
+  "line": "a pit that only Air leaves on the far side, and only off a partner's head. No pit here has a step on its far wall, and four tiles is more than anyone jumps (Air 3.75, Fire or Water off a head 3.6). Air off a partner's head reaches 4.7. So the one crossing nobody can bridge is made by going *down* into the pit two at a time: the ladder stays behind, and Air arrives on the far bank alone.",
+  "tokens": [
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "featherweight",
   "name": "Featherweight",
   "source": "mine",
