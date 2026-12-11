@@ -1,15 +1,13 @@
 # Falsework: resume
 
 ## Design
-A bridge of two halves over one chasm, each half a wide door held up by plates lying on the other half: the near half stands while something heavy is on the far half (or while the falsework plate on the start bank is held), the far half stands only while BOTH plates on the near half are loaded. So nobody can step from one half to the other alone, the first crossing takes all four (falsework holder, two loads on the near half, one crosser), the keystone crate has to be fetched back from the far bank, and the last load on the near half has to be Air, who rides the bridge down into the pit when Earth steps off and flies home up a breeze only she can ride.
-
-Plan: Air holds the falsework; Fire and Water load the near half; Earth crosses, pushes the crate back over the far half onto the near half; Fire crosses; Earth stands on the far half; Air leaves the falsework and takes Water's place on the near half; Water crosses; Earth steps off; Air and the crate fall; Air rides the pit breeze up to the exits.
+A bridge of two halves over one chasm, each a wide door held up by plates on the other half: the near half stands while Earth is on the far half (or the falsework plate on the start bank is held), the far half only while both near plates are loaded. The first crossing takes all four, the crate has to be brought back from the far bank onto the near half as a keystone, and the last load beside it is Air, who rides the bridge down when Earth steps off and flies home up a breeze only she can ride.
 
 ## What passes
-level.json validates; `check`: no problems, 26.9 s, par 55 s, 4/4 gems, nobody can idle in their door, three shortcut scripts fail for the right reasons (three-body first crossing, a rider up Air's breeze (0.68: lifts Air alone, not Air with a rider), jumping the far gap).
+Everything: `check` reports no problems (27.0 s, par 55 s, 4/4 gems, nobody can idle in their door, three shortcut scripts fail for the right reasons). `recovery.mjs`: four mistakes recovered in place, all win, no deaths. `tools/novelty.mjs`: PASS (invented), two keys coined in tools/ideas.mjs. NOTES.md with the review checklist.
 
 ## What fails
-Nothing yet, but unfinished: no shortcut scripts, no recovery.mjs, no NOTES/meta, par is a placeholder.
+Nothing.
 
 ## Next
-recovery.mjs, NOTES.md, meta.json, hints, novelty, build + catalog.
+Finished once build.mjs and catalog.mjs have run and everything is pushed. Playtest feedback only.

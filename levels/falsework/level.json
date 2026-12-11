@@ -12,7 +12,11 @@
     ]
   ],
   "parTicks": 3300,
-  "hints": [],
+  "hints": [
+    "Look where each half's plates lie: the plates that hold up the far half are on the near half, and the plate that holds up the near half is on the far half. The plate on the start bank is the falsework that gets you started.",
+    "The far half needs both plates on the near half loaded at once, and the near half needs something heavy on the far half. Whoever is on the near half when the last one crosses can never cross after them, so something has to be left there: the crate, which is on the far bank.",
+    "Bring the crate back over the far half onto the near half. At the end Earth holds the near half from the far half, and Air stands on the near half beside the crate. When Earth steps off, Air rides the bridge down and flies home up the breeze at the end of the pit."
+  ],
   "tiles": [
     "########################################",
     "########################################",

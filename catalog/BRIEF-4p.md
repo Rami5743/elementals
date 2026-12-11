@@ -5,13 +5,13 @@ designing a 4-player level**, in place of the whole of `catalog/LEVELS.md`. It c
 novelty bar for this player count and nothing from the other counts, which you may reuse freely.
 
 - Next free `order`: **401**
-- Levels at this count: 99 here, 23 in the campaign
+- Levels at this count: 100 here, 23 in the campaign
 - Physics you do not need to measure: `catalog/PHYSICS.md`
 
 ## Ideas already used at 4 players
 
 Your level needs an idea nobody here has used, or a pairing of these that no level here has
-together. `twist-undo`×41, `quorum`×39, `twist-order`×30, `machine-strands-operator`×16, `timed-window`×11, `twist-backwards`×9, `lock-per-element`×5, `head-stack`×5, `freeze-bridge`×5, `low-roof-no-jump`×4, `belt-reverse`×4, `hold-switch`×4, `fan-passenger`×4, `belt-filter`×3, `invert-door`×3, `lift-loop`×3, `no-overtaking`×3, `one-way-press`×3, `turbine-self-timer`×3, `object-as-permanent-switch`×3, `boulder-float`×2, `belt-cargo`×2, `lift-sheds-its-load`×2, `switch-in-mid-flight`×2, `twist-two-clocks`×2, `transport-power-excludes-workshop`×2, `shutter-floor-wall-duality`×2, `wind-off-enables-descent`×2, `shared-switch-two-gates`×2, `two-stops-no-middle`×2, `one-way-drop`×2, `twist-sacrifice`×2, `twist-stranding`×2, `glide-passenger`×2, `single-file-stone`×2, `gale-is-one-way-by-weight`×2, `turbine-out-of-reach`×1, `boulder-carry`×1, `pound-chain`×1, `fan-band`×1, `reversible-switch-maze`×1, `cargo-as-clock-contact`×1, `send-one-through`×1, `trip-plate-in-the-shaft`×1, `trigger-from-above`×1, `no-hands-for-cargo`×1, `two-in-the-air-at-once`×1, `plank-sums-plate-maxes`×1, `two-is-not-heavy`×1, `position-as-volatile-key`×1, `balanced-rope-memory`×1, `expiry-order-is-key`×1, `grating-memory-with-erase`×1, `two-stage-piston-handoff`×1, `shuttle-strips-cargo-to-belt`×1, `cargo-power-cascade`×1, `obstruction-as-third-state`×1, `brake-makes-transit-contact-stable`×1, `convergent-belt-seam`×1, `dive-ahead-of-the-runaway`×1, `twist-setup`×1, `lift-as-floor`×1, `ratio-reverses-paired-cargo`×1, `stock-before-it-seals`×1, `hoist-unloads-comparator`×1, `seesaw-balance`×1, `freeze-invert`×1, `sink-as-a-timer`×1, `threshold-is-a-switch`×1, `hoist-one-way-for-cargo`×1, `hop-beats-belt`×1, `crate-step`×1, `torch-bridge`×1, `feed-the-engine-mid-ride`×1, `lift-press`×1, `direction-qualified-transit-contact`×1, `pound-needs-headroom`×1, `counterweight-you-must-remove`×1, `fractional-rider-keeper`×1, `three-load-rope-control`×1, `drop-reconfigures-circuit`×1, `pound-to-move`×1, `moving-veto-silence`×1, `spatial-clock-phase-rendezvous`×1, `causeway-as-veto`×1, `rope-keeps-the-jumper`×1, `climb-then-steer`×1, `lift-corner-path`×1, `wide-door`×1, `twist-self-block`×1, `stone-ferry`×1, `ferryman-is-a-key`×1, `moat-picks-the-carrier`×1, `ice-while-the-way-off-is-shut`×1, `stand-aside-is-the-switch`×1, `cargo-seals-its-own-lift`×1, `loader-and-load-take-turns`×1, `flying-stack-dealt-from-the-top`×1, `home-plate-circuit`×1, `outweighed-holds-the-key`×1, `slow-door-outlives-its-signal`×1, `weighbridge-weighs-only-the-feet`×1, `key-over-lock-hatches`×1, `bridge-maker-stranded-below`×1, `scale-under-the-landing`×1, `door-shut-by-its-own-doormat`×1, `press-cascade-strands-a-keeper-per-floor`×1, `striped-ford-turns-the-stack`×1, `liquid-lane`×1, `every-home-costs-a-holder`×1, `tie-holds-the-cage`×1, `climb-up-to-ride-down`×1, `one-plate-opens-the-room-and-takes-the-floor`×1, `siding-is-a-stack`×1, `one-body-bridges-two-moats`×1, `middle-car-keeps-step-with-one-side`×1, `ring-of-seats-each-holds-the-last-ones-door`×1, `post-on-the-trapdoor`×1, `hanger-is-the-stepping-stone`×1, `air-is-half-on-the-rope-whole-on-the-plank`×1, `water-lends-her-seats-on-ice`×1, `every-rider-alights-in-its-own-liquid`×1, `glide-dismount`×1, `gate-held-from-both-banks`×1, `float-moves-only-for-its-wader`×1, `keeper-climbs-out-over-the-relief`×1, `foot-plate-in-its-own-gust`×1, `low-column-sets-down-the-unloader`×1, `slab-breaks-whole`×1, `halfpipe-catch-from-behind`×1, `pit-pair-is-the-owners-double-key`×1, `seam-is-two-keys`×1, `air-casts-the-deciding-half`×1, `far-bank-clocks-send-the-crossers-head-on`×1, `clock-sweeps-its-presser-out`×1, `rider-hops-to-climb-and-sits-to-sink`×1, `thaw-moors-the-stone`×1, `water-held-aloft-on-the-pad`×1, `far-bank-off-a-head-in-the-pit`×1, `lid-roofs-its-pier`×1, `lift-sorts-by-weight`×1
+together. `twist-undo`×41, `quorum`×39, `twist-order`×30, `machine-strands-operator`×16, `timed-window`×11, `twist-backwards`×10, `lock-per-element`×5, `head-stack`×5, `freeze-bridge`×5, `low-roof-no-jump`×4, `belt-reverse`×4, `hold-switch`×4, `fan-passenger`×4, `belt-filter`×3, `invert-door`×3, `lift-loop`×3, `no-overtaking`×3, `one-way-press`×3, `turbine-self-timer`×3, `object-as-permanent-switch`×3, `boulder-float`×2, `belt-cargo`×2, `lift-sheds-its-load`×2, `switch-in-mid-flight`×2, `twist-two-clocks`×2, `transport-power-excludes-workshop`×2, `shutter-floor-wall-duality`×2, `wind-off-enables-descent`×2, `shared-switch-two-gates`×2, `two-stops-no-middle`×2, `one-way-drop`×2, `twist-sacrifice`×2, `twist-stranding`×2, `glide-passenger`×2, `single-file-stone`×2, `gale-is-one-way-by-weight`×2, `turbine-out-of-reach`×1, `boulder-carry`×1, `pound-chain`×1, `fan-band`×1, `reversible-switch-maze`×1, `cargo-as-clock-contact`×1, `send-one-through`×1, `trip-plate-in-the-shaft`×1, `trigger-from-above`×1, `no-hands-for-cargo`×1, `two-in-the-air-at-once`×1, `plank-sums-plate-maxes`×1, `two-is-not-heavy`×1, `position-as-volatile-key`×1, `balanced-rope-memory`×1, `expiry-order-is-key`×1, `grating-memory-with-erase`×1, `two-stage-piston-handoff`×1, `shuttle-strips-cargo-to-belt`×1, `cargo-power-cascade`×1, `obstruction-as-third-state`×1, `brake-makes-transit-contact-stable`×1, `convergent-belt-seam`×1, `dive-ahead-of-the-runaway`×1, `twist-setup`×1, `lift-as-floor`×1, `ratio-reverses-paired-cargo`×1, `stock-before-it-seals`×1, `hoist-unloads-comparator`×1, `seesaw-balance`×1, `freeze-invert`×1, `sink-as-a-timer`×1, `threshold-is-a-switch`×1, `hoist-one-way-for-cargo`×1, `hop-beats-belt`×1, `crate-step`×1, `torch-bridge`×1, `feed-the-engine-mid-ride`×1, `lift-press`×1, `direction-qualified-transit-contact`×1, `pound-needs-headroom`×1, `counterweight-you-must-remove`×1, `fractional-rider-keeper`×1, `three-load-rope-control`×1, `drop-reconfigures-circuit`×1, `pound-to-move`×1, `moving-veto-silence`×1, `spatial-clock-phase-rendezvous`×1, `causeway-as-veto`×1, `rope-keeps-the-jumper`×1, `climb-then-steer`×1, `lift-corner-path`×1, `wide-door`×1, `twist-self-block`×1, `stone-ferry`×1, `ferryman-is-a-key`×1, `moat-picks-the-carrier`×1, `ice-while-the-way-off-is-shut`×1, `stand-aside-is-the-switch`×1, `cargo-seals-its-own-lift`×1, `loader-and-load-take-turns`×1, `flying-stack-dealt-from-the-top`×1, `home-plate-circuit`×1, `outweighed-holds-the-key`×1, `slow-door-outlives-its-signal`×1, `weighbridge-weighs-only-the-feet`×1, `key-over-lock-hatches`×1, `bridge-maker-stranded-below`×1, `scale-under-the-landing`×1, `door-shut-by-its-own-doormat`×1, `press-cascade-strands-a-keeper-per-floor`×1, `striped-ford-turns-the-stack`×1, `liquid-lane`×1, `every-home-costs-a-holder`×1, `tie-holds-the-cage`×1, `climb-up-to-ride-down`×1, `one-plate-opens-the-room-and-takes-the-floor`×1, `siding-is-a-stack`×1, `one-body-bridges-two-moats`×1, `middle-car-keeps-step-with-one-side`×1, `ring-of-seats-each-holds-the-last-ones-door`×1, `post-on-the-trapdoor`×1, `hanger-is-the-stepping-stone`×1, `air-is-half-on-the-rope-whole-on-the-plank`×1, `water-lends-her-seats-on-ice`×1, `every-rider-alights-in-its-own-liquid`×1, `glide-dismount`×1, `gate-held-from-both-banks`×1, `float-moves-only-for-its-wader`×1, `keeper-climbs-out-over-the-relief`×1, `foot-plate-in-its-own-gust`×1, `low-column-sets-down-the-unloader`×1, `slab-breaks-whole`×1, `halfpipe-catch-from-behind`×1, `pit-pair-is-the-owners-double-key`×1, `seam-is-two-keys`×1, `air-casts-the-deciding-half`×1, `far-bank-clocks-send-the-crossers-head-on`×1, `clock-sweeps-its-presser-out`×1, `rider-hops-to-climb-and-sits-to-sink`×1, `thaw-moors-the-stone`×1, `water-held-aloft-on-the-pad`×1, `far-bank-off-a-head-in-the-pit`×1, `lid-roofs-its-pier`×1, `each-half-holds-up-the-other`×1, `last-load-rides-the-bridge-down`×1, `lift-sorts-by-weight`×1
 
 ## Idea keys no 4-player level has touched
 
@@ -124,18 +124,18 @@ together. `twist-undo`×41, `quorum`×39, `twist-order`×30, `machine-strands-op
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
-- ice-sinks-only-under-fire + turbine-out-of-reach
-- brake-sets-the-throw + head-stack
-- dark + trigger-from-above
-- causeway-as-veto + dark
-- hat-grounds-the-wearer + head-stack
-- lock-per-element + winder-rides-the-loop
-- hat-raises-the-doorstop + turbine-out-of-reach
-- loader-must-cross-after-the-load + turbine-out-of-reach
-- dark + door-shut-by-its-own-doormat
-- dark + no-hands-for-cargo
-- head-stack + post-rides-the-felled-pillar
-- door-in-the-shaft-sieves-the-lift + head-stack
+- dark + stone-ferry
+- dark + slab-breaks-whole
+- turbine-out-of-reach + whoever-stills-the-wind-decides-who-may-land
+- dark + low-roof-no-jump
+- freeze-bridge + wader-is-the-ladder
+- freeze-bridge + push-your-counterweight-off-your-own-cage
+- dark + sink-as-a-timer
+- lock-per-element + two-weights-trade-posts
+- freeze-bridge + torch-relieves-the-post
+- lock-per-element + second-kite-blows-only-from-the-scale
+- stone-hat-relieves-the-rider + turbine-out-of-reach
+- brake-is-the-pickup + head-stack
 
 ## This repo's 4-player levels
 
@@ -238,6 +238,7 @@ target.
 - **Moorings** `moorings` core=`the-thaw-moors-the-stone-as-the-gates-key-and-water-is-the-last-ladder` mind — thaw-moors-the-stone, freeze-bridge, twist-order
 - **Held Aloft** `held_aloft` core=`somebody-holds-water-up-to-the-pad` motor — water-held-aloft-on-the-pad, fan-passenger, twist-order
 - **Far Bank** `far_bank` core=`the-last-pit-is-crossed-by-going-down-into-it-two-at-a-time` mind — far-bank-off-a-head-in-the-pit, lid-roofs-its-pier, twist-order
+- **Falsework** `falsework` core=`each-half-of-the-bridge-is-held-up-by-the-other-and-the-last-load-rides-it-down` mind — each-half-holds-up-the-other, last-load-rides-the-bridge-down, twist-backwards
 
 ## Campaign 4-player levels
 

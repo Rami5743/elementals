@@ -17367,3 +17367,64 @@ Entities:
   "  sign_lever1  sign       at (14,13)  "Lid 1"
   "  sign_lever2  sign       at (34,9)  "Lids 2-4"
 ```
+
+## Falsework (`falsework`) — 4p, core `each-half-of-the-bridge-is-held-up-by-the-other-and-the-last-load-rides-it-down`
+
+```
+Falsework (falsework) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ##########################...^*........#
+11  #................*.D*........^..XXXX...#
+12  #..................D.........^..XXXX...#
+13  #.p.@p@@@..ppppppppD.x....###=##########
+14  ##p########DDDDDDDD##########^##########
+15  ##p########........##########^##########
+16  ##p########........##########^##########
+17  ##p########........##########^##########
+18  ##p########..................^##########
+19  ##p...*..............###################
+20  ##E#####################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (4,13)  fire (6,13)  water (7,13)  earth (8,13)
+Entities:
+  D  near         door       at (11,14)  4x1  <- far_plate, falsework  invert
+  D  far          door       at (15,14)  4x1  <- near_left, near_right (needs 2)  invert
+  p  near_left    plate      at (11,13)  2x1  -> far, gate
+  p  near_right   plate      at (13,13)  2x1  -> far, gate
+  D  gate         door       at (19,11)  1x3  <- near_left, near_right (needs 2)
+  p  far_plate    plate      at (15,13)  4x1  -> near  weight heavy
+  p  falsework    plate      at (5,13)  -> near
+  x  crate        box        at (21,13)
+  E  lift         elevator   at (2,20)  <- lift_p13, lift_p14, lift_p15, lift_p16, lift_p17, lift_p18, lift_p19  mode powered  speed 2  path (2,20)-(2,14)
+  p  lift_p13     plate      at (2,13)  -> lift
+  p  lift_p14     plate      at (2,14)  -> lift
+  p  lift_p15     plate      at (2,15)  -> lift
+  p  lift_p16     plate      at (2,16)  -> lift
+  p  lift_p17     plate      at (2,17)  -> lift
+  p  lift_p18     plate      at (2,18)  -> lift
+  p  lift_p19     plate      at (2,19)  -> lift
+  ^  breeze_low   fan        at (29,14)  1x5  strength 0.68
+  ^  breeze_high  fan        at (29,10)  1x3  strength 0.68
+  X  exit_earth   exit       at (33,11)  earth
+  X  exit_fire    exit       at (35,11)  fire
+  X  exit_water   exit       at (34,11)  water
+  X  exit_air     exit       at (32,11)  air
+  *  gem_air      gem        at (6,19)  air
+  *  gem_earth    gem        at (17,11)  earth
+  *  gem_fire     gem        at (20,11)  fire
+  *  gem_water    gem        at (30,10)  water
+  "  sign         sign       at (2,11)  "Each half holds up the other."
+```
