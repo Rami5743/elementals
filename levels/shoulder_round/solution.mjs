@@ -2,7 +2,7 @@
 // Every key hangs a body high over a liquid that is not its owner's, so the shoulders go round a
 // ring: Water carries Earth to the scale, Fire carries Water to the pad, Earth carries Fire to the
 // torch. Whoever a pair leaves free walks through what that pair opens.
-import { FOREVER, IN_DOWN, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, goHome, leap, toFloor, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, TILE, climbOnto, companionScript, go, goHome, gone, leap, toFloor, until } from '../../kit.mjs';
 
 const T = TILE;
 const P = (c, el) => c.player(el);
@@ -55,8 +55,8 @@ function* downToGround(c) {
   if (feet(c, c.me.element) < 17 * T - 2) { yield* go(c, 25.5, { tol: 4 }); yield* toFloor(c, 17); }
 }
 
-/** Fire carries Water into the lava bay, over her freeze pad, and back out. */
-function* fireCarries(c) {
+/** Fire carries Water into the lava bay and holds her on her pad until Earth is over the ford. */
+function* fireCarries(c, crossed) {
   if (!onHead(c, 'water', 'fire')) {
     if (feet(c, 'fire') < 17 * T - 2) { yield* go(c, 28); yield* toFloor(c, 17); }
     yield* go(c, 28);
@@ -64,19 +64,25 @@ function* fireCarries(c) {
   }
   yield* go(c, 31);
   yield* until(c, () => frozen(c), 0, 120, 'the ford to freeze');
+  if (!gone(c, 'gem_fire')) { yield* go(c, 33); yield* go(c, 31); }   // Fire's gem, at the dead end of his lava
+  yield* until(c, () => crossed(c), 0, FOREVER, 'Earth over the ford');
   yield* go(c, 28);
   yield* until(c, () => !onHead(c, 'water', 'fire'), 0, FOREVER, 'Water to step off');
 }
 /** Water rides Fire to the pad and steps off when he is back out of the lava. */
-function* waterRides(c) {
+function* waterRides(c, crossed) {
   if (!onHead(c, 'water', 'fire')) {
+    if (feet(c, 'water') < 17 * T - 2) yield* toFloor(c, 17);
     yield* until(c, () => onRow(c, 'fire', 17) && Math.abs(cx(c, 'fire') - 28.5) < 0.3, 0, FOREVER, 'Fire at the lava bay');
     yield* climbOnto(c, 'fire', -1);
   }
-  yield* until(c, () => frozen(c), 0, FOREVER, 'the pad');
+  yield* until(c, () => crossed(c), 0, FOREVER, 'Earth over the ford');
   yield* until(c, () => grounded(c, 'fire') && cx(c, 'fire') < 28.9, 0, FOREVER, 'Fire back out of the lava');
   yield* until(c, () => !onHead(c, 'water', 'fire') && c.me.grounded === 1, IN_LEFT, 120, 'off Fire');
 }
+const earthOver = (c) => far(c, 'earth') || lit(c);   // first crossing: Earth into the far hall
+const earthBack = (c) => home(c, 'earth');            // second crossing: Earth home
+const offFire = (c, el) => !onHead(c, 'water', 'fire') && cx(c, el) < 28.9 && grounded(c, el);
 /** Water carries Earth into her pond under the scale until Fire is through the door. */
 function* waterHolds(c, through) {
   if (!onHead(c, 'earth', 'water')) {
@@ -111,11 +117,10 @@ const fire = [
   },
   {
     say: 'Carrying Water through the lava to her freeze pad',
-    undoable: true,
-    done: (c) => lit(c) || far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'fire') < 28.9),
+    done: (c) => earthOver(c) && offFire(c, 'fire'),
     *run(c) {
       if (feet(c, 'fire') < 17 * T - 2) { yield* go(c, 25.5); yield* toFloor(c, 17); }
-      yield* fireCarries(c);
+      yield* fireCarries(c, earthOver);
     },
   },
   {
@@ -134,11 +139,10 @@ const fire = [
   },
   {
     say: 'Carrying Water to her pad again, so Earth can go back',
-    undoable: true,
-    done: (c) => !far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'fire') < 28.9 && onRow(c, 'fire', 17)),
+    done: (c) => earthBack(c) && offFire(c, 'fire'),
     *run(c) {
       yield* until(c, () => feet(c, 'earth') > 13 * T + 2 || cx(c, 'earth') < 26.5, 0, FOREVER, 'Earth off the walkway');
-      yield* fireCarries(c);
+      yield* fireCarries(c, earthBack);
     },
   },
   {
@@ -181,10 +185,19 @@ const water = [
     *run(c) { yield* go(c, 24); },
   },
   {
+    say: 'My gem, on the step up',
+    done: (c) => gone(c, 'gem_water') || lit(c),
+    *run(c) {
+      // up onto the step at x25 and straight back down
+      yield* go(c, 25.5, { tol: 4 });
+      yield* leap(c, 25.5);
+      yield* toFloor(c, 17);
+    },
+  },
+  {
     say: 'Riding Fire into the lava, over my freeze pad',
-    undoable: true,
-    done: (c) => lit(c) || far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'water') < 28.9),
-    *run(c) { yield* waterRides(c); },
+    done: (c) => earthOver(c) && offFire(c, 'water'),
+    *run(c) { yield* waterRides(c, earthOver); },
   },
   {
     say: 'Out of the way, waiting for the torch',
@@ -196,9 +209,8 @@ const water = [
   },
   {
     say: 'Riding Fire to my pad again, so Earth can go back',
-    undoable: true,
-    done: (c) => !far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'water') < 28.9),
-    *run(c) { yield* waterRides(c); },
+    done: (c) => earthBack(c) && offFire(c, 'water'),
+    *run(c) { yield* waterRides(c, earthBack); },
   },
   {
     say: 'Back through the flooded tunnel',
@@ -263,6 +275,7 @@ const earth = [
     *run(c) {
       if (!onHead(c, 'fire', 'earth')) {
         if (!onRow(c, 'earth', 13)) yield* climbToWalkway(c);
+        if (!gone(c, 'gem_earth')) yield* go(c, 23.5);   // Earth's gem, where the lava road comes out
         yield* go(c, 28);
         yield* until(c, () => onHead(c, 'fire', 'earth') && grounded(c, 'fire'), 0, FOREVER, 'Fire to climb on');
       }
@@ -308,12 +321,67 @@ const earth = [
   goHome(4),
 ];
 
+// ---- shortcuts that must fail ----
+/** Play a companion's steps until `stop` holds, then return. */
+function* stepsUntil(c, steps, stop) {
+  const g = companionScript(steps)(c);
+  for (;;) {
+    if (stop(c)) return;
+    const r = g.next();
+    if (r.done) return;
+    yield r.value;
+  }
+}
+const without = (steps, ...says) => steps.filter((s) => !says.some((t) => s.say && s.say.startsWith(t)));
+
+// 1. Water ferries Earth through the flooded tunnel on her head, instead of anyone freezing it.
+//    The tunnel is one tile high: there is no room for a rider.
+const waterFerries = function* (c) {
+  yield* stepsUntil(c, water, (c) => fireOut(c));
+  yield* go(c, 12);
+  yield* until(c, () => onHead(c, 'earth', 'water') && grounded(c, 'earth'), 0, 600, 'Earth back on her head');
+  yield* go(c, 24, { max: 600 });
+  yield* companionScript(water)(c);
+};
+const earthRidesThrough = function* (c) {
+  yield* stepsUntil(c, earth, (c) => fireOut(c));
+  yield* until(c, () => onHead(c, 'earth', 'water') && !fireOut(c) === false && Math.abs(cx(c, 'water') - 12.5) < 0.3 && grounded(c, 'water'), 0, 600, 'Water at the tunnel');
+  if (!onHead(c, 'earth', 'water')) yield* climbOnto(c, 'water', -1);
+  yield* until(c, () => far(c, 'earth'), 0, 900, 'Earth carried through the flooded tunnel');
+  yield* companionScript(earth)(c);
+};
+
+// 2. Nobody freezes the ford a second time: Earth walks home on the ice of the first freeze.
+//    It lasts five seconds after Water leaves the pad, and the torch takes longer than that.
+const earthOnOldIce = [
+  ...earth.filter((s) => !s.say || !s.say.startsWith('Back over the ford')).slice(0, 4),
+  {
+    say: 'Home over the old ice',
+    done: (c) => !far(c, 'earth'),
+    *run(c) {
+      yield* downToGround(c);
+      yield* go(c, 6);
+    },
+  },
+  ...earth.slice(5),
+];
+
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       companions: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Water carries Earth through the flooded tunnel on her head', scripts: { fire: companionScript(fire), water: waterFerries, earth: earthRidesThrough } },
+        {
+          name: 'Earth walks home on the first freeze, nobody goes to the pad again',
+          scripts: {
+            fire: companionScript(without(fire, 'Carrying Water to her pad again')),
+            water: companionScript(without(water, 'Riding Fire to my pad again')),
+            earth: companionScript(earthOnOldIce),
+          },
+        },
+      ],
     },
   ],
   roles: {
