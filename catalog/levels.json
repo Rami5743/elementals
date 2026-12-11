@@ -5415,6 +5415,38 @@
   ]
  },
  {
+  "id": "draught_excluder",
+  "name": "Draught Excluder",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-breeze-keeper-is-locked-in-so-water-seals-the-room-from-outside",
+  "ideas": [
+   "keeper-of-the-wind-is-shut-in-behind-the-door",
+   "door-shut-by-its-own-doormat",
+   "float-moves-only-for-its-wader",
+   "fan-passenger",
+   "twist-backwards"
+  ],
+  "order": 404,
+  "line": "a switch you can only keep from inside a room it locks you into. The plate that runs the wind outside hangs in the room's doorway, behind the door it shuts, so whoever keeps the wind is shut in away from it, and the crate that relieves them has to be floated in from outside.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:invert:door",
+   "tile:water"
+  ]
+ },
+ {
   "id": "draught_relay",
   "name": "Draught Relay",
   "source": "mine",
