@@ -19,194 +19,293 @@ const far = (c, el) => cx(c, el) > 18.7;
 const onRow = (c, el, r) => grounded(c, el) && Math.abs(feet(c, el) - r * T) < 3;
 const atTop = (c, el) => far(c, el) && feet(c, el) <= 9 * T + 2;
 
-/** Straight up the stack of ledges at x21-22 in the far hall, to the top floor (row 9). */
-function* climbToTop(c) {
+
+// in the start hall's loft (gate and exits)
+const inLoft = (c, el) => feet(c, el) <= 10 * T + 2 && cx(c, el) < 13 && grounded(c, el);
+// in the start hall (left of the middle block)
+const home = (c, el) => cx(c, el) < 16.9;
+
+/** Up the ledges of the start hall into the loft. */
+function* climbToLoft(c) {
   const el = c.me.element;
-  if (atTop(c, el)) return;
-  if (feet(c, el) > 13 * T + 2) yield* go(c, 21.5, { tol: 4 });
-  for (let n = 0; n < 6 && !atTop(c, el); n++) {
-    yield* go(c, 21.5, { tol: 4 });
-    yield* leap(c, 21.5);
+  for (let n = 0; n < 8 && !inLoft(c, el); n++) {
+    const f = feet(c, el);
+    if (f > 15 * T + 2) { yield* go(c, 13.5, { tol: 4 }); yield* leap(c, 13.5); }
+    else if (f > 13 * T + 2) yield* leap(c, 15.5);
+    else if (f > 11 * T + 2) yield* leap(c, 13.5);
+    else yield* leap(c, 11.5);
     yield* until(c, () => c.me.grounded === 1, 0, 120, el + ' landing on a ledge');
   }
-  if (!atTop(c, el)) throw new Error(el + ' could not climb to the top');
+  if (!inLoft(c, el)) throw new Error(el + ' could not climb to the loft');
 }
 
 /** From the ground of the far hall up onto the walkway by the mud bay (row 13). */
 function* climbToWalkway(c) {
   const el = c.me.element;
   for (let n = 0; n < 4 && !onRow(c, el, 13); n++) {
-    yield* go(c, 21.5, { tol: 4 });
-    yield* leap(c, 21.5);
+    yield* go(c, 25.5, { tol: 4 });
+    yield* leap(c, 25.5);
     yield* until(c, () => c.me.grounded === 1, 0, 120, el + ' landing on a ledge');
   }
   if (!onRow(c, el, 13)) throw new Error(el + ' could not climb to the walkway');
 }
 
+/** Down off the walkway at x25 to the ground of the far hall. */
+function* downToGround(c) {
+  if (feet(c, c.me.element) < 17 * T - 2) { yield* go(c, 25.5, { tol: 4 }); yield* toFloor(c, 17); }
+}
+
+/** Fire carries Water into the lava bay, over her freeze pad, and back out. */
+function* fireCarries(c) {
+  if (!onHead(c, 'water', 'fire')) {
+    if (feet(c, 'fire') < 17 * T - 2) { yield* go(c, 28); yield* toFloor(c, 17); }
+    yield* go(c, 28);
+    yield* until(c, () => onHead(c, 'water', 'fire') && grounded(c, 'water'), 0, FOREVER, 'Water to climb on');
+  }
+  yield* go(c, 31);
+  yield* until(c, () => frozen(c), 0, 120, 'the ford to freeze');
+  yield* go(c, 28);
+  yield* until(c, () => !onHead(c, 'water', 'fire'), 0, FOREVER, 'Water to step off');
+}
+/** Water rides Fire to the pad and steps off when he is back out of the lava. */
+function* waterRides(c) {
+  if (!onHead(c, 'water', 'fire')) {
+    yield* until(c, () => onRow(c, 'fire', 17) && Math.abs(cx(c, 'fire') - 28.5) < 0.3, 0, FOREVER, 'Fire at the lava bay');
+    yield* climbOnto(c, 'fire', -1);
+  }
+  yield* until(c, () => frozen(c), 0, FOREVER, 'the pad');
+  yield* until(c, () => grounded(c, 'fire') && cx(c, 'fire') < 28.9, 0, FOREVER, 'Fire back out of the lava');
+  yield* until(c, () => !onHead(c, 'water', 'fire') && c.me.grounded === 1, IN_LEFT, 120, 'off Fire');
+}
+/** Water carries Earth into her pond under the scale until Fire is through the door. */
+function* waterHolds(c, through) {
+  if (!onHead(c, 'earth', 'water')) {
+    yield* go(c, 7);
+    yield* until(c, () => onHead(c, 'earth', 'water') && grounded(c, 'earth'), 0, FOREVER, 'Earth to climb on');
+  }
+  yield* go(c, 2);
+  yield* until(c, () => through(c), 0, FOREVER, 'Fire through the door');
+}
+function* earthRides(c, through) {
+  if (!onHead(c, 'earth', 'water')) {
+    if (Math.abs(cx(c, 'earth') - 6.5) > 0.3 && cx(c, 'water') > 7) yield* go(c, 6);
+    yield* until(c, () => grounded(c, 'water') && Math.abs(cx(c, 'water') - 7.5) < 0.3, 0, FOREVER, 'Water by her pond');
+    yield* climbOnto(c, 'water', cx(c, 'earth') < cx(c, 'water') ? -1 : 1);
+  }
+  yield* until(c, () => through(c), 0, FOREVER, 'Fire through the door');
+}
+const fireOut = (c) => cx(c, 'fire') > 17.7;   // first time: Fire into the lava road
+const fireBack = (c) => home(c, 'fire');       // second time: Fire back into the start hall
+
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
   {
     say: 'Up by the lava road, waiting for the door',
-    done: (c) => far(c, 'fire'),
+    done: (c) => far(c, 'fire') || lit(c),
     *run(c) {
-      if (feet(c, 'fire') > 15 * T + 2) { yield* go(c, 8); yield* leap(c, 9.5); }
-      if (feet(c, 'fire') > 13 * T + 2) { yield* leap(c, 11.5); }
+      if (feet(c, 'fire') > 15 * T + 2) { yield* go(c, 12); yield* leap(c, 13.5); }
+      if (feet(c, 'fire') > 13 * T + 2) { yield* leap(c, 15.5); }
       yield* until(c, () => c.ent('door').s.open >= 30, 0, FOREVER, 'the scale to open the door');
-      yield* go(c, 19.5);
+      yield* go(c, 23.5);
     },
   },
   {
     say: 'Carrying Water through the lava to her freeze pad',
     undoable: true,
-    done: (c) => far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'fire') < 24.9),
+    done: (c) => lit(c) || far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'fire') < 28.9),
     *run(c) {
-      if (feet(c, 'fire') < 17 * T - 2) { yield* go(c, 21.5); yield* toFloor(c, 17); }
-      yield* go(c, 24);
-      yield* until(c, () => onHead(c, 'water', 'fire') && grounded(c, 'water'), 0, FOREVER, 'Water to climb on');
-      yield* go(c, 27);
-      yield* until(c, () => frozen(c), 0, 120, 'the ford to freeze');
-      yield* go(c, 24);
-      yield* until(c, () => !onHead(c, 'water', 'fire'), 0, FOREVER, 'Water to step off');
+      if (feet(c, 'fire') < 17 * T - 2) { yield* go(c, 25.5); yield* toFloor(c, 17); }
+      yield* fireCarries(c);
     },
   },
   {
     say: 'Riding Earth through the mud to my torch',
-    done: (c) => lit(c) && !onHead(c, 'fire', 'earth') && cx(c, 'fire') < 24.9,
+    done: (c) => lit(c) && !onHead(c, 'fire', 'earth') && grounded(c, 'fire') && cx(c, 'fire') < 28.9,
     *run(c) {
-      yield* until(c, () => onRow(c, 'earth', 13) && cx(c, 'earth') > 23.8, 0, FOREVER, 'Earth at the mud bay');
       if (!onHead(c, 'fire', 'earth')) {
+        yield* until(c, () => onRow(c, 'earth', 13) && cx(c, 'earth') > 27.8, 0, FOREVER, 'Earth at the mud bay');
         yield* climbToWalkway(c);
         yield* climbOnto(c, 'earth', -1);
       }
       yield* until(c, () => lit(c), 0, FOREVER, 'the torch');
-      yield* until(c, () => grounded(c, 'earth') && cx(c, 'earth') < 24.9, 0, FOREVER, 'Earth back out of the mud');
+      yield* until(c, () => grounded(c, 'earth') && cx(c, 'earth') < 28.9, 0, FOREVER, 'Earth back out of the mud');
       yield* until(c, () => !onHead(c, 'fire', 'earth') && c.me.grounded === 1, IN_LEFT, 120, 'off Earth');
     },
   },
   {
-    say: 'Up to the top floor',
-    done: (c) => atTop(c, 'fire'),
+    say: 'Carrying Water to her pad again, so Earth can go back',
+    undoable: true,
+    done: (c) => !far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'fire') < 28.9 && onRow(c, 'fire', 17)),
     *run(c) {
-      yield* until(c, () => cx(c, 'earth') > 22.8 || atTop(c, 'earth'), 0, FOREVER, 'Earth clear of the ledges');
-      yield* climbToTop(c);
+      yield* until(c, () => feet(c, 'earth') > 13 * T + 2 || cx(c, 'earth') < 26.5, 0, FOREVER, 'Earth off the walkway');
+      yield* fireCarries(c);
     },
   },
-  goHome(36),
+  {
+    say: 'In the lava road, waiting for the door home',
+    done: (c) => home(c, 'fire'),
+    *run(c) {
+      yield* until(c, () => !onHead(c, 'water', 'fire'), 0, FOREVER, 'Water to step off');
+      if (!onRow(c, 'fire', 13)) yield* climbToWalkway(c);
+      yield* go(c, 18.5);
+      yield* until(c, () => c.ent('door').s.open >= 30, 0, FOREVER, 'the scale to open the door');
+      yield* go(c, 15.5);
+    },
+  },
+  {
+    say: 'Up to the loft',
+    done: (c) => inLoft(c, 'fire'),
+    *run(c) { yield* climbToLoft(c); },
+  },
+  goHome(2),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
   {
     say: 'Carrying Earth into my pond, under the scale',
-    done: (c) => cx(c, 'fire') > 13.7,
-    *run(c) {
-      yield* go(c, 5);
-      yield* until(c, () => onHead(c, 'earth', 'water') && grounded(c, 'earth'), 0, FOREVER, 'Earth to climb on');
-      yield* go(c, 2);
-      yield* until(c, () => cx(c, 'fire') > 13.7, 0, FOREVER, 'Fire through the door');
-    },
+    done: (c) => fireOut(c) || lit(c),
+    *run(c) { yield* waterHolds(c, fireOut); },
   },
   {
-    say: 'Setting Earth down by the ledge',
-    done: (c) => !onHead(c, 'earth', 'water') && cx(c, 'water') > 4.9,
+    say: 'Setting Earth down on the ledge',
+    done: (c) => far(c, 'water') || lit(c) || (!onHead(c, 'earth', 'water') && cx(c, 'water') > 4.9),
     *run(c) {
-      yield* go(c, 7);
+      yield* go(c, 11);
       yield* until(c, () => !onHead(c, 'earth', 'water'), 0, FOREVER, 'Earth to step off');
     },
   },
   {
     say: 'Through the flooded tunnel to the far hall',
-    done: (c) => far(c, 'water'),
-    *run(c) {
-      yield* until(c, () => cx(c, 'earth') < 6.5 || feet(c, 'earth') < 16 * T, 0, FOREVER, 'Earth out of the way');
-      yield* go(c, 20);
-    },
+    done: (c) => far(c, 'water') || lit(c),
+    *run(c) { yield* go(c, 24); },
   },
   {
     say: 'Riding Fire into the lava, over my freeze pad',
     undoable: true,
-    done: (c) => far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'water') < 24.9),
-    *run(c) {
-      if (!onHead(c, 'water', 'fire')) {
-        yield* until(c, () => onRow(c, 'fire', 17) && Math.abs(cx(c, 'fire') - 24.5) < 0.3, 0, FOREVER, 'Fire at the lava bay');
-        yield* climbOnto(c, 'fire', -1);
-      }
-      yield* until(c, () => frozen(c), 0, FOREVER, 'the pad');
-      yield* until(c, () => grounded(c, 'fire') && cx(c, 'fire') < 24.9, 0, FOREVER, 'Fire back out of the lava');
-      yield* until(c, () => !onHead(c, 'water', 'fire') && c.me.grounded === 1, IN_LEFT, 120, 'off Fire');
-    },
+    done: (c) => lit(c) || far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'water') < 28.9),
+    *run(c) { yield* waterRides(c); },
   },
   {
-    say: 'Up to the top floor, out of everyone\'s way',
-    done: (c) => atTop(c, 'water'),
-    *run(c) {
-      yield* climbToTop(c);
-    },
-  },
-  {
-    say: 'Waiting by the gate for the torch',
+    say: 'Out of the way, waiting for the torch',
     done: (c) => lit(c),
     *run(c) {
-      yield* go(c, 31);
+      yield* go(c, 27);
       yield* until(c, () => lit(c), 0, FOREVER, 'the torch');
     },
   },
-  goHome(37),
+  {
+    say: 'Riding Fire to my pad again, so Earth can go back',
+    undoable: true,
+    done: (c) => !far(c, 'earth') || (frozen(c) && !onHead(c, 'water', 'fire') && cx(c, 'water') < 28.9),
+    *run(c) { yield* waterRides(c); },
+  },
+  {
+    say: 'Back through the flooded tunnel',
+    done: (c) => home(c, 'water'),
+    *run(c) {
+      yield* until(c, () => !far(c, 'earth') && cx(c, 'earth') < 16, 0, FOREVER, 'Earth through the ford');
+      yield* go(c, 8);
+    },
+  },
+  {
+    say: 'Carrying Earth to the scale again, for Fire',
+    done: (c) => fireBack(c),
+    *run(c) { yield* waterHolds(c, fireBack); },
+  },
+  {
+    say: 'Setting Earth down',
+    done: (c) => !onHead(c, 'earth', 'water') && cx(c, 'water') > 4.9,
+    *run(c) {
+      yield* go(c, 9);
+      yield* until(c, () => !onHead(c, 'earth', 'water'), 0, FOREVER, 'Earth to step off');
+    },
+  },
+  {
+    say: 'Up to the loft',
+    done: (c) => inLoft(c, 'water'),
+    *run(c) {
+      yield* until(c, () => inLoft(c, 'fire') || cx(c, 'fire') < 12.5, 0, FOREVER, 'Fire up first');
+      yield* climbToLoft(c);
+    },
+  },
+  goHome(3),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const earth = [
   {
     say: 'On Water\'s head in her pond, weighing the scale',
-    done: (c) => cx(c, 'fire') > 13.7,
-    *run(c) {
-      if (!onHead(c, 'earth', 'water')) {
-        yield* until(c, () => grounded(c, 'water') && Math.abs(cx(c, 'water') - 5.5) < 0.3, 0, FOREVER, 'Water by her pond');
-        yield* climbOnto(c, 'water', 1);
-      }
-      yield* until(c, () => cx(c, 'fire') > 13.7, 0, FOREVER, 'Fire through the door');
-    },
+    done: (c) => fireOut(c) || lit(c),
+    *run(c) { yield* earthRides(c, fireOut); },
   },
   {
     say: 'Off Water, onto the ledge out of her way',
-    done: (c) => far(c, 'earth') || (onRow(c, 'earth', 15) && cx(c, 'earth') > 8.5),
+    done: (c) => far(c, 'earth') || lit(c) || (onRow(c, 'earth', 15) && cx(c, 'earth') > 12.5),
     *run(c) {
-      yield* until(c, () => grounded(c, 'water') && Math.abs(cx(c, 'water') - 7.5) < 0.3, 0, FOREVER, 'Water out of the pond');
-      yield* leap(c, 9.5);
+      yield* until(c, () => grounded(c, 'water') && Math.abs(cx(c, 'water') - 11.5) < 0.3, 0, FOREVER, 'Water out of the pond');
+      yield* leap(c, 13.5);
       yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on the ledge');
     },
   },
   {
     say: 'Over the frozen ford to the far hall',
-    done: (c) => far(c, 'earth'),
+    done: (c) => far(c, 'earth') || lit(c),
     *run(c) {
-      yield* until(c, () => frozen(c) && !onHead(c, 'water', 'fire'), 0, FOREVER, 'the ford to freeze');
+      yield* until(c, () => frozen(c) && !far(c, 'water') === false, 0, FOREVER, 'the ford to freeze');
       if (feet(c, 'earth') < 17 * T - 2) yield* toFloor(c, 17);
-      yield* go(c, 19.5);
+      yield* go(c, 23.5);
     },
   },
   {
     say: 'Carrying Fire through my mud to his torch',
-    done: (c) => lit(c) && !onHead(c, 'fire', 'earth') && cx(c, 'earth') < 24.9,
+    done: (c) => lit(c) && !onHead(c, 'fire', 'earth') && cx(c, 'earth') < 28.9,
     *run(c) {
-      if (!onRow(c, 'earth', 13)) yield* climbToWalkway(c);
-      yield* go(c, 24);
-      yield* until(c, () => onHead(c, 'fire', 'earth') && grounded(c, 'fire'), 0, FOREVER, 'Fire to climb on');
-      yield* go(c, 27);
+      if (!onHead(c, 'fire', 'earth')) {
+        if (!onRow(c, 'earth', 13)) yield* climbToWalkway(c);
+        yield* go(c, 28);
+        yield* until(c, () => onHead(c, 'fire', 'earth') && grounded(c, 'fire'), 0, FOREVER, 'Fire to climb on');
+      }
+      yield* go(c, 31);
       yield* until(c, () => lit(c), 0, 120, 'the torch');
-      yield* go(c, 24);
+      yield* go(c, 28);
       yield* until(c, () => !onHead(c, 'fire', 'earth'), 0, FOREVER, 'Fire to step off');
     },
   },
   {
-    say: 'Up to the top floor',
-    done: (c) => atTop(c, 'earth'),
+    say: 'Back over the ford when Water freezes it again',
+    done: (c) => !far(c, 'earth'),
     *run(c) {
-      yield* until(c, () => atTop(c, 'fire'), 0, FOREVER, 'Fire up first');
-      yield* climbToTop(c);
+      yield* until(c, () => !onRow(c, 'fire', 13) || cx(c, 'fire') > 27, 0, FOREVER, 'Fire off the walkway steps');
+      yield* downToGround(c);
+      yield* go(c, 23.5);
+      yield* until(c, () => frozen(c), 0, FOREVER, 'the ford to freeze');
+      yield* go(c, 6);
     },
   },
-  goHome(35),
+  {
+    say: 'On Water\'s head at the scale again, to let Fire home',
+    done: (c) => fireBack(c),
+    *run(c) { yield* earthRides(c, fireBack); },
+  },
+  {
+    say: 'Off Water',
+    done: (c) => !onHead(c, 'earth', 'water') && grounded(c, 'earth') && cx(c, 'earth') > 4.9,
+    *run(c) {
+      yield* until(c, () => grounded(c, 'water') && Math.abs(cx(c, 'water') - 9.5) < 0.3, 0, FOREVER, 'Water out of the pond');
+      yield* leap(c, 7.5);
+      yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+    },
+  },
+  {
+    say: 'Up to the loft',
+    done: (c) => inLoft(c, 'earth'),
+    *run(c) {
+      yield* until(c, () => inLoft(c, 'water'), 0, FOREVER, 'Water up first');
+      yield* climbToLoft(c);
+    },
+  },
+  goHome(4),
 ];
 
 export const solutions = {
@@ -219,9 +318,9 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth': {
-      water: 'Carries Earth to the scale in her pond, then rides Fire to her own freeze pad.',
-      earth: 'Weighs the scale from Water\'s head, crosses the frozen ford, and carries Fire to the torch.',
-      fire: 'Goes through the door the others hold, carries Water to the pad, and rides Earth to the torch.',
+      water: 'Carries Earth to the scale in her pond (twice), and rides Fire to her own freeze pad (twice).',
+      earth: 'Weighs the scale from Water\'s head, crosses the frozen ford both ways, and carries Fire to the torch.',
+      fire: 'Goes through the door the others hold (both ways), carries Water to the pad, and rides Earth to the torch.',
     },
   },
 };

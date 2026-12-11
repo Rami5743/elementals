@@ -1,13 +1,13 @@
 # Resume: Shoulder Round (shoulder_round), 3p Fire + Water + Earth, motor off, order 402
 
 ## Design
-Three keys each hang a body high over a liquid that is not their owner's (Earth's heavy plate over water, Water's freeze pad over lava, Fire's torch over mud), so each key is worked by a fixed pair and the shoulders go round a ring: Water carries Earth, Fire carries Water, Earth carries Fire. Whoever is left free by one pair walks through what that pair opens (Fire through the door, Earth over the frozen ford, then all home), and each rider becomes the next carrier.
+Three keys each hang a body high over a liquid that is not their owner's (Earth's heavy plate over Water's pond, Water's freeze pad over lava, Fire's torch over mud), so the shoulders go round a ring: Water carries Earth, Fire carries Water, Earth carries Fire, and whoever a pair leaves free walks through what it opens. The torch opens the exits back in the start hall, so the ring is walked out (scale, pad, torch) and then back the other way (pad for Earth, scale for Fire).
 
 ## What passes
-level.json validates; the companion solution plays all three, 19.4 s, all partner tests pass.
+`check`: solved in 35.8 s, all computer-partner tests pass, no problems.
 
 ## What fails
-Solve time 19.4 s is under the 20 s floor; no gems yet; no NOTES.md; no shortcuts scripted.
+Nothing fails. Missing: gems, shortcuts, NOTES.md, hints, par, meta.json, recovery.mjs, novelty.
 
 ## Next
-Add a real extra phase (not walking): see DESIGN.md. Then gems via tools/gem-spots.mjs, shortcuts, NOTES.md, recovery.mjs.
+`node tools/gem-spots.mjs shoulder_round`, then shortcut scripts (ford with a rider; Earth home on the first ice), NOTES.md, recovery.mjs.
