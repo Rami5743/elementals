@@ -5,13 +5,13 @@ designing a 3-player level**, in place of the whole of `catalog/LEVELS.md`. It c
 novelty bar for this player count and nothing from the other counts, which you may reuse freely.
 
 - Next free `order`: **398**
-- Levels at this count: 103 here, 30 in the campaign
+- Levels at this count: 104 here, 30 in the campaign
 - Physics you do not need to measure: `catalog/PHYSICS.md`
 
 ## Ideas already used at 3 players
 
 Your level needs an idea nobody here has used, or a pairing of these that no level here has
-together. `twist-undo`×43, `twist-order`×35, `quorum`×30, `timed-window`×15, `twist-backwards`×13, `twist-stranding`×11, `freeze-bridge`×8, `machine-strands-operator`×7, `head-stack`×7, `object-as-permanent-switch`×5, `invert-door`×5, `hold-switch`×5, `shared-switch-two-gates`×5, `fan-passenger`×4, `seesaw-balance`×4, `twist-two-clocks`×3, `belt-cargo`×3, `wind-off-enables-descent`×3, `belt-reverse`×3, `switch-in-mid-flight`×3, `twist-self-block`×2, `counterweight-you-must-remove`×2, `torch-bridge`×2, `lift-as-floor`×2, `one-way-press`×2, `one-way-drop`×2, `hoist-one-way-for-cargo`×2, `lift-loop`×2, `shutter-floor-wall-duality`×2, `obstruction-as-third-state`×2, `lift-sheds-its-load`×2, `twist-sacrifice`×2, `rope-keeps-the-jumper`×2, `float-moves-only-for-its-wader`×2, `trigger-from-above`×2, `lift-corner-path`×1, `reversible-switch-maze`×1, `lift-press`×1, `climb-then-steer`×1, `glide-dismount`×1, `two-stops-no-middle`×1, `no-hands-for-cargo`×1, `dive-ahead-of-the-runaway`×1, `twist-setup`×1, `threshold-is-a-switch`×1, `cargo-as-clock-contact`×1, `position-as-volatile-key`×1, `balanced-rope-memory`×1, `expiry-order-is-key`×1, `grating-memory-with-erase`×1, `two-stage-piston-handoff`×1, `transport-power-excludes-workshop`×1, `shuttle-strips-cargo-to-belt`×1, `cargo-power-cascade`×1, `brake-makes-transit-contact-stable`×1, `convergent-belt-seam`×1, `belt-filter`×1, `trip-plate-in-the-shaft`×1, `ratio-reverses-paired-cargo`×1, `stock-before-it-seals`×1, `hoist-unloads-comparator`×1, `freeze-invert`×1, `two-in-the-air-at-once`×1, `no-overtaking`×1, `send-one-through`×1, `sink-as-a-timer`×1, `crate-step`×1, `fan-band`×1, `turbine-out-of-reach`×1, `stone-held-from-below`×1, `pound-chain`×1, `two-is-not-heavy`×1, `direction-qualified-transit-contact`×1, `boulder-float`×1, `causeway-as-veto`×1, `pound-to-move`×1, `drop-reconfigures-circuit`×1, `moving-veto-silence`×1, `spatial-clock-phase-rendezvous`×1, `fractional-rider-keeper`×1, `three-load-rope-control`×1, `pound-needs-headroom`×1, `hop-beats-belt`×1, `single-file-stone`×1, `stand-aside-is-the-switch`×1, `mass-adds-on-the-beam`×1, `unload-the-pan-you-ride`×1, `drawbridge-eaten-back-to-the-mark`×1, `seam-is-two-keys`×1, `lift-lands-on-its-caller`×1, `boulder-carry`×1, `lintel-unloads-the-glider`×1, `brake-lets-the-loader-ride`×1, `brake-sets-the-throw`×1, `brake-is-the-pickup`×1, `rope-trapdoor-held-by-the-party`×1, `counterweight-leaves-only-by-the-wind`×1, `ice-holds-fire-once`×1, `exact-count-gate`×1, `air-pumps-the-plank`×1, `outrun-the-counterweight`×1, `lid-roofs-its-pier`×1, `holder-corks-the-other-road`×1, `ferry-runs-only-while-you-hop`×1, `every-lever-flips-two-doors`×1, `own-liquid-floats-the-rope`×1, `ice-sinks-only-under-fire`×1, `chock-under-the-geared-pan`×1, `plank-forgets-the-flier`×1, `stilt-stands-as-long-as-it-is-tall`×1, `liquid-lane`×1, `torch-relieves-the-post`×1, `stand-in-carried-back-to-the-doorman`×1, `rope-banks-the-time-you-stood`×1, `heaviest-rider-lets-his-own-stone-go`×1, `bridges-hang-from-one-rope`×1, `slow-legs-ride-at-the-carriers-pace`×1, `whoever-stills-the-wind-decides-who-may-land`×1, `door-sinks-to-the-shortest`×1, `ferry-only-flies-downhill`×1, `glide-passenger`×1, `kissing-gate-passes-only-what-earth-carries`×1, `loader-must-cross-after-the-load`×1, `crate-worn-as-a-hat`×1, `manhole-under-the-gate`×1, `door-pushes-you-through`×1, `hatches-cross-the-liquids`×1, `firewall-is-fires-floor`×1, `door-in-the-shaft-sieves-the-lift`×1, `pendulum-stone-is-a-fuse`×1, `push-your-counterweight-off-your-own-cage`×1, `old-ballast-hangs-the-cage-out-of-reach`×1, `anchor-seat-is-the-only-lift`×1, `key-flown-into-the-lock`×1, `switch-picks-the-runner`×1, `freezer-is-the-counterweight`×1, `shut-door-sends-you-down-the-gale`×1, `keeper-is-wound-across-by-the-first-over`×1, `unloader-rides-ahead-of-the-cargo`×1, `kite-holds-the-gate-while-the-wind-is-kept`×1, `second-kite-blows-only-from-the-scale`×1, `tower-presses-a-column`×1
+together. `twist-undo`×43, `twist-order`×36, `quorum`×30, `timed-window`×15, `twist-backwards`×13, `twist-stranding`×11, `freeze-bridge`×8, `machine-strands-operator`×7, `head-stack`×7, `object-as-permanent-switch`×5, `invert-door`×5, `hold-switch`×5, `shared-switch-two-gates`×5, `fan-passenger`×4, `seesaw-balance`×4, `twist-two-clocks`×3, `belt-cargo`×3, `wind-off-enables-descent`×3, `belt-reverse`×3, `switch-in-mid-flight`×3, `twist-self-block`×2, `counterweight-you-must-remove`×2, `torch-bridge`×2, `lift-as-floor`×2, `one-way-press`×2, `one-way-drop`×2, `hoist-one-way-for-cargo`×2, `lift-loop`×2, `shutter-floor-wall-duality`×2, `obstruction-as-third-state`×2, `lift-sheds-its-load`×2, `twist-sacrifice`×2, `rope-keeps-the-jumper`×2, `float-moves-only-for-its-wader`×2, `trigger-from-above`×2, `glide-passenger`×2, `lift-corner-path`×1, `reversible-switch-maze`×1, `lift-press`×1, `climb-then-steer`×1, `glide-dismount`×1, `two-stops-no-middle`×1, `no-hands-for-cargo`×1, `dive-ahead-of-the-runaway`×1, `twist-setup`×1, `threshold-is-a-switch`×1, `cargo-as-clock-contact`×1, `position-as-volatile-key`×1, `balanced-rope-memory`×1, `expiry-order-is-key`×1, `grating-memory-with-erase`×1, `two-stage-piston-handoff`×1, `transport-power-excludes-workshop`×1, `shuttle-strips-cargo-to-belt`×1, `cargo-power-cascade`×1, `brake-makes-transit-contact-stable`×1, `convergent-belt-seam`×1, `belt-filter`×1, `trip-plate-in-the-shaft`×1, `ratio-reverses-paired-cargo`×1, `stock-before-it-seals`×1, `hoist-unloads-comparator`×1, `freeze-invert`×1, `two-in-the-air-at-once`×1, `no-overtaking`×1, `send-one-through`×1, `sink-as-a-timer`×1, `crate-step`×1, `fan-band`×1, `turbine-out-of-reach`×1, `stone-held-from-below`×1, `pound-chain`×1, `two-is-not-heavy`×1, `direction-qualified-transit-contact`×1, `boulder-float`×1, `causeway-as-veto`×1, `pound-to-move`×1, `drop-reconfigures-circuit`×1, `moving-veto-silence`×1, `spatial-clock-phase-rendezvous`×1, `fractional-rider-keeper`×1, `three-load-rope-control`×1, `pound-needs-headroom`×1, `hop-beats-belt`×1, `single-file-stone`×1, `stand-aside-is-the-switch`×1, `mass-adds-on-the-beam`×1, `unload-the-pan-you-ride`×1, `drawbridge-eaten-back-to-the-mark`×1, `seam-is-two-keys`×1, `lift-lands-on-its-caller`×1, `boulder-carry`×1, `lintel-unloads-the-glider`×1, `brake-lets-the-loader-ride`×1, `brake-sets-the-throw`×1, `brake-is-the-pickup`×1, `rope-trapdoor-held-by-the-party`×1, `counterweight-leaves-only-by-the-wind`×1, `ice-holds-fire-once`×1, `exact-count-gate`×1, `air-pumps-the-plank`×1, `outrun-the-counterweight`×1, `lid-roofs-its-pier`×1, `holder-corks-the-other-road`×1, `ferry-runs-only-while-you-hop`×1, `every-lever-flips-two-doors`×1, `own-liquid-floats-the-rope`×1, `ice-sinks-only-under-fire`×1, `chock-under-the-geared-pan`×1, `plank-forgets-the-flier`×1, `stilt-stands-as-long-as-it-is-tall`×1, `liquid-lane`×1, `torch-relieves-the-post`×1, `stand-in-carried-back-to-the-doorman`×1, `rope-banks-the-time-you-stood`×1, `heaviest-rider-lets-his-own-stone-go`×1, `bridges-hang-from-one-rope`×1, `slow-legs-ride-at-the-carriers-pace`×1, `whoever-stills-the-wind-decides-who-may-land`×1, `door-sinks-to-the-shortest`×1, `ferry-only-flies-downhill`×1, `kissing-gate-passes-only-what-earth-carries`×1, `loader-must-cross-after-the-load`×1, `crate-worn-as-a-hat`×1, `manhole-under-the-gate`×1, `door-pushes-you-through`×1, `hatches-cross-the-liquids`×1, `firewall-is-fires-floor`×1, `door-in-the-shaft-sieves-the-lift`×1, `pendulum-stone-is-a-fuse`×1, `push-your-counterweight-off-your-own-cage`×1, `old-ballast-hangs-the-cage-out-of-reach`×1, `anchor-seat-is-the-only-lift`×1, `key-flown-into-the-lock`×1, `switch-picks-the-runner`×1, `freezer-is-the-counterweight`×1, `shut-door-sends-you-down-the-gale`×1, `keeper-is-wound-across-by-the-first-over`×1, `unloader-rides-ahead-of-the-cargo`×1, `kite-holds-the-gate-while-the-wind-is-kept`×1, `second-kite-blows-only-from-the-scale`×1, `flight-spans-the-changeover`×1, `partner-builds-your-landing`×1, `tower-presses-a-column`×1
 
 ## Idea keys no 3-player level has touched
 
@@ -19,7 +19,6 @@ together. `twist-undo`×43, `twist-order`×35, `quorum`×30, `timed-window`×15,
 - `dark` — The level is dark; lit torches are the only light, and the map has to be learned.
 - `lock-per-element` — One barrier per element, each opened by exactly one of them.
 - `low-roof-no-jump` — A corridor one tile high: nobody can jump in it at all, so the answer must be a floor.
-- `partner-builds-your-landing` — The place you are going to does not exist yet: a partner has to put it there while you are already in the air.
 - `feed-the-engine-mid-ride` — A machine that runs only for a moment after each touch, so the rider has to keep leaving it and coming back to keep it going. (Campaign: Keep It Spinning.)
 - `lift-sorts-by-weight` — A lift that can be told to stop for heavy loads and carry light ones past, so who gets off where is a setting rather than a choice. (Campaign: Weighbridge.)
 - `plank-sums-plate-maxes` — The game's two weighing machines disagree about what a crowd weighs. A heavy plate reads max(mass) and ignores riders, so two light players on it are worth one light player; a balance plank reads the sum of each half, recursively through heads, so two of them weigh exactly what Earth weighs and three outweigh Earth. The same bodies are therefore interchangeable with the stone on the scales and worthless on the lock, which decides which of the two jobs the one heavy player has to do in person. And because inequality gives the same full swing whatever the margin, the plank has only three states, of which 'level' is an exact arithmetic coincidence rather than anything a switch can cause.
@@ -120,18 +119,18 @@ together. `twist-undo`×43, `twist-order`×35, `quorum`×30, `timed-window`×15,
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
-- transport-power-excludes-workshop + wide-door
-- key-over-lock-hatches + machine-strands-operator
-- twist-self-block + wide-door
-- curtain-sorts-by-the-wind + machine-strands-operator
-- keeper-climbs-out-over-the-relief + twist-stranding
-- air-is-half-on-the-rope-whole-on-the-plank + machine-strands-operator
-- moat-picks-the-carrier + twist-stranding
-- far-bank-clocks-send-the-crossers-head-on + lift-corner-path
-- fractional-rider-keeper + wide-door
-- flying-stack-dealt-from-the-top + twist-stranding
-- belt-cargo + wide-door
-- lift-corner-path + pad-is-a-points-switch
+- keeper-climbs-out-over-the-relief + twist-self-block
+- boulder-carry + wide-door
+- object-as-permanent-switch + wide-door
+- low-roof-no-jump + twist-self-block
+- lift-loop + wide-door
+- brake-fires-the-ferry + lift-corner-path
+- lift-corner-path + water-lends-her-seats-on-ice
+- airlock-with-no-room + lift-corner-path
+- trigger-from-above + wide-door
+- every-home-costs-a-holder + twist-self-block
+- lift-corner-path + well-lifts-what-can-stand-on-it
+- lock-per-element + twist-stranding
 
 ## This repo's 3-player levels
 
@@ -238,6 +237,7 @@ target.
 - **Clock Handover** `clock_handover` core=`the-keeper-is-always-last-and-wound-across-by-the-first-over` motor — keeper-is-wound-across-by-the-first-over, wind-off-enables-descent, twist-two-clocks, timed-window, twist-order
 - **Freight Order** `freight_order` core=`the-pusher-rides-up-before-his-own-stone` mind — unloader-rides-ahead-of-the-cargo, belt-cargo, lift-sheds-its-load, twist-order
 - **Kite Line** `kite_line` core=`the-kite-flies-only-while-somebody-keeps-the-breeze` mind — kite-holds-the-gate-while-the-wind-is-kept, second-kite-blows-only-from-the-scale, twist-backwards, twist-stranding
+- **Landing Party** `landing_party` core=`the-landing-appears-only-when-the-keyholder-lets-go-of-the-launch` motor — flight-spans-the-changeover, partner-builds-your-landing, glide-passenger, twist-order
 
 ## Campaign 3-player levels
 

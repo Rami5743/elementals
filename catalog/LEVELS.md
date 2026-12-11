@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 304 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 305 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (103)
@@ -581,7 +581,7 @@ Totals: 79 campaign levels, 304 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (103)
+## 3 players — this repo (104)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -992,6 +992,10 @@ Totals: 79 campaign levels, 304 in this repo, of which 11 now ship in the campai
   - idea: a gate held by Air hanging at the top of a breeze, so the gate really belongs to whoever keeps the breeze blowing. The keepers (Earth on the scale, Fire in her lava, the stone) must relieve each other without the wind ever stopping. A second kite on a wind only the scale drives takes Air over the roof at the end.
   - ideas: kite-holds-the-gate-while-the-wind-is-kept, second-kite-blows-only-from-the-scale, twist-backwards, twist-stranding
   - features: ent:boulder ent:door ent:fan ent:ice ent:plate opt:fan:lifts-air opt:heavy-plate tile:lava tile:one-way
+- **Landing Party** `landing_party` (3p: fire+earth+air) core=`the-landing-appears-only-when-the-keyholder-lets-go-of-the-launch` challenge=motor par=3300
+  - idea: a launch gate and the landing across the chasm hang on one key in opposite senses (held: gate open, landing open; let go: both shut, the landing shutting into a floor), so the only way over is to be in the air while the key changes, and the keyholder, left behind, is brought over by the passenger (`flight-spans-the-changeover`, coined here).
+  - ideas: flight-spans-the-changeover, partner-builds-your-landing, glide-passenger, twist-order
+  - features: ent:door ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:lava tile:one-way tile:sludge
 
 ## 3 players — campaign (30)
 

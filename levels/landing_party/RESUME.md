@@ -17,14 +17,12 @@ ticks). Measured: glide with a rider descends 0.47 tiles per tile at 0.106 tiles
 keep their left edge and extend rightward when shutting.
 
 ## What passes
-`check`: no problems, 27.2 s, 3/3 gems, par 3300, each player necessary, both doorstop shortcuts
-fail for the right reason (sludge sill: the stack catches the gate on its head at the lip but can
-only go on into the sludge). recovery.mjs: 3/3. novelty: PASS (invented) with the coined key
-flight-spans-the-changeover (added to tools/ideas.mjs). Release windows about 100 and 125 ticks.
+Finished. `check`: no problems, 27.2 s, 3/3 gems, par 3300, both doorstop shortcuts fail at the
+sludge sills. recovery.mjs 3/3. novelty: PASS (invented), flight-spans-the-changeover.
+audit --fast: ok (0 barriers, interlock). build.mjs and catalog.mjs run.
 
 ## What fails
-Nothing in `check`. Still to do: NOTES.md, build.mjs + catalog.mjs, audit --fast.
-Known dead end (documented, not fixable without breaking the idea): Air flying alone strands her.
+Nothing. Known, documented dead end: Air flying alone is stranded (one-way glides).
 
 ## Next thing to try
-Write NOTES.md, run tools/build.mjs and tools/catalog.mjs, tools/audit.mjs --fast, commit.
+Nothing pending; review feedback only. Generator kept in the scratchpad (landing_party/gen.mjs).
