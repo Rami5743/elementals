@@ -179,3 +179,12 @@ it. Here nothing is brought to the bridge to prop it except what you leave on it
 plates are on the bridge itself, each on the other half. **Four Corners** and **Quorum** count plates
 too, but their plates are switches somewhere else; here standing on a plate is standing on the bridge
 it holds up.
+
+## Core tag against near names
+
+`novelty.mjs` flags four cores (Far Bank, Both Banks, Mezzanine, Living Stones) only for shared words
+("last", "down", "each", "half", "held", "rides"). None shares an idea: Far Bank crosses its last pit
+by climbing out of it off a head; Both Banks keys a gate from its two banks; Mezzanine sets an unloader
+down halfway on a low-roofed lift; Living Stones uses a hanging partner as a step. Falsework's core is a
+two-part bridge whose halves hold each other up, ending with the last load riding a half down. Both of
+its idea keys are used by no other level.
