@@ -29,43 +29,45 @@ function* round(c) {
 
 /** Walk onto the open hole at tile x and let go: fall straight down into that column. */
 function* fallAt(c, x) {
-  yield* until(c, () => fallen(c.me), c.tx < x ? IN_RIGHT : IN_LEFT, 900, `the hole at ${x}`);
+  const dir = c.tx < x ? IN_RIGHT : IN_LEFT;
+  yield* until(c, () => c.me.grounded === 0, dir, 900, `the hole at ${x}`);
   yield* until(c, () => c.me.grounded === 1, 0, 600, 'landing');
 }
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 7.5);                                   // p1, left of Fire's trapdoor
+  yield* go(c, 7);                                   // p1, left of Fire's trapdoor
   yield* until(c, () => c.has('waterRound'), 0, 3000, 'Water to drop through');
-  yield* go(c, 9.5);                                   // onto Fire's trapdoor, the home side
+  yield* go(c, 9);                                   // onto Fire's trapdoor, the home side
   yield* until(c, () => fallen(c.me) && c.me.grounded === 1, 0, 3000, 'Water to take p1'); // home
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* go(c, 10.5);                                  // onto Fire's trapdoor, the shaft side
+  yield* go(c, 10);                                  // onto Fire's trapdoor, the shaft side
   yield* until(c, () => fallen(c.me), 0, 3000, 'Fire and Earth to hold Fire\'s trapdoor');
   c.flag('waterRound');
   yield* round(c);
-  yield* go(c, 7.5);                                   // p1: Fire falls home
+  yield* go(c, 7);                                   // p1: Fire falls home
   yield* until(c, () => c.has('earthBehind'), 0, 4000, 'Earth to come round behind');
-  yield* go(c, 23.4);                                  // onto her own trapdoor, the home side
+  yield* go(c, 23);                                  // onto her own trapdoor, the home side
   yield* until(c, () => fallen(c.me) && c.me.grounded === 1, 0, 3000, 'Earth on the heavy plate');
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  yield* go(c, 12.5);                                  // p2, right of Fire's trapdoor
+  yield* go(c, 12);                                  // p2, right of Fire's trapdoor
   yield* until(c, () => c.ent('trapE').s.open > 60, 0, 4000, 'Fire to get home');
   yield* go(c, 28);
-  yield* fallAt(c, 30.6);                              // through its own open home, into the shaft
+  yield* fallAt(c, 30.6);                              // through its own open home...
+  yield* until(c, () => inGallery(c.me), IN_RIGHT, 600, 'the shaft'); // ...and out down its shaft
   yield* round(c);
-  yield* go(c, 5.5);
+  yield* go(c, 5);
   c.flag('earthBehind');
   yield* until(c, () => c.player('water').x > ROW(15), 0, 600, 'Water to set off');
-  yield* go(c, 21.5);                                  // the heavy plate: Water falls home
+  yield* go(c, 21);                                  // the heavy plate: Water falls home
   yield* until(c, () => fallen(c.player('water')), 0, 600, 'Water to fall');
-  yield* go(c, 28.5);
+  yield* go(c, 28);
   yield* fallAt(c, 29.45);                             // home
 };
 
