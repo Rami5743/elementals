@@ -14,10 +14,13 @@ Fire drops to the pocket, Earth climbs the stairs and boards → Fire wears the 
 into the east niche onto H → Fire walks out (the crawl scrapes the stone off), up and home through X.
 
 ## What passes
-Nothing yet: design only.
+`node kit.mjs check hard_hat`: no problems, 23.9 s, all four partner tests. First draft of the
+layout (no gems, no shortcuts, no hints yet).
 
 ## What fails
-n/a
+Nothing fails. Warning: "fire can jump over door inner" is the top-hall false positive (rock rows
+9-12 above the door). The gate's ? note (holding skips nothing) still needs answering.
 
 ## Next
-Write the generator, probe Earth's hop onto the stone from a two-tall bay, and the niche heights.
+Shortcut scripts (Earth up from the stone, Fire up from Earth, Earth rides first), gems via
+gem-spots, consider a further real phase (aim 30 s), hints/sign, NOTES, recovery.mjs.
