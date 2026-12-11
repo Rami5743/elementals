@@ -2,7 +2,7 @@
 // Every key hangs a body high over a liquid that is not its owner's, so the shoulders go round a
 // ring: Water carries Earth to the scale, Fire carries Water to the pad, Earth carries Fire to the
 // torch. Whoever a pair leaves free walks through what that pair opens.
-import { FOREVER, IN_LEFT, TILE, climbOnto, companionScript, go, goHome, gone, leap, toFloor, until } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, TILE, climbOnto, companionScript, go, goHome, gone, leap, toFloor, until, wait } from '../../kit.mjs';
 
 const T = TILE;
 const P = (c, el) => c.player(el);
@@ -58,31 +58,32 @@ function* downToGround(c) {
 /** Fire carries Water into the lava bay and holds her on her pad until Earth is over the ford. */
 function* fireCarries(c, crossed) {
   if (!onHead(c, 'water', 'fire')) {
-    if (feet(c, 'fire') < 17 * T - 2) { yield* go(c, 28); yield* toFloor(c, 17); }
-    yield* go(c, 28);
+    if (feet(c, 'fire') < 17 * T - 2) { yield* go(c, 29); yield* toFloor(c, 17); }
+    yield* go(c, 29);
     yield* until(c, () => onHead(c, 'water', 'fire') && grounded(c, 'water'), 0, FOREVER, 'Water to climb on');
   }
-  yield* go(c, 31);
+  yield* go(c, 32);
   yield* until(c, () => frozen(c), 0, 120, 'the ford to freeze');
-  if (!gone(c, 'gem_fire')) { yield* go(c, 33); yield* go(c, 31); }   // Fire's gem, at the dead end of his lava
+  if (!gone(c, 'gem_fire')) { yield* go(c, 34); yield* go(c, 32); }   // Fire's gem, at the dead end of his lava
   yield* until(c, () => crossed(c), 0, FOREVER, 'Earth over the ford');
-  yield* go(c, 28);
+  yield* go(c, 29);
   yield* until(c, () => !onHead(c, 'water', 'fire'), 0, FOREVER, 'Water to step off');
 }
 /** Water rides Fire to the pad and steps off when he is back out of the lava. */
 function* waterRides(c, crossed) {
   if (!onHead(c, 'water', 'fire')) {
     if (feet(c, 'water') < 17 * T - 2) yield* toFloor(c, 17);
-    yield* until(c, () => onRow(c, 'fire', 17) && Math.abs(cx(c, 'fire') - 28.5) < 0.3, 0, FOREVER, 'Fire at the lava bay');
+    if (cx(c, 'water') < 26.5) yield* go(c, 27);
+    yield* until(c, () => onRow(c, 'fire', 17) && Math.abs(cx(c, 'fire') - 29.5) < 0.6 && Math.abs(P(c, 'fire').vx) < 0.05, 0, FOREVER, 'Fire at the lava bay');
     yield* climbOnto(c, 'fire', -1);
   }
   yield* until(c, () => crossed(c), 0, FOREVER, 'Earth over the ford');
-  yield* until(c, () => grounded(c, 'fire') && cx(c, 'fire') < 28.9, 0, FOREVER, 'Fire back out of the lava');
+  yield* until(c, () => grounded(c, 'fire') && cx(c, 'fire') < 29.9, 0, FOREVER, 'Fire back out of the lava');
   yield* until(c, () => !onHead(c, 'water', 'fire') && c.me.grounded === 1, IN_LEFT, 120, 'off Fire');
 }
 const earthOver = (c) => far(c, 'earth') || lit(c);   // first crossing: Earth into the far hall
 const earthBack = (c) => home(c, 'earth');            // second crossing: Earth home
-const offFire = (c, el) => !onHead(c, 'water', 'fire') && cx(c, el) < 28.9 && grounded(c, el);
+const offFire = (c, el) => !onHead(c, 'water', 'fire') && cx(c, el) < 29.9 && grounded(c, el);
 /** Water carries Earth into her pond under the scale until Fire is through the door. */
 function* waterHolds(c, through) {
   if (!onHead(c, 'earth', 'water')) {
@@ -95,7 +96,10 @@ function* waterHolds(c, through) {
 function* earthRides(c, through) {
   if (!onHead(c, 'earth', 'water')) {
     if (Math.abs(cx(c, 'earth') - 6.5) > 0.3 && cx(c, 'water') > 7) yield* go(c, 6);
-    yield* until(c, () => grounded(c, 'water') && Math.abs(cx(c, 'water') - 7.5) < 0.3, 0, FOREVER, 'Water by her pond');
+    // Water standing still out of the pond, by the bank
+    const ready = () => grounded(c, 'water') && Math.abs(P(c, 'water').vx) < 0.05 && cx(c, 'water') > 6.8 && cx(c, 'water') < 9;
+    yield* until(c, () => ready() && ready(), 0, FOREVER, 'Water by her pond');
+    yield* wait(c, 6);
     yield* climbOnto(c, 'water', cx(c, 'earth') < cx(c, 'water') ? -1 : 1);
   }
   yield* until(c, () => through(c), 0, FOREVER, 'Fire through the door');
@@ -125,15 +129,15 @@ const fire = [
   },
   {
     say: 'Riding Earth through the mud to my torch',
-    done: (c) => lit(c) && !onHead(c, 'fire', 'earth') && grounded(c, 'fire') && cx(c, 'fire') < 28.9,
+    done: (c) => lit(c) && !onHead(c, 'fire', 'earth') && grounded(c, 'fire') && cx(c, 'fire') < 29.9,
     *run(c) {
       if (!onHead(c, 'fire', 'earth')) {
-        yield* until(c, () => onRow(c, 'earth', 13) && cx(c, 'earth') > 27.8, 0, FOREVER, 'Earth at the mud bay');
+        yield* until(c, () => onRow(c, 'earth', 13) && cx(c, 'earth') > 28.8, 0, FOREVER, 'Earth at the mud bay');
         yield* climbToWalkway(c);
         yield* climbOnto(c, 'earth', -1);
       }
       yield* until(c, () => lit(c), 0, FOREVER, 'the torch');
-      yield* until(c, () => grounded(c, 'earth') && cx(c, 'earth') < 28.9, 0, FOREVER, 'Earth back out of the mud');
+      yield* until(c, () => grounded(c, 'earth') && cx(c, 'earth') < 29.9, 0, FOREVER, 'Earth back out of the mud');
       yield* until(c, () => !onHead(c, 'fire', 'earth') && c.me.grounded === 1, IN_LEFT, 120, 'off Earth');
     },
   },
@@ -203,7 +207,13 @@ const water = [
     say: 'Out of the way, waiting for the torch',
     done: (c) => lit(c),
     *run(c) {
-      yield* go(c, 27);
+      // on the ground right of the ledges (x25-26), where Fire and Earth climb
+      // on the right end of the step (x27), clear of the column at x25-26 where Fire and Earth climb
+      if (!(onRow(c, 'water', 15) && cx(c, 'water') > 26.8)) {
+        if (feet(c, 'water') < 17 * T - 2) yield* toFloor(c, 17);
+        yield* go(c, 28);
+        yield* leap(c, 27);
+      }
       yield* until(c, () => lit(c), 0, FOREVER, 'the torch');
     },
   },
@@ -271,17 +281,17 @@ const earth = [
   },
   {
     say: 'Carrying Fire through my mud to his torch',
-    done: (c) => lit(c) && !onHead(c, 'fire', 'earth') && cx(c, 'earth') < 28.9,
+    done: (c) => lit(c) && !onHead(c, 'fire', 'earth') && cx(c, 'earth') < 29.9,
     *run(c) {
       if (!onHead(c, 'fire', 'earth')) {
         if (!onRow(c, 'earth', 13)) yield* climbToWalkway(c);
         if (!gone(c, 'gem_earth')) yield* go(c, 23.5);   // Earth's gem, where the lava road comes out
-        yield* go(c, 28);
+        yield* go(c, 29);
         yield* until(c, () => onHead(c, 'fire', 'earth') && grounded(c, 'fire'), 0, FOREVER, 'Fire to climb on');
       }
-      yield* go(c, 31);
+      yield* go(c, 32);
       yield* until(c, () => lit(c), 0, 120, 'the torch');
-      yield* go(c, 28);
+      yield* go(c, 29);
       yield* until(c, () => !onHead(c, 'fire', 'earth'), 0, FOREVER, 'Fire to step off');
     },
   },
@@ -289,10 +299,11 @@ const earth = [
     say: 'Back over the ford when Water freezes it again',
     done: (c) => !far(c, 'earth'),
     *run(c) {
-      yield* until(c, () => !onRow(c, 'fire', 13) || cx(c, 'fire') > 27, 0, FOREVER, 'Fire off the walkway steps');
-      yield* downToGround(c);
-      yield* go(c, 23.5);
+      yield* until(c, () => !onRow(c, 'fire', 13) || cx(c, 'fire') > 28, 0, FOREVER, 'Fire off the walkway steps');
+      // wait on the step at x25, clear of the ground where Water and Fire pass
+      if (feet(c, 'earth') < 15 * T - 2) { yield* go(c, 25.5, { tol: 4 }); yield* toFloor(c, 15); }
       yield* until(c, () => frozen(c), 0, FOREVER, 'the ford to freeze');
+      yield* toFloor(c, 17);
       yield* go(c, 6);
     },
   },
