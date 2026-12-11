@@ -10,15 +10,78 @@
 //    first seat, runs out Earth's drawbridge, and the rest follows.
 // 3. Fire stands up from the second seat while Earth is climbing onto Air, before they have run
 //    for the gate. The gate shuts and the landing stays open; Fire sits down again and they go.
-// 4. Earth lets go too late in the first flight is NOT recoverable: Air and Fire glide past where
-//    the landing should be and fall into the sludge (a death, so the level restarts). That is the
-//    motor challenge itself; the window is about 100 ticks (scratch measurement in NOTES.md).
+// 4. Air glides over alone in the first flight (Earth lets go, she lands in the tower with nobody
+//    to bring). She walks back out onto the landing, which stays shut while Earth is off the
+//    plate, jumps for home, and the low breeze over the sludge by the start room carries her into
+//    Earth's corridor doorway. She climbs the stairwell, Fire climbs on, and they fly properly.
+// 5. Air glides over alone in the second flight (Earth left in the launch room). She walks back
+//    out onto the far landing (Fire is off his seat, so it is a floor), jumps east, and the low
+//    breeze by the tower carries her into the bottom room; she climbs back up and takes Earth.
+// Letting go too late in either flight is NOT recoverable: the glider falls into the sludge (a
+// death). That is the motor challenge itself; checkpoints stand before both flights.
 import fs from 'node:fs';
 import { Director, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait } from '../../kit.mjs';
-import { P, air, earth, earthScript, fire, fireScript, dropThrough, hopUp } from './solution.mjs';
+import { P, air, airScript, airFromLaunchRoom2, earth, earthScript, fire, fireScript, dropThrough, fly, hopUp, open } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
 const notes = {};
+
+
+/** Air's jump for home off the end of a landing, gliding toward `dir` until she lands. */
+function* jumpHome(c, dir) {
+  yield 0; yield 0;
+  for (let t = 0; t < 500; t++) {
+    if (t > 5 && c.me.grounded === 1) return;
+    yield (dir > 0 ? IN_RIGHT : IN_LEFT) | IN_JUMP;
+  }
+  throw new Error('Air never came down');
+}
+
+const loneAir1 = function* (c) {
+  yield* go(c, 8, { tol: 3 });
+  yield* until(c, () => c.ent('g1').s.open >= 96, 0, 600, 'the gate');
+  yield* fly(c, 1);                                   // alone: nobody on her head
+  yield* go(c, 28, { tol: 3 });
+  notes.lone1 = c.state.tick;
+  yield* go(c, 19, { tol: 3 });                       // back out to the west end of the landing
+  yield* jumpHome(c, -1);
+  notes.home1 = c.me.x < 11.2 * TILE && c.me.y < 8 * TILE ? c.state.tick : 0;
+  // up the stairwell into the launch room
+  yield* go(c, 2, { tol: 4 });
+  yield* hopUp(c, 2);
+  for (let t = 0; t < 16; t++) yield IN_RIGHT | IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1 && c.me.y < 5 * TILE, IN_RIGHT, 120, 'into the launch room');
+  yield* airScript(c);
+};
+const earthKeysLone1 = function* (c) {
+  yield* go(c, 3, { tol: 3 });
+  yield* until(c, () => P(c, 'air').x > 12.5 * TILE && P(c, 'air').grounded === 0, 0, 600, 'Air away');
+  yield* go(c, 5, { tol: 3 });                        // off the plate: the landing shuts under her
+  yield* until(c, () => notes.home1 > 0 && P(c, 'air').y < 5 * TILE, 0, 3000, 'Air back');
+  yield* earthScript(c);
+};
+
+const loneAir2 = function* (c) {
+  const g = airScript(c);
+  for (;;) { const r = g.next(); if (r.done) return; yield r.value; if (c.me.y > 13 * TILE && c.me.grounded === 1) break; }
+  yield* go(c, 29, { tol: 3 });                       // past Earth, and out alone
+  yield* until(c, () => c.ent('g2').s.open >= 96, 0, 900, 'the second gate');
+  yield* fly(c, -1);
+  notes.lone2 = c.state.tick;
+  yield* go(c, 15, { tol: 3 });
+  yield* jumpHome(c, 1);
+  notes.home2 = c.me.x > 26 * TILE && c.me.y > 17 * TILE ? c.state.tick : 0;
+  yield* go(c, 31, { tol: 3 });
+  yield* hopUp(c, 31);
+  yield* hopUp(c, 31);
+  yield* airFromLaunchRoom2(c);
+};
+const fireLetsTheLoneOneGo = (c) => fireScript(c, undefined, null, function* (c) {
+  yield* until(c, () => P(c, 'air').x < 24.5 * TILE && P(c, 'air').grounded === 0, 0, 3000, 'Air away alone');
+  yield* go(c, 35, { tol: 3 });                       // up: the landing shuts under her
+  yield* until(c, () => notes.home2 > 0 && P(c, 'air').y < 15 * TILE && P(c, 'air').grounded === 1, 0, 3000, 'Air back');
+  yield* go(c, 37, { tol: 4 });
+});
 
 const cases = [
   {
@@ -69,6 +132,16 @@ const cases = [
       }),
     },
     check: () => notes.earlyStand ? true : 'the gate never shut',
+  },
+  {
+    name: 'Air glides over alone in the first flight, comes home by the low breeze, and they fly again',
+    scripts: { fire, earth: earthKeysLone1, air: loneAir1 },
+    check: () => notes.lone1 && notes.home1 ? true : `lone ${notes.lone1}, home ${notes.home1}`,
+  },
+  {
+    name: 'Air glides over alone in the second flight, comes back by the low breeze, and takes Earth',
+    scripts: { fire: fireLetsTheLoneOneGo, earth, air: loneAir2 },
+    check: () => notes.lone2 && notes.home2 ? true : `lone ${notes.lone2}, home ${notes.home2}`,
   },
 ];
 

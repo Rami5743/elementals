@@ -84,6 +84,8 @@
 <rect x="16" y="19" width="1" height="1" fill="#8b8069"/>
 <rect x="17" y="19" width="9" height="1" fill="#8b8069"/>
 <rect x="5" y="18.7" width="1" height="0.3" fill="#9a8f78"/>
+<rect x="11" y="8" width="3" height="1" fill="#c9d8e8" opacity="0.14"/>
+<rect x="23" y="18" width="3" height="1" fill="#c9d8e8" opacity="0.14"/>
 <circle cx="12.5" cy="15.5" r="0.24" fill="#f26540"/>
 <circle cx="30.5" cy="12.5" r="0.24" fill="#a97c45"/>
 <circle cx="8.5" cy="1.5" r="0.24" fill="#b4dced"/>

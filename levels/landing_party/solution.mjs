@@ -139,11 +139,11 @@ export const fire = (c) => fireScript(c);
 
 // ---------------------------------------------------------------- Air
 /** The intended launches: wait for the gate to be right up, then jump out of it and glide. */
-function* jumpOut1(c) {
+export function* jumpOut1(c) {
   yield* until(c, () => open(c, 'g1') >= 96, 0, FOREVER, 'the launch gate');
   yield* fly(c, 1);
 }
-function* jumpOut2(c) {
+export function* jumpOut2(c) {
   yield* until(c, () => open(c, 'g2') >= 96, 0, FOREVER, 'the second gate');
   yield* until(c, () => c.tx <= 28.8, IN_LEFT, 120, 'run-up');
   yield* fly(c, -1);
@@ -166,6 +166,10 @@ export function* airScript(c, launch1 = jumpOut1, launch2 = jumpOut2) {
   yield* until(c, () => P(c, 'fire').y > 12 * TILE || c.me.x > 36 * TILE, 0, FOREVER, 'Fire ahead');
   yield* go(c, 35, { tol: 3 });
   while (c.me.y < 13 * TILE) yield* dropThrough(c);
+  yield* airFromLaunchRoom2(c, launch2);
+}
+/** From the second launch room on: take Earth aboard, the second flight, the far room. */
+export function* airFromLaunchRoom2(c, launch2 = jumpOut2) {
   yield* go(c, 33, { tol: 3 });
   c.flag('airReady2');
   yield* until(c, () => c.has('earthOnAir') && onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth on my head');
@@ -207,6 +211,34 @@ const doorstop1 = {
     air: (c) => airScript(c, parkThenWalkOff(10, 1, 'parked1', 'g1')),
   },
 };
+/** Get Fire over without the flight: Air carries him down to Earth's corridor and out of its
+ *  doorway into the low breeze over the upper chasm (the way a stranded Air comes home), hoping
+ *  to glide from there to the landing. The doorway is one tile high and scrapes Fire off. */
+const corridorRide = {
+  name: "Air carries Fire down the stairwell and out through Earth's corridor to the breeze instead of flying him",
+  maxTicks: 1500,
+  scripts: {
+    earth: function* (c) { yield* go(c, 9, { tol: 6 }); for (;;) yield 0; }, // out of the way, by the gate
+    air: function* (c) {
+      yield* until(c, () => P(c, 'earth').x > 8.4 * TILE, 0, 400, 'Earth by the gate');
+      yield* go(c, 7, { tol: 3 });
+      c.flag('airReady1');
+      yield* until(c, () => onHead(c, 'fire', 'air'), 0, 400, 'Fire on my head');
+      // the stack walks into the stairwell, drops to the corridor, and makes for the doorway
+      yield* until(c, () => c.me.y > 5 * TILE && c.me.grounded === 1, IN_LEFT, 300, 'down the stairwell');
+      yield* dropThrough(c);
+      c.flag('stackLow');
+      yield* until(c, () => c.me.x > 11 * TILE, IN_RIGHT, 300, 'out of the doorway');
+      for (let t = 0; t < 600 && !(c.me.grounded === 1 && c.me.x > 19 * TILE); t++) yield IN_RIGHT | IN_JUMP;
+      yield* go(c, 30);
+    },
+    fire: function* (c) {
+      yield* until(c, () => c.has('airReady1'), 0, 400, 'Air in place');
+      yield* mount(c, 'air', -1);
+      yield* until(c, () => c.me.x > 26 * TILE, 0, 1200, 'the tower');
+    },
+  },
+};
 const doorstop2 = {
   name: 'The stack holds the second gate on its head while Fire lets go, then glides off the sill',
   scripts: {
@@ -222,7 +254,7 @@ export const solutions = {
     {
       elements: ['fire', 'earth', 'air'],
       scripts: { fire, earth, air },
-      shortcuts: [doorstop1, doorstop2],
+      shortcuts: [doorstop1, doorstop2, corridorRide],
     },
   ],
   roles: {

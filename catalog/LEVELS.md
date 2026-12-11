@@ -995,7 +995,7 @@ Totals: 79 campaign levels, 305 in this repo, of which 11 now ship in the campai
 - **Landing Party** `landing_party` (3p: fire+earth+air) core=`the-landing-appears-only-when-the-keyholder-lets-go-of-the-launch` challenge=motor par=3300
   - idea: a launch gate and the landing across the chasm hang on one key in opposite senses (held: gate open, landing open; let go: both shut, the landing shutting into a floor), so the only way over is to be in the air while the key changes, and the keyholder, left behind, is brought over by the passenger (`flight-spans-the-changeover`, coined here).
   - ideas: flight-spans-the-changeover, partner-builds-your-landing, glide-passenger, twist-order
-  - features: ent:door ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:lava tile:one-way tile:sludge
+  - features: ent:door ent:fan ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:lava tile:one-way tile:sludge
 
 ## 3 players — campaign (30)
 

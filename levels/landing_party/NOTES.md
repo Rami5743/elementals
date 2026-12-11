@@ -7,11 +7,14 @@ over by the passenger (`flight-spans-the-changeover`, coined here).
 
 Motor challenge: on. Exactly two moments of precision, the two "let go" calls, each made by the
 player who stays behind while watching the glider: Earth for the first flight, Fire for the
-second. Measured by sweeping the release tick in scratch probes: the first flight lands for any
-release from tick 38 to 137 (take-off is at about 50), about 100 ticks; the second for any release
-from 966 to 1093, about 125 ticks. Letting go early never kills (the gate shuts in front of the
-stack, or it slips out under the closing gate); letting go late drops the glider into the sludge.
-A checkpoint stands in the second launch room for players on "respawn at checkpoint".
+second. Measured by sweeping the release tick in scratch probes (with the recorded solution's
+timing): the first flight lands for any release from tick 118 to about 220 (take-off is at about
+118), about 100 ticks; the second for any release from 1070 to about 1200, about 125 ticks.
+Letting go early is harmless (the gate shuts in front of the stack and they wait), except in the
+first flight's four ticks exactly at take-off (114-117), when the gate comes down on the stack in
+the gateway and pushes it into the sludge sill. Letting go late drops the glider into the sludge.
+Checkpoints stand in the start room and in the second launch room, before each flight, for players
+on "respawn at checkpoint".
 
 ## The level
 
@@ -33,6 +36,11 @@ A checkpoint stands in the second launch room for players on "respawn at checkpo
   from the far room's doorway, and **drawbridge b2** (x 17-25) to the bottom room. s2 holds g2 and
   the l2 hatches open; **heavy plate p3** in the far room runs out b2.
 - **Far room** (bottom left, floor row 19, two tiles high): p3 and the three exits.
+- **Two low breezes** (strength 0.9, which lifts only Air), each one row high just above the
+  sludge on the launch side of its chasm: x 11-13 at row 8 in front of Earth's corridor doorway,
+  and x 23-25 at row 18 in front of the bottom room's doorway. They are Air's way home if she
+  glides over alone (see below). Both lie far below the flight lines, so they touch neither
+  flight, and being one row high they hold a hovering Air at exactly doorway height and no higher.
 
 The rock band between the two chasms means the first flight can never come down on the second
 landing, and the second flight can never climb back to the first.
@@ -56,7 +64,8 @@ landing, and the second flight can never climb back to the first.
    walks out over b2 (hopping for his gem over the landing) and into the far room. Earth steps off
    p3 into his exit; all three are home.
 
-Solution: 27.2 s with all three gems; par 55 s (twice the solution, rounded up).
+Solution: 27.2 s with all three gems; par 55 s (twice the solution, rounded up). The two low
+breezes play no part in it; they are only Air's way home after a lone glide.
 
 ## Why each player is needed
 
@@ -114,16 +123,22 @@ scripts, then wins):
   the stack, which waits; Earth climbs back on and they go.
 - Fire goes down to s2 first: he climbs the shaft ledges back to s1.
 - Fire stands up from s2 before the stack has run for the gate: the gate shuts, he sits down again.
+- **Air glides over alone in the first flight** and lands in the tower with nobody to bring.
+  While Earth stays off the plate the landing is a floor, so she walks back out to its west end
+  and jumps for home; the low breeze over the sludge by the start room catches her and carries
+  her into Earth's corridor doorway. She climbs the stairwell, Fire climbs on, Earth steps back on
+  the plate, and they fly properly (recovery case 4, about 10 s lost).
+- **Air glides over alone in the second flight** (Earth left in the launch room). Fire is off his
+  seat, so the far landing is a floor: she walks back out onto it, jumps east, and the low breeze
+  by the tower carries her into the bottom room; she climbs the two ledges back to the launch room
+  and takes Earth (recovery case 5, about 10 s lost). Nothing in the level is a dead end any more.
 
 Not recoverable, by design or by limitation:
 
 - **Letting go too late** (either flight) drops the glider into the sludge: a death, the level
   restarts. That is the motor challenge; the windows are about 100 and 125 ticks.
-- **Air flying alone** (no passenger) lands her in the tower (measured) or the far room with
-  nobody to key the next flight, and she cannot come back: a glide only goes down. Players have
-  to restart. The hints and the roles make the passenger the obvious thing to bring, and the third
-  hint names who rides which flight. This dead end is inherent in one-way flights (campaign
-  Airship says "There is no flight back").
+- **A release in the first flight's four ticks at take-off** (gate on the stack in the gateway):
+  a death; the start-room checkpoint makes it a quick retry.
 
 ## Shortcuts that were closed
 
@@ -145,6 +160,16 @@ Not recoverable, by design or by limitation:
 - **The first flight landing on the second landing**: a rock band separates the chasms.
 - **Climbing out of the start room to the tower or from the bottom room to the far room**: both
   are across sludge chasms nine or more tiles wide.
+- **Fire over without the flight, by Air's way home** (shortcut script 3): the stack mounts
+  upstairs and goes down the stairwell for Earth's corridor, the doorway and the low breeze.
+  Dropping through the stairwell ledge leaves Fire standing on it (a rider stays on a one-way
+  tile), the corridor is two tiles high (no mounting there), and the doorway is one tile high, so
+  only Air ever comes out of it. Air alone can indeed reach the tower that way (out of the doorway
+  and a jump to the landing while Earth is off the plate), but alone she brings nothing: Fire's
+  ride on the first flight stays the only way to put a body in s1. The breezes lift nobody else,
+  and a hovering stack cannot use them to wait out a release: they are one row high, far below
+  the flight lines, and from their height a glide comes down in the sludge long before either
+  landing.
 
 ## Kinship with the campaign
 

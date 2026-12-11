@@ -7634,6 +7634,7 @@
   "line": "a launch gate and the landing across the chasm hang on one key in opposite senses (held: gate open, landing open; let go: both shut, the landing shutting into a floor), so the only way over is to be in the air while the key changes, and the keyholder, left behind, is brought over by the passenger (`flight-spans-the-changeover`, coined here).",
   "tokens": [
    "ent:door",
+   "ent:fan",
    "ent:plate",
    "opt:heavy-plate",
    "opt:invert:door",

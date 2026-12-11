@@ -17,12 +17,14 @@ ticks). Measured: glide with a rider descends 0.47 tiles per tile at 0.106 tiles
 keep their left edge and extend rightward when shutting.
 
 ## What passes
-Finished. `check`: no problems, 27.2 s, 3/3 gems, par 3300, both doorstop shortcuts fail at the
-sludge sills. recovery.mjs 3/3. novelty: PASS (invented), flight-spans-the-changeover.
-audit --fast: ok (0 barriers, interlock). build.mjs and catalog.mjs run.
+Finished, HOLD fixed. `check`: no problems, 27.2 s, 3/3 gems, par 3300, three shortcuts fail for
+the right reasons (two gate-holds, and Fire smuggled out by Air's way home). recovery.mjs 5/5,
+including both lone glides. novelty PASS (invented). Two low 0.9 breezes (x11-13 row 8, x23-25
+row 18) bring a lone Air home; checkpoints before both flights.
 
 ## What fails
-Nothing. Known, documented dead end: Air flying alone is stranded (one-way glides).
+Nothing. Late releases are deaths by design (checkpoints before each flight); a release in the
+four ticks exactly at flight 1's take-off also kills (gate pushes the stack into the sill).
 
 ## Next thing to try
-Nothing pending; review feedback only. Generator kept in the scratchpad (landing_party/gen.mjs).
+Nothing pending; review feedback only. Generator in the scratchpad (landing_party/gen.mjs).
