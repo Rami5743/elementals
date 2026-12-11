@@ -17,12 +17,15 @@ ticks). Measured: glide with a rider descends 0.47 tiles per tile at 0.106 tiles
 keep their left edge and extend rightward when shutting.
 
 ## What passes
-level.json validates; spawns safe (milestone 2). Generator: scratchpad landing_party/gen.mjs
-(two chasms stacked: upper for flight 1 rightward, lower for flight 2 leftward, rock band between).
+Full intended route solves (24.9 s, no gems yet), each player necessary (idle tests fail as they
+should). Flight 1 lands about x=22.4 on L1, flight 2 about x=15.5 on L2.
 
 ## What fails
-`check`: solution.mjs has no scripts for this group (still the scaffold).
+Nothing fails yet, but: solve time under 30 s, no gems, par still 6000, flight 2's release window
+only about 65-85 ticks (L2 grows from the FAR side while the glider lands on its far end), no
+shortcut scripts, no NOTES/meta, no recovery script.
 
 ## Next thing to try
-Write solution.mjs: flight 1 (Earth on p1, Fire on Air's head, launch through g1, Earth steps off
-mid-flight), then probe the release window.
+Make the landings rows of 1x1 hatches (an upright door's top surface exists from the first tick
+of closing), so the window becomes the whole post-gate flight (about 95-105 ticks). Then shortcut
+scripts (doorstop walk-off at each gate, Fire dismount), gems via tools/gem-spots.mjs, NOTES, meta.

@@ -1,94 +1,168 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Landing Party: each flight's launch gate and its landing hang on one key, in opposite senses.
+// Held, the gate is open and the landing is drawn in; let go, the gate shuts and the landing slides
+// out. So the keyholder lets go while the glider is already in the air. Earth keys the first flight
+// (Air carries Fire to the tower), Fire runs out Earth's drawbridge from a lava seat, then keys the
+// second flight from another (Air carries Earth down to the far room), and Earth's heavy plate runs
+// out the last drawbridge for Fire.
+import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
-
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
-
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const P = (c, el) => c.player(el);
+const open = (c, id) => c.ent(id).s.open;
+const onHead = (c, rider, carrier) => {
+  const r = P(c, rider), k = P(c, carrier);
+  return Math.abs(r.y + 30 - k.y) < 3 && Math.abs(r.x - k.x) < 20;
 };
+
+/** Drop through the one-way ledge underfoot (a fresh Down press), and wait to land. */
+function* dropThrough(c) {
+  yield 0;
+  for (let t = 0; t < 6; t++) yield IN_DOWN;
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing after the drop');
+}
+
+/** Air's flight: run toward `dir`, jump, hold Jump to glide, steer until grounded. */
+function* fly(c, dir, steerWhile = () => true) {
+  const d = dir > 0 ? IN_RIGHT : IN_LEFT;
+  yield* until(c, () => c.me.grounded === 0, d | IN_JUMP, 30, 'take-off');
+  for (let t = 0; t < 600; t++) {
+    if (c.me.grounded === 1) return;
+    yield IN_JUMP | (steerWhile() ? d : 0);
+  }
+  throw new Error(`${c.me.element} never landed`);
+}
+
+/** Jump straight up and steer onto a ledge above at column x (for the climbs in the tower). */
+function* hopUp(c, x) {
+  yield* go(c, x, { tol: 3 });
+  const y0 = c.bottom;
+  yield* until(c, () => c.me.grounded === 0, IN_JUMP, 20, 'hop');
+  yield* until(c, () => c.me.grounded === 1, IN_JUMP, 120, 'hop landing');
+  if (c.bottom >= y0) throw new Error(`${c.me.element} did not get up at x=${x}`);
+}
+
+
+/** Climb onto the carrier's head: stand beside her, jump straight up, steer over her once above her
+ *  head, and land on it. */
+function* mount(c, carrier, side) {
+  const k = () => P(c, carrier);
+  yield* go(c, (k().x + 10 + side * 30 - 16) / TILE, { tol: 3 });
+  yield* until(c, () => c.me.grounded === 0, IN_JUMP, 20, 'jump to mount');
+  for (let t = 0; t < 120; t++) {
+    if (c.me.grounded === 1) break;
+    const above = c.bottom < k().y - 2;
+    const dx = (k().x + 10) - c.cx;
+    yield IN_JUMP | (above && Math.abs(dx) > 2 ? (dx > 0 ? IN_RIGHT : IN_LEFT) : 0);
+  }
+  if (!onHead(c, c.me.element, carrier)) throw new Error(`${c.me.element} missed ${carrier}'s head`);
+}
+
+// ---------------------------------------------------------------- Earth
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const earth = function* (c) {
+  // 1. the key of the first flight: the heavy plate in the launch room
+  yield* go(c, 3, { tol: 3 });
+  // 2. let go while the glider is over the chasm: the gate shuts, the landing slides out
+  yield* until(c, () => P(c, 'air').x > 12.5 * TILE && P(c, 'air').grounded === 0, 0, FOREVER, 'the flight to clear the gate');
+  c.flag('released1');
+  yield* until(c, () => c.me.y > 5 * TILE && c.me.grounded === 1, IN_LEFT, 200, 'down to the ledge');
+  yield* dropThrough(c);
+  // 3. wait at the corridor door for Fire to run out the drawbridge, then walk it to the tower
+  yield* go(c, 9);
+  yield* until(c, () => open(c, 'b1') <= 8, 0, FOREVER, 'the drawbridge');
+  yield* go(c, 30);
+  c.flag('earthInTower');
+  // 4. down the shaft into the second launch room
+  yield* go(c, 35, { tol: 3 });
+  while (c.me.y < 13 * TILE) yield* dropThrough(c);
+  yield* go(c, 32, { tol: 3 });
+  // 5. onto Air's head for the second flight
+  yield* until(c, () => c.has('airReady2'), 0, FOREVER, 'Air in place');
+  yield* mount(c, 'air', -1);
+  c.flag('earthOnAir');
+  // 6. ride the flight down to the far room
+  yield* until(c, () => P(c, 'air').grounded === 1 && P(c, 'air').y > 17 * TILE, 0, FOREVER, 'landing');
+  yield* until(c, () => c.has('airInFar'), 0, FOREVER, 'into the far room');
+  // 7. off Air's head onto the heavy plate: the last drawbridge runs out for Fire
+  yield* until(c, () => c.me.grounded === 1 && !onHead(c, 'earth', 'air'), IN_LEFT, 60, 'off Air');
+  yield* go(c, 5, { tol: 3 });
+  yield* until(c, () => P(c, 'fire').x < 10 * TILE, 0, FOREVER, 'Fire in the far room');
+  yield* go(c, 2, { tol: 3 });
+};
+
+// ---------------------------------------------------------------- Fire
+/** @type {import('../../kit.mjs').Script} */
+const fire = function* (c) {
+  // 1. onto Air's head once she is in place
+  yield* until(c, () => c.has('airReady1'), 0, FOREVER, 'Air in place');
+  yield* mount(c, 'air', -1);
+  c.flag('fireOnAir');
+  // 2. ride the first flight; off Air's head once she has walked into the tower
+  yield* until(c, () => c.has('airInTower'), 0, FOREVER, 'into the tower');
+  yield* until(c, () => c.me.grounded === 1 && !onHead(c, 'fire', 'air'), IN_RIGHT, 60, 'off Air');
+  // 3. the lava seat that runs out Earth's drawbridge
+  yield* go(c, 37, { tol: 4 });
+  yield* waitFlag(c, 'earthInTower');
+  // 4. down to the second launch room, into the second lava seat: the gate opens, the landing goes in
+  yield* go(c, 35, { tol: 3 });
+  while (c.me.y < 13 * TILE) yield* dropThrough(c);
+  yield* go(c, 37, { tol: 4 });
+  // 5. let go while the glider is over the lower chasm
+  yield* until(c, () => P(c, 'air').x < 24.5 * TILE && P(c, 'air').grounded === 0, 0, FOREVER, 'the flight to clear the gate');
+  c.flag('released2');
+  // 6. down to the bottom room and out over the last drawbridge once Earth holds it
+  yield* go(c, 31, { tol: 3 });
+  yield* dropThrough(c);
+  yield* dropThrough(c);
+  yield* go(c, 27);
+  yield* until(c, () => open(c, 'b2') <= 4, 0, FOREVER, 'the last drawbridge');
+  yield* go(c, 9, { tol: 3 });
+};
+
+// ---------------------------------------------------------------- Air
+/** @type {import('../../kit.mjs').Script} */
+const air = function* (c) {
+  // 1. stand for Fire to climb on
+  yield* go(c, 8, { tol: 3 });
+  c.flag('airReady1');
+  yield* until(c, () => c.has('fireOnAir') && onHead(c, 'fire', 'air'), 0, FOREVER, 'Fire on my head');
+  yield* until(c, () => open(c, 'g1') >= 96, 0, FOREVER, 'the launch gate');
+  // 2. the first flight: out of the gate, over the chasm, onto the landing as it slides out
+  yield* fly(c, 1);
+  // 3. into the tower
+  yield* go(c, 28, { tol: 3 });
+  c.flag('airInTower');
+  yield* waitFlag(c, 'earthInTower');
+  // 4. down the shaft, wait in the second launch room for Earth
+  yield* until(c, () => P(c, 'fire').y > 12 * TILE || c.me.x > 36 * TILE, 0, FOREVER, 'Fire ahead');
+  yield* go(c, 35, { tol: 3 });
+  while (c.me.y < 13 * TILE) yield* dropThrough(c);
+  yield* go(c, 33, { tol: 3 });
+  c.flag('airReady2');
+  yield* until(c, () => c.has('earthOnAir') && onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth on my head');
+  yield* until(c, () => open(c, 'g2') >= 96, 0, FOREVER, 'the second gate');
+  // 5. the second flight, leftward and down to the far room
+  yield* until(c, () => c.tx <= 28.8, IN_LEFT, 120, 'run-up');
+  yield* fly(c, -1);
+  yield* go(c, 6, { tol: 3 });
+  c.flag('airInFar');
+  yield* until(c, () => !onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth off');
+  yield* go(c, 1, { tol: 3 });
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'earth', 'air'],
+      scripts: { fire, earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,earth,air': {
+      earth: 'Keys the first flight from the heavy plate and lets go in mid-air, then flies the second and holds the last drawbridge.',
+      fire: 'Rides the first flight, runs out Earth\'s drawbridge from a lava seat, then keys the second flight from another and lets go in mid-air.',
+      air: 'Flies both crossings, Fire on her head the first time and Earth the second.',
     },
   },
 };
