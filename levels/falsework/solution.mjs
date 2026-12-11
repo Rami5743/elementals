@@ -6,7 +6,6 @@ import { pushUntilStuck } from '../_lib.mjs';
 
 const BANK = 14 * TILE;
 export const up = (c, id) => c.ent(id).s.open === 0;            // a half that is there
-const onC = (c, who) => c.player(who).grounded === 1 && c.player(who).y + 30 === BANK && c.player(who).x / TILE > 19;
 
 /** Jump to the right over whatever is in front (a crate, a partner), landing by tile `x`. */
 export function* hopRight(c, x) {
@@ -26,7 +25,16 @@ export function* breezeHome(c) {
   yield* hopRight(c, 22);                                     // up the step into the low tunnel
   yield* until(c, () => c.bottom < 19 * TILE - 8, IN_RIGHT, 600, 'the breeze at the end of the tunnel');
   yield* until(c, () => c.bottom < BANK - 40, 0, 400, 'the breeze to lift her');
-  yield* until(c, () => c.me.grounded === 1 && c.tx > 25, IN_RIGHT, 300, 'out of the breeze onto the far bank');
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 30, IN_RIGHT, 300, 'out of the breeze onto the far bank');
+}
+
+/** Along the far bank, up its one-tile step, into the door at tile `x`. */
+export function* home(c, x) {
+  if (c.tx < 26) {
+    yield* go(c, 25);
+    yield* hopRight(c, 27);
+  }
+  yield* go(c, x);
 }
 
 const air = function* (c) {
@@ -37,8 +45,10 @@ const air = function* (c) {
   yield* go(c, 11);                                           // last load on the near half
   c.flag('airOn');
   yield* until(c, () => !up(c, 'near'), 0, 3000, 'Earth to let the bridge go');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 20 * TILE, 0, 400, 'the pit floor');
+  yield* go(c, 6);                                            // her gem, down the west tunnel
   yield* breezeHome(c);
-  yield* go(c, 32);
+  yield* home(c, 32);
 };
 
 const earth = function* (c) {
@@ -46,6 +56,8 @@ const earth = function* (c) {
   yield* go(c, 14);                                           // first onto the near half, to its far end
   c.flag('earthOn');
   yield* until(c, () => up(c, 'far'), 0, 1200, 'the far half');
+  yield* go(c, 17);
+  yield* jump(c, 0);                                          // his gem over the far half
   yield* go(c, 20);                                           // over the far half to the far bank
   yield* hopRight(c, 22.5);                                   // over the crate
   yield* pushUntilStuck(c, 'crate', IN_LEFT);                 // the keystone goes back onto the near half
@@ -55,7 +67,7 @@ const earth = function* (c) {
   yield* go(c, 18);                                           // the far end of the far half
   c.flag('earthOnFar');
   yield* waitFlag(c, 'waterOver');
-  yield* go(c, 33);                                           // and the bridge falls behind him
+  yield* home(c, 33);                                         // and the bridge falls behind him
 };
 
 const fire = function* (c) {
@@ -64,7 +76,9 @@ const fire = function* (c) {
   c.flag('fireOn');
   yield* waitFlag(c, 'earthClear');
   yield* hopRight(c, 16);                                     // over the crate onto the far half
-  yield* go(c, 35);
+  yield* go(c, 20);
+  yield* jump(c, 0);                                          // his gem at the landing
+  yield* home(c, 35);
   c.flag('fireOver');
 };
 
@@ -77,6 +91,8 @@ const water = function* (c) {
   yield* hopRight(c, 16);                                     // over the crate
   yield* hopRight(c, 20);                                     // over Earth
   c.flag('waterOver');
+  yield* home(c, 30);
+  yield* jump(c, 0);                                          // her gem beside Air's breeze
   yield* go(c, 34);
 };
 
