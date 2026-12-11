@@ -7,11 +7,12 @@ from it; the crate that can relieve her has to be floated into the curtain from 
 after Air has fetched it from the loft, fetched Water out over the wall, and before Air flies her up.
 
 ## What passes
-Nothing built yet: design only (probes done: Air carrying Water rises in a 0.9 breeze that never
-lifts Water alone; Water pushes a floating crate along her canal onto dry floor and through a door).
+level.json validates (generator: scratchpad/draught_excluder/gen.mjs). Probes: Air carrying Water
+rises in a 0.9 breeze that never lifts Water alone; Water pushes a floating crate along her canal
+onto dry floor and through a door.
 
 ## What fails
-n/a
+`check`: no solution.mjs yet.
 
 ## Next
-`node kit.mjs new "Draught Excluder"`, generator in the scratchpad, first level.json that validates.
+Write solution.mjs (water and air scripts) and get it to run.

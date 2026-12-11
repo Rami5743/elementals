@@ -1,0 +1,104 @@
+{
+  "id": "draught_excluder",
+  "name": "Draught Excluder",
+  "order": 404,
+  "description": "The wind blows while someone stands behind the door, and standing there shuts it.",
+  "supports": [
+    [
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "###############.................########",
+    "###############.................########",
+    "###############.................########",
+    "###############.................########",
+    "###############.####..##################",
+    "###############.####..##################",
+    "##############..............############",
+    "##############..............############",
+    "#...........................############",
+    "#...........................############",
+    "#...........##..............############",
+    "#...........##..............############",
+    "#...........................############",
+    "###############WW#######################",
+    "########################################",
+    "########################################"
+  ],
+  "hints": [
+    "Look at what the curtain inside the little room switches: the wind outside, and the door in front of it.",
+    "Whoever keeps the wind is shut in, and the door cannot be reached from inside. Something else has to stand in the curtain.",
+    "Water keeps the wind while Air fetches the crate down into the canal. Air goes back in for Water and lifts her out through the window; then Water floats the crate into the curtain from outside, and Air flies her up."
+  ],
+  "spawns": {
+    "water": [
+      23,
+      18
+    ],
+    "air": [
+      25,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "curtain",
+      "type": "plate",
+      "x": 12,
+      "y": 18,
+      "targets": [
+        "door",
+        "wind"
+      ]
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 13,
+      "y": 18,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "wind",
+      "type": "fan",
+      "x": 20,
+      "y": 6,
+      "w": 2,
+      "h": 13
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 16,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 29,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 30,
+      "y": 8
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 13,
+      "text": "The wind blows while someone stands behind the door."
+    }
+  ]
+}
