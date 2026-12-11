@@ -210,7 +210,7 @@
       "y": 14,
       "w": 1,
       "h": 5,
-      "strength": 0.9
+      "strength": 0.68
     },
     {
       "id": "breeze_high",
@@ -219,7 +219,7 @@
       "y": 10,
       "w": 1,
       "h": 3,
-      "strength": 0.9
+      "strength": 0.68
     },
     {
       "id": "exit_earth",

@@ -2,7 +2,7 @@
 // near (x 11-14) stands while something heavy is on the far half, or while the falsework plate is held;
 // far (x 15-18) stands only while both plates on the near half are loaded.
 import { go, jump, until, wait, waitFlag, TILE, IN_LEFT, IN_RIGHT, IN_JUMP } from '../../kit.mjs';
-import { pushUntilStuck } from '../_lib.mjs';
+import { pushUntilStuck, climbOnto, rideAlong } from '../_lib.mjs';
 
 const BANK = 14 * TILE;
 export const up = (c, id) => c.ent(id).s.open === 0;            // a half that is there
@@ -96,13 +96,87 @@ const water = function* (c) {
   yield* go(c, 34);
 };
 
+
+// ---- Shortcuts that must fail -------------------------------------------------------------------
+
+const idle = function* (c) { yield* wait(c, 6000); };
+const onFarBank = (c) => c.me.grounded === 1 && c.tx > 19 && c.bottom <= BANK;
+
+/** Three of them try the first crossing: Air holds the falsework, Fire one plate, Earth walks over. */
+const s1 = {
+  air: function* (c) { yield* go(c, 4); yield* wait(c, 3000); },
+  fire: function* (c) {
+    yield* until(c, () => up(c, 'near'), 0, 300, 'the near half');
+    yield* go(c, 12);
+    yield* wait(c, 3000);
+  },
+  earth: function* (c) {
+    yield* until(c, () => up(c, 'near'), 0, 300, 'the near half');
+    yield* go(c, 14);                                         // on the right-hand plate: the far half is up...
+    yield* wait(c, 60);
+    yield* until(c, () => onFarBank(c), IN_RIGHT, 600, 'Earth to walk over to the far bank');
+  },
+  water: idle,
+};
+
+/** Fire waits at the foot of Air's breeze, jumps, and Air steps in under him to carry him up. */
+const s2 = {
+  fire: function* (c) {
+    yield* go(c, 10);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom === 20 * TILE, IN_RIGHT, 300, 'the pit floor');
+    yield* go(c, 20);
+    yield* hopRight(c, 22);
+    yield* go(c, 29);                                         // the foot of the shaft
+    c.flag('s2_fireAtFoot');
+    yield* waitFlag(c, 's2_airBehind');
+    for (let t = 0; t < 30; t++) yield IN_JUMP;              // up into the shaft...
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+    if (c.bottom !== c.player('air').y) throw new Error('the trick did not happen: Fire did not land on Air');
+    yield* until(c, () => onFarBank(c), 0, 900, 'Fire to be carried up the breeze onto the far bank');
+  },
+  air: function* (c) {
+    yield* waitFlag(c, 's2_fireAtFoot');
+    yield* go(c, 10);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom === 20 * TILE, IN_RIGHT, 300, 'the pit floor');
+    yield* go(c, 20);
+    yield* hopRight(c, 22);
+    yield* go(c, 27.6);
+    c.flag('s2_airBehind');
+    yield* until(c, () => c.player('fire').y + 30 < 18 * TILE, 0, 60, 'Fire to jump');
+    yield* until(c, () => c.tx > 28.9, IN_RIGHT, 60, 'Air under Fire');
+    yield* wait(c, 900);
+  },
+  earth: idle,
+  water: idle,
+};
+
+/** With the near half up, Fire runs along it and jumps the gap where the far half should be. */
+const s3 = {
+  air: function* (c) { yield* go(c, 4); yield* wait(c, 3000); },
+  fire: function* (c) {
+    yield* until(c, () => up(c, 'near'), 0, 300, 'the near half');
+    yield* go(c, 8);
+    for (let t = 0; t < 120; t++) {                           // full speed, jump at the end of the near half
+      yield IN_RIGHT | (c.tx > 14.4 || (t > 0 && !c.me.grounded) ? IN_JUMP : 0);
+      if (!c.me.grounded && c.tx > 15) break;
+    }
+    yield* until(c, () => onFarBank(c), IN_RIGHT, 600, 'Fire to land on the far bank');
+  },
+  earth: idle,
+  water: idle,
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Three make the first crossing: Earth walks over with only Fire on the near half', scripts: s1 },
+        { name: "Fire waits at the foot of Air's breeze and lands on her head as she steps in", scripts: s2 },
+        { name: 'Fire jumps the gap of the missing far half from the end of the near half', scripts: s3 },
+      ],
     },
   ],
   roles: {

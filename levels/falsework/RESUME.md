@@ -6,10 +6,10 @@ A bridge of two halves over one chasm, each half a wide door held up by plates l
 Plan: Air holds the falsework; Fire and Water load the near half; Earth crosses, pushes the crate back over the far half onto the near half; Fire crosses; Earth stands on the far half; Air leaves the falsework and takes Water's place on the near half; Water crosses; Earth steps off; Air and the crate fall; Air rides the pit breeze up to the exits.
 
 ## What passes
-level.json validates; `check`: no problems, 26.9 s, par 55 s, 4/4 gems, nobody can idle in their door. The far end of the far bank is a step up so the crate never reaches the breeze grating.
+level.json validates; `check`: no problems, 26.9 s, par 55 s, 4/4 gems, nobody can idle in their door, three shortcut scripts fail for the right reasons (three-body first crossing, a rider up Air's breeze (0.68: lifts Air alone, not Air with a rider), jumping the far gap).
 
 ## What fails
 Nothing yet, but unfinished: no shortcut scripts, no recovery.mjs, no NOTES/meta, par is a placeholder.
 
 ## Next
-Gems (tools/gem-spots.mjs), shortcut scripts (Air over the chasm, a rider up Air's breeze, three-player first crossing), recovery.mjs, NOTES.md, meta.json, novelty.
+recovery.mjs, NOTES.md, meta.json, hints, novelty, build + catalog.
