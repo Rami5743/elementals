@@ -39,7 +39,26 @@ function* intoWind(c, dir) {
   yield* until(c, () => c.tx >= 20.3 && c.tx <= 21.7, side, 60, 'the shaft');
 }
 
-/** From the ledge outside the window, over the gap above the chute onto the sill. */
+/** Off the sill eastward at a run: over the canal tile below it (or the crate floating there) onto
+ * the dry floor under the ledge. */
+export function* offTheSill(c) {
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T && c.tx > 15.2, IN_RIGHT | (c.me.grounded && c.bottom > 18 * T && c.tx < 15.2 ? IN_JUMP : 0), 200, 'the floor under the ledge');
+}
+
+/** Air: from the sill up onto the ledge, up onto the low roof, east along it and down beside the wind. */
+export function* overTheRoof(c) {
+  yield* jump(c, 1, { hold: 12, steerUntil: 15.3 });
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+  if (!onLedge(c.me)) throw new Error('air missed the ledge');
+  yield* jump(c, 1, { hold: 12, steerUntil: 17.6 });
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+  if (c.bottom !== 14 * T) throw new Error('air missed the low roof');
+  // east off the roof and down the shaft, while the wind is still
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 120, 'the end of the roof');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, 0, 400, 'the hall floor');
+}
+
+/** From the ledge outside the window, over the gap above the canal onto the sill. */
 export function* ledgeToSill(c) {
   yield* jump(c, -1, { hold: 12, steerUntil: 12.8 });
   yield* until(c, () => c.me.grounded === 1 && onSill(c.me), IN_LEFT, 120, 'the window sill');
@@ -71,14 +90,16 @@ export function* waterGetsOut(c) {
   yield* jump(c, 1, { hold: 30, steerUntil: 12.2 });
   yield* until(c, () => c.me.grounded === 1 && onSill(c.me), IN_RIGHT, 120, 'the window sill');
   // tip the crate off the sill into the canal, and follow it down and over it
-  yield* until(c, () => crateAfloat(c) && c.tx > 15.3 && c.me.grounded === 1, IN_RIGHT, 300, 'the canal east of the crate');
+  yield* until(c, () => crateAfloat(c) && c.tx > 15.3 && c.me.grounded === 1, IN_RIGHT | (c.tx > 14.4 && c.tx < 15 ? IN_JUMP : 0), 300, 'the floor east of the crate');
   c.flag('waterOut');
 }
-/** 4. Float the crate west through the doorway into the curtain: the door shuts for good. */
+/** 4. Once Air is out, float the crate west through the doorway into the curtain: the door shuts
+ * for good and the wind blows for good. Then east through the wind to where Air waits. */
 export function* waterFloats(c) {
+  yield* waitFlag(c, 'airOut');
   yield* until(c, () => crateIn(c), IN_LEFT, 600, 'the crate into the curtain');
   yield* until(c, () => windOn(c), 0, 60, 'the wind');
-  yield* go(c, 16.2, { noHop: true });
+  yield* go(c, 16.5, { noHop: true });
   c.flag('ready');
 }
 /** 5. Onto Air beside the shaft, up the wind to the ledge, over the gap to the sill, and home. */
@@ -124,13 +145,13 @@ export function* airLiftsWaterOut(c) {
   yield* waitFlag(c, 'waterOut');
   yield* jump(c, 1, { hold: 30, steerUntil: 12.6 });
   yield* until(c, () => c.me.grounded === 1 && onSill(c.me), IN_RIGHT, 120, 'the window sill');
-  yield* glideOff(c, 18.4);
+  yield* overTheRoof(c);
   yield* go(c, 18.4, { noHop: true });
+  c.flag('airOut');
 }
 /** 5-6. When the crate keeps the wind, carry Water up to the ledge, then ride on to the loft. */
 export function* airCarriesThenRides(c) {
   yield* waitFlag(c, 'ready');
-  yield* go(c, 18.4, { noHop: true, tol: 3 });
   c.flag('carry');
   yield* waitFlag(c, 'aboard');
   yield* wait(c, 10);
@@ -165,7 +186,9 @@ const air = function* (c) {
 /** Air pushes the floating crate to the door herself: she cannot stand on the canal. */
 const airPushesTheCrate = {
   water: function* (c) {
-    yield* waterKeeps(c); // and keeps the wind for good
+    yield* waterKeeps(c);
+    yield* waitFlag(c, 'airIn');
+    yield* go(c, 9, { noHop: true }); // off the curtain (and shut in), so the wind drops
   },
   air: function* (c) {
     yield* airDropsTheCrate(c);
@@ -175,10 +198,9 @@ const airPushesTheCrate = {
     yield* jump(c, 1, { hold: 30, steerUntil: 12.2 });
     yield* until(c, () => c.me.grounded === 1 && onSill(c.me), IN_RIGHT, 120, 'the window sill');
     yield* until(c, () => crateAfloat(c), IN_RIGHT, 200, 'the crate into the canal');
-    yield* glideOff(c, 18.4);
-    if (c.bottom !== 19 * T) throw new Error('the shortcut script missed the bank');
-    yield* go(c, 17.3, { noHop: true });
-    for (;;) yield IN_LEFT; // west along the canal behind the crate
+    yield* offTheSill(c);
+    yield* go(c, 15.4, { noHop: true });
+    for (;;) yield IN_LEFT; // push it west from the dry floor, and follow it onto the canal
   },
 };
 
