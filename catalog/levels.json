@@ -3043,6 +3043,37 @@
   ]
  },
  {
+  "id": "back_of_the_queue",
+  "name": "Back of the Queue",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "drop-through-a-held-trapdoor-to-reach-the-back-of-the-queue",
+  "ideas": [
+   "only-the-middle-falls-through",
+   "every-home-costs-a-holder",
+   "low-roof-no-jump",
+   "twist-order"
+  ],
+  "order": 405,
+  "line": "a tunnel where nobody can pass anybody, whose only overtaking lane is to fall through somebody's home and climb round to the back, and the trapdoor you fall through opens only for whoever is standing between the two people holding it.",
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "backshunt",
   "name": "Backshunt",
   "source": "mine",

@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 310 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 311 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (105)
@@ -589,7 +589,7 @@ Totals: 79 campaign levels, 310 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (105)
+## 3 players — this repo (106)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1008,6 +1008,10 @@ Totals: 79 campaign levels, 310 in this repo, of which 11 now ship in the campai
   - idea: three keys, each hung a body high over a liquid that is not its owner's, so every key is worked by one fixed pair (Water under Earth, Fire under Water, Earth under Fire) and the player each pair leaves free is the one who goes through what it opens; the exits are back at the start, so the ring is walked out one way and home the other (idea `rider-becomes-the-next-carrier`, coined here, with `key-hangs-over-the-other-lake` and `twist-order`).
   - ideas: rider-becomes-the-next-carrier, key-hangs-over-the-other-lake, twist-order
   - features: ent:door ent:freezepad ent:plate ent:pool ent:torch opt:heavy-plate opt:pool-timed tile:lava tile:mud tile:one-way tile:water
+- **Back of the Queue** `back_of_the_queue` (3p: fire+water+earth) core=`drop-through-a-held-trapdoor-to-reach-the-back-of-the-queue` challenge=mind par=3900
+  - idea: a tunnel where nobody can pass anybody, whose only overtaking lane is to fall through somebody's home and climb round to the back, and the trapdoor you fall through opens only for whoever is standing between the two people holding it.
+  - ideas: only-the-middle-falls-through, every-home-costs-a-holder, low-roof-no-jump, twist-order
+  - features: ent:door ent:plate opt:heavy-plate opt:required:2 opt:wide-door tile:one-way
 
 ## 3 players — campaign (30)
 

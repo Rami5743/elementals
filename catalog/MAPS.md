@@ -17520,3 +17520,53 @@ Entities:
   *  gem_water    gem        at (30,10)  water
   "  sign         sign       at (2,11)  "Each half holds up the other."
 ```
+
+## Back of the Queue (`back_of_the_queue`) — 3p, core `drop-through-a-held-trapdoor-to-reach-the-back-of-the-queue`
+
+```
+Back of the Queue (back_of_the_queue) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #......................................#
+ 2  #......................................#
+ 3  #......................................#
+ 4  #......................................#
+ 5  #......................................#
+ 6  #......................................#
+ 7  ########################################
+ 8  ##.#####################################
+ 9  ##*....p....p.@.@.@..p.........*.#######
+10  ##=######DD############DD####DD#########
+11  ##.######X.############X.####X.#########
+12  ##=######*.############X.####X.#########
+13  ##.#######.#############.#####.#########
+14  ##=#######.#############.#####.#########
+15  ##.#######.#############.#####.#########
+16  ##=#######.#############.#####.#########
+17  ##.............................#########
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (14,9)  water (16,9)  earth (18,9)
+Entities:
+  p  p1           plate      at (7,9)  -> trapF
+  p  p2           plate      at (12,9)  -> trapF
+  D  trapF        door       at (9,10)  2x1  <- p1, p2 (needs 2)
+  p  q            plate      at (21,9)  -> trapW  weight heavy
+  D  trapW        door       at (23,10)  2x1  <- q
+  p  hearth       plate      at (9,12)  -> trapE
+  D  trapE        door       at (29,10)  2x1  <- hearth
+  X  exit_7       exit       at (9,11)  fire
+  X  exit_8       exit       at (23,11)  water
+  X  exit_9       exit       at (29,11)  earth
+  *  gem_10       gem        at (2,9)  fire
+  *  gem_11       gem        at (9,12)  water
+  *  gem_12       gem        at (31,9)  earth
+  "  sign_13      sign       at (3,2)  "Nobody passes anybody in these tunnels."
+  "  sign_14      sign       at (3,3)  "A trapdoor opens while its plates are held. Whoever stands on it falls."
+  "  sign_15      sign       at (3,4)  "Every pit drains to the gallery, and the chimney climbs back to the start."
+```

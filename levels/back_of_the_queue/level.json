@@ -1,0 +1,175 @@
+{
+  "id": "back_of_the_queue",
+  "name": "Back of the Queue",
+  "order": 405,
+  "description": "Nobody can pass anybody. To get to the back, you have to fall through somebody's home.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Look at the order you are standing in, and at who each trapdoor needs on each side of it before it opens.",
+    "Falling through a trapdoor and climbing the chimney is the only way to the back of the queue. Fire can only fall home with a partner on each side of him.",
+    "Water goes round first, through Fire's trapdoor. Once Fire is home, Earth falls into its own open home and climbs out again, so that it comes up behind Water and can stand on her heavy plate."
+  ],
+  "tiles": [
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "########################################",
+    "##.#####################################",
+    "##...............................#######",
+    "##=######..############..####..#########",
+    "##.######..############..####..#########",
+    "##=######..############..####..#########",
+    "##.#######.#############.#####.#########",
+    "##=#######.#############.#####.#########",
+    "##.#######.#############.#####.#########",
+    "##=#######.#############.#####.#########",
+    "##.............................#########",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      14,
+      9
+    ],
+    "water": [
+      16,
+      9
+    ],
+    "earth": [
+      18,
+      9
+    ]
+  },
+  "entities": [
+    {
+      "id": "p1",
+      "type": "plate",
+      "x": 7,
+      "y": 9,
+      "targets": [
+        "trapF"
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "plate",
+      "x": 12,
+      "y": 9,
+      "targets": [
+        "trapF"
+      ]
+    },
+    {
+      "id": "trapF",
+      "type": "door",
+      "x": 9,
+      "y": 10,
+      "w": 2,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "q",
+      "type": "plate",
+      "x": 21,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "trapW"
+      ]
+    },
+    {
+      "id": "trapW",
+      "type": "door",
+      "x": 23,
+      "y": 10,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "hearth",
+      "type": "plate",
+      "x": 9,
+      "y": 12,
+      "targets": [
+        "trapE"
+      ]
+    },
+    {
+      "id": "trapE",
+      "type": "door",
+      "x": 29,
+      "y": 10,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 9,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 23,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 29,
+      "y": 11
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 2,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 9,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 31,
+      "y": 9
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 2,
+      "text": "Nobody passes anybody in these tunnels."
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 3,
+      "text": "A trapdoor opens while its plates are held. Whoever stands on it falls."
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 4,
+      "text": "Every pit drains to the gallery, and the chimney climbs back to the start."
+    }
+  ]
+}
