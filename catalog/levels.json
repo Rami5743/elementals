@@ -7620,7 +7620,7 @@
   "groups": [
    "fire+earth+air"
   ],
-  "parTicks": 3300,
+  "parTicks": 4200,
   "dark": false,
   "challenge": "motor",
   "core": "the-landing-appears-only-when-the-keyholder-lets-go-of-the-launch",
@@ -7631,7 +7631,7 @@
    "twist-order"
   ],
   "order": 399,
-  "line": "a launch gate and the landing across the chasm hang on one key in opposite senses (held: gate open, landing open; let go: both shut, the landing shutting into a floor), so the only way over is to be in the air while the key changes, and the keyholder, left behind, is brought over by the passenger (`flight-spans-the-changeover`, coined here).",
+  "line": "a launch gate and the landing across the chasm hang on one key in opposite senses (held: gate open, landing open; let go: both shut, the landing shutting into a floor), so the only way over is to be in the air while the key changes, and the key keeps changing hands: whoever is left behind is fetched, and the last key is held from the landing side (`flight-spans-the-changeover`, coined here).",
   "tokens": [
    "ent:door",
    "ent:fan",

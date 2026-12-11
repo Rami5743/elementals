@@ -17,14 +17,16 @@ ticks). Measured: glide with a rider descends 0.47 tiles per tile at 0.106 tiles
 keep their left edge and extend rightward when shutting.
 
 ## What passes
-Finished, HOLD fixed. `check`: no problems, 27.2 s, 3/3 gems, par 3300, three shortcuts fail for
-the right reasons (two gate-holds, and Fire smuggled out by Air's way home). recovery.mjs 5/5,
-including both lone glides. novelty PASS (invented). Two low 0.9 breezes (x11-13 row 8, x23-25
-row 18) bring a lone Air home; checkpoints before both flights.
+Finished with a third flight (second HOLD). `check`: no problems, 34.7 s, 3/3 gems, par 4200, four
+shortcuts fail for the right reasons (gate-holds at each of the three flights, Fire smuggled out by
+Air's way home). recovery.mjs 7/7. novelty PASS (invented). Windows about 100 / 120 / 120 ticks.
+g2 and the l2 hatches answer to s2 (Fire) or p3 (Earth, far room); b2 is gone; Air goes back by
+the far room's high opening for Fire, and Earth keys the third flight from the landing side.
 
 ## What fails
-Nothing. Late releases are deaths by design (checkpoints before each flight); a release in the
-four ticks exactly at flight 1's take-off also kills (gate pushes the stack into the sill).
+Nothing. Late releases are deaths by design (checkpoints before the flights); a release in the
+four ticks exactly at flight 1's take-off also kills. Three release moments, one over the
+guideline's two (all wide windows of the same kind).
 
 ## Next thing to try
 Nothing pending; review feedback only. Generator in the scratchpad (landing_party/gen.mjs).

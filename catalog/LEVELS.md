@@ -992,8 +992,8 @@ Totals: 79 campaign levels, 305 in this repo, of which 11 now ship in the campai
   - idea: a gate held by Air hanging at the top of a breeze, so the gate really belongs to whoever keeps the breeze blowing. The keepers (Earth on the scale, Fire in her lava, the stone) must relieve each other without the wind ever stopping. A second kite on a wind only the scale drives takes Air over the roof at the end.
   - ideas: kite-holds-the-gate-while-the-wind-is-kept, second-kite-blows-only-from-the-scale, twist-backwards, twist-stranding
   - features: ent:boulder ent:door ent:fan ent:ice ent:plate opt:fan:lifts-air opt:heavy-plate tile:lava tile:one-way
-- **Landing Party** `landing_party` (3p: fire+earth+air) core=`the-landing-appears-only-when-the-keyholder-lets-go-of-the-launch` challenge=motor par=3300
-  - idea: a launch gate and the landing across the chasm hang on one key in opposite senses (held: gate open, landing open; let go: both shut, the landing shutting into a floor), so the only way over is to be in the air while the key changes, and the keyholder, left behind, is brought over by the passenger (`flight-spans-the-changeover`, coined here).
+- **Landing Party** `landing_party` (3p: fire+earth+air) core=`the-landing-appears-only-when-the-keyholder-lets-go-of-the-launch` challenge=motor par=4200
+  - idea: a launch gate and the landing across the chasm hang on one key in opposite senses (held: gate open, landing open; let go: both shut, the landing shutting into a floor), so the only way over is to be in the air while the key changes, and the key keeps changing hands: whoever is left behind is fetched, and the last key is held from the landing side (`flight-spans-the-changeover`, coined here).
   - ideas: flight-spans-the-changeover, partner-builds-your-landing, glide-passenger, twist-order
   - features: ent:door ent:fan ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:lava tile:one-way tile:sludge
 

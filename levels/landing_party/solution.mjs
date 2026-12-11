@@ -68,7 +68,8 @@ export function* mount(c, carrier, side) {
 
 // ---------------------------------------------------------------- Earth
 /** @type {import('../../kit.mjs').Script} */
-export function* earthScript(c, release1 = () => P(c, 'air').x > 12.5 * TILE && P(c, 'air').grounded === 0, slip1 = null) {
+export function* earthScript(c, release1 = () => P(c, 'air').x > 12.5 * TILE && P(c, 'air').grounded === 0, slip1 = null,
+  release3 = () => c.has('fireOnAir3') && P(c, 'air').x < 24.5 * TILE && P(c, 'air').grounded === 0, slip3 = null) {
   // 1. the key of the first flight: the heavy plate in the launch room
   yield* go(c, 3, { tol: 3 });
   if (slip1) yield* slip1(c); // (recovery.mjs plays mistakes here)
@@ -94,11 +95,15 @@ export function* earthScript(c, release1 = () => P(c, 'air').x > 12.5 * TILE && 
   // 6. ride the flight down to the far room
   yield* until(c, () => P(c, 'air').grounded === 1 && P(c, 'air').y > 17 * TILE, 0, FOREVER, 'landing');
   yield* until(c, () => c.has('airInFar'), 0, FOREVER, 'into the far room');
-  // 7. off Air's head onto the heavy plate: the last drawbridge runs out for Fire
+  // 7. off Air's head onto the heavy plate here: from this side it is the key of the second gate
+  //    and the landing, so Earth keys the third flight, the one that brings Fire
   yield* until(c, () => c.me.grounded === 1 && !onHead(c, 'earth', 'air'), IN_LEFT, 60, 'off Air');
   yield* go(c, 5, { tol: 3 });
-  yield* until(c, () => P(c, 'fire').x < 10 * TILE, 0, FOREVER, 'Fire in the far room');
-  yield* go(c, 2, { tol: 3 });
+  if (slip3) yield* slip3(c); // (recovery.mjs plays mistakes here)
+  // 8. let go while Air and Fire are over the lower chasm, coming this way
+  yield* until(c, release3, 0, FOREVER, 'the third flight to clear the gate');
+  c.flag('released3');
+  yield* go(c, 1, { tol: 3 });
 }
 /** @type {import('../../kit.mjs').Script} */
 export const earth = (c) => earthScript(c);
@@ -125,14 +130,15 @@ export function* fireScript(c, release2 = () => P(c, 'air').x < 24.5 * TILE && P
   // 5. let go while the glider is over the lower chasm
   yield* until(c, release2, 0, FOREVER, 'the flight to clear the gate');
   c.flag('released2');
-  // 6. down to the bottom room and out over the last drawbridge once Earth holds it
-  yield* go(c, 31, { tol: 3 });
-  yield* dropThrough(c);
-  yield* dropThrough(c);
-  yield* go(c, 27);
-  yield* until(c, () => open(c, 'b2') <= 4, 0, FOREVER, 'the last drawbridge');
-  yield* gemHop(c, 12, 'gem_fire');                  // Fire's gem, over the last landing
-  yield* go(c, 8, { tol: 3 });
+  // 6. up out of the seat (his gem is overhead), and wait for Air to come back for him
+  yield* gemHop(c, 36, 'gem_fire');
+  yield* until(c, () => c.has('airBack'), 0, FOREVER, 'Air back');
+  yield* mount(c, 'air', 1);
+  c.flag('fireOnAir3');
+  // 7. ride the third flight; off Air's head in the far room, into his door
+  yield* until(c, () => c.has('airHome'), 0, FOREVER, 'into the far room');
+  yield* until(c, () => c.me.grounded === 1 && !onHead(c, 'fire', 'air'), IN_LEFT, 60, 'off Air');
+  yield* go(c, 2, { tol: 3 });
 }
 /** @type {import('../../kit.mjs').Script} */
 export const fire = (c) => fireScript(c);
@@ -150,7 +156,7 @@ export function* jumpOut2(c) {
 }
 
 /** Air's part, with the two launches as parameters (the shortcut scripts swap in their own). */
-export function* airScript(c, launch1 = jumpOut1, launch2 = jumpOut2) {
+export function* airScript(c, launch1 = jumpOut1, launch2 = jumpOut2, launch3 = jumpOut2) {
   // 1. stand under the high part of the roof for Fire to climb on
   yield* go(c, 8, { tol: 3 });
   yield* gemHop(c, null, 'gem_air');                 // Air's gem, up under the high roof
@@ -166,10 +172,10 @@ export function* airScript(c, launch1 = jumpOut1, launch2 = jumpOut2) {
   yield* until(c, () => P(c, 'fire').y > 12 * TILE || c.me.x > 36 * TILE, 0, FOREVER, 'Fire ahead');
   yield* go(c, 35, { tol: 3 });
   while (c.me.y < 13 * TILE) yield* dropThrough(c);
-  yield* airFromLaunchRoom2(c, launch2);
+  yield* airFromLaunchRoom2(c, launch2, launch3);
 }
 /** From the second launch room on: take Earth aboard, the second flight, the far room. */
-export function* airFromLaunchRoom2(c, launch2 = jumpOut2) {
+export function* airFromLaunchRoom2(c, launch2 = jumpOut2, launch3 = jumpOut2) {
   yield* go(c, 33, { tol: 3 });
   c.flag('airReady2');
   yield* until(c, () => c.has('earthOnAir') && onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth on my head');
@@ -178,7 +184,34 @@ export function* airFromLaunchRoom2(c, launch2 = jumpOut2) {
   yield* go(c, 6, { tol: 3 });
   c.flag('airInFar');
   yield* until(c, () => !onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth off');
-  yield* go(c, 1, { tol: 3 });
+  // 6. back for Fire: up the shaft to the high opening and glide home to the tower's bottom room
+  yield* airBackToTower(c);
+  yield* airFromBottomRoom(c, launch3);
+}
+/** From the far room: up the two ledges to the high opening, jump off its sill and glide east,
+ *  into the tower's bottom room (the low breeze by its door catches a short glide). */
+export function* airBackToTower(c) {
+  yield* hopUp(c, 8);
+  yield* hopUp(c, 8);
+  yield* until(c, () => c.me.x >= 9.95 * TILE, IN_RIGHT, 120, 'to the sill');
+  for (let t = 0; t < 600; t++) {
+    if (t > 5 && c.me.grounded === 1) break;
+    yield IN_RIGHT | IN_JUMP;
+  }
+  if (c.me.x < 26 * TILE) throw new Error('Air did not make it back to the tower');
+}
+/** From the tower's bottom room: up to the launch room, Fire aboard, the third flight. */
+export function* airFromBottomRoom(c, launch3 = jumpOut2) {
+  yield* go(c, 31, { tol: 3 });
+  yield* hopUp(c, 31);
+  yield* hopUp(c, 31);
+  yield* go(c, 33, { tol: 3 });
+  c.flag('airBack');
+  yield* until(c, () => c.has('fireOnAir3') && onHead(c, 'fire', 'air'), 0, FOREVER, 'Fire on my head');
+  yield* launch3(c);
+  yield* go(c, 3, { tol: 3 });
+  c.flag('airHome');
+  yield* until(c, () => !onHead(c, 'fire', 'air'), 0, FOREVER, 'Fire off');
 }
 /** @type {import('../../kit.mjs').Script} */
 export const air = (c) => airScript(c);
@@ -239,6 +272,14 @@ const corridorRide = {
     },
   },
 };
+const doorstop3 = {
+  name: 'The stack holds the second gate on its head while Earth lets go from the far room, then glides off the sill',
+  scripts: {
+    earth: (c) => earthScript(c, undefined, null, () => c.has('parked3')),
+    fire: (c) => fireScript(c),
+    air: (c) => airScript(c, undefined, undefined, parkThenWalkOff(27, -1, 'parked3', 'g2')),
+  },
+};
 const doorstop2 = {
   name: 'The stack holds the second gate on its head while Fire lets go, then glides off the sill',
   scripts: {
@@ -254,7 +295,7 @@ export const solutions = {
     {
       elements: ['fire', 'earth', 'air'],
       scripts: { fire, earth, air },
-      shortcuts: [doorstop1, doorstop2, corridorRide],
+      shortcuts: [doorstop1, doorstop2, doorstop3, corridorRide],
     },
   ],
   roles: {

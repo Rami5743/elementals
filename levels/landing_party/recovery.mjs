@@ -17,11 +17,15 @@
 // 5. Air glides over alone in the second flight (Earth left in the launch room). She walks back
 //    out onto the far landing (Fire is off his seat, so it is a floor), jumps east, and the low
 //    breeze by the tower carries her into the bottom room; she climbs back up and takes Earth.
+// 6. Earth steps off his plate in the far room before Air and Fire have jumped for the third
+//    flight: the gate shuts in front of them; he steps back on and they go.
+// 7. Air flies the third crossing without Fire and Earth lets her go: she lands in the far room,
+//    climbs to the high opening again, glides home to the tower and fetches Fire properly.
 // Letting go too late in either flight is NOT recoverable: the glider falls into the sludge (a
 // death). That is the motor challenge itself; checkpoints stand before both flights.
 import fs from 'node:fs';
 import { Director, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait } from '../../kit.mjs';
-import { P, air, airScript, airFromLaunchRoom2, earth, earthScript, fire, fireScript, dropThrough, fly, hopUp, open } from './solution.mjs';
+import { P, air, airScript, airFromLaunchRoom2, airBackToTower, airFromBottomRoom, earth, earthScript, fire, fireScript, dropThrough, fly, hopUp, open } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
 const notes = {};
@@ -83,6 +87,38 @@ const fireLetsTheLoneOneGo = (c) => fireScript(c, undefined, null, function* (c)
   yield* go(c, 37, { tol: 4 });
 });
 
+const earthLetsGoEarly3 = (c) => earthScript(c, undefined, null, undefined, function* (c) {
+  yield* until(c, () => c.has('airBack'), 0, 4000, 'Air back for Fire');
+  yield* go(c, 3, { tol: 3 });
+  yield* wait(c, 60);
+  notes.early3 = c.ent('g2').s.open === 0 && P(c, 'air').grounded === 1 ? c.state.tick : 0;
+  yield* go(c, 5, { tol: 3 });
+});
+
+const loneAir3 = function* (c) {
+  const g = airScript(c);
+  for (;;) { const r = g.next(); if (r.done) return; yield r.value; if (c.me.x > 26 * TILE && c.me.y > 17 * TILE && c.me.grounded === 1) break; }
+  // back in the tower's bottom room the first time: up, and off again without Fire
+  yield* go(c, 31, { tol: 3 });
+  yield* hopUp(c, 31);
+  yield* hopUp(c, 31);
+  yield* go(c, 33, { tol: 3 });
+  yield* until(c, () => c.ent('g2').s.open >= 96, 0, 900, 'the gate');
+  yield* until(c, () => c.tx <= 28.8, IN_LEFT, 120, 'run-up');
+  yield* fly(c, -1);
+  notes.lone3 = c.state.tick;
+  yield* go(c, 7, { tol: 3 });
+  yield* airBackToTower(c);
+  notes.home3 = c.state.tick;
+  yield* airFromBottomRoom(c);
+};
+const earthLetsTheLoneOneGo3 = (c) => earthScript(c, undefined, null, undefined, function* (c) {
+  yield* until(c, () => P(c, 'air').x < 24.5 * TILE && P(c, 'air').grounded === 0 && P(c, 'air').vx < 0 && !c.has('fireOnAir3'), 0, 4000, 'Air away alone');
+  yield* go(c, 3, { tol: 3 });
+  yield* until(c, () => notes.home3 > 0, 0, 4000, 'Air back again');
+  yield* go(c, 5, { tol: 3 });
+});
+
 const cases = [
   {
     name: 'Earth lets go before the take-off, the gate shuts, he climbs back onto the plate',
@@ -142,6 +178,16 @@ const cases = [
     name: 'Air glides over alone in the second flight, comes back by the low breeze, and takes Earth',
     scripts: { fire: fireLetsTheLoneOneGo, earth, air: loneAir2 },
     check: () => notes.lone2 && notes.home2 ? true : `lone ${notes.lone2}, home ${notes.home2}`,
+  },
+  {
+    name: 'Earth steps off his plate before the third flight has jumped, the gate shuts, he steps back on',
+    scripts: { fire, air, earth: earthLetsGoEarly3 },
+    check: () => notes.early3 ? true : 'the gate never shut',
+  },
+  {
+    name: 'Air flies the third crossing without Fire, comes home by the high opening, and fetches him',
+    scripts: { fire, air: loneAir3, earth: earthLetsTheLoneOneGo3 },
+    check: () => notes.lone3 && notes.home3 ? true : `lone ${notes.lone3}, home ${notes.home3}`,
   },
 ];
 
