@@ -17,15 +17,14 @@ ticks). Measured: glide with a rider descends 0.47 tiles per tile at 0.106 tiles
 keep their left edge and extend rightward when shutting.
 
 ## What passes
-`check`: no problems, solved in 24.7 s, each player necessary. Landings are rows of 1x1 hatches.
-Measured release windows (scratchpad window1.mjs / window2.mjs): flight 1 lands for Earth leaving
-the plate at ticks 38-137 (takeoff about 50), flight 2 for Fire leaving the seat at 966-1093.
-Early releases never kill (the gate shuts before take-off, or the stack slips out under it).
+`check`: no problems, 27.2 s, 3/3 gems, par 3300, each player necessary, both doorstop shortcuts
+fail for the right reason (sludge sill: the stack catches the gate on its head at the lip but can
+only go on into the sludge). recovery.mjs: 3/3. novelty: PASS (invented) with the coined key
+flight-spans-the-changeover (added to tools/ideas.mjs). Release windows about 100 and 125 ticks.
 
 ## What fails
-Nothing in `check`; still missing: gems, par, shortcut scripts (doorstop + walk-off at g1 and g2),
-NOTES.md, meta.json, hints/signs, recovery.mjs, solve time 24.7 s (aim 30+).
+Nothing in `check`. Still to do: NOTES.md, build.mjs + catalog.mjs, audit --fast.
+Known dead end (documented, not fixable without breaking the idea): Air flying alone strands her.
 
 ## Next thing to try
-Factor Air's script into phases so shortcut scripts can swap in a doorstop walk-off; add the two
-doorstop shortcuts; then gems via tools/gem-spots.mjs.
+Write NOTES.md, run tools/build.mjs and tools/catalog.mjs, tools/audit.mjs --fast, commit.

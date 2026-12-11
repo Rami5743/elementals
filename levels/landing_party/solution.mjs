@@ -6,30 +6,31 @@
 // out the last drawbridge for Fire.
 import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 
-const P = (c, el) => c.player(el);
-const open = (c, id) => c.ent(id).s.open;
-const onHead = (c, rider, carrier) => {
+export const P = (c, el) => c.player(el);
+export const open = (c, id) => c.ent(id).s.open;
+export const onHead = (c, rider, carrier) => {
   const r = P(c, rider), k = P(c, carrier);
   return Math.abs(r.y + 30 - k.y) < 3 && Math.abs(r.x - k.x) < 20;
 };
 
 /** Drop through the one-way ledge underfoot (a fresh Down press), and wait to land. */
-function* dropThrough(c) {
+export function* dropThrough(c) {
   yield 0;
   for (let t = 0; t < 6; t++) yield IN_DOWN;
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing after the drop');
 }
 
 /** Jump straight up at column x for a gem overhead, and land again. */
-function* gemHop(c, x, id) {
+export function* gemHop(c, x, id) {
   if (x !== null) yield* go(c, x, { tol: 3 });
+  yield 0; yield 0;
   yield* until(c, () => c.me.grounded === 0, IN_JUMP, 20, 'gem hop');
   yield* until(c, () => c.me.grounded === 1, IN_JUMP, 120, 'gem hop landing');
   if (!c.ent(id).s.gone) throw new Error(`${c.me.element} missed ${id}`);
 }
 
 /** Air's flight: run toward `dir`, jump, hold Jump to glide, steer until grounded. */
-function* fly(c, dir, steerWhile = () => true) {
+export function* fly(c, dir, steerWhile = () => true) {
   const d = dir > 0 ? IN_RIGHT : IN_LEFT;
   yield* until(c, () => c.me.grounded === 0, d | IN_JUMP, 30, 'take-off');
   for (let t = 0; t < 600; t++) {
@@ -40,9 +41,10 @@ function* fly(c, dir, steerWhile = () => true) {
 }
 
 /** Jump straight up and steer onto a ledge above at column x (for the climbs in the tower). */
-function* hopUp(c, x) {
+export function* hopUp(c, x) {
   yield* go(c, x, { tol: 3 });
   const y0 = c.bottom;
+  yield 0; yield 0; // release Jump first: a jump starts only on a fresh press
   yield* until(c, () => c.me.grounded === 0, IN_JUMP, 20, 'hop');
   yield* until(c, () => c.me.grounded === 1, IN_JUMP, 120, 'hop landing');
   if (c.bottom >= y0) throw new Error(`${c.me.element} did not get up at x=${x}`);
@@ -51,7 +53,7 @@ function* hopUp(c, x) {
 
 /** Climb onto the carrier's head: stand beside her, jump straight up, steer over her once above her
  *  head, and land on it. */
-function* mount(c, carrier, side) {
+export function* mount(c, carrier, side) {
   const k = () => P(c, carrier);
   yield* go(c, (k().x + 10 + side * 30 - 16) / TILE, { tol: 3 });
   yield* until(c, () => c.me.grounded === 0, IN_JUMP, 20, 'jump to mount');
@@ -66,9 +68,10 @@ function* mount(c, carrier, side) {
 
 // ---------------------------------------------------------------- Earth
 /** @type {import('../../kit.mjs').Script} */
-export function* earthScript(c, release1 = () => P(c, 'air').x > 12.5 * TILE && P(c, 'air').grounded === 0) {
+export function* earthScript(c, release1 = () => P(c, 'air').x > 12.5 * TILE && P(c, 'air').grounded === 0, slip1 = null) {
   // 1. the key of the first flight: the heavy plate in the launch room
   yield* go(c, 3, { tol: 3 });
+  if (slip1) yield* slip1(c); // (recovery.mjs plays mistakes here)
   // 2. let go while the glider is over the chasm: the gate shuts, the landing slides out
   yield* until(c, release1, 0, FOREVER, 'the flight to clear the gate');
   c.flag('released1');
@@ -102,7 +105,7 @@ export const earth = (c) => earthScript(c);
 
 // ---------------------------------------------------------------- Fire
 /** @type {import('../../kit.mjs').Script} */
-export function* fireScript(c, release2 = () => P(c, 'air').x < 24.5 * TILE && P(c, 'air').grounded === 0) {
+export function* fireScript(c, release2 = () => P(c, 'air').x < 24.5 * TILE && P(c, 'air').grounded === 0, wrongSeat = null, slip2 = null) {
   // 1. onto Air's head once she is in place
   yield* until(c, () => c.has('airReady1'), 0, FOREVER, 'Air in place');
   yield* mount(c, 'air', -1);
@@ -110,6 +113,7 @@ export function* fireScript(c, release2 = () => P(c, 'air').x < 24.5 * TILE && P
   // 2. ride the first flight; off Air's head once she has walked into the tower
   yield* until(c, () => c.has('airInTower'), 0, FOREVER, 'into the tower');
   yield* until(c, () => c.me.grounded === 1 && !onHead(c, 'fire', 'air'), IN_RIGHT, 60, 'off Air');
+  if (wrongSeat) yield* wrongSeat(c); // (recovery.mjs plays mistakes here)
   // 3. the lava seat that runs out Earth's drawbridge
   yield* go(c, 37, { tol: 4 });
   yield* waitFlag(c, 'earthInTower');
@@ -117,6 +121,7 @@ export function* fireScript(c, release2 = () => P(c, 'air').x < 24.5 * TILE && P
   yield* go(c, 35, { tol: 3 });
   while (c.me.y < 13 * TILE) yield* dropThrough(c);
   yield* go(c, 37, { tol: 4 });
+  if (slip2) yield* slip2(c); // (recovery.mjs plays mistakes here)
   // 5. let go while the glider is over the lower chasm
   yield* until(c, release2, 0, FOREVER, 'the flight to clear the gate');
   c.flag('released2');

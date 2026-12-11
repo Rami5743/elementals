@@ -2,7 +2,7 @@
   "id": "landing_party",
   "name": "Landing Party",
   "order": 399,
-  "description": "Each landing slides out only when the one left behind lets go of the launch.",
+  "description": "Each landing shuts across only when the one left behind lets go of the launch.",
   "supports": [
     [
       "fire",
@@ -10,8 +10,12 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
-  "hints": [],
+  "parTicks": 3300,
+  "hints": [
+    "Watch the heavy plate: while Earth stands on it the gate is open and the landing over the chasm is open too. Step off, and both shut.",
+    "So nobody can walk the whole way: Air has to be gliding over the chasm, Fire on her head, when Earth steps off. Not before they are out of the gate, and not after they have passed the landing.",
+    "Fire's first lava seat runs out Earth's drawbridge, so Earth can follow. Fire's second seat is the next key, so this time Air carries Earth, and Earth's plate in the far room brings Fire over last."
+  ],
   "tiles": [
     "########################################",
     "########..................##############",
@@ -211,6 +215,26 @@
       "targets": [
         "b2"
       ]
+    },
+    {
+      "id": "sign1",
+      "type": "sign",
+      "x": 12,
+      "y": 4,
+      "text": "Held: the gate opens, the landing opens."
+    },
+    {
+      "id": "sign2",
+      "type": "sign",
+      "x": 12,
+      "y": 5,
+      "text": "Let go: both shut."
+    },
+    {
+      "id": "cp2",
+      "type": "checkpoint",
+      "x": 29,
+      "y": 13
     },
     {
       "id": "gem_fire",
