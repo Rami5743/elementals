@@ -22,7 +22,7 @@ every lid and lever waits for the players.
   A lid is a bridge (and a roof over its pit) exactly while its plate is held or a lever holds it.
   - Pit 1: an ordinary plate (any light player).
   - Pit 2: a **heavy** plate (Earth), and **lever 1** on the pit floor, which shuts **lid 1**.
-  - Pit 3: a plate over a one-tile lava basin, a seat **only Fire** can sit on.
+  - Pit 3: an ordinary plate (any light player).
   - Pit 4: a **heavy** plate (Earth), which nobody uses.
 - **Lever 2** on the far bank shuts lids 2, 3 and 4. The four doors are just beyond it.
 - Signs: "A lid stays shut while its plate is held." at the start, "Lid 1" over lever 1,
@@ -35,7 +35,7 @@ every lid and lever waits for the players.
    bank behind everyone: the first bridge has stranded its builder.
 3. **Earth throws lever 1** from the floor of pit 2: lid 1 shuts again, held from the far side by the
    one standing in the next pit. Then Earth stands on the heavy plate: lid 2 shuts.
-4. Fire walks over lids 1 and 2 and **drops into pit 3** onto the lava seat: lid 3 shuts. Water
+4. Fire walks over lids 1 and 2 and **drops into pit 3** onto its plate: lid 3 shuts. Water
    walks over it to the last bank. Pit 4 is heavy and Earth is stuck back in pit 2, so nobody can
    bridge it.
 5. **Water drops into pit 4** and stands against its far wall. Air walks over all three lids from
@@ -54,11 +54,12 @@ solution, rounded up).
 - **Earth** is the only weight for the heavy plate in pit 2, and it has to be held while Fire, Water
   and Air all cross. So Earth is still behind pit 2 when pit 4 wants a heavy pier, and the bridge
   over pit 4 that the map seems to offer can never be built.
-- **Fire** is the only one who can sit on pit 3's lava seat, so he is the pier of pit 3. That is why
-  he has to be fetched back over pit 1 at all, and why Earth's lever in pit 2 matters: the pier of
-  the first pit is needed again two pits later.
-- **Water** is the ladder. Fire is holding pit 3 and Earth pit 2, so she is the only one left on the
-  last bank to stand in pit 4 for Air.
+- **Fire and Water** are the two light players who are not Air, and beyond pit 2 the level needs
+  two of them at once: a pier for pit 3 and a ladder in pit 4 (Air can't be the ladder: off her
+  head nobody reaches the far bank, and she is the one who has to get out). One of them has already
+  been used up as the pier of pit 1, so that pier has to be fetched back. That is what Earth's lever
+  in pit 2 is for: the first pier is needed again two pits later. The script has Fire hold pits 1
+  and 3 and Water be the ladder. The two can swap, the one pair of roles in the level that can.
 - **Air** is the only one who gets out of a pit on the far side. Off Water's head she reaches 4.7
   tiles. Water off Air's head (Air is shorter) or alone does not, and neither does Fire.
 - `check` confirms the level can't be finished while any one of the four waits at the door.
@@ -88,6 +89,14 @@ again for the third.
   side. Nothing is ever used up, every lever can be thrown back, and every pit can be left, so no state
   is unwinnable.
 
+## Recovery, proved
+
+`recovery.mjs` (run `node levels/far_bank/recovery.mjs`) plays four of these mistakes and then
+recovers in place, and every case wins with nobody dying: Earth holding pit 1 first (Water drops back
+into pit 1 from the far side and crawls home, and they restart with a light pier); Earth sitting on
+his plate before throwing the lever; Air jumping into the last pit with no ladder; and Fire stepping
+off while Water is on his lid (she falls in, often onto his head, and crawls out).
+
 ## Shortcuts that were closed
 
 Each scripted one is in `shortcuts` in `solution.mjs`, and `check` confirms it fails:
@@ -106,7 +115,10 @@ Each scripted one is in `shortcuts` in `solution.mjs`, and `check` confirms it f
 - **Holding a lid with a body**: a wide door shuts sideways, so nobody can stand in its way, and
   `check` lists no gate that can be held open.
 - **A tower in pit 4**: three players stacked would get the top one out without Air, but only Fire,
-  Water and Air could be in that pit, and Fire is holding pit 3.
+  Water and Air could be in that pit, and one of the two is holding pit 3.
+- **No deaths**: there is no liquid anywhere in the level (an earlier draft had a lava seat in pit 3,
+  which would have killed anyone else who stepped on it; it was taken out), so no mistake can force a
+  restart.
 
 ## Kinship with the campaign
 

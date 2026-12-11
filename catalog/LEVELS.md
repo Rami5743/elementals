@@ -1507,7 +1507,7 @@ Totals: 79 campaign levels, 305 in this repo, of which 11 now ship in the campai
 - **Far Bank** `far_bank` (4p: fire+water+earth+air) core=`the-last-pit-is-crossed-by-going-down-into-it-two-at-a-time` challenge=mind par=3600
   - idea: a pit that only Air leaves on the far side, and only off a partner's head. No pit here has a step on its far wall, and four tiles is more than anyone jumps (Air 3.75, Fire or Water off a head 3.6). Air off a partner's head reaches 4.7. So the one crossing nobody can bridge is made by going *down* into the pit two at a time: the ladder stays behind, and Air arrives on the far bank alone.
   - ideas: far-bank-off-a-head-in-the-pit, lid-roofs-its-pier, twist-order
-  - features: ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:lava tile:one-way
+  - features: ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:one-way
 
 ## 4 players — campaign (23)
 

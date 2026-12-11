@@ -7,7 +7,7 @@ const FLOOR = 16 * TILE;  // feet on a pit floor
 const PIT = { 1: 6, 2: 14, 3: 22, 4: 30 }; // left column of each pit
 
 /** From a pit floor, out by the near side: the crawl, the shaft, the step, up through the grating. */
-function* climbOut(c, pit) {
+export function* climbOut(c, pit) {
   const p = PIT[pit];
   yield* go(c, p - 2);                                               // through the crawl into the shaft
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 14 * TILE && c.tx < p - 2.2,
@@ -29,7 +29,7 @@ const fire = function* (c) {
   yield* climbOut(c, 1);                                             // the first pier climbs out behind
   c.flag('fireOut1');
   yield* waitFlag(c, 'lid2');                                        // Earth has fetched him with the lever
-  yield* go(c, 25);                                                  // over lids 1 and 2, down onto the lava seat
+  yield* go(c, 25);                                                  // over lids 1 and 2, down onto pit 3's plate
   yield* until(c, () => c.ent('lid3').s.open === 0, 0, 300, 'lid 3 to shut');
   c.flag('lid3');
   yield* until(c, () => past(c, 'water', 26)() && past(c, 'air', 26)(), 0, 3000, 'water and air over lid 3');
@@ -168,7 +168,7 @@ export const solutions = {
   }],
   roles: {
     'fire,water,earth,air': {
-      fire: 'Pier of the first pit, then of the third: only he can sit on its lava seat.',
+      fire: 'Pier of the first pit, fetched back by Earth’s lever, then pier of the third.',
       earth: 'Pier of the second pit, whose lever fetches Fire back over the first; so he can never be the pier of the last.',
       water: 'The ladder: she goes down into the last pit so that Air can climb out of it.',
       air: 'Jumps out of the last pit from Water’s head and works the lever on the far bank.',
