@@ -1,0 +1,299 @@
+{
+  "id": "landing_party",
+  "name": "Landing Party",
+  "order": 399,
+  "description": "Each landing shuts across only when the one left behind lets go of the launch.",
+  "supports": [
+    [
+      "fire",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Watch the heavy plate: while Earth stands on it the gate is open and the landing over the chasm is open too. Step off, and both shut.",
+    "So nobody can walk the whole way: Air has to be gliding over the chasm, Fire on her head, when Earth steps off. Not before they are out of the gate, and not after they have passed the landing.",
+    "Fire's first lava seat runs out Earth's drawbridge. His second is the next key, so Air carries Earth, and Fire is left behind.",
+    "Earth's plate in the far room opens the same gate and landing from the other side. Air can climb out of the far room's high opening and glide back for Fire; then Earth lets go."
+  ],
+  "tiles": [
+    "########################################",
+    "########..................##############",
+    "#.........................##############",
+    "#.........................##############",
+    "#.........................##############",
+    "#..#######S...............##############",
+    "#==.......#...........................##",
+    "#.....................................##",
+    "###########...............#########=#L##",
+    "###########SSSSSSSSSSSSSSS#########=####",
+    "###################################.####",
+    "########...........................=..##",
+    "########..............................##",
+    "########...........................=..##",
+    "########..............................##",
+    "########==#...............S####=#####L##",
+    "########..#...............#####.########",
+    "#.......==.....................=......##",
+    "#.....................................##",
+    "###########...............##############",
+    "###########SSSSSSSSSSSSSSS##############",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      4,
+      4
+    ],
+    "fire": [
+      6,
+      4
+    ],
+    "air": [
+      8,
+      4
+    ]
+  },
+  "entities": [
+    {
+      "id": "p1",
+      "type": "plate",
+      "x": 3,
+      "y": 4,
+      "weight": "heavy",
+      "targets": [
+        "g1",
+        "l1a",
+        "l1b",
+        "l1c",
+        "l1d",
+        "l1e",
+        "l1f",
+        "l1g"
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "door",
+      "x": 10,
+      "y": 1,
+      "h": 4
+    },
+    {
+      "id": "l1a",
+      "type": "door",
+      "x": 19,
+      "y": 8
+    },
+    {
+      "id": "l1b",
+      "type": "door",
+      "x": 20,
+      "y": 8
+    },
+    {
+      "id": "l1c",
+      "type": "door",
+      "x": 21,
+      "y": 8
+    },
+    {
+      "id": "l1d",
+      "type": "door",
+      "x": 22,
+      "y": 8
+    },
+    {
+      "id": "l1e",
+      "type": "door",
+      "x": 23,
+      "y": 8
+    },
+    {
+      "id": "l1f",
+      "type": "door",
+      "x": 24,
+      "y": 8
+    },
+    {
+      "id": "l1g",
+      "type": "door",
+      "x": 25,
+      "y": 8
+    },
+    {
+      "id": "b1",
+      "type": "door",
+      "x": 11,
+      "y": 8,
+      "w": 8,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "s1",
+      "type": "plate",
+      "x": 37,
+      "y": 7,
+      "targets": [
+        "b1"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "plate",
+      "x": 37,
+      "y": 14,
+      "targets": [
+        "g2",
+        "l2a",
+        "l2b",
+        "l2c",
+        "l2d",
+        "l2e",
+        "l2f"
+      ]
+    },
+    {
+      "id": "p3",
+      "type": "plate",
+      "x": 5,
+      "y": 18,
+      "weight": "heavy",
+      "targets": [
+        "g2",
+        "l2a",
+        "l2b",
+        "l2c",
+        "l2d",
+        "l2e",
+        "l2f"
+      ]
+    },
+    {
+      "id": "g2",
+      "type": "door",
+      "x": 26,
+      "y": 11,
+      "h": 4
+    },
+    {
+      "id": "l2a",
+      "type": "door",
+      "x": 11,
+      "y": 19
+    },
+    {
+      "id": "l2b",
+      "type": "door",
+      "x": 12,
+      "y": 19
+    },
+    {
+      "id": "l2c",
+      "type": "door",
+      "x": 13,
+      "y": 19
+    },
+    {
+      "id": "l2d",
+      "type": "door",
+      "x": 14,
+      "y": 19
+    },
+    {
+      "id": "l2e",
+      "type": "door",
+      "x": 15,
+      "y": 19
+    },
+    {
+      "id": "l2f",
+      "type": "door",
+      "x": 16,
+      "y": 19
+    },
+    {
+      "id": "sign1",
+      "type": "sign",
+      "x": 12,
+      "y": 4,
+      "text": "Held: the gate opens, the landing opens."
+    },
+    {
+      "id": "sign2",
+      "type": "sign",
+      "x": 12,
+      "y": 5,
+      "text": "Let go: both shut."
+    },
+    {
+      "id": "cp1",
+      "type": "checkpoint",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "id": "cp2",
+      "type": "checkpoint",
+      "x": 29,
+      "y": 13
+    },
+    {
+      "id": "breezeA",
+      "type": "fan",
+      "x": 11,
+      "y": 8,
+      "w": 3,
+      "h": 1
+    },
+    {
+      "id": "breezeB",
+      "type": "fan",
+      "x": 23,
+      "y": 18,
+      "w": 3,
+      "h": 1
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 36,
+      "y": 12
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 30,
+      "y": 12
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 8,
+      "y": 1
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 1,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 2,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 3,
+      "y": 17
+    }
+  ]
+}

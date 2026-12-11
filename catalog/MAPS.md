@@ -17246,3 +17246,69 @@ Entities:
   X  exit_10      exit       at (37,15)  fire
   X  exit_11      exit       at (38,15)  air
 ```
+
+## Landing Party (`landing_party`) — 3p, core `the-landing-appears-only-when-the-keyholder-lets-go-of-the-launch`
+
+```
+Landing Party (landing_party) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########*.D...............##############
+ 2  #.........D...............##############
+ 3  #....!....D...............##############
+ 4  #..p@!@.@.D...............##############
+ 5  #..#######S...............##############
+ 6  #==.......#...........................##
+ 7  #....................................p##
+ 8  ###########^^^DDDDDDDDDDDD#########=#L##
+ 9  ###########SSSSSSSSSSSSSSS#########=####
+10  ###################################.####
+11  ########..................D........=..##
+12  ########..................D...*.....*.##
+13  ########..................D..!.....=..##
+14  ########..................D..!.......p##
+15  ########==#...............S####=#####L##
+16  ########..#...............#####.########
+17  #XXX....==.....................=......##
+18  #XXX.p.................^^^............##
+19  ###########DDDDDD.........##############
+20  ###########SSSSSSSSSSSSSSS##############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (4,4)  fire (6,4)  air (8,4)
+Entities:
+  p  p1           plate      at (3,4)  -> g1, l1a, l1b, l1c, l1d, l1e, l1f, l1g  weight heavy
+  D  g1           door       at (10,1)  1x4  <- p1
+  D  l1a          door       at (19,8)  <- p1
+  D  l1b          door       at (20,8)  <- p1
+  D  l1c          door       at (21,8)  <- p1
+  D  l1d          door       at (22,8)  <- p1
+  D  l1e          door       at (23,8)  <- p1
+  D  l1f          door       at (24,8)  <- p1
+  D  l1g          door       at (25,8)  <- p1
+  D  b1           door       at (11,8)  8x1  <- s1  invert
+  p  s1           plate      at (37,7)  -> b1
+  p  s2           plate      at (37,14)  -> g2, l2a, l2b, l2c, l2d, l2e, l2f
+  p  p3           plate      at (5,18)  -> g2, l2a, l2b, l2c, l2d, l2e, l2f  weight heavy
+  D  g2           door       at (26,11)  1x4  <- s2, p3
+  D  l2a          door       at (11,19)  <- s2, p3
+  D  l2b          door       at (12,19)  <- s2, p3
+  D  l2c          door       at (13,19)  <- s2, p3
+  D  l2d          door       at (14,19)  <- s2, p3
+  D  l2e          door       at (15,19)  <- s2, p3
+  D  l2f          door       at (16,19)  <- s2, p3
+  "  sign1        sign       at (12,4)  "Held: the gate opens, the landing opens."
+  "  sign2        sign       at (12,5)  "Let go: both shut."
+  !  cp1          checkpoint at (5,3)
+  !  cp2          checkpoint at (29,13)
+  ^  breezeA      fan        at (11,8)  3x1
+  ^  breezeB      fan        at (23,18)  3x1
+  *  gem_fire     gem        at (36,12)  fire
+  *  gem_earth    gem        at (30,12)  earth
+  *  gem_air      gem        at (8,1)  air
+  X  exit_29      exit       at (1,17)  earth
+  X  exit_30      exit       at (2,17)  fire
+  X  exit_31      exit       at (3,17)  air
+```
