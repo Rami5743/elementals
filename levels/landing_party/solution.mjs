@@ -20,6 +20,14 @@ function* dropThrough(c) {
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing after the drop');
 }
 
+/** Jump straight up at column x for a gem overhead, and land again. */
+function* gemHop(c, x, id) {
+  if (x !== null) yield* go(c, x, { tol: 3 });
+  yield* until(c, () => c.me.grounded === 0, IN_JUMP, 20, 'gem hop');
+  yield* until(c, () => c.me.grounded === 1, IN_JUMP, 120, 'gem hop landing');
+  if (!c.ent(id).s.gone) throw new Error(`${c.me.element} missed ${id}`);
+}
+
 /** Air's flight: run toward `dir`, jump, hold Jump to glide, steer until grounded. */
 function* fly(c, dir, steerWhile = () => true) {
   const d = dir > 0 ? IN_RIGHT : IN_LEFT;
@@ -74,6 +82,7 @@ export function* earthScript(c, release1 = () => P(c, 'air').x > 12.5 * TILE && 
   // 4. down the shaft into the second launch room
   yield* go(c, 35, { tol: 3 });
   while (c.me.y < 13 * TILE) yield* dropThrough(c);
+  yield* gemHop(c, 30, 'gem_earth');                 // Earth's gem, up under the roof
   yield* go(c, 32, { tol: 3 });
   // 5. onto Air's head for the second flight
   yield* until(c, () => c.has('airReady2'), 0, FOREVER, 'Air in place');
@@ -117,21 +126,33 @@ export function* fireScript(c, release2 = () => P(c, 'air').x < 24.5 * TILE && P
   yield* dropThrough(c);
   yield* go(c, 27);
   yield* until(c, () => open(c, 'b2') <= 4, 0, FOREVER, 'the last drawbridge');
+  yield* gemHop(c, 12, 'gem_fire');                  // Fire's gem, over the last landing
   yield* go(c, 8, { tol: 3 });
 }
 /** @type {import('../../kit.mjs').Script} */
 export const fire = (c) => fireScript(c);
 
 // ---------------------------------------------------------------- Air
-/** @type {import('../../kit.mjs').Script} */
-export const air = function* (c) {
-  // 1. stand for Fire to climb on
+/** The intended launches: wait for the gate to be right up, then jump out of it and glide. */
+function* jumpOut1(c) {
+  yield* until(c, () => open(c, 'g1') >= 96, 0, FOREVER, 'the launch gate');
+  yield* fly(c, 1);
+}
+function* jumpOut2(c) {
+  yield* until(c, () => open(c, 'g2') >= 96, 0, FOREVER, 'the second gate');
+  yield* until(c, () => c.tx <= 28.8, IN_LEFT, 120, 'run-up');
+  yield* fly(c, -1);
+}
+
+/** Air's part, with the two launches as parameters (the shortcut scripts swap in their own). */
+export function* airScript(c, launch1 = jumpOut1, launch2 = jumpOut2) {
+  // 1. stand under the high part of the roof for Fire to climb on
   yield* go(c, 8, { tol: 3 });
+  yield* gemHop(c, null, 'gem_air');                 // Air's gem, up under the high roof
   c.flag('airReady1');
   yield* until(c, () => c.has('fireOnAir') && onHead(c, 'fire', 'air'), 0, FOREVER, 'Fire on my head');
-  yield* until(c, () => open(c, 'g1') >= 96, 0, FOREVER, 'the launch gate');
-  // 2. the first flight: out of the gate, over the chasm, onto the landing as it slides out
-  yield* fly(c, 1);
+  // 2. the first flight: out of the gate, over the chasm, onto the landing as it shuts
+  yield* launch1(c);
   // 3. into the tower
   yield* go(c, 28, { tol: 3 });
   c.flag('airInTower');
@@ -143,14 +164,51 @@ export const air = function* (c) {
   yield* go(c, 33, { tol: 3 });
   c.flag('airReady2');
   yield* until(c, () => c.has('earthOnAir') && onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth on my head');
-  yield* until(c, () => open(c, 'g2') >= 96, 0, FOREVER, 'the second gate');
   // 5. the second flight, leftward and down to the far room
-  yield* until(c, () => c.tx <= 28.8, IN_LEFT, 120, 'run-up');
-  yield* fly(c, -1);
+  yield* launch2(c);
   yield* go(c, 6, { tol: 3 });
   c.flag('airInFar');
   yield* until(c, () => !onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth off');
   yield* go(c, 1, { tol: 3 });
+}
+/** @type {import('../../kit.mjs').Script} */
+export const air = (c) => airScript(c);
+
+// ---------------------------------------------------------------- shortcuts that must fail
+/** Hold the gate with the stack's own heads: walk into the gateway, let the key go (the gate comes
+ *  down onto the rider and the landing shuts), then walk off the sill and glide for it. With the
+ *  gate resting on the rider there is no jump, and a glide from the sill falls short. */
+const parkThenWalkOff = (lip, dir, flag, gate) => function* (c) {
+  const d = dir > 0 ? IN_RIGHT : IN_LEFT;
+  yield* until(c, () => open(c, gate) >= 96, 0, FOREVER, 'the gate');
+  // creep up to the lip of the sludge sill, overhanging it by a pixel or two
+  const edge = () => (dir > 0 ? c.me.x + 20 - lip * TILE : lip * TILE - c.me.x);
+  yield* go(c, lip - dir * 1.5, { tol: 3 });
+  for (let t = 0; t < 200 && edge() < -6; t++) yield d;
+  for (let t = 0; t < 200 && edge() < 1; t++) yield t % 3 === 0 ? d : 0;
+  yield* wait(c, 10);
+  c.flag(flag);
+  yield* until(c, () => open(c, gate) < 90, 0, 300, 'the gate to come down on us');
+  yield* wait(c, 40);
+  // off the lip with Jump held all the way (a coyote jump if there is any headroom)
+  for (let t = 0; t < 20 && c.me.grounded === 1; t++) yield d | (t > 1 ? IN_JUMP : 0);
+  for (let t = 0; t < 600 && c.me.grounded === 0; t++) yield IN_JUMP | d;
+};
+const doorstop1 = {
+  name: 'The stack holds the first gate on its head while Earth lets go, then glides off the sill',
+  scripts: {
+    earth: (c) => earthScript(c, () => c.has('parked1')),
+    fire: (c) => fireScript(c),
+    air: (c) => airScript(c, parkThenWalkOff(10, 1, 'parked1', 'g1')),
+  },
+};
+const doorstop2 = {
+  name: 'The stack holds the second gate on its head while Fire lets go, then glides off the sill',
+  scripts: {
+    earth: (c) => earthScript(c),
+    fire: (c) => fireScript(c, () => c.has('parked2')),
+    air: (c) => airScript(c, undefined, parkThenWalkOff(27, -1, 'parked2', 'g2')),
+  },
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -159,7 +217,7 @@ export const solutions = {
     {
       elements: ['fire', 'earth', 'air'],
       scripts: { fire, earth, air },
-      shortcuts: [],
+      shortcuts: [doorstop1, doorstop2],
     },
   ],
   roles: {
