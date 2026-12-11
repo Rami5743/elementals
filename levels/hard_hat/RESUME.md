@@ -14,13 +14,12 @@ Fire drops to the pocket, Earth climbs the stairs and boards → Fire wears the 
 into the east niche onto H → Fire walks out (the crawl scrapes the stone off), up and home through X.
 
 ## What passes
-`check`: no problems, 25.4 s (par 55 s), 2/2 gems, all partner tests, four shortcut proofs.
-The cellar crawl was replaced by a tunnel under the gratings, so the stone can never leave the
-foot of the shaft (it could be pushed into the stairwell corner before: a restart trap).
-`novelty.mjs`: PASS (new here).
+Finished. `check`: no problems, 25.6 s (par 55 s), 2/2 gems, all partner tests, four shortcut
+proofs. `recovery.mjs`: 5 of 5 mistakes recovered in place. `novelty.mjs`: PASS (new here).
+`tools/audit.mjs --fast`: ok. Built into index.html and the catalogue.
 
 ## What fails
-Nothing. Warning "fire can jump over door inner" is a false positive (rock rows 9-12 above it).
+Nothing. One warning ("fire can jump over door inner") is a false positive, explained in NOTES.md.
 
 ## Next
-NOTES.md (with review checklist), build + catalog. recovery.mjs: 5 of 5 pass.
+Nothing; ready for review.
