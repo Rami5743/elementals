@@ -81,7 +81,7 @@ Write these down first:
 
 Hold the design to `references/difficulty.md`, which is a list of hard requirements, not advice.
 The two that kill most drafts: **at most one element barrier in the whole level**, and **the
-recorded solution has to run for at least 40 seconds**. A corridor with one barrier per player is
+recorded solution has to run for at least 20 seconds**, with 30 as the mark to aim at (step 6). A corridor with one barrier per player is
 the shape to throw away, however good the central idea is.
 
 ## 5. Build it
@@ -225,7 +225,9 @@ the path itself is no reward; a gem nothing can reach is a broken third star.
 
 Before publishing, read the solve time `check` prints. **Under 20 seconds, go back to step 4** —
 the level is too small, and the fix is another phase of the puzzle, not a longer walk. Thirty
-seconds or more is the mark to aim at.
+seconds or more is the mark to aim at, not a floor: a level between 20 and 30 seconds whose every
+phase is puzzle is finished, and stretching it with a phase that changes nothing is the padding the
+review checklist rejects (item 8).
 
 ```bash
 node kit.mjs check <id>
