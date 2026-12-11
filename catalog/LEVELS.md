@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 309 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 310 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (105)
@@ -1133,7 +1133,7 @@ Totals: 79 campaign levels, 309 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (99)
+## 4 players — this repo (100)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1524,6 +1524,10 @@ Totals: 79 campaign levels, 309 in this repo, of which 11 now ship in the campai
   - idea: a pit that only Air leaves on the far side, and only off a partner's head. No pit here has a step on its far wall, and four tiles is more than anyone jumps (Air 3.75, Fire or Water off a head 3.6). Air off a partner's head reaches 4.7. So the one crossing nobody can bridge is made by going *down* into the pit two at a time: the ladder stays behind, and Air arrives on the far bank alone.
   - ideas: far-bank-off-a-head-in-the-pit, lid-roofs-its-pier, twist-order
   - features: ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:one-way
+- **Falsework** `falsework` (4p: fire+water+earth+air) core=`each-half-of-the-bridge-is-held-up-by-the-other-and-the-last-load-rides-it-down` challenge=mind par=3300
+  - idea: a bridge whose two halves hold each other up. Each half is a wide door, and the plates that keep it there lie on the *other* half. Nobody can step from one half onto the other alone, so the bridge is crossed only by leaving loads behind on it. It stands by itself only with a weight on each half, and whoever is the last load has to ride it down.
+  - ideas: each-half-holds-up-the-other, last-load-rides-the-bridge-down, twist-backwards
+  - features: ent:box ent:door ent:elevator ent:fan ent:plate opt:elevator:powered opt:fan:lifts-air opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:one-way
 
 ## 4 players — campaign (23)
 

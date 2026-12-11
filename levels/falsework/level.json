@@ -1,0 +1,303 @@
+{
+  "id": "falsework",
+  "name": "Falsework",
+  "order": 403,
+  "description": "Each half of the bridge is held up by whatever stands on the other half.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "Look where each half's plates lie: the plates that hold up the far half are on the near half, and the plate that holds up the near half is on the far half. The plate on the start bank is the falsework that gets you started.",
+    "The far half needs both plates on the near half loaded at once, and the near half needs something heavy on the far half. Whoever is on the near half when the last one crosses can never cross after them, so something has to be left there: the crate, which is on the far bank.",
+    "Bring the crate back over the far half onto the near half. At the end Earth holds the near half from the far half, and Air stands on the near half beside the crate. When Earth steps off, Air rides the bridge down and flies home up the breeze at the end of the pit."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##########################.............#",
+    "#......................................#",
+    "#......................................#",
+    "#.........................###=##########",
+    "##.########........##########.##########",
+    "##.########........##########.##########",
+    "##.########........##########.##########",
+    "##.########........##########.##########",
+    "##.########...................##########",
+    "##...................###################",
+    "##.#####################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      4,
+      13
+    ],
+    "fire": [
+      6,
+      13
+    ],
+    "water": [
+      7,
+      13
+    ],
+    "earth": [
+      8,
+      13
+    ]
+  },
+  "entities": [
+    {
+      "id": "near",
+      "type": "door",
+      "x": 11,
+      "y": 14,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "far",
+      "type": "door",
+      "x": 15,
+      "y": 14,
+      "w": 4,
+      "h": 1,
+      "invert": true,
+      "required": 2
+    },
+    {
+      "id": "near_left",
+      "type": "plate",
+      "x": 11,
+      "y": 13,
+      "w": 2,
+      "targets": [
+        "far",
+        "gate"
+      ]
+    },
+    {
+      "id": "near_right",
+      "type": "plate",
+      "x": 13,
+      "y": 13,
+      "w": 2,
+      "targets": [
+        "far",
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 19,
+      "y": 11,
+      "w": 1,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "id": "far_plate",
+      "type": "plate",
+      "x": 15,
+      "y": 13,
+      "w": 4,
+      "weight": "heavy",
+      "targets": [
+        "near"
+      ]
+    },
+    {
+      "id": "falsework",
+      "type": "plate",
+      "x": 5,
+      "y": 13,
+      "targets": [
+        "near"
+      ]
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 21,
+      "y": 13
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 2,
+      "y": 20,
+      "w": 1,
+      "path": [
+        [
+          2,
+          20
+        ],
+        [
+          2,
+          14
+        ]
+      ],
+      "mode": "powered",
+      "speed": 2
+    },
+    {
+      "id": "lift_p13",
+      "type": "plate",
+      "x": 2,
+      "y": 13,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift_p14",
+      "type": "plate",
+      "x": 2,
+      "y": 14,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift_p15",
+      "type": "plate",
+      "x": 2,
+      "y": 15,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift_p16",
+      "type": "plate",
+      "x": 2,
+      "y": 16,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift_p17",
+      "type": "plate",
+      "x": 2,
+      "y": 17,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift_p18",
+      "type": "plate",
+      "x": 2,
+      "y": 18,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift_p19",
+      "type": "plate",
+      "x": 2,
+      "y": 19,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "breeze_low",
+      "type": "fan",
+      "x": 29,
+      "y": 14,
+      "w": 1,
+      "h": 5,
+      "strength": 0.68
+    },
+    {
+      "id": "breeze_high",
+      "type": "fan",
+      "x": 29,
+      "y": 10,
+      "w": 1,
+      "h": 3,
+      "strength": 0.68
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 33,
+      "y": 11
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 35,
+      "y": 11
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 34,
+      "y": 11
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 11
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 6,
+      "y": 19
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 17,
+      "y": 11
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 11
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 30,
+      "y": 10
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 2,
+      "y": 11,
+      "text": "Each half holds up the other."
+    }
+  ]
+}

@@ -5991,6 +5991,42 @@
   ]
  },
  {
+  "id": "falsework",
+  "name": "Falsework",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-half-of-the-bridge-is-held-up-by-the-other-and-the-last-load-rides-it-down",
+  "ideas": [
+   "each-half-holds-up-the-other",
+   "last-load-rides-the-bridge-down",
+   "twist-backwards"
+  ],
+  "order": 403,
+  "line": "a bridge whose two halves hold each other up. Each half is a wide door, and the plates that keep it there lie on the *other* half. Nobody can step from one half onto the other alone, so the bridge is crossed only by leaving loads behind on it. It stands by itself only with a weight on each half, and whoever is the last load has to ride it down.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "opt:elevator:powered",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "far_bank",
   "name": "Far Bank",
   "source": "mine",
