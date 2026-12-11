@@ -85,13 +85,13 @@
     {
       "type": "exit",
       "element": "water",
-      "x": 29,
+      "x": 30,
       "y": 8
     },
     {
       "type": "exit",
       "element": "air",
-      "x": 30,
+      "x": 29,
       "y": 8
     },
     {
