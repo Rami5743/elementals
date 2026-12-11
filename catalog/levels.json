@@ -12114,6 +12114,41 @@
   ]
  },
  {
+  "id": "trapeze",
+  "name": "Trapeze",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "motor",
+  "core": "fire-walks-off-his-counterweight-pan-into-airs-glide",
+  "ideas": [
+   "counterweight-is-the-passenger",
+   "glide-passenger",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 398,
+  "line": "the counterweight is the passenger. Air glides on unchanged with whoever lands on her head, even a partner who drops onto her in mid-flight. The only weight that can send her up the rope to her launch height is Fire on the other pan, and that pan lowers him into mid-air over the sludge. So the two can never board together. Fire crosses by walking off his hanging pan into Air's glide as she sinks beneath him: a trapeze catch.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:pulley",
+   "ent:torch",
+   "ent:turbine",
+   "opt:elevator:powered",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "travelling_jack",
   "name": "Travelling Jack",
   "source": "mine",

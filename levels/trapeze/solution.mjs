@@ -179,6 +179,34 @@ const airHelpsThroughTheTunnel = function* (c) {
   yield* wait(c, 3000);
 };
 
+/** The obvious plan: Air carries Fire up onto her own pan, and they wait for the rope to lift them both. */
+const fireRidesAirToHerPan = function* (c) {
+  yield* until(c, () => onHead(c.player('air'), c.me), 0, 600, 'Air to climb on');
+  yield* go(c, 27, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE - 1, 0, 100, 'the lava');
+  yield* go(c, 6, { noHop: true });                        // into the far room
+  c.flag('fire-in-room');
+  yield* until(c, () => c.has('air-under-fire'), 0, 600, 'Air to get under the shelf');
+  yield* go(c, 8, { noHop: true });
+  yield* climbOn(c, 'air');                                // onto Air's head
+  c.flag('fire-on-air');
+  yield* until(c, () => c.has('stack-on-pan'), 0, 900, 'Air to carry him onto her pan');
+  yield* until(c, () => c.bottom <= 13 * TILE, 0, 600, 'the rope to lift them both');
+};
+const airCarriesFireToHerPan = function* (c) {
+  yield* climbOn(c, 'fire');
+  yield* until(c, () => c.has('fire-in-room'), 0, 1200, 'Fire to wade to the far room');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE - 1, IN_RIGHT, 100, 'the room floor');
+  yield* go(c, 9.2, { noHop: true });
+  c.flag('air-under-fire');
+  yield* until(c, () => c.has('fire-on-air'), 0, 600, 'Fire to climb on');
+  // jump up through the shelf with Fire aboard, then walk onto her pan
+  yield* until(c, () => c.me.grounded === 1 && c.bottom <= 17 * TILE + 1, (c.tx < 10.4 ? IN_RIGHT : 0) | IN_JUMP, 60, 'the shelf, with Fire aboard');
+  yield* go(c, 12, { noHop: true });
+  c.flag('stack-on-pan');
+  yield* wait(c, 3000);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -188,6 +216,7 @@ export const solutions = {
       shortcuts: [
         { name: 'Fire walks off his pan and falls to the far bank', scripts: { fire: fireWalksOffToTheBank, air: airGlidesAlone } },
         { name: 'Fire jumps off his pan for the far bank', scripts: { fire: fireJumpsOffToTheBank, air: airGlidesAlone } },
+        { name: 'Air carries Fire onto her pan, for the rope to lift them both', scripts: { fire: fireRidesAirToHerPan, air: airCarriesFireToHerPan } },
         { name: 'Fire lights the torch and comes home through the lava tunnel', scripts: { fire: fireComesBackByTheTunnel, air: airHelpsThroughTheTunnel } },
       ],
     },
