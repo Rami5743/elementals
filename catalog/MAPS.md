@@ -17413,3 +17413,47 @@ Entities:
   "  sign_10      sign       at (1,5)  "The lift comes down for weight on shoulders."
   X  exit_11      exit       at (34,7)  fire
 ```
+
+## Draught Excluder (`draught_excluder`) — 2p, core `the-breeze-keeper-is-locked-in-so-water-seals-the-room-from-outside`
+
+```
+Draught Excluder (draught_excluder) for water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #############.......^^.......###########
+ 2  #############.......^^.....*.###########
+ 3  #############.......^^..X....###########
+ 4  #############.x.....^^..X....###########
+ 5  #############.######^^##################
+ 6  #############.......^^......############
+ 7  #############.......^^......############
+ 8  #############.......^^......############
+ 9  #############.......^^......############
+10  #############.......^^......############
+11  #############.......^^......############
+12  #############.......^^......############
+13  ############........^^......############
+14  #####............###^^##################
+15  #####.*........##...^^......############
+16  #...D.......##......^^......############
+17  #.X.D.......##......^^......############
+18  #.X.D.......pD......^^.@.@..############
+19  #############WW#########################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (23,18)  air (25,18)
+Entities:
+  p  curtain      plate      at (12,18)  -> door, wind, home
+  D  door         door       at (13,18)  <- curtain  invert
+  D  home         door       at (4,16)  1x3  <- curtain
+  ^  wind         fan        at (20,1)  2x18  <- curtain
+  x  crate        box        at (14,4)
+  *  gem_water    gem        at (6,15)  water
+  *  gem_air      gem        at (27,2)  air
+  X  exit_7       exit       at (2,17)  water
+  X  exit_8       exit       at (24,3)  air
+  "  sign_9       sign       at (15,9)  "The wind blows while someone stands behind the door."
+```

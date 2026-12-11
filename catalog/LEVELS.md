@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 308 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 309 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (105)
+## 2 players — this repo (106)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -447,6 +447,10 @@ Totals: 79 campaign levels, 308 in this repo, of which 11 now ship in the campai
   - idea: a lift that comes down only for weight on shoulders, and lands on whoever called it. With two players that leaves one way for the heavy one to ride: the light one has to *wear* the stone.
   - ideas: lift-lands-on-its-caller, crate-worn-as-a-hat, twist-backwards
   - features: ent:boulder ent:door ent:elevator ent:plate ent:torch opt:heavy-plate opt:latch tile:one-way
+- **Draught Excluder** `draught_excluder` (2p: water+air) core=`the-breeze-keeper-is-locked-in-so-water-seals-the-room-from-outside` challenge=mind par=3000
+  - idea: a switch you can only keep from inside a room it locks you into. The plate that runs the wind outside hangs in the room's doorway, behind the door it shuts, so whoever keeps the wind is shut in away from it, and the crate that relieves them has to be floated in from outside.
+  - ideas: keeper-of-the-wind-is-shut-in-behind-the-door, door-shut-by-its-own-doormat, float-moves-only-for-its-wader, fan-passenger, twist-backwards
+  - features: ent:box ent:door ent:fan ent:plate opt:invert:door tile:water
 
 ## 2 players — campaign (34)
 

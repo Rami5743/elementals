@@ -7,12 +7,12 @@ has to be floated into the curtain from outside by Water herself, after which sh
 in over the wall: on Air's head up the wind the crate now keeps, and down the crate's own shaft.
 
 ## What passes
-`node kit.mjs check draught_excluder`: no problems, solved in 23.4 s (par 50 s), 2/2 gems; three
-shortcut scripts fail for the right reasons; `node levels/draught_excluder/recovery.mjs`: four
-mistakes recovered in place; `node tools/novelty.mjs draught_excluder`: PASS (invented).
+Everything: `node kit.mjs check draught_excluder` no problems (23.4 s, par 50 s, 2/2 gems, three
+shortcut proofs); `recovery.mjs` four mistakes recovered in place; `node tools/novelty.mjs`
+PASS (invented); `tools/audit.mjs --fast` ok; `tools/build.mjs` and `tools/catalog.mjs` run.
 
 ## What fails
-Nothing. Not done yet: NOTES.md, review checklist write-up, audit, build/catalog.
+Nothing.
 
 ## Next
-NOTES.md, then `node tools/audit.mjs --fast`, `node tools/build.mjs`, `node tools/catalog.mjs`.
+Done. Playtest with people if possible: the one real hazard is Air stepping into the two-tile canal.
