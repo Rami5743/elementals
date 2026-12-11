@@ -37,55 +37,83 @@ export function* home(c, x) {
   yield* go(c, x);
 }
 
-const air = function* (c) {
+// Each player's script is split into phases so that recovery.mjs can play a mistake and rejoin.
+
+/** Air: hold the falsework. */
+export function* airHold(c) {
   yield* go(c, 5);                                            // the falsework plate
-  yield* until(c, () => up(c, 'near'), 0, 200, 'the near half');
+  yield* until(c, () => up(c, 'near'), 0, 600, 'the near half');
   c.flag('fw');
+}
+/** Air: once Earth holds the near half from the far half, be its last load, ride it down, fly home. */
+export function* airLast(c) {
   yield* waitFlag(c, 'earthOnFar');                           // Earth holds the near half now
   yield* go(c, 11);                                           // last load on the near half
   c.flag('airOn');
+  yield* airFallHome(c);
+}
+export function* airFallHome(c) {
   yield* until(c, () => !up(c, 'near'), 0, 3000, 'Earth to let the bridge go');
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 20 * TILE, 0, 400, 'the pit floor');
   yield* go(c, 6);                                            // her gem, down the west tunnel
   yield* breezeHome(c);
   yield* home(c, 32);
-};
+}
+const air = function* (c) { yield* airHold(c); yield* airLast(c); };
 
-const earth = function* (c) {
+/** Earth: first onto the near half, to its far end. */
+export function* earthOn(c) {
   yield* waitFlag(c, 'fw');
-  yield* go(c, 14);                                           // first onto the near half, to its far end
+  yield* go(c, 14);
   c.flag('earthOn');
+}
+/** Earth: over the far half once both plates are loaded; bring the crate back onto the near half. */
+export function* earthCross(c) {
   yield* until(c, () => up(c, 'far'), 0, 1200, 'the far half');
   yield* go(c, 17);
   yield* jump(c, 0);                                          // his gem over the far half
   yield* go(c, 20);                                           // over the far half to the far bank
+  c.flag('earthAtC');
+}
+export function* earthCrate(c) {
+  yield* until(c, () => up(c, 'far') && c.ent('gate').s.open >= 96, 0, 3000, 'the far half and the gate');
   yield* hopRight(c, 22.5);                                   // over the crate
   yield* pushUntilStuck(c, 'crate', IN_LEFT);                 // the keystone goes back onto the near half
   yield* go(c, 23);                                           // off the bridge again: the falsework holds it
   c.flag('earthClear');
+}
+export function* earthEnd(c) {
   yield* waitFlag(c, 'fireOver');
   yield* go(c, 18);                                           // the far end of the far half
   c.flag('earthOnFar');
   yield* waitFlag(c, 'waterOver');
   yield* home(c, 33);                                         // and the bridge falls behind him
-};
+}
+const earth = function* (c) { yield* earthOn(c); yield* earthCross(c); yield* earthCrate(c); yield* earthEnd(c); };
 
-const fire = function* (c) {
+/** Fire: the right-hand load. */
+export function* fireOn(c) {
   yield* waitFlag(c, 'earthOn');
   yield* go(c, 13);
   c.flag('fireOn');
+}
+export function* fireOver(c) {
   yield* waitFlag(c, 'earthClear');
   yield* hopRight(c, 16);                                     // over the crate onto the far half
   yield* go(c, 20);
   yield* jump(c, 0);                                          // his gem at the landing
   yield* home(c, 35);
   c.flag('fireOver');
-};
+}
+const fire = function* (c) { yield* fireOn(c); yield* fireOver(c); };
 
-const water = function* (c) {
+/** Water: the left-hand load, relieved by Air at the end. */
+export function* waterOn(c) {
   yield* waitFlag(c, 'fireOn');
   yield* go(c, 12);
   c.flag('waterOn');
+}
+export function* waterOver(c) {
   yield* waitFlag(c, 'airOn');
   yield* go(c, 13);
   yield* hopRight(c, 16);                                     // over the crate
@@ -94,8 +122,18 @@ const water = function* (c) {
   yield* home(c, 30);
   yield* jump(c, 0);                                          // her gem beside Air's breeze
   yield* go(c, 34);
-};
+}
+const water = function* (c) { yield* waterOn(c); yield* waterOver(c); };
 
+/** Ride the lift out of the pit to the start bank, stepping off on the `side` (-1 west, +1 east). */
+export function* liftUp(c, side = 1) {
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 20 * TILE, 0, 600, 'the pit floor');
+  yield* go(c, 3.5);
+  yield* until(c, () => c.ent('lift').s.y === 20 * TILE, 0, 2000, 'the lift at the bottom');
+  yield* go(c, 2, { tol: 4 });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK, 0, 400, 'the top of the lift');
+  yield* go(c, side > 0 ? 3.5 : 1);
+}
 
 // ---- Shortcuts that must fail -------------------------------------------------------------------
 
