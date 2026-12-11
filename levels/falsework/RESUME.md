@@ -6,10 +6,10 @@ A bridge of two halves over one chasm, each half a wide door held up by plates l
 Plan: Air holds the falsework; Fire and Water load the near half; Earth crosses, pushes the crate back over the far half onto the near half; Fire crosses; Earth stands on the far half; Air leaves the falsework and takes Water's place on the near half; Water crosses; Earth steps off; Air and the crate fall; Air rides the pit breeze up to the exits.
 
 ## What passes
-Nothing yet: design only.
+level.json validates; the solution plays through: `check` solves it in 24.1 s with no problems, and no one can idle in their door.
 
 ## What fails
-No level.json yet.
+Nothing yet, but unfinished: no gems, no shortcut scripts, no recovery.mjs, no NOTES/meta, par is a placeholder.
 
 ## Next
-Write the generator, measure Air's jump over the chasm under a 3-tile roof and whether the 0.9 breeze lifts Air with a rider.
+Gems (tools/gem-spots.mjs), shortcut scripts (Air over the chasm, a rider up Air's breeze, three-player first crossing), recovery.mjs, NOTES.md, meta.json, novelty.
