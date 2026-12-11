@@ -1,0 +1,11 @@
+{
+  "order": 405,
+  "challenge": "mind",
+  "core": "drop-through-a-held-trapdoor-to-reach-the-back-of-the-queue",
+  "ideas": [
+    "only-the-middle-falls-through",
+    "every-home-costs-a-holder",
+    "low-roof-no-jump",
+    "twist-order"
+  ]
+}

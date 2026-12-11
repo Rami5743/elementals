@@ -1,24 +1,24 @@
 // Back of the Queue. Plain scripts, one per player, sequenced with flags.
 //
-// The tunnel (row 6) is one tile high: nobody jumps and nobody passes anybody. The only way to
+// The tunnel (row 9) is one tile high: nobody jumps and nobody passes anybody. The only way to
 // change the order of the queue is to fall through a trapdoor into a pit, drain down its shaft to
-// the gallery (row 14) and climb the chimney (column 2) back to the left end of the tunnel, behind
+// the gallery (row 17) and climb the chimney (column 2) back to the left end of the tunnel, behind
 // everybody. Start, left to right: Fire, Water, Earth. Wanted at Fire's trapdoor: Earth, Fire,
 // Water, so that Water can later stand on her trapdoor with Earth on its heavy plate behind her.
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait } from '../../kit.mjs';
 
 const ROW = (r) => r * TILE;
-const inGallery = (p) => p.y + 30 > ROW(14);
-const fallen = (p) => p.y > ROW(7);
+const inGallery = (p) => p.y + 30 > ROW(17);
+const fallen = (p) => p.y > ROW(10);
 
 /** Climb the chimney at column 2: jump up through each one-way ledge until on top of the tunnel. */
 function* climb(c) {
   yield* go(c, 2, { tol: 4 });
-  for (let t = 0; t < 1200 && c.bottom > ROW(7); t++) {
+  for (let t = 0; t < 1200 && c.bottom > ROW(10); t++) {
     if (c.me.grounded === 1) { for (let h = 0; h < 16; h++) yield IN_JUMP; }
     else yield 0;
   }
-  if (c.bottom > ROW(7)) throw new Error(`${c.me.element} could not climb the chimney`);
+  if (c.bottom > ROW(10)) throw new Error(`${c.me.element} could not climb the chimney`);
 }
 
 /** Down the shaft, along the gallery and up the chimney. */
