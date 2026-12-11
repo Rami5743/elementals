@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 306 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 307 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (104)
@@ -1125,7 +1125,7 @@ Totals: 79 campaign levels, 306 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (98)
+## 4 players — this repo (99)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1512,6 +1512,10 @@ Totals: 79 campaign levels, 306 in this repo, of which 11 now ship in the campai
   - idea: a freeze pad nobody can stand on. Both pads hang under the roof of a sealed one-wide shaft, and a freeze pad works in mid-air (measured: it holds its pool frozen for as long as Water is pinned against it). Water can never get up there by herself, so the ice is hers but somebody else has to hold her up: on the left the wind of Air's turbine, on the right Air herself, standing under her in an updraft that lifts only Air and whoever rides her. Whoever holds Water up is the one the ice is hardest for.
   - ideas: water-held-aloft-on-the-pad, fan-passenger, twist-order
   - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:pool-timed opt:required:2 opt:turbine-timed tile:one-way tile:water
+- **Far Bank** `far_bank` (4p: fire+water+earth+air) core=`the-last-pit-is-crossed-by-going-down-into-it-two-at-a-time` challenge=mind par=3600
+  - idea: a pit that only Air leaves on the far side, and only off a partner's head. No pit here has a step on its far wall, and four tiles is more than anyone jumps (Air 3.75, Fire or Water off a head 3.6). Air off a partner's head reaches 4.7. So the one crossing nobody can bridge is made by going *down* into the pit two at a time: the ladder stays behind, and Air arrives on the far bank alone.
+  - ideas: far-bank-off-a-head-in-the-pit, lid-roofs-its-pier, twist-order
+  - features: ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:one-way
 
 ## 4 players — campaign (23)
 

@@ -1,0 +1,243 @@
+{
+  "id": "far_bank",
+  "name": "Far Bank",
+  "order": 400,
+  "description": "Every bridge strands its builder. The last pit has no builder left.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "solo": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "A lid is shut only while someone stands on the plate under it, so whoever builds a bridge stays below it. You can always crawl back out on the near side.",
+    "The lever down in the second pit shuts the first lid, so whoever holds the second pit can bring the first pier over. The last pit needs someone heavy, and Earth is already busy.",
+    "Water goes down into the last pit and stands against its far wall. Air climbs onto her head and jumps out onto the far bank, where the other lever is."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.....####....####....####....####.....#",
+    "#......................................#",
+    "#......................................#",
+    "###==#....#==#....#==#....#==#....######",
+    "###..#....#..#....#..#....#..#....######",
+    "####.#....##.#....##.#....##.#....######",
+    "####......##......##......##......######",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      1,
+      11
+    ],
+    "air": [
+      2,
+      11
+    ],
+    "earth": [
+      3,
+      11
+    ],
+    "fire": [
+      4,
+      11
+    ]
+  },
+  "entities": [
+    {
+      "id": "lid1",
+      "type": "door",
+      "x": 6,
+      "y": 12,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "lid2",
+      "type": "door",
+      "x": 14,
+      "y": 12,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "lid3",
+      "type": "door",
+      "x": 22,
+      "y": 12,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "lid4",
+      "type": "door",
+      "x": 30,
+      "y": 12,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "plate1",
+      "type": "plate",
+      "x": 9,
+      "y": 15,
+      "targets": [
+        "lid1"
+      ]
+    },
+    {
+      "id": "lever1",
+      "type": "lever",
+      "x": 14,
+      "y": 15,
+      "targets": [
+        "lid1"
+      ]
+    },
+    {
+      "id": "post2",
+      "type": "plate",
+      "x": 16,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "lid2"
+      ]
+    },
+    {
+      "id": "seat3",
+      "type": "plate",
+      "x": 25,
+      "y": 15,
+      "targets": [
+        "lid3"
+      ]
+    },
+    {
+      "id": "post4",
+      "type": "plate",
+      "x": 32,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "lid4"
+      ]
+    },
+    {
+      "id": "lever2",
+      "type": "lever",
+      "x": 34,
+      "y": 11,
+      "targets": [
+        "lid2",
+        "lid3",
+        "lid4"
+      ]
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 38,
+      "y": 10
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 10
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 36,
+      "y": 10
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 10
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 9
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 28,
+      "y": 9
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 11,
+      "y": 9
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 35,
+      "y": 9
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 1,
+      "y": 10,
+      "text": "A lid stays shut while its plate is held."
+    },
+    {
+      "id": "sign_lever1",
+      "type": "sign",
+      "x": 14,
+      "y": 13,
+      "text": "Lid 1"
+    },
+    {
+      "id": "sign_lever2",
+      "type": "sign",
+      "x": 34,
+      "y": 9,
+      "text": "Lids 2-4"
+    }
+  ]
+}

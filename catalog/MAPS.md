@@ -17312,3 +17312,58 @@ Entities:
   X  exit_30      exit       at (2,17)  fire
   X  exit_31      exit       at (3,17)  air
 ```
+
+## Far Bank (`far_bank`) — 4p, core `the-last-pit-is-crossed-by-going-down-into-it-two-at-a-time`
+
+```
+Far Bank (far_bank) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  #.....####.*..####..*.####..*.####.*...#
+10  #..................................XXXX#
+11  #@@@@.............................lXXXX#
+12  ###==#DDDD#==#DDDD#==#DDDD#==#DDDD######
+13  ###..#....#..#....#..#....#..#....######
+14  ####.#....##.#....##.#....##.#....######
+15  ####.....p##..l.p.##.....p##....p.######
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (1,11)  air (2,11)  earth (3,11)  fire (4,11)
+Entities:
+  D  lid1         door       at (6,12)  4x1  <- plate1, lever1  invert
+  D  lid2         door       at (14,12)  4x1  <- post2, lever2  invert
+  D  lid3         door       at (22,12)  4x1  <- seat3, lever2  invert
+  D  lid4         door       at (30,12)  4x1  <- post4, lever2  invert
+  p  plate1       plate      at (9,15)  -> lid1
+  l  lever1       lever      at (14,15)  -> lid1
+  p  post2        plate      at (16,15)  -> lid2  weight heavy
+  p  seat3        plate      at (25,15)  -> lid3
+  p  post4        plate      at (32,15)  -> lid4  weight heavy
+  l  lever2       lever      at (34,11)  -> lid2, lid3, lid4
+  X  exit_air     exit       at (38,10)  air
+  X  exit_earth   exit       at (35,10)  earth
+  X  exit_fire    exit       at (36,10)  fire
+  X  exit_water   exit       at (37,10)  water
+  *  gem_fire     gem        at (20,9)  fire
+  *  gem_water    gem        at (28,9)  water
+  *  gem_earth    gem        at (11,9)  earth
+  *  gem_air      gem        at (35,9)  air
+  "  sign         sign       at (1,10)  "A lid stays shut while its plate is held."
+  "  sign_lever1  sign       at (14,13)  "Lid 1"
+  "  sign_lever2  sign       at (34,9)  "Lids 2-4"
+```
