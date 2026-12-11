@@ -10,8 +10,12 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 4800,
+  "hints": [
+    "Look at what hangs over each liquid: a scale over the pond, the freeze pad over the lava, the torch over the mud. Nobody can stand in somebody else's liquid.",
+    "Your own liquid is a floor to you, and your head is a floor to a partner: the owner of each pool can carry somebody a body higher, right into the key over it. Whoever is left over walks through what the other two open.",
+    "Water carries Earth to the scale while Fire takes the lava road. Fire carries Water to her pad while Earth crosses the ford. Earth carries Fire to the torch. The gate is back at the start: go home the other way round, Earth over the ford first, then Fire through the door."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -83,7 +87,7 @@
       "x": 17,
       "y": 17,
       "w": 6,
-      "duration": 90
+      "duration": 180
     },
     {
       "id": "torch",
