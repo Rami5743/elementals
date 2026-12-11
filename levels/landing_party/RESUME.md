@@ -17,11 +17,12 @@ ticks). Measured: glide with a rider descends 0.47 tiles per tile at 0.106 tiles
 keep their left edge and extend rightward when shutting.
 
 ## What passes
-Nothing yet: design only (milestone 1).
+level.json validates; spawns safe (milestone 2). Generator: scratchpad landing_party/gen.mjs
+(two chasms stacked: upper for flight 1 rightward, lower for flight 2 leftward, rock band between).
 
 ## What fails
-Not built yet.
+`check`: solution.mjs has no scripts for this group (still the scaffold).
 
 ## Next thing to try
-Write the generator in the scratchpad (landing_party/gen.mjs), lay out START and flight 1, probe
-the flight and the release window.
+Write solution.mjs: flight 1 (Earth on p1, Fire on Air's head, launch through g1, Earth steps off
+mid-flight), then probe the release window.
