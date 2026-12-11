@@ -439,10 +439,10 @@ Totals: 79 campaign levels, 305 in this repo, of which 11 now ship in the campai
   - idea: a gale strong enough to lift Earth, which Air can only ever go up and Earth can dive straight back down (`pound-dives-through-the-gale`).
   - ideas: pound-dives-through-the-gale, object-as-permanent-switch, twist-undo
   - features: ent:boulder ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-all opt:heavy-plate opt:latch
-- **Trapeze** `trapeze` (2p: fire+air) core=`fire-walks-off-his-counterweight-pan-into-airs-glide` challenge=motor par=3300
-  - idea: the counterweight is the passenger. Air glides on unchanged with whoever lands on her head, even a partner who drops onto her in mid-flight. The only weight that can send her up the rope to her launch height is Fire on the other pan, and that pan lowers him into mid-air over the sludge. So the two can never board together. Fire crosses by walking off his hanging pan into Air's glide as she sinks beneath him: a trapeze catch.
+- **Trapeze** `trapeze` (2p: fire+air) core=`fire-walks-off-his-counterweight-pan-into-airs-glide` challenge=motor par=3600
+  - idea: the counterweight is the passenger. Air glides on unchanged with whoever lands on her head, even a partner who drops onto her in mid-flight. The only weight that can send her up the rope to her launch height is Fire on the other pan, and that pan lowers him into mid-air over the chasm. So the two can never board together. Fire crosses by walking off his hanging pan into Air's glide as she sinks beneath him: a trapeze catch.
   - ideas: counterweight-is-the-passenger, glide-passenger, machine-strands-operator, twist-order
-  - features: ent:door ent:elevator ent:pulley ent:torch ent:turbine opt:elevator:powered opt:seesaw-range tile:lava tile:one-way tile:sludge
+  - features: ent:door ent:elevator ent:fan ent:pulley ent:torch ent:turbine opt:elevator:powered opt:fan:lifts-air opt:seesaw-range tile:lava tile:one-way
 
 ## 2 players — campaign (34)
 
