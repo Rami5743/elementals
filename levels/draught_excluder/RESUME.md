@@ -7,7 +7,7 @@ has to be floated into the curtain from outside by Water herself, after which sh
 in over the wall, on Air's head, up the wind the crate now keeps.
 
 ## What passes
-`node kit.mjs check draught_excluder`: no problems, solved in 27.9 s (plain scripts, no gems yet).
+`node kit.mjs check draught_excluder`: no problems, solved in 27.6 s (plain scripts, no gems yet). The chute now drops the crate right outside the door, where it can only ever be pushed west (nobody can stand in the door tile behind it), so the crate can never be lost.
 Generator: scratchpad/draught_excluder/gen.mjs (also reproduced by level.json itself).
 
 ## What fails
