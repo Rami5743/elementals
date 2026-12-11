@@ -10,7 +10,7 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3900,
   "hints": [],
   "tiles": [
     "########################################",
@@ -130,6 +130,24 @@
       "element": "earth",
       "x": 29,
       "y": 8
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 9,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 31,
+      "y": 6
     },
     {
       "type": "sign",

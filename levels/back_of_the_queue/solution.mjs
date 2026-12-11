@@ -36,6 +36,7 @@ function* fallAt(c, x) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
+  yield* go(c, 2);                                   // his gem, at the far left end of the tunnel
   yield* go(c, 7);                                   // p1, left of Fire's trapdoor
   yield* until(c, () => c.has('waterRound'), 0, 3000, 'Water to drop through');
   yield* go(c, 9);                                   // onto Fire's trapdoor, the home side
@@ -44,9 +45,10 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* go(c, 10);                                  // onto Fire's trapdoor, the shaft side
-  yield* until(c, () => fallen(c.me), 0, 3000, 'Fire and Earth to hold Fire\'s trapdoor');
+  yield* go(c, 9);                                   // onto Fire's trapdoor, on his side: her gem is in his bed
+  yield* until(c, () => fallen(c.me) && c.me.grounded === 1, 0, 3000, 'Fire and Earth to hold Fire\'s trapdoor');
   c.flag('waterRound');
+  yield* until(c, () => inGallery(c.me), IN_RIGHT, 600, 'Fire\'s shaft');
   yield* round(c);
   yield* go(c, 7);                                   // p1: Fire falls home
   yield* until(c, () => c.has('earthBehind'), 0, 4000, 'Earth to come round behind');
@@ -55,9 +57,11 @@ const water = function* (c) {
 };
 
 /** @type {import('../../kit.mjs').Script} */
+const fireHome = (c) => c.player('fire').inDoor === 1;
 const earth = function* (c) {
+  yield* go(c, 31);                                  // its gem, at the far right end, before anyone holds anything
   yield* go(c, 12);                                  // p2, right of Fire's trapdoor
-  yield* until(c, () => c.ent('trapE').s.open > 60, 0, 4000, 'Fire to get home');
+  yield* until(c, () => fireHome(c) && c.ent('trapE').s.open > 60, 0, 4000, 'Fire to get home');
   yield* go(c, 28);
   yield* fallAt(c, 30.6);                              // through its own open home...
   yield* until(c, () => inGallery(c.me), IN_RIGHT, 600, 'the shaft'); // ...and out down its shaft
@@ -71,13 +75,54 @@ const earth = function* (c) {
   yield* fallAt(c, 29.45);                             // home
 };
 
+// ---- Shortcuts that must fail --------------------------------------------------------------
+
+// Fire holds the left plate, Water the right one, and Fire runs off his own plate into his open
+// trapdoor before it shuts. If he made it, Water would never need to go round: Earth would go
+// round through its own home and the rest would follow (4 moves instead of 5). The trapdoor
+// shuts from its hinge, on Fire's side, faster than anyone walks, and a rock tile lies between
+// each plate and the hole, so nobody can hold a plate and step straight in.
+/** @type {import('../../kit.mjs').Script} */
+const fireRunsIn = function* (c) {
+  yield* go(c, 7);
+  yield* until(c, () => c.ent('trapF').s.open >= 64, 0, 900, 'the trapdoor to open');
+  yield* until(c, () => fallen(c.me), IN_RIGHT, 120, 'the open hole (it shuts first)');
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 300, 'landing at home');
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterHoldsRight = function* (c) {
+  yield* go(c, 12);
+  yield* until(c, () => fireHome(c), 0, 1200, 'Fire home');
+  yield* until(c, () => c.has('earthBehind'), 0, 4000, 'Earth round');
+  yield* go(c, 23);
+  yield* until(c, () => fallen(c.me) && c.me.grounded === 1, 0, 3000, 'home');
+};
+/** @type {import('../../kit.mjs').Script} */
+const earthAfterShortcut = function* (c) {
+  yield* go(c, 14);
+  yield* until(c, () => fireHome(c) && c.ent('trapE').s.open > 60, 0, 1200, 'Fire home');
+  yield* go(c, 28);
+  yield* fallAt(c, 30.6);
+  yield* until(c, () => inGallery(c.me), IN_RIGHT, 600, 'the shaft');
+  yield* round(c);
+  yield* go(c, 5);
+  c.flag('earthBehind');
+  yield* until(c, () => c.player('water').x > ROW(15), 0, 600, 'Water to set off');
+  yield* go(c, 21);
+  yield* until(c, () => fallen(c.player('water')), 0, 600, 'Water to fall');
+  yield* go(c, 28);
+  yield* fallAt(c, 29.45);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire runs off his own plate into his open trapdoor', scripts: { fire: fireRunsIn, water: waterHoldsRight, earth: earthAfterShortcut } },
+      ],
     },
   ],
   roles: {
