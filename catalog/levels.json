@@ -6845,6 +6845,38 @@
   ]
  },
  {
+  "id": "hard_hat",
+  "name": "Hard Hat",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-light-player-wears-the-stone-to-call-the-lift-down-for-the-heavy-one",
+  "ideas": [
+   "lift-lands-on-its-caller",
+   "crate-worn-as-a-hat",
+   "twist-backwards"
+  ],
+  "order": 401,
+  "line": "a lift that comes down only for weight on shoulders, and lands on whoever called it. With two players that leaves one way for the heavy one to ride: the light one has to *wear* the stone.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "ent:torch",
+   "opt:heavy-plate",
+   "opt:latch",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "hatted_scale",
   "name": "Hatted Scale",
   "source": "mine",

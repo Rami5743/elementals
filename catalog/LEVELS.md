@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 307 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 308 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (104)
+## 2 players — this repo (105)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -443,6 +443,10 @@ Totals: 79 campaign levels, 307 in this repo, of which 11 now ship in the campai
   - idea: the counterweight is the passenger. Air glides on unchanged with whoever lands on her head, even a partner who drops onto her in mid-flight. The only weight that can send her up the rope to her launch height is Fire on the other pan, and that pan lowers him into mid-air over the chasm. So the two can never board together. Fire crosses by walking off his hanging pan into Air's glide as she sinks beneath him: a trapeze catch.
   - ideas: counterweight-is-the-passenger, glide-passenger, machine-strands-operator, twist-order
   - features: ent:door ent:elevator ent:fan ent:pulley ent:torch ent:turbine opt:elevator:powered opt:fan:lifts-air opt:seesaw-range tile:lava tile:one-way
+- **Hard Hat** `hard_hat` (2p: fire+earth) core=`the-light-player-wears-the-stone-to-call-the-lift-down-for-the-heavy-one` challenge=mind par=3300
+  - idea: a lift that comes down only for weight on shoulders, and lands on whoever called it. With two players that leaves one way for the heavy one to ride: the light one has to *wear* the stone.
+  - ideas: lift-lands-on-its-caller, crate-worn-as-a-hat, twist-backwards
+  - features: ent:boulder ent:door ent:elevator ent:plate ent:torch opt:heavy-plate opt:latch tile:one-way
 
 ## 2 players — campaign (34)
 

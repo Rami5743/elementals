@@ -1,0 +1,154 @@
+{
+  "id": "hard_hat",
+  "name": "Hard Hat",
+  "order": 401,
+  "description": "The lift comes down for weight on shoulders, and lands on it.",
+  "supports": [
+    [
+      "fire",
+      "earth"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "The lift only comes down while something heavy is held one body above the grating at the foot of its shaft, and it lands on whatever that is.",
+    "Whoever calls the lift is underneath it and can never ride it. Earth calls it for Fire by standing on the stone. What could call it for Earth?",
+    "From the pocket under the grating, jump up under the stone: it lands on your head. Fire wearing the stone is weight on shoulders."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "########====########.###################",
+    "########....########.###################",
+    "########====########.###################",
+    "########....########.###################",
+    "########====######........##############",
+    "########....######........##############",
+    "########====########.###################",
+    "########....########.###################",
+    "########====#######..###################",
+    "########....#######..###################",
+    "########====#######==###################",
+    "########...............#################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      4,
+      8
+    ],
+    "fire": [
+      14,
+      8
+    ]
+  },
+  "entities": [
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 20,
+      "y": 9,
+      "w": 1,
+      "path": [
+        [
+          20,
+          9
+        ],
+        [
+          20,
+          17
+        ]
+      ],
+      "speed": 3
+    },
+    {
+      "id": "call",
+      "type": "plate",
+      "x": 20,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 20,
+      "y": 18
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 18,
+      "y": 14,
+      "targets": [
+        "inner"
+      ]
+    },
+    {
+      "id": "inner",
+      "type": "door",
+      "x": 22,
+      "y": 13,
+      "h": 2,
+      "latch": true
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 23,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 30,
+      "y": 5,
+      "h": 4
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 25,
+      "y": 13
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 22,
+      "y": 20
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 24,
+      "y": 13
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 5,
+      "text": "The lift comes down for weight on shoulders."
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 34,
+      "y": 7
+    }
+  ]
+}
