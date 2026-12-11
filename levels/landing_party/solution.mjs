@@ -58,11 +58,11 @@ function* mount(c, carrier, side) {
 
 // ---------------------------------------------------------------- Earth
 /** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+export function* earthScript(c, release1 = () => P(c, 'air').x > 12.5 * TILE && P(c, 'air').grounded === 0) {
   // 1. the key of the first flight: the heavy plate in the launch room
   yield* go(c, 3, { tol: 3 });
   // 2. let go while the glider is over the chasm: the gate shuts, the landing slides out
-  yield* until(c, () => P(c, 'air').x > 12.5 * TILE && P(c, 'air').grounded === 0, 0, FOREVER, 'the flight to clear the gate');
+  yield* until(c, release1, 0, FOREVER, 'the flight to clear the gate');
   c.flag('released1');
   yield* until(c, () => c.me.y > 5 * TILE && c.me.grounded === 1, IN_LEFT, 200, 'down to the ledge');
   yield* dropThrough(c);
@@ -87,11 +87,13 @@ const earth = function* (c) {
   yield* go(c, 5, { tol: 3 });
   yield* until(c, () => P(c, 'fire').x < 10 * TILE, 0, FOREVER, 'Fire in the far room');
   yield* go(c, 2, { tol: 3 });
-};
+}
+/** @type {import('../../kit.mjs').Script} */
+export const earth = (c) => earthScript(c);
 
 // ---------------------------------------------------------------- Fire
 /** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
+export function* fireScript(c, release2 = () => P(c, 'air').x < 24.5 * TILE && P(c, 'air').grounded === 0) {
   // 1. onto Air's head once she is in place
   yield* until(c, () => c.has('airReady1'), 0, FOREVER, 'Air in place');
   yield* mount(c, 'air', -1);
@@ -107,7 +109,7 @@ const fire = function* (c) {
   while (c.me.y < 13 * TILE) yield* dropThrough(c);
   yield* go(c, 37, { tol: 4 });
   // 5. let go while the glider is over the lower chasm
-  yield* until(c, () => P(c, 'air').x < 24.5 * TILE && P(c, 'air').grounded === 0, 0, FOREVER, 'the flight to clear the gate');
+  yield* until(c, release2, 0, FOREVER, 'the flight to clear the gate');
   c.flag('released2');
   // 6. down to the bottom room and out over the last drawbridge once Earth holds it
   yield* go(c, 31, { tol: 3 });
@@ -115,12 +117,14 @@ const fire = function* (c) {
   yield* dropThrough(c);
   yield* go(c, 27);
   yield* until(c, () => open(c, 'b2') <= 4, 0, FOREVER, 'the last drawbridge');
-  yield* go(c, 9, { tol: 3 });
-};
+  yield* go(c, 8, { tol: 3 });
+}
+/** @type {import('../../kit.mjs').Script} */
+export const fire = (c) => fireScript(c);
 
 // ---------------------------------------------------------------- Air
 /** @type {import('../../kit.mjs').Script} */
-const air = function* (c) {
+export const air = function* (c) {
   // 1. stand for Fire to climb on
   yield* go(c, 8, { tol: 3 });
   c.flag('airReady1');

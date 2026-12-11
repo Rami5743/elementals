@@ -17,15 +17,15 @@ ticks). Measured: glide with a rider descends 0.47 tiles per tile at 0.106 tiles
 keep their left edge and extend rightward when shutting.
 
 ## What passes
-Full intended route solves (24.9 s, no gems yet), each player necessary (idle tests fail as they
-should). Flight 1 lands about x=22.4 on L1, flight 2 about x=15.5 on L2.
+`check`: no problems, solved in 24.7 s, each player necessary. Landings are rows of 1x1 hatches.
+Measured release windows (scratchpad window1.mjs / window2.mjs): flight 1 lands for Earth leaving
+the plate at ticks 38-137 (takeoff about 50), flight 2 for Fire leaving the seat at 966-1093.
+Early releases never kill (the gate shuts before take-off, or the stack slips out under it).
 
 ## What fails
-Nothing fails yet, but: solve time under 30 s, no gems, par still 6000, flight 2's release window
-only about 65-85 ticks (L2 grows from the FAR side while the glider lands on its far end), no
-shortcut scripts, no NOTES/meta, no recovery script.
+Nothing in `check`; still missing: gems, par, shortcut scripts (doorstop + walk-off at g1 and g2),
+NOTES.md, meta.json, hints/signs, recovery.mjs, solve time 24.7 s (aim 30+).
 
 ## Next thing to try
-Make the landings rows of 1x1 hatches (an upright door's top surface exists from the first tick
-of closing), so the window becomes the whole post-gate flight (about 95-105 ticks). Then shortcut
-scripts (doorstop walk-off at each gate, Fire dismount), gems via tools/gem-spots.mjs, NOTES, meta.
+Factor Air's script into phases so shortcut scripts can swap in a doorstop walk-off; add the two
+doorstop shortcuts; then gems via tools/gem-spots.mjs.
