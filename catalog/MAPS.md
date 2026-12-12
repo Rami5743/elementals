@@ -17839,3 +17839,53 @@ Entities:
   X  exit_9       exit       at (33,5)  fire
   X  exit_10      exit       at (35,5)  earth
 ```
+
+## Pawl (`pawl`) — 3p, core `a-head-under-the-raised-pan-keeps-the-tip-so-the-weight-can-leave`
+
+```
+Pawl (pawl) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ###....................##D##############
+10  ###....................##D##############
+11  ###......................D#*..........##
+12  ###......................D#.......l...##
+13  ###.........*............DDX#WWWW#######
+14  ###........*...........ppDDX...l########
+15  #XD..X...................=##LLL=.......#
+16  #XD.pX.@.@.............................#
+17  #####################==..L.............#
+18  #######################LL#LLLLL#....@..#
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (36,18)  water (7,16)  earth (9,16)
+Entities:
+  z  scale        seesaw     at (21,16.3125)  4x1  range 1.25
+  p  rider        plate      at (23,14)  2x1  -> gate
+  D  gate         door       at (25,9)  1x6  <- rider
+  p  plate        plate      at (4,16)  -> inner  weight heavy
+  l  lever        lever      at (34,12)  -> inner
+  D  inner        door       at (26,13)  1x2  <- plate, lever
+  l  fireLever    lever      at (31,14)  -> home
+  D  home         door       at (2,15)  1x2  <- fireLever
+  *  gem_8        gem        at (27,11)  fire
+  *  gem_9        gem        at (12,13)  water
+  *  gem_10       gem        at (11,14)  earth
+  "  sign_11      sign       at (4,10)  "A pan comes down only as far as the head under it."
+  "  sign_12      sign       at (4,11)  "The tall gate opens while someone stands on the raised pan."
+  X  exit_13      exit       at (1,15)  earth
+  X  exit_14      exit       at (27,13)  fire
+  X  exit_15      exit       at (5,15)  water
+```

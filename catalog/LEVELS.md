@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 316 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 317 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (107)
@@ -597,7 +597,7 @@ Totals: 79 campaign levels, 316 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (108)
+## 3 players — this repo (109)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1028,6 +1028,10 @@ Totals: 79 campaign levels, 316 in this repo, of which 11 now ship in the campai
   - idea: a launch pad in the mud. A gale rises out of the middle of a strip of mud, so the only way into it is on Earth's head, and no wind ever lifts Earth: he wades a partner out, the wind takes them off his head, and he stays where he is. Earth throws people up and can never be thrown, so his own way up has to be somebody else's wind, with him as the cargo.
   - ideas: launch-pad-in-the-mud, moat-picks-the-carrier, twist-backwards
   - features: ent:fan ent:plate ent:torch opt:fan:lifts-all opt:heavy-plate tile:lava tile:mud tile:water
+- **Pawl** `pawl` (3p: fire+water+earth) core=`a-head-under-the-raised-pan-keeps-the-tip-so-the-weight-can-leave` challenge=mind par=2700
+  - idea: a seesaw that keeps its tip with nobody on the other pan, because the raised pan rests on somebody's head.
+  - ideas: pawl-under-the-raised-pan, twist-order, twist-stranding
+  - features: ent:door ent:lever ent:plate ent:seesaw opt:heavy-plate opt:seesaw-range tile:lava tile:one-way tile:water
 
 ## 3 players — campaign (30)
 
