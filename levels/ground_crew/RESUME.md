@@ -6,10 +6,10 @@ A gale rises out of the middle of a mud strip under a low roof, so it can only b
 Pieces: hall (start) with mud strip + mud gale (torch-powered, to the loft), heavy plate H (lava gale), lava strip + lava gale (2.7, to the gallery); loft with Water's water-pocket plate (lava gale); gallery with the torch, exits, a chute back to the hall; loft -> gallery is a one-way crawl with a 4-tile drop.
 
 ## What passes
-level.json validates (`check`: level.json is valid, spawns safe).
+`check`: solved in 19.7 s, no deaths, all three co-op idle tests pass. Torch lights the mud gale, Water is thrown off Earth's head into the loft, Fire carries Earth up the lava gale.
 
 ## What fails
-`check`: the solution scripts failed: water could not stay on earth (first draft of solution.mjs).
+Too short: 19.7 s, under the 20 s floor. No NOTES.md, no gems, no shortcut scripts yet.
 
 ## Next
-Trace the mud-gale throw (`check --trace`), then the lava carry. Generator: scratchpad/ground_crew/gen.mjs.
+Add a real puzzle phase (not a walk) to reach ~30 s; then gems, shortcuts, NOTES.md, recovery.mjs.

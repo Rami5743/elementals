@@ -21,7 +21,7 @@ export const fire = function* (c) {
   yield* rideUpAndRight(c, inGallery, 'Fire into the gallery');
   yield* go(c, 31);                                            // the torch: the mud gale starts
   c.flag('torch');
-  yield* go(c, 33);                                            // down the chute
+  yield* go(c, 38);                                            // down the chute
   yield* until(c, () => grounded(c.me) && c.me.y > 15 * TILE, 0, 600, 'Fire down the chute');
   yield* go(c, 22);                                            // back over the lava to the west lip
   c.flag('fireAtLip');
@@ -30,10 +30,9 @@ export const fire = function* (c) {
   yield* go(c, 26.5, { noHop: true });
   yield* until(c, () => c.me.y < 7 * TILE, 0, 600, 'the gale to lift Fire and Earth');
   yield* rideUpAndRight(c, inGallery, 'Fire and Earth into the gallery');
-  yield* go(c, 32);
   c.flag('fireUp');
   yield* until(c, () => c.has('earthHome'), 0, 1200, 'Earth home');
-  yield* go(c, 35);
+  yield* go(c, 33);
 };
 
 /** Water: thrown up the mud gale from Earth's head, then keeps the lava gale on from the loft. */
@@ -65,8 +64,8 @@ export const earth = function* (c) {
   yield* climbOnto(c, 'fire');
   c.flag('earthAboard');
   yield* rideAlong(c, 'fire', () => inGallery(c.me) || (grounded(c.me) && c.me.y < 7 * TILE && c.bottom !== c.player('fire').y), 1800);
-  yield* until(c, () => c.has('fireUp') || (c.me.x + 13) / TILE > 31, IN_RIGHT, 600, 'Earth into the gallery');
-  yield* go(c, 37);
+  yield* until(c, () => c.bottom !== c.player('fire').y, IN_RIGHT, 600, 'Earth off Fire');
+  yield* go(c, 35);
   c.flag('earthHome');
 };
 
