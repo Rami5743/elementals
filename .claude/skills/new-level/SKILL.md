@@ -227,7 +227,9 @@ Before publishing, read the solve time `check` prints. **Under 20 seconds, go ba
 the level is too small, and the fix is another phase of the puzzle, not a longer walk. Thirty
 seconds or more is the mark to aim at, not a floor: a level between 20 and 30 seconds whose every
 phase is puzzle is finished, and stretching it with a phase that changes nothing is the padding the
-review checklist rejects (item 8).
+review checklist rejects (item 8). But design **for** 30: plan the level with a phase
+more than the core idea strictly needs, and if it still ends under 30, say in NOTES.md which further
+phase you tried and why it was not real puzzle. A level under 30 with no such line goes back.
 
 ```bash
 node kit.mjs check <id>
