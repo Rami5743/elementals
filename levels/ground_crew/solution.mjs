@@ -1,15 +1,22 @@
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, until } from '../../kit.mjs';
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until } from '../../kit.mjs';
 import { climbOnto, rideAlong } from '../_lib.mjs';
 
-const on = (c, id) => c.ent(id).s.on === 1;
-const grounded = (p) => p.grounded === 1;
+export const on = (c, id) => c.ent(id).s.on === 1;
+export const grounded = (p) => p.grounded === 1;
 const feetRow = (p) => (p.y + 30) / TILE;
-const inGallery = (p) => grounded(p) && feetRow(p) <= 7.01 && (p.x + 11) / TILE > 27.5;
-const inLoft = (p) => grounded(p) && feetRow(p) <= 5.01 && (p.x + 11) / TILE < 18;
+export const inGallery = (p) => grounded(p) && feetRow(p) <= 7.01 && (p.x + 11) / TILE > 27.5;
+export const inLoft = (p) => grounded(p) && feetRow(p) <= 5.01 && (p.x + 11) / TILE < 19;
+export const inHall = (p) => grounded(p) && p.y > 15 * TILE;
 
 /** Ride a gale up and steer right onto the ledge beside the top of the shaft. */
-function* rideUpAndRight(c, landed, what) {
+export function* rideUpAndRight(c, landed, what) {
   yield* until(c, () => landed(c.me), IN_RIGHT, 900, what);
+}
+
+/** Ride a partner's head until `done`, then step off towards `dir` onto the floor. */
+export function* rideThenStepOff(c, partner, done, dir, what) {
+  yield* rideAlong(c, partner, done, 1800);
+  yield* until(c, () => grounded(c.me) && c.bottom !== c.player(partner).y, dir, 300, what);
 }
 
 /** Fire: up on Earth's plate to light the torch, back down the chute, then carry Earth up. */
@@ -86,10 +93,121 @@ export const earth = function* (c) {
   c.flag('earthHome');
 };
 
+// ---- Shortcuts that must fail ----
+
+/** Earth ferries Fire over, holds the plate, and Fire lights the torch: the common opening. */
+const openFire = function* (c) {
+  yield* until(c, () => c.has('earthAtWestLip'), 0, 600, 'Earth in the mud');
+  yield* go(c, 4);
+  yield* climbOnto(c, 'earth');
+  c.flag('fireAboard');
+  yield* rideThenStepOff(c, 'earth', () => c.player('earth').x + 13 > 14.3 * TILE, IN_RIGHT, 'Fire off east');
+  c.flag('fireOff');
+  yield* go(c, 22);
+  yield* until(c, () => on(c, 'lava_gale'), 0, 1200, 'the lava gale');
+  yield* go(c, 26.5, { noHop: true });
+  yield* rideUpAndRight(c, inGallery, 'Fire into the gallery');
+  yield* go(c, 31);
+  c.flag('torch');
+};
+const openEarth = function* (c) {
+  yield* go(c, 5);
+  c.flag('earthAtWestLip');
+  yield* until(c, () => c.has('fireAboard'), 0, 600, 'Fire aboard');
+  yield* go(c, 14, { noHop: true });
+  yield* until(c, () => c.has('fireOff'), 0, 600, 'Fire off');
+  yield* go(c, 19);
+  yield* until(c, () => c.has('torch'), 0, 1800, 'the torch');
+};
+
+/** Water takes a running jump off the west bank at the mud gale, with the gale blowing. */
+const waterLeapsForTheGale = function* (c) {
+  yield* until(c, () => c.has('torch'), 0, 3000, 'the torch');
+  yield* go(c, 1);
+  yield* until(c, () => c.tx > 4.6, IN_RIGHT, 200, 'Water to the lip');
+  yield* until(c, () => inLoft(c.me), IN_RIGHT | IN_JUMP, 600, 'Water into the loft by herself');
+};
+
+/** Earth wades into the mud gale and hops in it, hoping it will take him. */
+const earthHopsInTheMudGale = function* (c) {
+  yield* openEarth(c);
+  yield* go(c, 9.5, { noHop: true });
+  for (let t = 0; t < 900; t++) {
+    if (c.me.y < 10 * TILE) return;
+    yield (t % 40 < 20 ? IN_JUMP : 0);
+  }
+  throw new Error('the mud gale never lifted Earth');
+};
+
+/** The obvious plan: Earth ferries both over and holds his plate, Fire flies Water up the lava gale. */
+const earthFerriesBoth = function* (c) {
+  yield* go(c, 5);
+  c.flag('earthAtWestLip');
+  yield* until(c, () => c.has('fireAboard'), 0, 600, 'Fire aboard');
+  yield* go(c, 14, { noHop: true });
+  yield* until(c, () => c.has('fireOff'), 0, 600, 'Fire off');
+  yield* go(c, 5, { noHop: true });
+  c.flag('earthBack');
+  yield* until(c, () => c.has('waterAboard'), 0, 600, 'Water aboard');
+  yield* go(c, 14, { noHop: true });
+  yield* until(c, () => c.has('waterOff'), 0, 600, 'Water off');
+  yield* go(c, 19);                                            // lava gale on
+  yield* until(c, () => c.has('torch'), 0, 3000, 'the torch');
+  yield* go(c, 21);                                            // and now he wants a ride too
+  yield* until(c, () => c.has('fireAtLip'), 0, 3000, 'Fire back at the lip');
+  yield* climbOnto(c, 'fire');
+  c.flag('earthAboard');
+};
+const fireFliesWaterUp = function* (c) {
+  yield* until(c, () => c.has('earthAtWestLip'), 0, 600, 'Earth in the mud');
+  yield* go(c, 4);
+  yield* climbOnto(c, 'earth');
+  c.flag('fireAboard');
+  yield* rideThenStepOff(c, 'earth', () => c.player('earth').x + 13 > 14.3 * TILE, IN_RIGHT, 'Fire off east');
+  c.flag('fireOff');
+  yield* go(c, 22);
+  c.flag('fireWaiting');
+  yield* until(c, () => c.has('waterOnFire') && on(c, 'lava_gale'), 0, 3000, 'Water aboard and the wind');
+  yield* go(c, 26.5, { noHop: true });
+  yield* rideUpAndRight(c, inGallery, 'Fire and Water into the gallery');
+  yield* go(c, 31);
+  c.flag('torch');
+  yield* go(c, 38);
+  yield* until(c, () => inHall(c.me), 0, 600, 'Fire down the chute');
+  yield* go(c, 22);
+  c.flag('fireAtLip');
+  yield* until(c, () => c.has('earthAboard'), 0, 3000, 'Earth aboard');
+  yield* go(c, 26.5, { noHop: true });
+  yield* until(c, () => c.me.y < 12 * TILE, 0, 900, 'a wind to lift Fire and Earth (Earth is off his plate, Water is not in the loft)');
+  yield* rideUpAndRight(c, inGallery, 'Fire and Earth into the gallery');
+};
+const waterRidesFire = function* (c) {
+  yield* until(c, () => c.has('earthBack'), 0, 1200, 'Earth back for her');
+  yield* go(c, 4);
+  yield* climbOnto(c, 'earth');
+  c.flag('waterAboard');
+  yield* rideThenStepOff(c, 'earth', () => c.player('earth').x + 13 > 14.3 * TILE, IN_RIGHT, 'Water off east');
+  c.flag('waterOff');
+  yield* go(c, 21);
+  yield* until(c, () => c.has('fireWaiting'), 0, 1200, 'Fire in the lava');
+  yield* climbOnto(c, 'fire');
+  c.flag('waterOnFire');
+  yield* rideThenStepOff(c, 'fire', () => inGallery(c.player('fire')), IN_RIGHT, 'Water into the gallery');
+  // The loft (her plate) is out of reach from the gallery: she can only wait here.
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
-    { elements: ['fire', 'water', 'earth'], scripts: { fire, water, earth } },
+    {
+      elements: ['fire', 'water', 'earth'],
+      scripts: { fire, water, earth },
+      shortcuts: [
+        { name: 'Water jumps off the west bank into the mud gale', scripts: { fire: openFire, earth: openEarth, water: waterLeapsForTheGale } },
+        { name: 'Earth hops in the mud gale to be lifted', scripts: { fire: openFire, earth: earthHopsInTheMudGale } },
+        { name: 'Fire flies Water up the lava gale on Earth\'s plate, then fetches Earth', scripts: { fire: fireFliesWaterUp, earth: earthFerriesBoth, water: waterRidesFire } },
+      ],
+    },
   ],
   roles: {
     'fire,water,earth': {
