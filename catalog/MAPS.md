@@ -17614,3 +17614,51 @@ Entities:
   "  sign_14      sign       at (3,3)  "A trapdoor opens while its plates are held. Whoever stands on it falls."
   "  sign_15      sign       at (3,4)  "Every pit drains to the gallery, and the chimney climbs back to the start."
 ```
+
+## Borrowed Wind (`borrowed_wind`) — 3p, core `earth-lets-go-of-the-wind-so-air-can-wind-the-far-clock-and-fly-back-for-him`
+
+```
+Borrowed Wind (borrowed_wind) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #................................#######
+ 4  #................................#######
+ 5  #................................#######
+ 6  #................................#######
+ 7  #................................#######
+ 8  #..........^^^^^^^^^^^^^^^^......#######
+ 9  #..........^^^^^^^^^^^^^^^^......#######
+10  #..........^^^^^^^^^^^^^^^^......#######
+11  #..*.......^^^^^^^^^^^^^^^^......#######
+12  #..........^^^^^^^^^^^^^^^^......DD.*.##
+13  #..........^^^^^^^^^^^^^^^^XX.X..DD...##
+14  #..@.@.@.p.^^^^^^^^^^^^^^^^XXpX..DD..T##
+15  ###########..^^^^^^^^^^^^^^#############
+16  ############.^^^^^^^^^^^^^^#############
+17  ############.^^^^^^^^^^^^^^#############
+18  #############^^^^^^^^^^^^^^#############
+19  #############^^*^^^^^^^^^^^#############
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (3,14)  fire (5,14)  air (7,14)
+Entities:
+  p  plate        plate      at (9,14)  -> gale, gale_low, door_out  weight heavy
+  ^  gale         fan        at (11,8)  16x7  <- plate, turbine  strength 2
+  ^  gale_low     fan        at (13,15)  14x5  <- plate, turbine  strength 2
+  T  turbine      turbine    at (37,14)  -> gale, gale_low  duration 690
+  D  door_out     door       at (33,12)  1x3  <- plate  invert
+  D  door_in      door       at (34,12)  1x3  <- hold
+  p  hold         plate      at (29,14)  -> door_in
+  X  exit_fire    exit       at (30,13)  fire
+  X  exit_earth   exit       at (28,13)  earth
+  X  exit_air     exit       at (27,13)  air
+  "  sign         sign       at (12,4)  "The turbine keeps the wind up for a while after Air lets go."
+  *  gem_fire     gem        at (3,11)  fire
+  *  gem_earth    gem        at (15,19)  earth
+  *  gem_air      gem        at (36,12)  air
+```

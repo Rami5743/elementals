@@ -137,6 +137,43 @@ const stackTop = function* (c) {
   yield* go(c, 28, { max: 300 });
 };
 
+/** After Air has wound the turbine, Fire flies back on its wind and carries Earth instead. */
+const earthRidesFire = function* (c) {
+  yield* go(c, 9);
+  yield* until(c, () => c.has('fireHolds') && c.has('airAtDoor'), 0, 3000, 'Fire and Air ready');
+  yield* go(c, 7.6);
+  yield* until(c, () => c.has('fireBack'), 0, 3000, 'Fire back for him');
+  yield* climbOnto(c, 'fire');
+  c.flag('aboard');
+  yield* wait(c, 900);
+};
+const fireFerries = function* (c) {
+  yield* until(c, () => on(c, 'gale') && c.has('airOver'), 0, 3000, 'the gale');
+  yield* go(c, 10.4);
+  yield* until(c, () => grounded(c.me) && X(c.me) > 27.3, IN_RIGHT, 900, 'Fire across');
+  yield* go(c, 29);
+  c.flag('fireHolds');
+  yield* until(c, () => c.has('airOut'), 0, 3000, 'Air out of the nook');
+  yield* until(c, () => X(c.me) < 10.35, IN_LEFT, 900, 'Fire back over the west bank');
+  yield* until(c, () => grounded(c.me) && c.me.y > 13 * TILE, 0, 300, 'Fire to land');
+  c.flag('fireBack');
+  yield* until(c, () => c.has('aboard'), 0, 600, 'Earth aboard');
+  yield* go(c, 30, { max: 900 });
+};
+const airWindsOnly = function* (c) {
+  yield* until(c, () => on(c, 'gale'), 0, 900, 'the gale');
+  yield* go(c, 10.4);
+  yield* until(c, () => grounded(c.me) && X(c.me) > 27.3, IN_RIGHT, 900, 'Air across');
+  c.flag('airOver');
+  yield* go(c, 32);
+  c.flag('airAtDoor');
+  yield* until(c, () => c.ent('door_out').s.open >= 90 && c.ent('door_in').s.open >= 90, 0, 1200, 'both nook doors');
+  yield* go(c, 37);
+  yield* go(c, 32.5);
+  c.flag('airOut');
+  yield* go(c, 27);
+};
+
 /** Air takes a run at the chasm with no wind at all. */
 const airGlides = function* (c) {
   yield* go(c, 6);                                            // Fire stands behind her at x=5
@@ -154,6 +191,7 @@ export const solutions = {
       { name: 'Earth climbs on Air beside his plate and they ride his own wind over', scripts: { earth: earthRidesOwnWind, air: airFerriesOnPlateWind, fire: idle } },
       { name: 'Air goes for the turbine while Earth still holds the wind', scripts: { earth: earthNeverLetsGo, fire: fireHoldsInner, air: airTriesTurbine } },
       { name: 'Earth climbs the east wall of the chasm off Fire on Air', scripts: { air: stackBase, fire: stackMiddle, earth: stackTop } },
+      { name: 'Fire flies back on the turbine wind and ferries Earth himself', scripts: { earth: earthRidesFire, fire: fireFerries, air: airWindsOnly } },
       { name: 'Air takes a running glide at the chasm with no wind', scripts: { air: airGlides, earth: idle, fire: idle } },
     ],
   }],

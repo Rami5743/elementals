@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 312 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 313 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (106)
@@ -593,7 +593,7 @@ Totals: 79 campaign levels, 312 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (106)
+## 3 players — this repo (107)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1016,6 +1016,10 @@ Totals: 79 campaign levels, 312 in this repo, of which 11 now ship in the campai
   - idea: a tunnel where nobody can pass anybody, whose only overtaking lane is to fall through somebody's home and climb round to the back, and the trapdoor you fall through opens only for whoever is standing between the two people holding it.
   - ideas: only-the-middle-falls-through, every-home-costs-a-holder, low-roof-no-jump, twist-order
   - features: ent:door ent:plate opt:heavy-plate opt:required:2 opt:wide-door tile:one-way
+- **Borrowed Wind** `borrowed_wind` (3p: fire+earth+air) core=`earth-lets-go-of-the-wind-so-air-can-wind-the-far-clock-and-fly-back-for-him` challenge=motor par=3000
+  - idea: a far clock that can only be wound while the near key lets go. Earth's heavy plate makes the gale over the chasm, and Earth is the one body that gale never lifts. The only other wind is a turbine on the far bank, and its door is shut for as long as Earth stands on his plate. So Air crosses on his wind and he switches it off. She winds the far turbine and flies **back** across on that borrowed wind to fetch him, and the return, the climb aboard and the carry all have to fit inside one run-down.
+  - ideas: far-clock-wound-only-while-the-key-lets-go, turbine-self-timer, twist-backwards, hold-switch
+  - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:turbine-timed
 
 ## 3 players — campaign (30)
 
