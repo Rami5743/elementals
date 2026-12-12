@@ -22,6 +22,7 @@ export const earth = function* (c) {
 /** Fire: cross on Earth's wind and hold the nook's inner door while Air is in there. */
 export const fire = function* (c) {
   yield* until(c, () => on(c, 'gale') && c.has('airOver'), 0, 3000, 'the gale and Air ahead');
+  yield* go(c, 10.4);                                         // hop over Earth on his plate
   yield* until(c, () => grounded(c.me) && X(c.me) > 27.3, IN_RIGHT, 900, 'Fire across the chasm');
   yield* go(c, 29);                                           // the hold plate
   c.flag('fireHolds');
@@ -32,6 +33,7 @@ export const fire = function* (c) {
 /** Air: over on Earth's wind, wind the far turbine, fly back on it and carry Earth over. */
 export const air = function* (c) {
   yield* until(c, () => on(c, 'gale'), 0, 900, 'the gale');
+  yield* go(c, 10.4);                                         // hop over Earth on his plate
   yield* until(c, () => grounded(c.me) && X(c.me) > 27.3, IN_RIGHT, 900, 'Air across the chasm');
   c.flag('airOver');
   yield* go(c, 32);
@@ -40,8 +42,9 @@ export const air = function* (c) {
   yield* go(c, 37);                                           // the turbine
   yield* go(c, 32.5);
   c.flag('airOut');
-  yield* until(c, () => grounded(c.me) && X(c.me) < 10.6 && c.me.y > 13 * TILE, IN_LEFT, 900, 'Air back on the west bank');
-  yield* go(c, 10.2);
+  yield* go(c, 27.3);                                         // hop over Fire
+  yield* until(c, () => X(c.me) < 10.35, IN_LEFT, 900, 'Air back over the west bank');
+  yield* until(c, () => grounded(c.me) && c.me.y > 13 * TILE, 0, 300, 'Air to land beside the plate');
   c.flag('airBack');
   yield* until(c, () => c.has('aboard'), 0, 600, 'Earth aboard');
   yield* until(c, () => X(c.me) > 27.6, IN_RIGHT, 900, 'Air and Earth over the chasm');
