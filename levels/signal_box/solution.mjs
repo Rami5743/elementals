@@ -59,8 +59,8 @@ const air = function* (c) {
   yield* go(c, 17); c.flag('airAt18');                             // onto the rock: Water jumps out
   yield* go(c, 23); c.flag('airAt22');                             // under the east grating
   yield* waitFlag(c, 'earthOnAir');
-  yield* go(c, 19); // Earth's gem, past the pad
-  yield* airCarry(c, 21, () => c.ent('stall').s.open >= 32, 'the stall to open'); // the scale
+  yield* airCarry(c, 20, () => c.ent('stall').s.open >= 32, 'the stall to open'); // the seat: Earth on the scale
+  yield* go(c, 18); // Earth's gem, past the seat
   yield* go(c, 23); c.flag('airAt22b');                            // onto the rock: Earth jumps out
   yield* waitFlag(c, 'earthOut');
   yield* go(c, 17);                                                // under the west grating
@@ -70,14 +70,25 @@ const air = function* (c) {
   yield* go(c, 17); c.flag('airAt18b');
   yield* waitFlag(c, 'waterOut2');
   yield* jump(c, 0); // up through the grating
-  yield* intoCellar(c, 25);
+  yield* intoCellar(c, 26);
 };
 
 // ---------------------------------------------------------------- Water: signalman and ladder
 export function* waterIntoBox(c) {
   yield* dropOntoAir(c, 17);
 }
+/** Nudge (one tick at a time) until centred on tile x, standing on whatever is underfoot. */
+export function* centreOn(c, x, max = 120) {
+  const goal = x * TILE + TILE / 2;
+  for (let t = 0; t < max; t++) {
+    const d = goal - c.cx;
+    if (Math.abs(d) <= 1.5 && Math.abs(c.me.vx) < 0.5) return;
+    yield t % 3 === 0 ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0;
+  }
+  throw new Error(`${c.me.element} could not centre on ${x} (at ${c.tx.toFixed(2)})`);
+}
 export function* outOfBox(c) {
+  yield* centreOn(c, Math.floor(c.tx)); // under the grating
   yield* jump(c, 0); // off Air's head, up through the grating
   yield* until(c, () => c.bottom === FLOOR && c.me.grounded === 1, 0, 90, 'onto the walkway');
 }
@@ -105,7 +116,7 @@ const water = function* (c) {
   yield* waitFlag(c, 'airAt18b');
   yield* outOfBox(c);
   c.flag('waterOut2');
-  yield* intoCellar(c, 26);
+  yield* intoCellar(c, 27);
 };
 
 // ---------------------------------------------------------------- Fire: the torch
@@ -131,7 +142,7 @@ const fire = function* (c) {
   yield* fireWest(c);
   yield* fireLights(c);
   yield* fireHome(c);
-  yield* intoCellar(c, 27);
+  yield* intoCellar(c, 28);
 };
 
 // ---------------------------------------------------------------- Earth: the scale and the stone
@@ -148,7 +159,7 @@ export function* earthStone(c) {
   yield* go(c, 35);
   yield* until(c, () => c.ent('stone').s.x >= 38 * TILE, IN_RIGHT, 600, 'the stone onto the plate');
   yield* waitFor(c, () => on(c, 'east_ice'), 'the east crossing');
-  yield* intoCellar(c, 28);
+  yield* intoCellar(c, 29);
   c.flag('earthHome');
 }
 const earth = function* (c) {
@@ -208,7 +219,7 @@ const fireWalksHome = function* (c) {
   yield* fireWest(c);
   yield* fireLights(c);
   yield* go(c, 16);
-  yield* intoCellar(c, 27);
+  yield* intoCellar(c, 28);
 };
 const airOnce = function* (c) {
   yield* airIntoBox(c);
@@ -246,7 +257,7 @@ const airScaleFirst = function* (c) {
   yield* go(c, 17); c.flag('airAt18');
   yield* go(c, 23); c.flag('airAt22');                             // under the east grating
   yield* waitFlag(c, 'earthOnAir');
-  yield* go(c, 21);                                                // the scale, before the torch
+  yield* go(c, 20);                                                // the scale, before the torch
   yield* waitFor(c, () => on(c, 'scale'), 'the scale');
   yield* wait(c, 30);
   yield* go(c, 23); c.flag('airAt22b');                            // onto the rock: Earth jumps out
@@ -258,7 +269,7 @@ const airScaleFirst = function* (c) {
   yield* go(c, 17); c.flag('airAt18b');
   yield* waitFlag(c, 'waterOut2');
   yield* jump(c, 0);
-  yield* intoCellar(c, 25);
+  yield* intoCellar(c, 26);
 };
 const waterAfterTheScale = function* (c) {
   yield* waterIntoBox(c);
@@ -276,7 +287,7 @@ const waterAfterTheScale = function* (c) {
   yield* waitFlag(c, 'airAt18b');
   yield* outOfBox(c);
   c.flag('waterOut2');
-  yield* intoCellar(c, 26);
+  yield* intoCellar(c, 27);
 };
 const earthScaleFirst = function* (c) {
   yield* waitFor(c, () => c.has('airAt18') && c.has('waterOut1'), 'the box free');
