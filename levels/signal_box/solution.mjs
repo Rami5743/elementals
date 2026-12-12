@@ -24,6 +24,7 @@ export function* intoCellar(c, x) {
 }
 
 // ---------------------------------------------------------------- Air: keeps the signal box
+// Box: rock at x17 (Water's side) and x23 (Earth's side), mist x18..22, pad over x20, scale over x21.
 export function* airIntoBox(c) {
   yield* go(c, 18);
   yield* drop(c);
@@ -31,41 +32,43 @@ export function* airIntoBox(c) {
   yield* go(c, 18);
   c.flag('airInBox');
 }
-export function* airThrow(c, flagName) {
-  yield* go(c, 19); // carries Water under the pad
-  yield* waitFor(c, () => on(c, 'pad'), 'the pad');
-  c.flag(flagName);
-}
-export function* airBackTo18(c, flagName) {
-  yield* go(c, 18);
-  c.flag(flagName);
+export function* airCarry(c, x, pred, what) {
+  yield* go(c, x);
+  yield* waitFor(c, pred, what);
 }
 const air = function* (c) {
   yield* airIntoBox(c);
   yield* waitFlag(c, 'waterOnAir');
-  yield* airThrow(c, 'padOn');
+  yield* airCarry(c, 20, () => on(c, 'pad'), 'the pad');           // first throw: west ice
   yield* waitFlag(c, 'fireWest');
-  yield* airBackTo18(c, 'airAt18');
+  yield* go(c, 18); c.flag('airAt18');                             // Water gets off and leaves
+  yield* waitFlag(c, 'earthInBox');
+  yield* go(c, 22); c.flag('airAt22');
+  yield* waitFlag(c, 'earthOnAir');
+  yield* airCarry(c, 21, () => c.ent('stall').s.open >= 32, 'the stall to open'); // the scale
+  yield* go(c, 22); c.flag('airAt22b');
+  yield* waitFlag(c, 'earthOut');
+  yield* go(c, 18);
   yield* waitFlag(c, 'waterOnAir2');
-  yield* airThrow(c, 'padOn2');
+  yield* airCarry(c, 20, () => on(c, 'pad'), 'the pad again');     // second throw: Fire home
   yield* waitFlag(c, 'fireHome');
-  yield* airBackTo18(c, 'airAt18b');
+  yield* go(c, 18); c.flag('airAt18b');
   yield* waitFlag(c, 'waterOut2');
   yield* jump(c, 0); // up through the grating
-  yield* intoCellar(c, 23);
+  yield* intoCellar(c, 25);
 };
 
 // ---------------------------------------------------------------- Water: signalman and ladder
 export function* waterIntoBox(c) {
   yield* go(c, 17);
-  yield* waitFor(c, () => c.has('airInBox'), 'Air in the box');
+  yield* waitFor(c, () => c.has('airInBox') && Math.abs(c.player('air').x / TILE - 18.2) < 0.5 && c.player('air').grounded === 1, 'Air at the west end of the box');
   yield* drop(c); // onto the rock beside the mist
   yield* until(c, () => c.me.grounded === 1 && c.bottom === BOX, 0, 200, 'Water to land in the box');
   yield* climbOnto(c, 'air');
 }
-export function* waterOutOfBox(c) {
+export function* outOfBox(c) {
   yield* jump(c, 0); // off Air's head, up through the grating
-  yield* until(c, () => c.bottom === FLOOR && c.me.grounded === 1, 0, 60, 'Water on the walkway');
+  yield* until(c, () => c.bottom === FLOOR && c.me.grounded === 1, 0, 90, 'onto the walkway');
 }
 export function* waterCarriesFire(c) {
   yield* go(c, 9); // the east bank of the pond, beside Fire
@@ -81,16 +84,17 @@ const water = function* (c) {
   yield* waterIntoBox(c);
   c.flag('waterOnAir');
   yield* waitFlag(c, 'airAt18');
-  yield* waterOutOfBox(c);
+  yield* outOfBox(c);
+  c.flag('waterOut1');
   yield* waterCarriesFire(c);
-  yield* go(c, 17); // swims home through the thawed west crossing
+  yield* go(c, 16); // swims home through the thawed west crossing
   yield* waitFlag(c, 'earthHome');
   yield* waterIntoBox(c);
   c.flag('waterOnAir2');
   yield* waitFlag(c, 'airAt18b');
-  yield* waterOutOfBox(c);
+  yield* outOfBox(c);
   c.flag('waterOut2');
-  yield* intoCellar(c, 24);
+  yield* intoCellar(c, 26);
 };
 
 // ---------------------------------------------------------------- Fire: the torch
@@ -116,27 +120,34 @@ const fire = function* (c) {
   yield* fireWest(c);
   yield* fireLights(c);
   yield* fireHome(c);
-  yield* intoCellar(c, 25);
+  yield* intoCellar(c, 27);
 };
 
-// ---------------------------------------------------------------- Earth: the stone
-export function* earthEast(c) {
+// ---------------------------------------------------------------- Earth: the scale and the stone
+export function* earthScale(c) {
+  yield* waitFor(c, () => torchLit(c) && c.has('airAt18') && c.has('waterOut1'), 'the torch, and the box free');
+  yield* go(c, 23);
+  c.flag('earthInBox');
+  yield* waitFlag(c, 'airAt22');
+  yield* drop(c); // onto the rock at the east end of the box
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === BOX, 0, 200, 'Earth to land in the box');
+  yield* climbOnto(c, 'air');
+  c.flag('earthOnAir');
+  yield* waitFlag(c, 'airAt22b');
+  yield* outOfBox(c);
+  c.flag('earthOut');
+}
+export function* earthStone(c) {
   yield* waitFor(c, () => on(c, 'east_ice'), 'the east crossing to freeze');
-  yield* go(c, 33);
-}
-export function* earthPushes(c) {
-  yield* waitFor(c, () => c.ent('stall').s.open >= 32, 'the stall door');
+  yield* go(c, 35);
   yield* until(c, () => c.ent('stone').s.x >= 38 * TILE, IN_RIGHT, 600, 'the stone onto the plate');
-}
-export function* earthHome(c) {
   yield* waitFor(c, () => on(c, 'east_ice'), 'the east crossing');
-  yield* intoCellar(c, 26);
+  yield* intoCellar(c, 28);
   c.flag('earthHome');
 }
 const earth = function* (c) {
-  yield* earthEast(c);
-  yield* earthPushes(c);
-  yield* earthHome(c);
+  yield* earthScale(c);
+  yield* earthStone(c);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
