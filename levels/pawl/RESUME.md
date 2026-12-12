@@ -8,10 +8,12 @@ ride up later with no one at the plate.
 
 ## What passes
 Design written (NOTES.md). Probe: a body at the lip under a raised pan holds the plank (d stays 42
-after the counterweight leaves).
+after the counterweight leaves). level.json validates (generator: scratchpad pawl/gen.mjs, copied
+below as the map in NOTES once final).
 
 ## What fails
-Nothing built yet.
+`check`: no solution.mjs yet.
 
 ## Next
-Write the generator in the scratchpad (pawl/gen.mjs), produce level.json, `node kit.mjs show pawl`.
+Write solution.mjs (Water via the walkway onto pan B, Earth onto A, Fire to the lip, Earth to the
+plate, Water in and pulls the lever; then Fire onto B, Earth onto A, Fire in).

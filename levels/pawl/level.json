@@ -1,0 +1,121 @@
+{
+ "id": "pawl",
+ "name": "Pawl",
+ "order": 412,
+ "description": "A seesaw holds its tip for as long as somebody stands under the raised pan.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 3600,
+ "hints": [
+  "Earth is the only weight that lifts one of you, and the only one who can hold the plate. He cannot do both.",
+  "A pan never crushes anyone. A pan that comes down onto a head stops there, however light the other side is.",
+  "Fire stands at the lip of his lava ledge, under the raised pan, so Earth can leave. Water goes up first and pulls the lever for Fire."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "#................#######################",
+  "#................#######################",
+  "#................#######################",
+  "#.............................##########",
+  "#.............................##########",
+  "#.................##WWWWW###############",
+  "#.......########..#######..............#",
+  "#......................................#",
+  "#.....##..........LLLLLL##.............#",
+  "#.....##..........########.............#",
+  "################..######################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   31,
+   18
+  ],
+  "water": [
+   4,
+   18
+  ],
+  "earth": [
+   5,
+   18
+  ]
+ },
+ "entities": [
+  {
+   "id": "scale",
+   "type": "seesaw",
+   "x": 16,
+   "y": 17.34375,
+   "w": 2,
+   "range": 6.625
+  },
+  {
+   "id": "plate",
+   "type": "plate",
+   "x": 2,
+   "y": 18,
+   "weight": "heavy",
+   "targets": [
+    "door"
+   ]
+  },
+  {
+   "id": "rider",
+   "type": "plate",
+   "x": 17,
+   "y": 14,
+   "targets": [
+    "door"
+   ]
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 26,
+   "y": 13,
+   "targets": [
+    "door"
+   ]
+  },
+  {
+   "id": "door",
+   "type": "door",
+   "x": 18,
+   "y": 12,
+   "h": 2,
+   "required": 2
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 28,
+   "y": 12
+  }
+ ]
+}
