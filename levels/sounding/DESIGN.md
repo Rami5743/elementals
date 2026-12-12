@@ -76,3 +76,17 @@ Air's ride: it is what sends her home.
 - *Fire walks out of the lava as soon as he lands.* The cage sinks back to the bottom with Air and
   the crate. Recovery: Fire goes round to the well mouth and rides again.
 - *Air pushes the crate off while the cage is moving.* It will not go: the ledge is a lip.
+
+## What changed while building (2026-12-12)
+
+The one-crate draft solved in about 8 s, under the 20 s floor, so the dial got a second lava
+step and the shaft a second slot: deep step = upper slot, shallow step = lower slot. Then:
+
+- A probe showed a crate could be tipped into a plain slot in passing (holding right as the cage
+  rode by), so each slot got a lid held open only by Fire standing on its step.
+- The lower lid also needs the upper slot full, so the far-looking slot comes first and Fire has to
+  go round to reach the shallow step: the counter-intuitive order and the second phase.
+- Crates on the landing could be pushed into dead corners, so the cage's stops became pits, crate 1
+  starts on the cage, and crate 2 drops from a shelf straight onto it.
+- The second coined idea (`unloading-at-the-halt-sends-the-cage-on`) was dropped: Two Baths already
+  has "the delivery is the ride up".

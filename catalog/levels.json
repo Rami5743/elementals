@@ -11418,6 +11418,38 @@
   ]
  },
  {
+  "id": "sounding",
+  "name": "Sounding",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-deeper-fire-stands-in-his-lava-the-higher-airs-cage-stops",
+  "ideas": [
+   "deeper-catch-stops-the-cage-higher",
+   "own-liquid-floats-the-rope",
+   "twist-order"
+  ],
+  "order": 413,
+  "line": "the deeper Fire stands, the higher the cage stops. Fire's pan and Air's cage hang on one rope, and Fire's pan sinks into a well with two lava steps in it, a shallow one under its left half and a deep one under its right. His own lava catches Fire on the way down and the rope stops there, so the cage opposite stops at a height equal to his depth: four up when he stands on the shallow step, ten up when he stands on the deep one. That is how the two crates get into their slots, and the slot that looks far has to come first.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:plate",
+   "ent:pulley",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "springboard",
   "name": "Springboard",
   "source": "mine",
