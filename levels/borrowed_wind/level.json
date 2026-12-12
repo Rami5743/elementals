@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3000,
   "hints": [
     "Earth on the plate makes the wind. Fire and Air can walk on it; Earth can only ride on Air.",
     "The turbine door across the chasm is shut while Earth holds his plate.",
@@ -90,7 +90,7 @@
       "type": "turbine",
       "x": 37,
       "y": 14,
-      "duration": 720,
+      "duration": 690,
       "targets": [
         "gale",
         "gale_low"
@@ -140,6 +140,27 @@
       "element": "air",
       "x": 27,
       "y": 13
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 3,
+      "y": 11
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 15,
+      "y": 19
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 36,
+      "y": 12
     }
   ]
 }

@@ -4,10 +4,10 @@
 Earth's heavy plate keeps a gale blowing over a 16-tile chasm, but the far turbine's door opens only while he lets go of it. So Air flies over on his wind, winds the far turbine, and flies back on that borrowed wind to carry Earth across before it runs down (Fire holds the nook's second door).
 
 ## What passes
-`node kit.mjs check borrowed_wind`: solved in 21.6 s, no deaths, all three co-op idle tests pass. No problems.
+`node kit.mjs check borrowed_wind`: solved in 22.8 s (par 50 s), 3/3 gems, no deaths, co-op idle tests, and 4 shortcut scripts all fail for the right reason. Turbine window: 690-tick run-down, the round trip uses 543, slack 147 ticks (2.45 s).
 
 ## What fails
-Nothing yet. Still missing: gems (one per player), par (2x solve, rounded to 300), the window measurement, shortcut scripts, recovery.mjs, NOTES.md, meta.json, novelty.
+Nothing in check. Still to do: recovery.mjs, NOTES.md, meta.json, novelty, review checklist, build + catalog.
 
 ## Next
-Measure the turbine window's slack and set the duration so the round trip has at least 1.5 s spare; then shortcuts and gems.
+Write levels/borrowed_wind/recovery.mjs (late round trip falls into the chasm and retries; Earth lets go too early; Fire leaves the hold with Air inside; Air stranded west).
