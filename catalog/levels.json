@@ -7189,6 +7189,40 @@
   ]
  },
  {
+  "id": "heavy_shadow",
+  "name": "Heavy Shadow",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-bridge-stands-only-under-a-heavy-load-in-flight",
+  "ideas": [
+   "bridge-stands-under-a-heavy-flier",
+   "two-weights-trade-posts",
+   "glide-passenger"
+  ],
+  "order": 408,
+  "line": "a bridge held up from the sky. Heavy plates hang along Air's glide line over the pit, out of everyone's reach, and they hold up the bridge's spans, so the bridge stands only while something heavy is flying over it. Air on her own is light and casts no shadow. With Earth on her head every span closes as she launches and each one falls away behind her as she passes it. Fire and Water cross on foot in her wake. (New idea key: `bridge-stands-under-a-heavy-flier`.)",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "held_aloft",
   "name": "Held Aloft",
   "source": "mine",

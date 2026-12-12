@@ -310,10 +310,10 @@ export const solutions = {
   }],
   roles: {
     'fire,water,earth,air': {
-      fire: 'One of the two hands on the lift, then a runner in the shadow.',
-      water: 'The other hand on the lift, then a runner in the shadow.',
-      earth: 'Puts the stone on the ground span, then rides Air as the weight in the sky.',
-      air: 'The only flier: carries Earth over the pit so his shadow holds the bridge.',
+      fire: 'One of the lift’s two hands, for both trips; then a runner in the wake of the flight.',
+      water: 'The lift’s other hand, for both trips; then a runner in the wake of the flight.',
+      earth: 'Rides up alone to push the stone off the ledge onto the keeper’s grating, then rides Air as the weight in the sky.',
+      air: 'The only flier: carries Earth over the pit so that his weight holds the bridge up under her.',
     },
   },
 };
