@@ -4,10 +4,10 @@
 Earth's heavy plate keeps a gale blowing over a 16-tile chasm, but the far turbine's door opens only while he lets go of it. So Air flies over on his wind, winds the far turbine, and flies back on that borrowed wind to carry Earth across before it runs down (Fire holds the nook's second door).
 
 ## What passes
-Design written (DESIGN.md). No level.json yet (still the kit's starter).
+level.json validates (generator: scratchpad borrowed_wind/gen.mjs; full design in DESIGN.md).
 
 ## What fails
-Nothing run yet.
+`air timed out waiting for Air across the chasm at tick 987 (at 8.78)`: Earth on the plate at x=9 blocks Air's walk.
 
 ## Next
-Write the generator in the scratchpad (borrowed_wind/gen.mjs), produce level.json, run `node kit.mjs show borrowed_wind`.
+Air hops over Earth with go() before walking into the gale; then follow the scripts through the turbine round trip.
