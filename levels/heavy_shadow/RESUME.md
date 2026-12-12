@@ -7,10 +7,10 @@ exactly two heavy things, so the stone keeps the ground span and Earth rides Air
 while Fire and Water (who sent the lift up together) run across behind them.
 
 ## What passes
-`node kit.mjs check heavy_shadow`: no problems, solved in 15.3 s (scratch par 60 s), no gems yet.
+`node kit.mjs check heavy_shadow`: no problems, solved in 17.4 s (scratch par 60 s), no gems yet. The stone now starts on the launch ledge; Earth rides up on Air and pushes it down onto the ground-span plate.
 
 ## What fails
-Nothing fails, but the level is too short (15.3 s < 20 s floor) and has no gems, shortcuts,
+Nothing fails, but the level is too short (17.4 s < 20 s floor) and has no gems, shortcuts,
 recovery script, NOTES, meta or hints yet.
 
 ## Next
