@@ -7,10 +7,10 @@ exactly two heavy things, so the stone keeps the ground span and Earth rides Air
 while Fire and Water (who sent the lift up together) run across behind them.
 
 ## What passes
-`node kit.mjs check heavy_shadow`: no problems, solved in 23.1 s, par 50 s, 4/4 gems. Stone starts in the ledge doorway, so Earth rides up alone first; two lift trips.
+`node kit.mjs check heavy_shadow`: no problems, 22.9 s, par 50 s, 4/4 gems, 3 shortcut scripts fail for the intended reasons. The stone lands on a one-tile grating that holds the keeper plate (no hats from the fall).
 
 ## What fails
-Nothing fails. Still missing: shortcut scripts, recovery.mjs, NOTES.md, meta.json, hints, signs.
+Nothing fails. Still missing: recovery.mjs, NOTES.md, meta.json, hints, signs, novelty, build, catalog.
 recovery script, NOTES, meta or hints yet.
 
 ## Next

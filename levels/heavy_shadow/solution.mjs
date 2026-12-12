@@ -30,7 +30,7 @@ export function* boardUnderTheRoof(c) {
 
 /** A runner: from the near span, east through the shadow onto the far bank. */
 export function* runTheShadow(c, home) {
-  yield* go(c, 21.5, { tol: 6 });
+  yield* go(c, 22.5, { tol: 6 });
   yield* until(c, () => c.ent('span2').s.open === 0, 0, 3000, 'the shadow to reach the first span');
   yield* until(c, () => c.tx >= 29.5 && c.me.grounded === 1, IN_RIGHT, 300, 'over the shadow onto the far bank');
   c.flag(c.me.element + 'Across');
@@ -115,9 +115,9 @@ function* hand(c, plate, home, last) {
   if (!last) {
     yield* go(c, 19);
     yield* hop(c);                                               // her gem over the near span
-    yield* go(c, 22);
+    yield* go(c, 23);
     c.flag('waterGone');
-    yield* until(c, () => c.player('fire').x / TILE > 19, 0, 600, 'fire behind her');
+    yield* until(c, () => c.player('fire').x / TILE > 20, 0, 600, 'fire behind her');
     c.flag('ready');
   }
   yield* runTheShadow(c, home);
@@ -126,12 +126,168 @@ function* hand(c, plate, home, last) {
 const fire = (c) => hand(c, 8, 36, true);
 const water = (c) => hand(c, 10, 38, false);
 
+// ---- Shortcuts that must fail ----------------------------------------------------------------
+
+/** Earth: up alone, the stone over the edge, then stays on the ledge (a shortcut helper). */
+function* earthClearsTheDoorway(c) {
+  yield* ontoTheLift(c);
+  c.flag('trip1');
+  yield* until(c, () => liftUp(c), 0, 1200, 'the lift to the ledge');
+  yield* until(c, () => c.ent('stone').s.y > 3 * TILE || c.tx > 11.62, IN_RIGHT, 600, 'the stone over the edge');
+  c.flag('earthUp');
+  yield* until(c, () => c.ent('keep').s.on === 1, 0, 200, 'the stone onto the keeper plate');
+  c.flag('stoneKept');
+}
+
+/** Earth clears the doorway and steps down off the end of the ledge, out of Air's way. */
+function* earthStepsDown(c) {
+  yield* earthClearsTheDoorway(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 12 * TILE, IN_RIGHT, 300, 'down off the ledge');
+  yield* go(c, 14);
+}
+
+/** A runner who sets off the moment Air leaves the ledge, whatever she is carrying. */
+function* runOnLaunch(c, plate) {
+  yield* waitFlag(c, 'trip1');
+  yield* go(c, plate);
+  yield* waitFlag(c, 'earthUp');
+  yield* go(c, plate === 8 ? 7 : 11);
+  yield* waitFlag(c, 'trip2');
+  yield* go(c, plate);
+  yield* waitFlag(c, 'onLedge');
+  yield* waitFlag(c, 'stoneKept');
+  yield* go(c, 14);
+  yield* hopTheShaft(c);
+  yield* go(c, plate === 8 ? 20 : 22);
+  yield* until(c, () => c.player('air').x / TILE > 12.5, 0, 3000, 'Air to take off');
+  yield* until(c, () => c.tx >= 29.5 && c.me.grounded === 1, IN_RIGHT, 300, 'over the pit onto the far bank');
+  yield* go(c, plate === 8 ? 36 : 38);
+}
+
+/** Air: up on the second trip and off the ledge alone: nothing heavy in the sky. */
+function* airFliesAlone(c) {
+  yield* waitFlag(c, 'earthUp');
+  yield* until(c, () => c.ent('lift').s.y >= 13 * TILE - 0.5, 0, 1200, 'the lift back down');
+  yield* ontoTheLift(c);
+  c.flag('trip2');
+  yield* until(c, () => liftUp(c), 0, 1200, 'the lift to the ledge');
+  yield* go(c, 4.2);
+  c.flag('onLedge');
+  yield* waitFlag(c, 'stoneKept');
+  yield* glideEast(c);
+  yield* go(c, 32);
+}
+
+/** Earth: the stone onto the keeper, down off the ledge, onto Fire's head at the end of the
+ *  near span, and off it at the top of Fire's jump, up into the plates over the pit. */
+function* earthThrownIntoTheSky(c) {
+  yield* earthClearsTheDoorway(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === HALL, IN_RIGHT, 300, 'down off the ledge');
+  yield* go(c, 14);
+  yield* hopTheShaft(c);
+  yield* go(c, 20);
+  yield* waitFlag(c, 'fireUnder');
+  yield* climbAboard(c, 'fire');
+  c.flag('earthOnFire');
+  yield* waitFlag(c, 'fireJumps');
+  yield* wait(c, 14);                                            // near the top of Fire's jump
+  yield* until(c, () => c.me.grounded === 1, IN_JUMP, 200, 'the throw');
+}
+function* fireThrowsEarth(c) {
+  yield* waitFlag(c, 'trip1');
+  yield* go(c, 8);
+  yield* waitFlag(c, 'stoneKept');
+  yield* go(c, 14);
+  yield* hopTheShaft(c);
+  yield* go(c, 21.5);
+  c.flag('fireUnder');
+  yield* waitFlag(c, 'earthOnFire');
+  c.flag('fireJumps');
+  yield* wait(c, 1, IN_JUMP);
+  yield* until(c, () => c.me.grounded === 1, IN_JUMP, 200, 'the jump');
+  yield* until(c, () => c.tx >= 29.5 && c.me.grounded === 1, IN_RIGHT, 300, 'over the pit');
+  yield* go(c, 36);
+}
+function* waterRunsUnderTheThrow(c) {
+  yield* waitFlag(c, 'trip1');
+  yield* go(c, 10);
+  yield* waitFlag(c, 'stoneKept');
+  yield* go(c, 14);
+  yield* hopTheShaft(c);
+  yield* go(c, 18);
+  yield* waitFlag(c, 'fireJumps');
+  yield* until(c, () => c.tx >= 29.5 && c.me.grounded === 1, IN_RIGHT, 300, 'over the pit');
+  yield* go(c, 38);
+}
+
+/** The wrong plan: Air takes the stone off the keeper's grating and flies it; Earth, boosted up
+ *  onto the grating from Water's head, keeps the near span instead. */
+function* earthKeepsTheNearSpan(c) {
+  yield* earthClearsTheDoorway(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === HALL, IN_RIGHT, 300, 'down off the ledge');
+  yield* go(c, 14.4);
+  yield* waitFlag(c, 'airHasTheStone');
+  yield* waitFlag(c, 'waterUnder');
+  yield* climbAboard(c, 'water');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 10 * TILE, IN_JUMP | IN_LEFT, 200, 'up onto the keeper’s grating');
+  c.flag('earthKeeps');
+  yield* until(c, () => c.has('fireAcross') && c.has('waterAcross'), 0, 3000, 'the runners across');
+  yield* go(c, 14);                                              // ...and then he has to leave his post
+  yield* hopTheShaft(c);
+  yield* until(c, () => c.tx >= 29.5 && c.me.grounded === 1, IN_RIGHT, 400, 'over the pit');
+  yield* go(c, 34);
+}
+function* airFliesTheStone(c) {
+  yield* waitFlag(c, 'stoneKept');
+  yield* go(c, 12);                                              // under the keeper's grating
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 10 * TILE, IN_JUMP, 120, 'up through the grating');
+  if (c.ent('stone').s.y > 9 * TILE) throw new Error('air did not get the stone');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === HALL, IN_LEFT, 200, 'down off the grating, wearing it');
+  c.flag('airHasTheStone');
+  yield* until(c, () => c.ent('lift').s.y >= 13 * TILE - 0.5, 0, 1200, 'the lift back down');
+  yield* go(c, 2.3);
+  yield* ontoTheLift(c);
+  c.flag('trip2');
+  yield* until(c, () => liftUp(c), 0, 1200, 'the lift to the ledge');
+  yield* go(c, 4.2);
+  c.flag('onLedge');
+  yield* waitFlag(c, 'runnersReady');
+  yield* glideEast(c);
+  yield* go(c, 32);
+}
+function* handThenRunner(c, plate) {
+  yield* waitFlag(c, 'trip1');
+  yield* go(c, plate);
+  yield* waitFlag(c, 'earthUp');
+  yield* go(c, plate === 8 ? 7 : 11);
+  if (plate === 10) {                                            // Water is Earth's step up to the grating
+    yield* waitFlag(c, 'airHasTheStone');
+    yield* go(c, 13);
+    c.flag('waterUnder');
+    yield* waitFlag(c, 'earthKeeps');
+  }
+  yield* waitFlag(c, 'trip2');
+  yield* go(c, plate);
+  yield* waitFlag(c, 'onLedge');
+  yield* until(c, () => c.ent('keep').s.on === 1, 0, 1200, 'the near span');
+  yield* go(c, 14);
+  yield* hopTheShaft(c);
+  yield* go(c, plate === 8 ? 21 : 23);
+  c.flag(plate === 8 ? 'fireReady' : 'waterReady');
+  if (plate === 10) { yield* waitFlag(c, 'fireReady'); c.flag('runnersReady'); }
+  yield* runTheShadow(c, plate === 8 ? 36 : 38);
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Air flies alone and the runners go', scripts: { earth: earthStepsDown, air: airFliesAlone, fire: (c) => runOnLaunch(c, 8), water: (c) => runOnLaunch(c, 10) } },
+      { name: 'Earth is thrown up into the sky plates from Fire’s head', scripts: { earth: earthThrownIntoTheSky, fire: fireThrowsEarth, water: waterRunsUnderTheThrow, air: (c) => wait(c, 6000) } },
+      { name: 'The stone flies and Earth keeps the near span', scripts: { earth: earthKeepsTheNearSpan, air: airFliesTheStone, fire: (c) => handThenRunner(c, 8), water: (c) => handThenRunner(c, 10) } },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {
