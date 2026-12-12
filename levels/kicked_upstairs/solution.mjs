@@ -8,15 +8,16 @@ import { FOREVER, IN_DOWN, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbO
 
 const FOOT = 7;        // the draught's column, under the pocket mouth
 const MOUTH = 6;       // the pocket's two-tall mouth tile
-const BUTTON = 1;      // the clock, at the pocket's dead end
+const BUTTON = 4;      // the clock, at the pocket's dead end
 const GRATING = 24;    // the hole in the shelf floor
 const ICE = 29;        // the ice wall in front of Air's turbine
 const GA = 32;         // Fire's door downstairs
 
+const gaOpen = (c) => c.ent('ga').s.open >= 180;
 const clockOn = (c) => c.ent('clock').s.on === 1;
 const inPocket = (c, p = c.me) => p.x < 7 * TILE && p.y > 14.5 * TILE && p.y < 17 * TILE;
-const onShelf = (c, p = c.me) => p.x > 20.6 * TILE && p.y < 11 * TILE && p.y > 6 * TILE;
-const downstairs = (c, p = c.me) => p.x > 19.5 * TILE && p.y > 12.5 * TILE;
+const onShelf = (c, p = c.me) => p.x > 20.6 * TILE && p.y < 12 * TILE && p.y > 7 * TILE;
+const downstairs = (c, p = c.me) => p.x > 19.5 * TILE && p.y > 13.5 * TILE;
 const fireOnHead = (c) => {
   const f = c.player('fire'), a = c.player('air');
   return Math.abs(f.y + 30 - a.y) < 4 && Math.abs(f.x + 11 - (a.x + 10)) < 21;
@@ -67,16 +68,16 @@ const fire = [
     done: (c) => downstairs(c),
     *run(c) {
       yield* go(c, GRATING);
-      yield* until(c, () => c.me.y > 12.5 * TILE, IN_DOWN, 60, 'the drop');
+      yield* until(c, () => c.me.y > 13.5 * TILE, IN_DOWN, 60, 'the drop');
       yield* until(c, () => c.me.grounded === 1, 0, 200, 'the undercroft floor');
     },
   },
   {
     say: 'Waiting at my door for your turbine',
-    done: (c) => c.ent('ga').s.open >= 200,
+    done: (c) => gaOpen(c),
     *run(c) {
       yield* go(c, GA - 1);
-      yield* until(c, () => c.ent('ga').s.open >= 200, 0, FOREVER, 'my door');
+      yield* until(c, () => gaOpen(c), 0, FOREVER, 'my door');
     },
   },
   goHome(36),
@@ -98,7 +99,7 @@ const air = [
     undoable: true,
     done: (c) => onShelf(c),
     *run(c) {
-      yield* until(c, () => c.me.y < 4 * TILE, 0, 400, 'the top of the draught');
+      yield* until(c, () => c.me.y < 5.2 * TILE, 0, 400, 'the top of the draught');
       yield* until(c, () => onShelf(c) && c.me.grounded === 1, IN_RIGHT | IN_JUMP, 400, 'the shelf');
     },
   },
@@ -112,10 +113,10 @@ const air = [
   },
   {
     say: 'Spinning the turbine for your door',
-    done: (c) => c.ent('ga').s.open >= 200 || c.player('fire').inDoor === 1,
+    done: (c) => gaOpen(c) || c.player('fire').inDoor === 1,
     *run(c) {
       yield* go(c, 33);
-      yield* until(c, () => c.ent('ga').s.open >= 200, 0, 300, 'Fire\'s door');
+      yield* until(c, () => gaOpen(c), 0, 300, 'Fire\'s door');
     },
   },
   goHome(37),
