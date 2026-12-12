@@ -1,0 +1,578 @@
+{
+  "id": "heavy_shadow",
+  "name": "Heavy Shadow",
+  "order": 408,
+  "description": "The bridge is only there under something heavy flying over it.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Look up: the plates over the pit are heavy ones. Air on her own is too light to hold them.",
+    "There are two heavy things and two posts: one keeps the near span from the grating, the other has to be on Air’s head in the sky.",
+    "Earth rides up alone and pushes the stone down onto the grating. Then Air comes up, Earth climbs on her, and Fire and Water run across behind them."
+  ],
+  "tiles": [
+    "########################################",
+    "##.....................................#",
+    "##.....................................#",
+    "##.=########...........................#",
+    "##.....................................#",
+    "##.....................................#",
+    "##.....................................#",
+    "##.....................................#",
+    "##.....................................#",
+    "##..........=..........................#",
+    "##.....................................#",
+    "##.....................................#",
+    "##.....................................#",
+    "##.############..............###########",
+    "###############..............###########",
+    "###############..............###########",
+    "###############..............###########",
+    "###############..............###########",
+    "###############..............###########",
+    "###############..............###########",
+    "###############.########################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      5,
+      12
+    ],
+    "earth": [
+      3,
+      12
+    ],
+    "fire": [
+      7,
+      12
+    ],
+    "water": [
+      11,
+      12
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "keep",
+      "type": "plate",
+      "x": 12,
+      "y": 8,
+      "weight": "heavy",
+      "targets": [
+        "span0"
+      ]
+    },
+    {
+      "id": "h1",
+      "type": "plate",
+      "x": 8,
+      "y": 12,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "h2",
+      "type": "plate",
+      "x": 10,
+      "y": 12,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 2,
+      "y": 13,
+      "w": 1,
+      "path": [
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "speed": 2,
+      "required": 2
+    },
+    {
+      "id": "ladder",
+      "type": "elevator",
+      "x": 15,
+      "y": 20,
+      "w": 1,
+      "path": [
+        [
+          15,
+          20
+        ],
+        [
+          15,
+          13
+        ]
+      ],
+      "mode": "loop",
+      "pause": 60,
+      "speed": 1.5
+    },
+    {
+      "id": "span0",
+      "type": "door",
+      "x": 16,
+      "y": 13,
+      "w": 8,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "span1",
+      "type": "door",
+      "x": 24,
+      "y": 13,
+      "w": 3,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "span2",
+      "type": "door",
+      "x": 27,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "sky0",
+      "type": "plate",
+      "x": 14,
+      "y": 1,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky1",
+      "type": "plate",
+      "x": 14,
+      "y": 2,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky2",
+      "type": "plate",
+      "x": 15,
+      "y": 2,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky3",
+      "type": "plate",
+      "x": 16,
+      "y": 2,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky4",
+      "type": "plate",
+      "x": 16,
+      "y": 3,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky5",
+      "type": "plate",
+      "x": 17,
+      "y": 3,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky6",
+      "type": "plate",
+      "x": 18,
+      "y": 3,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky7",
+      "type": "plate",
+      "x": 18,
+      "y": 4,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky8",
+      "type": "plate",
+      "x": 19,
+      "y": 4,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky9",
+      "type": "plate",
+      "x": 20,
+      "y": 4,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky10",
+      "type": "plate",
+      "x": 20,
+      "y": 5,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky11",
+      "type": "plate",
+      "x": 21,
+      "y": 4,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky12",
+      "type": "plate",
+      "x": 21,
+      "y": 5,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky13",
+      "type": "plate",
+      "x": 22,
+      "y": 5,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky14",
+      "type": "plate",
+      "x": 22,
+      "y": 6,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky15",
+      "type": "plate",
+      "x": 23,
+      "y": 5,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky16",
+      "type": "plate",
+      "x": 23,
+      "y": 6,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky17",
+      "type": "plate",
+      "x": 24,
+      "y": 6,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky18",
+      "type": "plate",
+      "x": 24,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky19",
+      "type": "plate",
+      "x": 25,
+      "y": 6,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky20",
+      "type": "plate",
+      "x": 25,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky21",
+      "type": "plate",
+      "x": 26,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky22",
+      "type": "plate",
+      "x": 27,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky23",
+      "type": "plate",
+      "x": 27,
+      "y": 8,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky24",
+      "type": "plate",
+      "x": 28,
+      "y": 8,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky25",
+      "type": "plate",
+      "x": 29,
+      "y": 8,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky26",
+      "type": "plate",
+      "x": 29,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky27",
+      "type": "plate",
+      "x": 30,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky28",
+      "type": "plate",
+      "x": 31,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky29",
+      "type": "plate",
+      "x": 31,
+      "y": 10,
+      "weight": "heavy",
+      "targets": [
+        "span1",
+        "span2"
+      ]
+    },
+    {
+      "id": "sky30",
+      "type": "plate",
+      "x": 32,
+      "y": 10,
+      "weight": "heavy",
+      "targets": [
+        "span2"
+      ]
+    },
+    {
+      "id": "sky31",
+      "type": "plate",
+      "x": 33,
+      "y": 10,
+      "weight": "heavy",
+      "targets": [
+        "span2"
+      ]
+    },
+    {
+      "id": "sky32",
+      "type": "plate",
+      "x": 33,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "span2"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 6,
+      "text": "The bridge only stands under something heavy flying over it."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 8,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 19,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 11,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 29,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 34,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 36,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 38,
+      "y": 11
+    }
+  ]
+}

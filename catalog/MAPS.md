@@ -17709,3 +17709,88 @@ Entities:
   *  gem_earth    gem        at (15,19)  earth
   *  gem_air      gem        at (36,12)  air
 ```
+
+## Heavy Shadow (`heavy_shadow`) — 4p, core `the-bridge-stands-only-under-a-heavy-load-in-flight`
+
+```
+Heavy Shadow (heavy_shadow) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##.........*..p........................#
+ 2  ##.O..........ppp......................#
+ 3  ##.=########....ppp....................#
+ 4  ##................pppp.................#
+ 5  ##..................pppp...............#
+ 6  ##....................pppp.............#
+ 7  ##......................pppp...........#
+ 8  ##..........p..............ppp.........#
+ 9  ##..........=................ppp.......#
+10  ##......*..........*...........ppp.....#
+11  ##...........................*..XpX.X.X#
+12  ##.@.@.@p.p@....................X.X.X.X#
+13  ##E############.DDDDDDDDDDDDD###########
+14  ###############..............###########
+15  ###############..............###########
+16  ###############..............###########
+17  ###############..............###########
+18  ###############..............###########
+19  ###############..............###########
+20  ###############E########################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (5,12)  earth (3,12)  fire (7,12)  water (11,12)
+Entities:
+  O  stone        boulder    at (3,2)
+  p  keep         plate      at (12,8)  -> span0  weight heavy
+  p  h1           plate      at (8,12)  -> lift
+  p  h2           plate      at (10,12)  -> lift
+  E  lift         elevator   at (2,13)  <- h1, h2 (needs 2)  speed 2  path (2,13)-(2,3)
+  E  ladder       elevator   at (15,20)  mode loop  speed 1.5  pause 60  path (15,20)-(15,13)
+  D  span0        door       at (16,13)  8x1  <- keep  invert
+  D  span1        door       at (24,13)  3x1  <- sky0, sky1, sky2, sky3, sky4, sky5, sky6, sky7, sky8, sky9, sky10, sky11, sky12, sky13, sky14, sky15, sky16, sky17, sky18, sky19, sky20, sky21, sky22, sky23, sky24, sky25, sky26, sky27, sky28, sky29  invert
+  D  span2        door       at (27,13)  2x1  <- sky0, sky1, sky2, sky3, sky4, sky5, sky6, sky7, sky8, sky9, sky10, sky11, sky12, sky13, sky14, sky15, sky16, sky17, sky18, sky19, sky20, sky21, sky22, sky23, sky24, sky25, sky26, sky27, sky28, sky29, sky30, sky31, sky32  invert
+  p  sky0         plate      at (14,1)  -> span1, span2  weight heavy
+  p  sky1         plate      at (14,2)  -> span1, span2  weight heavy
+  p  sky2         plate      at (15,2)  -> span1, span2  weight heavy
+  p  sky3         plate      at (16,2)  -> span1, span2  weight heavy
+  p  sky4         plate      at (16,3)  -> span1, span2  weight heavy
+  p  sky5         plate      at (17,3)  -> span1, span2  weight heavy
+  p  sky6         plate      at (18,3)  -> span1, span2  weight heavy
+  p  sky7         plate      at (18,4)  -> span1, span2  weight heavy
+  p  sky8         plate      at (19,4)  -> span1, span2  weight heavy
+  p  sky9         plate      at (20,4)  -> span1, span2  weight heavy
+  p  sky10        plate      at (20,5)  -> span1, span2  weight heavy
+  p  sky11        plate      at (21,4)  -> span1, span2  weight heavy
+  p  sky12        plate      at (21,5)  -> span1, span2  weight heavy
+  p  sky13        plate      at (22,5)  -> span1, span2  weight heavy
+  p  sky14        plate      at (22,6)  -> span1, span2  weight heavy
+  p  sky15        plate      at (23,5)  -> span1, span2  weight heavy
+  p  sky16        plate      at (23,6)  -> span1, span2  weight heavy
+  p  sky17        plate      at (24,6)  -> span1, span2  weight heavy
+  p  sky18        plate      at (24,7)  -> span1, span2  weight heavy
+  p  sky19        plate      at (25,6)  -> span1, span2  weight heavy
+  p  sky20        plate      at (25,7)  -> span1, span2  weight heavy
+  p  sky21        plate      at (26,7)  -> span1, span2  weight heavy
+  p  sky22        plate      at (27,7)  -> span1, span2  weight heavy
+  p  sky23        plate      at (27,8)  -> span1, span2  weight heavy
+  p  sky24        plate      at (28,8)  -> span1, span2  weight heavy
+  p  sky25        plate      at (29,8)  -> span1, span2  weight heavy
+  p  sky26        plate      at (29,9)  -> span1, span2  weight heavy
+  p  sky27        plate      at (30,9)  -> span1, span2  weight heavy
+  p  sky28        plate      at (31,9)  -> span1, span2  weight heavy
+  p  sky29        plate      at (31,10)  -> span1, span2  weight heavy
+  p  sky30        plate      at (32,10)  -> span2  weight heavy
+  p  sky31        plate      at (33,10)  -> span2  weight heavy
+  p  sky32        plate      at (33,11)  -> span2  weight heavy
+  "  sign_42      sign       at (4,6)  "The bridge only stands under something heavy flying over it."
+  *  gem_43       gem        at (8,10)  fire
+  *  gem_44       gem        at (19,10)  water
+  *  gem_45       gem        at (11,1)  earth
+  *  gem_46       gem        at (29,11)  air
+  X  exit_47      exit       at (32,11)  air
+  X  exit_48      exit       at (34,11)  earth
+  X  exit_49      exit       at (36,11)  fire
+  X  exit_50      exit       at (38,11)  water
+```
