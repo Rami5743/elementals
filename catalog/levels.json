@@ -6792,6 +6792,38 @@
   ]
  },
  {
+  "id": "ground_crew",
+  "name": "Ground Crew",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-mud-launches-everyone-but-its-wader-so-he-rides-up-as-cargo",
+  "ideas": [
+   "launch-pad-in-the-mud",
+   "moat-picks-the-carrier",
+   "twist-backwards"
+  ],
+  "order": 409,
+  "line": "a launch pad in the mud. A gale rises out of the middle of a strip of mud, so the only way into it is on Earth's head, and no wind ever lifts Earth: he wades a partner out, the wind takes them off his head, and he stays where he is. Earth throws people up and can never be thrown, so his own way up has to be somebody else's wind, with him as the cargo.",
+  "tokens": [
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "tile:lava",
+   "tile:mud",
+   "tile:water"
+  ]
+ },
+ {
   "id": "half_measure",
   "name": "Half Measure",
   "source": "mine",
