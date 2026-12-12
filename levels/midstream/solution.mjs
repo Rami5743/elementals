@@ -4,7 +4,7 @@
 //
 // Written as each player's steps (docs/SOLUTIONS.md, "Computer partners"): every step is read from
 // the game, so the same steps also pick up after a mistake (recovery.mjs uses them that way).
-import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, jump, drop, climbOnto } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, jump, drop, climbOnto, gone } from '../../kit.mjs';
 
 export const FLOOR = 16;             // pit floors and the water tunnel (feet at row 16)
 export const BANK = 4;               // the banks and the island (feet at row 4)
@@ -24,19 +24,33 @@ export const onP2 = (p) => p.grounded === 1 && cxT(p) >= 24 && cxT(p) < 33 && fe
 export const onP2Low = (p) => standing(p, LOW) && cxT(p) >= 24 && cxT(p) < 33;
 export const onP1Low = (p) => standing(p, LOW) && cxT(p) >= 7 && cxT(p) < 16;
 export const below = (p) => feet(p) > BANK + 0.5 && (cxT(p) < 7 || cxT(p) >= 33 || (feet(p) > LOW + 0.5));  // in a ladder, the tunnels or on a pit floor
+export const inLavaTunnel = (p) => cxT(p) >= 20.5 && cxT(p) < 24 && Math.abs(feet(p) - LOW) < 0.1;
 export const inStairwell = (p) => cxT(p) >= 17 && cxT(p) < 21 && feet(p) > BANK + 0.5 && feet(p) <= 14.05;
 
 // down a ladder of one-way ledges to the pit floor
 export function* descend(c) {
-  for (let i = 0; i < 12 && c.bottom < FLOOR * TILE; i++) {
+  for (let i = 0; i < 40 && c.bottom < FLOOR * TILE; i++) {
+    // somebody climbing up underneath: wait for them to come past
+    const other = c.state.players.find((p) => p !== c.me && Math.abs(p.x - c.me.x) < 3 * TILE && p.y > c.me.y && p.y < c.me.y + 4 * TILE);
+    if (other) { yield 0; continue; }
     yield* drop(c);
     yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on the next ledge');
   }
   if (c.bottom < FLOOR * TILE) throw new Error(`${c.me.element} could not get down the ladder`);
 }
+// along the floor below ground to tile x; a hop over a partner can land on a ladder's bottom
+// ledge, so a walk that stalls up there drops back to the floor and goes on
+export function* walkBelow(c, x, tol = 4) {
+  for (let k = 0; k < 10; k++) {
+    try { yield* go(c, x, { tol, max: 400 }); return; } catch (e) { /* stalled */ }
+    if (c.me.grounded === 1 && c.bottom < FLOOR * TILE - 2 && c.bottom > (BANK + 1) * TILE) { yield* drop(c); yield* land(c); }
+    else yield* wait(c, 30, 0);                            // a partner in the way: let them come past
+  }
+  throw new Error(`${c.me.element} could not get along to x=${x} (at ${c.tx.toFixed(2)})`);
+}
 // up a ladder of one-way ledges, standing at tile x, until the feet are at row `top`
 export function* climb(c, x, top = BANK) {
-  yield* go(c, x, { tol: 4 });
+  if (c.bottom > (BANK + 0.5) * TILE) yield* walkBelow(c, x); else yield* go(c, x, { tol: 4 });
   for (let i = 0; i < 12 && c.bottom > top * TILE; i++) {
     yield* wait(c, 2, 0);
     yield* jump(c, 0, { hold: 20 });
@@ -60,37 +74,59 @@ export function* roundTo(c, side) {
   yield* climb(c, side === 'L' ? 3 : 36);
 }
 
+export const home = (p) => p.inDoor === 1;
+export const fireOver = (c) => cxT(c.player('fire')) >= 16;   // anywhere beyond pit 1: he has crossed P1
+export const waterOver = (c) => { const w = c.player('water'); return onI(w) || home(w); };
+export const fireHolds = (c) => p1Up(c) && onP2Low(c.player('fire'));
+
 /** @type {import('../../kit.mjs').Companion} */
 export const water = [
   {
     say: 'Wading round under the island to the far bank',
-    done: (c) => onR(c.me) || onP2(c.me) || (p2Down(c) && onP2(c.player('fire'))),
+    done: (c) => onR(c.me) || onP2(c.me) || fireOver(c),
     *run(c) { yield* roundTo(c, 'R'); },
   },
   {
-    say: 'Stepping onto the far bridge to sink it: that lifts yours',
-    done: (c) => p2Down(c) && (onP2Low(c.me) || onP2Low(c.player('fire'))),
+    say: 'Hopping for my gem at the end of the far bank',
+    done: (c) => gone(c, 'gem_water') || !onR(c.me),
     *run(c) {
+      yield* go(c, 37.5);
+      yield* jump(c, 0, { hold: 8 });
+    },
+  },
+  {
+    say: 'Stepping onto the far bridge to sink it: that lifts yours',
+    undoable: true,
+    done: (c) => (p2Down(c) && onP2Low(c.me)) || fireOver(c),
+    *run(c) {
+      yield* land(c);
+      if (!onR(c.me) && !onP2(c.me)) yield* roundTo(c, 'R');
       yield* go(c, 29);
-      yield* until(c, () => p2Down(c), 0, 300, 'P2 to sink');
+      yield* until(c, () => p2Down(c) || fireOver(c), 0, FOREVER, 'P2 to sink');
     },
   },
   {
     say: 'Holding the far bridge down: cross, then come back down here to hold it for me',
-    done: (c) => onP2Low(c.player('fire')),
+    done: (c) => onP2Low(c.player('fire')) || !onP2(c.me),
     *run(c) { yield* until(c, () => onP2Low(c.player('fire')), 0, FOREVER, 'Fire on P2'); },
   },
   {
     say: 'Going round again, to the near bank',
-    done: (c) => onL(c.me) || c.me.x >= 7 * TILE && standing(c.me, BANK),
+    done: (c) => onL(c.me) || onI(c.me) || home(c.me),
     *run(c) { yield* roundTo(c, 'L'); },
   },
   {
     say: 'Crossing the near bridge while you hold it up',
-    done: (c) => c.me.inDoor === 1,
+    done: (c) => home(c.me),
     *run(c) {
-      yield* until(c, () => p1Up(c) && onP2(c.player('fire')), 0, FOREVER, 'Fire to hold P1 up');
-      yield* go(c, 22);
+      for (let k = 0; k < 8; k++) {
+        yield* land(c);
+        if (onI(c.me)) { yield* go(c, 22); return; }
+        if (!onL(c.me)) yield* roundTo(c, 'L');
+        yield* until(c, () => fireHolds(c), 0, FOREVER, 'Fire to hold P1 up');
+        // walk over; if the bridge sinks under her (nobody on P2 after all), she rides it down and goes round again
+        yield* until(c, () => onI(c.me) || c.bottom > (BANK + 1) * TILE, IN_RIGHT, 300, 'the island');
+      }
     },
   },
 ];
@@ -99,37 +135,49 @@ export const water = [
 export const fire = [
   {
     say: 'Waiting for the near bridge to come up, then crossing',
-    done: (c) => onI(c.me) || onP2(c.me) || inStairwell(c.me),
+    done: (c) => onI(c.me) || onP2(c.me) || inStairwell(c.me) || home(c.me),
     *run(c) {
       yield* land(c);
       if (!onL(c.me)) yield* roundTo(c, 'L');
       yield* go(c, 6);
       yield* until(c, () => p1Up(c), 0, FOREVER, 'P1 to rise');
-      yield* go(c, 18);
+      if (!gone(c, 'gem_fire')) { yield* go(c, 10.4, { tol: 4 }); yield* jump(c, 0); }   // my gem, high over the bridge
+      yield* until(c, () => onI(c.me) || c.bottom > (BANK + 1) * TILE, IN_RIGHT, 300, 'the island');
+      if (onI(c.me)) yield* go(c, 18);
     },
   },
   {
     say: 'Dropping back onto the far bridge, to hold the near one up for you',
-    done: (c) => onP2Low(c.me) || inStairwell(c.me),
+    undoable: true,
+    done: (c) => onP2Low(c.me) || waterOver(c),
     *run(c) {
-      yield* until(c, () => p2Down(c), 0, FOREVER, 'P2 to be down');
-      yield* go(c, 23.4);
-      yield* until(c, () => c.me.x > 24 * TILE, IN_RIGHT, 60, 'over the edge');
-      yield* until(c, () => c.me.grounded === 1 && c.bottom >= LOW * TILE - 1, 0, 200, 'landing on P2');
-      yield* go(c, 25);
+      yield* land(c);
+      if (inStairwell(c.me)) yield* climb(c, 19);
+      if (!onI(c.me) && !onP2(c.me)) return;              // fell somewhere: step 1 takes him back to the island
+      if (p2Down(c)) {                                     // drop off the island onto it
+        yield* go(c, 23.4);
+        yield* until(c, () => c.me.x > 24 * TILE, IN_RIGHT, 60, 'over the edge');
+        yield* until(c, () => c.me.grounded === 1 && c.bottom >= LOW * TILE - 1, 0, 200, 'landing on P2');
+        yield* go(c, 25);
+      } else {                                             // walk onto it: it sinks with him as soon as P1 is empty
+        yield* go(c, 26);
+        yield* until(c, () => onP2Low(c.me), 0, FOREVER, 'P2 to sink with him');
+      }
     },
   },
   {
     say: 'Holding the far bridge down while you cross',
-    done: (c) => c.player('water').inDoor === 1 || onI(c.player('water')) || inStairwell(c.me),
-    *run(c) { yield* until(c, () => c.player('water').inDoor === 1 || onI(c.player('water')), 0, FOREVER, 'Water on the island'); },
+    done: (c) => waterOver(c),
+    *run(c) { yield* until(c, () => waterOver(c) || !onP2(c.me), 0, FOREVER, 'Water on the island'); },
   },
   {
     say: 'Home through the lava',
-    done: (c) => c.me.inDoor === 1,
+    done: (c) => home(c.me),
     *run(c) {
-      if (onP2Low(c.me)) yield* go(c, 20.5);       // off P2 through the lava, into the stairwell
-      yield* climb(c, 19);
+      yield* land(c);
+      // off P2 (or out of the lava tunnel) into the stairwell, and up it
+      if (onP2Low(c.me) || inLavaTunnel(c.me)) { yield* go(c, 19); yield* land(c); }
+      if (inStairwell(c.me)) yield* climb(c, 19);
       yield* go(c, 21);
     },
   },
