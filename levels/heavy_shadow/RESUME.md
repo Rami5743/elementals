@@ -1,24 +1,19 @@
 # Heavy Shadow: resume notes
 
 ## Design
-The bridge over the pit is a row of short spans, each there only while something HEAVY is flying
-over it (heavy plates hung along Air's glide line), plus a first span held by a heavy plate on the
-ground; there are exactly two heavy things (Earth, the stone), so the stone keeps the ground span
-and Earth rides Air through the sky while Fire and Water (who sent the lift up together) run
-across in the moving shadow.
-
-Plan: west hall (stone on a grating that tempts Air to wear it, ground plate K, two light lift
-plates H1+H2 required together, 1-wide lift to a 2-tall launch ledge), 15-wide pit with a loop lift
-back out (no liquid anywhere: nobody can die), east bank with the exits. Motor beat: running in the
-shadow (every span stands >= 1.5 s). Wrong plans: Air flies alone (no bridge); the stone flies and
-Earth keeps the ground span (Earth stranded; Air carries the stone home and drops it back on the
-grating); Earth runs on foot (nothing heavy in the sky).
+The bridge over the pit is a ground span held by a heavy plate plus sky spans that stand only
+while something heavy is flying over them (heavy plates hung along Air's glide line); there are
+exactly two heavy things, so the stone keeps the ground span and Earth rides Air through the sky
+while Fire and Water (who sent the lift up together) run across behind them.
 
 ## What passes
-Nothing yet: design only.
+`node kit.mjs check heavy_shadow`: no problems, solved in 15.3 s (scratch par 60 s), no gems yet.
 
 ## What fails
-Nothing built yet.
+Nothing fails, but the level is too short (15.3 s < 20 s floor) and has no gems, shortcuts,
+recovery script, NOTES, meta or hints yet.
 
 ## Next
-Generator in scratchpad/flyover/gen.mjs, probe Air+Earth glide line, place the sky plates.
+Add a phase that is puzzle (not walking) to reach 20-30 s; then gems (tools/gem-spots.mjs),
+shortcut scripts, recovery.mjs, NOTES.md, meta.json (order 408), novelty, build, catalog.
+Generator lives in the scratchpad (heavy_shadow/gen.mjs); level.json is its output.
