@@ -6,146 +6,131 @@ rests on somebody's head.
 ```
     0         1         2         3
     0123456789012345678901234567890123456789
- 9  ###....................##D##############      D  the tall gate (rows 9-14): opens only while
-10  ###....................##D##############         someone stands on the raised pan (plate p
-11  ###......................D#*..........##         at x 23-24, row 14, a body's height up)
-12  ###......................D#.......l...##      D  the inner door (x 26): Earth's plate (x 4)
-13  ###.........*............DDX#WWWW#######         or Water's lever (x 34)
-14  ###........*...........ppDDX...l########      l  Fire's lever (x 31): Earth's door (x 2)
-15  #XD..X...................=##LLL=.......#      =  x 21-22: grating under pan A;
-16  #XD.pX.@.@.............................#         x 25: the doorway's floor over Fire's lip;
-17  #####################==..L.............#         x 31: Fire's way back out
-18  #######################LL#LLLLL#....@..#      L  x 25 row 17: Fire's lip, the pawl's spot
+ 9  ###..................###D###############      D  x 24: the tall gate, open only while someone
+10  ###..................###D###############         stands on the raised pan (plate p, x 21-22
+11  ###.....................D#*...........##         row 14, a body's height above pan B up)
+12  ###.....................D#.......l....##      D  x 25: the inner door, open only while Earth
+13  ###.........*...........DDX#WWWW########         stands on his plate (x 4)
+14  ###........*.........pp.DDX#############      l  x 33: Water's lever, over her water: Earth's
+15  #XD..X.................=#######........#         door (x 2)
+16  #XD.pX.@.@.............................#      =  x 23: the antechamber's grating, over
+17  ###################==..L...............#         Fire's lava lip (row 17)
+18  #####################LL#LLLLLL#.....@..#
 ```
 
-The scale: pan A at x 21-22, pan B at x 23-24. Each pan travels 40 px: up at y 502, level 522,
-down 542, never below the lava's surface (544), so nobody riding it can touch any lava. With B up,
-its underside is exactly one body (30 px) above Fire's lip at x 25.
+The scale: pan A at x 19-20, pan B at x 21-22, each travelling 42 px: up at y 502, down at 544,
+flush with the hall floor and with Fire's lip, never below the lava's surface (so nobody riding it
+touches any lava). With pan B up, its underside is exactly one body above Fire's lip, **and exactly
+one body above lowered pan A**: two places a light player can stand under the raised pan.
 
 ## The intended solution
 
-1. **Water** jumps from the hall floor over pan A onto pan B. B sinks, A rises.
-2. **Earth** jumps onto pan A. Two against one: A goes down, B goes up with Water on it. Water now
-   touches the rider's plate at the top of B's travel, and the tall gate opens on it.
-3. **Fire** walks his lava corridor, hops up onto his lip and leans in under the raised pan B.
-4. **Earth** steps off pan A. Nothing moves: the pan is resting on Fire's head. Earth walks the
-   length of the hall to the heavy plate (x 4), and the inner door opens.
-5. **Water** hops from the pan into the doorway, through the inner door, up into the upper gallery,
-   over her water strip, and pulls the lever (x 34). The lever now does the plate's job for the
-   inner door. She is shut in: the gate opens only while someone stands on the raised pan.
-6. **Fire** comes out from under the pan; with nobody on either pan, it levels. He hops onto pan B.
-7. **Earth** leaves the plate, comes back and jumps onto pan A: B goes up with Fire. The gate opens
-   on Fire, the inner door is held by Water's lever, and no pawl is needed this time.
-8. The swap: **Water** hops down out of the doorway onto pan B beside Fire; **Fire** jumps over her
-   into the doorway, along his lava crawl, and pulls his lever (x 31): Earth's door opens.
-9. **Earth** steps off pan A, the pan comes down with Water, she climbs over pan A into the hall,
-   and all three go home: Fire on the landing inside the gallery, Water and Earth in the hall.
+1. **Water** jumps from the hall floor over pan A onto pan B (B sinks, A rises); **Earth** jumps onto
+   pan A. Two against one: B goes up with Water, she touches the rider's plate, the gate opens.
+2. **Fire** walks his lava corridor, hops up onto his lip and leans in under the raised pan.
+3. **Earth** steps off pan A. Nothing moves: the pan rests on Fire's head. Earth walks to his plate;
+   the inner door opens.
+4. **Water** hops into the antechamber, through both doors, up into the gallery, over her water, and
+   pulls the lever that opens Earth's door. She comes back to the inner door **while Earth is still on
+   the plate** and waits under it: once he leaves, it is shut, and she is in the gallery for good
+   until somebody stands on the raised pan again.
+5. **Fire** comes out from under the pan, which levels, and hops onto its right half. **Earth** leaves
+   the plate and jumps onto pan A: Fire rides up, and the gate opens on him.
+6. Now Fire's ride needs the plate too, and Earth is on the pan again: the same problem as before,
+   and Fire, the first pawl, is the rider. **Water** steps out through the gate and jumps over Fire
+   down onto lowered pan A, and leans in at its seam with pan B: her head is under the raised pan.
+7. **Earth** steps off pan A for the plate. Nothing moves: Fire's pan rests on Water's head this time,
+   from the other pan. The inner door opens and Fire goes in, home.
+8. Water steps off the pan and goes home; Earth, his door opened by Water's lever, goes home.
 
-Solved in 20.6 s (par 45 s).
+Solved in 25.6 s (par 55 s).
 
 ## Why each player is needed
 
-- **Earth** is the only weight that lifts anybody: Fire and Water weigh the same, and a seesaw with
-  equal pans goes to level. He is also the only body heavy enough for the plate. The door wants the
-  plate and a rider on the raised pan at the same moment, so Earth is needed in two places at once.
-- **Fire** is the only one who can stand under the raised pan: the one spot exactly a body below it
-  is a lava lip. He is the pawl in the first ride and the rider in the second, and only he can walk
-  the lava crawl to the lever that opens Earth's door.
-- **Water** is the only one who can cross the water strip in the upper gallery to the lever that
-  stands in for Earth's plate, which is what lets Fire ride with no pawl under him.
+- **Earth** is the only weight that lifts anybody (Fire and Water weigh the same, and a seesaw with
+  equal pans goes to level) and the only body heavy enough for the plate. Each ride wants both at
+  once, and there are two rides.
+- **Fire** is the only one who can stand under the raised pan from beside it: the spot is a lava lip.
+  He is the first pawl and the second rider, and his home is in the gallery.
+- **Water** is the only one who can cross the water to the lever that opens Earth's door; she is the
+  first rider and the second pawl.
 
-`check` confirms that the level cannot be finished while any one of them waits in their door.
+`check` confirms the level cannot be finished while any one of them waits in their door.
 
 ## The insight
 
-A seesaw holds a tip only while it is weighted, *unless something stops the pan coming down*. A pan
-never crushes, so a head under the raised pan is a pawl: the plank keeps its tip with nothing on the
-other side, and the one weight that could tip it is free to go and do its other job. The second
-insight follows from the first: the pawl can never be the rider, so the pawl goes second, and the
-first rider's lever is what lets him ride without one.
+A seesaw holds a tip only while it is weighted, *unless something stops the pan coming down*: a pan
+never crushes, so a head under the raised pan is a pawl, and the one weight that could tip the plank
+is free to go and do its other job. The second ride turns it round: the pawl is now the rider, so
+somebody else has to hold the pan, and the only other place one body under the raised pan is on the
+*other* pan, lowered, right at the seam.
 
 ## Likely failures and how players recover
 
-Every one of these is played out by `recovery.mjs` (5/5 win, nobody dies):
+All played out by `recovery.mjs` (6/6 win, nobody dies):
 
-- **Earth steps off pan A before Fire is under it.** Pan B sinks with Water on it. Earth jumps back
-  onto A; B rises again. Costs a few seconds.
-- **Fire rides first** (the nearer door looks like his). Earth lifts him, the gate opens, but the
-  inner door wants the plate, and when Earth leaves for it the pan sinks: nobody can lean in under
-  it but Fire, who is on it. Fire steps off onto his lip and the party starts the right way round.
-- **Fire tries to stand in Earth's place on pan A.** He cannot reach pan A at all (his side of the
-  scale is lava), and a light body against a light rider would only level the plank anyway.
-- **In the swap, Water lands on Fire's head.** Two on pan B tie Earth, the pan levels and the gate
-  shuts. Water walks off his head onto pan A, which tips the scale back, and the gate opens again.
-- **Fire walks out from under the pan before Water is in.** The pan sinks with her. Earth comes back
-  from the plate to lift it, Fire leans in again, Earth goes back to the plate.
-- **Fire goes into the gallery before Water has come out.** Both are shut in, and nobody outside can
-  stand on the raised pan. Fire drops through the grating under his lever into his corridor
-  (96 px down; nobody jumps 96 px back up) and rides up again for the swap.
-- **A lever pulled twice** turns its door off again; pulling it once more turns it back on.
+- **Earth steps off pan A before Fire is under it.** Pan B sinks with Water. Earth jumps back on.
+- **Fire rides first** (his home is nearer). When Earth leaves for the plate the pan sinks: nobody else
+  can lean in from the lava lip. Fire steps off onto his lip and they start the right way round.
+- **Fire walks out from under the pan before Water is in.** The pan sinks with her; Earth comes back
+  from the plate, lifts it, Fire leans in again.
+- **Water lingers in the gallery when Earth leaves the plate**, and the inner door shuts her in. Earth
+  goes back to the plate, she comes to the door, he leaves again.
+- **In the swap Water lands on Fire's head.** Two on pan B tie Earth; the pan levels and the gate
+  shuts. She walks off his head onto pan A, which tips it back, and goes to the seam.
+- **Earth leaves pan A before Water is at the seam.** The pan sinks under Fire; Earth comes back and
+  lifts him again, Water takes her place at the seam, Earth goes.
 
-Nothing in the level is spent: the scale returns whenever its loads change, the gate reopens
-whenever someone stands on the raised pan, and both levers can be pulled again. There is no
-checkpoint because there is nothing to lose. The only deaths are walking into the wrong liquid,
-which is visible: the lava lip beside pan B is below the pan at every height a rider can be (the
-pans never go below 544), and the lava under pan B is a tile further down.
+Nothing is spent: the scale returns whenever its loads change, the gate reopens whenever someone stands
+on the raised pan, the inner door whenever Earth is on the plate, and the lever can be pulled again.
+Fire and Water can never both be shut inside (shortcuts 6 and 7 below). The only deaths are walking
+into the wrong liquid: the pans never go below the lava, the antechamber's grating has no door over it
+(so nothing can push anyone through it onto the lava), and there is a rock tile between Water's climb
+and any lava.
 
 ## Shortcuts that were closed
 
-Each is a script in `solution.mjs` that `check` runs and that fails for the reason given:
+Scripts in `solution.mjs` that `check` runs; each fails for the reason given.
 
-- **Fire rides first and Earth leaves for the plate** — the pan sinks under Fire (*fire timed out
-  waiting for B up and the door open*).
-- **A stack on the lowered pan instead of a rider on the raised one** (Water on Fire's head on pan B,
-  Earth on the plate). The plank's swing is 40 px, and the rider's plate hangs where a body standing
-  on the raised pan reaches it (472-480) but the top of a stack on the lowered pan does not (it
-  stops 2 px short) — *water timed out waiting for the door*.
-- **A boost**: Earth on the plate, Fire jumps with Water on his head on pan B and she jumps off at
-  the top. She passes the rider's plate for a few ticks only, and the tall gate rises 4 px a tick,
-  so it never opens far enough (*water never got into the gallery by a boost*). Proven genuine: with
-  the gate wired to Earth's plate instead, the same script puts Water in the doorway.
-- **After the lever, Fire jumps up through the grating instead of riding** (Earth on the plate): the
-  gate wants a rider on the raised pan, and Fire under it is not one (*fire never got up through the
-  grating*).
-- **Someone at the seam of the two pans as a pawl** (standing on lowered pan A, leaning under raised
-  pan B): the gap between them is 28 px, less than any body, so nobody fits there.
-- **A gate held open with a head.** `check`'s ? note names the inner door. Holding it skips nothing:
-  whoever stands under it is inside the gallery, and Fire coming in meets them head-on in a corridor
-  two tiles high, where nobody passes anybody; to let him by the holder has to go up into the upper
-  gallery, which lets the door shut on Fire or leaves the holder on the wrong side of him. The tall
-  gate is opened only by a rider standing on the raised pan; a head under it is inside the doorway
-  already, and the doorway's floor is the grating over Fire's lip, so nobody can come up under them.
-- **Fire getting back in through his escape grating**: it is 96 px above his corridor's floor and he
-  jumps 86; from the right hall the ceiling stops him short of it.
+1. **Fire rides first, Earth leaves for the plate:** the pan sinks under Fire.
+2. **A stack on the lowered pan** (Water on Fire's head on pan B, Earth on the plate): with a 42 px
+   swing the rider's plate (472-480) is reached by a body standing on the raised pan, not by the top of
+   a stack on the lowered one.
+3. **A boost** from pan B with Earth on the plate: Water crosses the rider's plate for a few ticks, and
+   the six-tile gate rises 4 px a tick, never far enough. With the gate wired to Earth's plate instead,
+   the same script gets her in, so the attempt is real.
+4. **Fire jumps up through the antechamber's grating after the lever** (Earth on the plate): the gate
+   wants someone on the raised pan.
+5. **Fire's ride with nobody holding his pan** (Water stays inside): the pan sinks when Earth goes.
+6. **Water props the inner door with her head** and Fire follows her in: he cannot get under it as she
+   moves on.
+7. **Water holds the gate with her head** and Fire climbs into the antechamber to follow her: same.
+   These two answer `check`'s ? notes on both doors.
 
-## The design, and what was tried first
+## What changed when the level was sent back
 
-The first version used a deep plank (four tiles of travel) with Fire's lava lip beside pan B. That
-put the lip's lava face inside the band a rider's body sweeps as the pan rises, so Water standing at
-the pan's right edge would have died mid-ride: a trap. The pan's travel was cut to 40 px, entirely
-above the lava's surface, which also made the pawl easy to see (Fire stands in the lava right under
-the raised pan). The rider's plate then had to tell a rider on the raised pan from a stack on the
-lowered one; at 40 px of swing they differ by 10 px, enough for one plate (a 30 px swing would not
-be). A lone door on "plate, rider, lever: two of three" let Fire skip his ride after the lever (plate
-and lever), so the doorway was split into a gate that only the rider opens and an inner door that
-the plate or the lever opens.
+The first finished version reached 20.6 s by widening the walk between the scale and the plate. That is
+undone: the layout is back to the compact one. The new phase is the second pawl. Before, Water's lever
+stood in for Earth's plate, so Fire's ride needed no pawl at all. Now the lever opens Earth's door,
+Fire's ride needs the plate like hers, and Water, let out by his ride, has to hold his pan from the
+other pan. The plank's swing was set to 42 px so that the seam is exactly one body (at 40 px it was a
+deliberate 28 px gap). Two hazards found while rebuilding were removed: the gate no longer stands over
+the grating (a closing door pushes whoever is under it down through a grating, onto Fire's lava), and
+Fire's lava crawl, which no longer had a job, is gone.
 
 ## Kinship with the campaign
 
-The nearest campaign levels by ingredients are **Kiln**, **Assay** and **Heavy Hearted**, all of
-which use a seesaw. In every one of them the plank is held where it is by weight: whoever or
-whatever stands on the heavy pan. Here the weight leaves, and the plank is held from *underneath*,
-by a light body that weighs nothing on it at all. No campaign level asks a player to stand under a
-pan, and none splits the heavy player between a scale and a plate by putting a third player under
-the scale.
+The nearest campaign levels by ingredients are **Kiln**, **Assay** and **Heavy Hearted**, all seesaw
+levels in which the plank is held where it is by weight. Here the weight leaves and the plank is held
+from *underneath*, first from beside it, then from the other pan, by a light body that weighs nothing
+on it at all. No campaign level asks a player to stand under a pan.
 
 ## Review checklist (answered)
 
-1. Not a campaign action (see above). 2. No element barriers: the liquids are lanes. 3. The order
-is forced (shortcut 1) and nobody stands in for the pawl (lava) or the counterweight (ties).
-4. The rule is shown when it happens (the pan sits on Fire's head) and named by a sign. 5. The quirk
-is a means: the level is about who can be where. 6. Swapping any two elements breaks the solution.
-7. Three switches and two locks, each with one meaning. 8. Every phase changes the state of the
-scale or a door. 9. No precision anywhere. 10. A gem each, each a small detour. 11. The name is new.
-12. Held gates answered above. 13. A rider on Fire's head is the stack shortcut, closed. 14. No plate
-stands on a one-way ledge. 15. 20.6 s. 16. Three wrong plans, each with a visible reason.
+1. Not a campaign action. 2. No element barriers: the liquids are lanes. 3. The order is forced
+(shortcuts 1 and 5); nobody stands in for a pawl or the counterweight. 4. The rule shows itself (the
+pan sits on a head) and a sign names it. 5. The quirk is a means: the level is about who can be where.
+6. Swapping any two elements breaks it. 7. Two doors and one lever, each with one meaning. 8. Every
+phase changes the scale or a door; no widened walks. 9. No precision. 10. A gem each, each a detour.
+11. A new name. 12. Held doors answered (6, 7). 13. A rider on Fire's head is shortcut 2. 14. No plate
+on a one-way ledge. 15. 25.6 s. 16. Three wrong plans, each with a visible reason.

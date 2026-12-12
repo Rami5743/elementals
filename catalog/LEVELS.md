@@ -1028,7 +1028,7 @@ Totals: 79 campaign levels, 317 in this repo, of which 11 now ship in the campai
   - idea: a launch pad in the mud. A gale rises out of the middle of a strip of mud, so the only way into it is on Earth's head, and no wind ever lifts Earth: he wades a partner out, the wind takes them off his head, and he stays where he is. Earth throws people up and can never be thrown, so his own way up has to be somebody else's wind, with him as the cargo.
   - ideas: launch-pad-in-the-mud, moat-picks-the-carrier, twist-backwards
   - features: ent:fan ent:plate ent:torch opt:fan:lifts-all opt:heavy-plate tile:lava tile:mud tile:water
-- **Pawl** `pawl` (3p: fire+water+earth) core=`a-head-under-the-raised-pan-keeps-the-tip-so-the-weight-can-leave` challenge=mind par=2700
+- **Pawl** `pawl` (3p: fire+water+earth) core=`a-head-under-the-raised-pan-keeps-the-tip-so-the-weight-can-leave` challenge=mind par=3300
   - idea: a seesaw that keeps its tip with nobody on the other pan, because the raised pan rests on somebody's head.
   - ideas: pawl-under-the-raised-pan, twist-order, twist-stranding
   - features: ent:door ent:lever ent:plate ent:seesaw opt:heavy-plate opt:seesaw-range tile:lava tile:one-way tile:water
