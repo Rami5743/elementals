@@ -1,0 +1,211 @@
+{
+  "id": "sounding",
+  "name": "Sounding",
+  "order": 413,
+  "description": "Fire's lava catches him on the way down, and Air's cage stops there.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 2700,
+  "hints": [
+    "Watch where the cage stops when Fire rides his pan down, and where Fire ends up.",
+    "Fire's lava catches him and the rope stops there: the deeper he stands, the higher the cage stops. A slot opens only while Fire stands on its step, and the lower one only once the upper one is full.",
+    "Fire rides the right side of his pan down to the deep step; Air drops onto the crate and tips it into the upper slot. Then Fire climbs out and drops onto the shallow step, and Air brings the second crate down to the lower slot."
+  ],
+  "tiles": [
+    "########################################",
+    "#####################......#####.......#",
+    "#..................##......#..##.......#",
+    "#..................##..................#",
+    "#..................###===##..###########",
+    "#####===####..##===###...##..###########",
+    "#####...####..##...###===##..###########",
+    "##..#===####..##===###...##..###########",
+    "##............##...###===##...##########",
+    "############L.##===###...##..###########",
+    "############..##...###...##..###########",
+    "############..##===###===##..###########",
+    "############..##...###...##..###########",
+    "############..##===###...##..###########",
+    "############.........#===##...##########",
+    "############.L########...##..###########",
+    "############..########...##..###########",
+    "############..########===##..###########",
+    "############..########...##..###########",
+    "############..########.......###########",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      3,
+      4
+    ],
+    "air": [
+      25,
+      3
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 12,
+      "y": 5,
+      "w": 2,
+      "to": [
+        27,
+        19,
+        2
+      ],
+      "range": 14,
+      "weights": [
+        1,
+        0
+      ],
+      "speed": 1.2
+    },
+    {
+      "id": "crate1",
+      "type": "box",
+      "x": 28,
+      "y": 18
+    },
+    {
+      "id": "crate2",
+      "type": "box",
+      "x": 28,
+      "y": 2
+    },
+    {
+      "id": "shelf",
+      "type": "door",
+      "x": 28,
+      "y": 3,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "top",
+      "type": "plate",
+      "x": 27,
+      "y": 4,
+      "targets": [
+        "shelf"
+      ]
+    },
+    {
+      "id": "step1",
+      "type": "plate",
+      "x": 12,
+      "y": 8,
+      "targets": [
+        "lid1"
+      ]
+    },
+    {
+      "id": "step2",
+      "type": "plate",
+      "x": 13,
+      "y": 14,
+      "targets": [
+        "lid2"
+      ]
+    },
+    {
+      "id": "lid1",
+      "type": "door",
+      "x": 29,
+      "y": 14,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "lid2",
+      "type": "door",
+      "x": 29,
+      "y": 8,
+      "h": 1
+    },
+    {
+      "id": "slot1",
+      "type": "plate",
+      "x": 29,
+      "y": 14,
+      "targets": [
+        "shelf",
+        "da",
+        "df"
+      ]
+    },
+    {
+      "id": "slot2",
+      "type": "plate",
+      "x": 29,
+      "y": 8,
+      "targets": [
+        "shelf",
+        "da",
+        "df",
+        "lid1"
+      ]
+    },
+    {
+      "id": "da",
+      "type": "door",
+      "x": 35,
+      "y": 1,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "id": "df",
+      "type": "door",
+      "x": 3,
+      "y": 7,
+      "h": 2,
+      "required": 2
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 2,
+      "y": 7
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 14
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 21,
+      "y": 1
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 37,
+      "y": 2
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 2,
+      "text": "Lava catches Fire. His pan goes on without him."
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 3,
+      "text": "The lower slot opens once the upper one is full."
+    }
+  ]
+}

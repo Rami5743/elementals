@@ -17981,3 +17981,56 @@ Entities:
   X  exit_13      exit       at (26,13)  fire
   X  exit_14      exit       at (5,15)  water
 ```
+
+## Sounding (`sounding`) — 2p, core `the-deeper-fire-stands-in-his-lava-the-higher-airs-cage-stops`
+
+```
+Sounding (sounding) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #####################*.....#####...D...#
+ 2  #..................##......#x.##...D.X.#
+ 3  #..................##....@..D......D.X.#
+ 4  #..@...............###===##p.###########
+ 5  #####===####uu##===###...##..###########
+ 6  #####...####..##...###===##..###########
+ 7  ##XD#===####..##===###...##..###########
+ 8  ##XD........p.##...###===##..p##########
+ 9  ############L.##===###...##..###########
+10  ############..##...###...##..###########
+11  ############..##===###===##..###########
+12  ############..##...###...##..###########
+13  ############..##===###...##..###########
+14  ############.p......*#===##..p##########
+15  ############.L########...##..###########
+16  ############..########...##..###########
+17  ############..########===##..###########
+18  ############..########...##.x###########
+19  ############..########.....uu###########
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (3,4)  air (25,3)
+Entities:
+  u  rope         pulley     at (12,5)  2x1  speed 1.2  range 14  second platform at (27,19)  platforms weigh 1 and 0
+  x  crate1       box        at (28,18)
+  x  crate2       box        at (28,2)
+  D  shelf        door       at (28,3)  <- top, slot1, slot2 (needs 2)
+  p  top          plate      at (27,4)  -> shelf
+  p  step1        plate      at (12,8)  -> lid1
+  p  step2        plate      at (13,14)  -> lid2
+  D  lid1         door       at (29,14)  <- step1, slot2 (needs 2)
+  D  lid2         door       at (29,8)  <- step2
+  p  slot1        plate      at (29,14)  -> shelf, da, df
+  p  slot2        plate      at (29,8)  -> shelf, da, df, lid1
+  D  da           door       at (35,1)  1x3  <- slot1, slot2 (needs 2)
+  D  df           door       at (3,7)  1x2  <- slot1, slot2 (needs 2)
+  X  exit_13      exit       at (2,7)  fire
+  *  gem_fire     gem        at (20,14)  fire
+  *  gem_air      gem        at (21,1)  air
+  X  exit_16      exit       at (37,2)  air
+  "  sign_17      sign       at (1,2)  "Lava catches Fire. His pan goes on without him."
+  "  sign_18      sign       at (1,3)  "The lower slot opens once the upper one is full."
+```
