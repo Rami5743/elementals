@@ -13,6 +13,12 @@ export function* rideUpAndRight(c, landed, what) {
   yield* until(c, () => landed(c.me), IN_RIGHT, 900, what);
 }
 
+/** In the loft: over the one-tile chute to Water's side of it. */
+export function* hopTheChute(c) {
+  yield* go(c, 14);
+  yield* jump(c, 1, { steerUntil: 16.4 });
+}
+
 /** Ride a partner's head until `done`, then step off towards `dir` onto the floor. */
 export function* rideThenStepOff(c, partner, done, dir, what) {
   yield* rideAlong(c, partner, done, 1800);
@@ -62,9 +68,10 @@ export const water = function* (c) {
   yield* until(c, () => c.me.y < 5 * TILE, 0, 600, 'the mud gale to carry Water up');
   yield* rideUpAndRight(c, inLoft, 'Water into the loft');
   c.flag('waterUp');
-  yield* go(c, 14);                                            // into her pocket, on the plate
+  yield* hopTheChute(c);
+  yield* go(c, 17);                                            // into her pocket
   yield* until(c, () => c.has('earthHome') && c.has('fireUp'), 0, 3000, 'Fire and Earth up');
-  yield* go(c, 16);
+  yield* go(c, 19);
 };
 
 /** Earth: holds Fire's wind, then throws Water, then rides up on Fire as cargo. */
