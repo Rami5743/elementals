@@ -4,7 +4,7 @@
 //
 // Written as each player's steps (docs/SOLUTIONS.md, "Computer partners"): every step is read from
 // the game, so the same steps also pick up after a mistake (recovery.mjs uses them that way).
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, until, wait, jump, drop } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, jump, drop, climbOnto } from '../../kit.mjs';
 
 export const FLOOR = 16;             // pit floors and the water tunnel (feet at row 16)
 export const BANK = 4;               // the banks and the island (feet at row 4)
@@ -115,7 +115,7 @@ export const fire = [
       yield* until(c, () => p2Down(c), 0, FOREVER, 'P2 to be down');
       yield* go(c, 23.4);
       yield* until(c, () => c.me.x > 24 * TILE, IN_RIGHT, 60, 'over the edge');
-      yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing on P2');
+      yield* until(c, () => c.me.grounded === 1 && c.bottom >= LOW * TILE - 1, 0, 200, 'landing on P2');
       yield* go(c, 25);
     },
   },
@@ -135,8 +135,80 @@ export const fire = [
   },
 ];
 
+// ---- shortcuts that must fail ---------------------------------------------------------------
+
+/** Play this player's own steps that come before the one named `say`, until `ready`. */
+export function* ownStepsUntil(c, list, say, ready) {
+  const idx = list.findIndex((st) => st.say.startsWith(say));
+  if (idx < 0) throw new Error(`no step "${say}"`);
+  for (let g = 0; g < 20000 && !ready(c); g++) {
+    if (c.me.grounded !== 1) { yield 0; continue; }       // steps change only with feet on something
+    const st = list.slice(0, idx).find((x) => !x.done(c));
+    if (st) yield* st.run(c); else yield 0;
+  }
+}
+
+/** Fire crosses to the island and stays home: nobody will ever stand on P2 again. */
+const fireStaysHome = function* (c) {
+  yield* ownStepsUntil(c, fire, 'Dropping back', (x) => onI(x.me));
+  yield* go(c, 21);
+  yield* wait(c, 6000);
+};
+/** Water comes round to the near bank and sprints over P1 alone, with the jumps that got her
+ *  across a slow rope (1.5 px a tick): onto the bridge from the bank, and off its far end as it sinks.
+ *  A probe of every pair of take-off ticks found no crossing at this rope's speed. */
+const waterSprintsOverP1 = function* (c) {
+  yield* ownStepsUntil(c, water, 'Holding the far bridge down', (x) => p2Down(x) && onP2Low(x.me));
+  yield* until(c, () => onI(c.player('fire')) || c.player('fire').inDoor === 1, 0, 3000, 'Fire home');
+  yield* roundTo(c, 'L');
+  yield* go(c, 1.5, { tol: 4 });
+  for (let t = 0; t < 260; t++) {
+    yield IN_RIGHT | ((t >= 43 && t < 63) || (t >= 121 && t < 141) ? IN_JUMP : 0);
+    if (onI(c.me)) break;
+  }
+  if (!onI(c.me)) throw new Error('water could not sprint over P1: it sank under her with nobody on P2');
+  yield* go(c, 22);
+};
+
+/** Fire drops onto P2 as meant, and Water, instead of going round, boosts off his head to the island. */
+const fireIsTheSpringboard = function* (c) {
+  yield* ownStepsUntil(c, fire, 'Holding the far bridge down', (x) => onP2Low(x.me));
+  yield* go(c, 27, { noHop: true });   // away from the lava mouth, so the trial is about height alone
+  for (let k = 0; k < 4; k++) {
+    yield* until(c, () => c.player('water').grounded === 1 && c.player('water').y < c.me.y - 20, 0, 600, 'Water on his head');
+    yield* wait(c, 10, 0);
+    yield* jump(c, 0, { hold: 20 });
+    yield* wait(c, 30, 0);
+  }
+  yield* wait(c, 6000);
+};
+const waterBoostsToTheIsland = function* (c) {
+  yield* ownStepsUntil(c, water, 'Going round again', (x) => onP2Low(x.player('fire')));
+  let best = 99;
+  for (let k = 0; k < 4; k++) {       // four tries, jumping 2, 5, 8 and 11 ticks after he leaves the plank
+    yield* until(c, () => Math.abs(c.player('fire').x + 11 - 27.5 * TILE) < 12 && c.player('fire').grounded === 1 && c.player('fire').vx === 0, 0, 300, 'Fire in place');
+    yield* wait(c, 10, 0);
+    yield* climbOnto(c, 'fire', c.me.x < c.player('fire').x ? -1 : 1);
+    yield* until(c, () => c.player('fire').vy < 0, 0, 120, 'Fire to jump');
+    yield* wait(c, 2 + 3 * k, 0);
+    // straight up, steering for the island only once clear of the lava mouth beside the low stop
+    for (let t = 0; t < 120 && !(t > 3 && c.me.grounded === 1); t++) { best = Math.min(best, (c.me.y + 30) / TILE); yield (t < 20 ? IN_JUMP : 0) | (c.me.y < 10 * TILE ? IN_LEFT : 0); }
+    yield* until(c, () => c.me.grounded === 1, c.me.y < 10 * TILE ? IN_LEFT : 0, 200, 'landing');
+    if (onI(c.me)) break;
+  }
+  if (!onI(c.me)) throw new Error(`water could not boost off Fire's head to the island, nine tiles up: her feet got no higher than row ${best.toFixed(1)}, the island is row ${BANK}`);
+  yield* go(c, 22);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
-  sets: [{ elements: ['fire', 'water'], companions: { fire, water } }],
+  sets: [{
+    elements: ['fire', 'water'],
+    companions: { fire, water },
+    shortcuts: [
+      { name: 'Fire stays home and Water sprints over the near bridge alone', scripts: { fire: fireStaysHome, water: waterSprintsOverP1 } },
+      { name: 'Water boosts off Fire\'s head from the lowered far bridge to the island', scripts: { fire: fireIsTheSpringboard, water: waterBoostsToTheIsland } },
+    ],
+  }],
   roles: { 'fire,water': { fire: 'Crosses first, then drops back onto the far bridge to hold the near one up, and walks home through the lava.', water: 'Wades round under the island to sink the far bridge, then goes round again and crosses last.' } },
 };
