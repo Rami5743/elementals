@@ -1,0 +1,210 @@
+{
+  "id": "signal_box",
+  "name": "Signal Box",
+  "order": 411,
+  "description": "One freeze pad throws two crossings, and the signalman is also the only ladder.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Watch both crossings while Water stands on the pad, and again when she steps off.",
+    "Only Water can stand in the pond and only Air in the mist. The pad, the scale and the torch each hang a body above them.",
+    "Water rides Air to the seat so Fire can cross. Then she has to leave the box to carry him to the torch; Earth takes the seat while she is gone, and she goes back in to bring Fire home."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "###############...............##########",
+    "###############...............##########",
+    "#.........#####...............##########",
+    "#......................................#",
+    "###WWWWW###WWW###=#####=##....#WWW######",
+    "################.........#....##########",
+    "################.........#....##########",
+    "##################VVVVV#################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      15,
+      15
+    ],
+    "water": [
+      16,
+      15
+    ],
+    "earth": [
+      24,
+      15
+    ],
+    "air": [
+      25,
+      15
+    ]
+  },
+  "entities": [
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 20,
+      "y": 17,
+      "targets": [
+        "west_ice",
+        "east_ice"
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 20,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "stall"
+      ]
+    },
+    {
+      "id": "west_ice",
+      "type": "pool",
+      "x": 11,
+      "y": 16,
+      "w": 3,
+      "duration": 120
+    },
+    {
+      "id": "east_ice",
+      "type": "pool",
+      "x": 31,
+      "y": 16,
+      "w": 3,
+      "duration": 120,
+      "invert": true
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 5,
+      "y": 14,
+      "targets": [
+        "stall"
+      ]
+    },
+    {
+      "id": "stall",
+      "type": "door",
+      "x": 37,
+      "y": 15,
+      "w": 1,
+      "h": 1,
+      "required": 2,
+      "latch": true
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 36,
+      "y": 15
+    },
+    {
+      "id": "weigh",
+      "type": "plate",
+      "x": 38,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 26,
+      "y": 16,
+      "w": 4,
+      "h": 1
+    },
+    {
+      "id": "sign_points",
+      "type": "sign",
+      "x": 16,
+      "y": 12,
+      "text": "Pad held: ice to the west. Pad free: ice to the east."
+    },
+    {
+      "id": "sign_stall",
+      "type": "sign",
+      "x": 16,
+      "y": 13,
+      "text": "The stall opens when the torch and the scale are on together."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 3,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 2,
+      "y": 15
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 18,
+      "y": 17
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 34,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 26,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 27,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 28,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 29,
+      "y": 17
+    }
+  ]
+}
