@@ -14,7 +14,7 @@ export const GRATING = 33;  // the way down from the shelf
 export const HATCH = 9;     // Fire's trapdoor, over his door
 
 export const clockOn = (c) => c.ent('clock').s.on === 1;
-export const plugGone = (c) => c.ent('plug').s.gone === 1;
+export const plugGone = (c) => c.ent('torch').s.on === 1;   // the torch is lit: the hatch in the shaft is open for good
 export const inPocket = (p) => p.x < 7 * TILE && p.y > 12.5 * TILE && p.y < 15 * TILE;
 export const upstairs = (p) => p.x > 19.5 * TILE && p.y < 10 * TILE;
 export const fireOnHead = (c) => { const f = c.player('fire'), a = c.player('air'); return Math.abs(f.y + 30 - a.y) < 4 && Math.abs(f.x + 11 - (a.x + 10)) < 21; };
@@ -262,8 +262,8 @@ export function* ownStepsUntil(c, list, say, ready) {
 }
 let pressedAt = -1;
 const watchPress = (c) => { if (clockOn(c) && pressedAt < 0) pressedAt = c.state.tick; return false; };
-const CLOCK_TICKS = 500;
-export let LAST_RISE = 90;   // how long before the clock ends Air steps back into the shaft
+const CLOCK_TICKS = 470;
+export let LAST_RISE = 80;   // how long before the clock ends Air steps back into the shaft
 export const setLastRise = (v) => { LAST_RISE = v; };
 
 /** One clock only: as soon as the plug melts Fire runs for his trapdoor ... */
