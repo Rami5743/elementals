@@ -185,7 +185,8 @@ const s2earth = function* (c) { yield* go(c, 4); yield* wait(c, 6000); };
 // 3. Earth holds the plate; Fire boosts Water from pan B up past the rider's plate.
 export function* boostRider(c, tries = 24) {
   for (let k = 0; k < tries; k++) {
-    yield* climbOnto(c, 'fire');
+    if (c.tx >= 24.9 && c.bottom === 15 * TILE) return;           // in the doorway
+    if (c.bottom !== c.player('fire').y) yield* climbOnto(c, 'fire');
     c.flag('aboard' + k);
     yield* until(c, () => c.has('kick' + k), 0, 600, 'Fire to jump');
     yield* wait(c, 3 + (k % 12));
@@ -195,19 +196,20 @@ export function* boostRider(c, tries = 24) {
       const high = c.bottom <= 15 * TILE + 2;
       yield (t < 20 ? IN_JUMP : 0) | (high || c.tx >= 25.3 ? IN_RIGHT : c.tx > 23.6 ? IN_LEFT : 0);
     }
-    if (c.tx >= 24.9 && c.bottom === 15 * TILE) return;
     yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
-    yield* go(c, 23.3, { tol: 3 });
+    if (c.tx >= 24.9 && c.bottom === 15 * TILE) return;
+    if (c.bottom !== c.player('fire').y) yield* go(c, 23.2, { tol: 3 });
+    c.flag('landed' + k);
   }
   throw new Error('water never got into the gallery by a boost');
 }
 export function* boostCarrier(c, tries = 24) {
   for (let k = 0; k < tries; k++) {
-    yield* go(c, 23.6, { tol: 2 });
     yield* until(c, () => c.has('aboard' + k), 0, 900, 'Water aboard');
     c.flag('kick' + k);
     yield* jump(c, 0);
-    yield* wait(c, 30);
+    yield* until(c, () => c.has('landed' + k), 0, 600, 'Water down again');
+    yield* go(c, 23.8, { tol: 2 });
   }
 }
 const s3water = function* (c) {
