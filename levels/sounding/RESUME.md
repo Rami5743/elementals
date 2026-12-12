@@ -1,9 +1,9 @@
 # Sounding — resume
 
-**Design.** One rope: Fire's dial pan (own weight 1) over a well with a shallow lava step (depth 4) and a deep one (depth 7), Air's cage in a shaft with two crate slots at heights 4 and 7. Air plus a crate bring the cage down, Fire's lava halts it at the slot matching his depth (deeper = higher), tipping the crate in sends Air back up; the second crate is penned until a slot is filled, and both exits need both slots.
+**Design.** One rope: Fire's dial pan (own weight 1) over a well with a shallow lava step (depth 4) and a deep one (depth 10); Air's cage in the shaft opposite, with a lower slot four up and an upper slot ten up. Fire's lava stops the cage at the slot matching his depth (deeper = higher), a crate can only be tipped into a slot whose lid Fire's step holds open, the lower lid also needs the upper slot full (so: upper first, then Fire must go round to the shallow step), and tipping a crate leaves Air lighter than the dial, so the cage carries her up, where the second crate drops in beside her.
 
-**Passes.** `node kit.mjs check sounding`: No problems, solved in 19.3 s (no gems yet). Slot lids keyed to plates over Fire's lava steps block the pass-by tip (probed: holding right while the cage rides past no longer gets a crate in). Range 12, steps at depths 4 and 8.
+**Passes.** `node kit.mjs check sounding`: No problems. Solved in 21.2 s, 2/2 gems, both idle tests. Plain scripts.
 
-**Fails.** Nothing in check. Still plain scripts; no gems, shortcuts, recovery.mjs, NOTES.md, meta.json.
+**Fails.** Nothing in check. Still to do: shortcut scripts, recovery.mjs, par/hints/sign, NOTES.md, meta.json, coined idea in tools/ideas.mjs, novelty, build, catalog.
 
-**Next.** Add a real extra phase or lengthen honestly (gems with tools/gem-spots.mjs), convert to companions, write shortcut scripts (pass-by tip, Air holding a plate, Fire on the deep column first), recovery.mjs.
+**Next.** Shortcut scripts (pass-by tip into the lower slot; Air holds the lower slot herself), then recovery.mjs.
