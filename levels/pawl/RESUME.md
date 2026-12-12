@@ -7,13 +7,14 @@ rider's plate, opens the water gallery. Water goes up first and pulls a lever in
 ride up later with no one at the plate.
 
 ## What passes
-Design written (NOTES.md). Probe: a body at the lip under a raised pan holds the plank (d stays 42
-after the counterweight leaves). level.json validates (generator: scratchpad pawl/gen.mjs, copied
-below as the map in NOTES once final).
+`node kit.mjs check pawl`: no problems, solved in 20.2 s, each player needed. Geometry: pans 2 wide
+(x 16-17, 18-19), range 3.3125, y 555/32 so B up is exactly one body above Fire's lava lip (row 17).
+Door 6 tall (rows 9-14) so it takes ~40 ticks to come back down after the rider leaves the plate.
 
 ## What fails
-`check`: no solution.mjs yet.
+Nothing in check. Not done yet: gems, shortcut scripts, the held-door ? note, recovery.mjs, signs,
+par (2x), novelty, build/catalog.
 
 ## Next
-Write solution.mjs (Water via the walkway onto pan B, Earth onto A, Fire to the lip, Earth to the
-plate, Water in and pulls the lever; then Fire onto B, Earth onto A, Fire in).
+Gems via tools/gem-spots.mjs; shortcut scripts (Fire on A in Earth's place; boost into the gallery;
+Fire first); recovery.mjs.
