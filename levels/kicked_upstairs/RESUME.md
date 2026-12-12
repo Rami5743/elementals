@@ -1,17 +1,21 @@
 # Kicked Upstairs: resume notes
 
 ## The design
-Fire's clock pocket throws him out the instant he presses, straight into the updraft the clock
-starts, so Air must wait at the dead draught's foot to catch him and carry him up and across to
-the shelf gate before the clock runs out. Up there Fire melts the ice before Air's turbine and
-drops home; the turbine opens Fire's door downstairs.
+Fire's clock pocket throws him out the instant he presses, into the updraft the clock starts, so
+Air waits at the dead draught's foot, catches him and carries him up to the shelf, where his head
+melts the ice plug in the shelf's (clock-driven) shaft. Both come back down; Fire stands on his
+trapdoor; Air presses the clock herself, is thrown into the wind alone, and rises past the turbine
+in the shaft (it drops Fire into his door) into her nook.
 
 ## What passes
-Design written (DESIGN.md). Probes: the sweep throws Fire onto Air rising in a 0.9 breeze; Air
-carries Fire up a 0.9 breeze at full speed; glide with a rider sinks 0.47 tile per tile.
+`node kit.mjs check kicked_upstairs`: no problems, solved in 25.4 s, computer partners all four
+games. Generator: scratchpad/kicked_upstairs/gen.mjs (v2).
 
 ## What fails
-No level.json yet.
+Not yet done: NOTES.md (check warns it is missing), gems, shortcut scripts, recovery.mjs,
+measured windows, meta.json, hints, par (currently 3600, should be 2x solve rounded up to 300).
 
 ## Next
-Write the generator (scratchpad/kicked_upstairs/gen.mjs), validate with `node kit.mjs show`.
+Measure the clock slack for both runs; write shortcuts (one-press: Air keeps the turbine spinning
+during the first clock while Fire races home; Air presses the first clock), gems via
+tools/gem-spots.mjs, recovery.mjs, NOTES.md, meta.json, novelty.
