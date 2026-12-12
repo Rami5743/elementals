@@ -116,6 +116,7 @@ together. `twist-undo`×43, `twist-order`×38, `quorum`×30, `timed-window`×15,
 - `keeper-of-the-wind-is-shut-in-behind-the-door` — The plate that keeps a breeze blowing outside a room is a curtain in the room's only doorway, a tunnel one tile high, on the room's side of a door wired inverted to it: any body reaching that door from inside crosses the curtain first and shuts it, so the door is one-way even for a flier, and whoever keeps the wind is shut in, away from it, and has to be fetched out over the wall by a partner who comes in on the wind they keep. The stand-in that relieves them (a crate) can only reach the curtain from outside, floated through the doorway by Water (the canal in front of the door is the only way to it, and only Water stands on water), and its arrival shuts the door on everybody for good. Wire the same curtain to the door of Water's own exit inside the room, and the one who sealed the room from outside is the one who has to get back into it, over the wall, on Air's head, up the wind the crate now keeps.
 - `clock-throws-its-presser-aboard` — A timed button at the dead end of a pocket one tile high whose floor is a belt the button runs, opening straight over a one-wide updraft that the same clock starts: the press throws the presser out of the mouth into the very wind it switched on. A breeze (0.9) lifts Air with a rider at full speed and never lifts Fire, so Fire can ride his own clock only as a passenger: Air has to be standing at the foot of the dead draught when he presses, and she rises into him as he falls out of the mouth (measured: from three tiles of pocket he comes out about two tiles above her head; from six he meets her side and falls past). Air pressing it herself is launched alone, since nobody can get onto her once she is rising. So who goes up is decided by who waits at the foot, and a run that carries a partner up and a run that sends Air up by herself are two different presses by two different players.
 - `bridge-stands-under-a-heavy-flier` — Heavy plates hung along Air's glide line, out of everyone's reach, hold up the spans of a bridge over the pit below, so the bridge stands only while something heavy is flying over it: Air alone casts no shadow (a plate reads the heaviest single body in it, and she is light), while Air with Earth or the stone on her head closes every span as she launches and lets each fall away behind her as she passes its cut-off. The party crosses on foot in the wake of the flight (closing spans carry whoever stands on them forward at 4 px a tick, so a runner who sets off too early is flung past the front), and the one heavy body that flies is the one heavy body that is not on the ground. With a first span held by a heavy plate on the near bank, the two heavy things in the level take the two posts, ground and sky, and the one that has to reach the far side is the one that flies: the stone keeps the ground, Earth rides the sky.
+- `signalman-is-the-only-ladder` — Water's freeze pad is a points switch (one crossing's pool freezes while it is pressed, an inverted one while it is not) and it hangs a body above the middle of Air's mist, so it is pressed only while Water rides Air there: the signal box takes two, and nobody can hold the points for her. Beyond the crossing the pad opens lies the one key that needs Water as its ladder (Fire's torch, a body above the middle of her pond), so the signalman has to walk out of the box while the player she let across is still out there: the crossing she was holding thaws behind him, and the only way to bring him home is to go back into the box afterwards. The box's one seat carries a second key too (Earth's scale, at the same spot over the mist), so Air can lift only one of her two signalmen at a time: Earth's key can only be worked while the points are left alone, which is exactly while Water is away being a ladder, and exactly while the other crossing, his road to the stone, is ice.
 
 ## Pairings not yet seen at this count
 
@@ -125,7 +126,6 @@ target.
 - stone-hat-relieves-the-rider + twist-stranding
 - glide-dismount + wide-door
 - key-on-the-bridge-starts-the-thaw + twist-stranding
-- last-load-rides-the-bridge-down + twist-self-block
 - boost-strands-the-springboard + lift-corner-path
 - airlock-with-no-room + lift-corner-path
 - unloader-rides-ahead-of-the-cargo + wide-door
@@ -133,6 +133,7 @@ target.
 - each-half-holds-up-the-other + lift-corner-path
 - cap-plate-stills-its-own-draught + lift-corner-path
 - belt-filter + wide-door
+- lift-corner-path + roof-reads-the-load-height
 
 ## This repo's 3-player levels
 

@@ -17839,3 +17839,56 @@ Entities:
   X  exit_9       exit       at (33,5)  fire
   X  exit_10      exit       at (35,5)  earth
 ```
+
+## Signal Box (`signal_box`) — 4p, core `the-signalman-has-to-leave-the-box-to-be-the-ladder`
+
+```
+Signal Box (signal_box) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ###############...............##########
+13  ###############...............##########
+14  #..*.t....#####...............##########
+15  #.*............@@.......@@........*.ODp#
+16  ###WWWWW###WWW###=#####=##DDDD#WWW######
+17  ################..*.p....#XXXX##########
+18  ################.........#XXXX##########
+19  ##################VVVVV#################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (15,15)  water (16,15)  earth (24,15)  air (25,15)
+Entities:
+  f  pad          freezepad  at (20,17)  -> west_ice, east_ice
+  p  scale        plate      at (20,17)  -> stall  weight heavy
+  W  west_ice     pool       at (11,16)  3x1  <- pad  duration 120
+  W  east_ice     pool       at (31,16)  3x1  <- pad  duration 120  invert
+  t  torch        torch      at (5,14)  -> stall
+  D  stall        door       at (37,15)  <- scale, torch (needs 2)  latch
+  O  stone        boulder    at (36,15)
+  p  weigh        plate      at (38,15)  -> hatch  weight heavy
+  D  hatch        door       at (26,16)  4x1  <- weigh
+  "  sign_points  sign       at (16,12)  "Pad held: ice to the west. Pad free: ice to the east."
+  "  sign_stall   sign       at (16,13)  "The stall opens when the torch and the scale are on together."
+  *  gem_fire     gem        at (3,14)  fire
+  *  gem_water    gem        at (2,15)  water
+  *  gem_earth    gem        at (18,17)  earth
+  *  gem_air      gem        at (34,15)  air
+  X  exit_15      exit       at (26,17)  air
+  X  exit_16      exit       at (27,17)  water
+  X  exit_17      exit       at (28,17)  fire
+  X  exit_18      exit       at (29,17)  earth
+```

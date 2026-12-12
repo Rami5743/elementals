@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 316 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 317 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (107)
@@ -1153,7 +1153,7 @@ Totals: 79 campaign levels, 316 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (101)
+## 4 players — this repo (102)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1552,6 +1552,10 @@ Totals: 79 campaign levels, 316 in this repo, of which 11 now ship in the campai
   - idea: a bridge held up from the sky. Heavy plates hang along Air's glide line over the pit, out of everyone's reach, and they hold up the bridge's spans, so the bridge stands only while something heavy is flying over it. Air on her own is light and casts no shadow. With Earth on her head every span closes as she launches and each one falls away behind her as she passes it. Fire and Water cross on foot in her wake. (New idea key: `bridge-stands-under-a-heavy-flier`.)
   - ideas: bridge-stands-under-a-heavy-flier, two-weights-trade-posts, glide-passenger
   - features: ent:boulder ent:door ent:elevator ent:plate opt:elevator:loop opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:one-way
+- **Signal Box** `signal_box` (4p: fire+water+earth+air) core=`the-signalman-has-to-leave-the-box-to-be-the-ladder` challenge=mind par=3000
+  - idea: a points switch whose signalman is also the only ladder. Water's freeze pad throws two crossings at once (one pool freezes while it is pressed, the other while it is not), and it hangs a body above the middle of Air's mist, so it is pressed only while Water rides on Air. Beyond the crossing it opens, Fire's torch hangs a body above the middle of Water's pond: only she can lift him to it. So she has to walk out of the box with Fire still across, and go back into it to bring him home.
+  - ideas: signalman-is-the-only-ladder, pad-is-a-points-switch, key-hangs-over-the-other-lake, twist-stranding
+  - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:torch opt:heavy-plate opt:invert:pool opt:latch opt:pool-timed opt:required:2 opt:wide-door tile:mist tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

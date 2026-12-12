@@ -11059,6 +11059,46 @@
   ]
  },
  {
+  "id": "signal_box",
+  "name": "Signal Box",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-signalman-has-to-leave-the-box-to-be-the-ladder",
+  "ideas": [
+   "signalman-is-the-only-ladder",
+   "pad-is-a-points-switch",
+   "key-hangs-over-the-other-lake",
+   "twist-stranding"
+  ],
+  "order": 411,
+  "line": "a points switch whose signalman is also the only ladder. Water's freeze pad throws two crossings at once (one pool freezes while it is pressed, the other while it is not), and it hangs a body above the middle of Air's mist, so it is pressed only while Water rides on Air. Beyond the crossing it opens, Fire's torch hangs a body above the middle of Water's pond: only she can lift him to it. So she has to walk out of the box with Fire still across, and go back into it to bring him home.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "opt:heavy-plate",
+   "opt:invert:pool",
+   "opt:latch",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "signal_fire",
   "name": "Signal Fire",
   "source": "mine",
