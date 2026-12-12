@@ -8,13 +8,14 @@ then an inner door on Earth's plate or Water's lever; Water goes first, her leve
 later with no pawl, and Fire's lever opens Earth's way home.
 
 ## What passes
-`check`: no problems, 20.7 s, 3/3 gems, each player needed, 4 shortcut scripts fail for the stated
-reason. Water's exit is back in the hall: she is shut in the gallery until Fire rides up, and swaps
-with him on the raised pan. Generator: scratchpad pawl/gen.mjs (K = 21 is pan A's column).
+`check`: no problems, 20.6 s, 3/3 gems, par 45 s, 4 shortcut scripts fail for the stated reason.
+recovery.mjs: 5/5 mistakes recovered with no deaths (incl. both Fire and Water shut in: Fire drops
+out through the grating under his lever into his 2-high lava corridor, 96 px below, never back up).
+Generator: scratchpad pawl/gen.mjs (K = 21 is pan A's column).
 
 ## What fails
-Nothing in check. Not done: par 2x, signs, recovery.mjs, NOTES, ideas.mjs + novelty, build/catalog.
+Nothing. Boost shortcut's genuineness probe (gate on Earth's plate instead of the rider's) needs its
+script sync fixed on the new map. Not done: NOTES final, ideas.mjs + novelty, build/catalog, review.
 
 ## Next
-parTicks = 2700; a sign; recovery.mjs (Earth leaves A early; Fire rides first; Water lands on
-Fire's head in the swap; Fire leaves the lip early); NOTES; coin pawl-under-the-raised-pan.
+Fix the boost probe; NOTES; coin pawl-under-the-raised-pan in tools/ideas.mjs; novelty; build; catalog.

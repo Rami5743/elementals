@@ -10,7 +10,7 @@
    "earth"
   ]
  ],
- "parTicks": 3600,
+ "parTicks": 2700,
  "hints": [
   "Earth is the only weight that lifts one of you, and the only one who can hold the plate. He cannot do both.",
   "A pan never crushes anyone. A pan that comes down onto a head stops there, however light the other side is.",
@@ -32,10 +32,10 @@
   "###.......................#...........##",
   "###.........................#WWWW#######",
   "###.............................########",
-  "#........................=##LLL#.......#",
+  "#........................=##LLL=.......#",
   "#......................................#",
-  "#####################==..LLLLLL##......#",
-  "#######################LL########......#",
+  "#####################==..L.............#",
+  "#######################LL#LLLLL#.......#",
   "########################################",
   "########################################",
   "########################################"
@@ -139,6 +139,18 @@
    "element": "earth",
    "x": 11,
    "y": 14
+  },
+  {
+   "type": "sign",
+   "x": 4,
+   "y": 10,
+   "text": "A pan comes down only as far as the head under it."
+  },
+  {
+   "type": "sign",
+   "x": 4,
+   "y": 11,
+   "text": "The tall gate opens while someone stands on the raised pan."
   },
   {
    "type": "exit",

@@ -20,14 +20,26 @@ const LIP = 25;
 
 /** Jump in direction `dir`, steering until tile `x`, and wait to land. */
 export function* hopTo(c, dir, x) {
+  yield 0;                                                    // jump is edge-triggered: release first
   yield* jump(c, dir, { steerUntil: x });
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
 }
-/** Fire: from the right hall up the step and along the lava ledge to tile x. */
+/** Fire: from the right hall up into the mouth of his lava corridor and along it to tile x. */
 export function* fireAlong(c, x) {
-  yield* go(c, 33);
-  yield* hopTo(c, -1, 32);
+  yield* go(c, 32.5);
+  yield* hopTo(c, -1, 31.3);
   yield* go(c, x);
+}
+/** Fire: from his corridor (x 26 or further along) up onto his lip, beside pan B. */
+export function* upOntoLip(c) {
+  yield* go(c, 26);
+  yield* hopTo(c, -1, 25.5);
+  yield* go(c, 24.85, { tol: 1 });                            // clear of the rock over the corridor
+}
+/** Fire: from the right hall along his corridor and up onto his lip. */
+export function* fireOntoLip(c) {
+  yield* fireAlong(c, 26);
+  yield* upOntoLip(c);
 }
 
 // ---- Water ----
@@ -96,7 +108,7 @@ export function* earthSecond(c) {
 // ---- Fire ----
 /** Fire: along the lava ledge to the lip, and leaning under pan B once it is up. */
 export function* fireToLip(c) {
-  yield* fireAlong(c, 26);
+  yield* fireOntoLip(c);
   yield* until(c, () => bUp(c), 0, 4000, 'pan B up');
   yield* until(c, () => c.me.x < LIP * TILE - 4, IN_LEFT, 200, 'the lip');
   yield* wait(c, 10);
@@ -130,7 +142,7 @@ export const fire = function* (c) { yield* fireToLip(c); yield* fireRides(c); };
 
 // 1. Fire rides first: Earth weighs A, then leaves for the plate; nobody can hold B up.
 const s1fire = function* (c) {
-  yield* fireAlong(c, LIP);
+  yield* fireOntoLip(c);
   yield* until(c, () => level(c), 0, 3000, 'pan B level');
   yield* hopTo(c, -1, 23.7);
   c.flag('fireOnB');
@@ -147,7 +159,7 @@ const s1water = function* (c) { yield* go(c, 12); yield* wait(c, 5000); };
 /** Fire: onto pan B (already down under Water) beside her. */
 function* fireBesideWater(c) {
   yield* until(c, () => c.has('waterOnB'), 0, 3000, 'Water on B');
-  yield* fireAlong(c, LIP);
+  yield* fireOntoLip(c);
   yield* hopTo(c, -1, 24.3);
   c.flag('fireOnB');
 }
