@@ -8,9 +8,9 @@ trapdoor; Air presses the clock herself, is thrown into the wind alone, and rise
 in the shaft (it drops Fire into his door) into her nook.
 
 ## What passes
-`node kit.mjs check kicked_upstairs`: no problems; 30.8 s, par 65 s, 2/2 gems, three shortcut
+`node kit.mjs check kicked_upstairs`: no problems; 31.6 s, par 65 s, 2/2 gems, three shortcut
 proofs fail for the right reasons, computer partners pass all four games. Clock 500 ticks: run 1
-slack 116 ticks, run 2 slack 166. Generator: scratchpad/kicked_upstairs/gen.mjs (v2).
+slack 144 ticks (plug melted), run 2 slack 192 (turbine). One-press cheat misses by 165 ticks.
 
 ## What fails
 Nothing in check. Still to do: NOTES.md (warning), recovery.mjs, meta.json, hints, novelty,

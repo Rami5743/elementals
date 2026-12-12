@@ -9,7 +9,7 @@ import { FOREVER, IN_DOWN, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbO
 
 export const FOOT = 7;      // the draught's column, under the pocket mouth
 export const BUTTON = 4;    // the clock, at the pocket's dead end
-export const SHAFT = 27;    // the shelf's wind shaft, with the plug and the turbine
+export const SHAFT = 24;    // the shelf's wind shaft, with the plug and the turbine
 export const GRATING = 33;  // the way down from the shelf
 export const HATCH = 9;     // Fire's trapdoor, over his door
 
@@ -17,6 +17,7 @@ export const clockOn = (c) => c.ent('clock').s.on === 1;
 export const plugGone = (c) => c.ent('plug').s.gone === 1;
 export const inPocket = (p) => p.x < 7 * TILE && p.y > 12.5 * TILE && p.y < 15 * TILE;
 export const upstairs = (p) => p.x > 19.5 * TILE && p.y < 10 * TILE;
+export const fireOnHead = (c) => { const f = c.player('fire'), a = c.player('air'); return Math.abs(f.y + 30 - a.y) < 4 && Math.abs(f.x + 11 - (a.x + 10)) < 21; };
 export const onHatch = (p) => p.grounded === 1 && p.y > 16.5 * TILE && p.y < 18 * TILE && Math.abs(p.x + 11 - (HATCH + 1) * TILE) < 20;
 
 /** Walk to the grating and drop through it to the undercroft. */
@@ -32,10 +33,11 @@ export function* rideTheShaft(c, done) {
   yield* until(c, done, 0, 600, 'the top of the shaft');
 }
 
-/** Air: carried to the top of the west draught, glide east onto the shelf. */
+/** Air: carried to the top of the west draught, glide east into the shelf, and stop steering
+ *  over the shelf's shaft so that its wind takes her straight up. */
 export function* glideToShelf(c) {
   yield* until(c, () => c.me.y < 3.5 * TILE, 0, 400, 'the top of the draught');
-  yield* until(c, () => upstairs(c.me) && c.me.grounded === 1, IN_RIGHT | IN_JUMP, 400, 'the shelf');
+  yield* until(c, () => (upstairs(c.me) && c.me.grounded === 1) || (upstairs(c.me) && c.tx >= SHAFT + 0.4), IN_RIGHT | IN_JUMP, 400, 'the shelf');
 }
 
 /** From the foot of the draught, jump up into the pocket's mouth. */
@@ -102,13 +104,16 @@ export const fire = [
     undoable: true,
     done: (c) => !upstairs(c.me),
     *run(c) {
-      yield* until(c, () => c.me.grounded === 1 && !upstairs(c.player('air')) && c.player('air').x < 30 * TILE, 0, FOREVER, 'Air to go down first');
+      yield* until(c, () => c.me.grounded === 1, 0, 600, 'the shelf floor');
+      if (fireOnHead(c)) yield* go(c, SHAFT - 2);   // step off her head, out of her way
+      yield* until(c, () => c.me.grounded === 1 && ((!upstairs(c.player('air')) && c.player('air').x < 30 * TILE) || c.player('air').inDoor === 1), 0, FOREVER, 'Air out of the way');
       yield* dropDown(c);
     },
   },
   {
     say: 'Taking my gem in the undercroft corner',
-    done: (c) => gemTaken(c, 'fire_gem') || c.me.y > 18.5 * TILE,
+    undoable: true,
+    done: (c) => gemTaken(c, 'fire_gem') || upstairs(c.me) || c.me.y > 18.5 * TILE,
     *run(c) {
       yield* go(c, 35);
       yield* hopUp(c);
@@ -172,17 +177,28 @@ export const air = [
     },
   },
   {
+    say: 'Dropping out of my nook past the turbine for your trapdoor',
+    undoable: true,
+    done: (c) => !(c.me.inDoor === 1 && plugGone(c) && !clockOn(c) && onHatch(c.player('fire'))),
+    *run(c) {
+      yield* until(c, () => c.me.x < (SHAFT + 0.6) * TILE || c.me.grounded === 0, IN_LEFT, 60, 'off the edge of the nook');
+      yield* until(c, () => c.me.grounded === 1, 0, 200, 'the bottom of the shaft');
+    },
+  },
+  {
     say: 'Going back down to the clock',
     undoable: true,
-    done: (c) => !upstairs(c.me) || secondRun(c),
+    done: (c) => !upstairs(c.me) || c.me.inDoor === 1 || (clockOn(c) && !upstairs(c.player('fire'))),
     *run(c) {
       yield* until(c, () => c.me.grounded === 1, 0, 600, 'the shelf floor');
+      yield* until(c, () => !fireOnHead(c), 0, FOREVER, 'Fire off my head');
       yield* dropDown(c);
     },
   },
   {
     say: 'Taking my gem in the undercroft corner',
-    done: (c) => gemTaken(c, 'air_gem') || secondRun(c) || inPocket(c.me),
+    undoable: true,
+    done: (c) => gemTaken(c, 'air_gem') || upstairs(c.me) || inPocket(c.me) || clockOn(c),
     *run(c) {
       yield* go(c, 37);
       yield* hopUp(c, 30);
@@ -191,15 +207,16 @@ export const air = [
   {
     say: 'Pressing the clock myself',
     undoable: true,
-    done: (c) => clockOn(c) || upstairs(c.me) || fireIn(c),
+    done: (c) => clockOn(c) || upstairs(c.me) || c.me.inDoor === 1,
     *run(c) {
       if (!inPocket(c.me)) {
+        yield* until(c, () => c.player('fire').x > (FOOT + 1) * TILE || c.player('fire').y < 12 * TILE, 0, 600, 'Fire away from the foot');
         yield* go(c, FOOT, { tol: 4 });
         yield* wait(c, 3, 0);
         yield* jumpIntoPocket(c);
       }
       yield* until(c, () => c.tx < BUTTON + 0.6, IN_LEFT, 300, 'the button');
-      yield* until(c, () => onHatch(c.player('fire')), 0, FOREVER, 'Fire on his trapdoor');
+      yield* until(c, () => onHatch(c.player('fire')) || fireIn(c), 0, FOREVER, 'Fire on his trapdoor');
       yield* until(c, () => clockOn(c), IN_INTERACT, 10, 'the clock');
     },
   },
@@ -209,10 +226,12 @@ export const air = [
     done: (c) => c.me.inDoor === 1,
     *run(c) {
       if (!upstairs(c.me)) {
+        if (!clockOn(c)) return;   // a run that has died under her: press again
         // the belt shoves her into the wind's corner under the mouth: steer out into the column
-        yield* until(c, () => c.me.x >= FOOT * TILE + 4 || c.me.y < 11 * TILE, IN_RIGHT, 120, 'out of the mouth');
+        yield* until(c, () => c.me.x >= FOOT * TILE + 4 || c.me.y < 11 * TILE || c.tx > FOOT + 1, IN_RIGHT, 120, 'out of the mouth');
         yield* glideToShelf(c);
       }
+      if (!clockOn(c)) return;
       yield* go(c, SHAFT, { tol: 2 });
       yield* until(c, () => c.me.y < 1.5 * TILE || !clockOn(c), 0, 600, 'the top of the shaft');
       yield* until(c, () => c.me.inDoor === 1 || !clockOn(c), IN_RIGHT, 120, 'my nook');
@@ -234,6 +253,8 @@ export function* ownStepsUntil(c, list, say, ready) {
 let pressedAt = -1;
 const watchPress = (c) => { if (clockOn(c) && pressedAt < 0) pressedAt = c.state.tick; return false; };
 const CLOCK_TICKS = 500;
+export let LAST_RISE = 90;   // how long before the clock ends Air steps back into the shaft
+export const setLastRise = (v) => { LAST_RISE = v; };
 
 /** One clock only: as soon as the plug melts Fire runs for his trapdoor ... */
 export const fireRacesHomeOnTheFirstClock = function* (c) {
@@ -252,12 +273,13 @@ export const fireRacesHomeOnTheFirstClock = function* (c) {
 export const airSavesTheTurbineForLast = function* (c) {
   yield* ownStepsUntil(c, air, 'Going back down to the clock', (x) => watchPress(x) || plugGone(x));
   // out of the wind on the grating's side, carrying him a step nearer his way down
-  yield* until(c, () => c.tx > 28.3, IN_RIGHT, 120, 'out of the shaft');
+  yield* until(c, () => c.tx > SHAFT + 1.3, IN_RIGHT, 120, 'out of the shaft');
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'the shelf floor');
   yield* until(c, () => c.player('fire').x > c.me.x + 24 || c.player('fire').y > 10.5 * TILE, IN_LEFT, 200, 'Fire off her head');
-  yield* until(c, () => c.state.tick >= pressedAt + CLOCK_TICKS - 110, 0, 900, 'the last moment');
+  yield* until(c, () => c.state.tick >= pressedAt + CLOCK_TICKS - LAST_RISE, 0, 900, 'the last moment');
   yield* go(c, SHAFT, { tol: 2 });
-  yield* until(c, () => c.ent('spin').s.on === 1, 0, 300, 'the turbine');
+  yield* until(c, () => c.me.y < 2.2 * TILE || !clockOn(c), 0, 300, 'the top of the shaft');
+  yield* until(c, () => c.me.inDoor === 1, IN_RIGHT, 120, 'her nook');
   yield* wait(c, 1500);
 };
 
@@ -281,7 +303,7 @@ export const airFallsFromHerNook = function* (c) {
   yield* until(c, () => c.me.y < 2.2 * TILE || !clockOn(c), 0, 300, 'the top of the shaft');
   yield* until(c, () => c.me.inDoor === 1, IN_RIGHT, 120, 'her nook');
   yield* until(c, () => onHatch(c.player('fire')), 0, 2000, 'Fire on his trapdoor');
-  yield* until(c, () => c.me.x < 27.6 * TILE && c.me.grounded === 0, IN_LEFT, 60, 'off the edge of the nook');
+  yield* until(c, () => c.me.x < (SHAFT + 0.6) * TILE && c.me.grounded === 0, IN_LEFT, 60, 'off the edge of the nook');
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'the bottom of the shaft');
   // and try to get home again without a clock: stand in the dead shaft and jump
   for (let k = 0; k < 4; k++) { yield* go(c, SHAFT, { tol: 2 }); yield* wait(c, 3, 0); for (let t = 0; t < 30; t++) yield IN_JUMP; yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing'); }
