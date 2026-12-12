@@ -9,8 +9,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 2700,
+  "hints": [
+    "Watch where the cage stops when Fire rides his pan down, and where Fire ends up.",
+    "Fire's lava catches him and the rope stops there: the deeper he stands, the higher the cage stops. A slot opens only while Fire stands on its step, and the lower one only once the upper one is full.",
+    "Fire rides the right side of his pan down to the deep step; Air drops onto the crate and tips it into the upper slot. Then Fire climbs out and drops onto the shallow step, and Air brings the second crate down to the lower slot."
+  ],
   "tiles": [
     "########################################",
     "#####################......#####.......#",
@@ -190,6 +194,18 @@
       "element": "air",
       "x": 37,
       "y": 2
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 2,
+      "text": "Lava catches Fire. His pan goes on without him."
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 3,
+      "text": "The lower slot opens once the upper one is full."
     }
   ]
 }
