@@ -51,11 +51,11 @@ function* landOn(c, row, what, max = 600) {
 
 // ---- Fire ----------------------------------------------------------------------------------------
 export function* fireRideDeep(c) {                  // onto the dial and across to its right column: down to the deep step
-  yield* go(c, 13.5, { tol: 3 });
+  yield* go(c, 13, { tol: 3 });
   yield* landOn(c, DEEP, 'the deep step');
 }
 export function* fireRideShallow(c) {               // onto the dial's left column: down to the shallow step
-  yield* go(c, 12.3, { tol: 3 });
+  yield* go(c, 12, { tol: 3 });
   yield* landOn(c, SHALLOW, 'the shallow step');
 }
 export function* fireDeepToHall(c, gem = false) {    // tunnel B, (the gem), ladder B, the hall
@@ -65,7 +65,7 @@ export function* fireDeepToHall(c, gem = false) {    // tunnel B, (the gem), lad
 }
 export function* fireHallToShallow(c) {              // from the hall east of the well: over its mouth, down its left column
   if (d(c) < 5 * TILE) {                             // the dial is up at the mouth: walk on, keep to its left column
-    yield* go(c, 12.3, { tol: 3 });
+    yield* go(c, 12, { tol: 3 });
     yield* landOn(c, SHALLOW, 'the shallow step');
     return;
   }
