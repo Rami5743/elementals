@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3300,
   "hints": [
     "Watch both pools while Water stands on the pad, and again when she steps off.",
     "Only Water can stand in the pond, and only Air in the mist. The pad and the torch both hang a body above them.",
@@ -50,11 +50,11 @@
       16,
       15
     ],
-    "air": [
+    "earth": [
       24,
       15
     ],
-    "earth": [
+    "air": [
       29,
       15
     ]
@@ -139,6 +139,34 @@
       "y": 16,
       "w": 4,
       "h": 1
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 3,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 2,
+      "y": 15
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 19,
+      "y": 17
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 34,
+      "y": 15
     },
     {
       "type": "exit",
