@@ -8,14 +8,14 @@ trapdoor; Air presses the clock herself, is thrown into the wind alone, and rise
 in the shaft (it drops Fire into his door) into her nook.
 
 ## What passes
-`node kit.mjs check kicked_upstairs`: no problems, solved in 25.4 s, computer partners all four
-games. Generator: scratchpad/kicked_upstairs/gen.mjs (v2).
+`node kit.mjs check kicked_upstairs`: no problems; 30.8 s, par 65 s, 2/2 gems, three shortcut
+proofs fail for the right reasons, computer partners pass all four games. Clock 500 ticks: run 1
+slack 116 ticks, run 2 slack 166. Generator: scratchpad/kicked_upstairs/gen.mjs (v2).
 
 ## What fails
-Not yet done: NOTES.md (check warns it is missing), gems, shortcut scripts, recovery.mjs,
-measured windows, meta.json, hints, par (currently 3600, should be 2x solve rounded up to 300).
+Nothing in check. Still to do: NOTES.md (warning), recovery.mjs, meta.json, hints, novelty,
+build + catalog.
 
 ## Next
-Measure the clock slack for both runs; write shortcuts (one-press: Air keeps the turbine spinning
-during the first clock while Fire races home; Air presses the first clock), gems via
-tools/gem-spots.mjs, recovery.mjs, NOTES.md, meta.json, novelty.
+recovery.mjs (missed catch, missed glide, clock runs out before the plug melts, Air spins early,
+Air lingers upstairs), then NOTES.md, meta.json with a coined idea key, novelty, build, catalog.
