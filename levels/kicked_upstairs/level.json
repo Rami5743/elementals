@@ -1,0 +1,160 @@
+{
+  "id": "kicked_upstairs",
+  "name": "Kicked Upstairs",
+  "order": 406,
+  "description": "The clock throws whoever presses it straight out of its pocket, into the wind it starts.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Watch what happens to whoever presses the clock: its belt throws them straight out of the pocket, into the wind it starts.",
+    "That wind lifts only Air, but Air lifts a rider with her. Stand Air under the mouth before Fire presses, and she catches him on her way up. Only Fire can light the torch under the hatch in the shelf shaft.",
+    "Two clocks. First Fire presses and rides up on Air to light the torch under the hatch; then both come back down. Fire waits on his trapdoor, and Air presses the clock herself: it throws her up the wind alone, past the turbine that opens his trapdoor, and into her nook."
+  ],
+  "tiles": [
+    "########################################",
+    "#######.............####...#############",
+    "#######.............####...#############",
+    "#######.............####.###############",
+    "#######.............####.###############",
+    "#######.............####.###############",
+    "#######...........................######",
+    "#######...........................######",
+    "#######...........................######",
+    "#######...........................######",
+    "#######.............#############=######",
+    "#######................................#",
+    "#######................................#",
+    "######.................................#",
+    "####...................................#",
+    "####...................................#",
+    "#######................................#",
+    "#######................................#",
+    "#########..#############################",
+    "#########..#############################",
+    "#########..#############################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      14,
+      17
+    ],
+    "air": [
+      16,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 11,
+      "text": "The clock throws whoever presses it into its own wind."
+    },
+    {
+      "id": "clock",
+      "type": "button",
+      "x": 4,
+      "y": 14,
+      "mode": "timed",
+      "duration": 470,
+      "targets": [
+        "sweep",
+        "wind",
+        "shaft"
+      ]
+    },
+    {
+      "id": "sweep",
+      "type": "belt",
+      "x": 4,
+      "y": 15,
+      "w": 3,
+      "speed": 6
+    },
+    {
+      "id": "wind",
+      "type": "fan",
+      "x": 7,
+      "y": 3,
+      "w": 1,
+      "h": 15,
+      "strength": 0.9
+    },
+    {
+      "id": "shaft",
+      "type": "fan",
+      "x": 24,
+      "y": 1,
+      "w": 1,
+      "h": 9,
+      "strength": 0.9
+    },
+    {
+      "id": "plug",
+      "type": "door",
+      "x": 24,
+      "y": 5,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 24,
+      "y": 6,
+      "targets": [
+        "plug"
+      ]
+    },
+    {
+      "id": "spin",
+      "type": "turbine",
+      "x": 24,
+      "y": 4,
+      "duration": 120,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 9,
+      "y": 18,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "fire_gem",
+      "type": "gem",
+      "element": "fire",
+      "x": 35,
+      "y": 15
+    },
+    {
+      "id": "air_gem",
+      "type": "gem",
+      "element": "air",
+      "x": 37,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 10,
+      "y": 19
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 26,
+      "y": 1
+    }
+  ]
+}

@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 313 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 314 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (106)
+## 2 players — this repo (107)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -451,6 +451,10 @@ Totals: 79 campaign levels, 313 in this repo, of which 11 now ship in the campai
   - idea: a switch you can only keep from inside a room it locks you into. The plate that runs the wind outside hangs in the room's doorway, behind the door it shuts, so whoever keeps the wind is shut in away from it, and the crate that relieves them has to be floated in from outside.
   - ideas: keeper-of-the-wind-is-shut-in-behind-the-door, door-shut-by-its-own-doormat, float-moves-only-for-its-wader, fan-passenger, twist-backwards
   - features: ent:box ent:door ent:fan ent:plate opt:invert:door tile:water
+- **Kicked Upstairs** `kicked_upstairs` (2p: fire+air) core=`the-clock-throws-its-presser-into-its-own-wind` challenge=motor par=3900
+  - idea: a clock that throws whoever presses it straight out of its pocket into the very wind it starts. So Fire can ride his own clock only as Air's passenger, caught on her head on the way up. When Air presses it herself, it launches her alone.
+  - ideas: clock-throws-its-presser-aboard, clock-sweeps-its-presser-out, glide-passenger, twist-order
+  - features: ent:belt ent:button ent:door ent:fan ent:torch ent:turbine opt:belt:blocks-all opt:button-timed opt:button:timed opt:fan:lifts-air opt:turbine-timed opt:wide-door tile:one-way
 
 ## 2 players — campaign (34)
 
