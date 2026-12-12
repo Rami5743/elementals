@@ -136,7 +136,7 @@
     },
     {
       "type": "exit",
-      "element": "air",
+      "element": "fire",
       "x": 25,
       "y": 17
     },
@@ -148,7 +148,7 @@
     },
     {
       "type": "exit",
-      "element": "fire",
+      "element": "air",
       "x": 23,
       "y": 17
     }
