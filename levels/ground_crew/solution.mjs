@@ -1,4 +1,4 @@
-import { IN_LEFT, IN_RIGHT, TILE, go, until, wait } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, TILE, go, jump, until } from '../../kit.mjs';
 import { climbOnto, rideAlong } from '../_lib.mjs';
 
 const on = (c, id) => c.ent(id).s.on === 1;
@@ -14,6 +14,13 @@ function* rideUpAndRight(c, landed, what) {
 
 /** Fire: up on Earth's plate to light the torch, back down the chute, then carry Earth up. */
 export const fire = function* (c) {
+  yield* until(c, () => c.has('earthAtWestLip'), 0, 600, 'Earth in the mud');
+  yield* go(c, 4);
+  yield* climbOnto(c, 'earth');                                // the ferry: the mud gale is still
+  c.flag('fireAboard');
+  yield* rideAlong(c, 'earth', () => c.player('earth').x + 13 > 14.3 * TILE, 1200);
+  yield* until(c, () => grounded(c.me) && c.tx > 15.3, IN_RIGHT, 300, 'Fire off at the east lip');
+  c.flag('fireOff');
   yield* go(c, 22);                                            // onto the lava
   yield* until(c, () => on(c, 'lava_gale'), 0, 1200, 'Earth on the heavy plate');
   yield* go(c, 26.5, { noHop: true });                          // into the lava gale
@@ -21,6 +28,7 @@ export const fire = function* (c) {
   yield* rideUpAndRight(c, inGallery, 'Fire into the gallery');
   yield* go(c, 31);                                            // the torch: the mud gale starts
   c.flag('torch');
+  yield* jump(c, 0);                                           // his gem, over the torch
   yield* go(c, 38);                                            // down the chute
   yield* until(c, () => grounded(c.me) && c.me.y > 15 * TILE, 0, 600, 'Fire down the chute');
   yield* go(c, 22);                                            // back over the lava to the west lip
@@ -38,26 +46,35 @@ export const fire = function* (c) {
 /** Water: thrown up the mud gale from Earth's head, then keeps the lava gale on from the loft. */
 export const water = function* (c) {
   yield* until(c, () => c.has('earthAtMud'), 0, 3000, 'Earth at the mud');
-  yield* go(c, 13);
+  yield* go(c, 4);
   yield* climbOnto(c, 'earth');
   c.flag('waterAboard');
   yield* rideAlong(c, 'earth', () => !grounded(c.me) && c.me.y < 15 * TILE, 1200);
-  yield* until(c, () => c.me.y < 5 * TILE, 0, 600, 'the mud gale to lift Water');
+  yield* until(c, () => c.me.y < 12 * TILE, 0, 600, 'the mud gale to lift Water');
+  yield* until(c, () => c.cx < 9.75 * TILE || c.me.y < 9 * TILE, IN_LEFT, 120, 'Water steering west in the gale');
+  yield* until(c, () => c.me.y < 5 * TILE, 0, 600, 'the mud gale to carry Water up');
   yield* rideUpAndRight(c, inLoft, 'Water into the loft');
   c.flag('waterUp');
-  yield* go(c, 12);                                            // into her pocket, on the plate
+  yield* go(c, 14);                                            // into her pocket, on the plate
   yield* until(c, () => c.has('earthHome') && c.has('fireUp'), 0, 3000, 'Fire and Earth up');
-  yield* go(c, 15);
+  yield* go(c, 16);
 };
 
 /** Earth: holds Fire's wind, then throws Water, then rides up on Fire as cargo. */
 export const earth = function* (c) {
+  yield* go(c, 5);                                             // into the mud at the west lip
+  c.flag('earthAtWestLip');
+  yield* until(c, () => c.has('fireAboard'), 0, 600, 'Fire aboard');
+  yield* go(c, 14, { noHop: true });                            // ferry Fire under the still shaft
+  yield* until(c, () => c.has('fireOff'), 0, 600, 'Fire off');
+  yield* go(c, 17);
+  yield* jump(c, 0);                                           // his gem
   yield* go(c, 19);                                            // the heavy plate: lava gale on
   yield* until(c, () => c.has('torch'), 0, 1800, 'the torch');
-  yield* go(c, 12);                                            // the east lip of the mud
+  yield* go(c, 5, { noHop: true });                             // back through the mud to the west lip
   c.flag('earthAtMud');
   yield* until(c, () => c.has('waterAboard'), 0, 1200, 'Water aboard');
-  yield* go(c, 7.5, { noHop: true });                           // into the mud gale
+  yield* go(c, 9.5, { noHop: true });                           // into the mud gale
   yield* until(c, () => c.has('waterUp'), 0, 1200, 'Water up');
   yield* go(c, 21);                                            // back to the lava lip
   yield* until(c, () => c.has('fireAtLip'), 0, 3000, 'Fire at the lava lip');
