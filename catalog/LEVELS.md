@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 316 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 317 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (107)
+## 2 players — this repo (108)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -455,6 +455,10 @@ Totals: 79 campaign levels, 316 in this repo, of which 11 now ship in the campai
   - idea: a clock that throws whoever presses it straight out of its pocket into the very wind it starts. So Fire can ride his own clock only as Air's passenger, caught on her head on the way up. When Air presses it herself, it launches her alone.
   - ideas: clock-throws-its-presser-aboard, clock-sweeps-its-presser-out, glide-passenger, twist-order
   - features: ent:belt ent:button ent:door ent:fan ent:torch ent:turbine opt:belt:blocks-all opt:button-timed opt:button:timed opt:fan:lifts-air opt:turbine-timed opt:wide-door tile:one-way
+- **Midstream** `midstream` (2p: fire+water) core=`last-counterweight-walks-home-through-the-pit` challenge=mind par=4200
+  - idea: the last one home holds the bridge for the other, and walks home from the bottom of the pit. Both bridges to the island are the two platforms of one rope, so a bridge holds a walker only while somebody stands on the other one, down at the bottom of its pit. The only road from a pit bottom to the island is Fire's lava, and the only road between the two pit bottoms is Water's flooded tunnel. Those two roads fix who has to do what.
+  - ideas: counterweight-walks-out-of-its-own-pit, bridges-hang-from-one-rope, twist-backwards
+  - features: ent:pulley opt:seesaw-range tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

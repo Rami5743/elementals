@@ -1,0 +1,102 @@
+{
+  "id": "midstream",
+  "name": "Midstream",
+  "order": 410,
+  "description": "Both bridges to the island hang from one rope, and home is in the middle.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Watch the near bridge while somebody steps onto the far one.",
+    "A bridge holds you only while somebody stands on the other one, down at the bottom of its pit. Only Water can wade under the island, and only Fire can walk out of the far pit, through the lava.",
+    "Water goes round and sinks the far bridge, and Fire crosses. Then Fire drops back down onto the far bridge, Water goes round again and crosses, and Fire walks home through the lava."
+  ],
+  "tiles": [
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "##===##.........#===####.........##===##",
+    "##...##.........#....###.........##...##",
+    "##===##.........#===.###.........##===##",
+    "##...##.........#....###.........##...##",
+    "##===##.........#===.###.........##===##",
+    "##...##.........#....###.........##...##",
+    "##===##.........#===.###.........##===##",
+    "##...##.........#....###.........##...##",
+    "##===#..........#===..............#===##",
+    "##...#..........#....LLL..........#...##",
+    "##===#..........########..........#===##",
+    "##....................................##",
+    "################WWWWWWWW################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      3,
+      3
+    ],
+    "fire": [
+      5,
+      3
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 24,
+      "y": 4,
+      "w": 9,
+      "to": [
+        7,
+        13
+      ],
+      "range": 9,
+      "speed": 3.5
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 10,
+      "y": 1
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 38,
+      "y": 2
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 21,
+      "y": 2
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 22,
+      "y": 2
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 1,
+      "y": 1,
+      "text": "Both bridges hang from one rope: one rises only as the other sinks."
+    }
+  ]
+}

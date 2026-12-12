@@ -8893,6 +8893,35 @@
   ]
  },
  {
+  "id": "midstream",
+  "name": "Midstream",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "last-counterweight-walks-home-through-the-pit",
+  "ideas": [
+   "counterweight-walks-out-of-its-own-pit",
+   "bridges-hang-from-one-rope",
+   "twist-backwards"
+  ],
+  "order": 410,
+  "line": "the last one home holds the bridge for the other, and walks home from the bottom of the pit. Both bridges to the island are the two platforms of one rope, so a bridge holds a walker only while somebody stands on the other one, down at the bottom of its pit. The only road from a pit bottom to the island is Fire's lava, and the only road between the two pit bottoms is Water's flooded tunnel. Those two roads fix who has to do what.",
+  "tokens": [
+   "ent:pulley",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "moorings",
   "name": "Moorings",
   "source": "mine",
