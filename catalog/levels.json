@@ -9333,6 +9333,39 @@
   ]
  },
  {
+  "id": "pawl",
+  "name": "Pawl",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-head-under-the-raised-pan-keeps-the-tip-so-the-weight-can-leave",
+  "ideas": [
+   "pawl-under-the-raised-pan",
+   "twist-order",
+   "twist-stranding"
+  ],
+  "order": 412,
+  "line": "a seesaw that keeps its tip with nobody on the other pan, because the raised pan rests on somebody's head.",
+  "tokens": [
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "ent:seesaw",
+   "opt:heavy-plate",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "phase_canon",
   "name": "Phase Canon",
   "source": "mine",

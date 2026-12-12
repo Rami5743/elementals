@@ -1,0 +1,166 @@
+{
+ "id": "pawl",
+ "name": "Pawl",
+ "order": 412,
+ "description": "A seesaw holds its tip for as long as somebody stands under the raised pan.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 3300,
+ "hints": [
+  "Earth is the only weight that lifts one of you, and the only one who can hold the plate. He cannot do both.",
+  "A pan never crushes anyone. A pan that comes down onto a head stops there, however light the other side is.",
+  "Fire leans in from his lava lip under the raised pan, so Earth can leave it for the plate. Water goes up first.",
+  "For Fire's ride the door wants the plate again. Water, let out onto lowered pan A, holds his pan up with her head."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "###..................###.###############",
+  "###..................###.###############",
+  "###......................#............##",
+  "###......................#............##",
+  "###........................#WWWW########",
+  "###........................#############",
+  "#......................=#######........#",
+  "#......................................#",
+  "###################==..L...............#",
+  "#####################LL#LLLLLL#........#",
+  "########################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   36,
+   18
+  ],
+  "water": [
+   7,
+   16
+  ],
+  "earth": [
+   9,
+   16
+  ]
+ },
+ "entities": [
+  {
+   "id": "scale",
+   "type": "seesaw",
+   "x": 19,
+   "y": 16.34375,
+   "w": 4,
+   "range": 1.3125
+  },
+  {
+   "id": "rider",
+   "type": "plate",
+   "x": 21,
+   "y": 14,
+   "w": 2,
+   "targets": [
+    "gate"
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 24,
+   "y": 9,
+   "h": 6
+  },
+  {
+   "id": "plate",
+   "type": "plate",
+   "x": 4,
+   "y": 16,
+   "weight": "heavy",
+   "targets": [
+    "inner"
+   ]
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 33,
+   "y": 12,
+   "targets": [
+    "home"
+   ]
+  },
+  {
+   "id": "inner",
+   "type": "door",
+   "x": 25,
+   "y": 13,
+   "h": 2
+  },
+  {
+   "id": "home",
+   "type": "door",
+   "x": 2,
+   "y": 15,
+   "h": 2
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "sign",
+   "x": 4,
+   "y": 10,
+   "text": "A pan comes down only as far as the head under it."
+  },
+  {
+   "type": "sign",
+   "x": 4,
+   "y": 11,
+   "text": "The tall gate opens while someone stands on the raised pan."
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 26,
+   "y": 13
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 5,
+   "y": 15
+  }
+ ]
+}
