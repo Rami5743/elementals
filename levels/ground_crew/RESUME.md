@@ -6,10 +6,10 @@ A gale rises out of the middle of a mud strip under a low roof, so it can only b
 Pieces: hall (start) with mud strip + mud gale (torch-powered, to the loft), heavy plate H (lava gale), lava strip + lava gale (2.7, to the gallery); loft with Water's water-pocket plate (lava gale); gallery with the torch, exits, a chute back to the hall; loft -> gallery is a one-way crawl with a 4-tile drop.
 
 ## What passes
-Nothing yet: design only.
+level.json validates (`check`: level.json is valid, spawns safe).
 
 ## What fails
-No level.json yet.
+`check`: the solution scripts failed: water could not stay on earth (first draft of solution.mjs).
 
 ## Next
-Probe: Water lifted off Earth's head in a 2.7 gale over mud; Fire carrying Earth at 2.7 out of lava; jump reach from the banks under a 2-tile roof. Then the generator.
+Trace the mud-gale throw (`check --trace`), then the lava carry. Generator: scratchpad/ground_crew/gen.mjs.
