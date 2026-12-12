@@ -1,7 +1,7 @@
 // Kicked Upstairs: Air is the ladder into Fire's clock pocket and waits at the foot of the dead
 // draught under its mouth. Fire presses: the pocket's belt throws him out onto Air, already rising
 // in the wind the same clock started; she carries him up, glides him onto the shelf and rides the
-// shelf's shaft (on the same clock) until his head melts the ice plug. Both come back down. Fire
+// shelf's shaft (on the same clock) until he lights the torch that opens the hatch in it. Both come back down. Fire
 // stands on his trapdoor; Air presses the clock herself, is thrown into the wind alone, flies back
 // up the shaft and spins the turbine at its top, which drops Fire into his door.
 // Written as each player's steps (docs/SOLUTIONS.md).
@@ -9,7 +9,7 @@ import { FOREVER, IN_DOWN, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbO
 
 export const FOOT = 7;      // the draught's column, under the pocket mouth
 export const BUTTON = 4;    // the clock, at the pocket's dead end
-export const SHAFT = 24;    // the shelf's wind shaft, with the plug and the turbine
+export const SHAFT = 24;    // the shelf's wind shaft: its torch, its hatch, the turbine and Air's nook
 export const GRATING = 33;  // the way down from the shelf
 export const HATCH = 9;     // Fire's trapdoor, over his door
 
@@ -55,7 +55,7 @@ export function* jumpIntoPocket(c) {
 }
 
 const fireIn = (c) => c.player('fire').y > 18.5 * TILE;
-/** Upstairs with the clock run out and the plug still there: the run failed. */
+/** Upstairs with the clock run out and the hatch still shut: the run failed. */
 const stranded = (c) => upstairs(c.me) && !clockOn(c) && !plugGone(c);
 
 /** A full-height jump straight up from standing (Jump is edge-triggered: release first). */
@@ -101,11 +101,11 @@ export const fire = [
     },
   },
   {
-    say: 'Riding your head up to the ice plug',
+    say: 'Riding your head up to light the torch',
     undoable: true,
     done: (c) => plugGone(c),
     *run(c) {
-      yield* until(c, () => plugGone(c) || !clockOn(c), 0, FOREVER, 'the plug to melt');
+      yield* until(c, () => plugGone(c) || !clockOn(c), 0, FOREVER, 'the torch to light');
     },
   },
   {
@@ -178,12 +178,12 @@ export const air = [
     },
   },
   {
-    say: 'Riding the shaft so your head melts the plug',
+    say: 'Riding the shaft so you can light the torch',
     undoable: true,
     done: (c) => plugGone(c),
     *run(c) {
       yield* go(c, SHAFT, { tol: 2 });
-      yield* until(c, () => plugGone(c) || !clockOn(c), 0, FOREVER, 'the plug to melt');
+      yield* until(c, () => plugGone(c) || !clockOn(c), 0, FOREVER, 'the torch to light');
     },
   },
   {
@@ -266,7 +266,7 @@ const CLOCK_TICKS = 470;
 export let LAST_RISE = 80;   // how long before the clock ends Air steps back into the shaft
 export const setLastRise = (v) => { LAST_RISE = v; };
 
-/** One clock only: as soon as the plug melts Fire runs for his trapdoor ... */
+/** One clock only: as soon as the torch is lit Fire runs for his trapdoor ... */
 export const fireRacesHomeOnTheFirstClock = function* (c) {
   pressedAt = -1;
   yield* ownStepsUntil(c, fire, 'Going back down', (x) => plugGone(x));
@@ -332,7 +332,7 @@ export const airPressesFirst = function* (c) {
   yield* until(c, () => c.me.x >= FOOT * TILE + 4 || c.me.y < 11 * TILE, IN_RIGHT, 120, 'out of the mouth');
   yield* glideToShelf(c);
   yield* go(c, SHAFT, { tol: 2 });
-  yield* until(c, () => plugGone(c), 0, 2400, 'a head under the plug');
+  yield* until(c, () => plugGone(c), 0, 2400, 'Fire to light the torch');
 };
 export const fireJumpsForHerHead = function* (c) {
   yield* until(c, () => inPocket(c.player('air')), 0, 600, 'Air in the pocket');
@@ -357,7 +357,7 @@ export const solutions = {
   ],
   roles: {
     'air,fire': {
-      fire: 'Presses the clock and is thrown onto Air; melts the ice plug in the shelf shaft with his head; waits on his trapdoor.',
+      fire: 'Presses the clock and is thrown onto Air; lights the torch under the hatch in the shelf shaft from her head; waits on his trapdoor.',
       air: 'Ladder, catcher, lift and glider; presses the clock herself the second time and spins the turbine that drops Fire into his door.',
     },
   },

@@ -17614,3 +17614,50 @@ Entities:
   "  sign_14      sign       at (3,3)  "A trapdoor opens while its plates are held. Whoever stands on it falls."
   "  sign_15      sign       at (3,4)  "Every pit drains to the gallery, and the chimney climbs back to the start."
 ```
+
+## Kicked Upstairs (`kicked_upstairs`) — 2p, core `the-clock-throws-its-presser-into-its-own-wind`
+
+```
+Kicked Upstairs (kicked_upstairs) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #######.............####^.X#############
+ 2  #######.............####^.X#############
+ 3  #######^............####^###############
+ 4  #######^............####T###############
+ 5  #######^............####D###############
+ 6  #######^................t.........######
+ 7  #######^................^.........######
+ 8  #######^................^.........######
+ 9  #######^................^.........######
+10  #######^............#############=######
+11  #######^...............................#
+12  #######^...............................#
+13  ######.^.............................*.#
+14  ####b..^...............................#
+15  ####>>>^...........................*...#
+16  #######^...............................#
+17  #######^......@.@......................#
+18  #########DD#############################
+19  #########.X#############################
+20  #########.X#############################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (14,17)  air (16,17)
+Entities:
+  "  sign_0       sign       at (9,11)  "The clock throws whoever presses it into its own wind."
+  b  clock        button     at (4,14)  -> sweep, wind, shaft  mode timed  duration 470
+  >  sweep        belt       at (4,15)  3x1  <- clock  speed 6
+  ^  wind         fan        at (7,3)  1x15  <- clock  strength 0.9
+  ^  shaft        fan        at (24,1)  1x9  <- clock  strength 0.9
+  D  plug         door       at (24,5)  <- torch
+  t  torch        torch      at (24,6)  -> plug
+  T  spin         turbine    at (24,4)  -> hatch  duration 120
+  D  hatch        door       at (9,18)  2x1  <- spin
+  *  fire_gem     gem        at (35,15)  fire
+  *  air_gem      gem        at (37,13)  air
+  X  exit_11      exit       at (10,19)  fire
+  X  exit_12      exit       at (26,1)  air
+```

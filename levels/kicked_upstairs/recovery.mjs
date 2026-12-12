@@ -8,7 +8,7 @@
 //    first clock: he is thrown into an empty column and falls to the floor. They wait out the
 //    clock and go again.
 // 2. Air presses the first clock herself: she is thrown up the wind alone, glides to the shelf and
-//    cannot melt the plug. She comes back down through the grating and is Fire's ladder after all.
+//    cannot light the torch, so the hatch stays shut. She comes back down through the grating and is Fire's ladder after all.
 // 3. The first glide falls short (Air lets go of Jump): the pair land on the hall floor. They wait
 //    out the clock and go again.
 // 4. After the first run Air flies on up to her nook and waits there, home. Fire goes down to his
@@ -17,8 +17,8 @@
 // 5. Air presses the second clock before Fire is on his trapdoor: the trapdoor opens with nobody
 //    on it. She drops out of her nook for him and presses a third clock to get home.
 // 6. The second glide falls short: Air lands on the hall floor and presses again.
-// 7. Fire walks off the shelf through the grating before the plug has melted: he is back at the
-//    start, the plug is still there, and the first run is done again.
+// 7. Fire walks off the shelf through the grating before the torch is lit: he is back at the
+//    start, the hatch is still shut, and the first run is done again.
 import fs from 'node:fs';
 import { Director, companionScript, go, until, wait, TILE, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT } from '../../kit.mjs';
 import { solutions, FOOT, BUTTON, SHAFT, clockOn, plugGone, upstairs, onHatch, inPocket, jumpIntoPocket, dropDown, ownStepsUntil, fire, air } from './solution.mjs';
@@ -55,7 +55,7 @@ function* airPressesFirst(c) {
   yield* until(c, () => c.me.y < 3.5 * TILE, 0, 400, 'the top');
   yield* until(c, () => upstairs(c.me) && c.me.grounded === 1, IN_RIGHT | IN_JUMP, 400, 'the shelf');
   yield* until(c, () => firstRunOver(c), 0, 900, 'the clock to run out');
-  if (plugGone(c)) throw new Error('Air alone melted the plug?');
+  if (plugGone(c)) throw new Error('Air alone opened the hatch?');
 }
 function* fireWatches(c) {
   yield* until(c, () => inPocket(c.player('air')), 0, 600, 'Air in the pocket');
@@ -110,7 +110,7 @@ function* fireLeavesTooSoon(c) {
   yield* until(c, () => upstairs(c.me) && c.me.grounded === 1 && c.player('air').grounded === 1, 0, 600, 'the shelf');
   yield* until(c, () => c.me.y > 10.5 * TILE || c.tx < 22, IN_LEFT, 120, 'off her head');
   yield* dropDown(c);
-  if (plugGone(c)) throw new Error('the plug should still be there');
+  if (plugGone(c)) throw new Error('the hatch should still be shut');
 }
 function* airLandsAndWaits(c) {
   yield* ownStepsUntil(c, air, 'Riding the shaft', (x) => upstairs(x.me) && x.me.grounded === 1);
@@ -124,7 +124,7 @@ const cases = {
   'Air flies on to her nook after the first run': { fire: normal('fire'), air: then(airGoesHomeEarly, 'air') },
   'Air presses the second clock before Fire is on his trapdoor': { fire: then(fireDawdles, 'fire'), air: then(airPressesEarly, 'air') },
   'The second glide falls short': { fire: normal('fire'), air: then(airMissesTheSecondGlide, 'air') },
-  'Fire walks off the shelf before the plug has melted': { fire: then(fireLeavesTooSoon, 'fire'), air: then(airLandsAndWaits, 'air') },
+  'Fire walks off the shelf before the torch is lit': { fire: then(fireLeavesTooSoon, 'fire'), air: then(airLandsAndWaits, 'air') },
 };
 
 let failed = 0;

@@ -7703,6 +7703,44 @@
   ]
  },
  {
+  "id": "kicked_upstairs",
+  "name": "Kicked Upstairs",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-clock-throws-its-presser-into-its-own-wind",
+  "ideas": [
+   "clock-throws-its-presser-aboard",
+   "clock-sweeps-its-presser-out",
+   "glide-passenger",
+   "twist-order"
+  ],
+  "order": 406,
+  "line": "a clock that throws whoever presses it straight out of its pocket into the very wind it starts. So Fire can ride his own clock only as Air's passenger, caught on her head on the way up. When Air presses it herself, it launches her alone.",
+  "tokens": [
+   "ent:belt",
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:torch",
+   "ent:turbine",
+   "opt:belt:blocks-all",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-air",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "kissing_gate",
   "name": "Kissing Gate",
   "source": "mine",
