@@ -1,0 +1,173 @@
+{
+  "id": "borrowed_wind",
+  "name": "Borrowed Wind",
+  "order": 407,
+  "description": "Only Earth can make the wind, and only Air can carry him on it.",
+  "supports": [
+    [
+      "fire",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Earth on the plate makes the wind. Fire and Air can walk on it; Earth can only ride on Air.",
+    "The turbine door across the chasm is shut while Earth holds his plate.",
+    "The turbine keeps the wind going after Air leaves it. Air can still fly back the way she came."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "#................................#######",
+    "#................................#######",
+    "#................................#######",
+    "#................................#######",
+    "#................................#######",
+    "#................................#######",
+    "#................................#######",
+    "#................................#######",
+    "#................................#######",
+    "#.....................................##",
+    "#.....................................##",
+    "#.....................................##",
+    "###########................#############",
+    "############...............#############",
+    "############...............#############",
+    "#############..............#############",
+    "#############..............#############",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      3,
+      14
+    ],
+    "fire": [
+      5,
+      14
+    ],
+    "air": [
+      7,
+      14
+    ]
+  },
+  "entities": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "x": 9,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "gale",
+        "gale_low",
+        "door_out"
+      ]
+    },
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 11,
+      "y": 8,
+      "w": 16,
+      "h": 7,
+      "strength": 2
+    },
+    {
+      "id": "gale_low",
+      "type": "fan",
+      "x": 13,
+      "y": 15,
+      "w": 14,
+      "h": 5,
+      "strength": 2
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 37,
+      "y": 14,
+      "duration": 690,
+      "targets": [
+        "gale",
+        "gale_low"
+      ]
+    },
+    {
+      "id": "door_out",
+      "type": "door",
+      "x": 33,
+      "y": 12,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "door_in",
+      "type": "door",
+      "x": 34,
+      "y": 12,
+      "h": 3
+    },
+    {
+      "id": "hold",
+      "type": "plate",
+      "x": 29,
+      "y": 14,
+      "targets": [
+        "door_in"
+      ]
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 30,
+      "y": 13
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 28,
+      "y": 13
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 27,
+      "y": 13
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 12,
+      "y": 4,
+      "text": "The turbine keeps the wind up for a while after Air lets go."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 3,
+      "y": 11
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 15,
+      "y": 19
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 36,
+      "y": 12
+    }
+  ]
+}

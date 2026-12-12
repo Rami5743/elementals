@@ -3284,6 +3284,39 @@
   ]
  },
  {
+  "id": "borrowed_wind",
+  "name": "Borrowed Wind",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "earth-lets-go-of-the-wind-so-air-can-wind-the-far-clock-and-fly-back-for-him",
+  "ideas": [
+   "far-clock-wound-only-while-the-key-lets-go",
+   "turbine-self-timer",
+   "twist-backwards",
+   "hold-switch"
+  ],
+  "order": 407,
+  "line": "a far clock that can only be wound while the near key lets go. Earth's heavy plate makes the gale over the chasm, and Earth is the one body that gale never lifts. The only other wind is a turbine on the far bank, and its door is shut for as long as Earth stands on his plate. So Air crosses on his wind and he switches it off. She winds the far turbine and flies **back** across on that borrowed wind to fetch him, and the return, the climb aboard and the carry all have to fit inside one run-down.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:turbine-timed"
+  ]
+ },
+ {
   "id": "both_banks",
   "name": "Both Banks",
   "source": "mine",
