@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 3300,
+  "parTicks": 3000,
   "hints": [
     "Watch both pools while Water stands on the pad, and again when she steps off.",
     "Only Water can stand in the pond, and only Air in the mist. The pad and the torch both hang a body above them.",
@@ -34,7 +34,7 @@
     "###############...............##########",
     "#.........#####...............##########",
     "#......................................#",
-    "###WWWWW###WWW###=======#....##WWW######",
+    "###WWWWW###WWW###=#####=#....##WWW######",
     "#################.......#....###########",
     "#################.......#....###########",
     "##################VVVVV#################",
@@ -86,7 +86,7 @@
       "x": 11,
       "y": 16,
       "w": 3,
-      "duration": 90
+      "duration": 120
     },
     {
       "id": "east_ice",
@@ -94,7 +94,7 @@
       "x": 31,
       "y": 16,
       "w": 3,
-      "duration": 90,
+      "duration": 120,
       "invert": true
     },
     {
