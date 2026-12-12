@@ -38,7 +38,7 @@ export function* runTheShadow(c, home) {
 }
 
 /** Square on the lift at the foot of the shaft, pressed against its west wall. */
-function* ontoTheLift(c) {
+export function* ontoTheLift(c) {
   yield* until(c, () => c.me.x <= 2 * TILE + 0.5 && c.me.grounded === 1, IN_LEFT, 300, 'onto the lift');
 }
 
@@ -220,32 +220,48 @@ function* waterRunsUnderTheThrow(c) {
   yield* go(c, 38);
 }
 
-/** The wrong plan: Air takes the stone off the keeper's grating and flies it; Earth, boosted up
- *  onto the grating from Water's head, keeps the near span instead. */
+/** Air, standing on a partner's head under the keeper's grating: up through it, so the stone
+ *  comes onto her head, and off its side, wearing it. (From the floor nobody reaches it.) */
+export function* airTakesTheStone(c, step) {
+  yield* waitFlag(c, step + 'Under');                           // the step waits one column east of the grating
+  yield* go(c, 14.5);
+  yield* climbAboard(c, step);
+  c.flag('airOn' + step);
+  yield* waitFlag(c, step + 'Carried');                         // ...and carries her in under it
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 9 * TILE, IN_JUMP, 120, 'up through the keeper’s grating');
+  if (c.ent('keep').s.on === 1) throw new Error('air did not lift the stone off the grating');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === HALL, IN_LEFT, 200, 'down off the grating, wearing it');
+}
+
+/** Earth, after the stone has gone: off the end of the ledge, down onto the empty keeper's grating. */
+export function* earthStepsOntoTheGrating(c) {
+  yield* until(c, () => !c.me.grounded, IN_RIGHT, 200, 'off the end of the ledge');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'the drop');
+  if (c.bottom !== 9 * TILE) throw new Error(`earth missed the keeper’s grating (bottom ${c.bottom})`);
+  if (c.ent('keep').s.on !== 1) throw new Error('earth is not on the keeper plate');
+}
+
+/** The wrong plan: Air takes the stone off the keeper's grating (from Fire's head) and flies it;
+ *  Earth steps off the ledge onto the grating and keeps the near span instead. */
 function* earthKeepsTheNearSpan(c) {
   yield* earthClearsTheDoorway(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === HALL, IN_RIGHT, 300, 'down off the ledge');
-  yield* go(c, 14.4);
   yield* waitFlag(c, 'airHasTheStone');
-  yield* waitFlag(c, 'waterUnder');
-  yield* climbAboard(c, 'water');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 10 * TILE, IN_JUMP | IN_LEFT, 200, 'up onto the keeper’s grating');
+  yield* earthStepsOntoTheGrating(c);
   c.flag('earthKeeps');
   yield* until(c, () => c.has('fireAcross') && c.has('waterAcross'), 0, 3000, 'the runners across');
-  yield* go(c, 14);                                              // ...and then he has to leave his post
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === HALL, IN_RIGHT, 200, 'down off his post');
+  yield* go(c, 14);
   yield* hopTheShaft(c);
   yield* until(c, () => c.tx >= 29.5 && c.me.grounded === 1, IN_RIGHT, 400, 'over the pit');
   yield* go(c, 34);
 }
 function* airFliesTheStone(c) {
   yield* waitFlag(c, 'stoneKept');
-  yield* go(c, 12);                                              // under the keeper's grating
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 10 * TILE, IN_JUMP, 120, 'up through the grating');
-  if (c.ent('stone').s.y > 9 * TILE) throw new Error('air did not get the stone');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === HALL, IN_LEFT, 200, 'down off the grating, wearing it');
+  yield* airTakesTheStone(c, 'fire');
   c.flag('airHasTheStone');
+  yield* waitFlag(c, 'earthKeeps');
   yield* until(c, () => c.ent('lift').s.y >= 13 * TILE - 0.5, 0, 1200, 'the lift back down');
-  yield* go(c, 2.3);
+  yield* go(c, 2.6);
   yield* ontoTheLift(c);
   c.flag('trip2');
   yield* until(c, () => liftUp(c), 0, 1200, 'the lift to the ledge');
@@ -260,11 +276,14 @@ function* handThenRunner(c, plate) {
   yield* go(c, plate);
   yield* waitFlag(c, 'earthUp');
   yield* go(c, plate === 8 ? 7 : 11);
-  if (plate === 10) {                                            // Water is Earth's step up to the grating
-    yield* waitFlag(c, 'airHasTheStone');
+  if (plate === 8) {                                             // Fire is Air's step up to the grating
+    yield* waitFlag(c, 'stoneKept');
     yield* go(c, 13);
-    c.flag('waterUnder');
-    yield* waitFlag(c, 'earthKeeps');
+    c.flag('fireUnder');
+    yield* waitFlag(c, 'airOnfire');
+    yield* go(c, 12);
+    c.flag('fireCarried');
+    yield* waitFlag(c, 'airHasTheStone');
   }
   yield* waitFlag(c, 'trip2');
   yield* go(c, plate);
