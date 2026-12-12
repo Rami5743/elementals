@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3000,
   "hints": [],
   "tiles": [
     "########################################",
@@ -39,11 +39,11 @@
   ],
   "spawns": {
     "air": [
-      3,
+      5,
       12
     ],
     "earth": [
-      6,
+      3,
       12
     ],
     "fire": [
@@ -59,7 +59,7 @@
     {
       "id": "stone",
       "type": "boulder",
-      "x": 7,
+      "x": 3,
       "y": 2
     },
     {
@@ -515,14 +515,38 @@
       ]
     },
     {
-      "type": "exit",
+      "type": "gem",
+      "element": "fire",
+      "x": 8,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 19,
+      "y": 10
+    },
+    {
+      "type": "gem",
       "element": "earth",
-      "x": 32,
+      "x": 11,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 29,
       "y": 11
     },
     {
       "type": "exit",
       "element": "air",
+      "x": 32,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "earth",
       "x": 34,
       "y": 11
     },

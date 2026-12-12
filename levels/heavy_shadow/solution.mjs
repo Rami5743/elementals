@@ -1,6 +1,6 @@
 import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE } from '../../kit.mjs';
 import { go, until, wait, waitFlag } from '../../kit.mjs';
-import { climbAboard } from '../_lib.mjs';
+import { climbAboard, hop } from '../_lib.mjs';
 
 const HALL = 13 * TILE;   // feet on the hall floor, the bridge and the east bank
 const LEDGE = 3 * TILE;   // feet on the launch ledge
@@ -33,13 +33,13 @@ export function* runTheShadow(c, home) {
   yield* go(c, 21.5, { tol: 6 });
   yield* until(c, () => c.ent('span2').s.open === 0, 0, 3000, 'the shadow to reach the first span');
   yield* until(c, () => c.tx >= 29.5 && c.me.grounded === 1, IN_RIGHT, 300, 'over the shadow onto the far bank');
+  c.flag(c.me.element + 'Across');
   yield* go(c, home);
 }
 
-/** Air, carrying Earth: square on the lift at the foot of the shaft, pressed against its west wall. */
+/** Square on the lift at the foot of the shaft, pressed against its west wall. */
 function* ontoTheLift(c) {
-  yield* until(c, () => c.me.x <= 2 * TILE + 0.5, IN_LEFT, 300, 'onto the lift');
-  yield* until(c, () => c.player('earth').x <= 2 * TILE + 0.5, IN_LEFT, 60, 'Earth square on the lift');
+  yield* until(c, () => c.me.x <= 2 * TILE + 0.5 && c.me.grounded === 1, IN_LEFT, 300, 'onto the lift');
 }
 
 /** Over the return lift's shaft at x=15 (open while that lift is down in the pit). */
@@ -56,52 +56,65 @@ export function* hopTheShaft(c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  yield* waitFlag(c, 'airWaits');
-  yield* climbAboard(c, 'air');
-  c.flag('earthOn');
-  yield* until(c, () => c.me.x <= 2 * TILE + 0.5 || c.has('aboard'), IN_LEFT, 300, 'square over the shaft');
+  yield* ontoTheLift(c);                                         // up alone: the stone fills the doorway
+  c.flag('trip1');
   yield* until(c, () => liftUp(c), 0, 1200, 'the lift to the ledge');
-  // off Air's head, and push the stone along the ledge and over its edge, onto the keeper plate
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === LEDGE, IN_RIGHT, 120, 'down off Air onto the ledge');
-  c.flag('earthOff');
-  yield* until(c, () => c.ent('stone').s.y > 3 * TILE || c.tx > 11.62, IN_RIGHT, 400, 'the stone over the edge');
+  yield* until(c, () => c.ent('stone').s.y > 3 * TILE || c.tx > 11.62, IN_RIGHT, 600, 'the stone over the edge');
+  c.flag('earthUp');
   yield* until(c, () => c.ent('keep').s.on === 1, 0, 200, 'the stone onto the keeper plate');
   c.flag('stoneKept');
+  yield* until(c, () => c.bottom < LEDGE - 10, IN_JUMP, 30, 'a hop for his gem');
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'back on the ledge');
+  yield* go(c, 6);
+  yield* waitFlag(c, 'onLedge');
   yield* boardUnderTheRoof(c);
   c.flag('earthBack');
   yield* waitFlag(c, 'landed');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === HALL, IN_JUMP | IN_LEFT, 120, 'off Air’s head');
-  yield* go(c, 32);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === HALL, IN_JUMP | IN_RIGHT, 120, 'off Air’s head');
+  c.flag('earthDown');
+  yield* go(c, 34);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* go(c, 4.2);
-  c.flag('airWaits');
-  yield* waitFlag(c, 'earthOn');
+  yield* waitFlag(c, 'earthUp');
+  yield* until(c, () => c.ent('lift').s.y >= 13 * TILE - 0.5, 0, 1200, 'the lift back down');
   yield* ontoTheLift(c);
-  c.flag('aboard');
+  c.flag('trip2');
   yield* until(c, () => liftUp(c), 0, 1200, 'the lift to the ledge');
-  yield* waitFlag(c, 'earthOff');
-  yield* go(c, 3.3);
+  yield* go(c, 4.2);
   c.flag('onLedge');
   yield* waitFlag(c, 'earthBack');
   yield* waitFlag(c, 'ready');
-  yield* glideEast(c);
+  yield* until(c, () => !c.me.grounded, IN_RIGHT, 300, 'off the ledge');
+  yield* until(c, () => c.tx >= 27.6, IN_RIGHT | IN_JUMP, 600, 'the glide to the far side of the pit');
+  if (!(c.has('fireAcross') && c.has('waterAcross'))) throw new Error('air: the runners are not across before the dive');
+  // both runners are on the far bank: now she may dive for her gem (Earth's weight leaves the plates)
+  yield* until(c, () => c.bottom >= 11.35 * TILE, IN_RIGHT, 60, 'the dive');
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT | IN_JUMP, 300, 'the glide to land');
   c.flag('landed');
-  yield* go(c, 34);
+  yield* waitFlag(c, 'earthDown');
+  yield* go(c, 32);
 };
 
-/** Fire or Water: a hand on the lift, then a runner in the shadow. */
+/** Fire or Water: a hand on the lift for both trips, then a runner in the shadow. */
 function* hand(c, plate, home, last) {
-  yield* waitFlag(c, 'aboard');
-  yield* go(c, plate);
+  const aside = plate === 8 ? 7 : 11;
+  yield* waitFlag(c, 'trip1');
+  yield* go(c, plate);                                           // Earth goes up
+  yield* waitFlag(c, 'earthUp');
+  yield* go(c, aside);                                           // let go: the lift comes back down
+  yield* waitFlag(c, 'trip2');
+  yield* go(c, plate);                                           // Air goes up
   yield* waitFlag(c, 'onLedge');
+  if (last) yield* hop(c);                                       // free to let go now: his gem over the plate
   yield* waitFlag(c, 'stoneKept');
   if (last) yield* waitFlag(c, 'waterGone');
   yield* go(c, 14);
   yield* hopTheShaft(c);
   if (!last) {
+    yield* go(c, 19);
+    yield* hop(c);                                               // her gem over the near span
     yield* go(c, 22);
     c.flag('waterGone');
     yield* until(c, () => c.player('fire').x / TILE > 19, 0, 600, 'fire behind her');
