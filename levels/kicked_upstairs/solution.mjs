@@ -18,6 +18,7 @@ export const plugGone = (c) => c.ent('plug').s.gone === 1;
 export const inPocket = (p) => p.x < 7 * TILE && p.y > 12.5 * TILE && p.y < 15 * TILE;
 export const upstairs = (p) => p.x > 19.5 * TILE && p.y < 10 * TILE;
 export const fireOnHead = (c) => { const f = c.player('fire'), a = c.player('air'); return Math.abs(f.y + 30 - a.y) < 4 && Math.abs(f.x + 11 - (a.x + 10)) < 21; };
+export const inNook = (p) => p.x > (SHAFT + 0.4) * TILE && p.x < (SHAFT + 3) * TILE && p.y < 3 * TILE;
 export const onHatch = (p) => p.grounded === 1 && p.y > 16.5 * TILE && p.y < 18 * TILE && Math.abs(p.x + 11 - (HATCH + 1) * TILE) < 20;
 
 /** Walk to the grating and drop through it to the undercroft. */
@@ -36,7 +37,14 @@ export function* rideTheShaft(c, done) {
 /** Air: carried to the top of the west draught, glide east into the shelf, and stop steering
  *  over the shelf's shaft so that its wind takes her straight up. */
 export function* glideToShelf(c) {
-  yield* until(c, () => c.me.y < 3.5 * TILE, 0, 400, 'the top of the draught');
+  const inWind = () => Math.abs(c.me.x + 10 - (FOOT + 0.5) * TILE) < 16 && c.me.y < 18 * TILE;
+  if (!inWind() || !clockOn(c)) {
+    // a missed run (nobody caught, or she came down short): wait for the clock to run out
+    yield* until(c, () => !clockOn(c), 0, FOREVER, 'the clock to run out');
+    return;
+  }
+  yield* until(c, () => c.me.y < 3.5 * TILE || !clockOn(c), 0, 400, 'the top of the draught');
+  if (c.me.y >= 3.5 * TILE) return;
   yield* until(c, () => (upstairs(c.me) && c.me.grounded === 1) || (upstairs(c.me) && c.tx >= SHAFT + 0.4), IN_RIGHT | IN_JUMP, 400, 'the shelf');
 }
 
@@ -76,8 +84,9 @@ export const fire = [
     undoable: true,
     done: (c) => plugGone(c) || inPocket(c.me) || clockOn(c) || upstairs(c.me),
     *run(c) {
+      if (!fireOnHead(c) && c.me.grounded === 1 && Math.abs(c.cx - (FOOT + 0.5) * TILE) < 24) yield* go(c, FOOT + 2.5);   // off the foot, out of her way
       yield* until(c, () => Math.abs(c.player('air').x + 10 - (FOOT + 0.5) * TILE) < 6 && c.player('air').grounded === 1, 0, FOREVER, 'Air at the foot of the draught');
-      yield* climbOnto(c, 'air', 1);
+      if (!fireOnHead(c)) yield* climbOnto(c, 'air', 1);
       yield* wait(c, 4, 0);
       yield* jumpIntoPocket(c);
     },
@@ -136,6 +145,7 @@ export const fire = [
     },
   },
   { ...goHome(HATCH + 1), *run(c) { yield* go(c, HATCH + 1, { tol: 3 }); } },
+  { say: 'Home', done: () => false, *run() { yield 0; } },
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -179,9 +189,9 @@ export const air = [
   {
     say: 'Dropping out of my nook past the turbine for your trapdoor',
     undoable: true,
-    done: (c) => !(c.me.inDoor === 1 && plugGone(c) && !clockOn(c) && onHatch(c.player('fire'))),
+    done: (c) => !(inNook(c.me) && plugGone(c) && !clockOn(c) && onHatch(c.player('fire'))),
     *run(c) {
-      yield* until(c, () => c.me.x < (SHAFT + 0.6) * TILE || c.me.grounded === 0, IN_LEFT, 60, 'off the edge of the nook');
+      yield* until(c, () => c.me.grounded === 0, IN_LEFT, 60, 'off the edge of the nook');
       yield* until(c, () => c.me.grounded === 1, 0, 200, 'the bottom of the shaft');
     },
   },
@@ -236,7 +246,7 @@ export const air = [
       yield* until(c, () => c.me.y < 1.5 * TILE || !clockOn(c), 0, 600, 'the top of the shaft');
       yield* until(c, () => c.me.inDoor === 1 || !clockOn(c), IN_RIGHT, 120, 'my nook');
     },
-  },
+  },  { say: 'Home', done: () => false, *run() { yield 0; } },
 ];
 
 // ---- Shortcuts that must fail ---------------------------------------------------------------
