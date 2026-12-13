@@ -34,6 +34,13 @@ function* dropDown(c, shaft, floor, what, max = 240) {
   throw new Error(`${c.me.element}: ${what} never happened (at ${c.tx.toFixed(2)}, bottom ${c.bottom})`);
 }
 
+/** A gem detour: `ticks` of `dir` with a jump held for `hold`, then until landed. */
+function* detour(c, dir, ticks, hold = 20) {
+  const d = dir > 0 ? IN_RIGHT : IN_LEFT;
+  for (let t = 0; t < Math.max(ticks, hold); t++) yield (t < ticks ? d : 0) | (t < hold ? IN_JUMP : 0);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing after the gem');
+}
+
 /** Walk into the exit in column `x` and stop there. */
 function* home(c, x, max = 1200) {
   for (let t = 0; t < max; t++) {
@@ -67,6 +74,8 @@ const earth = function* (c) {
   // the first stone: ride up beside it (Air turns the turbine) and put it into the slot
   yield* deckAt(c, GALLERY);
   yield* pushIntoSlot(c, 'stone');
+  yield* go(c, 6.5);
+  yield* detour(c, -1, 8, 15);                         // Earth's gem, high in the gallery
   yield* go(c, 4.5);                                   // back onto the deck
   c.flag('earthAboard');
   yield* deckAt(c, TUNNEL);
@@ -88,6 +97,8 @@ const earth = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* runHoist(c, () => c.has('earthAboard'));
+  yield* go(c, 10.5);
+  yield* detour(c, 1, 2, 25);                          // Air's gem, up in the yard
   yield* until(c, () => c.has('spareAboard'), 0, 4000, 'Earth and the spare on the deck');
   yield* runHoist(c, () => c.has('earthHome'));
   yield* home(c, 12);
@@ -103,6 +114,9 @@ const fire = function* (c) {
   c.flag('run1');
   // second run: back down onto the plate, wait for the spare, give way again
   yield* dropDown(c, 20, 14 * T, 'Fire back on the plate');
+  yield* until(c, () => c.has('spareAboard'), 0, 3000, 'the spare on its way up');
+  yield* detour(c, -1, 45, 20);                        // Fire's gem, over the chute (the gate shuts meanwhile)
+  yield* dropDown(c, 20, 14 * T, 'Fire back on the plate');
   yield* giveWay(c, 'spare');
   yield* until(c, () => homesOpen(c), 0, 1200, 'the door home to open');
   yield* home(c, 38);
@@ -115,6 +129,9 @@ const water = function* (c) {
   yield* go(c, 25.6, { noHop: true });
   yield* dropDown(c, 25, 16 * T, 'Water on her pool');
   // her exit is her pool, right in the stone's way: the second stone stops on E against her
+  yield* home(c, 25);
+  yield* until(c, () => c.tx <= 23.6, IN_LEFT, 200, 'Water up the tube');
+  yield* detour(c, -1, 2, 14);                         // Water's gem, up in the tube
   yield* home(c, 25);
 };
 
