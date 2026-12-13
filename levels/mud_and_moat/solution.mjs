@@ -18,6 +18,12 @@ export function* rideUp(c, carrier, shaftX, dir) {
   yield* until(c, () => inLoft(c), dir > 0 ? IN_RIGHT : IN_LEFT, 300, 'onto the loft');
 }
 
+/** Wait to be standing in the exit pocket, then step to the middle of the door at x. */
+export function* settle(c, x) {
+  yield* until(c, () => c.bottom === 10 * TILE && c.me.grounded === 1, 0, 3000, 'the trapdoor to open');
+  yield* go(c, x);
+}
+
 /** Hop over the stone (or anything a tile high) towards x. */
 export function* hopTo(c, x) {
   yield* jump(c, x > c.tx ? 1 : -1, { steerUntil: x });
@@ -38,7 +44,7 @@ export function* airRide(c) {
   yield* rideUp(c, 'water', 1.5, 1);
   c.flag('airUp');
 }
-export function* airHome(c) { yield* go(c, 16.5); }
+export function* airHome(c) { yield* go(c, 16); yield* settle(c, 16); }
 const air = function* (c) { yield* airTurbine(c); yield* airRide(c); yield* airHome(c); };
 
 // ---- Fire: thrown first, lights the torch that drops the stone onto the wind plate ----
@@ -53,7 +59,7 @@ export function* fireTorch(c) {
   yield* go(c, 29.6);
   yield* hopTo(c, 26.5);                                       // over the stone
 }
-export function* fireHome(c) { yield* go(c, 18.5); }
+export function* fireHome(c) { yield* go(c, 18); yield* settle(c, 18); }
 const fire = function* (c) { yield* fireThrown(c); yield* fireTorch(c); yield* fireHome(c); };
 
 // ---- Earth: throws Fire up the mud wind, rides the moat wind on Water, moves the stone last ----
@@ -79,7 +85,7 @@ export function* earthStone(c) {
 }
 export function* earthHome(c) {
   yield* until(c, () => c.bottom > LOFT + 8, IN_LEFT, 600, 'into the pocket');
-  yield* go(c, 20.5);
+  yield* settle(c, 20);
 }
 const earth = function* (c) { yield* earthThrows(c); yield* earthBoards(c); yield* earthStone(c); yield* earthHome(c); };
 
@@ -94,7 +100,8 @@ export function* waterFirstRide(c) {
   yield* waitFlag(c, 'earthUp');
 }
 export function* waterBack(c) {
-  yield* go(c, 24.5);
+  yield* until(c, () => c.player('earth').x > 25.5 * TILE, 0, 900, 'Earth past the drop');
+  yield* go(c, 25);
   yield* until(c, () => c.bottom > LOFT + 8, IN_DOWN, 60, 'through the drop');
   yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK, 0, 300, 'the bank');
   yield* go(c, 12.5);
@@ -107,7 +114,7 @@ export function* waterSecondRide(c) {
   yield* until(c, () => inLoft(c) && c.tx >= 3.6, IN_RIGHT, 300, 'onto the loft');
   yield* waitFlag(c, 'airUp');
 }
-export function* waterHome(c) { yield* go(c, 14.5); }
+export function* waterHome(c) { yield* go(c, 14); yield* settle(c, 14); }
 const water = function* (c) { yield* waterFirstRide(c); yield* waterBack(c); yield* waterSecondRide(c); yield* waterHome(c); };
 
 /** @type {import('../../kit.mjs').Solutions} */
