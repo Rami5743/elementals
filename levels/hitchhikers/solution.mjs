@@ -106,21 +106,21 @@ export function* airBoard(c, first = 'earth', second = 'water') {   // keep stat
   yield* hang(c, STOP1, () => onAir(c, first) && onHead(c, second, first), 900, 'both aboard');
 }
 // the tower comes up at the second stop with `top` on top; wait until `top` has stepped off
-export function* airToStop2(c, top = 'water', below = 'earth', gem = false) {
+export function* airToStop2(c, top = 'water', below = 'earth', flag = 'at-stop2') {
   yield* glideTo(c, 17.5);
   yield* hang(c, 17.5, () => airFeet(c) > 13.0, 200, 'low enough to pass under the nook');
   yield* glideTo(c, STOP2 - 0.1);
   yield* hang(c, STOP2, () => settledAt(c, top, STOP_ROW), 200, 'the tower up at the second stop');
-  c.flag('at-stop2');
+  c.flag(flag);
   yield* hang(c, STOP2, () => !onHead(c, top, below) && c.player(top).grounded === 1, 300, `${top} off`);
   yield* hang(c, STOP2, () => settledAt(c, below, STOP_ROW), 120, 'the tower settled again');
 }
-export function* airToStop3(c, top = 'earth', gem = true) {
+export function* airToStop3(c, top = 'earth', gem = true, flag = 'at-stop3') {
   yield* glideTo(c, 24.6);                                // over the second stop's wall
   yield* hang(c, 24.6, () => airFeet(c) > (gem ? 15.9 : 12.0), 300, gem ? 'down to the gem in the second pit' : 'low enough');
   yield* glideTo(c, STOP3 - 0.1);
   yield* hang(c, STOP3, () => settledAt(c, top, STOP_ROW), 200, 'the tower up at the third stop');
-  c.flag('at-stop3');
+  c.flag(flag);
   yield* hang(c, STOP3, () => !onAir(c, top) && c.player(top).grounded === 1, 300, `${top} off`);
 }
 export function* airHome(c) {
@@ -166,7 +166,7 @@ export function* alight(c, flag, below, nookTile, x, gem = true) {
   yield* go(c, x, { tol: 3 });
 }
 export function* earthBoard(c) { yield* board(c, 'air'); }
-export function* earthAlight(c) { yield* alight(c, 'at-stop3', 'air', NOOK_E, 27); }   // onto the scale, in his door
+export function* earthAlight(c, flag = 'at-stop3') { yield* alight(c, flag, 'air', NOOK_E, 27); }   // onto the scale, in his door
 
 // ---- Water --------------------------------------------------------------------------------------
 export function* waterToPan(c) {
@@ -180,10 +180,9 @@ export function* waterToLedge(c) {
   c.flag('water-ready');
 }
 export function* waterBoard(c) { yield* board(c, 'earth'); }
-export function* waterAlight(c) { yield* alight(c, 'at-stop2', 'earth', NOOK_W, 20); }  // onto her pad
-export function* waterHome(c) {
-  yield* until(c, () => c.has('air-home'), 0, FOREVER, 'Air across the lake');
-  yield* go(c, 19, { tol: 3 });
+export function* waterAlight(c, flag = 'at-stop2') { yield* alight(c, flag, 'earth', NOOK_W, 20); }  // onto her pad
+export function* waterHome(c) {                          // her door is her pad: she stays on it
+  yield* go(c, NOOK_W, { tol: 3 });
 }
 
 /** @type {import('../../kit.mjs').Script} */
