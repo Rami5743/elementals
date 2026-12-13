@@ -18034,3 +18034,58 @@ Entities:
   "  sign_17      sign       at (1,2)  "Lava catches Fire. His pan goes on without him."
   "  sign_18      sign       at (1,3)  "The lower slot opens once the upper one is full."
 ```
+
+## Mud and Moat (`mud_and_moat`) — 4p, core `earth-throws-everyone-but-himself-and-his-only-ride-must-first-go-up-as-the-ladder`
+
+```
+Mud and Moat (mud_and_moat) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #......#################################
+ 2  #......##########################.t.####
+ 3  #^^.......*.*..........*...............#
+ 4  #^^#........................O........^^#
+ 5  #^^#.......................DD........^^#
+ 6  #^^#.................................^^#
+ 7  #DD#########==#DDDDDDDD####.p..p#####==#
+ 8  #^^#########..#X.X.X.X.##############^^#
+ 9  #^^#########..#X.X.X.X.##############^^#
+10  #^^#########..#######################^^#
+11  #^^#########..#######################^^#
+12  #^^#########..#######################^^#
+13  #^^#########..#######################^^#
+14  #^^#########..#######################^^#
+15  #^^#########..#######################^^#
+16  #^^#########..........*.....#########==#
+17  #^^...................................^#
+18  #^^.........@.T@......@..@............^#
+19  #WWWWWWWWWWW################MMMMMMMMMMM#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (12,18)  air (15,18)  water (22,18)  earth (25,18)
+Entities:
+  ^  mud_wind_foot fan        at (38,17)  1x2  <- turbine  strength 2.7
+  ^  mud_wind     fan        at (37,8)  2x8  <- turbine  strength 2.7
+  ^  mud_wind_top fan        at (37,4)  2x3  <- turbine  strength 2.7
+  ^  moat_wind    fan        at (1,3)  2x16  <- wind_plate  strength 2.7
+  T  turbine      turbine    at (14,18)  -> mud_wind_foot, mud_wind, mud_wind_top  duration 180
+  t  torch        torch      at (34,2)  -> hatch
+  D  hatch        door       at (27,5)  2x1  <- torch
+  O  stone        boulder    at (28,4)
+  p  wind_plate   plate      at (28,7)  -> moat_wind, moat_hatch  weight heavy
+  D  moat_hatch   door       at (1,7)  2x1  <- wind_plate
+  p  gate_plate   plate      at (31,7)  -> trapdoor  weight heavy
+  D  trapdoor     door       at (15,7)  8x1  <- gate_plate
+  "  sign_earth   sign       at (16,16)  "No wind lifts Earth."
+  *  gem_fire     gem        at (23,3)  fire
+  *  gem_water    gem        at (12,3)  water
+  *  gem_earth    gem        at (22,16)  earth
+  *  gem_air      gem        at (10,3)  air
+  X  exit_water   exit       at (15,8)  water
+  X  exit_air     exit       at (17,8)  air
+  X  exit_fire    exit       at (19,8)  fire
+  X  exit_earth   exit       at (21,8)  earth
+```

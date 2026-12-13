@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 320 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 321 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (109)
@@ -1165,7 +1165,7 @@ Totals: 79 campaign levels, 320 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (102)
+## 4 players — this repo (103)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1568,6 +1568,10 @@ Totals: 79 campaign levels, 320 in this repo, of which 11 now ship in the campai
   - idea: a points switch whose signalman is also the only ladder. Water's freeze pad throws two crossings at once (one pool freezes while it is pressed, the other while it is not), and it hangs a body above the middle of Air's mist, so it is pressed only while Water rides on Air. Beyond the crossing it opens, Fire's torch hangs a body above the middle of Water's pond: only she can lift him to it. So she has to walk out of the box with Fire still across, and go back into it to bring him home.
   - ideas: signalman-is-the-only-ladder, pad-is-a-points-switch, key-hangs-over-the-other-lake, twist-stranding
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:torch opt:heavy-plate opt:invert:pool opt:latch opt:pool-timed opt:required:2 opt:wide-door tile:mist tile:one-way tile:water
+- **Mud and Moat** `mud_and_moat` (4p: fire+water+earth+air) core=`earth-throws-everyone-but-himself-and-his-only-ride-must-first-go-up-as-the-ladder` challenge=mind par=5400
+  - idea: the only ladder upstairs is the only ride home. Fire needs somebody under him to reach the torch, the only partner who can be sent up first is Water, and Water's moat is the one way up for Earth and Air, so she has to go up as the ladder and come back down to be the ride.
+  - ideas: launch-pad-in-the-mud, moat-picks-the-carrier, only-ladder-is-the-ride-home
+  - features: ent:boulder ent:door ent:fan ent:plate ent:torch ent:turbine opt:fan:lifts-all opt:heavy-plate opt:turbine-timed opt:wide-door tile:mud tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

@@ -950,3 +950,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'deeper-catch-stops-the-cage-higher': { kind: 'spine', note: "A rope's counterweight pan (it carries a weight of its own) hangs in Fire's well over lava steps at two depths, one under each half of the pan. Riding it down, Fire is set down on whichever step he stands over, and the rope stops there, so the cage at the other end stops at a height equal to his depth: the deeper he stands, the higher the cage. Each crate slot beside the cage opens only while Fire stands on its own step, and the lower slot only once the upper one is full, while Fire can always step from the shallow step down onto the deep one but never climb back: so the upper slot, which looks like the far one, has to come first, and reaching the shallow step afterwards means climbing out of the well and coming back in from the top." },
 });
+
+// Coined while building Mud and Moat (2026-12-13).
+Object.assign(IDEAS, {
+  'only-ladder-is-the-ride-home': { kind: 'spine', note: "The key upstairs hangs a body too high for the one who can work it, so he needs a ladder up there, and of the partners only one can ever be sent up first: no wind lifts Earth, and Air has to keep turning the turbine that throws everybody else. That one is Water, and Water is also the only carrier up the other wind, the one Earth and Air depend on. So the ladder has to be spent upstairs before the job only she can do downstairs, and come back down for it: the player who looks least needed upstairs is the first one who must go, and the drop that brings her back is the price of the ladder." },
+});
