@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 321 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 322 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (109)
+## 2 players — this repo (110)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -463,6 +463,10 @@ Totals: 79 campaign levels, 321 in this repo, of which 11 now ship in the campai
   - idea: the deeper Fire stands, the higher the cage stops. Fire's pan and Air's cage hang on one rope, and Fire's pan sinks into a well with two lava steps in it, a shallow one under its left half and a deep one under its right. His own lava catches Fire on the way down and the rope stops there, so the cage opposite stops at a height equal to his depth: four up when he stands on the shallow step, ten up when he stands on the deep one. That is how the two crates get into their slots, and the slot that looks far has to come first.
   - ideas: deeper-catch-stops-the-cage-higher, own-liquid-floats-the-rope, twist-order
   - features: ent:box ent:door ent:plate ent:pulley opt:required:2 opt:seesaw-range tile:lava tile:one-way
+- **Ember Kite** `ember_kite` (2p: fire+air) core=`two-kites-each-hang-to-open-the-others-door` challenge=motor par=3000
+  - idea: two kites that hold each other's doors. Whoever hangs pinned under the roof of a draught has their feet in a plate and holds a door below, hands-free, for exactly as long as the wind blows. Fire hangs in a gale out of his own lava and holds Air's gate; Air hangs in her own breeze and holds the hatch out of Fire's shaft. Both winds run on clocks that Air starts: the near turbine (only she turns it) and a timed button on the far side, where only she ever is.
+  - ideas: kites-hold-each-others-door, kite-holds-the-gate-while-the-wind-is-kept, timed-window, machine-strands-operator, twist-order
+  - features: ent:button ent:door ent:fan ent:plate ent:torch ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:fan:lifts-all opt:turbine-timed opt:wide-door tile:lava
 
 ## 2 players — campaign (34)
 
