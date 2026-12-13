@@ -121,15 +121,14 @@ together. `twist-undo`×43, `twist-order`×40, `quorum`×30, `timed-window`×16,
 - `deeper-catch-stops-the-cage-higher` — A rope's counterweight pan (it carries a weight of its own) hangs in Fire's well over lava steps at two depths, one under each half of the pan. Riding it down, Fire is set down on whichever step he stands over, and the rope stops there, so the cage at the other end stops at a height equal to his depth: the deeper he stands, the higher the cage. Each crate slot beside the cage opens only while Fire stands on its own step, and the lower slot only once the upper one is full, while Fire can always step from the shallow step down onto the deep one but never climb back: so the upper slot, which looks like the far one, has to come first, and reaching the shallow step afterwards means climbing out of the well and coming back in from the top.
 - `kites-hold-each-others-door` — Two kites of different elements in two different winds, each hanging under its own roof with its feet in a plate, and each plate holding the OTHER player's door: Fire rides a gale up out of his own lava (nobody else can stand at its foot) and his plate opens Air's gate; Air rides a breeze only she answers to and her plate opens the roof hatch out of Fire's shaft. Only Air turns turbines, so she keeps both winds, and the one turbine that blows both starts its clock the moment she steps off it into her own column. So the only time Fire can leave his shaft is while she hangs there on that clock, and an errand out through the hatch (the torch on the roof that opens the floor over the doors) is a round trip that has to end back inside his shaft before her wind runs out: once out, he cannot come down any other way, and he is needed back in the sky as the kite for her crossing home.
 - `only-ladder-is-the-ride-home` — The key upstairs hangs a body too high for the one who can work it, so he needs a ladder up there, and of the partners only one can ever be sent up first: no wind lifts Earth, and Air has to keep turning the turbine that throws everybody else. That one is Water, and Water is also the only carrier up the other wind, the one Earth and Air depend on. So the ladder has to be spent upstairs before the job only she can do downstairs, and come back down for it: the player who looks least needed upstairs is the first one who must go, and the drop that brings her back is the price of the ladder.
+- `home-above-goes-down-to-hold-the-foot` — One gale is the only road between two halls, and each player crosses it only with the other standing at its foot: Air goes up only over the foot pool while Water holds her freeze pad below it, and Water comes down only while Air stands on the light plate below that stills the wind (Air can never be still air and ice at once for herself, so her own way down is a chute through her mist). Air's home is upstairs and Water's downstairs, and the work upstairs is split so that each climb unlocks the next (Water climbs alone first to unlatch the pad, Air climbs to open the wing, Water climbs again to freeze Air's moat), so the player who only ever wants to be up must leave the finished upper hall, go down her chute to still the wind for Water, and climb a second time on Water's ice; and the player who only ever wants to be down climbs twice.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
-- air-casts-the-deciding-half + twist-self-block
 - roof-reads-the-load-height + twist-stranding
 - machine-strands-operator + the-cargo-loop-carries-the-courier-home
-- pit-pair-is-the-owners-double-key + twist-self-block
 - pad-is-a-points-switch + twist-self-block
 - lock-per-element + twist-stranding
 - balanced-rope-memory + wide-door
@@ -138,6 +137,8 @@ target.
 - curtain-sorts-by-the-wind + twist-self-block
 - flying-stack-dealt-from-the-top + twist-self-block
 - keeper-is-wound-across-by-the-first-over + wide-door
+- press-cascade-strands-a-keeper-per-floor + twist-self-block
+- rope-trapdoor-held-by-the-party + wide-door
 
 ## This repo's 3-player levels
 

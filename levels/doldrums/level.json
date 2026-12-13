@@ -1,0 +1,167 @@
+{
+ "id": "doldrums",
+ "name": "Doldrums",
+ "order": 418,
+ "description": "Each of you crosses the wind only while the other stands at its foot.",
+ "supports": [
+  [
+   "water",
+   "air"
+  ]
+ ],
+ "parTicks": 3900,
+ "hints": [
+  "Look at the foot of the wind: the plate, the pad, and the one tile of water Air has to cross.",
+  "The plate stills the wind, so someone in it can come down. The pad freezes the foot, so Air can walk into the wind. Nobody can do either for themselves.",
+  "Water goes up alone first for the lever. Later, when the moat is ice, Air takes her mist chute down and stands on the plate so Water can come down, and then climbs again on Water's ice."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "###################................#####",
+  "###################................#####",
+  "############...####................#####",
+  "############.......................#####",
+  "################WW#########=######.#####",
+  "###########################.######.#####",
+  "###########################.######.#####",
+  "###########################.######.#####",
+  "#########################.....####.#####",
+  "#########################.....####.#####",
+  "#########################VVVV=####.#####",
+  "################.................#.#####",
+  "################.................#.#####",
+  "################.................#.#####",
+  "################...................#####",
+  "#################################W######",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   27,
+   18
+  ],
+  "air": [
+   29,
+   18
+  ]
+ },
+ "entities": [
+  {
+   "id": "gale",
+   "type": "fan",
+   "x": 34,
+   "y": 4,
+   "w": 1,
+   "h": 15,
+   "strength": 2.7,
+   "invert": true
+  },
+  {
+   "id": "still",
+   "type": "plate",
+   "x": 31,
+   "y": 18,
+   "targets": [
+    "gale"
+   ]
+  },
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 23,
+   "y": 18,
+   "targets": [
+    "foot"
+   ]
+  },
+  {
+   "id": "niche",
+   "type": "door",
+   "x": 25,
+   "y": 15,
+   "w": 1,
+   "h": 4,
+   "latch": true
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 29,
+   "y": 7,
+   "targets": [
+    "niche"
+   ]
+  },
+  {
+   "id": "foot",
+   "type": "pool",
+   "x": 33,
+   "y": 19,
+   "w": 1,
+   "duration": 240
+  },
+  {
+   "id": "turbine",
+   "type": "turbine",
+   "x": 31,
+   "y": 7,
+   "targets": [
+    "wing"
+   ]
+  },
+  {
+   "id": "wing",
+   "type": "door",
+   "x": 25,
+   "y": 4,
+   "w": 1,
+   "h": 4,
+   "latch": true
+  },
+  {
+   "id": "moatpad",
+   "type": "freezepad",
+   "x": 21,
+   "y": 7,
+   "targets": [
+    "moat"
+   ]
+  },
+  {
+   "id": "moat",
+   "type": "pool",
+   "x": 16,
+   "y": 8,
+   "w": 2,
+   "duration": 216000
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 13,
+   "y": 6
+  }
+ ]
+}
