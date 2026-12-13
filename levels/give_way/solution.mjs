@@ -8,7 +8,6 @@ const T = TILE;
 const GALLERY = 4 * T;        // hoist top stop, flush with the gallery floor
 const TUNNEL = 20 * T;        // hoist bottom stop, flush with the tunnel floor
 const L_PASSED = 11 * T;      // (the gate is at x = 10)      // the stone's left edge past the launch gate
-const ON_E = (c) => { const s = c.ent('spare').s; return s.x >= 24 * T - 6 && s.x <= 24 * T + 6 && s.y < 16 * T; };
 const homesOpen = (c) => c.ent('homeF').s.open >= 96;
 
 /** Wait until the hoist deck is at `y` (px) and has stopped. */
@@ -80,17 +79,17 @@ const earth = function* (c) {
   yield* deckAt(c, GALLERY);
   yield* pushIntoSlot(c, 'spare');
   c.flag('spareInSlot');
-  yield* until(c, () => homesOpen(c), 0, 3000, 'the stone to stop on the key');
-  yield* until(c, () => c.ent('hoist').s.y >= TUNNEL - 1, 0, 600, 'the hoist to be down');
-  yield* go(c, 4.5);                                   // down the empty shaft onto the deck
-  yield* home(c, 1);
+  // both stones resting on their keys open Earth's door across the shaft (the deck is still up)
+  yield* until(c, () => c.ent('doorE').s.open >= 96, 0, 3000, 'both keys held, Earth\'s door open');
+  yield* home(c, 2);
+  c.flag('earthHome');
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* runHoist(c, () => c.has('earthAboard'));
   yield* until(c, () => c.has('spareAboard'), 0, 4000, 'Earth and the spare on the deck');
-  yield* runHoist(c, () => c.has('spareInSlot'));
+  yield* runHoist(c, () => c.has('earthHome'));
   yield* home(c, 12);
 };
 
@@ -114,12 +113,9 @@ const water = function* (c) {
   // locked out until the first stone reaches the far key
   yield* until(c, () => c.ent('doorW').s.open >= 32, 0, 4000, 'her door to open');
   yield* go(c, 25.6, { noHop: true });
-  yield* dropDown(c, 25, 16 * T, 'Water in the bay');
-  // stand in the stone's way: it stops on the key next to her
-  yield* until(c, () => ON_E(c), 0, 4000, 'the spare to stop on the key');
-  yield* until(c, () => c.ent('trapC').s.open >= 32, 0, 120, 'the far trapdoor to open');
-  yield* until(c, () => c.bottom === 20 * T && c.me.grounded === 1, IN_RIGHT, 300, 'Water down into the tunnel');
-  yield* home(c, 27);
+  yield* dropDown(c, 25, 16 * T, 'Water on her pool');
+  // her exit is her pool, right in the stone's way: the second stone stops on E against her
+  yield* home(c, 25);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
