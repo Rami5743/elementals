@@ -8962,6 +8962,43 @@
   ]
  },
  {
+  "id": "mud_and_moat",
+  "name": "Mud and Moat",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-throws-everyone-but-himself-and-his-only-ride-must-first-go-up-as-the-ladder",
+  "ideas": [
+   "launch-pad-in-the-mud",
+   "moat-picks-the-carrier",
+   "only-ladder-is-the-ride-home"
+  ],
+  "order": 416,
+  "line": "the only ladder upstairs is the only ride home. Fire needs somebody under him to reach the torch, the only partner who can be sent up first is Water, and Water's moat is the one way up for Earth and Air, so she has to go up as the ladder and come back down to be the ride.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "one_plank_each",
   "name": "One Plank Each",
   "source": "mine",

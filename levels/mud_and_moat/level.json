@@ -1,0 +1,235 @@
+{
+  "id": "mud_and_moat",
+  "name": "Mud and Moat",
+  "order": 416,
+  "description": "Earth's mud throws a rider up the wind. Water's moat takes her rider with her.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Look at who can stand in the mud, who can stand in the moat, and who could reach the torch.",
+    "Earth carries anyone into the mud wind and it lifts them off his head, but no wind lifts Earth. The moat wind lifts Water together with whoever is on her head.",
+    "Air keeps the turbine turning, so she is never thrown. Earth throws Water, then Fire, who lights the torch from her head. Water drops back down and takes Earth up, then drops again and takes Air. Only then does Earth push the stone along its trench."
+  ],
+  "tiles": [
+    "########################################",
+    "#......#################################",
+    "#......##########################...####",
+    "#......................................#",
+    "#..#...................................#",
+    "#..#...................................#",
+    "#..#...................................#",
+    "#..#########==#........####.....#####==#",
+    "#..#########..#........##############..#",
+    "#..#########..#........##############..#",
+    "#..#########..#######################..#",
+    "#..#########..#######################..#",
+    "#..#########..#######################..#",
+    "#..#########..#######################..#",
+    "#..#########..#######################..#",
+    "#..#########..#######################..#",
+    "#..#########................#########==#",
+    "#......................................#",
+    "#......................................#",
+    "#WWWWWWWWWWW################MMMMMMMMMMM#",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      12,
+      18
+    ],
+    "air": [
+      15,
+      18
+    ],
+    "water": [
+      22,
+      18
+    ],
+    "earth": [
+      25,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "mud_wind_foot",
+      "type": "fan",
+      "x": 38,
+      "y": 17,
+      "w": 1,
+      "h": 2,
+      "strength": 2.7
+    },
+    {
+      "id": "mud_wind",
+      "type": "fan",
+      "x": 37,
+      "y": 8,
+      "w": 2,
+      "h": 8,
+      "strength": 2.7
+    },
+    {
+      "id": "mud_wind_top",
+      "type": "fan",
+      "x": 37,
+      "y": 4,
+      "w": 2,
+      "h": 3,
+      "strength": 2.7
+    },
+    {
+      "id": "moat_wind",
+      "type": "fan",
+      "x": 1,
+      "y": 3,
+      "w": 2,
+      "h": 16,
+      "strength": 2.7
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 14,
+      "y": 18,
+      "duration": 180,
+      "targets": [
+        "mud_wind_foot",
+        "mud_wind",
+        "mud_wind_top"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 34,
+      "y": 2,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 27,
+      "y": 5,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 28,
+      "y": 4
+    },
+    {
+      "id": "wind_plate",
+      "type": "plate",
+      "x": 28,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "moat_wind",
+        "moat_hatch"
+      ]
+    },
+    {
+      "id": "moat_hatch",
+      "type": "door",
+      "x": 1,
+      "y": 7,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "gate_plate",
+      "type": "plate",
+      "x": 31,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "trapdoor"
+      ]
+    },
+    {
+      "id": "trapdoor",
+      "type": "door",
+      "x": 15,
+      "y": 7,
+      "w": 8,
+      "h": 1
+    },
+    {
+      "id": "sign_earth",
+      "type": "sign",
+      "x": 16,
+      "y": 16,
+      "text": "No wind lifts Earth."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "x": 23,
+      "y": 3,
+      "element": "fire"
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "x": 12,
+      "y": 3,
+      "element": "water"
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "x": 22,
+      "y": 16,
+      "element": "earth"
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "x": 10,
+      "y": 3,
+      "element": "air"
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "x": 15,
+      "y": 8,
+      "element": "water"
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "x": 17,
+      "y": 8,
+      "element": "air"
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "x": 19,
+      "y": 8,
+      "element": "fire"
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "x": 21,
+      "y": 8,
+      "element": "earth"
+    }
+  ]
+}
