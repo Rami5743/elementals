@@ -10,8 +10,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 4200,
+  "hints": [
+    "Earth weighs as much as both of you together, and equal sides never move the rope. What else is on the other cage?",
+    "The door to Earth's cage opens only while somebody stands on that cage down at its foot, and Air turns the turbine upstairs.",
+    "Ride cage Q down together. Air goes back up for the turbine; Water stays aboard, because she weighs exactly what the crate does."
+  ],
   "tiles": [
     "########################################",
     "##############......####################",
@@ -135,10 +139,34 @@
       "y": 5
     },
     {
+      "type": "gem",
+      "element": "water",
+      "x": 6,
+      "y": 3
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 16,
+      "y": 3
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 16,
+      "y": 4
+    },
+    {
       "type": "sign",
       "x": 1,
       "y": 3,
       "text": "On the rope: Earth 2, Water 1, crate 1, Air 1/2."
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 4,
+      "text": "The cage door needs someone on the cage below AND the turbine."
     }
   ]
 }
