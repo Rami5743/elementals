@@ -1,15 +1,15 @@
 // Give Way: the solution and the shortcuts that must fail.
 import {
   IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE,
-  go, until, wait,
+  go, leap, until, wait,
 } from '../../kit.mjs';
 
 const T = TILE;
 const GALLERY = 4 * T;        // hoist top stop, flush with the gallery floor
 const TUNNEL = 20 * T;        // hoist bottom stop, flush with the tunnel floor
 const L_PASSED = 11 * T;      // (the gate is at x = 10)      // the stone's left edge past the launch gate
-const ON_E = (c) => { const s = c.ent('stone').s; return s.x >= 25 * T - 4 && s.x <= 25 * T + 4 && s.y < 16 * T; };
-const homesOpen = (c) => c.ent('homeF').s.open >= 96 && c.ent('homeW').s.open >= 64 && c.ent('homeEA').s.open >= 128;
+const ON_E = (c) => { const s = c.ent('spare').s; return s.x >= 24 * T - 6 && s.x <= 24 * T + 6 && s.y < 16 * T; };
+const homesOpen = (c) => c.ent('homeF').s.open >= 96;
 
 /** Wait until the hoist deck is at `y` (px) and has stopped. */
 function* deckAt(c, y, max = 2400) {
@@ -45,50 +45,80 @@ function* home(c, x, max = 1200) {
   throw new Error(`${c.me.element} never got home to ${x}`);
 }
 
+/** Hold the turbine (the hoist rises) until `done`, then let go (it comes back down). */
+function* runHoist(c, done, max = 3000) {
+  yield* go(c, 9.5);
+  yield* until(c, done, 0, max, 'the hoist to be done with');
+  yield* go(c, 11.5);
+}
+
+/** At the top: push the stone along the gallery into the slot until it is on the chute head. */
+function* pushIntoSlot(c, id) {
+  yield* until(c, () => c.ent(id).s.x >= 9.1 * T, IN_RIGHT, 600, `${id} onto the chute head`);
+}
+
+/** Fire on the plate: wait until the stone `id` is through the gate, then jump up onto the lava. */
+function* giveWay(c, id) {
+  yield* until(c, () => c.ent(id).s.x >= L_PASSED, 0, 4000, `${id} past the gate`);
+  yield* hopTo(c, 1, 30, 10);
+}
+
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  // ride up beside the stone (Air keeps the turbine turning)
+  // the first stone: ride up beside it (Air turns the turbine) and put it into the slot
   yield* deckAt(c, GALLERY);
-  // push the stone off the deck and along the gallery: it drops onto the chute head and rests
-  // against the launch gate
-  yield* until(c, () => c.ent('stone').s.x >= 9.1 * T, IN_RIGHT, 600, 'the stone onto the chute head');
+  yield* pushIntoSlot(c, 'stone');
   yield* go(c, 4.5);                                   // back onto the deck
   c.flag('earthAboard');
   yield* deckAt(c, TUNNEL);
-  yield* until(c, () => homesOpen(c), 0, 4000, 'the doors home to open');
+  // the spare: hop over it to its left, push it onto the deck, ride up again
+  yield* until(c, () => c.has('run1'), 0, 3000, 'the first run to be over');
+  yield* leap(c, 1.5);                                // over the spare, to its left
+  // both have to fit on the two-tile deck: Earth on the left half, the spare on the right
+  yield* until(c, () => c.ent('spare').s.x >= 4.84 * T, IN_RIGHT, 600, 'the spare onto the deck');
+  c.flag('spareAboard');
+  yield* deckAt(c, GALLERY);
+  yield* pushIntoSlot(c, 'spare');
+  c.flag('spareInSlot');
+  yield* until(c, () => homesOpen(c), 0, 3000, 'the stone to stop on the key');
+  yield* until(c, () => c.ent('hoist').s.y >= TUNNEL - 1, 0, 600, 'the hoist to be down');
+  yield* go(c, 4.5);                                   // down the empty shaft onto the deck
   yield* home(c, 1);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* go(c, 11.5);                                  // into the turbine: the hoist rises
-  yield* deckAt(c, GALLERY);
-  yield* until(c, () => c.has('earthAboard'), 0, 2400, 'Earth back on the deck');
-  yield* go(c, 13.5);                                  // let go: the hoist comes back down with Earth
-  yield* until(c, () => homesOpen(c), 0, 4000, 'the doors home to open');
-  yield* until(c, () => c.player('earth').x < 4 * T, 0, 1200, 'Earth to go past');
-  yield* home(c, 2);
+  yield* runHoist(c, () => c.has('earthAboard'));
+  yield* until(c, () => c.has('spareAboard'), 0, 4000, 'Earth and the spare on the deck');
+  yield* runHoist(c, () => c.has('spareInSlot'));
+  yield* home(c, 12);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   yield* go(c, 21.5, { noHop: true });                // along the lane onto the lava at its mouth
-  yield* dropDown(c, 20, 14 * T, 'Fire on the plate');     // and down the chimney onto the plate
-  // hold the gate until the stone is through it
-  yield* until(c, () => c.ent('stone').s.x >= L_PASSED, 0, 3000, 'the stone past the gate');
-  // give way: up the chimney onto the lava
-  yield* hopTo(c, 1, 30, 10);
-  yield* until(c, () => homesOpen(c), 0, 1200, 'the doors home to open');
+  yield* dropDown(c, 20, 14 * T, 'Fire on the plate'); // and down the chimney onto the plate
+  // first run: the gate opens as soon as the stone is in the slot; give way, let it go through
+  yield* giveWay(c, 'stone');
+  yield* until(c, () => c.ent('doorW').s.open >= 32, 0, 600, 'the far key to open Water\'s door');
+  c.flag('run1');
+  // second run: back down onto the plate, wait for the spare, give way again
+  yield* dropDown(c, 20, 14 * T, 'Fire back on the plate');
+  yield* giveWay(c, 'spare');
+  yield* until(c, () => homesOpen(c), 0, 1200, 'the door home to open');
   yield* home(c, 38);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* go(c, 26.5, { noHop: true });                // along her lane onto the water at its mouth
-  yield* dropDown(c, 25, 16 * T, 'Water in the bay');      // and down her chimney into the bay
-  // stand in the stone's way: it stops on the key, and the key drops her into the tunnel
-  yield* until(c, () => c.bottom === 20 * T && c.me.grounded === 1, 0, 3000, 'the key to drop Water home');
-  yield* until(c, () => homesOpen(c), 0, 600, 'the doors home to open');
+  // locked out until the first stone reaches the far key
+  yield* until(c, () => c.ent('doorW').s.open >= 32, 0, 4000, 'her door to open');
+  yield* go(c, 25.6, { noHop: true });
+  yield* dropDown(c, 25, 16 * T, 'Water in the bay');
+  // stand in the stone's way: it stops on the key next to her
+  yield* until(c, () => ON_E(c), 0, 4000, 'the spare to stop on the key');
+  yield* until(c, () => c.ent('trapC').s.open >= 32, 0, 120, 'the far trapdoor to open');
+  yield* until(c, () => c.bottom === 20 * T && c.me.grounded === 1, IN_RIGHT, 300, 'Water down into the tunnel');
   yield* home(c, 27);
 };
 
@@ -101,10 +131,10 @@ export const solutions = {
   }],
   roles: {
     'fire,water,earth,air': {
-      earth: 'Rides the hoist up with the stone and pushes it to the head of the chute.',
-      air: 'Turns the hoist\'s turbine, and lets it down again with Earth.',
-      fire: 'Holds the launch gate from the plate in the stone\'s path, then jumps clear up his chimney.',
-      water: 'Stands at the far end so the stone stops on the key.',
+      earth: 'Takes both stones up the hoist and pushes each into the slot above the chute.',
+      air: 'Turns the hoist\'s turbine for both trips.',
+      fire: 'Opens the launch gate by standing in the stone\'s path, and jumps clear onto his lava once it is through: twice.',
+      water: 'Let in by the first stone, she stands in the second one\'s way so it stops on the key.',
     },
   },
 };
