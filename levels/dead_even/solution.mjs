@@ -17,14 +17,27 @@ const rope = (c) => c.ent('rope').s;
 const qDown = (c) => rope(c).d >= 12 * TILE - 1; // cage Q at its bottom stop
 const qUp = (c) => rope(c).d <= 1;
 
-/** Ride a gale up its one-wide shaft at `shaft`, then steer off onto the hall floor toward `land`. */
-function* rideGale(c, shaft, land) {
+const LOFT = 2 * TILE; // feet of anyone in the loft over cage Q
+
+/** Ride a gale up its one-wide shaft at `shaft`, then steer off onto the floor at `floor` toward `land`. */
+function* rideGale(c, shaft, land, floor = TOP) {
   const toward = shaft * TILE + TILE / 2 > c.cx ? IN_RIGHT : IN_LEFT;
   yield* until(c, () => Math.abs(c.cx - (shaft * TILE + TILE / 2)) < 4, toward, 300, `into the gale at ${shaft}`);
-  yield* until(c, () => c.bottom < TOP - TILE, 0, 400, 'the gale to lift me above the hall floor');
-  const off = land > shaft ? IN_RIGHT : IN_LEFT;
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === TOP, off, 400, `off the gale toward ${land}`);
+  yield* until(c, () => c.bottom <= floor - 2, 0, 400, 'the gale to lift me above the floor');
+  // steer toward the landing tile and stop pushing once over it (Air floats a long way)
+  const goal = land * TILE + TILE / 2;
+  for (let t = 0; !(c.me.grounded === 1 && c.bottom === floor); t++) {
+    if (t > 400) throw new Error(`${c.me.element} never landed off the gale toward ${land} (at ${c.tx.toFixed(2)})`);
+    const d = goal - c.cx;
+    yield Math.abs(d) < 4 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
   yield* go(c, land);
+}
+
+/** Gale B: up into the loft, back over cage Q and down the hole into the hall at x=14. */
+function* galeBToHall(c) {
+  yield* rideGale(c, 19, 15, LOFT);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === TOP, IN_LEFT, 300, 'down the loft hole into the hall');
 }
 
 /** Hop a one-tile hole (or the crate in its well) in the direction of travel. */
@@ -46,22 +59,16 @@ const air = function* (c) {
   yield* until(c, () => qDown(c), 0, 600, 'cage Q to reach the foot');
   // the tie: Air steps off, Water stays
   yield* go(c, 18);
-  yield* rideGale(c, 19, 21);
-  yield* go(c, 22); // the turbine: with Water on the cage below, the door opens
+  yield* galeBToHall(c);
+  yield* go(c, 11); // the turbine: with Water on the cage below, the door opens
   yield* until(c, () => c.player('earth').x >= 16 * TILE && c.player('earth').y + 30 === FOOT, 0, 1500, 'Earth onto the cage');
-  yield* waitFlag(c, 'water_on_p');
-  // back across to cage P, over gale B's shaft and cage Q's empty top
-  yield* go(c, 20);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === TOP && c.cx < 19 * TILE, IN_LEFT, 400, 'across gale B');
-  yield* go(c, 18);
-  yield* hopOver(c, -1, 15);
-  yield* go(c, 10);
-  yield* climbOnto(c, 'water');
+  yield* go(c, 8); // down onto the crate in cage P's well: 1/2 + 1 is still less than Earth
   c.flag('air_on_p');
-  yield* until(c, () => c.bottom > 15 * TILE && c.me.grounded === 1 && Math.abs(c.me.vy) < 0.01 && rope(c).d <= 1, 0, 600, 'cage P to reach the foot');
+  yield* until(c, () => rope(c).d <= 1 && c.me.grounded === 1 && c.bottom > 15 * TILE, 0, 900, 'cage P to reach the foot');
+  yield* until(c, () => c.player('water').x < 8 * TILE - 4, 0, 600, 'Water to jump off');
   yield* jump(c, -1, { hold: 8, steerUntil: 7 });
   yield* go(c, 4);
-  yield* rideGale(c, 3, 6);
+  yield* rideGale(c, 3, 5);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -80,16 +87,16 @@ const water = function* (c) {
   yield* until(c, () => c.player('earth').x + 13 < 17 * TILE && c.player('earth').x >= 16 * TILE - 4 && c.player('earth').y + 30 === FOOT, 0, 1500, 'Earth onto the cage');
   yield* wait(c, 10);
   yield* go(c, 18);
-  yield* rideGale(c, 19, 18);
-  yield* hopOver(c, -1, 15); // cage Q's top is open: it is down, under Earth
+  yield* galeBToHall(c);
+  yield* waitFlag(c, 'air_on_p');
   yield* go(c, 9);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom > TOP, IN_LEFT, 120, 'down onto the crate');
-  c.flag('water_on_p');
+  yield* climbOnto(c, 'air'); // crate + Air + Water: 2 1/2 against Earth's 2, cage P sinks
   yield* until(c, () => rope(c).d <= 1 && c.me.grounded === 1 && c.bottom > 15 * TILE, 0, 900, 'cage P to reach the foot');
-  yield* until(c, () => c.player('air').x < 8 * TILE - 4 && c.player('air').me !== undefined ? true : c.player('air').x < 8 * TILE - 4, 0, 300, 'Air to jump off');
-  yield* jump(c, -1, { hold: 8, steerUntil: 7 });
+  // stay aboard until Earth is off cage Q upstairs: the crate alone would let him sink straight back
+  yield* waitFlag(c, 'earth_off_q');
+  yield* jump(c, -1, { hold: 14, steerUntil: 6 });
   yield* go(c, 4);
-  yield* rideGale(c, 3, 5);
+  yield* rideGale(c, 3, 6);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -98,7 +105,9 @@ const earth = function* (c) {
   yield* until(c, () => c.ent('door').s.open >= 90, 0, 3000, 'the cage door');
   yield* go(c, 16);
   yield* until(c, () => qUp(c), 0, 3000, 'cage Q to carry me up');
-  yield* go(c, 12);
+  yield* go(c, 15);
+  c.flag('earth_off_q');
+  yield* go(c, 13);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
