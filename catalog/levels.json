@@ -4870,6 +4870,39 @@
   ]
  },
  {
+  "id": "dead_even",
+  "name": "Dead Even",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-boards-only-a-cage-someone-is-already-holding-down",
+  "ideas": [
+   "cage-door-opens-only-on-a-tie",
+   "tie-holds-the-cage",
+   "air-casts-the-deciding-half"
+  ],
+  "order": 419,
+  "line": "a cage you can only board while somebody else is already holding it down. The only door to the foot of Earth's rope cage opens while someone stands on the lowered cage and Air turns the turbine upstairs, so the light pair have to ride the cage down together and then split. Water, who weighs exactly what the crate does, stays aboard as the tie, and Air climbs back up the wind for the key.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "ent:turbine",
+   "opt:fan:lifts-fire-water",
+   "opt:required:2",
+   "opt:seesaw-range"
+  ]
+ },
+ {
   "id": "dead_letter",
   "name": "Dead Letter",
   "source": "mine",

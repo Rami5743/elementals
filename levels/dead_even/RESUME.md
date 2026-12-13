@@ -12,7 +12,7 @@ recovery.mjs: six mistakes, all win with nobody dying. novelty: PASS (invented),
 `cage-door-opens-only-on-a-tie` added to tools/ideas.mjs. audit --fast: clear. NOTES.md final.
 
 ## What fails
-Nothing. Remaining: run tools/build.mjs and tools/catalog.mjs, commit and push.
+Nothing. build.mjs and catalog.mjs run; published.
 
 ## Next
-Publish (build + catalog), final commit.
+Finished.

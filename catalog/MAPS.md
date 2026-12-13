@@ -18192,3 +18192,52 @@ Entities:
   X  exit_fire    exit       at (19,8)  fire
   X  exit_earth   exit       at (21,8)  earth
 ```
+
+## Dead Even (`dead_even`) — 3p, core `earth-boards-only-a-cage-someone-is-already-holding-down`
+
+```
+Dead Even (dead_even) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##############.....^####################
+ 2  ##############.####^####################
+ 3  #..^............**#^####################
+ 4  #..^.XX......X....#^####################
+ 5  #..^.XX....T.X....#^####################
+ 6  ###^####.#######uu#^####################
+ 7  ###^####.#######..#^####################
+ 8  ###^####.#######..#^####################
+ 9  ###^####.#######..#^####################
+10  ###^####.#######..#^####################
+11  ###^####.#######..#^####################
+12  ###^####.#######..#^####################
+13  ###^####.#######..#^####################
+14  ###^####.#######..#^####################
+15  ###^####.#######..#^####################
+16  ###^#.*.......D...#^####################
+17  ###^#.........D...#^####################
+18  ###^......@@@.D.pp.^####################
+19  ########x#######..######################
+20  ########u###############################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (10,18)  air (11,18)  earth (12,18)
+Entities:
+  u  rope         pulley     at (16,6)  2x1  speed 3  range 13  second platform at (8,20)
+  x  crate        box        at (8,19)
+  ^  galeA        fan        at (3,3)  1x16  strength 2
+  ^  galeB        fan        at (19,1)  1x18  strength 2
+  p  foot         plate      at (16,18)  2x1  -> door
+  T  turbine      turbine    at (11,5)  -> door
+  D  door         door       at (14,16)  1x3  <- foot, turbine (needs 2)
+  X  exit_7       exit       at (6,4)  water
+  X  exit_8       exit       at (5,4)  air
+  X  exit_9       exit       at (13,4)  earth
+  *  gem_10       gem        at (6,16)  water
+  *  gem_11       gem        at (17,3)  air
+  *  gem_12       gem        at (16,3)  earth
+  "  sign_13      sign       at (1,3)  "Rope: Earth 2, Water 1, crate 1, Air 1/2"
+  "  sign_14      sign       at (9,3)  "Cage door: a rider below + turbine"
+```
