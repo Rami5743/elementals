@@ -9,18 +9,18 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3000,
   "hints": [
     "Look at the plates under the roofs of the two shafts, and at who can stand at the foot of each.",
-    "A gale out of lava can only lift Fire, and only Air turns turbines. The turbine keeps the wind a little after Air lets go.",
-    "Air holds the near turbine while Fire rises, then runs for the gate. On the far side her turbine opens the roof for Fire. At the end Fire waits at the last gate before Air takes off."
+    "Only Fire can stand in the lava under the gale, and only Air turns turbines. A turbine keeps its wind a little while after Air lets go of it.",
+    "The torch on the roof opens the floor over your doors. Air's far turbine blows both winds: Fire rides up as she flies, walks out while she hangs there, and must be back in his shaft before her wind runs out."
   ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
     "########################################",
-    "#........###############################",
+    "#.........##############################",
     "#.######################################",
     "#.################################.#####",
     "#.################################.#####",
@@ -30,7 +30,7 @@
     "#.################################.#####",
     "#.################################.#####",
     "#.################################.#####",
-    "#.################################.#####",
+    "#.###########.####################.#####",
     "#.##...................................#",
     "#.##...................................#",
     "#......................................#",
@@ -88,17 +88,7 @@
       "type": "turbine",
       "x": 5,
       "y": 17,
-      "duration": 210,
-      "targets": [
-        "gale"
-      ]
-    },
-    {
-      "id": "t2",
-      "type": "turbine",
-      "x": 18,
-      "y": 17,
-      "duration": 330,
+      "duration": 180,
       "targets": [
         "gale"
       ]
@@ -117,9 +107,10 @@
       "type": "turbine",
       "x": 33,
       "y": 17,
-      "duration": 420,
+      "duration": 345,
       "targets": [
-        "breeze"
+        "breeze",
+        "gale"
       ]
     },
     {
@@ -147,6 +138,18 @@
       "y": 18,
       "w": 4,
       "h": 1
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 13,
+      "y": 14
     },
     {
       "type": "exit",
