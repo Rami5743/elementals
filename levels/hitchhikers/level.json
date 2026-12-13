@@ -1,0 +1,221 @@
+{
+  "id": "hitchhikers",
+  "name": "Hitchhikers",
+  "order": 415,
+  "description": "Air runs the only bus across. Whoever is on top gets off first.",
+  "supports": [
+    [
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "Air rises in the warm air; whoever stands on top of her tower comes level with the stop.",
+    "Only the top of the tower can step off, and the way on is too low for a tower of three.",
+    "Water has to get off first, so she has to get on last: Earth steps onto Air, then Water onto Earth."
+  ],
+  "tiles": [
+    "########################################",
+    "#..................##............#######",
+    "#.###..............##............#######",
+    "#.###..............##............#######",
+    "#.###..............##............#######",
+    "#.###..............##............#######",
+    "#.......#####......##.....###..#########",
+    "#......######......#......#......####..#",
+    "#...#=#######......#......#............#",
+    "#..................#=.....##=..#=#WWW###",
+    "#....=.................#.......#.#######",
+    "#=..#############......#.......#.#######",
+    "#.###############......#.......#.#######",
+    "#=###############......#.......#.#######",
+    "#.###############......#.......#.#######",
+    "#=###############......#.......#.#######",
+    "#.###############......#.......#.#######",
+    "#=###############......#.......#.#######",
+    "#.###############......#.......#.#######",
+    "#=###############=###..#=####..#.#######",
+    "#................................#######",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      4,
+      7
+    ],
+    "water": [
+      5,
+      7
+    ],
+    "earth": [
+      6,
+      7
+    ]
+  },
+  "entities": [
+    {
+      "id": "rope",
+      "type": "pulley",
+      "x": 1,
+      "y": 2,
+      "w": 1,
+      "to": [
+        2,
+        11,
+        2
+      ],
+      "range": 6,
+      "ratio": 2,
+      "weights": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "spin",
+      "type": "turbine",
+      "x": 3,
+      "y": 1,
+      "duration": 1200,
+      "targets": [
+        "hatch",
+        "stop1",
+        "stop2",
+        "stop3"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 5,
+      "y": 1,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "stop1",
+      "type": "fan",
+      "x": 13,
+      "y": 7,
+      "w": 2,
+      "h": 2,
+      "strength": 1.54
+    },
+    {
+      "id": "stop2",
+      "type": "fan",
+      "x": 21,
+      "y": 9,
+      "w": 2,
+      "h": 11,
+      "strength": 1.54
+    },
+    {
+      "id": "stop3",
+      "type": "fan",
+      "x": 29,
+      "y": 9,
+      "w": 2,
+      "h": 11,
+      "strength": 1.54
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 20,
+      "y": 8,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 34,
+      "y": 9,
+      "w": 3,
+      "duration": 300
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 27,
+      "y": 8,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 33,
+      "y": 8,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mat",
+      "type": "plate",
+      "x": 5,
+      "y": 20,
+      "w": 4,
+      "targets": [
+        "oneway"
+      ]
+    },
+    {
+      "id": "oneway",
+      "type": "door",
+      "x": 9,
+      "y": 20,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 3,
+      "text": "In warm air, whoever is on top comes level with the stop."
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 21,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 29,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 24,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 20,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 27,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 38,
+      "y": 7
+    }
+  ]
+}

@@ -7369,6 +7369,46 @@
   ]
  },
  {
+  "id": "hitchhikers",
+  "name": "Hitchhikers",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-tower-comes-apart-from-the-top-at-each-warm-air-stop",
+  "ideas": [
+   "thermal-stop-serves-only-the-top",
+   "glide-passenger",
+   "twist-order",
+   "timed-window"
+  ],
+  "order": 415,
+  "line": "warm air as a bus stop. In a thermal (strength 1.54) Air rises with whatever stands on her, fast, and the tower settles with its **top rider's feet level with the top of the column**, whoever that is. So at a stop only the top of the tower can step off into the nook beside it, and a passenger can only step on at the top. The tower is a stack, the stops come in a fixed order, and whoever has to get off first has to get on last.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "ent:turbine",
+   "opt:fan:hang-time",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:seesaw-range",
+   "opt:turbine-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "hoistway",
   "name": "Hoistway",
   "source": "mine",

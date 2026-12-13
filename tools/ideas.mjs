@@ -956,3 +956,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'only-ladder-is-the-ride-home': { kind: 'spine', note: "The key upstairs hangs a body too high for the one who can work it, so he needs a ladder up there, and of the partners only one can ever be sent up first: no wind lifts Earth, and Air has to keep turning the turbine that throws everybody else. That one is Water, and Water is also the only carrier up the other wind, the one Earth and Air depend on. So the ladder has to be spent upstairs before the job only she can do downstairs, and come back down for it: the player who looks least needed upstairs is the first one who must go, and the drop that brings her back is the price of the ladder." },
 });
+
+// Coined while building Hitchhikers (2026-12-13).
+Object.assign(IDEAS, {
+  'thermal-stop-serves-only-the-top': { kind: 'spine', note: "A 1.54 thermal lifts Air with one or two riders up its column fast (measured: about 3.8 px a tick, nine tiles in a second and a quarter) and parks the tower with its TOP rider's feet level with the top of the column, whoever that is (measured: Air alone, Earth on Air, Water on Earth on Air all settle with the top body's feet on the column's top row; Water alone on Air, nearly weightless in the warm air, rides about 0.8 higher). So a thermal with a ledge beside its top is a bus stop: only the top rider can step off, and a passenger can only step on at the top. The tower is a stack, the stops come in a fixed order (each one's way on is a wall Air carrying Earth cannot clear until he is off), so whoever alights first has to board last: the heavy one, whom everybody puts at the bottom, goes on top or underneath according to where he gets off, not what he weighs." },
+});
