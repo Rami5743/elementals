@@ -956,3 +956,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'only-ladder-is-the-ride-home': { kind: 'spine', note: "The key upstairs hangs a body too high for the one who can work it, so he needs a ladder up there, and of the partners only one can ever be sent up first: no wind lifts Earth, and Air has to keep turning the turbine that throws everybody else. That one is Water, and Water is also the only carrier up the other wind, the one Earth and Air depend on. So the ladder has to be spent upstairs before the job only she can do downstairs, and come back down for it: the player who looks least needed upstairs is the first one who must go, and the drop that brings her back is the price of the ladder." },
 });
+
+// Coined while building Doldrums (2026-12-13).
+Object.assign(IDEAS, {
+  'home-above-goes-down-to-hold-the-foot': { kind: 'twist', note: "One gale is the only road between two halls, and each player crosses it only with the other standing at its foot: Air goes up only over the foot pool while Water holds her freeze pad below it, and Water comes down only while Air stands on the light plate below that stills the wind (Air can never be still air and ice at once for herself, so her own way down is a chute through her mist). Air's home is upstairs and Water's downstairs, and the work upstairs is split so that each climb unlocks the next (Water climbs alone first to unlatch the pad, Air climbs to open the wing, Water climbs again to freeze Air's moat), so the player who only ever wants to be up must leave the finished upper hall, go down her chute to still the wind for Water, and climb a second time on Water's ice; and the player who only ever wants to be down climbs twice." },
+});

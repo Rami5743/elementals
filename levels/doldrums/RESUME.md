@@ -7,13 +7,12 @@ upstairs, so she climbs, comes back down her own mist chute to still the wind fo
 again.
 
 ## What passes
-check: no problems, 32.1 s, 2/2 gems, par 3900; 4 shortcuts fail for the right reasons (mouth roof
-scrapes a rider; Air dies on the unfrozen foot; the grating keeps a rider; Water dies in the mist).
-The column's own floor is rock (only the mouth tile is water), so Air falling down a stilled gale is
-stranded harmlessly, not killed. Pool `latch` does nothing (measured): moat uses duration 216000.
+check: no problems, no warnings, 32.1 s, 2/2 gems, par 3900; 4 shortcuts fail for the right reasons.
+recovery.mjs: 3/3 cases win, nobody dead. novelty: PASS (invented,
+home-above-goes-down-to-hold-the-foot). NOTES.md, meta.json (order 418), hints written.
 
 ## What fails
-No NOTES.md, meta.json, hints or recovery.mjs yet.
+Nothing known.
 
 ## Next
-meta.json + novelty; hints; NOTES.md; recovery.mjs; review checklist; build + catalog.
+Review checklist (done in NOTES), tools/build.mjs, tools/catalog.mjs, tools/audit.mjs --fast, commit, push.

@@ -10,7 +10,11 @@
   ]
  ],
  "parTicks": 3900,
- "hints": [],
+ "hints": [
+  "Look at the foot of the wind: the plate, the pad, and the one tile of water Air has to cross.",
+  "The plate stills the wind, so someone in it can come down. The pad freezes the foot, so Air can walk into the wind. Nobody can do either for themselves.",
+  "Water goes up alone first for the lever. Later, when the moat is ice, Air takes her mist chute down and stands on the plate so Water can come down, and then climbs again on Water's ice."
+ ],
  "tiles": [
   "########################################",
   "########################################",
