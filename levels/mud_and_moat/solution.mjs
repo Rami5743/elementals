@@ -39,6 +39,16 @@ export function* travel(c, x, max = 900) {
   throw new Error(`${c.me.element} could not travel to ${x} (at ${c.tx.toFixed(2)})`);
 }
 
+/** Earth: down into the stone's trench at x = 27, on the stone's left (the hole there is one tile wide). */
+export function* intoTrench(c) {
+  yield* travel(c, 27);
+  for (let t = 0; !(c.bottom === 8 * TILE && c.me.grounded === 1); t++) {
+    if (t > 240) throw new Error('earth could not get down into the trench');
+    const d = 27.5 * TILE - c.cx;
+    yield Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+}
+
 /** Hop over the stone (or anything a tile high) towards x. */
 export function* hopTo(c, x) {
   yield* jump(c, x > c.tx ? 1 : -1, { steerUntil: x });
@@ -110,7 +120,7 @@ export function* earthBoards(c) {
   c.flag('earthUp');
 }
 export function* earthStone(c) {
-  yield* travel(c, 27);                                        // down into the trench, left of the stone
+  yield* intoTrench(c);                                        // down into the trench, left of the stone
   yield* waitFlag(c, 'airUp');                                 // the moat wind is nobody's way up any more
   yield* until(c, () => c.ent('stone').s.x >= 31 * TILE, IN_RIGHT, 600, 'the stone onto the gate plate');
   yield* until(c, () => c.ent('trapdoor').s.open >= 8 * TILE - 4, 0, 300, 'the trapdoor');
@@ -132,14 +142,14 @@ export function* waterThrown(c) {
   yield* until(c, () => lit(c), 0, 3000, 'Fire to light the torch from her head');
 }
 /** Back down the drop to the bank by the moat. */
-export function* waterDown(c, flag, gem = false) {
+export function* waterDown(c, flag, gem = false, afterEarth = !gem) {
   if (gem) {
     yield* until(c, () => c.player('fire').x < 25 * TILE, 0, 600, 'Fire off her head');
     yield* travel(c, 26);                                      // across the trench
     yield* waitFlag(c, 'fireWaits');
     yield* go(c, 12);
     yield* jump(c, 0);                                         // the gem over the drop
-  } else {
+  } else if (afterEarth) {
     yield* until(c, () => c.player('earth').x > 14.5 * TILE, 0, 600, 'Earth past the drop');
   }
   yield* go(c, 12.5);                                          // the drop, left of the exit pocket
