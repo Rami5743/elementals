@@ -1,0 +1,180 @@
+{
+  "id": "ember_kite",
+  "name": "Ember Kite",
+  "order": 414,
+  "description": "Whoever hangs under the roof holds the gate. The wind is the other one's to keep.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Look at the plates under the roofs of the two shafts, and at who can stand at the foot of each.",
+    "Only Fire can stand in the lava under the gale, and only Air turns the turbine. It keeps the gale a little while after she lets go of it.",
+    "The torch on the roof opens the floor over your doors. The far button blows both winds: Fire rides up as Air flies, walks out while she hangs there, and must be back in his shaft before her wind runs out."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.........##############################",
+    "#.######################################",
+    "#.################################.#####",
+    "#.################################.#####",
+    "#.################################.#####",
+    "#.################################.#####",
+    "#.################################.#####",
+    "#.################################.#####",
+    "#.################################.#####",
+    "#.################################.#####",
+    "#.###########.####################.#####",
+    "#.##...................................#",
+    "#.##...................................#",
+    "#......................................#",
+    "#LL#####....############################",
+    "########....############################",
+    "########....############################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      7,
+      17
+    ],
+    "air": [
+      10,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 1,
+      "y": 4,
+      "w": 1,
+      "h": 14,
+      "strength": 2.7
+    },
+    {
+      "id": "kiteF",
+      "type": "plate",
+      "x": 1,
+      "y": 4,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 2,
+      "y": 4,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 16,
+      "y": 15,
+      "h": 3
+    },
+    {
+      "id": "t1",
+      "type": "turbine",
+      "x": 5,
+      "y": 17,
+      "duration": 180,
+      "targets": [
+        "gale"
+      ]
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 34,
+      "y": 6,
+      "w": 1,
+      "h": 12,
+      "strength": 0.9
+    },
+    {
+      "id": "t3",
+      "type": "button",
+      "mode": "timed",
+      "x": 33,
+      "y": 17,
+      "duration": 365,
+      "targets": [
+        "breeze",
+        "gale"
+      ]
+    },
+    {
+      "id": "kiteA",
+      "type": "plate",
+      "x": 34,
+      "y": 6,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 8,
+      "y": 4,
+      "targets": [
+        "trap"
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "door",
+      "x": 8,
+      "y": 18,
+      "w": 4,
+      "h": 1
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 15,
+      "text": "Hang under the roof to hold the gate."
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 15,
+      "text": "This button blows both winds."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 13,
+      "y": 14
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 8,
+      "y": 19
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 11,
+      "y": 19
+    }
+  ]
+}

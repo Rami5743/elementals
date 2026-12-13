@@ -5796,6 +5796,45 @@
   ]
  },
  {
+  "id": "ember_kite",
+  "name": "Ember Kite",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "two-kites-each-hang-to-open-the-others-door",
+  "ideas": [
+   "kites-hold-each-others-door",
+   "kite-holds-the-gate-while-the-wind-is-kept",
+   "timed-window",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 414,
+  "line": "two kites that hold each other's doors. Whoever hangs pinned under the roof of a draught has their feet in a plate and holds a door below, hands-free, for exactly as long as the wind blows. Fire hangs in a gale out of his own lava and holds Air's gate; Air hangs in her own breeze and holds the hatch out of Fire's shaft. Both winds run on clocks that Air starts: the near turbine (only she turns it) and a timed button on the far side, where only she ever is.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-air",
+   "opt:fan:lifts-all",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:lava"
+  ]
+ },
+ {
   "id": "empty_balance",
   "name": "Empty Balance",
   "source": "mine",

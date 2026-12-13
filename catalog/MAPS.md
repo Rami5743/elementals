@@ -18035,6 +18035,56 @@ Entities:
   "  sign_18      sign       at (1,3)  "The lower slot opens once the upper one is full."
 ```
 
+## Ember Kite (`ember_kite`) — 2p, core `two-kites-each-hang-to-open-the-others-door`
+
+```
+Ember Kite (ember_kite) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  #pD.....t*##############################
+ 5  #^######################################
+ 6  #^################################p#####
+ 7  #^################################^#####
+ 8  #^################################^#####
+ 9  #^################################^#####
+10  #^################################^#####
+11  #^################################^#####
+12  #^################################^#####
+13  #^################################^#####
+14  #^###########*####################^#####
+15  #^##............D.................^....#
+16  #^##............D.................^....#
+17  #^...T.@..@.....D................b^....#
+18  #LL#####DDDD############################
+19  ########X..X############################
+20  ########X..X############################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (7,17)  air (10,17)
+Entities:
+  ^  gale         fan        at (1,4)  1x14  <- t1, t3  strength 2.7
+  p  kiteF        plate      at (1,4)  -> gate
+  D  hatch        door       at (2,4)  <- kiteA
+  D  gate         door       at (16,15)  1x3  <- kiteF
+  T  t1           turbine    at (5,17)  -> gale  duration 180
+  ^  breeze       fan        at (34,6)  1x12  <- t3  strength 0.9
+  b  t3           button     at (33,17)  -> breeze, gale  mode timed  duration 365
+  p  kiteA        plate      at (34,6)  -> hatch
+  t  torch        torch      at (8,4)  -> trap
+  D  trap         door       at (8,18)  4x1  <- torch
+  "  sign_10      sign       at (4,15)  "Hang under the roof to hold the gate."
+  "  sign_11      sign       at (27,15)  "This button blows both winds."
+  *  gem_12       gem        at (9,4)  fire
+  *  gem_13       gem        at (13,14)  air
+  X  exit_14      exit       at (8,19)  air
+  X  exit_15      exit       at (11,19)  fire
+```
+
 ## Mud and Moat (`mud_and_moat`) — 4p, core `earth-throws-everyone-but-himself-and-his-only-ride-must-first-go-up-as-the-ladder`
 
 ```
