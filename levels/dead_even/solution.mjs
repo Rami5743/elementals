@@ -14,11 +14,11 @@
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 import { climbOnto, rideAlong } from '../_lib.mjs';
 
-export const TOP = 7 * TILE; // feet of anyone standing in the top hall
+export const TOP = 6 * TILE; // feet of anyone standing in the top hall
 export const FOOT = 19 * TILE; // feet of anyone standing in the bottom rooms
 const LOFT = 2 * TILE; // feet of anyone in the loft over cage Q
 export const rope = (c) => c.ent('rope').s;
-export const qDown = (c) => rope(c).d >= 12 * TILE - 1; // cage Q at its bottom stop (P at the top)
+export const qDown = (c) => rope(c).d >= 13 * TILE - 1; // cage Q at its bottom stop (P at the top)
 export const qUp = (c) => rope(c).d <= 1; // cage Q at the top (P at the foot)
 const earthOnQ = (c) => {
   const e = c.player('earth');
@@ -63,9 +63,8 @@ export function* airToCage(c) {
   yield* upGaleA(c, 5);
   yield* go(c, 7);
   yield* hopOver(c, 1, 9); // the hole over cage P's shaft
-  yield* go(c, 16);
-  yield* jump(c, 0); // Air's gem, high over cage Q
   yield* go(c, 17);
+  yield* jump(c, 0); // Air's gem, under the ceiling over cage Q
   c.flag('air_on_q');
 }
 export function* airToTurbine(c) {
@@ -87,8 +86,11 @@ export function* airBallast(c) {
 // ---- Water ----------------------------------------------------------------------------------
 export function* waterToCage(c) {
   yield* waitFlag(c, 'air_on_q');
+  yield* go(c, 9);
+  yield* hopOver(c, -1, 7);
+  yield* go(c, 6);
+  yield* jump(c, 0); // Water's gem, under the start room's ceiling
   yield* upGaleA(c, 6);
-  yield* jump(c, 0); // Water's gem, over her door
   yield* go(c, 7);
   yield* hopOver(c, 1, 9);
   yield* go(c, 16); // 1 + 1/2 against the crate: cage Q sinks
@@ -216,7 +218,7 @@ const earthRidesAir = function* (c) {
 };
 const waterWaits = function* (c) { yield* wait(c, 3000); };
 // 4. Earth is thrown up cage Q's shaft off Water's head while the cage door is open. Six tiles of
-//    boost against twelve of shaft.
+//    boost against thirteen of shaft.
 const waterThrows = function* (c) {
   yield* waterToCage(c);
   yield* until(c, () => qDown(c), 0, 600, 'cage Q to reach the foot');
@@ -236,7 +238,7 @@ const earthThrown = function* (c) {
     for (let t = 0; t < 30; t++) { yield 16; best = Math.min(best, c.bottom); } // IN_JUMP held
     for (let t = 0; t < 200 && c.me.grounded !== 1; t++) { yield 0; best = Math.min(best, c.bottom); }
   }
-  if (c.bottom > TOP) throw new Error(`Earth topped out ${((FOOT - best) / TILE).toFixed(1)} tiles above the cage, the hall is 12 up`);
+  if (c.bottom > TOP) throw new Error(`Earth topped out ${((FOOT - best) / TILE).toFixed(1)} tiles above the cage, the hall is 13 up`);
   yield* go(c, 13);
 };
 

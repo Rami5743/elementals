@@ -23,7 +23,7 @@
     "#.................#.####################",
     "#.................#.####################",
     "#.................#.####################",
-    "#.................#.####################",
+    "###.####.#######..#.####################",
     "###.####.#######..#.####################",
     "###.####.#######..#.####################",
     "###.####.#######..#.####################",
@@ -59,14 +59,14 @@
       "id": "rope",
       "type": "pulley",
       "x": 16,
-      "y": 7,
+      "y": 6,
       "w": 2,
       "to": [
         8,
         20,
         1
       ],
-      "range": 12,
+      "range": 13,
       "speed": 3
     },
     {
@@ -79,9 +79,9 @@
       "id": "galeA",
       "type": "fan",
       "x": 3,
-      "y": 4,
+      "y": 3,
       "w": 1,
-      "h": 15,
+      "h": 16,
       "strength": 2
     },
     {
@@ -107,7 +107,7 @@
       "id": "turbine",
       "type": "turbine",
       "x": 11,
-      "y": 6,
+      "y": 5,
       "targets": [
         "door"
       ]
@@ -124,49 +124,49 @@
       "type": "exit",
       "element": "water",
       "x": 6,
-      "y": 5
+      "y": 4
     },
     {
       "type": "exit",
       "element": "air",
       "x": 5,
-      "y": 5
+      "y": 4
     },
     {
       "type": "exit",
       "element": "earth",
       "x": 13,
-      "y": 5
+      "y": 4
     },
     {
       "type": "gem",
       "element": "water",
       "x": 6,
-      "y": 3
+      "y": 16
     },
     {
       "type": "gem",
       "element": "air",
-      "x": 16,
+      "x": 17,
       "y": 3
     },
     {
       "type": "gem",
       "element": "earth",
       "x": 16,
-      "y": 4
+      "y": 3
     },
     {
       "type": "sign",
       "x": 1,
       "y": 3,
-      "text": "On the rope: Earth 2, Water 1, crate 1, Air 1/2."
+      "text": "Rope: Earth 2, Water 1, crate 1, Air 1/2"
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 4,
-      "text": "The cage door needs someone on the cage below AND the turbine."
+      "x": 9,
+      "y": 3,
+      "text": "Cage door: a rider below + turbine"
     }
   ]
 }

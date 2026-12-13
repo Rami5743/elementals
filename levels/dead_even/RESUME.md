@@ -7,14 +7,15 @@ to Earth's cage foot opens while somebody stands on the lowered cage there AND A
 upstairs, so Water (exactly the crate's weight) must stay down as the tie while Air climbs back up.
 
 ## What passes
-`node kit.mjs check dead_even`: solved in 32.3 s, no problems (no gems yet, no shortcuts yet).
-Layout: gale B rises into a one-tile loft that drops back into the hall left of cage Q, so nobody
-ever crosses Q's open top. Air boards the crate first, Water climbs onto her.
+`node kit.mjs check dead_even`: solved in 33.9 s, 3/3 gems, par 70 s, no problems; four shortcut
+scripts fail for the designed reasons (wrong tie; Earth on the crate; Earth on Air into gale A;
+Earth thrown up cage Q's shaft, tops out 6 tiles of 13). Hall raised a row so the rope travels 13
+tiles: a three-high tower with Earth on top peaks 2.4 tiles short of the hall floor (probe).
 
 ## What fails
-Nothing in check. Not yet done: gems (one each), shortcut scripts, recovery.mjs, par, hints,
-meta.json, final NOTES.md, novelty, build/catalog.
+Nothing in check. Not yet done: recovery.mjs, meta.json, final NOTES.md, ideas.mjs key, novelty,
+review checklist, audit, build/catalog.
 
 ## Next
-Gems with tools/gem-spots.mjs; shortcuts (Air as the tie; Earth boosted up Q's shaft; Earth into a
-gale on a head; the held door); recovery.mjs (Earth rides back down if the lights leave P early).
+recovery.mjs (wrong tie; nobody ties; lights leave cage P early so Earth sinks back; Earth on the
+crate at the start; a light falls into P's open well), then meta/notes/novelty.
