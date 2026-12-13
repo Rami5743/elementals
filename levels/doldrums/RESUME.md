@@ -7,14 +7,13 @@ upstairs, so she climbs, comes back down her own mist chute to still the wind fo
 again.
 
 ## What passes
-Opening phase added: the pad Air needs is behind a door latched by a lever upstairs, so Water climbs
-alone first and can only come down onto Air's still air (teaches the descent rule). check: 31.1 s,
-no deaths, neither player can idle in a door. Pool `latch` does nothing (measured): the moat uses
-duration 216000 instead.
+check: no problems, 32.1 s, 2/2 gems, par 3900; 4 shortcuts fail for the right reasons (mouth roof
+scrapes a rider; Air dies on the unfrozen foot; the grating keeps a rider; Water dies in the mist).
+The column's own floor is rock (only the mouth tile is water), so Air falling down a stilled gale is
+stranded harmlessly, not killed. Pool `latch` does nothing (measured): moat uses duration 216000.
 
 ## What fails
-No gems, no shortcuts, no NOTES.md, no meta.json, no recovery.mjs.
+No NOTES.md, meta.json, hints or recovery.mjs yet.
 
 ## Next
-Gems via tools/gem-spots.mjs; shortcut scripts (Air rides Water up; Water rides Air down the chute;
-Air hops onto the foot); recovery.mjs; NOTES.md; meta.json; hints; par.
+meta.json + novelty; hints; NOTES.md; recovery.mjs; review checklist; build + catalog.
