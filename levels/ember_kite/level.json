@@ -12,8 +12,8 @@
   "parTicks": 3000,
   "hints": [
     "Look at the plates under the roofs of the two shafts, and at who can stand at the foot of each.",
-    "Only Fire can stand in the lava under the gale, and only Air turns turbines. A turbine keeps its wind a little while after Air lets go of it.",
-    "The torch on the roof opens the floor over your doors. Air's far turbine blows both winds: Fire rides up as she flies, walks out while she hangs there, and must be back in his shaft before her wind runs out."
+    "Only Fire can stand in the lava under the gale, and only Air turns the turbine. It keeps the gale a little while after she lets go of it.",
+    "The torch on the roof opens the floor over your doors. The far button blows both winds: Fire rides up as Air flies, walks out while she hangs there, and must be back in his shaft before her wind runs out."
   ],
   "tiles": [
     "########################################",
@@ -104,10 +104,11 @@
     },
     {
       "id": "t3",
-      "type": "turbine",
+      "type": "button",
+      "mode": "timed",
       "x": 33,
       "y": 17,
-      "duration": 345,
+      "duration": 365,
       "targets": [
         "breeze",
         "gale"
@@ -138,6 +139,18 @@
       "y": 18,
       "w": 4,
       "h": 1
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 15,
+      "text": "Hang under the roof to hold the gate."
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 15,
+      "text": "This button blows both winds."
     },
     {
       "type": "gem",

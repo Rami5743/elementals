@@ -1,18 +1,17 @@
 # RESUME — ember_kite
 
 ## Design
-Out and back: Fire is the kite of his lava gale so Air can cross; Air's far turbine blows both
-winds, so she flies her own kite (which opens his roof hatch) while he rides up, lights the torch
-over the exit pit and gets back into his shaft before her clock ends; then he is the kite again so
-she can come home.
+Two kites that hold each other's doors: Fire hangs in a gale out of his own lava and holds Air's
+gate; Air hangs in her breeze and holds the hatch out of Fire's shaft, so Fire can light the torch
+over the exit pit and get back in before the one far clock ends, then be the kite for her way home.
 
 ## What passes
-`check`: no problems; solved in 24.3 s, 2/2 gems, no deaths, par 3000. Windows: gate after Air
-leaves T1 214 ticks (run 101); roof hatch 271 ticks (Fire's errand with gem 139, slack 97).
+`check`: no problems, 24.4 s, 2/2 gems, par 3000, 3 shortcuts fail for the right reasons.
+recovery.mjs: 4/4 cases win. novelty: PASS (invented, kites-hold-each-others-door). audit: ok.
+Windows: gate 214 ticks after Air leaves the turbine (slack 113); roof hatch 279 (slack 97 with gem).
 
 ## What fails
-Not done yet: NOTES.md, meta.json, shortcut scripts, recovery.mjs, novelty, build/catalog.
+Nothing known.
 
 ## Next
-Shortcuts (Air rides the gale; Fire waits for the hatch with Air on the ground; Air props the gate
-for Fire), recovery.mjs, NOTES.md, meta.json, novelty, review checklist, build + catalog.
+Run tools/build.mjs and tools/catalog.mjs, commit with the generated files, push.
