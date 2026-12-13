@@ -1,24 +1,27 @@
-// Hitchhikers: Air glides across the chasm, and the only way anybody else crosses is to drop onto
-// her as she passes. Earth steps off the high ledge onto her head, Water steps off the low ledge onto
-// Earth's, and the stack comes apart from the top: Water hops off onto her island (her freeze pad
-// turns the far lake to ice), Air and Earth land in Air's mist, Earth walks the ice to the scale, and
-// the scale lays the bridge that brings Water home.
+// Hitchhikers: Air is the only bus across, and it runs through three warm-air stops. In a thermal
+// (strength 1.54) Air rises with whatever stands on her, and the tower settles with its TOP rider's
+// feet level with the top of the column, whoever that is: so at a stop only the top of the tower can
+// step off, and a passenger can only step on at the top. Each stop's way on is a wall whose top is
+// one body above the column's top: a tower of three cannot leave the second stop, a tower of two
+// cannot leave the third.
 //
-// The rope that lifts Air to her launch moves only under Water and Earth together, and lets the cage
-// fall the moment they step off, so there is one flight and both have to be on it.
+// Water's stop (the second) has her freeze pad; Earth's (the third) has his heavy plate. Water has
+// to get off first, so she has to get on last: Earth steps onto Air at the first stop, Water onto
+// Earth. Water's pad turns the lake on Air's way home to ice; Earth's plate holds the gate beyond it.
 //
 // The phases are exported so that recovery.mjs can play a mistake and then finish the level with
 // the same pieces.
-import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, until, wait, jump } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, jump } from '../../kit.mjs';
 
 export const d = (c) => c.ent('rope').s.d;            // how far the cage has dropped from the launch, px
 export const CAGE_DOWN = 6 * TILE;
-export const U_ROW = 6, D_ROW = 11, U_TIP = 12, D_TIP = 18; // ledge surfaces and tip tiles
-export const U_STOP = 13.4, D_STOP = 19.4;             // where Air hangs in each thermal, centre x
-export const ISLAND = 23;                              // the tile with Water's pad on her island
-const feet = (p) => (p.y + 30) / TILE;
-const airFeet = (c) => (c.player('air').y + 28) / TILE;
-const airX = (c) => (c.player('air').x + 10) / TILE;  // Air's centre, tiles
+export const LEDGE = 6, LEDGE_TIP = 12;                // the first stop's ledge
+export const STOP1 = 13.4, STOP2 = 21.4, STOP3 = 29.4; // where Air keeps station in each column
+export const STOP_ROW = 9;                             // the top of the second and third columns
+export const NOOK_W = 20, NOOK_E = 28;                 // the tile just inside Water's / Earth's nook
+export const airFeet = (c) => (c.player('air').y + 28) / TILE;
+export const airX = (c) => (c.player('air').x + 10) / TILE;
+export const feetOf = (c, who) => (c.player(who).y + 30) / TILE;
 export const onAir = (c, who) => {                    // `who` is standing on Air's head
   const a = c.player('air'), p = c.player(who);
   return p.grounded === 1 && Math.abs(p.y + 30 - a.y) < 3 && Math.abs(p.x + 11 - (a.x + 10)) < 24;
@@ -27,6 +30,7 @@ export const onEarth = (c, who) => {
   const e = c.player('earth'), p = c.player(who);
   return p.grounded === 1 && Math.abs(p.y + 30 - e.y) < 3 && Math.abs(p.x + 11 - (e.x + 13)) < 26;
 };
+const settledAt = (c, who, row) => Math.abs(feetOf(c, who) - row) < 0.15;
 
 // up a ladder of one-way ledges until the feet are at row `top`
 export function* climb(c, top) {
@@ -36,13 +40,6 @@ export function* climb(c, top) {
     yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on the next ledge');
   }
   if (c.bottom > top * TILE + 2) throw new Error(`${c.me.element} could not climb to row ${top}`);
-}
-// glide: hold Jump (never a fresh press) and steer
-function* glideRightTo(c, x, max = 600) {
-  yield* until(c, () => c.tx >= x, IN_RIGHT | IN_JUMP, max, `gliding to x=${x}`);
-}
-function* sinkUntil(c, pred, max = 300, what = 'sinking') {
-  yield* until(c, pred, IN_JUMP, max, what);
 }
 // steer a falling body onto a partner's head
 function* fallOnto(c, partner, max = 200) {
@@ -55,24 +52,34 @@ function* fallOnto(c, partner, max = 200) {
   }
   throw new Error(`${c.me.element} never landed on ${partner}`);
 }
-
-// steer a falling body to land centred on tile x
-function* hopOnto(c, x, max = 200) {
-  for (let t = 0; t < max; t++) {
-    if (c.me.grounded === 1 && t > 2) return;
-    const dx = (x + 0.5) * TILE - c.cx;
-    yield Math.abs(dx) < 3 ? 0 : dx > 0 ? IN_RIGHT : IN_LEFT;
-  }
-  throw new Error(`${c.me.element} never landed`);
-}
-
-// walk off the tip of a ledge onto the head waiting beside it: done once clear of the rock, aboard or falling
+// walk off the ledge onto the head waiting beside it: done once clear of the rock, aboard or falling
 function* stepAcross(c, tip, aboard) {
   const clear = (tip + 1) * TILE + (c.me.element === 'earth' ? 13 : 11) + 1;
   yield* until(c, () => c.me.grounded === 0 || (aboard() && c.cx >= clear), IN_RIGHT, 150, 'stepping across');
 }
+// from the ledge, up the ladder and the step onto the first stop's ledge, to tile x
+export function* upToLedge(c, x) {
+  yield* go(c, 5, { tol: 3 });
+  yield* climb(c, 8);
+  yield* go(c, 6, { tol: 3 });
+  yield* jump(c, 1, { hold: 14, steerUntil: 7.5 });     // up the step
+  yield* jump(c, 1, { hold: 14, steerUntil: 8.6 });     // up onto the ledge
+  yield* go(c, x, { tol: 3 });
+}
 
 // ---- Air ----------------------------------------------------------------------------------------
+// hold Jump (glide; never a fresh press) and keep station at centre x until `pred`
+export function* hang(c, x, pred, max, what) {
+  for (let t = 0; t < max; t++) {
+    if (pred()) return;
+    const dx = x * TILE - c.cx;
+    yield IN_JUMP | (dx > 3 ? IN_RIGHT : dx < -3 ? IN_LEFT : 0);
+  }
+  throw new Error(`air timed out waiting for ${what}`);
+}
+export function* glideTo(c, x, max = 600) {
+  yield* until(c, () => c.tx >= x, IN_RIGHT | IN_JUMP, max, `gliding to x=${x}`);
+}
 export function* airIntoCage(c) {
   yield* until(c, () => d(c) >= CAGE_DOWN, 0, 600, 'the cage at the bottom');
   yield* go(c, 1, { tol: 3 });
@@ -82,39 +89,36 @@ export function* airUp(c) {
   yield* until(c, () => d(c) <= 0, 0, 900, 'the cage at the launch');
   yield* go(c, 2, { tol: 4 });
 }
-// launch, pick up `first` past the upper ledge and `second` past the lower one, set the top rider
-// down over the island, land in the mist
-export function* hang(c, x, pred, max, what) {          // hold Jump and keep station at centre x
-  for (let t = 0; t < max; t++) {
-    if (pred()) return;
-    const dx = x * TILE - c.cx;
-    yield IN_JUMP | (dx > 3 ? IN_RIGHT : dx < -3 ? IN_LEFT : 0);
-  }
-  throw new Error(`air timed out waiting for ${what}`);
-}
 export function* airLaunch(c) {
-  yield* go(c, 3.6, { tol: 3 });                         // through the turbine: hatch and both thermals start
+  yield* go(c, 3.6, { tol: 3 });                         // through the turbine: the hatch opens, the stops blow
   yield* until(c, () => c.ent('hatch').s.open >= 30, IN_RIGHT, 60, 'the hatch');
 }
-export function* airPickUp(c, x, who, isAboard, max = 400) {
-  yield* glideRightTo(c, x - 0.15);
-  yield* hang(c, x, () => isAboard(c, who), max, `${who} aboard`);
+export function* airBoard(c) {                           // keep station at the first stop until both are aboard
+  yield* glideTo(c, STOP1 - 0.15);
+  yield* hang(c, STOP1, () => onAir(c, 'earth') && onEarth(c, 'water'), 900, 'both aboard');
 }
-export function* airFly(c) {
-  yield* airLaunch(c);
-  yield* airPickUp(c, U_STOP, 'earth', onAir);
-  yield* airPickUp(c, D_STOP, 'water', onEarth);
-  yield* glideRightTo(c, 22.4);
-  c.flag('over-the-island');
-  yield* glideRightTo(c, 31.6);
-  yield* hang(c, 31.6, () => c.me.grounded === 1, 200, 'landing in the mist');
+export function* airToStop2(c) {
+  yield* glideTo(c, 17.5);
+  yield* hang(c, 17.5, () => airFeet(c) > 13.0, 200, 'low enough to pass under the nook');
+  yield* glideTo(c, STOP2 - 0.1);
+  yield* hang(c, STOP2, () => settledAt(c, 'water', STOP_ROW), 200, 'the tower up at the second stop');
+  c.flag('at-stop2');
+  yield* hang(c, STOP2, () => !onEarth(c, 'water') && c.player('water').grounded === 1, 300, 'Water off');
+}
+export function* airToStop3(c) {
+  yield* hang(c, STOP2, () => settledAt(c, 'earth', STOP_ROW), 120, 'the tower settled again');
+  yield* glideTo(c, 24.6);                                // over the second stop's wall
+  yield* hang(c, 24.6, () => airFeet(c) > 12.0, 200, 'low enough to pass under the nook');
+  yield* glideTo(c, STOP3 - 0.1);
+  yield* hang(c, STOP3, () => settledAt(c, 'earth', STOP_ROW), 200, 'the tower up at the third stop');
+  c.flag('at-stop3');
+  yield* hang(c, STOP3, () => !onAir(c, 'earth') && c.player('earth').grounded === 1, 300, 'Earth off');
 }
 export function* airHome(c) {
-  // Earth hops off onto the lip; Air goes home before the bridge comes across the mist
-  yield* until(c, () => !onAir(c, 'earth'), 0, 200, 'Earth off');
-  yield* go(c, 27, { tol: 3 });
-  yield* jump(c, -1, { hold: 20, steerUntil: 25.5 });
-  yield* go(c, 25, { tol: 3 });
+  yield* hang(c, STOP3, () => Math.abs(airFeet(c) - STOP_ROW) < 0.15, 120, 'up level with the shelf');
+  yield* until(c, () => c.tx >= 31.5 && c.me.grounded === 1, IN_RIGHT, 120, 'onto the shelf');
+  yield* until(c, () => c.ent('lake').s.on === 1 && c.ent('gate').s.open >= 30, 0, FOREVER, 'ice and gate');
+  yield* go(c, 38, { tol: 3 });
   c.flag('air-home');
 }
 
@@ -123,31 +127,21 @@ export function* earthToPan(c) {
   yield* until(c, () => c.has('air-in-cage'), 0, FOREVER);
   yield* go(c, 3, { tol: 3 });
 }
-export function* earthToUpperLedge(c) {
+export function* earthToLedge(c) {
   yield* until(c, () => d(c) <= 0 && c.player('air').x > 1.6 * TILE, 0, 900, 'Air off the cage');
-  yield* go(c, 5, { tol: 3 });
-  yield* climb(c, 8);
-  yield* go(c, 6, { tol: 3 });
-  yield* jump(c, 1, { hold: 14, steerUntil: 7.5 });     // up the step
-  yield* jump(c, 1, { hold: 14, steerUntil: 8.6 });     // up onto the high ledge
-  yield* go(c, 10, { tol: 3 });
+  yield* upToLedge(c, 10);
   c.flag('earth-ready');
 }
 export function* earthBoard(c) {
-  yield* until(c, () => Math.abs(airX(c) - U_STOP) < 0.25 && airFeet(c) > U_ROW + 0.9, 0, FOREVER, 'Air below the ledge');
-  yield* stepAcross(c, U_TIP, () => onAir(c, 'earth'));
+  yield* until(c, () => Math.abs(airX(c) - STOP1) < 0.25 && airFeet(c) > LEDGE + 0.9, 0, FOREVER, 'Air at the stop');
+  yield* stepAcross(c, LEDGE_TIP, () => onAir(c, 'earth'));
   if (c.me.grounded === 0) yield* fallOnto(c, 'air');
   if (!onAir(c, 'earth')) throw new Error('earth missed Air');
 }
-export function* earthAcross(c) {
-  yield* until(c, () => c.player('air').grounded === 1 && c.player('air').x > 30 * TILE, 0, 600, 'Air down in the mist');
-  yield* wait(c, 4);
-  yield* jump(c, 1, { hold: 8, steerUntil: 33.6 });      // a hop off Air's head onto the lip
-  yield* go(c, 36.5, { tol: 4 });
-  yield* until(c, () => c.has('air-home'), 0, FOREVER, 'Air home');
-  yield* go(c, 38, { tol: 3 });
-  yield* until(c, () => c.has('water-home'), 0, FOREVER, 'Water home');
-  yield* go(c, 37, { tol: 3 });
+export function* earthAlight(c) {
+  yield* until(c, () => c.has('at-stop3'), 0, FOREVER, 'the third stop');
+  yield* until(c, () => c.tx <= NOOK_E + 0.3 && c.me.grounded === 1 && !onAir(c, 'earth'), IN_LEFT, 120, 'into the nook');
+  yield* go(c, 27, { tol: 3 });                          // onto the scale, in the door
 }
 
 // ---- Water --------------------------------------------------------------------------------------
@@ -155,50 +149,52 @@ export function* waterToPan(c) {
   yield* until(c, () => c.has('air-in-cage'), 0, FOREVER);
   yield* go(c, 2, { tol: 3 });
 }
-export function* waterToLowerLedge(c) {
+export function* waterToLedge(c) {
   yield* until(c, () => d(c) <= 0 && c.player('air').x > 1.6 * TILE && c.player('earth').x > 4.2 * TILE, 0, 900, 'Earth off the pan');
-  yield* go(c, 16, { tol: 3 });
+  yield* until(c, () => c.player('earth').x > 6.6 * TILE, 0, 900, 'Earth up the ladder');
+  yield* upToLedge(c, 9);
   c.flag('water-ready');
 }
 export function* waterBoard(c) {
-  yield* until(c, () => onAir(c, 'earth') && Math.abs(airX(c) - D_STOP) < 0.25 && airFeet(c) - 1.81 > D_ROW - 0.1, 0, FOREVER, 'the stack below the ledge');
-  yield* stepAcross(c, D_TIP, () => onEarth(c, 'water'));
+  yield* until(c, () => onAir(c, 'earth') && Math.abs(airX(c) - STOP1) < 0.25 && feetOf(c, 'earth') > LEDGE + 0.9, 0, FOREVER, 'Earth aboard');
+  yield* stepAcross(c, LEDGE_TIP, () => onEarth(c, 'water'));
   if (c.me.grounded === 0) yield* fallOnto(c, 'earth');
   if (!onEarth(c, 'water')) throw new Error('water missed Earth');
 }
-export function* waterHopOff(c) {
-  yield* until(c, () => c.has('over-the-island'), 0, 300, 'over the island');
-  for (let t = 0; t < 12; t++) yield IN_JUMP | (c.cx < (ISLAND + 0.6) * TILE ? IN_RIGHT : 0);  // up: the stack flies on beneath
-  yield* hopOnto(c, ISLAND);
+export function* waterAlight(c) {
+  yield* until(c, () => c.has('at-stop2'), 0, FOREVER, 'the second stop');
+  yield* until(c, () => c.tx <= NOOK_W + 0.6 && c.me.grounded === 1 && !onEarth(c, 'water'), IN_LEFT, 120, 'into the nook');
+  yield* go(c, 20, { tol: 3 });                          // on the pad
 }
 export function* waterHome(c) {
-  yield* until(c, () => c.ent('bridge').s.open <= 0, 0, FOREVER, 'the bridge');
-  yield* go(c, 32.5, { tol: 4 });
-  yield* go(c, 36, { tol: 3 });
-  c.flag('water-home');
+  yield* until(c, () => c.has('air-home'), 0, FOREVER, 'Air across the lake');
+  yield* go(c, 19, { tol: 3 });
 }
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* airIntoCage(c);
   yield* airUp(c);
-  yield* until(c, () => c.has('earth-ready') && c.has('water-ready'), 0, FOREVER, 'both on their ledges');
-  yield* airFly(c);
+  yield* until(c, () => c.has('earth-ready') && c.has('water-ready'), 0, FOREVER, 'both on the ledge');
+  yield* airLaunch(c);
+  yield* airBoard(c);
+  yield* airToStop2(c);
+  yield* airToStop3(c);
   yield* airHome(c);
 };
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
   yield* earthToPan(c);
-  yield* earthToUpperLedge(c);
+  yield* earthToLedge(c);
   yield* earthBoard(c);
-  yield* earthAcross(c);
+  yield* earthAlight(c);
 };
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* waterToPan(c);
-  yield* waterToLowerLedge(c);
+  yield* waterToLedge(c);
   yield* waterBoard(c);
-  yield* waterHopOff(c);
+  yield* waterAlight(c);
   yield* waterHome(c);
 };
 
@@ -207,9 +203,9 @@ export const solutions = {
   sets: [{ elements: ['water', 'earth', 'air'], scripts: { water, earth, air } }],
   roles: {
     'water,earth,air': {
-      air: 'Rides the rope up to the launch, glides, and sinks under each ledge for a passenger.',
-      earth: 'Half the counterweight; boards first from the high ledge; walks the ice to the scale.',
-      water: 'Half the counterweight; boards last from the low ledge; hops off onto her pad.',
+      air: 'Rides the rope to the launch and runs the bus: three warm-air stops, then home over the ice.',
+      earth: 'Half the counterweight; steps aboard first, rides second, alights at the last stop on the scale.',
+      water: 'Half the counterweight; steps aboard last, rides on top, alights first onto her freeze pad.',
     },
   },
 };

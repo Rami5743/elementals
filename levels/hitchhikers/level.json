@@ -2,7 +2,7 @@
   "id": "hitchhikers",
   "name": "Hitchhikers",
   "order": 415,
-  "description": "Air can carry you both across, if you drop onto her as she glides past.",
+  "description": "Air runs the only bus across. Whoever is on top gets off first.",
   "supports": [
     [
       "water",
@@ -12,9 +12,9 @@
   ],
   "parTicks": 3600,
   "hints": [
-    "Only Air reaches the launch, and only while Water and Earth both stand on the pan.",
-    "Step off a ledge onto Air as she glides by. The second one aboard lands on the first one's head.",
-    "Whoever has to get off first has to get on last: Earth takes the high ledge, Water the low one."
+    "Air rises in the warm air; whoever stands on top of her tower comes level with the stop.",
+    "Only the top of the tower can step off, and the way on is too low for a tower of three.",
+    "Water has to get off first, so she has to get on last: Earth steps onto Air, then Water onto Earth."
   ],
   "tiles": [
     "########################################",
@@ -23,21 +23,21 @@
     "#.###............................#######",
     "#.###............................#######",
     "#.###............................#######",
-    "#.......#####....................#######",
-    "#......######....................#######",
-    "#...#=#######....................#######",
+    "#.......#####......##.....###..#########",
+    "#......######.............#......####..#",
+    "#...#=#######.............#............#",
+    "#..................#=.....##=..#=WWW####",
+    "#....=.................#.......#.#######",
+    "#=..###########........#.......#.#######",
+    "#.#############........#.......#.#######",
+    "#=#############........#.......#.#######",
+    "#.#############........#.......#.#######",
+    "#=#############........#.......#.#######",
+    "#.#############........#.......#.#######",
+    "#=#############........#.......#.#######",
+    "#.#############........#.......#.#######",
+    "#=##############=####..#=####..#.#######",
     "#................................#######",
-    "#....=...........................#######",
-    "#=..###############..............#######",
-    "#.#################..............#######",
-    "#=#################..............#######",
-    "#.#################..............#######",
-    "#=#################..............#######",
-    "#.#################..#.................#",
-    "#=#################..#.#=..............#",
-    "#.#################..#.#.#.......#WW####",
-    "#=#################..#S#.#.VVVVVV#######",
-    "#..........................#############",
     "########################################"
   ],
   "spawns": {
@@ -78,11 +78,12 @@
       "type": "turbine",
       "x": 3,
       "y": 1,
-      "duration": 420,
+      "duration": 900,
       "targets": [
         "hatch",
-        "stopU",
-        "stopD"
+        "stop1",
+        "stop2",
+        "stop3"
       ]
     },
     {
@@ -94,28 +95,37 @@
       "h": 1
     },
     {
-      "id": "stopU",
+      "id": "stop1",
       "type": "fan",
       "x": 13,
       "y": 7,
       "w": 2,
-      "h": 4,
+      "h": 2,
       "strength": 1.54
     },
     {
-      "id": "stopD",
+      "id": "stop2",
       "type": "fan",
-      "x": 19,
-      "y": 12,
+      "x": 21,
+      "y": 9,
       "w": 2,
-      "h": 8,
+      "h": 11,
+      "strength": 1.54
+    },
+    {
+      "id": "stop3",
+      "type": "fan",
+      "x": 29,
+      "y": 9,
+      "w": 2,
+      "h": 11,
       "strength": 1.54
     },
     {
       "id": "pad",
       "type": "freezepad",
-      "x": 23,
-      "y": 16,
+      "x": 20,
+      "y": 8,
       "targets": [
         "lake"
       ]
@@ -123,29 +133,28 @@
     {
       "id": "lake",
       "type": "pool",
-      "x": 34,
-      "y": 18,
-      "w": 2,
+      "x": 33,
+      "y": 9,
+      "w": 3,
       "duration": 300
     },
     {
       "id": "scale",
       "type": "plate",
-      "x": 38,
-      "y": 17,
+      "x": 27,
+      "y": 8,
       "weight": "heavy",
       "targets": [
-        "bridge"
+        "gate"
       ]
     },
     {
-      "id": "bridge",
+      "id": "gate",
       "type": "door",
-      "x": 26,
-      "y": 18,
-      "w": 7,
-      "h": 1,
-      "invert": true
+      "x": 36,
+      "y": 8,
+      "w": 1,
+      "h": 1
     },
     {
       "id": "mat",
@@ -168,21 +177,21 @@
     },
     {
       "type": "exit",
-      "element": "air",
-      "x": 25,
-      "y": 16
-    },
-    {
-      "type": "exit",
       "element": "water",
-      "x": 36,
-      "y": 16
+      "x": 19,
+      "y": 7
     },
     {
       "type": "exit",
       "element": "earth",
-      "x": 37,
-      "y": 16
+      "x": 27,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 38,
+      "y": 7
     }
   ]
 }
