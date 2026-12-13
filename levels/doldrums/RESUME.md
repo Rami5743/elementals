@@ -7,11 +7,12 @@ upstairs, so she climbs, comes back down her own mist chute to still the wind fo
 again.
 
 ## What passes
-Design written (DESIGN.md). No level.json yet.
+level.json validates; solution runs: 20.9 s, no deaths, neither player can be left idle in a door.
+Pool `latch` does nothing (measured): the moat uses duration 216000 instead.
 
 ## What fails
-Nothing built yet.
+No gems, no shortcuts, no NOTES.md. 20.9 s is under the 30 s mark: needs a further phase.
 
 ## Next
-Probe: inverted fan on a plate; a rider left on a grating when its carrier drops through; a latched
-pool. Then write the generator and level.json.
+Design a further real phase (not walking); then gems (tools/gem-spots.mjs), shortcut scripts,
+recovery.mjs, NOTES.md, meta.json.
