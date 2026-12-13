@@ -7,15 +7,12 @@ to Earth's cage foot opens while somebody stands on the lowered cage there AND A
 upstairs, so Water (exactly the crate's weight) must stay down as the tie while Air climbs back up.
 
 ## What passes
-`node kit.mjs check dead_even`: solved in 33.9 s, 3/3 gems, par 70 s, no problems; four shortcut
-scripts fail for the designed reasons (wrong tie; Earth on the crate; Earth on Air into gale A;
-Earth thrown up cage Q's shaft, tops out 6 tiles of 13). Hall raised a row so the rope travels 13
-tiles: a three-high tower with Earth on top peaks 2.4 tiles short of the hall floor (probe).
+check: 33.9 s, 3/3 gems, par 70 s, no problems, four shortcuts fail for the designed reasons.
+recovery.mjs: six mistakes, all win with nobody dying. novelty: PASS (invented),
+`cage-door-opens-only-on-a-tie` added to tools/ideas.mjs. audit --fast: clear. NOTES.md final.
 
 ## What fails
-Nothing in check. Not yet done: recovery.mjs, meta.json, final NOTES.md, ideas.mjs key, novelty,
-review checklist, audit, build/catalog.
+Nothing. Remaining: run tools/build.mjs and tools/catalog.mjs, commit and push.
 
 ## Next
-recovery.mjs (wrong tie; nobody ties; lights leave cage P early so Earth sinks back; Earth on the
-crate at the start; a light falls into P's open well), then meta/notes/novelty.
+Publish (build + catalog), final commit.

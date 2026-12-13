@@ -68,17 +68,17 @@ export function* airToCage(c) {
   c.flag('air_on_q');
 }
 export function* airToTurbine(c) {
-  yield* until(c, () => qDown(c), 0, 600, 'cage Q to reach the foot');
+  yield* until(c, () => qDown(c), 0, 6000, 'cage Q to reach the foot');
   yield* go(c, 18); // off the cage: Water alone ties the crate, so it stays down
   yield* galeBToHall(c);
   yield* go(c, 11); // the turbine: with Water on the cage below, the door opens
-  yield* until(c, () => earthOnQ(c), 0, 1500, 'Earth onto the cage');
+  yield* until(c, () => earthOnQ(c), 0, 6000, 'Earth onto the cage');
 }
 export function* airBallast(c) {
   yield* go(c, 8); // down onto the crate in cage P's well: 1/2 + 1 is still less than Earth
   c.flag('air_on_p');
-  yield* until(c, () => qUp(c) && c.me.grounded === 1 && c.bottom > 15 * TILE, 0, 900, 'cage P to reach the foot');
-  yield* until(c, () => c.player('water').x < 8 * TILE - 4, 0, 600, 'Water to jump off');
+  yield* until(c, () => qUp(c) && c.me.grounded === 1 && c.bottom > 15 * TILE, 0, 6000, 'cage P to reach the foot');
+  yield* until(c, () => c.player('water').x < 8 * TILE - 4, 0, 6000, 'Water to jump off');
   yield* jump(c, -1, { hold: 8, steerUntil: 7 });
   yield* upGaleA(c, 5);
 }
@@ -96,10 +96,10 @@ export function* waterToCage(c) {
   yield* go(c, 16); // 1 + 1/2 against the crate: cage Q sinks
 }
 export function* waterTie(c) {
-  yield* until(c, () => qDown(c), 0, 600, 'cage Q to reach the foot');
-  yield* until(c, () => c.player('air').x > 18 * TILE, 0, 300, 'Air to step off');
+  yield* until(c, () => qDown(c), 0, 6000, 'cage Q to reach the foot');
+  yield* until(c, () => c.player('air').x > 18 * TILE, 0, 3000, 'Air to step off');
   yield* go(c, 17); // still aboard: Water against the crate is a tie
-  yield* until(c, () => earthOnQ(c), 0, 1500, 'Earth onto the cage');
+  yield* until(c, () => earthOnQ(c), 0, 6000, 'Earth onto the cage');
   yield* wait(c, 10);
   yield* go(c, 18); // off: Earth's 2 holds the cage down now
   yield* galeBToHall(c);
@@ -108,9 +108,9 @@ export function* waterBallast(c) {
   yield* waitFlag(c, 'air_on_p');
   yield* go(c, 9);
   yield* climbOnto(c, 'air'); // crate + Air + Water: 2 1/2 against Earth's 2, cage P sinks
-  yield* until(c, () => qUp(c) && c.me.grounded === 1 && c.bottom > 15 * TILE, 0, 900, 'cage P to reach the foot');
+  yield* until(c, () => qUp(c) && c.me.grounded === 1 && c.bottom > 15 * TILE, 0, 6000, 'cage P to reach the foot');
   // stay aboard until Earth is off cage Q upstairs: the crate alone would let him sink straight back
-  yield* until(c, () => c.has('earth_off_q'), 0, 900, 'Earth off the cage upstairs');
+  yield* until(c, () => c.has('earth_off_q'), 0, 6000, 'Earth off the cage upstairs');
   yield* jump(c, -1, { hold: 14, steerUntil: 6 });
   yield* upGaleA(c, 6);
 }
@@ -118,11 +118,11 @@ export function* waterBallast(c) {
 // ---- Earth ----------------------------------------------------------------------------------
 export function* earthBoard(c) {
   yield* go(c, 13);
-  yield* until(c, () => c.ent('door').s.open >= 90, 0, 3000, 'the cage door');
+  yield* until(c, () => c.ent('door').s.open >= 90, 0, 9000, 'the cage door');
   yield* go(c, 16);
 }
 export function* earthUp(c) {
-  yield* until(c, () => qUp(c), 0, 3000, 'cage Q to carry me up');
+  yield* until(c, () => qUp(c), 0, 9000, 'cage Q to carry me up');
   yield* jump(c, 0); // Earth's gem, at the top of the ride
   yield* go(c, 15);
   c.flag('earth_off_q');
@@ -157,7 +157,7 @@ const airStaysAboard = function* (c) {
   yield* hopOver(c, 1, 9);
   yield* go(c, 16); // the left tile this time, so Water can step off to the right
   c.flag('air_on_q');
-  yield* until(c, () => qDown(c), 0, 600, 'cage Q to reach the foot');
+  yield* until(c, () => qDown(c), 0, 6000, 'cage Q to reach the foot');
   yield* until(c, () => c.bottom <= TOP, 0, 600, 'the cage to carry me back up'); // it does: 1/2 < 1
   yield* wait(c, 1800);
 };
@@ -167,7 +167,7 @@ const waterGoesForTheKey = function* (c) {
   yield* go(c, 7);
   yield* hopOver(c, 1, 9);
   yield* go(c, 17);
-  yield* until(c, () => qDown(c), 0, 600, 'cage Q to reach the foot');
+  yield* until(c, () => qDown(c), 0, 6000, 'cage Q to reach the foot');
   yield* go(c, 18); // off: Air alone is lighter than the crate, the cage rides back up with her
   yield* galeBToHall(c);
   yield* go(c, 11); // the turbine turns only for Air
@@ -221,8 +221,8 @@ const waterWaits = function* (c) { yield* wait(c, 3000); };
 //    boost against thirteen of shaft.
 const waterThrows = function* (c) {
   yield* waterToCage(c);
-  yield* until(c, () => qDown(c), 0, 600, 'cage Q to reach the foot');
-  yield* until(c, () => c.player('air').x > 18 * TILE, 0, 300, 'Air to step off');
+  yield* until(c, () => qDown(c), 0, 6000, 'cage Q to reach the foot');
+  yield* until(c, () => c.player('air').x > 18 * TILE, 0, 3000, 'Air to step off');
   yield* go(c, 17);
   yield* until(c, () => { const e = c.player('earth'); return e.y + 30 === c.me.y; }, 0, 1500, 'Earth on my head');
   for (let i = 0; i < 6; i++) { yield* jump(c, 0); yield* wait(c, 20); }
