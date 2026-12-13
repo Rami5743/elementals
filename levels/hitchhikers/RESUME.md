@@ -6,9 +6,9 @@ each stop's exit wall lets the bus leave only once someone is off. Water's pad i
 Earth's scale at stop 3, so Earth must board first (bottom) and Water last (top). A rope that lifts
 Air only under both of them forces a single trip.
 
-**Passes.** `node kit.mjs check hitchhikers`: No problems, solved in 23.3 s, idle tests pass.
+**Passes.** `node kit.mjs check hitchhikers`: No problems, solved in 26.5 s (par 55 s), 3/3 gems, idle tests pass. Clock 1080 ticks; the gem route uses ~855 after Air leaves the turbine.
 
-**Fails.** Nothing in check. Not done: gems, shortcut scripts (wrong order, single riders),
-recovery.mjs, clock tuning, NOTES/meta, novelty; under 30 s.
+**Fails.** Nothing in check. Not done: shortcut scripts (wrong order, single riders), recovery.mjs,
+NOTES/meta, novelty; under 30 s.
 
-**Next.** Prove the exit walls force one-off-per-stop; shortcut scripts; gems; tune the clock.
+**Next.** Shortcut scripts that prove the exit walls and the order; recovery.mjs; NOTES and meta.

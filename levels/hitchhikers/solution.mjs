@@ -67,6 +67,15 @@ export function* upToLedge(c, x) {
   yield* go(c, x, { tol: 3 });
 }
 
+// straight up off the top of the tower and back down onto the same head
+export function* jumpForGem(c, below) {
+  const isOn = below === 'air' ? () => onAir(c, c.me.element) : () => onEarth(c, c.me.element);
+  yield* wait(c, 6);
+  for (let t = 0; t < 16; t++) yield IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing back on the tower');
+  if (!isOn()) throw new Error(`${c.me.element} did not land back on ${below}`);
+}
+
 // ---- Air ----------------------------------------------------------------------------------------
 // hold Jump (glide; never a fresh press) and keep station at centre x until `pred`
 export function* hang(c, x, pred, max, what) {
@@ -108,7 +117,7 @@ export function* airToStop2(c) {
 export function* airToStop3(c) {
   yield* hang(c, STOP2, () => settledAt(c, 'earth', STOP_ROW), 120, 'the tower settled again');
   yield* glideTo(c, 24.6);                                // over the second stop's wall
-  yield* hang(c, 24.6, () => airFeet(c) > 12.0, 200, 'low enough to pass under the nook');
+  yield* hang(c, 24.6, () => airFeet(c) > 15.9, 300, 'down to the gem in the second pit');
   yield* glideTo(c, STOP3 - 0.1);
   yield* hang(c, STOP3, () => settledAt(c, 'earth', STOP_ROW), 200, 'the tower up at the third stop');
   c.flag('at-stop3');
@@ -140,6 +149,7 @@ export function* earthBoard(c) {
 }
 export function* earthAlight(c) {
   yield* until(c, () => c.has('at-stop3'), 0, FOREVER, 'the third stop');
+  yield* jumpForGem(c, 'air');                          // off the top of the tower for his gem
   yield* until(c, () => c.tx <= NOOK_E + 0.3 && c.me.grounded === 1 && !onAir(c, 'earth'), IN_LEFT, 120, 'into the nook');
   yield* go(c, 27, { tol: 3 });                          // onto the scale, in the door
 }
@@ -163,6 +173,7 @@ export function* waterBoard(c) {
 }
 export function* waterAlight(c) {
   yield* until(c, () => c.has('at-stop2'), 0, FOREVER, 'the second stop');
+  yield* jumpForGem(c, 'earth');                        // off the top of the tower for her gem
   yield* until(c, () => c.tx <= NOOK_W + 0.6 && c.me.grounded === 1 && !onEarth(c, 'water'), IN_LEFT, 120, 'into the nook');
   yield* go(c, 20, { tol: 3 });                          // on the pad
 }
