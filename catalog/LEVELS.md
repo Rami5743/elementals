@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 322 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 323 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (110)
+## 2 players — this repo (111)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -467,6 +467,10 @@ Totals: 79 campaign levels, 322 in this repo, of which 11 now ship in the campai
   - idea: two kites that hold each other's doors. Whoever hangs pinned under the roof of a draught has their feet in a plate and holds a door below, hands-free, for exactly as long as the wind blows. Fire hangs in a gale out of his own lava and holds Air's gate; Air hangs in her own breeze and holds the hatch out of Fire's shaft. Both winds run on clocks that Air starts: the near turbine (only she turns it) and a timed button on the far side, where only she ever is.
   - ideas: kites-hold-each-others-door, kite-holds-the-gate-while-the-wind-is-kept, timed-window, machine-strands-operator, twist-order
   - features: ent:button ent:door ent:fan ent:plate ent:torch ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:fan:lifts-all opt:turbine-timed opt:wide-door tile:lava
+- **Doldrums** `doldrums` (2p: water+air) core=`each-crosses-the-wind-only-while-the-other-holds-its-foot` challenge=mind par=3900
+  - idea: a wind that each of you can cross only while the other stands at its foot. Air climbs the gale only over ice that Water makes below. Water comes down it only while Air, below, stands on the plate that stills it. Air's home is upstairs, and the work upstairs is split so that each climb unlocks the next. So Air has to leave the finished upper hall, go down her own mist chute to still the wind for Water, and climb a second time.
+  - ideas: whoever-stills-the-wind-decides-who-may-land, home-above-goes-down-to-hold-the-foot, twist-backwards, twist-order
+  - features: ent:door ent:fan ent:freezepad ent:lever ent:plate ent:pool ent:turbine opt:fan:lifts-all opt:invert:fan opt:latch opt:pool-timed tile:mist tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

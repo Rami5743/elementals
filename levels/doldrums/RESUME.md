@@ -15,4 +15,4 @@ home-above-goes-down-to-hold-the-foot). NOTES.md, meta.json (order 418), hints w
 Nothing known.
 
 ## Next
-Review checklist (done in NOTES), tools/build.mjs, tools/catalog.mjs, tools/audit.mjs --fast, commit, push.
+Done: build, catalog and audit run; all committed.

@@ -18139,3 +18139,51 @@ Entities:
   X  exit_fire    exit       at (19,8)  fire
   X  exit_earth   exit       at (21,8)  earth
 ```
+
+## Doldrums (`doldrums`) — 2p, core `each-crosses-the-wind-only-while-the-other-holds-its-foot`
+
+```
+Doldrums (doldrums) for water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ###################....*.D........^#####
+ 5  ###################......D........^#####
+ 6  ############.X.####......D........^#####
+ 7  ############.X.......f...D...l.T..^#####
+ 8  ################WW#########=######^#####
+ 9  ###########################.######^#####
+10  ###########################.######^#####
+11  ###########################.######^#####
+12  #########################.....####^#####
+13  #########################*....####^#####
+14  #########################VVVV=####^#####
+15  ################.........D.......#^#####
+16  ################.........D.......#^#####
+17  ################....X....D.......#^#####
+18  ################....X..f.D.@.@.p..^#####
+19  #################################W######
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (27,18)  air (29,18)
+Entities:
+  ^  gale         fan        at (34,4)  1x15  <- still  strength 2.7  invert
+  p  still        plate      at (31,18)  -> gale
+  f  pad          freezepad  at (23,18)  -> foot
+  D  niche        door       at (25,15)  1x4  <- lever  latch
+  l  lever        lever      at (29,7)  -> niche
+  W  foot         pool       at (33,19)  <- pad  duration 240
+  T  turbine      turbine    at (31,7)  -> wing
+  D  wing         door       at (25,4)  1x4  <- turbine  latch
+  f  moatpad      freezepad  at (21,7)  -> moat
+  W  moat         pool       at (16,8)  2x1  <- moatpad  duration 216000
+  *  gem_10       gem        at (23,4)  water
+  *  gem_11       gem        at (25,13)  air
+  X  exit_12      exit       at (20,17)  water
+  X  exit_13      exit       at (13,6)  air
+```

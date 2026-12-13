@@ -5183,6 +5183,45 @@
   ]
  },
  {
+  "id": "doldrums",
+  "name": "Doldrums",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-crosses-the-wind-only-while-the-other-holds-its-foot",
+  "ideas": [
+   "whoever-stills-the-wind-decides-who-may-land",
+   "home-above-goes-down-to-hold-the-foot",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 418,
+  "line": "a wind that each of you can cross only while the other stands at its foot. Air climbs the gale only over ice that Water makes below. Water comes down it only while Air, below, stands on the plate that stills it. Air's home is upstairs, and the work upstairs is split so that each climb unlocks the next. So Air has to leave the finished upper hall, go down her own mist chute to still the wind for Water, and climb a second time.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:invert:fan",
+   "opt:latch",
+   "opt:pool-timed",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "doormat",
   "name": "Doormat",
   "source": "mine",
