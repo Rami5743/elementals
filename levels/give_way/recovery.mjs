@@ -14,7 +14,8 @@
 // 4. Fire tries to walk forward off the plate instead of jumping: G, the gate beyond the plate, is
 //    shut while he stands on it (it opens only while he is up the chimney or on his ledge), so he
 //    cannot walk ahead of the stone towards Water's pool. He jumps after all, still in time.
-// 5. Water, home on her pool, wanders right over the drain onto the first stone and back.
+// 5. Water, home on her pool, wanders right into the drain's pocket (she is too light to work the
+//    pusher, and the one-way floor holds her) and hops out again.
 import fs from 'node:fs';
 import { Director, go, leap, until, wait, TILE, IN_LEFT, IN_RIGHT, IN_JUMP } from '../../kit.mjs';
 import {
@@ -25,16 +26,18 @@ import {
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
 const N = solutions.sets[0].scripts;
 const T = TILE;
-const inTunnel = (c, id) => c.ent(id).s.y >= 19 * T - 2;
+const inTunnel = (c, id) => c.ent(id).s.y >= 19 * T - 2 && c.ent(id).s.x > 13 * T;
 const doorWOpen = (c) => c.ent('doorW').s.open >= 32;
 
 /** Earth in the tunnel: hop over the stone `id` lying there, push it back west, then onto the deck. */
 function* fetch(c, id) {
+  yield* until(c, () => c.has('airClear'), 0, 2000, 'Air out of the way');
+  yield* go(c, 13);                                     // (over Air, if she is in the way)
   yield* until(c, () => c.cx >= c.ent(id).s.x - 22, IN_RIGHT, 1200, `Earth to the ${id}`);
   yield* hopTo(c, 1, 14, 0);
   yield* until(c, () => c.me.grounded === 1 && c.cx >= c.ent(id).s.x + 46, IN_RIGHT, 200, `Earth past the ${id}`);
-  yield* until(c, () => c.ent(id).s.x <= 3.4 * T, IN_LEFT, 2000, `the ${id} back to the yard`);
-  yield* wait(c, 60);                                   // it rolls on a little and stops
+  yield* until(c, () => c.ent(id).s.x <= 3.2 * T, IN_LEFT, 2000, `the ${id} back past the hoist`);
+  yield* wait(c, 60);                                   // it rolls on a little and stops where the spare stood
   yield* leap(c, 1.5);                                  // over it, to its left
   yield* until(c, () => c.ent(id).s.x >= 4.84 * T, IN_RIGHT, 600, `the ${id} onto the deck`);
 }
@@ -42,6 +45,16 @@ function* fetch(c, id) {
 function* fireToPlate(c) {
   yield* go(c, 21.5, { noHop: true });
   yield* dropDown(c, 20, 14 * T, 'Fire on the plate');
+}
+
+/** Air in the tunnel: get past the stone `id` lying there, out of the way of Earth pushing it home. */
+function* airPast(c, id) {
+  for (let t = 0; t < 900; t++) {
+    const sx = c.ent(id).s.x;
+    if (c.me.grounded === 1 && c.cx >= sx + 50) return;
+    yield IN_RIGHT | (c.cx >= sx - 40 && c.cx < sx + 30 ? IN_JUMP : 0);
+  }
+  throw new Error(`Air never got past the ${id}`);
 }
 
 /** Fire's normal second run, from the moment the first stone is in the pit. */
@@ -119,7 +132,10 @@ const cases = {
       yield* runHoist(c, () => c.has('earthAboard'));
       yield* until(c, () => c.has('spareAboard'), 0, 4000, 'Earth and the spare aboard');
       yield* runHoist(c, () => c.has('earthAboard2'));
+      yield* airPast(c, 'stone');                          // out of the way of the fetch
+      c.flag('airClear');
       yield* until(c, () => c.has('stoneAboard'), 0, 6000, 'Earth and the stone aboard');
+      yield* go(c, 9.5);
       yield* runHoist(c, () => c.has('earthHome'));
       yield* home(c, 12);
     },
@@ -171,7 +187,11 @@ const cases = {
       yield* runHoist(c, () => c.has('earthAboard'));
       yield* until(c, () => c.has('spareAboard'), 0, 4000, 'Earth and the spare aboard');
       yield* runHoist(c, () => c.has('earthAboard2'));
+      yield* until(c, () => c.has('drained'), 0, 3000, 'the spare in the tunnel');
+      yield* airPast(c, 'spare');
+      c.flag('airClear');
       yield* until(c, () => c.has('spareAboard2'), 0, 6000, 'Earth and the spare aboard again');
+      yield* go(c, 9.5);
       yield* runHoist(c, () => c.has('earthHome'));
       yield* home(c, 12);
     },
@@ -193,7 +213,10 @@ const cases = {
   'Water wanders over the drain and back': {
     water: function* (c) {
       yield* waterPlain(c);
-      yield* until(c, () => c.tx >= 27.1, IN_RIGHT, 200, 'Water onto the first stone');
+      yield* until(c, () => c.me.grounded === 1 && c.bottom === 17 * T, IN_RIGHT, 200, 'Water down in the drain\'s pocket');
+      yield* wait(c, 30);
+      if (c.bottom !== 17 * T) throw new Error(`Water did not stay in the pocket (bottom ${c.bottom / T})`);
+      yield* hopTo(c, -1, 4, 0);                          // a hop gets her out again
       yield* home(c, 25);
     },
     fire: N.fire, earth: N.earth, air: N.air,
