@@ -37,7 +37,7 @@
  ],
  "spawns": {
   "water": [
-   25,
+   27,
    18
   ],
   "air": [
@@ -68,10 +68,28 @@
   {
    "id": "pad",
    "type": "freezepad",
-   "x": 27,
+   "x": 23,
    "y": 18,
    "targets": [
     "foot"
+   ]
+  },
+  {
+   "id": "niche",
+   "type": "door",
+   "x": 25,
+   "y": 15,
+   "w": 1,
+   "h": 4,
+   "latch": true
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 29,
+   "y": 7,
+   "targets": [
+    "niche"
    ]
   },
   {
@@ -120,7 +138,7 @@
   {
    "type": "exit",
    "element": "water",
-   "x": 23,
+   "x": 20,
    "y": 17
   },
   {

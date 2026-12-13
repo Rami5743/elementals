@@ -7,12 +7,14 @@ upstairs, so she climbs, comes back down her own mist chute to still the wind fo
 again.
 
 ## What passes
-level.json validates; solution runs: 20.9 s, no deaths, neither player can be left idle in a door.
-Pool `latch` does nothing (measured): the moat uses duration 216000 instead.
+Opening phase added: the pad Air needs is behind a door latched by a lever upstairs, so Water climbs
+alone first and can only come down onto Air's still air (teaches the descent rule). check: 31.1 s,
+no deaths, neither player can idle in a door. Pool `latch` does nothing (measured): the moat uses
+duration 216000 instead.
 
 ## What fails
-No gems, no shortcuts, no NOTES.md. 20.9 s is under the 30 s mark: needs a further phase.
+No gems, no shortcuts, no NOTES.md, no meta.json, no recovery.mjs.
 
 ## Next
-Design a further real phase (not walking); then gems (tools/gem-spots.mjs), shortcut scripts,
-recovery.mjs, NOTES.md, meta.json.
+Gems via tools/gem-spots.mjs; shortcut scripts (Air rides Water up; Water rides Air down the chute;
+Air hops onto the foot); recovery.mjs; NOTES.md; meta.json; hints; par.
