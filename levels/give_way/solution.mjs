@@ -8,7 +8,7 @@ const T = TILE;
 export const GALLERY = 4 * T;        // hoist top stop, flush with the gallery floor
 export const TUNNEL = 20 * T;        // hoist bottom stop, flush with the tunnel floor
 export const L_PASSED = 11 * T;      // (the gate is at x = 10)      // the stone's left edge past the launch gate
-export const homesOpen = (c) => c.ent('homeF').s.open >= 96;
+export const homesOpen = (c) => c.ent('doorE').s.open >= 96;   // Earth's door: both keys held
 
 /** Wait until the hoist deck is at `y` (px) and has stopped. */
 export function* deckAt(c, y, max = 2400) {
@@ -118,7 +118,7 @@ const fire = function* (c) {
   yield* detour(c, -1, 45, 20);                        // Fire's gem, over the chute (the gate shuts meanwhile)
   yield* dropDown(c, 20, 14 * T, 'Fire back on the plate');
   yield* giveWay(c, 'spare');
-  yield* until(c, () => homesOpen(c), 0, 1200, 'the door home to open');
+  yield* until(c, () => c.ent('spare').s.x >= 22 * T, 0, 600, 'the spare past gate G');   // G is open only while he is up here
   yield* home(c, 38);
 };
 

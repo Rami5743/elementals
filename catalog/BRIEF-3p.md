@@ -120,6 +120,8 @@ together. `twist-undo`×43, `twist-order`×39, `quorum`×30, `timed-window`×15,
 - `signalman-is-the-only-ladder` — Water's freeze pad is a points switch (one crossing's pool freezes while it is pressed, an inverted one while it is not) and it hangs a body above the middle of Air's mist, so it is pressed only while Water rides Air there: the signal box takes two, and nobody can hold the points for her. Beyond the crossing the pad opens lies the one key that needs Water as its ladder (Fire's torch, a body above the middle of her pond), so the signalman has to walk out of the box while the player she let across is still out there: the crossing she was holding thaws behind him, and the only way to bring him home is to go back into the box afterwards. The box's one seat carries a second key too (Earth's scale, at the same spot over the mist), so Air can lift only one of her two signalmen at a time: Earth's key can only be worked while the points are left alone, which is exactly while Water is away being a ladder, and exactly while the other crossing, his road to the stone, is ice.
 - `deeper-catch-stops-the-cage-higher` — A rope's counterweight pan (it carries a weight of its own) hangs in Fire's well over lava steps at two depths, one under each half of the pan. Riding it down, Fire is set down on whichever step he stands over, and the rope stops there, so the cage at the other end stops at a height equal to his depth: the deeper he stands, the higher the cage. Each crate slot beside the cage opens only while Fire stands on its own step, and the lower slot only once the upper one is full, while Fire can always step from the shallow step down onto the deep one but never climb back: so the upper slot, which looks like the far one, has to come first, and reaching the shallow step afterwards means climbing out of the well and coming back in from the top.
 - `only-ladder-is-the-ride-home` — The key upstairs hangs a body too high for the one who can work it, so he needs a ladder up there, and of the partners only one can ever be sent up first: no wind lifts Earth, and Air has to keep turning the turbine that throws everybody else. That one is Water, and Water is also the only carrier up the other wind, the one Earth and Air depend on. So the ladder has to be spent upstairs before the job only she can do downstairs, and come back down for it: the player who looks least needed upstairs is the first one who must go, and the drop that brings her back is the price of the ladder.
+- `opener-stands-in-the-path` — The plate that opens a stone's launch gate lies in that stone's own path, at the foot of its chute, so whoever opens the gate is also its brake: the stone stops against the opener's body unless the opener jumps clear after the stone is through the gate (too soon and the gate shuts in front of it) and before it arrives. The only way clear is up (a chimney over the plate), because a gate in the tube beyond the plate is shut while anybody stands on the plate and opens only while they are up the chimney, so the opener cannot run ahead of the stone either. Measured: the opener may jump from 15 to 118 ticks after the gate starts to open (about 1.7 s); a stone that stops against him starts again from rest, too slowly to cross the stilt trapdoor beyond, and drops into the tunnel below.
+- `first-run-through-second-stopped` — The same chute is run twice with opposite aims: the first stone must be let through all the way, past the place where a partner will later stand, into a pit key that lets that partner in at all; the second must be stopped exactly there by that partner, so it rests on the other key. A door home that wants both keys held at the end means both stones must still be lying on them when everyone is home, so no body can stand in for either stone.
 
 ## Pairings not yet seen at this count
 
@@ -130,13 +132,13 @@ target.
 - machine-strands-operator + two-weights-trade-posts
 - no-overtaking + wide-door
 - machine-strands-operator + middle-car-keeps-step-with-one-side
+- lift-corner-path + opener-stands-in-the-path
 - clock-throws-its-presser-aboard + machine-strands-operator
 - crate-step + wide-door
 - lift-sorts-by-weight + twist-stranding
 - each-half-holds-up-the-other + machine-strands-operator
 - machine-strands-operator + well-reads-the-stack-by-storey
 - cargo-seals-its-own-lift + lift-corner-path
-- post-on-the-trapdoor + twist-self-block
 
 ## This repo's 3-player levels
 

@@ -173,7 +173,6 @@
       "y": 15,
       "weight": "heavy",
       "targets": [
-        "homeF",
         "doorE"
       ]
     },
@@ -223,14 +222,6 @@
       "y": 13,
       "w": 1,
       "h": 1
-    },
-    {
-      "id": "homeF",
-      "type": "door",
-      "x": 37,
-      "y": 9,
-      "w": 1,
-      "h": 3
     },
     {
       "id": "doorE",

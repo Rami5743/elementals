@@ -18089,3 +18089,65 @@ Entities:
   X  exit_fire    exit       at (19,8)  fire
   X  exit_earth   exit       at (21,8)  earth
 ```
+
+## Give Way (`give_way`) — 4p, core `the-gate-opener-is-the-stones-brake-and-must-give-way-twice`
+
+```
+Give Way (give_way) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##.D..*.################################
+ 2  ##XD....###.........####################
+ 3  ##XD......D.........####################
+ 4  ####..###\D.........####################
+ 5  ####..#####\........####################
+ 6  ####..######\.......####################
+ 7  ####..#######\......####################
+ 8  ####..########\.....####################
+ 9  ####..#########\*...#############......#
+10  ####..##########\...pp###########.....X#
+11  ####..###########\..pp............@...X#
+12  ####..############\.pL##################
+13  ####..#############\pp.*#.D@############
+14  ####..###############D\..X##############
+15  ####..###############D#\pX..############
+16  #.........*..########.###WDp############
+17  #............########.####=#############
+18  #...........X................###########
+19  #..O@O..@T..X................###########
+20  ####EE##################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (4,19)  air (8,19)  fire (34,11)  water (27,13)
+Entities:
+  O  stone        boulder    at (5,19)
+  O  spare        boulder    at (3,19)
+  E  hoist        elevator   at (4,20)  2x1  <- spin  mode powered  speed 2.5  path (4,20)-(4,4)
+  T  spin         turbine    at (9,19)  -> hoist
+  D  L            door       at (10,3)  1x2  <- P1
+  p  P1           plate      at (20,13)  -> L
+  p  CP           plate      at (20,12)  -> G
+  p  LP           plate      at (20,11)  2x1  -> G
+  p  TP           plate      at (20,10)  2x1  -> G
+  D  G            door       at (21,13)  <- CP, LP, TP
+  D  trapB        door       at (21,14)  1x1.5  <- padB
+  p  padB         plate      at (21,13)  -> trapB
+  p  E            plate      at (24,15)  -> doorE  weight heavy
+  p  C            plate      at (27,16)  -> doorW, doorE, drain  weight heavy
+  D  drain        door       at (26,16)  <- C
+  p  DP           plate      at (26,16)  -> pusher  weight heavy
+  D  pusher       door       at (26,16)  <- DP  invert
+  D  doorW        door       at (26,13)  <- C
+  D  doorE        door       at (3,1)  1x3  <- E, C (needs 2)
+  "  sign_19      sign       at (11,2)  "Stand on the plate, then give way."
+  *  gem_20       gem        at (16,9)  fire
+  *  gem_21       gem        at (23,13)  water
+  *  gem_22       gem        at (6,1)  earth
+  *  gem_23       gem        at (10,16)  air
+  X  exit_24      exit       at (2,2)  earth
+  X  exit_25      exit       at (12,18)  air
+  X  exit_26      exit       at (38,10)  fire
+  X  exit_27      exit       at (25,14)  water
+```
