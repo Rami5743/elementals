@@ -2,14 +2,17 @@
 
 ## Design
 Fire is the kite of a gale out of his own lava, holding gate G for Air while Air's turbine clock
-keeps his wind; at the end Air is the kite of her own breeze holding G2 for Fire. See DESIGN.md.
+keeps his wind; Air's far turbine lifts him out over the roof; at the end Air is the kite of her
+own breeze holding G2 for Fire. See DESIGN.md.
 
 ## What passes
-Design written. Probe: Fire walks over lava into a 2.7 gale, rises 13 tiles in about 2 s and stays
-pinned with his feet in a roof plate (the gate opened and held).
+level.json validates; solution.mjs runs and wins in 19.3 s, no deaths, neither player skippable.
+Generator: scratchpad ember_kite/gen.mjs (not in the repo).
 
 ## What fails
-Nothing built yet.
+Too short and too thin: 19.3 s (< 20 s floor, aim 30). No gems yet. No NOTES.md, no shortcuts,
+no recovery.mjs. "? door can be held open" notes on hatch, gate, gate2 not yet answered.
 
 ## Next
-Write the generator (scratchpad lvl414/gen.mjs), produce level.json, run `kit.mjs show/check`.
+Add a real phase (more puzzle, not walking); place gems with tools/gem-spots.mjs; NOTES.md;
+shortcut scripts; recovery.mjs.

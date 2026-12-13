@@ -1,0 +1,155 @@
+{
+  "id": "ember_kite",
+  "name": "Ember Kite",
+  "order": 414,
+  "description": "Whoever hangs under the roof holds the gate. The wind is the other one's to keep.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "Look at the plates under the roofs of the two shafts, and at who can stand at the foot of each.",
+    "A gale out of lava can only lift Fire, and only Air turns turbines. The turbine keeps the wind a little after Air lets go.",
+    "Air holds the near turbine while Fire rises, then runs for the gate. On the far side her turbine opens the roof for Fire. At the end Fire waits at the last gate before Air takes off."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.....................##################",
+    "#.###################.##################",
+    "#.###################.######.###########",
+    "#.###################.######.###########",
+    "#.###################.######.###########",
+    "#.###################.######.###########",
+    "#.###################.######.###########",
+    "#.###################.######.###########",
+    "#.###################.######.###########",
+    "#.###################.######.###########",
+    "#.###################.######.###########",
+    "#.##...................................#",
+    "#.##...................................#",
+    "#......................................#",
+    "#LL#####################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      7,
+      17
+    ],
+    "air": [
+      10,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 1,
+      "y": 4,
+      "w": 1,
+      "h": 14,
+      "strength": 2.7
+    },
+    {
+      "id": "kiteF",
+      "type": "plate",
+      "x": 1,
+      "y": 4,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 2,
+      "y": 4,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 16,
+      "y": 15,
+      "h": 3
+    },
+    {
+      "id": "t1",
+      "type": "turbine",
+      "x": 5,
+      "y": 17,
+      "duration": 210,
+      "targets": [
+        "gale"
+      ]
+    },
+    {
+      "id": "t2",
+      "type": "turbine",
+      "x": 18,
+      "y": 17,
+      "duration": 240,
+      "targets": [
+        "gale",
+        "hatch"
+      ]
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 28,
+      "y": 6,
+      "w": 1,
+      "h": 12,
+      "strength": 0.9
+    },
+    {
+      "id": "t3",
+      "type": "turbine",
+      "x": 27,
+      "y": 17,
+      "duration": 240,
+      "targets": [
+        "breeze"
+      ]
+    },
+    {
+      "id": "kiteA",
+      "type": "plate",
+      "x": 28,
+      "y": 6,
+      "targets": [
+        "gate2"
+      ]
+    },
+    {
+      "id": "gate2",
+      "type": "door",
+      "x": 33,
+      "y": 15,
+      "h": 3
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 24,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 16
+    }
+  ]
+}
