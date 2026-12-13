@@ -276,6 +276,9 @@ Measured while building levels that were later closed as unworkable (section 4½
   column per five and a half characters. `check` warns when it runs into rock, across a door, an
   ice wall or a firewall, or off the right edge — count before placing, or move the sign rather
   than trimming the sentence to nothing.
+- A **pool takes no `latch`**: the field is accepted and silently ignored. A pool stays frozen for
+  `duration` ticks after its pad is left; to keep it frozen for good, give it a long `duration`
+  (doldrums, 2026-12-13).
 
 ## What `check` does and does not catch
 
