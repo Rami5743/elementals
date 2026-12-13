@@ -1,13 +1,13 @@
 # Resume: give_way
 
 ## Design
-A stone rolls down a chute whose gate opens only while Fire stands on a plate in the stone's own lane and Water stands at the far end; Fire must hold the gate until the stone is through, then jump clear up his chimney, while Water stays put so it stops on the key. Earth and Air bring the stone up the hoist (full design: DESIGN.md).
+A stone rolls down a chute whose launch gate opens only while Fire stands on a plate at the chute's foot (in the stone's path) and Water stands in the bay at the far end; Fire must hold until the stone is through the gate, then jump clear onto his lava ledge, while Water stays put so it parks on the key. Earth and Air bring the stone up the hoist.
 
 ## What passes
-Design written; physics probed (chute timing, door-on-stone, trapdoor catch, roof jam).
+`node kit.mjs check give_way`: no problems. Solved in 11.6 s. Run verified: stone parks on E against Water, all four doors latch, everyone home.
 
 ## What fails
-Nothing built yet (level.json is still the kit's scaffold).
+Nothing fails, but 11.6 s is far below the 20 s floor (30 s aim): the design needs another real phase. No gems, shortcuts, NOTES, meta, recovery yet. One `?` note on gate L (holding L skips nothing: it is the launch gate; to be answered in NOTES).
 
 ## Next
-Write the generator in the scratchpad, build level.json, validate with `node kit.mjs show give_way`.
+Add a real second phase (planned: the stone must be used twice), then gems, shortcuts, recovery.mjs, NOTES, meta, novelty.
