@@ -18034,3 +18034,56 @@ Entities:
   "  sign_17      sign       at (1,2)  "Lava catches Fire. His pan goes on without him."
   "  sign_18      sign       at (1,3)  "The lower slot opens once the upper one is full."
 ```
+
+## Hitchhikers (`hitchhikers`) — 3p, core `the-tower-comes-apart-from-the-top-at-each-warm-air-stop`
+
+```
+Hitchhikers (hitchhikers) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #..T.D.............##............#######
+ 2  #u###..............##............#######
+ 3  #.###..............##............#######
+ 4  #.###..............##............#######
+ 5  #.###..............##............#######
+ 6  #.......#####......##*....###*.#########
+ 7  #...@@@######^^....#X.....#X.....####.X#
+ 8  #...#=#######^^....#X.....#X.....D....X#
+ 9  #..................#=^^...##=^^#=#WWW###
+10  #....=...............^^#.....^^#.#######
+11  #=uu#############....^^#.....^^#.#######
+12  #.###############....^^#.....^^#.#######
+13  #=###############....^^#.....^^#.#######
+14  #.###############....^^#.....^^#.#######
+15  #=###############....^^#*....^^#.#######
+16  #.###############....^^#.....^^#.#######
+17  #=###############....^^#.....^^#.#######
+18  #.###############....^^#.....^^#.#######
+19  #=###############=###^^#=####^^#.#######
+20  #....ppppD.......................#######
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (4,7)  water (5,7)  earth (6,7)
+Entities:
+  u  rope         pulley     at (1,2)  range 6  ratio 2  second platform at (2,11)  platforms weigh 0.5 and 0
+  T  spin         turbine    at (3,1)  -> hatch, stop1, stop2, stop3  duration 1200
+  D  hatch        door       at (5,1)  <- spin
+  ^  stop1        fan        at (13,7)  2x2  <- spin  strength 1.54
+  ^  stop2        fan        at (21,9)  2x11  <- spin  strength 1.54
+  ^  stop3        fan        at (29,9)  2x11  <- spin  strength 1.54
+  f  pad          freezepad  at (20,8)  -> lake
+  W  lake         pool       at (34,9)  3x1  <- pad  duration 300
+  p  scale        plate      at (27,8)  -> gate  weight heavy
+  D  gate         door       at (33,8)  <- scale
+  p  mat          plate      at (5,20)  4x1  -> oneway
+  D  oneway       door       at (9,20)  <- mat  invert
+  "  sign_12      sign       at (6,3)  "In warm air, whoever is on top comes level with the stop."
+  *  gem_13       gem        at (21,6)  water
+  *  gem_14       gem        at (29,6)  earth
+  *  gem_15       gem        at (24,15)  air
+  X  exit_16      exit       at (20,7)  water
+  X  exit_17      exit       at (27,7)  earth
+  X  exit_18      exit       at (38,7)  air
+```
