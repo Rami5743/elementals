@@ -5,18 +5,18 @@ import {
 } from '../../kit.mjs';
 
 const T = TILE;
-const GALLERY = 4 * T;        // hoist top stop, flush with the gallery floor
-const TUNNEL = 20 * T;        // hoist bottom stop, flush with the tunnel floor
-const L_PASSED = 11 * T;      // (the gate is at x = 10)      // the stone's left edge past the launch gate
-const homesOpen = (c) => c.ent('homeF').s.open >= 96;
+export const GALLERY = 4 * T;        // hoist top stop, flush with the gallery floor
+export const TUNNEL = 20 * T;        // hoist bottom stop, flush with the tunnel floor
+export const L_PASSED = 11 * T;      // (the gate is at x = 10)      // the stone's left edge past the launch gate
+export const homesOpen = (c) => c.ent('homeF').s.open >= 96;
 
 /** Wait until the hoist deck is at `y` (px) and has stopped. */
-function* deckAt(c, y, max = 2400) {
+export function* deckAt(c, y, max = 2400) {
   yield* until(c, () => Math.abs(c.ent('hoist').s.y - y) < 1, 0, max, `the hoist at ${y / T}`);
 }
 
 /** A jump of `hold` ticks, steering with `dir` from tick `steerFrom`; returns on landing. */
-function* hopTo(c, dir, hold = 14, steerFrom = 0, max = 120) {
+export function* hopTo(c, dir, hold = 14, steerFrom = 0, max = 120) {
   const d = dir > 0 ? IN_RIGHT : dir < 0 ? IN_LEFT : 0;
   for (let t = 0; t < max; t++) {
     yield (t < hold ? IN_JUMP : 0) | (t >= steerFrom ? d : 0);
@@ -26,7 +26,7 @@ function* hopTo(c, dir, hold = 14, steerFrom = 0, max = 120) {
 }
 
 /** Step into the chimney in column `shaft` and stop once standing at `floor` (px) below. */
-function* dropDown(c, shaft, floor, what, max = 240) {
+export function* dropDown(c, shaft, floor, what, max = 240) {
   for (let t = 0; t < max; t++) {
     if (c.me.grounded === 1 && c.bottom === floor) return;
     yield c.cx > shaft * T + 16 ? IN_LEFT : c.cx < shaft * T + 12 ? IN_RIGHT : 0;
@@ -35,14 +35,14 @@ function* dropDown(c, shaft, floor, what, max = 240) {
 }
 
 /** A gem detour: `ticks` of `dir` with a jump held for `hold`, then until landed. */
-function* detour(c, dir, ticks, hold = 20) {
+export function* detour(c, dir, ticks, hold = 20) {
   const d = dir > 0 ? IN_RIGHT : IN_LEFT;
   for (let t = 0; t < Math.max(ticks, hold); t++) yield (t < ticks ? d : 0) | (t < hold ? IN_JUMP : 0);
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing after the gem');
 }
 
 /** Walk into the exit in column `x` and stop there. */
-function* home(c, x, max = 1200) {
+export function* home(c, x, max = 1200) {
   for (let t = 0; t < max; t++) {
     if (c.me.inDoor === 1) return;
     const d = (x + 0.5) * T - c.cx;
@@ -52,19 +52,19 @@ function* home(c, x, max = 1200) {
 }
 
 /** Hold the turbine (the hoist rises) until `done`, then let go (it comes back down). */
-function* runHoist(c, done, max = 3000) {
+export function* runHoist(c, done, max = 3000) {
   yield* go(c, 9.5);
   yield* until(c, done, 0, max, 'the hoist to be done with');
   yield* go(c, 11.5);
 }
 
 /** At the top: push the stone along the gallery into the slot until it is on the chute head. */
-function* pushIntoSlot(c, id) {
+export function* pushIntoSlot(c, id) {
   yield* until(c, () => c.ent(id).s.x >= 9.1 * T, IN_RIGHT, 600, `${id} onto the chute head`);
 }
 
 /** Fire on the plate: wait until the stone `id` is through the gate, then jump up onto the lava. */
-function* giveWay(c, id) {
+export function* giveWay(c, id) {
   yield* until(c, () => c.ent(id).s.x >= L_PASSED, 0, 4000, `${id} past the gate`);
   yield* hopTo(c, 1, 30, 10);
 }
