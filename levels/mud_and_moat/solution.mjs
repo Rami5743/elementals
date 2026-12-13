@@ -7,7 +7,7 @@ const BANK = 19 * TILE;           // the start bank's top
 export const lit = (c) => c.ent('torch').s.on === 1;
 export const stoneOn = (c, plate) => c.ent(plate).s.on === 1;
 export const onLoft = (c, el) => { const p = el ? c.player(el) : c.me; return p.y + (el === 'air' || (!el && c.me.element === 'air') ? 28 : 30) <= LOFT && p.grounded === 1; };
-const inLoft = (c) => c.bottom <= LOFT && c.me.grounded === 1;
+const inLoft = (c) => c.bottom === LOFT && c.me.grounded === 1;
 
 /** Ride a partner's head until the wind takes you off it, then into the shaft at `shaftX`, up, and off onto the loft towards `dir`. */
 export function* rideUp(c, carrier, shaftX, dir) {
@@ -22,6 +22,21 @@ export function* rideUp(c, carrier, shaftX, dir) {
 export function* settle(c, x) {
   yield* until(c, () => c.bottom === 10 * TILE && c.me.grounded === 1, 0, 3000, 'the trapdoor to open');
   yield* go(c, x);
+}
+
+/** Walk to the middle of tile x, hopping whenever a step (the trench's side, the stone) stops the walk. */
+export function* travel(c, x, max = 900) {
+  const goal = x * TILE + TILE / 2;
+  let last = c.cx, still = 0, hold = 0;
+  for (let t = 0; t < max; t++) {
+    const d = goal - c.cx;
+    if (Math.abs(d) < 5 && c.me.grounded === 1) return;
+    still = Math.abs(c.cx - last) < 0.3 && c.me.grounded === 1 ? still + 1 : 0;
+    last = c.cx;
+    if (still > 3) { hold = 14; still = 0; }
+    yield (d > 0 ? IN_RIGHT : IN_LEFT) | (hold-- > 0 ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element} could not travel to ${x} (at ${c.tx.toFixed(2)})`);
 }
 
 /** Hop over the stone (or anything a tile high) towards x. */
@@ -44,7 +59,11 @@ export function* airRide(c) {
   yield* rideUp(c, 'water', 1.5, 1);
   c.flag('airUp');
 }
-export function* airHome(c) { yield* go(c, 16); yield* settle(c, 16); }
+export function* airHome(c) {
+  yield* go(c, 10);
+  yield* jump(c, 0);                                           // the gem under the roof
+  yield* go(c, 16); yield* settle(c, 16);
+}
 const air = function* (c) { yield* airTurbine(c); yield* airRide(c); yield* airHome(c); };
 
 // ---- Fire: thrown first, lights the torch that drops the stone onto the wind plate ----
@@ -55,9 +74,9 @@ export function* fireThrown(c) {
 }
 export function* fireTorch(c) {
   yield* go(c, 32.5);                                          // past the torch: it lights
-  yield* until(c, () => stoneOn(c, 'wind_plate'), 0, 300, 'the stone on the wind plate');
-  yield* go(c, 29.6);
-  yield* hopTo(c, 26.5);                                       // over the stone
+  yield* until(c, () => stoneOn(c, 'wind_plate'), 0, 300, 'the stone in its trench, on the wind plate');
+  yield* travel(c, 23);                                        // through the trench, over the stone
+  yield* jump(c, 0);                                           // the gem under the roof
 }
 export function* fireHome(c) { yield* go(c, 18); yield* settle(c, 18); }
 const fire = function* (c) { yield* fireThrown(c); yield* fireTorch(c); yield* fireHome(c); };
@@ -69,21 +88,24 @@ export function* earthThrows(c) {
   yield* until(c, () => onLoft(c, 'fire'), 0, 900, 'Fire up the shaft');   // stays under him until he is up
 }
 export function* earthBoards(c) {
+  yield* go(c, 22);
+  yield* jump(c, 0);                                           // the gem over the bank
   yield* go(c, 14.2);
   yield* waitFlag(c, 'waterReady');
   yield* climbOnto(c, 'water', 1);
   c.flag('earthOn');
-  yield* until(c, () => c.bottom <= LOFT + 2 && c.player('water').grounded === 1 && c.player('water').y + 30 <= LOFT, 0, 3000, 'the moat wind');
+  yield* until(c, () => c.player('water').grounded === 1 && c.player('water').y + 30 === LOFT, 0, 3000, 'the moat wind');
   yield* until(c, () => c.tx >= 6, IN_RIGHT, 200, 'off Water');
   c.flag('earthUp');
 }
 export function* earthStone(c) {
-  yield* go(c, 26.4);                                          // left of the stone
+  yield* travel(c, 27);                                        // down into the trench, left of the stone
   yield* waitFlag(c, 'airUp');                                 // the moat wind is nobody's way up any more
   yield* until(c, () => c.ent('stone').s.x >= 31 * TILE, IN_RIGHT, 600, 'the stone onto the gate plate');
   yield* until(c, () => c.ent('trapdoor').s.open >= 8 * TILE - 4, 0, 300, 'the trapdoor');
 }
 export function* earthHome(c) {
+  yield* travel(c, 23);                                        // out of the trench
   yield* until(c, () => c.bottom > LOFT + 8, IN_LEFT, 600, 'into the pocket');
   yield* settle(c, 20);
 }
@@ -96,7 +118,7 @@ export function* waterFirstRide(c) {
   yield* waitFlag(c, 'earthOn');
   yield* until(c, () => c.tx <= 2, IN_LEFT, 900, 'the island at the foot of the moat wind');
   yield* until(c, () => c.bottom < 6 * TILE, 0, 3000, 'the moat wind');
-  yield* until(c, () => inLoft(c) && c.tx >= 3.6, IN_RIGHT, 300, 'onto the loft');
+  yield* until(c, () => c.bottom === LOFT && c.me.grounded === 1 && c.tx >= 4, IN_RIGHT, 300, 'onto the loft');
   yield* waitFlag(c, 'earthUp');
 }
 export function* waterBack(c) {
@@ -104,6 +126,8 @@ export function* waterBack(c) {
   yield* go(c, 25);
   yield* until(c, () => c.bottom > LOFT + 8, IN_DOWN, 60, 'through the drop');
   yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK, 0, 300, 'the bank');
+  yield* go(c, 20);
+  yield* jump(c, 0);                                           // the gem over the bank
   yield* go(c, 12.5);
   c.flag('waterBack');
 }
@@ -111,18 +135,103 @@ export function* waterSecondRide(c) {
   yield* waitFlag(c, 'airOn');
   yield* until(c, () => c.tx <= 2, IN_LEFT, 900, 'the island');
   yield* until(c, () => c.bottom < 6 * TILE, 0, 3000, 'the moat wind');
-  yield* until(c, () => inLoft(c) && c.tx >= 3.6, IN_RIGHT, 300, 'onto the loft');
+  yield* until(c, () => c.bottom === LOFT && c.me.grounded === 1 && c.tx >= 4, IN_RIGHT, 300, 'onto the loft');
   yield* waitFlag(c, 'airUp');
 }
 export function* waterHome(c) { yield* go(c, 14); yield* settle(c, 14); }
 const water = function* (c) { yield* waterFirstRide(c); yield* waterBack(c); yield* waterSecondRide(c); yield* waterHome(c); };
+
+// ---- Shortcuts that must fail ----
+
+const idle = function* (c) { yield* wait(c, 6000); };
+
+/** Air starts the mud wind's run-down and races onto Earth, who waits at the edge of the mud. */
+const cheatAirRun = {
+  air: function* (c) {
+    yield* go(c, 14.4);                                        // the turbine: the wind blows
+    yield* waitFlag(c, 'earthWaits');
+    yield* go(c, 25.6);                                        // off it: 180 ticks of wind left
+    yield* climbOnto(c, 'earth', -1);
+    c.flag('airOn');
+    yield* rideUp(c, 'earth', 38.5, -1);
+  },
+  earth: function* (c) {
+    yield* go(c, 26.7);
+    c.flag('earthWaits');
+    yield* waitFlag(c, 'airOn');
+    yield* until(c, () => c.tx >= 38.2, IN_RIGHT, 900, 'the foot of the mud wind');
+    yield* wait(c, 3000);
+  },
+  fire: idle, water: idle,
+};
+
+/** Earth hops in the mud wind, with Air keeping it blowing, to climb it on his own. */
+const cheatEarthHops = {
+  air: function* (c) { yield* go(c, 14.4); yield* wait(c, 6000); },
+  earth: function* (c) {
+    yield* until(c, () => c.tx >= 38.2, IN_RIGHT, 900, 'the foot of the mud wind');
+    let n = 0;
+    yield* until(c, () => c.bottom <= LOFT, (n++ % 24) < 14 ? IN_JUMP : 0, 2400, 'the loft, hopping in the mud wind');
+  },
+  fire: idle, water: idle,
+};
+
+/** Earth stands on the gate plate himself instead of moving the stone, and runs for the trapdoor. */
+const cheatEarthHoldsTheGate = {
+  fire, water, air,
+  earth: function* (c) {
+    yield* earthThrows(c);
+    yield* earthBoards(c);
+    yield* go(c, 26);
+    yield* jump(c, 1, { steerUntil: 28 });                     // onto the stone, which lies flush with the floor
+    yield* travel(c, 33);                                      // across the trench, out of everyone's way
+    yield* waitFlag(c, 'airUp');
+    yield* until(c, () => c.me.grounded === 1 && c.bottom === 8 * TILE, IN_LEFT, 300, 'the trench');
+    yield* go(c, 31);                                          // on the gate plate himself
+    yield* until(c, () => ['fire', 'water', 'air'].every((e) => c.player(e).inDoor === 1), 0, 1500, 'the others home');
+    yield* earthHome(c);
+  },
+};
+
+/** Water, Earth and Air stack up on the bank so that one ride of the moat wind takes all three. */
+const cheatTowerOfThree = {
+  fire: function* (c) { yield* fireThrown(c); yield* fireTorch(c); yield* fireHome(c); },
+  air: function* (c) {
+    yield* airTurbine(c);
+    yield* waitFlag(c, 'earthOn');
+    yield* climbOnto(c, 'earth', 1);
+    c.flag('airOn');
+    yield* rideUp(c, 'water', 1.5, 1);
+  },
+  earth: function* (c) {
+    yield* earthThrows(c);
+    yield* go(c, 14.2);
+    yield* waitFlag(c, 'waterReady');
+    yield* climbOnto(c, 'water', 1);
+    c.flag('earthOn');
+    yield* wait(c, 6000);
+  },
+  water: function* (c) {
+    yield* go(c, 12.5);
+    c.flag('waterReady');
+    yield* waitFlag(c, 'airOn');
+    yield* until(c, () => c.tx <= 2, IN_LEFT, 900, 'the foot of the moat wind with both aboard');
+    if (c.player('air').y > c.player('earth').y) throw new Error('the low roof scraped Air off the tower');
+    yield* wait(c, 6000);
+  },
+};
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Air starts the mud wind and races to be thrown by it', scripts: cheatAirRun },
+      { name: 'Earth hops up the mud wind by himself', scripts: cheatEarthHops },
+      { name: 'Earth holds the gate plate himself and runs for the trapdoor', scripts: cheatEarthHoldsTheGate },
+      { name: 'A tower of three rides the moat wind at once', scripts: cheatTowerOfThree },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {

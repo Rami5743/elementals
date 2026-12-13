@@ -11,17 +11,21 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 4800,
+  "hints": [
+    "Look at who can stand in the mud, and who can stand in the moat.",
+    "Earth can carry anyone into the mud wind and it takes them off his head, but no wind lifts Earth. Water's moat wind lifts Water with whoever is on her head.",
+    "Air has to keep the turbine turning, so she can never be thrown. Fire goes up first and lights the torch; Water takes Earth up, drops back down and takes Air. Only then does Earth push the stone along its trench."
+  ],
   "tiles": [
     "########################################",
-    "########################################",
-    "########################################",
+    "#......#################################",
+    "#......#################################",
     "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#..###########........##==###########==#",
+    "#..#...................................#",
+    "#..#...................................#",
+    "#..#...................................#",
+    "#..###########........##==#.....#####==#",
     "#..###########........##..###########..#",
     "#..###########........##..###########..#",
     "#..#####################..###########..#",
@@ -33,7 +37,7 @@
     "#..#########................#########..#",
     "#......................................#",
     "#......................................#",
-    "###WWWWWWWWW################MMMMMMMMMMM#",
+    "#WWWWWWWWWWW################MMMMMMMMMMM#",
     "########################################",
     "########################################"
   ],
@@ -78,9 +82,9 @@
       "id": "moat_wind",
       "type": "fan",
       "x": 1,
-      "y": 4,
+      "y": 3,
       "w": 2,
-      "h": 15,
+      "h": 16,
       "strength": 2.7
     },
     {
@@ -121,17 +125,26 @@
       "id": "wind_plate",
       "type": "plate",
       "x": 28,
-      "y": 6,
+      "y": 7,
       "weight": "heavy",
       "targets": [
-        "moat_wind"
+        "moat_wind",
+        "moat_hatch"
       ]
+    },
+    {
+      "id": "moat_hatch",
+      "type": "door",
+      "x": 1,
+      "y": 7,
+      "w": 2,
+      "h": 1
     },
     {
       "id": "gate_plate",
       "type": "plate",
       "x": 31,
-      "y": 6,
+      "y": 7,
       "weight": "heavy",
       "targets": [
         "trapdoor"
@@ -144,6 +157,41 @@
       "y": 7,
       "w": 8,
       "h": 1
+    },
+    {
+      "id": "sign_earth",
+      "type": "sign",
+      "x": 16,
+      "y": 16,
+      "text": "No wind lifts Earth."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "x": 23,
+      "y": 3,
+      "element": "fire"
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "x": 20,
+      "y": 16,
+      "element": "water"
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "x": 22,
+      "y": 16,
+      "element": "earth"
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "x": 10,
+      "y": 3,
+      "element": "air"
     },
     {
       "id": "exit_water",
