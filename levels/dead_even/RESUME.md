@@ -7,10 +7,10 @@ to Earth's cage foot opens while somebody stands on the lowered cage there AND A
 upstairs, so Water (exactly the crate's weight) must stay down as the tie while Air climbs back up.
 
 ## What passes
-Design written (this file). No level.json yet.
+level.json validates (`node kit.mjs check dead_even`: level.json is valid, spawns safe).
 
 ## What fails
-Nothing built yet.
+Solution scripts: "water timed out waiting for cage P to reach the foot at tick 2486 (at 9.50)".
 
 ## Next
-Write the generator (scratchpad dead_even/gen.mjs), validate with `node kit.mjs show dead_even`.
+Trace the final descent on cage P (Water stepping down onto the crate in P's top well).
