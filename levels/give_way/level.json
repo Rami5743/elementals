@@ -1,0 +1,297 @@
+{
+  "id": "give_way",
+  "name": "Give Way",
+  "order": 417,
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "tiles": [
+    "########################################",
+    "##......################################",
+    "##......###.........####################",
+    "##..................####################",
+    "####..###\\..........####################",
+    "####..#####\\........####################",
+    "####..######\\.......####################",
+    "####..#######\\......####################",
+    "####..########\\.....####################",
+    "####..#########\\....#############......#",
+    "####..##########\\.....###########......#",
+    "####..###########\\.....................#",
+    "####..############\\..L##################",
+    "####..#############\\....#...############",
+    "####..###############.\\...##############",
+    "####..###############.#\\....############",
+    "#............########.###W..############",
+    "#............########.####=#############",
+    "#............................###########",
+    "#............................###########",
+    "####..##################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      4,
+      19
+    ],
+    "air": [
+      8,
+      19
+    ],
+    "fire": [
+      34,
+      11
+    ],
+    "water": [
+      27,
+      13
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 5,
+      "y": 19,
+      "rolls": true
+    },
+    {
+      "id": "spare",
+      "type": "boulder",
+      "x": 3,
+      "y": 19,
+      "rolls": true
+    },
+    {
+      "id": "hoist",
+      "type": "elevator",
+      "x": 4,
+      "y": 20,
+      "w": 2,
+      "path": [
+        [
+          4,
+          20
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "mode": "powered",
+      "speed": 2.5
+    },
+    {
+      "id": "spin",
+      "type": "turbine",
+      "x": 9,
+      "y": 19,
+      "targets": [
+        "hoist"
+      ]
+    },
+    {
+      "id": "L",
+      "type": "door",
+      "x": 10,
+      "y": 3,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "P1",
+      "type": "plate",
+      "x": 20,
+      "y": 13,
+      "targets": [
+        "L"
+      ]
+    },
+    {
+      "id": "CP",
+      "type": "plate",
+      "x": 20,
+      "y": 12,
+      "targets": [
+        "G"
+      ]
+    },
+    {
+      "id": "LP",
+      "type": "plate",
+      "x": 20,
+      "y": 11,
+      "w": 2,
+      "targets": [
+        "G"
+      ]
+    },
+    {
+      "id": "TP",
+      "type": "plate",
+      "x": 20,
+      "y": 10,
+      "w": 2,
+      "targets": [
+        "G"
+      ]
+    },
+    {
+      "id": "G",
+      "type": "door",
+      "x": 21,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "trapB",
+      "type": "door",
+      "x": 21,
+      "y": 14,
+      "w": 1,
+      "h": 1.5
+    },
+    {
+      "id": "padB",
+      "type": "plate",
+      "x": 21,
+      "y": 13,
+      "targets": [
+        "trapB"
+      ]
+    },
+    {
+      "id": "E",
+      "type": "plate",
+      "x": 24,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "doorE"
+      ]
+    },
+    {
+      "id": "C",
+      "type": "plate",
+      "x": 27,
+      "y": 16,
+      "weight": "heavy",
+      "targets": [
+        "doorW",
+        "doorE",
+        "drain"
+      ]
+    },
+    {
+      "id": "drain",
+      "type": "door",
+      "x": 26,
+      "y": 16,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "DP",
+      "type": "plate",
+      "x": 26,
+      "y": 16,
+      "weight": "heavy",
+      "targets": [
+        "pusher"
+      ]
+    },
+    {
+      "id": "pusher",
+      "type": "door",
+      "x": 26,
+      "y": 16,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "doorW",
+      "type": "door",
+      "x": 26,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "doorE",
+      "type": "door",
+      "x": 3,
+      "y": 1,
+      "w": 1,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 2,
+      "text": "Stand on the plate, then give way."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 16,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 23,
+      "y": 13
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 6,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 10,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 12,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 38,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 25,
+      "y": 14
+    }
+  ],
+  "parTicks": 2700,
+  "description": "Fire opens the chute by standing in the stone's way, and must jump clear in time, twice: the first stone has to run all the way, the second has to be stopped.",
+  "hints": [
+    "Fire's plate opens the gate at the top of the chute, but Fire stands right where the stone comes down. Once it is through the gate, jump up onto the lava.",
+    "Water's door opens only when a stone drops into the pit at the far end, so nobody may stop the first stone.",
+    "Earth's door home wants both keys held at the end: one stone in the pit, one on E. Water on her pool is what stops the second stone on E."
+  ]
+}

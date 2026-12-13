@@ -6869,6 +6869,44 @@
   }
  },
  {
+  "id": "give_way",
+  "name": "Give Way",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-gate-opener-is-the-stones-brake-and-must-give-way-twice",
+  "ideas": [
+   "opener-stands-in-the-path",
+   "first-run-through-second-stopped",
+   "twist-self-block"
+  ],
+  "order": 417,
+  "line": "the plate that lets a stone go lies in that stone's own path. Fire opens the launch gate by standing at the foot of the chute, so he is also the stone's brake, and the stone only goes anywhere if he gets out of its way at the right moment: after it is through the gate, before it reaches him. He does it twice, for two opposite reasons.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "ent:turbine",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:rolling-boulder",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "grate_register",
   "name": "Grate Register",
   "source": "mine",
