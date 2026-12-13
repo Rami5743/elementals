@@ -7,7 +7,7 @@ Two stones go down one chute whose gate opens while Fire stands on a plate in th
 `node kit.mjs check give_way`: no problems, solved in 21.4 s. Give-way window ~100 ticks (Fire may jump 15–115 ticks after the gate starts opening). Overrun with Water absent drains to the tunnel; stone 1 always lands in the pit.
 
 ## What fails
-Nothing fails. `!` warnings on doorW and doorE are false positives (probed: nobody passes either while shut). Shortcut scripts, gems, NOTES, meta, recovery not done yet.
+Nothing fails. Three shortcut scripts fail for the intended reasons. `!` warnings on doorW and doorE are false positives (probed: nobody passes either while shut).
 
 ## Next
-Shortcuts (Fire stands firm; Water stays out; Earth holds E himself), gems, par, hints, recovery.mjs, NOTES, meta, novelty, build, catalog.
+Gems, par, hints, recovery.mjs, NOTES, meta, novelty, build, catalog.

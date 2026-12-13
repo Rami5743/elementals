@@ -118,12 +118,62 @@ const water = function* (c) {
   yield* home(c, 25);
 };
 
+
+// ---- shortcuts that must fail ----
+
+/** Fire never gets out of the way: the stone stops against him at the chute's foot. */
+const fireStandsFirm = function* (c) {
+  yield* go(c, 21.5, { noHop: true });
+  yield* dropDown(c, 20, 14 * T, 'Fire on the plate');
+  yield* wait(c, 6000);
+};
+
+/** Water stays in her room: nobody brakes the second stone, so it runs on past E into the drain. */
+const waterStaysOut = function* (c) {
+  yield* wait(c, 6000);
+};
+
+/** Earth rides up alone after the first run, walks down the chute behind the open gate and holds E himself. */
+const earthHoldsE = function* (c) {
+  yield* deckAt(c, GALLERY);
+  yield* pushIntoSlot(c, 'stone');
+  yield* go(c, 4.5);
+  c.flag('earthAboard');
+  yield* deckAt(c, TUNNEL);
+  yield* until(c, () => c.has('run1'), 0, 3000, 'the first run to be over');
+  c.flag('spareAboard');                               // (no spare: Earth rides up alone)
+  yield* deckAt(c, GALLERY);
+  c.flag('spareInSlot');
+  yield* until(c, () => c.tx >= 12, IN_RIGHT, 1200, 'Earth through the gate');
+  c.flag('earthPastL');
+  yield* until(c, () => c.tx >= 24.2 && c.me.grounded === 1, IN_RIGHT, 900, 'Earth down the chute onto E');
+  yield* until(c, () => c.has('fireHome'), 0, 1500, 'Fire home through the door Earth holds');
+  yield* home(c, 2);
+};
+const fireGoesWhenEarthHolds = function* (c) {
+  yield* go(c, 21.5, { noHop: true });
+  yield* dropDown(c, 20, 14 * T, 'Fire on the plate');
+  yield* giveWay(c, 'stone');
+  yield* until(c, () => c.ent('doorW').s.open >= 32, 0, 600, 'the far key to open Water\'s door');
+  c.flag('run1');
+  yield* dropDown(c, 20, 14 * T, 'Fire back on the plate');
+  yield* until(c, () => c.has('earthPastL'), 0, 3000, 'Earth through the gate');
+  yield* hopTo(c, 1, 30, 10);                          // out of Earth's way
+  yield* until(c, () => homesOpen(c), 0, 1200, 'Earth on E');
+  yield* home(c, 38);
+  c.flag('fireHome');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Fire stands firm on the plate', scripts: { fire: fireStandsFirm, water, earth, air } },
+      { name: 'Nobody brakes the second stone', scripts: { fire, water: waterStaysOut, earth, air } },
+      { name: 'Earth holds key E himself instead of the second stone', scripts: { fire: fireGoesWhenEarthHolds, water, earth: earthHoldsE, air } },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {
