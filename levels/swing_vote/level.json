@@ -9,17 +9,18 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 2700,
   "hints": [
-    "Fire can only reach the top room standing on the right-hand platform.",
-    "Only the crate and Air together outweigh Fire.",
-    "The crate cannot get over the fence. Send it up, and push it down the hole."
+    "Fire can only reach the top room by riding the right-hand platform up.",
+    "On the rope Fire outweighs Air. The crate only ties with Fire; the crate and Air together outweigh him.",
+    "The crate starts in the top room. Send Air up first to throw it down the hole.",
+    "Air's gate opens while Fire stands on his platform up top and the torch is lit."
   ],
   "tiles": [
     "########################################",
     "#########..............#################",
     "#########..............#################",
-    "############.#####.#####################",
+    "#########..............#################",
     "############.#####.#####################",
     "######.....#.#...#.#.....###############",
     "######.....#.#...#.#.....###############",
@@ -30,13 +31,13 @@
     "######..###############..###############",
     "######..###############..###############",
     "######..###############..###############",
-    "######..###############..###############",
-    "######..###############..###############",
     "#........................###############",
     "#........................###############",
     "######..#................###############",
     "######..#................###############",
     "#######################==###############",
+    "########################################",
+    "########################################",
     "########################################"
   ],
   "spawns": {
@@ -61,7 +62,7 @@
         8,
         1
       ],
-      "range": 10,
+      "range": 8,
       "ratio": 2,
       "weights": [
         0,
@@ -72,13 +73,13 @@
       "id": "crate",
       "type": "box",
       "x": 15,
-      "y": 2
+      "y": 3
     },
     {
       "id": "torch",
       "type": "torch",
       "x": 17,
-      "y": 2,
+      "y": 3,
       "targets": [
         "gate"
       ]
@@ -103,7 +104,7 @@
       "id": "key",
       "type": "plate",
       "x": 18,
-      "y": 2,
+      "y": 3,
       "targets": [
         "gate"
       ]
@@ -112,7 +113,7 @@
       "id": "gate",
       "type": "door",
       "x": 5,
-      "y": 16,
+      "y": 14,
       "h": 2,
       "required": 2
     },
@@ -120,12 +121,12 @@
       "id": "lift",
       "type": "elevator",
       "x": 23,
-      "y": 20,
+      "y": 18,
       "w": 2,
       "path": [
         [
           23,
-          20
+          18
         ],
         [
           23,
@@ -140,7 +141,7 @@
       "type": "gem",
       "element": "fire",
       "x": 20,
-      "y": 16
+      "y": 14
     },
     {
       "type": "gem",
@@ -152,13 +153,13 @@
       "type": "exit",
       "element": "air",
       "x": 2,
-      "y": 16
+      "y": 14
     },
     {
       "type": "exit",
       "element": "fire",
       "x": 21,
-      "y": 1
+      "y": 2
     }
   ]
 }

@@ -6,8 +6,8 @@
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
 import { climbAboard } from '../_lib.mjs';
 
-const DOWN = 10 * TILE;                       // A's full drop
-const CAGE_FLOOR = 3 * TILE;
+const DOWN = 8 * TILE;                        // A's full drop
+const CAGE_FLOOR = 4 * TILE;
 const ropeD = (c) => c.ent('rope').s.d;
 const ropeAt = (c, d) => Math.abs(ropeD(c) - d) < 1;
 const grounded = (c) => c.me.grounded === 1;
@@ -16,8 +16,8 @@ const liftAt = (c, row) => Math.abs(c.ent('lift').s.y - row * TILE) < 1;
 /** Ride the service lift from the low landing up to the deck. */
 function* liftUp(c) {
   yield* go(c, 21);
-  yield* until(c, () => !liftAt(c, 20), 0, 1200, 'the lift to leave the bottom');
-  yield* until(c, () => liftAt(c, 20), 0, 1200, 'the lift to come down');
+  yield* until(c, () => !liftAt(c, 18), 0, 1200, 'the lift to leave the bottom');
+  yield* until(c, () => liftAt(c, 18), 0, 1200, 'the lift to come down');
   yield* until(c, () => c.tx >= 23.6, IN_RIGHT, 120, 'onto the lift');
   yield* until(c, () => liftAt(c, 8) && grounded(c), 0, 600, 'the lift to reach the deck');
   yield* go(c, 21, { noHop: true });
@@ -160,6 +160,15 @@ const airUnderFire = function* (c) {
   yield* airCastsTheVote(c);
 };
 
+/** Air jumps from B at the deck straight up its shaft into the cage, without a ride. */
+const airJumpsUpTheShaft = function* (c) {
+  yield* go(c, 18, { noHop: true });
+  yield* wait(c, 10);
+  yield* jumpIntoTheCage(c, IN_LEFT);
+  yield* throwCrate(c);
+};
+const fireWaits = function* (c) { yield* wait(c, 600); };
+
 /** The crate alone on A against Fire on B: without Air's half it is a tie and nobody moves. */
 const airWithholdsHerVote = function* (c) {
   yield* go(c, 18, { noHop: true });
@@ -181,6 +190,7 @@ export const solutions = {
       shortcuts: [
         { name: "Air climbs from Fire's head into the cage instead of riding up", scripts: { fire: fireWaitsOnB, air: airBoostedUp } },
         { name: "Fire climbs from Air's head into the cage", scripts: { fire: fireBoostedUp, air: airUnderFire } },
+        { name: "Air jumps up B's shaft into the cage without a ride", scripts: { fire: fireWaits, air: airJumpsUpTheShaft } },
         { name: 'The crate alone lifts Fire, without Air', scripts: { fire, air: airWithholdsHerVote } },
       ],
     },
@@ -192,3 +202,6 @@ export const solutions = {
     },
   },
 };
+
+// Pieces shared with recovery.mjs (the kit reads only `solutions`).
+export { DOWN, CAGE_FLOOR, jumpIntoTheCage, ropeD, ropeAt, grounded, liftUp, pushLeft, throwCrate, airCastsTheVote, fireRidesUp };
