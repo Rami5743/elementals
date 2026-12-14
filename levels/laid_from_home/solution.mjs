@@ -18,58 +18,72 @@ function* bound(c, x, hold = 14, max = 900) {
 
 const FLOOR = 14 * TILE;            // the halls' floor
 const CRAWL = 16 * TILE;            // the water surface in the crawl
+const LEDGE = 12 * TILE;            // the top of the seat ledge
 const stoneX = (c) => c.ent('stone').s.x / TILE;
 
-/** Water: home by the crawl, lays the bridge for Fire, goes back out for the flames, comes home over Fire's bridge. */
-const water = function* (c) {
-  yield* go(c, 24);                                                        // onto the trapdoor ledge
+/** Water: down the trapdoor ledge at x=26, swim home, up through the ledge at x=11. */
+function* swimHome(c) {
+  yield* go(c, 26);
   yield* until(c, () => c.me.grounded === 1 && c.bottom === CRAWL, IN_DOWN, 120, 'the crawl');
-  yield* go(c, 11);                                                        // swim home under the floor
-  yield* jump(c, 0);                                                       // up through the home ledge
+  yield* go(c, 11);
+  yield* jump(c, 0);
   if (c.bottom !== FLOOR) throw new Error(`water is not home (bottom ${c.bottom})`);
+}
+
+/** Water: lays the bridge for Fire, goes back out for the flames, then swims home again to lay it for the rest. */
+const water = function* (c) {
+  yield* swimHome(c);
   yield* go(c, 14);                                                        // out onto the deck: it grows under her
   c.flag('water_holds');
-  yield* until(c, () => c.player('fire').x < 13 * TILE, 0, 1200, 'fire across');
-  yield* until(c, () => c.ent('cell').s.open >= 90, 0, 1200, 'the cell door');
-  yield* go(c, 30);                                                        // back out, through both cell doors
+  yield* until(c, () => c.ent('torch').s.on === 1, 0, 1500, 'the torch');
+  yield* go(c, 28);                                                        // back out east (the bridge grows under her again)
+  yield* until(c, () => c.ent('cell').s.open >= 90, 0, 1500, 'the cell door');
+  yield* go(c, 30);
   yield* clear(c, 'flames', IN_RIGHT);
   c.flag('flames_out');
-  yield* go(c, 19);                                                        // wait by the east gate, ahead of the stone
-  c.flag('water_at_gate');
-  yield* until(c, () => c.ent('eg').s.open >= 90, 0, 1500, 'fire on the bridge');
-  yield* bound(c, 7);                                                      // home over Fire's bridge, hopping him
-  c.flag('water_home');
-  yield* until(c, () => c.ent('g').s.open >= 90, 0, 3000, 'the gate');
-  yield* bound(c, 2);
+  yield* swimHome(c);                                                      // nobody else is home now
+  yield* go(c, 14);
+  c.flag('water_holds_again');
+  yield* until(c, () => stoneX(c) < 15.6, 0, 3000, 'the stone on the bridge');
+  yield* go(c, 8);                                                         // step home ahead of it, past the scale
+  yield* until(c, () => c.ent('g').s.open >= 28, 0, 3000, 'the gate');
+  yield* go(c, 2);
 };
 
-/** Fire: crosses on Water's bridge, lights the torch, then holds the bridge for the stone. */
+/** Fire: crosses on Water's bridge, lights the torch, goes back out and sits in his lava seat. */
 const fire = function* (c) {
   yield* waitFlag(c, 'water_holds');
-  yield* bound(c, 8);                                                      // over the deck, hopping Water, to the torch
+  yield* go(c, 9);                                                         // under the ledge, over the deck hopping Water, to the torch
   yield* until(c, () => c.ent('torch').s.on === 1, IN_LEFT, 60, 'the torch');
-  yield* go(c, 10);                                                        // off the deck: it would shut the cell
-  yield* waitFlag(c, 'stone_out');
-  yield* go(c, 14);                                                        // now hold the bridge
-  yield* until(c, () => stoneX(c) < 16.2, 0, 4000, 'the stone on the bridge');
-  yield* go(c, 9);                                                         // step home ahead of it
-  yield* until(c, () => c.ent('g').s.open >= 90, 0, 3000, 'the gate');
-  yield* bound(c, 3);
+  yield* until(c, () => c.player('water').x > 18.5 * TILE, 0, 1500, 'water out ahead');
+  yield* go(c, 19);                                                        // out over the deck he lays himself
+  yield* jump(c, 1, { steerUntil: 21 });                                   // up onto the seat ledge
+  if (c.bottom !== LEDGE) throw new Error(`fire is not on the ledge (bottom ${c.bottom})`);
+  yield* go(c, 22);                                                        // into the lava seat: the cell opens
+  yield* until(c, () => stoneX(c) < 19.5, 0, 4000, 'the stone out and under the ledge');
+  yield* go(c, 23);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, IN_RIGHT, 120, 'off the ledge');
+  yield* go(c, 21);                                                        // close up behind Earth
+  yield* waitFlag(c, 'water_holds_again');
+  yield* until(c, () => c.player('earth').x < 17 * TILE, 0, 1500, 'earth onto the deck');
+  yield* go(c, 15);                                                        // across behind Earth while the deck is loaded
+  yield* until(c, () => c.ent('g').s.open >= 28, 0, 3000, 'the gate');
+  yield* until(c, () => c.player('earth').x < 10 * TILE, 0, 600, 'earth ahead');
+  yield* bound(c, 8);
+  yield* go(c, 4);
 };
 
-/** Earth: pushes the stone home once the flames are out and somebody holds the bridge. */
+/** Earth: pushes the stone out of the cell, across, and onto the scale that opens the exits. */
 const earth = function* (c) {
   yield* waitFlag(c, 'flames_out');
-  yield* waitFlag(c, 'water_at_gate');
-  yield* until(c, () => stoneX(c) <= 21, IN_LEFT, 2000, 'the stone out of the cell');
-  c.flag('stone_out');
-  yield* waitFlag(c, 'water_home');
+  yield* until(c, () => c.player('water').y > 14.5 * TILE, 0, 600, 'water down the trapdoor');
+  yield* until(c, () => stoneX(c) <= 19.05, IN_LEFT, 3000, 'the stone to the east gate');
+  yield* waitFlag(c, 'water_holds_again');
+  yield* until(c, () => c.player('fire').x < 21.5 * TILE && c.player('fire').grounded === 1, 0, 1500, 'fire behind');
   yield* until(c, () => c.ent('stone').s.x <= 12 * TILE + 2, IN_LEFT, 3000, 'the stone onto the scale');
-  yield* until(c, () => c.ent('g').s.open >= 90, 0, 600, 'the gate');
-  yield* bound(c, 8);                                                      // hop the stone
-  yield* go(c, 7);
-  yield* jump(c, -1, { steerUntil: 4.5 });                                 // over the sludge under the gate
-  yield* go(c, 4);
+  yield* until(c, () => c.ent('g').s.open >= 28, 0, 600, 'the gate');
+  yield* bound(c, 10);                                                     // hop the stone
+  yield* go(c, 3);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -77,8 +91,8 @@ export const solutions = {
   sets: [{ elements: ['fire', 'water', 'earth'], scripts: { fire, water, earth } }],
   roles: {
     'fire,water,earth': {
-      water: 'Swims home under the floor, lays the bridge for Fire, then goes back out to put out the flames.',
-      fire: 'Lights the torch at home that opens the cell, then holds the bridge for the stone.',
+      water: 'Swims home under the floor and lays the bridge, twice: once for Fire, once for everyone and the stone.',
+      fire: 'Lights the torch at home, then sits in his lava seat in the east: the cell opens only for both.',
       earth: 'Pushes the stone home onto the heavy plate that opens the exits.',
     },
   },
