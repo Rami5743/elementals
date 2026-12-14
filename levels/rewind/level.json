@@ -1,0 +1,184 @@
+{
+  "id": "rewind",
+  "name": "Rewind",
+  "order": 425,
+  "description": "The gale over the lava runs on a turbine nobody can stand at: it hangs halfway up the breeze only Air rides.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "The gale over the lava blows only while the turbine in Air's shaft is turning, and it runs down in two seconds: not long enough for anyone to reach the top.",
+    "Air touches the turbine every time she passes it, going up or coming down. Let go of the breeze when she is at the top and she falls back through it; take hold again and she rises through it once more.",
+    "Fire rides up alone first and lights the torch, then drops back down the gale to carry Earth. Water keeps off her pad until Air has dropped down her shaft, then pumps the breeze for the last ride."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.................................######",
+    "#.................................######",
+    "#.................................######",
+    "#..#............................#.######",
+    "#..##############################.######",
+    "#..##############################.######",
+    "#..##############################.######",
+    "#..##############################.######",
+    "#..##############################.######",
+    "#..##############################.######",
+    "#..##############################.######",
+    "#..##############################.######",
+    "#..##############################.######",
+    "#..##############################.######",
+    "#..###.........................##.##...#",
+    "#..............................##.##...#",
+    "#......................................#",
+    "#LLLLL##############################WW##",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      8,
+      19
+    ],
+    "water": [
+      11,
+      19
+    ],
+    "earth": [
+      14,
+      19
+    ],
+    "air": [
+      17,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 1,
+      "y": 3,
+      "w": 2,
+      "h": 17,
+      "strength": 2.7
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 33,
+      "y": 3,
+      "w": 1,
+      "h": 17,
+      "strength": 0.9
+    },
+    {
+      "id": "clock",
+      "type": "turbine",
+      "x": 33,
+      "y": 12,
+      "duration": 120,
+      "targets": [
+        "gale"
+      ]
+    },
+    {
+      "id": "post",
+      "type": "plate",
+      "x": 27,
+      "y": 19,
+      "weight": "heavy",
+      "targets": [
+        "breeze"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "plate",
+      "x": 37,
+      "y": 19,
+      "targets": [
+        "breeze"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 10,
+      "y": 6,
+      "targets": [
+        "pocket"
+      ]
+    },
+    {
+      "id": "pocket",
+      "type": "door",
+      "x": 35,
+      "y": 19,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 12,
+      "y": 4
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 37,
+      "y": 17
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 25,
+      "y": 17
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 29,
+      "y": 3
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 14,
+      "y": 5
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 26,
+      "y": 5
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 38,
+      "y": 18
+    }
+  ]
+}
