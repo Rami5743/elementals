@@ -39,8 +39,8 @@ const earth = function* (c) {
   yield* go(c, 27);                                       // the heavy plate: the breeze blows
   yield* waitFlag(c, 'airUp');
   yield* waitFlag(c, 'fireAtMouth');
-  yield* go(c, 7);                                        // let the breeze go; walk to the lava tunnel
-  yield* climbOnto(c, 'fire');
+  yield* go(c, 8);                                        // let the breeze go; walk to the lava tunnel
+  yield* climbOnto(c, 'fire', 1);
   c.flag('earthAboard');
   yield* until(c, () => c.has('pairUp'), 0, FOREVER, 'the ride');
   yield* until(c, () => P(c, 'fire').x > 6 * TILE, 0, 600, 'Fire to carry me along');
@@ -52,13 +52,13 @@ const earth = function* (c) {
 const fire = function* (c) {
   yield* go(c, 1);                                        // wade the lava to the gale's foot
   yield* until(c, () => on(c, 'gale'), 0, FOREVER, 'the gale');
-  yield* rideOut(c, 1, 3.4, 'Fire, first wind');
+  yield* rideOut(c, 1, 4.4, 'Fire, first wind');
   yield* go(c, 10);                                       // light the torch: Water's pocket opens
   yield* until(c, () => !on(c, 'gale'), 0, FOREVER, 'the gale to drop');
-  yield* go(c, 3);
-  yield* jump(c, -1, { hold: 12, steerUntil: 1 });        // over the lip, down the shaft into the lava
+  yield* go(c, 4);
+  yield* jump(c, -1, { hold: 12, steerUntil: 2 });        // over the lip, down the shaft into the lava
   yield* until(c, () => c.me.grounded === 1, IN_LEFT, 300, 'Fire landing in the lava');
-  yield* go(c, 5);                                        // out to the tunnel mouth
+  yield* go(c, 6);                                        // out to the tunnel mouth
   c.flag('fireAtMouth');
   yield* waitFlag(c, 'earthAboard');
   yield* go(c, 1);                                        // carry Earth to the foot

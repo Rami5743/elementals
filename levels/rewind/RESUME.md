@@ -8,10 +8,11 @@ while nobody holds it. Fire goes up first alone to light the torch, comes back d
 winds the gale a second time; Water stays below holding the breeze that brings Air up last.
 
 ## What passes
-level.json validates; the solution runs through the first wind, the torch and Fire's return down the gale.
+`check`: solved in 23.7 s, no deaths, all four proven necessary; one ? note (pocket door can be held).
 
 ## What fails
-`earth could not reach x=3.66875 (at 6.22)`: climbOnto approached Fire from the lava side.
+Nothing in check. Missing: gems, shortcuts, recovery.mjs, NOTES/meta, and the solve is under 30 s.
 
 ## Next
-climbOnto(c, 'fire', 1); then the second wind, Water's pad, gems, shortcuts.
+Plan a further real phase toward 30 s; gems via tools/gem-spots.mjs; shortcut scripts (Earth rides the first wind,
+Water idle / Fire ferries Air, tower to the turbine); recovery.mjs.
