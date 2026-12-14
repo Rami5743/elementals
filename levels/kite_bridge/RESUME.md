@@ -10,10 +10,11 @@ floating stone can ever press the plate that holds the bridge for good; then Wat
 wind tile (still freezing) to let the kite down and Air walks home last.
 
 ## What passes
-- Design written; level.json validates (`check`: level.json is valid, spawns safe).
+- level.json valid; the solution runs and `check` reports no problems: solved in 22.9 s, no gems yet.
 
 ## What fails
-- No solution scripts yet (`solution.mjs has no scripts for this group`).
+- Nothing fails. Still to do: under 30 s (look for a real extra phase), gems, shortcut scripts,
+  recovery.mjs, NOTES.md, meta.json, novelty, build/catalog.
 
 ## Next
-- Write solution.mjs (scripts per player with flags), then trace with --trace.
+- Shortcut scripts: head-holding seatDoor, Earth pressing the keel from the hole edge, Fire leaving early.

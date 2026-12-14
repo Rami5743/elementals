@@ -1,94 +1,79 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Kite Bridge: the solution as one script per player (see docs/SOLUTIONS.md).
+//
+// The breeze (x=3, strength 0.9, lifts nobody but Air) blows while Fire sits in his lava seat
+// (x=1, west) or Water sits on the wind tile of her seat (x=37, east). Air hangs at the top of it
+// on the kite plate, and the kite holds the bridge (x=18-21) over the pit. The keel (x=31, a heavy
+// plate over a sludge hole) holds the bridge too, and only the floating stone can ever press it.
+// Water's other seat tile (x=38) is the freeze pad of the pool (x=26-29) the stone has to cross.
+import { IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const FOREVER = 1e9;
+const W2 = { fire: 11, water: 11, earth: 13, air: 10 };
+const P = (c, el) => c.player(el);
+const tileX = (p) => (p.x + W2[p.element]) / TILE;
+const on = (c, id) => c.ent(id).s.on === 1;
+const bridgeUp = (c) => c.ent('bridge').s.open === 0;
+const kiteUp = (c) => on(c, 'kite');
+const waterSeated = (c) => on(c, 'waterSeat') && on(c, 'pad');
+const fireSeated = (c) => on(c, 'fireSeat');
+const keel = (c) => on(c, 'keel');
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
-
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const fire = function* (c) {
+  yield* go(c, 1); // down into his lava seat: the breeze starts
+  yield* until(c, () => waterSeated(c), 0, FOREVER, 'Water to take over the wind');
+  yield* jump(c, 1, { hold: 14, steerUntil: 3 }); // out of the seat
+  yield* until(c, () => bridgeUp(c), 0, FOREVER, 'the bridge');
+  yield* go(c, 30); // over the bridge, down the step, over the ice
+  yield* leap(c, 32); // over the keel's hole
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const air = function* (c) {
+  yield* go(c, 3); // into the breeze: up to the kite plate
+  yield* until(c, () => keel(c) && !on(c, 'wind') && c.me.grounded === 1, 0, FOREVER, 'the wind to drop');
+  yield* go(c, 30);
+  yield* leap(c, 32);
+  yield* go(c, 34);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const water = function* (c) {
+  yield* until(c, () => bridgeUp(c) && on(c, 'scale'), 0, FOREVER, 'the bridge and the seat door');
+  yield* go(c, 30); // over the bridge, past Earth and the stone, along her own pool
+  yield* leap(c, 32);
+  yield* go(c, 37.5); // onto the join of her two seat tiles: wind and freeze at once
+  yield* until(c, () => keel(c) && tileX(P(c, 'fire')) > 31, 0, FOREVER, 'the stone in the keel and Fire across');
+  yield* go(c, 38); // slide onto the pad alone: the wind drops, the ice stays
+  yield* until(c, () => tileX(P(c, 'air')) > 31, 0, FOREVER, 'Air over the ice');
+  yield* jump(c, -1, { hold: 14, steerUntil: 35 });
+  yield* go(c, 35);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* until(c, () => bridgeUp(c), 0, FOREVER, 'the bridge');
+  yield* go(c, 24); // onto the scale: the door to Water's seat opens
+  yield* until(c, () => waterSeated(c), 0, FOREVER, 'Water in her seat');
+  yield* until(c, () => keel(c) || c.tx >= 30.6, IN_RIGHT, 900, 'pushing the stone into the keel');
+  yield* until(c, () => keel(c), 0, 300, 'the stone to settle');
+  yield* leap(c, 33);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth,air': {
+      fire: 'Keeps the wind from his lava seat until Water takes it over from the far bank.',
+      water: 'Takes over the wind from her seat across the pit, which also freezes the pool, and lets the kite down at the end.',
+      earth: 'Holds the door to Water\'s seat, then pushes the stone over the ice into the keel, where it holds the bridge for good.',
+      air: 'Flies as the kite that holds the bridge, and crosses it last, once the stone holds it.',
     },
   },
 };
