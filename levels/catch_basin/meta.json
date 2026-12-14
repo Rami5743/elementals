@@ -1,0 +1,6 @@
+{
+  "order": 428,
+  "challenge": "motor",
+  "core": "only-a-pools-own-element-can-stop-the-stone-and-the-first-must-be-thrown-away",
+  "ideas": ["owner-parks-the-runaway", "key-sent-past-everyone-first", "timed-window", "twist-order"]
+}

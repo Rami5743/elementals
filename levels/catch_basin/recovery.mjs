@@ -3,19 +3,19 @@
 // Exits non-zero if any case fails.
 //
 // 1. Earth sends the first left stone before Fire is standing on his post. It skims the pool, drops
-//    to the left sump, and Air's hoist brings it back up beside the left gate, where Earth can push
+//    to the left sump, and the hoist lever brings it back up beside the left gate, where Earth can push
 //    it out again once Fire is ready.
-// 2. Air works the hoist before Water has gone to her post. The key leaves the sump, Water's door
+// 2. Somebody pulls the hoist lever before Water has gone to her post. The key leaves the sump, Water's door
 //    shuts in front of her; Earth sends the key past everyone a second time and the door opens again.
 // 3. Earth sends the right stone meant for Water while she is still behind her door. Both right
 //    stones end up in the sump (one on the plate, one queued on the belt), so the door stays open;
-//    Air hoists them up one at a time and Earth sends each to Water, now on her post.
+//    the hoist lifts them one at a time and Earth sends each to Water, now on her post.
 // Overfilling a pool, the one mistake that could waste a stone for good, cannot happen: the hump in
 // the middle of the hill keeps the left pair on the left and the right pair on the right.
 import fs from 'node:fs';
 import { Director, go, jump, until, wait, TILE } from '../../kit.mjs';
 import {
-  solutions, P, sx, sy, gateOpen, gateShut, parked, keyHome, shove, gateWindow,
+  hoistOnce, solutions, P, sx, sy, gateOpen, gateShut, parked, keyHome, shove, gateWindow,
   earthB, earthKey, earthC, earthLast, earthHome, airKey, airRest, airHome, waterPost,
 } from './solution.mjs';
 
@@ -24,7 +24,7 @@ const N = solutions.sets[0].scripts;
 const onMouth = (c, id, x, hoist) => sy(c, id) < 7.5 && Math.abs(sx(c, id) - x) < 0.5 && c.ent(hoist).s.d < 1;
 const fell = (c, id) => sy(c, id) > 15;               // gone past the pool, into the drop
 const inSump = (c, id, x) => sy(c, id) > 17.5 && Math.abs(sx(c, id) - x) < 0.3;   // floating on the sump tile
-function* hoist(c) { yield* go(c, 21); yield* jump(c, 0); }
+const hoist = hoistOnce;
 
 const cases = {
   'Earth sends the first left stone before Fire is on his post': {
@@ -52,7 +52,7 @@ const cases = {
     },
     water: N.water,
   },
-  'Air hoists the key before Water has gone to her post': {
+  'The hoist is pulled before Water has gone to her post': {
     fire: N.fire,
     water: function* (c) {
       yield* until(c, () => c.has('keySent') && c.ent('hoistR').s.d > 2, 0, 6000, 'the hoist running'); // dawdles

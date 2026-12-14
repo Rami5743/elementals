@@ -6,7 +6,7 @@
 // A stone nobody stands in front of skims the pool, falls past the post and rides a belt into the
 // sump; one stone floating in the sump holds the door to Water's post open; Air's second turbine
 // runs the hoist that lifts it back to the hilltop.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, until, wait, waitFlag, runJump, climbOnto } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, until, wait, waitFlag, runJump, interact } from '../../kit.mjs';
 
 export const sx = (c, id) => c.ent(id).s.x / TILE;            // a stone's left edge, in tiles
 export const sy = (c, id) => c.ent(id).s.y / TILE;
@@ -56,6 +56,16 @@ export function* crossIn(c, dir) {
   yield* jump(c, -dir, { hold: 16, steerUntil: foot(dir) });
 }
 
+// The hoist lever at x=21: on lifts whatever floats in either sump to the hilltop; off brings it down
+// onto the one-way mouth beside the gate
+export const leverOn = (c) => c.ent('hoistLever').s.on === 1;
+export function* hoistOnce(c) {
+  yield* go(c, 21);
+  yield* interact(c);
+  yield* until(c, () => c.ent('hoistR').s.d > 400 || c.ent('hoistL').s.d > 400, 0, 120, 'the hoists up');
+  yield* wait(c, 20);
+  yield* interact(c);
+}
 // Air works the gate turbine standing on the hump (x=19), the hoist turbine from x=21
 export const onHump = (c) => c.me.grounded === 1 && c.me.y < 6.5 * TILE && Math.abs(c.tx - 19.5) < 0.7;
 export function* toHump(c) {
@@ -93,8 +103,7 @@ export function* airKey(c) {
 }
 export function* airRest(c) {
   yield* gateWindow(c, () => c.has('waterReady') && c.has('earthR'), () => c.has('rightOne'));   // one for Water
-  yield* go(c, 21);                                    // the hoists
-  yield* jump(c, 0);
+  yield* hoistOnce(c);                                 // the hoists bring the key back up
   yield* until(c, () => keyHome(c), 0, 1200, 'the key back on the hilltop');
   yield* gateWindow(c, () => c.has('earthLast'), () => c.has('rightDone'));                      // the key, for Water
   yield* airHome(c);
@@ -286,7 +295,7 @@ export const solutions = {
       fire: 'Stands in his lava so the left stones stop as islands; crosses on the ones Water stops.',
       water: 'Stands in her water so the right stones stop as islands; crosses on the ones Fire stops.',
       earth: 'The only one who can push the stones off the hill: one past everybody, then two each side.',
-      air: 'Opens the gates and works the hoist that brings the stone back from the sump.',
+      air: 'Opens the gates: the turbine above the hump is the only thing that lets a stone off the hill.',
     },
   },
 };
