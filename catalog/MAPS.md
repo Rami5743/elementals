@@ -18351,3 +18351,54 @@ Entities:
   "  sign_13      sign       at (1,3)  "Rope: Earth 2, Water 1, crate 1, Air 1/2"
   "  sign_14      sign       at (9,3)  "Cage door: a rider below + turbine"
 ```
+
+## Doorsteps (`doorsteps`) — 3p, core `carried-home-over-somebody-elses-doorstep-in-a-circle`
+
+```
+Doorsteps (doorsteps) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  #######...........########........######
+ 6  #######...........########........######
+ 7  #######...........########........######
+ 8  #######...........########........######
+ 9  #######...........########........######
+10  #######..*........########........######
+11  #..*.##...........##....*.........##...#
+12  #X...DD...........DD.....X........DD..X#
+13  #X...DD.@.@.b..@..DD..f..X...b....DD..X#
+14  ###=##L####===####V#####=###===###W#=###
+15  ###.#######...##########.###...#####.###
+16  ###.#######..=##########.###..=#####.###
+17  ###.#######...##########.###...#####.###
+18  ###.#######.=.##########.###.=.#####.###
+19  #......................................#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (8,13)  water (10,13)  air (15,13)
+Entities:
+  b  key_w        button     at (12,13)  -> o_w, i_w, o_m, i_m  mode timed  duration 300
+  b  key_e        button     at (29,13)  -> o_e, i_e  mode timed  duration 300
+  D  o_w          door       at (6,12)  1x2  <- key_w
+  D  i_w          door       at (5,12)  1x2  <- key_w  invert
+  D  o_m          door       at (18,12)  1x2  <- key_w
+  D  i_m          door       at (19,12)  1x2  <- key_w  invert
+  D  o_e          door       at (34,12)  1x2  <- key_e
+  D  i_e          door       at (35,12)  1x2  <- key_e  invert
+  W  step_e       pool       at (34,14)  <- pad  duration 1800
+  f  pad          freezepad  at (22,13)  -> step_e
+  "  sign_door    sign       at (8,8)  "A door that shuts on you waits on your head."
+  *  gem_fire     gem        at (9,10)  fire
+  *  gem_water    gem        at (24,11)  water
+  *  gem_air      gem        at (3,11)  air
+  X  exit_air     exit       at (1,12)  air
+  X  exit_water   exit       at (25,12)  water
+  X  exit_fire    exit       at (38,12)  fire
+```

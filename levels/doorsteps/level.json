@@ -11,7 +11,12 @@
     ]
   ],
   "parTicks": 3600,
-  "hints": [],
+  "hints": [
+    "Look at the floor of each doorway: lava, mist, water. Only that liquid's owner can stand in it.",
+    "When the key runs out, the outer door comes down on whoever stands in the doorway and waits on them, and the inner door opens. Whoever is on their head goes through too.",
+    "Nobody can carry the last one home. Water's pad, inside her home, freezes Fire's doorstep, so he can stand in it alone.",
+    "Water goes first, on Air. Then Air, on Fire. Then Fire, alone, over the ice."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -138,6 +143,13 @@
       "targets": [
         "step_e"
       ]
+    },
+    {
+      "id": "sign_door",
+      "type": "sign",
+      "x": 8,
+      "y": 8,
+      "text": "A door that shuts on you waits on your head."
     },
     {
       "id": "gem_fire",

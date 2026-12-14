@@ -16,15 +16,13 @@ between rooms). Each home has a hatch down a 4-tile shaft into the crawl (a way 
 every wrong order costs a trip, never the level. No ice blocks, firewalls or cracked floors.
 
 ## What passes
-check: solved in 28.5 s, 3/3 gems, no deaths, nobody can idle; three shortcuts fail for the designed
-reasons (Air stopped at the lava airlock's edge when hopping as the key runs out; Air cannot climb her
-hatch from the crawl; Fire dies following Water onto her unfrozen water doorstep). A brute-force probe
-(scratchpad hopprobe.mjs) found no hop through any airlock for any non-owner at any moment.
-Airlock doors are 2 tall (a 3-tall outer door left both doors part-open long enough to worry about).
+check: no problems; solved in 28.5 s, 3/3 gems, par 60 s; three shortcuts fail for the designed
+reasons. recovery.mjs: four wrong orders all win with nobody dead. novelty: PASS (invented)
+(doorstep-owner-is-the-only-wedge, carriers-in-a-circle added to tools/ideas.mjs). audit --fast: ok.
+NOTES.md written, with the length line (under 30 s). build.mjs and catalog.mjs run.
 
 ## What fails
-Nothing in check except the NOTES.md warning. Under 30 s: NOTES must carry the length line.
+Nothing.
 
 ## Next
-recovery.mjs (wrong orders: Fire first on Water; Fire home over the ice before carrying Air; Air first
-on Fire; rider steps off early), NOTES.md, meta.json, sign + hints, novelty, review checklist, build.
+Finished.
