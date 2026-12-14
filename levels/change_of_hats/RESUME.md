@@ -15,11 +15,13 @@ U (x 2-7): G2 column bottom = plate P (inverted to G2), crawl west scrapes Fire'
 Fire's exit at the crawl's end, Air's exit on the ledge above the crawl.
 
 ## What passes
-level.json validates; spawns safe. Fire rides up, crosses into the hall and pushes the crate.
+Full solution runs: solved in 24.9 s, no deaths, both idle tests pass. Hatted Fire sinks in the
+2.7 downwell; hatted Air rises in the 2.7 updraft (core verified in the real map).
 
 ## What fails
-fire timed out waiting for the crate on the stand at tick 772 (at 22.38)
+No gems yet; par still 6000; no shortcut scripts, NOTES, meta, recovery.mjs.
 
 ## Next
-Trace the crate in the crawl (--trace 10 --ents crate); generator is scratchpad/change_of_hats/gen.mjs
-(copy also kept below if scratchpad is lost: rebuild from level.json directly).
+Gems (tools/gem-spots.mjs), par = 2x rounded up to 300, shortcuts (Air alone to the stand,
+crate pushed into the downwell, Air rides down on Fire's hat), recovery.mjs, NOTES, meta, novelty.
+Generator: scratchpad/change_of_hats/gen.mjs (level.json is the source of truth if lost).
