@@ -8065,6 +8065,49 @@
   ]
  },
  {
+  "id": "kite_bridge",
+  "name": "Kite Bridge",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-kite-can-never-cross-the-bridge-she-holds",
+  "ideas": [
+   "keel-only-a-float-can-press",
+   "kite-holds-the-gate-while-the-wind-is-kept",
+   "seam-is-two-keys",
+   "twist-backwards",
+   "machine-strands-operator"
+  ],
+  "order": 422,
+  "line": "the keel, a heavy plate hung inside a sludge hole that no body can ever hold. Only a floating stone presses it, and then for good. Here it relieves a kite: Air holds the only bridge from the top of her wind and can never walk the bridge she holds. So the bridge stays for her only once Earth has floated the stone into the keel on the far bank.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:plate",
+   "ent:pool",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "kite_line",
   "name": "Kite Line",
   "source": "mine",

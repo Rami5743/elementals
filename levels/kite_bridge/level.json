@@ -190,6 +190,12 @@
   },
   {
    "type": "sign",
+   "x": 5,
+   "y": 8,
+   "text": "Water sits on two tiles: one keeps it, one freezes the pool."
+  },
+  {
+   "type": "sign",
    "x": 26,
    "y": 8,
    "text": "Nobody can stand in the keel."

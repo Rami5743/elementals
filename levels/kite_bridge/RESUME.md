@@ -1,23 +1,21 @@
 # Kite Bridge — resume notes
 
 ## Design
-Air is a kite pinned at the top of a breeze shaft, and her plate is the only thing that holds a
-one-tile bridge over the pit between the halves; the breeze is kept by Fire in his lava seat on the
-near bank or by Water on her two-tile water seat on the far bank (one tile keeps the wind, the other
-freezes the pool on the near bank). Air can never cross the bridge she holds, so Earth must push
-the stone over the frozen pool and the bridge into a sludge pocket on the far bank, where only a
-floating stone can ever press the plate that holds the bridge for good; then Water slides off the
-wind tile (still freezing) to let the kite down and Air walks home last.
+Air hangs as a kite at the top of a breeze, and her plate holds the only bridge over the pit; the
+breeze is kept by Fire in his lava seat (near bank) or Water on the join of her two-tile seat (far
+bank, which also freezes the pool). Air can never cross the bridge she holds, so Earth floats the
+stone into the keel (a heavy plate in a sludge hole no body can reach), which holds the bridge for
+good; Water then slides onto the pad alone to let the kite down.
 
 ## What passes
-- `check`: no problems. Solved in 32.5 s (par 65 s), 4/4 gems, both shortcut scripts fail at the
-  pit (x≈21.7). Far bank rebuilt: the stone's road (pool, ice, keel) is a 1-tile crawl under a
-  shelf, so nobody has to hop the sludge keel; exits and Water's seat are on the shelf.
+- `node kit.mjs check kite_bridge`: no problems. 32.7 s, par 70 s, 4/4 gems, both shortcut
+  scripts fail at the pit (x≈21.7).
+- `node levels/kite_bridge/recovery.mjs`: five mistakes, all recover with no deaths.
+- `node tools/novelty.mjs kite_bridge`: PASS (invented), keel-only-a-float-can-press.
+- `node tools/audit.mjs --fast`: ok. NOTES.md, meta.json (order 422), hints, signs done.
 
 ## What fails
-- Nothing. Still to do: signs/hints, meta.json, NOTES.md, recovery.mjs, review checklist,
-  novelty, build + catalog.
+- Nothing.
 
 ## Next
-- recovery.mjs: Fire leaves early (falls in the pit, ladder back), stone pushed into a thawed
-  pool, Water lets the kite down before the stone is in.
+- Run `node tools/build.mjs` and `node tools/catalog.mjs`, commit everything, push.

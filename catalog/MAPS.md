@@ -18351,3 +18351,60 @@ Entities:
   "  sign_13      sign       at (1,3)  "Rope: Earth 2, Water 1, crate 1, Air 1/2"
   "  sign_14      sign       at (9,3)  "Cage door: a rider below + turbine"
 ```
+
+## Kite Bridge (`kite_bridge`) — 4p, core `the-kite-can-never-cross-the-bridge-she-holds`
+
+```
+Kite Bridge (kite_bridge) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###p####################################
+ 2  ###^####################################
+ 3  ###^####################################
+ 4  ###^####################################
+ 5  ###^####################################
+ 6  ###^####################################
+ 7  #..^.............#######################
+ 8  #..^...........*.######..*.........D...#
+ 9  #..^..*.....*....######.......XXXX.D...#
+10  #..^.............######......IXXXXpD...#
+11  #.@^.@.@.@................###I######pf##
+12  #p##############=#DDDD#\O....I.#####WW##
+13  #L##############.#....####WWW#.#########
+14  ################=#....########p#########
+15  ################.#....########S#########
+16  ################=.....##################
+17  ################......##################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,11)  air (5,11)  water (7,11)  earth (9,11)
+Entities:
+  ^  wind         fan        at (3,1)  1x11  <- fireSeat, waterSeat  strength 0.9
+  p  kite         plate      at (3,1)  -> bridge
+  p  fireSeat     plate      at (1,12)  -> wind
+  D  bridge       door       at (18,12)  4x1  <- kite, keel  invert
+  p  scale        plate      at (34,10)  -> seatDoor  weight heavy
+  O  stone        boulder    at (24,12)
+  W  pool         pool       at (26,13)  3x1  <- pad  duration 900
+  I  ice          ice        at (29,10)  1x3
+  p  keel         plate      at (30,14)  -> bridge, seatDoor  weight heavy
+  D  seatDoor     door       at (35,8)  1x3  <- scale, keel
+  p  waterSeat    plate      at (36,11)  -> wind
+  f  pad          freezepad  at (37,11)  -> pool
+  *  gem_12       gem        at (6,9)  fire
+  *  gem_13       gem        at (15,8)  water
+  *  gem_14       gem        at (12,9)  earth
+  *  gem_15       gem        at (25,8)  air
+  "  sign_16      sign       at (5,7)  "The kite holds the bridge while her wind blows."
+  "  sign_17      sign       at (5,8)  "Water sits on two tiles: one keeps it, one freezes the pool."
+  "  sign_18      sign       at (26,8)  "Nobody can stand in the keel."
+  X  exit_19      exit       at (32,9)  fire
+  X  exit_20      exit       at (31,9)  earth
+  X  exit_21      exit       at (30,9)  air
+  X  exit_22      exit       at (33,9)  water
+```
