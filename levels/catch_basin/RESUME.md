@@ -14,4 +14,4 @@ Fire and Water each catch the islands the other crosses.
 - Nothing known.
 
 ## Next
-Run tools/build.mjs and tools/catalog.mjs, commit the generated files, push.
+Done: built and catalogued.
