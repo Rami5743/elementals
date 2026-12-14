@@ -31,9 +31,11 @@ const water = function* (c) {
   c.flag('water_holds');
   yield* until(c, () => c.player('fire').x < 13 * TILE, 0, 1200, 'fire across');
   yield* until(c, () => c.ent('cell').s.open >= 90, 0, 1200, 'the cell door');
-  yield* go(c, 29);                                                        // back out, through the cell door
+  yield* go(c, 30);                                                        // back out, through both cell doors
   yield* clear(c, 'flames', IN_RIGHT);
   c.flag('flames_out');
+  yield* go(c, 19);                                                        // wait by the east gate, ahead of the stone
+  c.flag('water_at_gate');
   yield* until(c, () => c.ent('eg').s.open >= 90, 0, 1500, 'fire on the bridge');
   yield* bound(c, 7);                                                      // home over Fire's bridge, hopping him
   c.flag('water_home');
@@ -46,8 +48,9 @@ const fire = function* (c) {
   yield* waitFlag(c, 'water_holds');
   yield* bound(c, 8);                                                      // over the deck, hopping Water, to the torch
   yield* until(c, () => c.ent('torch').s.on === 1, IN_LEFT, 60, 'the torch');
-  yield* until(c, () => c.player('water').x > 18.5 * TILE, 0, 1500, 'water back out');
-  yield* go(c, 14);                                                        // hold the bridge
+  yield* go(c, 10);                                                        // off the deck: it would shut the cell
+  yield* waitFlag(c, 'stone_out');
+  yield* go(c, 14);                                                        // now hold the bridge
   yield* until(c, () => stoneX(c) < 16.2, 0, 4000, 'the stone on the bridge');
   yield* go(c, 9);                                                         // step home ahead of it
   yield* until(c, () => c.ent('g').s.open >= 90, 0, 3000, 'the gate');
@@ -57,6 +60,9 @@ const fire = function* (c) {
 /** Earth: pushes the stone home once the flames are out and somebody holds the bridge. */
 const earth = function* (c) {
   yield* waitFlag(c, 'flames_out');
+  yield* waitFlag(c, 'water_at_gate');
+  yield* until(c, () => stoneX(c) <= 21, IN_LEFT, 2000, 'the stone out of the cell');
+  c.flag('stone_out');
   yield* waitFlag(c, 'water_home');
   yield* until(c, () => c.ent('stone').s.x <= 12 * TILE + 2, IN_LEFT, 3000, 'the stone onto the scale');
   yield* until(c, () => c.ent('g').s.open >= 90, 0, 600, 'the gate');

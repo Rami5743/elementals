@@ -7,11 +7,11 @@ flooded crawl under the floor. Water lays the bridge for Fire, Fire lights the h
 Water goes back out to douse the flames, and Fire holds the bridge while the stone comes home onto the heavy plate.
 
 ## What passes
-level.json validates; the first solution runs to tick ~1357 (about 23 s).
+level.json validates; check passes the solution (24.7 s, no gems yet) with a second cell door that the deck shuts.
 
 ## What fails
-`earth died at tick 1357 (x=5.38)`: Earth's hop over the sludge tile under gate G fell short. Fixed with a full
-jump from x=7 (next run will tell). No NOTES.md, meta.json, shortcuts or recovery yet.
+Nothing fails in check; the level is under 30 s (24.7 s).
+No NOTES.md, meta.json, gems, shortcuts or recovery yet.
 
 ## Next
-Get check green; the level is short (~23 s), so add a real second phase; then NOTES, meta, shortcuts, recovery.
+Second phase: Fire must sit in a lava seat in the east while the stone leaves the cell, so Water has to swim home twice.
