@@ -18655,3 +18655,65 @@ Entities:
   X  exit_air     exit       at (26,5)  air
   X  exit_water   exit       at (38,18)  water
 ```
+
+## Laid From Home (`laid_from_home`) — 3p, core `the-bridge-home-grows-only-from-home-so-the-swimmer-lays-it`
+
+```
+Laid From Home (laid_from_home) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  #.....##.*....##########################
+11  #.XXX.##......ppppD..........D.F...*...#
+12  #.XXX.D..t....ppppD........*.D.F.......#
+13  ###########p..ppppD.@...@....D.F.O..@..#
+14  ############=#DDDD####=##=##############
+15  ############...........##.....p#########
+16  ############WWWWWWWWWW####LLLL##########
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (20,13)  water (24,13)  earth (36,13)
+Entities:
+  D  bridge       door       at (14,14)  4x1  <- deck_14_11, deck_14_12, deck_14_13, deck_15_11, deck_15_12, deck_15_13, deck_16_11, deck_16_12, deck_16_13, deck_17_11, deck_17_12, deck_17_13  invert
+  p  deck_14_11   plate      at (14,11)  -> bridge, eg
+  p  deck_14_12   plate      at (14,12)  -> bridge, eg
+  p  deck_14_13   plate      at (14,13)  -> bridge, eg
+  p  deck_15_11   plate      at (15,11)  -> bridge, eg
+  p  deck_15_12   plate      at (15,12)  -> bridge, eg
+  p  deck_15_13   plate      at (15,13)  -> bridge, eg
+  p  deck_16_11   plate      at (16,11)  -> bridge, eg
+  p  deck_16_12   plate      at (16,12)  -> bridge, eg
+  p  deck_16_13   plate      at (16,13)  -> bridge, eg
+  p  deck_17_11   plate      at (17,11)  -> bridge, eg
+  p  deck_17_12   plate      at (17,12)  -> bridge, eg
+  p  deck_17_13   plate      at (17,13)  -> bridge, eg
+  D  eg           door       at (18,11)  1x3  <- deck_14_11, deck_14_12, deck_14_13, deck_15_11, deck_15_12, deck_15_13, deck_16_11, deck_16_12, deck_16_13, deck_17_11, deck_17_12, deck_17_13
+  D  g            door       at (6,12)  <- hp
+  p  hp           plate      at (11,13)  -> g  weight heavy
+  t  torch        torch      at (9,12)  -> cell
+  p  seat         plate      at (30,15)  -> cell
+  D  cell         door       at (29,11)  1x3  <- torch, seat (needs 2)
+  F  flames       firewall   at (31,11)  1x3
+  O  stone        boulder    at (33,13)
+  "  sign_21      sign       at (19,11)  "The bridge only grows from home."
+  *  gem_22       gem        at (27,12)  fire
+  *  gem_23       gem        at (9,10)  water
+  *  gem_24       gem        at (35,11)  earth
+  X  exit_25      exit       at (2,11)  water
+  X  exit_26      exit       at (3,11)  earth
+  X  exit_27      exit       at (4,11)  fire
+```

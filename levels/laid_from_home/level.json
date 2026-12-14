@@ -12,9 +12,9 @@
  ],
  "parTicks": 3300,
  "hints": [
-  "Watch the bridge: it appears under whoever walks out from home, and never from the east.",
-  "Only Water can get home without the bridge: the crawl under the floor is full of water.",
-  "The cell wants the torch lit and Fire in his seat at once, so when the stone comes out nobody is home: Water swims home again."
+  "Look under the floor: there are two crawls, one full of water and one full of lava.",
+  "Only someone standing on the bridge from the home side keeps it there, and only Water can get home without it.",
+  "Water swims home and lays the bridge for Fire; Fire lights the torch and sits in his seat; then nobody is home, so Water swims home again for the stone."
  ],
  "tiles": [
   "########################################",
@@ -246,6 +246,12 @@
    "type": "boulder",
    "x": 33,
    "y": 13
+  },
+  {
+   "type": "sign",
+   "x": 19,
+   "y": 11,
+   "text": "The bridge only grows from home."
   },
   {
    "type": "gem",

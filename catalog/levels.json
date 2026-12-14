@@ -8211,6 +8211,42 @@
   ]
  },
  {
+  "id": "laid_from_home",
+  "name": "Laid From Home",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-bridge-home-grows-only-from-home-so-the-swimmer-lays-it",
+  "ideas": [
+   "bridge-there-only-under-a-load",
+   "swimmer-lays-the-bridge-home",
+   "twist-order"
+  ],
+  "order": 427,
+  "line": "a bridge that only home can lay. The deck over the pit is a wide door that exists only while something is over it, and it is hinged on the home bank, so it grows under whoever walks out from home and never under anyone coming from the east (whose gate stays shut while the deck is empty). Every return therefore needs somebody already home, standing on the deck. The only way home without it is a crawl under the floor flooded with water, so Water is the bridge-layer: she goes home first, alone, every time nobody else is there.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:firewall",
+   "ent:plate",
+   "ent:torch",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "landing_party",
   "name": "Landing Party",
   "source": "mine",

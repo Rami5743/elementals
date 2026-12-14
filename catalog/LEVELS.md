@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 332 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 333 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (113)
@@ -621,7 +621,7 @@ Totals: 79 campaign levels, 332 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (113)
+## 3 players — this repo (114)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1072,6 +1072,10 @@ Totals: 79 campaign levels, 332 in this repo, of which 11 now ship in the campai
   - idea: a door held open from upstairs. A closing portcullis stops on the first body in its slot, and that body does not have to be on the floor: a player standing at the very lip of a ledge halfway up, leaning a few pixels out over the slot, takes the door on their head, and every doorway below them stays open for as long as they stand there. The floor can never hold it.
   - ideas: door-held-from-upstairs, machine-strands-operator, twist-order
   - features: ent:door ent:fan ent:plate opt:fan:lifts-air opt:heavy-plate tile:lava tile:mist tile:one-way
+- **Laid From Home** `laid_from_home` (3p: fire+water+earth) core=`the-bridge-home-grows-only-from-home-so-the-swimmer-lays-it` challenge=mind par=3300
+  - idea: a bridge that only home can lay. The deck over the pit is a wide door that exists only while something is over it, and it is hinged on the home bank, so it grows under whoever walks out from home and never under anyone coming from the east (whose gate stays shut while the deck is empty). Every return therefore needs somebody already home, standing on the deck. The only way home without it is a crawl under the floor flooded with water, so Water is the bridge-layer: she goes home first, alone, every time nobody else is there.
+  - ideas: bridge-there-only-under-a-load, swimmer-lays-the-bridge-home, twist-order
+  - features: ent:boulder ent:door ent:firewall ent:plate ent:torch opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:lava tile:one-way tile:water
 
 ## 3 players — campaign (30)
 
