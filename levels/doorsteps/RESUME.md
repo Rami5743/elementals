@@ -16,11 +16,13 @@ between rooms). Each home has a hatch down a 4-tile shaft into the crawl (a way 
 every wrong order costs a trip, never the level. No ice blocks, firewalls or cracked floors.
 
 ## What passes
-Nothing built yet: design only.
+level.json validates; the first solution runs: check says solved in 28.3 s, no deaths, nobody can idle.
+Probe confirmed the core: an outer door shuts onto the stack standing in the carrier's own liquid and
+waits; the rider walks off through the opened inner door; the carrier walks back out.
 
 ## What fails
-n/a
+Nothing in check yet except the NOTES.md warning. No gems, no shortcuts, no recovery.mjs yet.
 
 ## Next
-Probe: door closing on a player standing in their own one-tile liquid rests on their head; on a stack;
-rider steps off east through the opened inner door; Fire stands on a frozen pool. Then gen.mjs.
+Gems (tools/gem-spots.mjs), shortcut scripts (non-owner in a doorstep, wrong carrier, three-stack,
+the crawl/shafts), NOTES.md, meta.json, recovery.mjs. Generator: scratchpad doorsteps/gen.mjs.
