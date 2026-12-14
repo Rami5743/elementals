@@ -8,11 +8,11 @@ while nobody holds it. Fire goes up first alone to light the torch, comes back d
 winds the gale a second time; Water stays below holding the breeze that brings Air up last.
 
 ## What passes
-check: no problems, 28.1 s, 4/4 gems, 4 shortcuts fail for the right reasons; recovery.mjs 3/3; novelty PASS (invented:
-clock-wound-only-in-passing); audit ok. NOTES.md (with the under-30 s length line), meta.json (order 425), hints written.
+Everything: check no problems (28.1 s, 4/4 gems, 4 shortcuts fail), recovery.mjs 3/3, novelty PASS (invented),
+audit ok, build.mjs and catalog.mjs run and committed.
 
 ## What fails
-Nothing known.
+Nothing.
 
 ## Next
-Run tools/build.mjs and tools/catalog.mjs, commit the generated files with the level, push.
+Done. Only player feedback remains (play link in play-link.txt).

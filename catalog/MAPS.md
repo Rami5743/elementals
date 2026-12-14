@@ -18504,3 +18504,52 @@ Entities:
   X  exit_21      exit       at (30,9)  air
   X  exit_22      exit       at (33,9)  water
 ```
+
+## Rewind (`rewind`) — 4p, core `air-winds-the-gales-clock-by-being-pumped-past-its-turbine`
+
+```
+Rewind (rewind) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #^^..........................*...^######
+ 4  #^^.........*....................^######
+ 5  #^^....X......X...........X......^######
+ 6  #^^#...X..t...X...........X.....#^######
+ 7  #^^##############################^######
+ 8  #^^##############################^######
+ 9  #^^##############################^######
+10  #^^##############################^######
+11  #^^##############################^######
+12  #^^##############################T######
+13  #^^##############################^######
+14  #^^##############################^######
+15  #^^##############################^######
+16  #^^##############################^######
+17  #^^###...................*.....##^##.*.#
+18  #^^............................##^##..X#
+19  #^^.....@..@..@..@.........p.....^.D.pX#
+20  #LLLLL##############################WW##
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (8,19)  water (11,19)  earth (14,19)  air (17,19)
+Entities:
+  ^  gale         fan        at (1,3)  2x17  <- clock  strength 2.7
+  ^  breeze       fan        at (33,3)  1x17  <- post, pad  strength 0.9
+  T  clock        turbine    at (33,12)  -> gale  duration 120
+  p  post         plate      at (27,19)  -> breeze  weight heavy
+  p  pad          plate      at (37,19)  -> breeze
+  t  torch        torch      at (10,6)  -> pocket
+  D  pocket       door       at (35,19)  <- torch
+  *  gem_fire     gem        at (12,4)  fire
+  *  gem_water    gem        at (37,17)  water
+  *  gem_earth    gem        at (25,17)  earth
+  *  gem_air      gem        at (29,3)  air
+  X  exit_earth   exit       at (14,5)  earth
+  X  exit_fire    exit       at (7,5)  fire
+  X  exit_air     exit       at (26,5)  air
+  X  exit_water   exit       at (38,18)  water
+```

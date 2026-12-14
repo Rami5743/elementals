@@ -10648,6 +10648,42 @@
   ]
  },
  {
+  "id": "rewind",
+  "name": "Rewind",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "motor",
+  "core": "air-winds-the-gales-clock-by-being-pumped-past-its-turbine",
+  "ideas": [
+   "clock-wound-only-in-passing",
+   "one-touch-is-a-press-then-a-release",
+   "fan-passenger",
+   "twist-undo"
+  ],
+  "order": 425,
+  "line": "a clock that is wound only in passing. The gale's turbine hangs halfway up a breeze shaft that only Air rides, so nobody can stand at it. Its 2-second run-down is shorter than any climb, so every ride has to be wound by pumping Air past it: the breeze is let go so she falls back through the turbine, then held again so she rises through it once more.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:water"
+  ]
+ },
+ {
   "id": "rockfall",
   "name": "Rockfall",
   "source": "mine",
