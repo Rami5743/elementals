@@ -1,0 +1,118 @@
+{
+  "id": "lean_in",
+  "name": "Lean In",
+  "order": 423,
+  "description": "A falling door stops on whoever leans into its slot, even halfway up.",
+  "supports": [
+    [
+      "fire",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "Earth's plate raises the first door, but it drops long before Earth can reach it. Somebody has to keep it up for him.",
+    "A closing door comes to rest on whoever is in its slot. Lean into the slot from a ledge halfway up and the doorway underneath stays open.",
+    "Fire leans into the first door from his lava ledge, which also raises the second door. Air leans into the second door from her mist ledge before Fire lets go."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#....................###################",
+    "#.#################..###################",
+    "#.#########.#######..###################",
+    "#.#########.#####......#################",
+    "#.#########.#####......#####.###########",
+    "#............................###########",
+    "#...........LL###==..==###VV.###########",
+    "#...........##............##.###########",
+    "###########........==........###########",
+    "###########..................###########",
+    "############################...........#",
+    "############################...........#",
+    "############################...........#",
+    "############################...........#",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      5,
+      12
+    ],
+    "fire": [
+      7,
+      12
+    ],
+    "air": [
+      9,
+      12
+    ]
+  },
+  "entities": [
+    {
+      "id": "k1",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 3,
+      "y": 12,
+      "targets": [
+        "p1"
+      ]
+    },
+    {
+      "id": "p1",
+      "type": "door",
+      "x": 11,
+      "y": 7,
+      "h": 6
+    },
+    {
+      "id": "f1",
+      "type": "plate",
+      "x": 12,
+      "y": 10,
+      "targets": [
+        "p2"
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "door",
+      "x": 28,
+      "y": 9,
+      "h": 6
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 1,
+      "y": 5,
+      "h": 8,
+      "strength": 0.9
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 33,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 37,
+      "y": 17
+    }
+  ]
+}
