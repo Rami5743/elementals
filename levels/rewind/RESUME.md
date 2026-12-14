@@ -11,7 +11,7 @@ winds the gale a second time; Water stays below holding the breeze that brings A
 `check`: solved in 25.2 s with the 2 s clock (each ride needs Air pumped through the turbine twice); all four needed.
 
 ## What fails
-Nothing in check. Missing: gems, shortcuts, recovery.mjs, NOTES/meta, and the solve is under 30 s.
+Nothing in check; 4 shortcut scripts fail for the right reasons. Missing: gems, recovery.mjs, NOTES/meta, par, hints. Solve 27.2 s.
 
 ## Next
 Plan a further real phase toward 30 s; gems via tools/gem-spots.mjs; shortcut scripts (Earth rides the first wind,
