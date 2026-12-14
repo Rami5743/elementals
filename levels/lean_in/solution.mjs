@@ -46,12 +46,24 @@ export function* downStairs(c) {
   if (ROW(c) !== 15) throw new Error(`${c.me.element} not down in the hall (row ${ROW(c)})`);
 }
 
+/** Air steps into her breeze (with or without Fire on her head) and rides it to the crawl at row 5. */
+export function* rideBreeze(c) {
+  yield* until(c, () => c.me.y < 6.2 * TILE, IN_LEFT, 400, 'the top of the breeze');
+}
+/** Along the crawl over the first door and down its hole onto the low stair step (x 19-20, row 13). */
+export function* crawlAndDrop(c) {
+  yield* go(c, 18.5);
+  yield* until(c, () => c.tx >= 19.45, IN_RIGHT, 60, 'over the hole');
+  yield* until(c, () => c.me.grounded === 1 && ROW(c) === 13, 0, 200, 'the low stair step');
+}
+
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  yield* go(c, 3);                                          // onto the heavy plate: the first door rises
-  c.flag('k1');
+  yield* go(c, 4);                                          // onto the heavy plate: the first door rises
   yield* until(c, () => c.has('fireLeans') && c.has('airLeans'), 0, 4000, 'both leaning');
   yield* dropThroughFirst(c);                               // the door is resting on Fire's head
+  yield* go(c, 16);
+  yield* jump(c, 0, { hold: 12 });                          // his gem, under Fire's ledge
   yield* dropThroughSecond(c);                              // the second door is up while Fire stands on his ledge
   c.flag('earthEast');
   yield* go(c, 35);
@@ -59,9 +71,16 @@ const earth = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* until(c, () => c.has('airThrough'), 0, 900, 'Air through');
-  yield* dropThroughFirst(c);
-  yield* climbStairs(c, true);
+  yield* until(c, () => c.has('airReady'), 0, 600, 'Air ready');
+  yield* jump(c, -1, { steerUntil: 2.5 });                  // onto Air's head
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'on Air');
+  c.flag('fireOn');
+  yield* until(c, () => c.me.y < 5.1 * TILE, 0, 400, 'the top of the breeze');
+  yield* crawlAndDrop(c);                                   // past his gem in the crawl
+  yield* jump(c, -1, { steerUntil: 18 });
+  yield* until(c, () => c.me.grounded === 1 && ROW(c) === 11, 0, 120, 'the high step');
+  c.flag('fireUp');
+  yield* until(c, () => up(c, 'p1'), 0, 600, 'the first door up');
   yield* go(c, 14);
   yield* lean(c, -1, 12.12);                                // centre over the lava lip, leaning into the slot
   c.flag('fireLeans');
@@ -75,12 +94,16 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* until(c, () => up(c, 'p1'), 0, 600, 'the first door');
-  yield* dropThroughFirst(c);
-  yield* go(c, 24);
-  c.flag('airThrough');
-  yield* until(c, () => c.player('fire').y < 11 * TILE, 0, 900, 'Fire up the stairs');
-  yield* climbStairs(c, false);
+  c.flag('airReady');
+  yield* until(c, () => c.has('fireOn'), 0, 600, 'Fire aboard');
+  yield* rideBreeze(c);                                     // Fire rides up on her head
+  yield* until(c, () => c.player('fire').x > 3 * TILE, 0, 300, 'Fire off into the crawl');
+  yield* until(c, () => c.me.y < 5.1 * TILE, IN_LEFT, 200, 'the crawl');
+  yield* go(c, 12);                                         // past her gem
+  yield* until(c, () => c.has('fireUp'), 0, 900, 'Fire up the stairs');
+  yield* crawlAndDrop(c);
+  yield* jump(c, 1, { steerUntil: 22 });
+  yield* until(c, () => c.me.grounded === 1 && ROW(c) === 11, 0, 120, 'the high step');
   yield* go(c, 25);
   yield* until(c, () => up(c, 'p2', 140), 0, 2000, 'the second door up');
   yield* lean(c, 1, 27.9);
@@ -91,29 +114,45 @@ const air = function* (c) {
 };
 
 // ---- Shortcuts that must fail -------------------------------------------------------------
-/** Earth on the plate while both partners drop through, then a run for the closing door. */
-const earthRuns = function* (c) {
-  yield* go(c, 3);
-  yield* until(c, () => c.player('air').y > 13 * TILE && c.player('fire').y > 13 * TILE, 0, 900, 'both through');
-  yield* until(c, () => c.me.y > 13 * TILE, IN_RIGHT, 400, 'the first slot before the door shuts');
+const inHall = (c, e) => c.player(e).y > 13 * TILE && c.player(e).x > 11 * TILE;
+/** Fire up the breeze on Air's head, along the crawl and down to the middle hall floor. */
+const fireToHall = function* (c) {
+  yield* until(c, () => c.has('airReady'), 0, 600, 'Air ready');
+  yield* jump(c, -1, { steerUntil: 2.5 });
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'on Air');
+  c.flag('fireOn');
+  yield* until(c, () => c.me.y < 5.1 * TILE, 0, 400, 'the top of the breeze');
+  yield* crawlAndDrop(c);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && ROW(c) === 15, 0, 120, 'the hall floor');
+  yield* go(c, 15);
 };
-const fireDropsAndWaits = function* (c) {
-  yield* until(c, () => c.has('airThrough'), 0, 900, 'Air through');
-  yield* dropThroughFirst(c);
-  yield* go(c, 16);
-};
-const airDropsAndWaits = function* (c) {
-  yield* until(c, () => up(c, 'p1'), 0, 600, 'the first door');
-  yield* dropThroughFirst(c);
+const airToHall = function* (c) {
+  c.flag('airReady');
+  yield* until(c, () => c.has('fireOn'), 0, 600, 'Fire aboard');
+  yield* rideBreeze(c);
+  yield* until(c, () => c.player('fire').x > 3 * TILE, 0, 300, 'Fire off into the crawl');
+  yield* until(c, () => c.me.y < 5.1 * TILE, IN_LEFT, 200, 'the crawl');
+  yield* until(c, () => inHall(c, 'fire'), 0, 900, 'Fire in the hall');
+  yield* crawlAndDrop(c);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && ROW(c) === 15, 0, 120, 'the hall floor');
   yield* go(c, 24);
   c.flag('airThrough');
+};
+/** Earth on the plate while both partners go over to the middle, then a run for the closing door. */
+const earthRuns = function* (c) {
+  yield* go(c, 4);
+  yield* until(c, () => inHall(c, 'fire') && c.has('airThrough'), 0, 1500, 'both in the middle');
+  yield* until(c, () => c.me.y > 13 * TILE, IN_RIGHT, 400, 'the first slot before the door shuts');
 };
 
 /** A doorstop on the west floor: Fire stands at the edge of the slot, Earth right behind him, and
  *  they walk on together so Earth is under the door the moment Fire drops out from under it. */
 const fireDoorstop = function* (c) {
-  yield* until(c, () => c.has('airThrough'), 0, 900, 'Air through');
   yield* go(c, 10.2);
+  c.flag('firePast');
+  yield* until(c, () => up(c, 'p1'), 0, 600, 'the first door');
   yield* lean(c, 1, 10.95);                                 // overhanging the slot from the west floor
   c.flag('fireAtEdge');
   yield* until(c, () => c.player('earth').x + 26 >= c.me.x - 1 && c.player('earth').y > 11 * TILE, 0, 900, 'Earth behind');
@@ -121,22 +160,53 @@ const fireDoorstop = function* (c) {
   yield* go(c, 16);
 };
 const earthTailgates = function* (c) {
-  yield* go(c, 3);
+  yield* until(c, () => c.has('firePast'), 0, 900, 'Fire past');
+  yield* go(c, 4);
   yield* until(c, () => c.has('fireAtEdge'), 0, 900, 'Fire at the edge');
   yield* wait(c, 30);
-  yield* until(c, () => c.player('earth').x > 13 * TILE || c.me.y > 13 * TILE, IN_RIGHT, 400, 'through on Fire\'s heels');
+  yield* until(c, () => c.me.y > 13 * TILE, IN_RIGHT, 400, 'through on Fire\'s heels');
   yield* go(c, 16);
 };
-
-/** Fire leans and Earth goes through both doors, but Air never leans into the second door, so it
- *  shuts as Fire leaves his ledge. */
-const airStaysDown = function* (c) {
-  yield* until(c, () => up(c, 'p1'), 0, 600, 'the first door');
-  yield* dropThroughFirst(c);
+const airAlone = function* (c) {
+  yield* rideBreeze(c);
+  yield* until(c, () => c.me.y < 5.1 * TILE, IN_LEFT, 200, 'the crawl');
+  yield* crawlAndDrop(c);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && ROW(c) === 15, 0, 120, 'the hall floor');
   yield* go(c, 24);
-  c.flag('airThrough');
+};
+
+/** Fire leans and Earth goes through both doors, but Air stays on the hall floor instead of
+ *  leaning into the second door, so it shuts as Fire leaves his ledge. */
+const airStaysDown = function* (c) {
+  c.flag('airReady');
+  yield* until(c, () => c.has('fireOn'), 0, 600, 'Fire aboard');
+  yield* rideBreeze(c);
+  yield* until(c, () => c.player('fire').x > 3 * TILE, 0, 300, 'Fire off into the crawl');
+  yield* until(c, () => c.me.y < 5.1 * TILE, IN_LEFT, 200, 'the crawl');
+  yield* until(c, () => c.has('fireUp'), 0, 900, 'Fire up the stairs');
+  yield* crawlAndDrop(c);
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && ROW(c) === 15, 0, 120, 'the hall floor');
+  yield* go(c, 24);
   c.flag('airLeans');                                       // a lie: she stays on the hall floor
 };
+
+/** Earth climbs onto Air's head and she steps into her breeze, to carry him over the first door. */
+const airCarriesEarth = function* (c) {
+  c.flag('airReady');
+  yield* until(c, () => c.has('earthOn'), 0, 600, 'Earth aboard');
+  yield* rideBreeze(c);
+};
+const earthRidesAir = function* (c) {
+  yield* until(c, () => c.has('airReady'), 0, 600, 'Air ready');
+  yield* go(c, 3.6);
+  yield* jump(c, -1, { steerUntil: 2.5 });
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'on Air');
+  c.flag('earthOn');
+  yield* until(c, () => c.me.y < 5.1 * TILE, 0, 600, 'the crawl on Air\'s head');
+};
+const fireWaits = function* (c) { yield* go(c, 8); };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
@@ -144,8 +214,9 @@ export const solutions = {
     elements: ['fire', 'earth', 'air'],
     scripts: { fire, earth, air },
     shortcuts: [
-      { name: 'Earth runs for the closing door', scripts: { fire: fireDropsAndWaits, earth: earthRuns, air: airDropsAndWaits } },
-      { name: 'Fire holds the first door from the floor and Earth follows on his heels', scripts: { fire: fireDoorstop, earth: earthTailgates, air: airDropsAndWaits } },
+      { name: 'Earth runs for the closing door', scripts: { fire: fireToHall, earth: earthRuns, air: airToHall } },
+      { name: 'Fire holds the first door from the floor and Earth follows on his heels', scripts: { fire: fireDoorstop, earth: earthTailgates, air: airAlone } },
+      { name: 'Earth rides Air up her breeze, over the first door', scripts: { fire: fireWaits, earth: earthRidesAir, air: airCarriesEarth } },
       { name: 'Nobody leans into the second door before Fire leaves his ledge', scripts: { fire, earth, air: airStaysDown } },
     ],
   }],

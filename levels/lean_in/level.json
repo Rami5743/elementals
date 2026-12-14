@@ -41,16 +41,16 @@
     "########################################"
   ],
   "spawns": {
-    "earth": [
-      5,
+    "air": [
+      2,
       12
     ],
     "fire": [
-      7,
+      3,
       12
     ],
-    "air": [
-      9,
+    "earth": [
+      6,
       12
     ]
   },
@@ -59,7 +59,7 @@
       "id": "k1",
       "type": "plate",
       "weight": "heavy",
-      "x": 3,
+      "x": 4,
       "y": 12,
       "targets": [
         "p1"
@@ -95,6 +95,27 @@
       "y": 5,
       "h": 8,
       "strength": 0.9
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 14,
+      "y": 5
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 7,
+      "y": 5
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 16,
+      "y": 12
     },
     {
       "type": "exit",
