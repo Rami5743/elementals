@@ -15,7 +15,7 @@ U (x 2-7): G2 column bottom = plate P (inverted to G2), crawl west scrapes Fire'
 Fire's exit at the crawl's end, Air's exit on the ledge above the crawl.
 
 ## What passes
-Full solution runs: solved in 24.9 s, no deaths, both idle tests pass. Hatted Fire sinks in the
+Full solution runs: solved in 25.3 s with both gems, par 3300, no deaths, both idle tests pass.
 2.7 downwell; hatted Air rises in the 2.7 updraft (core verified in the real map).
 
 ## What fails

@@ -16,9 +16,11 @@ function* rideUp(c) {
   yield* until(c, () => feet(c) < 3.2, 0, 400, 'the top of the updraft');
   yield* until(c, () => c.tx <= 23.4 && c.me.grounded === 1, IN_LEFT, 200, 'the balcony');
 }
-function* offBalcony(c, x) {
+function* offBalcony(c, x, glide = false) {
   yield* until(c, () => c.tx <= 21.3, IN_LEFT, 200, 'the balcony edge');
-  yield* until(c, () => c.me.grounded === 1 && feet(c) > 11.5, IN_LEFT, 300, 'the hall floor');
+  if (glide) yield* wait(c, 1, IN_LEFT | IN_JUMP); // off the edge already: a fresh Jump press in the air is the glide
+  if (glide) yield* until(c, () => c.tx <= 14.3, IN_LEFT | IN_JUMP, 300, 'the glide past the gem');
+  yield* until(c, () => c.me.grounded === 1 && feet(c) > 11.5, glide ? 0 : IN_LEFT, 400, 'the hall floor');
   yield* go(c, x);
 }
 
@@ -45,16 +47,14 @@ const fire = function* (c) {
   yield* rideUp(c);
   yield* until(c, () => onShelf(c), 0, 1500, 'the crate on the shelf');
   yield* until(c, () => c.player('air').x / TILE > 14.5 && c.player('air').grounded === 1, 0, 600, 'Air out of the way');
-  yield* offBalcony(c, 14);
+  yield* offBalcony(c, 15);
+  yield* jump(c, 0); // the gem over the hall floor
   yield* until(c, () => Math.abs(c.tx - crateTx(c)) < 0.15, c.tx > crateTx(c) ? IN_LEFT : IN_RIGHT, 200, 'under the crate');
   yield* wait(c, 3);
   // 6. Take the crate off the shelf: jump up through it.
   yield* jump(c, 0);
-  yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing');
-  yield* jump(c, -1, { steerUntil: 10 });
-  yield* go(c, 9.5);
-  // 7. Hop the step and walk into the downwell: the hat keeps the wind off.
-  yield* jump(c, -1, { steerUntil: 7.5 });
+  yield* until(c, () => c.me.grounded === 1 && feet(c) < 10.1, 0, 100, 'landing on the shelf');
+  // 7. West along the walkway and off its end into the downwell: the hat keeps the wind off.
   yield* until(c, () => c.tx < 7.6, IN_LEFT, 200, 'over the downwell');
   yield* until(c, () => feet(c) > 17.5 && c.me.grounded === 1, 0, 300, 'the bottom of the downwell');
   // 8. Into the crawl: the roof takes the hat off onto the plate.
@@ -75,19 +75,20 @@ const air = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && feet(c) < 15.2, 0, 100, 'the stand');
   c.flag('airHatted');
   yield* rideUp(c);
-  yield* offBalcony(c, 14);
+  yield* offBalcony(c, 14, true);
   // Up through the shelf, and drop back through it: the crate stays on the shelf.
   yield* go(c, 12, { tol: 0.05 });
   yield* jump(c, 0);
   yield* until(c, () => feet(c) < 10.2 && c.me.grounded === 1, 0, 60, 'the shelf');
   yield* until(c, () => Math.abs(feet(c) - 10) < 0.02 && c.me.grounded === 1, 0, 60, 'standing on the shelf');
   yield* drop(c);
-  yield* go(c, 16);
+  yield* go(c, 18);
   // Wait for Fire to still the downwell from below, then follow him down.
   yield* until(c, () => stilled(c), 0, 3000, 'the downwell stilled');
-  yield* go(c, 9);
-  yield* jump(c, -1, { steerUntil: 7.5 });
-  yield* until(c, () => feet(c) > 16.5 && c.me.grounded === 1, IN_LEFT, 300, 'the crate at the bottom');
+  yield* go(c, 13);
+  yield* jump(c, -1, { steerUntil: 10.5 });
+  yield* until(c, () => c.tx < 7.6, IN_LEFT, 200, 'over the downwell');
+  yield* until(c, () => feet(c) > 16.5 && c.me.grounded === 1, 0, 300, 'the crate at the bottom');
   yield* jump(c, -1, { steerUntil: 5.5 });
   yield* go(c, 5);
 };
