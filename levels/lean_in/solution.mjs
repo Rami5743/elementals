@@ -36,13 +36,14 @@ export function* lean(c, dir, stopAt) {
   yield* until(c, () => (dir < 0 ? c.cx <= stopAt * TILE : c.cx >= stopAt * TILE), bits, 400, `leaning at ${stopAt}`);
   yield* wait(c, 6);
 }
-/** Down from a row-11 ledge to the hall floor by the stairs. */
+/** Down from a row-11 ledge to the hall floor by the one-way stairs. */
 export function* downStairs(c) {
   yield* go(c, c.tx < 20 ? 18 : 21.5);
-  yield* drop(c);
-  yield* until(c, () => c.me.grounded === 1 && ROW(c) === 13, 0, 120, 'the low step');
-  yield* drop(c);
-  yield* until(c, () => c.me.grounded === 1 && ROW(c) === 15, 0, 120, 'the hall floor');
+  for (let i = 0; i < 3 && ROW(c) !== 15; i++) {
+    yield* drop(c);
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on the stairs');
+  }
+  if (ROW(c) !== 15) throw new Error(`${c.me.element} not down in the hall (row ${ROW(c)})`);
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -58,10 +59,8 @@ const earth = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* until(c, () => up(c, 'p1'), 0, 600, 'the first door');
-  yield* go(c, 8.5);
+  yield* until(c, () => c.has('airThrough'), 0, 900, 'Air through');
   yield* dropThroughFirst(c);
-  c.flag('fireThrough');
   yield* climbStairs(c, true);
   yield* go(c, 14);
   yield* lean(c, -1, 12.12);                                // centre over the lava lip, leaning into the slot
@@ -76,8 +75,10 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* until(c, () => c.has('fireThrough'), 0, 900, 'Fire through');
+  yield* until(c, () => up(c, 'p1'), 0, 600, 'the first door');
   yield* dropThroughFirst(c);
+  yield* go(c, 24);
+  c.flag('airThrough');
   yield* until(c, () => c.player('fire').y < 11 * TILE, 0, 900, 'Fire up the stairs');
   yield* climbStairs(c, false);
   yield* go(c, 25);

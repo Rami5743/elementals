@@ -14,12 +14,12 @@ x=28 (door rows 9-14) | east room floor 608 (4-tile drop: nobody jumps back). Ai
 shaft + crawl from the west room to the middle (her escape if stranded west).
 
 ## What passes
-Probes: a door rests on Fire standing at a ledge lip overhanging its slot (centre 19.76-20.3 of a
-slot at x=20); the doorway below stays open. Tailgating a floor doorstop works even in a crawl, hence
-the drop-under-the-slot layout.
+check: solved in 20.8 s, no deaths, co-op idle tests pass. No gems yet, no NOTES.md.
 
 ## What fails
-No level.json yet.
+Nothing fails; missing: gems (one per player), shortcuts list, NOTES.md, recovery.mjs, meta.json,
+novelty, build/catalog. Solve time 20.8 s (< 30): needs the length line or a further phase.
 
 ## Next
-Generator at scratchpad/floe/gen.mjs, then solution.mjs.
+Shortcut scripts (Earth runs for the closing door; floor doorstop at the first slot; Fire walks on
+without Air leaning), then gem-spots, NOTES, recovery.
