@@ -121,6 +121,34 @@
       "h": 1
     },
     {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 12,
+      "y": 4
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 37,
+      "y": 17
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 25,
+      "y": 17
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 29,
+      "y": 3
+    },
+    {
       "id": "exit_earth",
       "type": "exit",
       "element": "earth",
