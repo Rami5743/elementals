@@ -26,6 +26,21 @@ function* hopTo(c, x, ready, what) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
+  yield* fireToPitB(c);
+  // Pit B: Fire is the footing.
+  yield* go(c, 29, { noHop: true });
+  yield* jump(c, 0);                                        // (his gem, between the pillars)
+  yield* go(c, 28, { noHop: true });
+  yield* waitFlag(c, 'eOnP4');
+  yield* go(c, 30, { noHop: true });
+  yield* until(c, () => c.ent('galeB').s.on === 1, 0, 2000, 'the wind');
+  yield* until(c, () => c.bottom < 4 * TILE, IN_RIGHT, 300, 'into the gale');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === WALK_TOP && c.tx > 32, IN_RIGHT, 400, 'onto the far bank');
+  yield* go(c, 35, { noHop: true });
+};
+
+/** Fire, from the start to the floor of pit B. */
+function* fireToPitB(c) {
   // Pit A: the stone, then Earth, are the footings.
   yield* until(c, () => topThere(c, 'p1') && c.has('earthDown'), 0, 3000, 'the short pillar and Earth below');
   yield* go(c, 3, { noHop: true });
@@ -39,20 +54,24 @@ const fire = function* (c) {
   yield* go(c, 25, { noHop: true });                        // over the parked lift to the torch: lift and pit B gate
   yield* go(c, 26, { noHop: true });
   yield* until(c, () => c.bottom === PIT_FLOOR && c.me.grounded === 1, IN_RIGHT, 200, 'down into pit B');
-  // Pit B: Fire is the footing.
-  yield* go(c, 29, { noHop: true });
-  yield* jump(c, 0);                                        // (his gem, between the pillars)
-  yield* go(c, 28, { noHop: true });
-  yield* waitFlag(c, 'eOnP4');
-  yield* go(c, 30, { noHop: true });
-  yield* until(c, () => c.ent('galeB').s.on === 1, 0, 2000, 'the wind');
-  yield* until(c, () => c.bottom < 4 * TILE, IN_RIGHT, 300, 'into the gale');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === WALK_TOP && c.tx > 32, IN_RIGHT, 400, 'onto the far bank');
-  yield* go(c, 35, { noHop: true });
-};
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
+  yield* earthToTheMesa(c);
+  yield* go(c, 26, { noHop: true });
+  // Pit B: the rider.
+  yield* hopTo(c, 28, () => topThere(c, 'p4'), 'pillar 4');
+  c.flag('eOnP4');
+  yield* hopTo(c, 30, () => topThere(c, 'p5'), 'pillar 5');
+  yield* hopTo(c, 32, () => true, 'the far bank');
+  yield* go(c, 37, { noHop: true });                        // the wind key: Fire's way out of pit B
+  yield* until(c, () => c.player('fire').y < 5 * TILE && c.player('fire').x > 32 * TILE, 0, 900, 'Fire out');
+  yield* go(c, 38, { noHop: true });
+};
+
+/** Earth, from the start to the top of the mesa. */
+function* earthToTheMesa(c) {
   // Up out of the pit he needs to be in: the stone is on the bank.
   yield* go(c, 6, { noHop: true });                         // along the tunnel to the bank lift
   yield* until(c, () => c.ent('bankLift').s.y >= 20 * TILE, 0, 1200, 'the bank lift down');
@@ -79,19 +98,97 @@ const earth = function* (c) {
   yield* until(c, () => c.ent('lift').s.y >= 20 * TILE, 0, 1200, 'the lift down');
   yield* leap(c, 22);                                       // onto the lift, a step up
   yield* until(c, () => c.bottom === WALK_TOP && c.me.grounded === 1, 0, 1200, 'the lift up');
+}
+
+// ---- Shortcuts that must fail ----
+
+/** Earth: from the pit floor up the bank lift and over the kerb (the start of the intended run). */
+function* earthUpToTheBank(c) {
+  yield* go(c, 6, { noHop: true });
+  yield* until(c, () => c.ent('bankLift').s.y >= 20 * TILE, 0, 1200, 'the bank lift down');
+  yield* leap(c, 5);
+  yield* until(c, () => c.bottom === WALK_TOP && c.me.grounded === 1, 0, 1200, 'the bank lift up');
+  yield* leap(c, 6);
+  yield* go(c, 7, { noHop: true });
+}
+
+/** 1. Earth leaves the stone on the bank and is the short pillar's footing himself. */
+const earthFootsTheShortPillar = function* (c) {
+  yield* earthUpToTheBank(c);
+  yield* leap(c, 10);                                       // over the stone
+  yield* until(c, () => c.tx >= 11.4, IN_RIGHT, 120, 'over the well');
+  yield* until(c, () => c.bottom === 9 * TILE && c.me.grounded === 1, 0, 200, 'down into the well');
+  yield* go(c, 12, { noHop: true });                        // on the short pillar's plate
+  c.flag('earthDown');
+  yield* waitFlag(c, 'onP1');
+  yield* until(c, () => c.bottom === PIT_FLOOR && c.me.grounded === 1, IN_RIGHT, 200, 'off the plinth');
+  yield* go(c, 15, { noHop: true });                        // as fast as he can, under pillar 2
+  yield* waitFlag(c, 'onP2');
+  yield* go(c, 18, { noHop: true });
+};
+const fireOntoTheShortPillar = function* (c) {
+  yield* until(c, () => topThere(c, 'p1') && c.has('earthDown'), 0, 3000, 'the short pillar');
+  yield* go(c, 3, { noHop: true });
+  yield* leap(c, 6);
+  yield* leap(c, 9);                                        // over the stone Earth left on the bank
+  yield* go(c, 12, { noHop: true });
+  c.flag('onP1');
+  yield* hopTo(c, 15, () => topThere(c, 'p2'), 'pillar 2');  // the short pillar is gone long before
+  c.flag('onP2');
+  yield* hopTo(c, 18, () => topThere(c, 'p3'), 'pillar 3');
+  yield* hopTo(c, 21, () => true, 'the mesa');
+};
+
+/** 2. No stone, no short pillar: Fire jumps from the bank straight to pillar 2 over Earth. */
+const earthUnderPillar2 = function* (c) {
+  yield* go(c, 15, { noHop: true });
+  yield* waitFlag(c, 'onP2');
+  yield* go(c, 18, { noHop: true });
+};
+const fireJumpsToPillar2 = function* (c) {
+  yield* until(c, () => topThere(c, 'p2'), 0, 600, 'pillar 2');
+  yield* go(c, 3, { noHop: true });
+  yield* leap(c, 6);
+  yield* leap(c, 9);                                        // over the stone
+  yield* until(c, () => c.tx >= 10.6, IN_RIGHT, 120, 'the bank edge');  // bank to pillar 2 is four tiles of gap
+  yield* leap(c, 15);
+  if (c.bottom !== WALK_TOP) throw new Error(`fire fell short of pillar 2 (at ${c.tx.toFixed(2)}, ${(c.bottom / TILE).toFixed(2)})`);
+  c.flag('onP2');
+  yield* hopTo(c, 18, () => topThere(c, 'p3'), 'pillar 3');
+  yield* hopTo(c, 21, () => true, 'the mesa');
+};
+
+/** 3. Earth skips the pit B tops: he hops on Fire's head in the gale shaft. Nobody holds the wind key. */
+const fireInTheGaleShaft = function* (c) {
+  yield* fireToPitB(c);
+  yield* go(c, 31, { noHop: true });
+  c.flag('fireInShaft');
+  for (;;) yield 0;                                         // stands in the shaft for as long as it takes
+};
+const earthHopsOnFire = function* (c) {
+  yield* earthToTheMesa(c);
   yield* go(c, 26, { noHop: true });
-  // Pit B: the rider.
-  yield* hopTo(c, 28, () => topThere(c, 'p4'), 'pillar 4');
-  c.flag('eOnP4');
-  yield* hopTo(c, 30, () => topThere(c, 'p5'), 'pillar 5');
-  yield* hopTo(c, 32, () => true, 'the far bank');
-  yield* go(c, 37, { noHop: true });                        // the wind key: Fire's way out of pit B
-  yield* until(c, () => c.player('fire').y < 5 * TILE && c.player('fire').x > 32 * TILE, 0, 900, 'Fire out');
+  yield* until(c, () => c.tx >= 27.4, IN_RIGHT, 120, 'over pit B');
+  yield* until(c, () => c.bottom === PIT_FLOOR && c.me.grounded === 1, 0, 200, 'down into pit B');
+  yield* waitFlag(c, 'fireInShaft');
+  yield* go(c, 30, { noHop: true });
+  yield* until(c, () => c.bottom <= PIT_FLOOR - 30 && c.me.grounded === 1, IN_RIGHT | (c.state.tick % 30 < 15 ? 16 : 0), 300, 'onto Fire');
+  for (let t = 0; t < 900; t++) { yield t % 24 < 12 ? 16 : 0; if (c.bottom <= WALK_TOP) break; }
+  if (c.bottom > WALK_TOP) throw new Error(`earth never rose out of pit B (feet at row ${(c.bottom / TILE).toFixed(2)})`);
+  yield* until(c, () => c.tx > 32 && c.me.grounded === 1, IN_RIGHT, 300, 'onto the far bank');
   yield* go(c, 38, { noHop: true });
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
-  sets: [{ elements: ['fire', 'earth'], scripts: { fire, earth } }],
+  sets: [{
+    elements: ['fire', 'earth'],
+    scripts: { fire, earth },
+    shortcuts: [
+      { name: 'Earth is the short pillar\'s footing himself and walks on to pillar 2', scripts: { fire: fireOntoTheShortPillar, earth: earthFootsTheShortPillar } },
+      { name: 'Fire jumps from the bank straight to pillar 2', scripts: { fire: fireJumpsToPillar2, earth: earthUnderPillar2 } },
+      { name: 'Earth hops up the gale on Fire\'s head instead of crossing pit B', scripts: { fire: fireInTheGaleShaft, earth: earthHopsOnFire } },
+    ],
+  }],
   roles: { 'fire,earth': { fire: 'Crosses pit A on the tops, lights the torch, then is the footing in pit B.', earth: 'Sends the stone in as the first footing and is the footing in pit A, then crosses pit B on the tops and holds the wind.' } },
 };
