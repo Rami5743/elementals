@@ -2,21 +2,27 @@
 // downwell only on Fire's.
 import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, drop, go, jump, until, wait } from '../../kit.mjs';
 
-const crate = (c) => c.ent('crate').s;
-const crateTx = (c) => (crate(c).x + 14) / TILE;
-const crateTy = (c) => crate(c).y / TILE;
-const feet = (c) => c.bottom / TILE;
-const onStand = (c) => Math.abs(crateTx(c) - 23.5) < 0.3 && crateTy(c) > 13.5 && crateTy(c) < 14.5;
-const onShelf = (c) => Math.abs(crateTx(c) - 12.5) < 0.8 && crateTy(c) > 8.5 && crateTy(c) < 9.5;
-const stilled = (c) => c.ent('downwell').s.on === 0;
+export const crate = (c) => c.ent('crate').s;
+export const crateTx = (c) => (crate(c).x + 14) / TILE;
+export const crateTy = (c) => crate(c).y / TILE;
+export const feet = (c) => c.bottom / TILE;
+export const onStand = (c) => Math.abs(crateTx(c) - 23.5) < 0.3 && crateTy(c) > 13.5 && crateTy(c) < 14.5;
+export const onShelf = (c) => Math.abs(crateTx(c) - 12.5) < 0.8 && crateTy(c) > 8.5 && crateTy(c) < 9.5;
+export const stilled = (c) => c.ent('downwell').s.on === 0;
 
 // Ride the updraft from the lava pocket and step off onto the balcony, then down into the hall.
-function* rideUp(c) {
+export function* underTheCrate(c) {
+  for (let t = 0; Math.abs(c.tx - crateTx(c)) >= 0.15; t++) {
+    if (t > 400) throw new Error(`${c.me.element} could not get under the crate (at ${c.tx.toFixed(2)})`);
+    yield c.tx > crateTx(c) ? IN_LEFT : IN_RIGHT;
+  }
+}
+export function* rideUp(c) {
   yield* until(c, () => c.tx >= 25.2, IN_RIGHT, 300, 'the updraft');
   yield* until(c, () => feet(c) < 3.2, 0, 400, 'the top of the updraft');
   yield* until(c, () => c.tx <= 23.4 && c.me.grounded === 1, IN_LEFT, 200, 'the balcony');
 }
-function* offBalcony(c, x, glide = false) {
+export function* offBalcony(c, x, glide = false) {
   yield* until(c, () => c.tx <= 21.3, IN_LEFT, 200, 'the balcony edge');
   if (glide) yield* wait(c, 1, IN_LEFT | IN_JUMP); // off the edge already: a fresh Jump press in the air is the glide
   if (glide) yield* until(c, () => c.tx <= 14.3, IN_LEFT | IN_JUMP, 300, 'the glide past the gem');
@@ -38,12 +44,12 @@ export function* fireSendsTheCrateDown(c) {
   yield* until(c, () => feet(c) > 17.5 && c.me.grounded === 1, IN_DOWN, 200, 'the lower hall');
   c.flag('fireDown');
 }
-function* fireIsTheLadder(c) {
+export function* fireIsTheLadder(c, tag = '') {
   // 4. Be Air's ladder: stand at the bank, carry her into the lava under the stand.
   yield* go(c, 21);
-  yield* until(c, () => c.has('airOn'), 0, 1200, 'Air on my head');
+  yield* until(c, () => c.has('airOn' + tag), 0, 1200, 'Air on my head');
   yield* until(c, () => c.tx >= 23.45, IN_RIGHT, 200, 'under the stand');
-  yield* until(c, () => c.has('airHatted'), 0, 600, 'Air to take the crate');
+  yield* until(c, () => c.has('airHatted' + tag), 0, 600, 'Air to take the crate');
 }
 export function* fireWearsItDown(c) {
   // 5. Up after her.
@@ -53,7 +59,7 @@ export function* fireWearsItDown(c) {
   yield* until(c, () => c.player('air').x / TILE > 14.5 && c.player('air').grounded === 1, 0, 600, 'Air out of the way');
   yield* offBalcony(c, 15);
   yield* jump(c, 0); // the gem over the hall floor
-  yield* until(c, () => Math.abs(c.tx - crateTx(c)) < 0.15, c.tx > crateTx(c) ? IN_LEFT : IN_RIGHT, 200, 'under the crate');
+  yield* underTheCrate(c);
   yield* wait(c, 3);
   // 6. Take the crate off the shelf: jump up through it.
   yield* jump(c, 0);
@@ -74,17 +80,17 @@ const fire = function* (c) {
 };
 
 // ---- Air ---------------------------------------------------------------------------------------
-function* airTakesTheCrateOffTheStand(c) {
+export function* airTakesTheCrateOffTheStand(c, tag = '') {
   yield* go(c, 16);
-  yield* until(c, () => c.has('fireDown'), 0, 3000, 'Fire back down');
-  yield* until(c, () => c.player('fire').grounded === 1 && Math.abs(c.player('fire').x / TILE - 20.6) < 0.4, 0, 600, 'Fire at the bank');
+  yield* until(c, () => c.has('fireDown' + tag), 0, 3000, 'Fire back down');
+  yield* until(c, () => c.player('fire').grounded === 1 && Math.abs(c.player('fire').x / TILE - 21.0) < 0.45, 0, 600, 'Fire at the bank');
   yield* climbOnto(c, 'fire');
-  c.flag('airOn');
+  c.flag('airOn' + tag);
   yield* until(c, () => c.player('fire').x / TILE >= 23.1, 0, 300, 'under the stand');
   // Jump off Fire's head up through the stand: the crate lands on my head and I land on the stand.
   yield* jump(c, 0);
   yield* until(c, () => c.me.grounded === 1 && feet(c) < 15.2, 0, 100, 'the stand');
-  c.flag('airHatted');
+  c.flag('airHatted' + tag);
 }
 export function* airFliesItUpAndFollows(c) {
   yield* rideUp(c);
@@ -163,7 +169,7 @@ const fireCarriesAir = function* (c) {
   yield* until(c, () => onShelf(c), 0, 1500, 'the crate on the shelf');
   yield* until(c, () => c.player('air').x / TILE > 14.5 && c.player('air').grounded === 1, 0, 600, 'Air out of the way');
   yield* offBalcony(c, 15);
-  yield* until(c, () => Math.abs(c.tx - crateTx(c)) < 0.15, c.tx > crateTx(c) ? IN_LEFT : IN_RIGHT, 200, 'under the crate');
+  yield* underTheCrate(c);
   yield* wait(c, 3);
   yield* jump(c, 0);
   yield* until(c, () => c.me.grounded === 1 && feet(c) < 10.1, 0, 100, 'landing on the shelf');

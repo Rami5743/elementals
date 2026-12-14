@@ -15,13 +15,12 @@ U (x 2-7): G2 column bottom = plate P (inverted to G2), crawl west scrapes Fire'
 Fire's exit at the crawl's end, Air's exit on the ledge above the crawl.
 
 ## What passes
-Full solution runs: solved in 25.3 s with both gems, par 3300, no deaths, both idle tests pass.
-2.7 downwell; hatted Air rises in the 2.7 updraft (core verified in the real map).
+check: no problems, solved in 25.9 s with both gems, par 3300; four shortcut scripts all fail for
+the intended reason; recovery.mjs: three cases ok.
 
 ## What fails
-No gems yet; par still 6000; no shortcut scripts, NOTES, meta, recovery.mjs.
+Nothing in check. Still to write: meta.json, NOTES.md, ideas.mjs key, signs/hints.
 
 ## Next
-Gems (tools/gem-spots.mjs), par = 2x rounded up to 300, shortcuts (Air alone to the stand,
-crate pushed into the downwell, Air rides down on Fire's hat), recovery.mjs, NOTES, meta, novelty.
-Generator: scratchpad/change_of_hats/gen.mjs (level.json is the source of truth if lost).
+meta + NOTES + coin `hat-rises-on-air-sinks-on-fire` in tools/ideas.mjs, novelty, review
+checklist, audit --fast, build.mjs, catalog.mjs. Generator: scratchpad/change_of_hats/gen.mjs.
