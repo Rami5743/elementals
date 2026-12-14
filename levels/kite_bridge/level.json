@@ -112,7 +112,7 @@
    "x": 26,
    "y": 13,
    "w": 3,
-   "duration": 300
+   "duration": 900
   },
   {
    "id": "ice",
@@ -183,6 +183,18 @@
    "y": 8
   },
   {
+   "type": "sign",
+   "x": 5,
+   "y": 7,
+   "text": "The kite holds the bridge while her wind blows."
+  },
+  {
+   "type": "sign",
+   "x": 26,
+   "y": 8,
+   "text": "Nobody can stand in the keel."
+  },
+  {
    "type": "exit",
    "element": "fire",
    "x": 32,
@@ -207,5 +219,10 @@
    "y": 9
   }
  ],
- "parTicks": 4200
+ "parTicks": 4200,
+ "hints": [
+  "Air's plate at the top of the wind is what holds the bridge, and the wind can be kept from either bank.",
+  "Water's seat has two tiles: one keeps the wind, the other freezes the pool. Sitting on the join does both, and then Fire can leave his.",
+  "Water crosses first and sits on both tiles; Fire crosses and melts the ice; Earth pushes the stone over the ice into the keel; then Water moves onto the pad alone and Air comes down."
+ ]
 }
