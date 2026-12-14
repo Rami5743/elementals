@@ -5288,6 +5288,43 @@
   ]
  },
  {
+  "id": "doorsteps",
+  "name": "Doorsteps",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "mind",
+  "core": "carried-home-over-somebody-elses-doorstep-in-a-circle",
+  "ideas": [
+   "doorstep-owner-is-the-only-wedge",
+   "carriers-in-a-circle",
+   "airlock-with-no-room",
+   "twist-order"
+  ],
+  "order": 421,
+  "line": "a doorway that belongs to whoever owns its doorstep. Every home is behind an airlock (two doors back to back on one timed key, never open together), and the floor of each outer doorway is a one-tile strip of somebody else's liquid. The outer door comes down on whoever stands in the doorway and waits on their head while the inner door opens, but only the liquid's owner can stand there, so you get home only riding on that partner's head. The carrying runs in a circle, and the circle has to be cut once, from inside a home.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:freezepad",
+   "ent:pool",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "doorstop",
   "name": "Doorstop",
   "source": "mine",
