@@ -24,40 +24,42 @@ const fire = function* (c) {
   yield* until(c, () => waterSeated(c), 0, FOREVER, 'Water to take over the wind');
   yield* jump(c, 1, { hold: 14, steerUntil: 3 }); // out of the seat
   yield* until(c, () => bridgeUp(c), 0, FOREVER, 'the bridge');
-  yield* go(c, 30); // over the bridge, down the step, over the ice
-  yield* leap(c, 32); // over the keel's hole
+  yield* go(c, 28); // over the bridge, down the step, out onto the frozen pool
+  yield* until(c, () => c.ent('ice').s.gone === 1, IN_RIGHT, 600, 'the ice block to melt');
+  yield* go(c, 29);
+  yield* leap(c, 31); // over the keel's hole, home
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* go(c, 3); // into the breeze: up to the kite plate
   yield* until(c, () => keel(c) && !on(c, 'wind') && c.me.grounded === 1, 0, FOREVER, 'the wind to drop');
-  yield* go(c, 30);
-  yield* leap(c, 32);
-  yield* go(c, 34);
+  yield* go(c, 29);
+  yield* leap(c, 31);
+  yield* go(c, 33);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* until(c, () => bridgeUp(c) && on(c, 'scale'), 0, FOREVER, 'the bridge and the seat door');
-  yield* go(c, 30); // over the bridge, past Earth and the stone, along her own pool
-  yield* leap(c, 32);
+  yield* go(c, 28); // over the bridge, past Earth and the stone, along her own pool
+  yield* leap(c, 31); // over the ice block and the keel's hole
   yield* go(c, 37.5); // onto the join of her two seat tiles: wind and freeze at once
-  yield* until(c, () => keel(c) && tileX(P(c, 'fire')) > 31, 0, FOREVER, 'the stone in the keel and Fire across');
+  yield* until(c, () => keel(c), 0, FOREVER, 'the stone in the keel and Fire across');
   yield* go(c, 38); // slide onto the pad alone: the wind drops, the ice stays
-  yield* until(c, () => tileX(P(c, 'air')) > 31, 0, FOREVER, 'Air over the ice');
-  yield* jump(c, -1, { hold: 14, steerUntil: 35 });
-  yield* go(c, 35);
+  yield* until(c, () => tileX(P(c, 'air')) > 30.5, 0, FOREVER, 'Air over the ice');
+  yield* jump(c, -1, { hold: 14, steerUntil: 36 });
+  yield* go(c, 34);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
   yield* until(c, () => bridgeUp(c), 0, FOREVER, 'the bridge');
   yield* go(c, 24); // onto the scale: the door to Water's seat opens
-  yield* until(c, () => waterSeated(c), 0, FOREVER, 'Water in her seat');
-  yield* until(c, () => keel(c) || c.tx >= 30.6, IN_RIGHT, 900, 'pushing the stone into the keel');
+  yield* until(c, () => waterSeated(c) && c.ent('ice').s.gone === 1, 0, FOREVER, 'the ice frozen and the ice block melted');
+  yield* until(c, () => keel(c) || c.tx >= 29.6, IN_RIGHT, 900, 'pushing the stone into the keel');
   yield* until(c, () => keel(c), 0, 300, 'the stone to settle');
-  yield* leap(c, 33);
+  yield* leap(c, 32);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */

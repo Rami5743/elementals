@@ -10,7 +10,7 @@ floating stone can ever press the plate that holds the bridge for good; then Wat
 wind tile (still freezing) to let the kite down and Air walks home last.
 
 ## What passes
-- level.json valid; the solution runs and `check` reports no problems: solved in 22.9 s, no gems yet.
+- level.json valid; the solution runs and `check` reports no problems: solved in 24.9 s, no gems yet. Ice block (x=29) added so Fire must cross before the stone: makes Water's relief necessary.
 
 ## What fails
 - Nothing fails. Still to do: under 30 s (look for a real extra phase), gems, shortcut scripts,
