@@ -8,11 +8,10 @@ while nobody holds it. Fire goes up first alone to light the torch, comes back d
 winds the gale a second time; Water stays below holding the breeze that brings Air up last.
 
 ## What passes
-Design only (written before any JSON).
+level.json validates; the solution runs through the first wind, the torch and Fire's return down the gale.
 
 ## What fails
-Nothing built yet.
+`earth could not reach x=3.66875 (at 6.22)`: climbOnto approached Fire from the lava side.
 
 ## Next
-Probe: Fire+Earth climb time in a 1-wide 2.7 gale; Earth surviving a fall back onto Fire in the lava foot;
-Air in a 0.9 breeze in a 1-wide shaft touching a mid-shaft turbine. Then generator + level.json.
+climbOnto(c, 'fire', 1); then the second wind, Water's pad, gems, shortcuts.
