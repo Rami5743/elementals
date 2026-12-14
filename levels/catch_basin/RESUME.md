@@ -11,9 +11,9 @@ fourth; Fire and Water then swap sides over each other's islands.
 - Commit fdff5b0: single-sump version, `check` no problems, solved in 43.1 s.
 
 ## What fails
-- Working revision (this commit): hill split by a one-tile hump into two closed stone loops (each side
-  its own sump + hoist), so no pool can be overfilled and every miss comes back. Scripts not yet
-  adapted: `air could not reach x=19 (at 20.31) by tick 1547`.
+- Split-hill revision: check no problems, 41.7 s.
+
+
 
 ## Next
-Adapt scripts to hump (Air on the hump at x=19, Earth hops it), then gems, shortcuts, recovery, NOTES.
+Gems (tools/gem-spots.mjs), shortcuts, recovery.mjs, NOTES, meta, novelty, build+catalog.

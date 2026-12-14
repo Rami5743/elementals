@@ -196,7 +196,7 @@
     },
     {
       "type": "exit",
-      "element": "earth",
+      "element": "air",
       "x": 1,
       "y": 10
     },
@@ -208,7 +208,7 @@
     },
     {
       "type": "exit",
-      "element": "air",
+      "element": "earth",
       "x": 34,
       "y": 10
     }
