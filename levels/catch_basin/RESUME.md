@@ -11,7 +11,7 @@ fourth; Fire and Water then swap sides over each other's islands.
 - Commit fdff5b0: single-sump version, `check` no problems, solved in 43.1 s.
 
 ## What fails
-- Split-hill revision: check no problems, 41.7 s.
+- Split-hill revision: check no problems, 43.6 s, 4/4 gems, par 5400.
 
 
 

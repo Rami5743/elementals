@@ -58,15 +58,20 @@ export function* crossIn(c, dir) {
 
 // Air works the gate turbine standing on the hump (x=19), the hoist turbine from x=21
 export const onHump = (c) => c.me.grounded === 1 && c.me.y < 6.5 * TILE && Math.abs(c.tx - 19.5) < 0.7;
-export function* toHump(c, from = 20) {
-  if (onHump(c)) return;
-  yield* go(c, from);
-  yield* jump(c, from < 19 ? 1 : -1, { hold: 14, steerUntil: 19.5 });
-  yield* until(c, () => onHump(c), from < 19 ? IN_RIGHT : IN_LEFT, 60, 'Air onto the hump');
+export function* toHump(c) {
+  for (let i = 0; i < 4 && !onHump(c); i++) {
+    const from = c.tx < 19.5 ? 18 : 20;
+    yield* go(c, from);
+    yield* jump(c, from < 19 ? 1 : -1, { hold: 10, steerUntil: from < 19 ? 19.2 : 19.8 });
+    yield* wait(c, 4);
+  }
+  if (!onHump(c)) throw new Error(`Air could not get onto the hump (at ${c.tx.toFixed(2)})`);
+  for (let t = 0; t < 60 && Math.abs(c.tx - 19.5) > 0.08; t++) yield c.tx < 19.5 ? IN_RIGHT : IN_LEFT;   // stand in the middle
+  yield* wait(c, 2);
 }
 export function* gateWindow(c, ready, done) {
   yield* until(c, ready, 0, 6000, 'ready for a gate window');
-  yield* toHump(c, c.tx < 19 ? 18 : 20);
+  yield* toHump(c);
   while (!done()) {
     if (c.me.grounded === 1 && gateShut(c, 'gateL')) yield* jump(c, 0);
     else yield 0;
@@ -77,6 +82,7 @@ export function* gateWindow(c, ready, done) {
 export const air = function* (c) {
   yield* gateWindow(c, () => c.has('fireReady') && c.has('earthL'), () => c.has('leftDone'));   // the pair for Fire
   yield* go(c, 15);                                    // off the hump so Earth can cross it
+  yield* jump(c, 0);                                   // the gem in the corner
   yield* until(c, () => c.has('earthKey'), 0, 3000, 'Earth across');
   yield* gateWindow(c, () => true, () => c.has('keySent'));                                      // the key, past everyone
   yield* gateWindow(c, () => c.has('waterReady') && c.has('earthR'), () => c.has('rightOne'));   // one for Water
@@ -109,8 +115,8 @@ export const earth = function* (c) {
   // across the hump and C, to send D past everyone: the key
   yield* until(c, () => P(c, 'air').x < 17 * TILE && gateShut(c, 'gateL'), 0, 600, 'Air off the hump');
   yield* go(c, 18);
-  yield* jump(c, 1, { hold: 16, steerUntil: 20.3 });   // over the hump
-  yield* go(c, 20);
+  yield* jump(c, 1, { hold: 16, steerUntil: 20.1 });   // over the hump
+  yield* go(c, 19.95, { tol: 3 });       // centre 20.45: clear of C
   yield* jump(c, 1, { hold: 14, steerUntil: 22.6 });   // over C
   yield* go(c, 23);
   c.flag('earthKey');
@@ -120,14 +126,16 @@ export const earth = function* (c) {
   // one for Water, once she is on her post
   yield* until(c, () => gateShut(c, 'gateR'), 0, 600, 'gate R shut');
   yield* go(c, 22.6);
-  yield* jump(c, -1, { hold: 14, steerUntil: 20.2 });  // back over C
-  yield* go(c, 20);
+  yield* jump(c, -1, { hold: 30, steerUntil: 20.55 }); // back over C, into the pocket by the hump
+  yield* go(c, 19.95, { tol: 3 });
   c.flag('earthR');
   yield* until(c, () => gateOpen(c, 'gateR'), 0, 4000, 'gate R again');
   yield* shove(c, 'stoneC', 1);
   yield* until(c, () => parked(c, 'stoneC'), 0, 600, 'stone C in pool W');
   c.flag('rightOne');
   // the key comes back up the right hoist: push it right as the fourth
+  yield* go(c, 24);
+  yield* jump(c, 0);                                  // the gem by the gate
   yield* go(c, 22);
   yield* until(c, () => keyHome(c), 0, 1500, 'the key back on the hilltop');
   c.flag('earthLast');
@@ -152,6 +160,7 @@ export const fire = function* (c) {
   yield* crossIn(c, -1);                              // over island L up to the slope foot
   yield* until(c, () => gateOpen(c, 'gateL') && c.has('rightDone'), 0, 6000, 'gate L for Fire');
   yield* go(c, 16);                                   // up on the hill, and wait for Water to come by
+  yield* jump(c, 0);                                  // the gem above
   yield* until(c, () => P(c, 'water').x < 14 * TILE, 0, 4000, 'Water past');
   yield* until(c, () => gateOpen(c, 'gateR'), 0, 600, 'gate R for Fire');
   yield* bound(c, 27);
@@ -166,7 +175,10 @@ export const water = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && c.me.y > 12 * TILE, 0, 120, 'Water lands');
   c.flag('waterReady');
   yield* waitFlag(c, 'rightDone');
-  yield* crossIn(c, 1);                               // over island W up to the slope foot
+  yield* jump(c, -1, { hold: 12, steerUntil: 31.6 }); // onto island W
+  yield* jump(c, 0);                                  // the gem above it
+  yield* go(c, 31);
+  yield* jump(c, -1, { hold: 16, steerUntil: 29 });   // up to the slope foot
   yield* until(c, () => gateOpen(c, 'gateR') && P(c, 'fire').x > 15 * TILE && P(c, 'fire').y < 8 * TILE, 0, 6000, 'gate R for Water');
   yield* bound(c, 12);                                // over Earth, Air and Fire to the left flank
   yield* crossOut(c, -1);                             // over island L to the outer floor
