@@ -10,10 +10,10 @@ floating stone can ever press the plate that holds the bridge for good; then Wat
 wind tile (still freezing) to let the kite down and Air walks home last.
 
 ## What passes
-- Design written; level scaffolded by `kit.mjs new`.
+- Design written; level.json validates (`check`: level.json is valid, spawns safe).
 
 ## What fails
-- Nothing built yet.
+- No solution scripts yet (`solution.mjs has no scripts for this group`).
 
 ## Next
-- Write the generator in the scratchpad, build level.json, validate with `kit.mjs show`.
+- Write solution.mjs (scripts per player with flags), then trace with --trace.
