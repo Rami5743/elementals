@@ -90,11 +90,64 @@ const air = function* (c) {
   yield* go(c, 37);
 };
 
+// ---- Shortcuts that must fail -------------------------------------------------------------
+/** Earth on the plate while both partners drop through, then a run for the closing door. */
+const earthRuns = function* (c) {
+  yield* go(c, 3);
+  yield* until(c, () => c.player('air').y > 13 * TILE && c.player('fire').y > 13 * TILE, 0, 900, 'both through');
+  yield* until(c, () => c.me.y > 13 * TILE, IN_RIGHT, 400, 'the first slot before the door shuts');
+};
+const fireDropsAndWaits = function* (c) {
+  yield* until(c, () => c.has('airThrough'), 0, 900, 'Air through');
+  yield* dropThroughFirst(c);
+  yield* go(c, 16);
+};
+const airDropsAndWaits = function* (c) {
+  yield* until(c, () => up(c, 'p1'), 0, 600, 'the first door');
+  yield* dropThroughFirst(c);
+  yield* go(c, 24);
+  c.flag('airThrough');
+};
+
+/** A doorstop on the west floor: Fire stands at the edge of the slot, Earth right behind him, and
+ *  they walk on together so Earth is under the door the moment Fire drops out from under it. */
+const fireDoorstop = function* (c) {
+  yield* until(c, () => c.has('airThrough'), 0, 900, 'Air through');
+  yield* go(c, 10.2);
+  yield* lean(c, 1, 10.95);                                 // overhanging the slot from the west floor
+  c.flag('fireAtEdge');
+  yield* until(c, () => c.player('earth').x + 26 >= c.me.x - 1 && c.player('earth').y > 11 * TILE, 0, 900, 'Earth behind');
+  yield* until(c, () => c.me.y > 13 * TILE, IN_RIGHT, 200, 'into the slot');
+  yield* go(c, 16);
+};
+const earthTailgates = function* (c) {
+  yield* go(c, 3);
+  yield* until(c, () => c.has('fireAtEdge'), 0, 900, 'Fire at the edge');
+  yield* wait(c, 30);
+  yield* until(c, () => c.player('earth').x > 13 * TILE || c.me.y > 13 * TILE, IN_RIGHT, 400, 'through on Fire\'s heels');
+  yield* go(c, 16);
+};
+
+/** Fire leans and Earth goes through both doors, but Air never leans into the second door, so it
+ *  shuts as Fire leaves his ledge. */
+const airStaysDown = function* (c) {
+  yield* until(c, () => up(c, 'p1'), 0, 600, 'the first door');
+  yield* dropThroughFirst(c);
+  yield* go(c, 24);
+  c.flag('airThrough');
+  c.flag('airLeans');                                       // a lie: she stays on the hall floor
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'earth', 'air'],
     scripts: { fire, earth, air },
+    shortcuts: [
+      { name: 'Earth runs for the closing door', scripts: { fire: fireDropsAndWaits, earth: earthRuns, air: airDropsAndWaits } },
+      { name: 'Fire holds the first door from the floor and Earth follows on his heels', scripts: { fire: fireDoorstop, earth: earthTailgates, air: airDropsAndWaits } },
+      { name: 'Nobody leans into the second door before Fire leaves his ledge', scripts: { fire, earth, air: airStaysDown } },
+    ],
   }],
   roles: {
     'fire,earth,air': {
