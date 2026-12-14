@@ -16,13 +16,15 @@ between rooms). Each home has a hatch down a 4-tile shaft into the crawl (a way 
 every wrong order costs a trip, never the level. No ice blocks, firewalls or cracked floors.
 
 ## What passes
-level.json validates; the first solution runs: check says solved in 28.3 s, no deaths, nobody can idle.
-Probe confirmed the core: an outer door shuts onto the stack standing in the carrier's own liquid and
-waits; the rider walks off through the opened inner door; the carrier walks back out.
+check: solved in 28.5 s, 3/3 gems, no deaths, nobody can idle; three shortcuts fail for the designed
+reasons (Air stopped at the lava airlock's edge when hopping as the key runs out; Air cannot climb her
+hatch from the crawl; Fire dies following Water onto her unfrozen water doorstep). A brute-force probe
+(scratchpad hopprobe.mjs) found no hop through any airlock for any non-owner at any moment.
+Airlock doors are 2 tall (a 3-tall outer door left both doors part-open long enough to worry about).
 
 ## What fails
-Nothing in check yet except the NOTES.md warning. No gems, no shortcuts, no recovery.mjs yet.
+Nothing in check except the NOTES.md warning. Under 30 s: NOTES must carry the length line.
 
 ## Next
-Gems (tools/gem-spots.mjs), shortcut scripts (non-owner in a doorstep, wrong carrier, three-stack,
-the crawl/shafts), NOTES.md, meta.json, recovery.mjs. Generator: scratchpad doorsteps/gen.mjs.
+recovery.mjs (wrong orders: Fire first on Water; Fire home over the ice before carrying Air; Air first
+on Fire; rider steps off early), NOTES.md, meta.json, sign + hints, novelty, review checklist, build.

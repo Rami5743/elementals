@@ -4,7 +4,7 @@
 import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, drop, go, interact, jump, until, wait, waitFlag } from '../../kit.mjs';
 import { climbAboard } from '../_lib.mjs';
 
-export const opened = (c, id) => c.ent(id).s.open >= 90;
+export const opened = (c, id) => c.ent(id).s.open >= 60;
 export const shut = (c, id) => c.ent(id).s.open === 0;
 /** The key has been pressed (the inner door is shut) and has since run out (it is open again). */
 export function* throughWhenKeyRunsOut(c, inner) {
@@ -65,6 +65,13 @@ export function* waterRidesAir(c) {
 }
 
 // ---- Stage 2: Fire carries Air over the lava into Air's home -------------------------------------
+/** Fire's gem, high over the west room, while the others are busy at the mist doorstep. */
+export function* fireGem(c) {
+  yield* until(c, () => c.player('water').x > 11 * TILE, 0, 600, 'Water to move off');
+  yield* go(c, 9);
+  yield* jump(c, 0);
+  yield* go(c, 8);
+}
 export function* fireCarriesAir(c) {
   yield* waitFlag(c, 'airBack');
   yield* go(c, 12);
@@ -84,6 +91,7 @@ export function* airRidesFire(c) {
   yield* throughWhenKeyRunsOut(c, 'i_w');
   yield* go(c, 3);                                     // off Fire's head, through, home
   c.flag('airHome');
+  yield* jump(c, 0);                                   // her gem, under the roof of her home
   yield* go(c, 1);
 }
 
@@ -91,6 +99,8 @@ export function* airRidesFire(c) {
 export function* waterFreezes(c) {
   yield* go(c, 22);                                    // the freeze pad
   yield* until(c, () => c.player('fire').x > 36 * TILE, 0, 6000, 'Fire home');
+  yield* go(c, 24);
+  yield* jump(c, 0);                                   // her gem, under the roof of her home
   yield* go(c, 25);
 }
 export function* fireGoesHome(c) {
@@ -103,7 +113,61 @@ export function* fireGoesHome(c) {
   yield* go(c, 38);
 }
 
-const fire = function* (c) { yield* fireCarriesAir(c); yield* fireGoesHome(c); };
+// ---- Shortcuts that must fail -------------------------------------------------------------------
+/** Fire skips carrying Air: home over the ice as soon as Water is home. */
+const fireSkipsAir = function* (c) { yield* waitFlag(c, 'waterHome'); yield* fireGoesHome(c); };
+/** The same, once Air has gone down into the crawl and west out of his way. */
+const fireWaitsForAirBelow = function* (c) {
+  yield* waitFlag(c, 'waterHome');
+  yield* until(c, () => c.player('air').y > 18 * TILE && c.player('air').x < 8 * TILE, 0, 1200, 'Air west in the crawl');
+  yield* fireGoesHome(c);
+};
+/** Air presses the key, waits at the lava doorstep's edge and hops through as the key runs out. */
+const airHopsTheLava = function* (c) {
+  yield* airCarriesWater(c);
+  for (const hold of [12, 30, 6]) {
+    yield* go(c, 12);
+    yield* press(c);
+    yield* go(c, 7.25, { tol: 2 });
+    yield* until(c, () => c.ent('key_w').s.on === 0, 0, 600, 'the key to run out');
+    for (let t = 0; t < 40; t++) yield IN_LEFT | (t < hold ? IN_JUMP : 0);
+    if (c.tx < 5) break;
+  }
+  yield* go(c, 1);
+};
+/** Air goes down into the crawl and jumps for her own home's hatch from underneath. */
+const airClimbsHerHatch = function* (c) {
+  yield* airCarriesWater(c);
+  yield* go(c, 13);
+  yield* downStairs(c);
+  yield* go(c, 3);
+  for (let i = 0; i < 6; i++) yield* jump(c, 0);
+  yield* until(c, () => c.bottom <= 14 * TILE, 0, 60, 'Air up through her hatch');
+  yield* go(c, 1);
+};
+/** Water, never home (so her doorstep is not frozen), stands in it for Fire, who follows her in. */
+const waterLeadsFire = function* (c) {
+  yield* westToEast(c);
+  yield* go(c, 29);
+  yield* waitFlag(c, 'fireEast');
+  yield* press(c);
+  yield* go(c, 34);
+  yield* throughWhenKeyRunsOut(c, 'i_e');
+  yield* go(c, 36);
+  yield* waitFlag(c, 'never');
+};
+const fireFollowsWater = function* (c) {
+  yield* until(c, () => c.player('water').y < 14 * TILE && c.player('water').x > 28 * TILE, 0, 900, 'Water east');
+  yield* westToEast(c);
+  yield* go(c, 31);
+  c.flag('fireEast');
+  yield* until(c, () => c.player('water').x > 33.6 * TILE, 0, 900, 'Water in her doorstep');
+  yield* go(c, 32.9, { tol: 2 });                       // right behind her
+  yield* until(c, () => opened(c, 'i_e') && c.player('water').x > 35 * TILE, 0, 900, 'the way in');
+  yield* go(c, 38);
+};
+
+const fire = function* (c) { yield* fireGem(c); yield* fireCarriesAir(c); yield* fireGoesHome(c); };
 const water = function* (c) { yield* waterRidesAir(c); yield* waterFreezes(c); };
 const air = function* (c) { yield* airCarriesWater(c); yield* airRidesFire(c); };
 
@@ -112,7 +176,11 @@ export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'air'],
     scripts: { fire, water, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Air hops through the lava airlock as its key runs out', scripts: { fire: fireSkipsAir, water, air: airHopsTheLava } },
+      { name: 'Air jumps up her own hatch from the crawl', scripts: { fire: fireWaitsForAirBelow, water, air: airClimbsHerHatch } },
+      { name: 'Fire follows Water through her water doorstep', scripts: { fire: fireFollowsWater, water: waterLeadsFire, air: function* (c) { yield* airCarriesWater(c); yield* airRidesFire(c); } } },
+    ],
   }],
   roles: {
     'fire,water,air': {
