@@ -194,3 +194,6 @@ export const solutions = {
     },
   },
 };
+
+// Shared with recovery.mjs.
+export const parts = { fire, water, earth, air, bridgeUp, waterSeated, fireSeated, keel, on, iceGone, onShelf, tileX, landingToShelf, overTheIce, upToShelf, P, FOREVER };
