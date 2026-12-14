@@ -1,0 +1,265 @@
+{
+  "id": "lockstep",
+  "name": "Lockstep",
+  "order": 424,
+  "description": "The pillars only stand on somebody.",
+  "supports": [
+    [
+      "fire",
+      "earth"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "Look at what each pillar comes down onto. Nothing under it, no pillar.",
+    "A pillar keeps its top for a moment after its footing walks away, and the next one is there the instant someone is under it. The short pillar keeps its top for almost no time at all.",
+    "Earth: ride up and push the stone into the short pillar's well, then stand under pillar 2 and walk out to pillar 3 as Fire hops. The torch fetches Earth up the mesa; in the second pit Fire is the footing."
+  ],
+  "tiles": [
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#.....#................................#",
+    "####..#####..........#..###.....########",
+    "####..#####..........#..###.....########",
+    "####..#####..........#..###.....########",
+    "####..#####..........#..###.....########",
+    "####..#######........#..###.....########",
+    "####..#######........#..###.....########",
+    "####..#######........#..###.....########",
+    "####..#######........#..###.....########",
+    "####..#######........#..###.....########",
+    "####..#######........#..###.....########",
+    "####..#######........#..###.....########",
+    "####..#######........#..###.....########",
+    "####..#######........#..###.....########",
+    "####...##.......................########",
+    "####...##.......................########",
+    "####............................########",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      2,
+      4
+    ],
+    "earth": [
+      14,
+      20
+    ]
+  },
+  "entities": [
+    {
+      "id": "p1",
+      "type": "door",
+      "x": 11,
+      "y": 5,
+      "w": 2,
+      "h": 4,
+      "invert": true
+    },
+    {
+      "id": "foot1",
+      "type": "plate",
+      "x": 11,
+      "y": 8,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "p1"
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "door",
+      "x": 15,
+      "y": 5,
+      "w": 1,
+      "h": 16,
+      "invert": true
+    },
+    {
+      "id": "foot2",
+      "type": "plate",
+      "x": 15,
+      "y": 20,
+      "w": 1,
+      "weight": "heavy",
+      "targets": [
+        "p2"
+      ]
+    },
+    {
+      "id": "p3",
+      "type": "door",
+      "x": 18,
+      "y": 5,
+      "w": 1,
+      "h": 16,
+      "invert": true
+    },
+    {
+      "id": "foot3",
+      "type": "plate",
+      "x": 18,
+      "y": 20,
+      "w": 1,
+      "weight": "heavy",
+      "targets": [
+        "p3"
+      ]
+    },
+    {
+      "id": "p4",
+      "type": "door",
+      "x": 28,
+      "y": 5,
+      "w": 1,
+      "h": 16,
+      "invert": true
+    },
+    {
+      "id": "foot4",
+      "type": "plate",
+      "x": 28,
+      "y": 20,
+      "w": 1,
+      "targets": [
+        "p4"
+      ]
+    },
+    {
+      "id": "p5",
+      "type": "door",
+      "x": 30,
+      "y": 5,
+      "w": 1,
+      "h": 16,
+      "invert": true
+    },
+    {
+      "id": "foot5",
+      "type": "plate",
+      "x": 30,
+      "y": 20,
+      "w": 1,
+      "targets": [
+        "p5"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 8,
+      "y": 4
+    },
+    {
+      "id": "bankLift",
+      "type": "elevator",
+      "x": 4,
+      "y": 5,
+      "w": 2,
+      "path": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          20
+        ]
+      ],
+      "mode": "loop",
+      "speed": 4,
+      "pause": 90
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 25,
+      "y": 4,
+      "targets": [
+        "lift",
+        "gate"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 22,
+      "y": 5,
+      "w": 2,
+      "path": [
+        [
+          22,
+          5
+        ],
+        [
+          22,
+          20
+        ]
+      ],
+      "mode": "loop",
+      "speed": 4,
+      "pause": 90
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 26,
+      "y": 18,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "id": "galeB",
+      "type": "fan",
+      "x": 31,
+      "y": 1,
+      "w": 1,
+      "h": 20,
+      "strength": 2
+    },
+    {
+      "id": "windkey",
+      "type": "plate",
+      "x": 37,
+      "y": 4,
+      "weight": "heavy",
+      "targets": [
+        "galeB"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 1,
+      "text": "A pillar stands on whoever is under it."
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 12,
+      "y": 2
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 29,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 35,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
+      "y": 3
+    }
+  ]
+}
