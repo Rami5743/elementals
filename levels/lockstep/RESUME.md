@@ -1,13 +1,13 @@
 # Resume: lockstep (2p Fire + Earth, motor ON, order 424)
 
 ## Design
-Two pillars (16-tile upright doors) stand in a deep pit only while Earth holds their heavy plates; pillar 1's plate is left of it and pillar 2's is right of it, so Earth reaches the plate for Fire's next floor only by letting go of the one Fire stands on and walking under it while it draws up. Fire crosses on the tops to light a torch on the far bank and comes back the same way (two timed hops); the torch opens Earth's gate home. Full design in DESIGN.md.
+Every pillar is an upright door wired inverted to a plate at its own foot, so it stands only on whoever is under it and, when that footing walks away, keeps its top for its height x 8 ticks. Pit A: the stone (pushed off the bank into a short pillar's well) then Earth are the footings and Fire crosses the tops to a torch; the torch runs the mesa lift and opens pit B, where Fire is the footing and Earth crosses; Earth then holds the wind key so Fire can ride the gale out.
 
 ## Passes
-level.json validates; solution.mjs runs the core (two pillars, there and back, torch) in 12.9 s with no deaths. Pillars are doors wired inverted to heavy plates at their own foot, so they stand on Earth's head.
+check: solved in 19.2 s, no deaths, co-op checks pass (no gems yet).
 
 ## Fails
-Too short (12.9 s, needs 20 minimum, 30 aimed). No NOTES.md, gems, shortcuts, recovery.mjs yet.
+Under 20 s without gems; no NOTES.md, gems, shortcuts, recovery.mjs, meta.json, hints, par yet.
 
 ## Next
-Add a second phase (planned: a boulder as a second footing whose use competes with something else), then gems, NOTES.md, shortcuts, recovery.mjs.
+gem-spots for one gem each, NOTES.md, meta.json + coin the idea in tools/ideas.mjs, shortcuts, recovery.mjs, par = 2x.
