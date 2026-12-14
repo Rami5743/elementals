@@ -9,11 +9,12 @@
 // The torch starts the mesa lift and opens the way into pit B, whose feet are light plates: Fire is
 // the footing there and Earth crosses on the tops. Fire leaves pit B on a gale that blows only while
 // Earth stands on the wind key on the far bank.
-import { IN_LEFT, IN_RIGHT, TILE, go, leap, until, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, waitFlag } from '../../kit.mjs';
 
 const WALK_TOP = 5 * TILE;
 const PIT_FLOOR = 20 * TILE;
 const HEIGHT = { p1: 4, p2: 15, p3: 15, p4: 15, p5: 15 };
+const LIFT_TOP = 5 * TILE;
 const topThere = (c, id) => c.ent(id).s.open < HEIGHT[id] * TILE - 8; // the pillar's top is in the walkway
 
 /** Hop onto the pillar (or bank) at x once `ready`, and check the landing is on the walkway. */
@@ -35,18 +36,22 @@ function* centre(c, x) {
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   // Pit A: the stone, then Earth, are the footings.
-  yield* until(c, () => topThere(c, 'p1'), 0, 2000, 'the short pillar');
-  yield* go(c, 10, { noHop: true });                        // straight off the bank onto it
-  yield* hopTo(c, 13, () => topThere(c, 'p2'), 'pillar 2');
+  yield* until(c, () => topThere(c, 'p1') && c.has('earthDown'), 0, 3000, 'the short pillar and Earth below');
+  yield* go(c, 3, { noHop: true });
+  if (c.ent('bankLift').s.y !== LIFT_TOP) yield* leap(c, 6);  // over the lift shaft if the lift is away
+  yield* go(c, 12, { noHop: true });                        // straight off the bank onto the short pillar
+  yield* hopTo(c, 15, () => topThere(c, 'p2'), 'pillar 2');
   c.flag('onP2');
-  yield* hopTo(c, 16, () => topThere(c, 'p3'), 'pillar 3');
-  yield* hopTo(c, 19, () => true, 'the mesa');
+  yield* hopTo(c, 18, () => topThere(c, 'p3'), 'pillar 3');
+  yield* hopTo(c, 21, () => true, 'the mesa');
   c.flag('onMesa');
-  yield* go(c, 21, { noHop: true });                        // the torch: mesa lift and pit B gate
+  yield* go(c, 22, { noHop: true });                        // the torch: mesa lift and pit B gate
   yield* leap(c, 25);                                       // over the lift shaft
   yield* go(c, 26, { noHop: true });
   yield* until(c, () => c.bottom === PIT_FLOOR && c.me.grounded === 1, IN_RIGHT, 200, 'down into pit B');
   // Pit B: Fire is the footing.
+  yield* go(c, 29, { noHop: true });
+  yield* jump(c, 0);                                        // (his gem, between the pillars)
   yield* go(c, 28, { noHop: true });
   yield* waitFlag(c, 'eOnP4');
   yield* go(c, 30, { noHop: true });
@@ -58,23 +63,30 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
+  // Up out of the pit he needs to be in: the stone is on the bank.
+  yield* go(c, 6, { noHop: true });                         // along the tunnel to the bank lift
+  yield* until(c, () => c.ent('bankLift').s.y >= 19 * TILE, 0, 1200, 'the bank lift down');
+  yield* leap(c, 5);
+  yield* until(c, () => c.bottom === WALK_TOP && c.me.grounded === 1, 0, 1200, 'the bank lift up');
   // The stone goes first: off the bank into the short pillar's well.
   const stoneY = c.ent('stone').s.y;
-  yield* until(c, () => c.ent('stone').s.y > stoneY || c.tx > 8.85, IN_RIGHT, 300, 'the stone over the lip');
+  yield* until(c, () => c.ent('stone').s.y > stoneY || c.tx > 10.85, IN_RIGHT, 400, 'the stone over the lip');
   if (c.ent('stone').s.y <= stoneY) throw new Error('the stone did not fall');
   yield* until(c, () => topThere(c, 'p1'), 0, 300, 'the stone to land');
-  yield* go(c, 10, { noHop: true });                        // over the short pillar ...
+  yield* go(c, 12, { noHop: true });                        // over the short pillar ...
+  yield* jump(c, 0);                                        // (his gem hangs over it)
   yield* until(c, () => c.bottom === PIT_FLOOR && c.me.grounded === 1, IN_RIGHT, 200, 'down into pit A');
+  c.flag('earthDown');
   // Pit A: the footing.
-  yield* go(c, 13, { noHop: true });                        // pillar 2 comes down onto his head
+  yield* go(c, 15, { noHop: true });                        // pillar 2 comes down onto his head
   yield* waitFlag(c, 'onP2');
-  yield* go(c, 16, { noHop: true });                        // out from under it, under pillar 3
+  yield* go(c, 18, { noHop: true });                        // out from under it, under pillar 3
   yield* waitFlag(c, 'onMesa');
   // Up the mesa.
-  yield* go(c, 22, { noHop: true });
+  yield* go(c, 23, { noHop: true });
   yield* until(c, () => c.ent('lift').s.y >= 19 * TILE, 0, 1200, 'the lift down');
-  yield* leap(c, 23);                                       // onto the lift, a step up
-  yield* centre(c, 23);                                     // the shaft is one tile wide
+  yield* leap(c, 24);                                       // onto the lift, a step up
+  yield* centre(c, 24);                                     // the shaft is one tile wide
   yield* until(c, () => c.bottom === WALK_TOP && c.me.grounded === 1, 0, 1200, 'the lift up');
   yield* go(c, 26, { noHop: true });
   // Pit B: the rider.
