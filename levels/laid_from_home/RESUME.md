@@ -7,11 +7,13 @@ flooded crawl under the floor. Water lays the bridge for Fire, Fire lights the h
 Water goes back out to douse the flames, and Fire holds the bridge while the stone comes home onto the heavy plate.
 
 ## What passes
-check passes: two swims, lava seat + torch on the cell, step at home so the stone stops on the scale, 3 gems, 26.9 s (par 3300).
-
+check: no problems. 27.5 s (par 3300), 3/3 gems, three shortcuts fail for the right reasons (ferry on Water's
+head, Fire holding from home with nobody in the seat, Earth on the scale with Water propping the exit gate).
+Fire's seat is now a dry pocket at the end of a lava crawl (the ledge version put lava in a ceiling: a hop killed).
 
 ## What fails
-Nothing in check. No NOTES.md, meta.json, shortcuts or recovery.mjs yet. Under 30 s.
+Nothing in check. recovery.mjs, NOTES.md, meta.json, ideas.mjs key, novelty, build/catalog still to do.
 
 ## Next
-Gems via tools/gem-spots.mjs; par = 2x rounded up to 300; NOTES/meta; shortcut scripts; recovery.mjs; novelty.
+recovery.mjs (mistakes: holder leaves early, Fire leaves the seat with the stone in the doorway, Earth strands
+Fire east, a non-swimmer drops into a crawl); then NOTES/meta/novelty/build/catalog.
