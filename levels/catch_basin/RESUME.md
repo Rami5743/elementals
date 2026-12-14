@@ -1,18 +1,19 @@
 # Catch Basin — resume notes
 
 ## Design
-A runaway stone skims over any pool and drops to the sump unless the pool's own element stands in
-its way; then it stops in front of them and floats there for good. Earth pushes stones off a central
-hill through gates Air opens; Fire catches two in the left lava pool, Water two in the right water
-pool, and each island is the *other* catcher's road to their exit (they swap sides).
+A runaway stone skims any pool and drops to the sump unless the pool's own element stands in its
+way; then it stops in front of them and floats for good. Earth pushes four stones off a central hill
+through gates Air opens: the first must miss on purpose (floating in the sump it holds Water's door),
+two are caught by Fire on the left, one by Water on the right, and Air's hoist brings the key back as
+the fourth; then Fire and Water swap sides over each other's islands.
 
 ## What passes
-- `node kit.mjs check catch_basin`: no problems, solved in 20.4 s (scripts in solution.mjs).
-- Generator: scratchpad catch_basin/gen.mjs (pool [S,S,S,post], lip 2 above pool, roofs 2 tiles).
+- `node kit.mjs check catch_basin`: no problems, no warnings, solved in 43.1 s.
+- Generator in the session scratchpad (catch_basin/gen.mjs); layout is also fully in level.json.
 
 ## What fails
-- Only a warning: "air can jump over door gateL" (turbine within 5 tiles of the gate: false positive).
-- Too short (20.4 s, target 30), no gems, no shortcuts/recovery/NOTES/meta yet.
+- Nothing in check. Still to do: gems, par (2x), hints, checkpoints, shortcut scripts,
+  recovery.mjs, NOTES.md, meta.json, novelty, build + catalog.
 
 ## Next
-Add a further phase (length + depth), gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json.
+Run tools/gem-spots.mjs; write shortcuts (jump the pool, Earth/Air stand in for the key, head-held gates).
