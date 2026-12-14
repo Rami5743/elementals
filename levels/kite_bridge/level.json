@@ -158,6 +158,30 @@
    ]
   },
   {
+   "type": "gem",
+   "element": "fire",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 28,
+   "y": 9
+  },
+  {
    "type": "exit",
    "element": "fire",
    "x": 31,

@@ -20,6 +20,8 @@ const keel = (c) => on(c, 'keel');
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
+  yield* go(c, 6); // his gem, over the start
+  yield* jump(c, 0);
   yield* go(c, 1); // down into his lava seat: the breeze starts
   yield* until(c, () => waterSeated(c), 0, FOREVER, 'Water to take over the wind');
   yield* jump(c, 1, { hold: 14, steerUntil: 3 }); // out of the seat
@@ -34,6 +36,8 @@ const fire = function* (c) {
 const air = function* (c) {
   yield* go(c, 3); // into the breeze: up to the kite plate
   yield* until(c, () => keel(c) && !on(c, 'wind') && c.me.grounded === 1, 0, FOREVER, 'the wind to drop');
+  yield* go(c, 28); // her gem, over the ice
+  yield* jump(c, 0);
   yield* go(c, 29);
   yield* leap(c, 31);
   yield* go(c, 33);
@@ -42,6 +46,8 @@ const air = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* until(c, () => bridgeUp(c) && on(c, 'scale'), 0, FOREVER, 'the bridge and the seat door');
+  yield* go(c, 15); // her gem, high over the near bank
+  yield* jump(c, 0);
   yield* go(c, 28); // over the bridge, past Earth and the stone, along her own pool
   yield* leap(c, 31); // over the ice block and the keel's hole
   yield* go(c, 37.5); // onto the join of her two seat tiles: wind and freeze at once
@@ -54,6 +60,8 @@ const water = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
+  yield* go(c, 12); // his gem
+  yield* jump(c, 0);
   yield* until(c, () => bridgeUp(c), 0, FOREVER, 'the bridge');
   yield* go(c, 24); // onto the scale: the door to Water's seat opens
   yield* until(c, () => waterSeated(c) && c.ent('ice').s.gone === 1, 0, FOREVER, 'the ice frozen and the ice block melted');
