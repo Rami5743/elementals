@@ -18,7 +18,7 @@ function* liftUp(c) {
   yield* go(c, 21);
   yield* until(c, () => !liftAt(c, 20), 0, 1200, 'the lift to leave the bottom');
   yield* until(c, () => liftAt(c, 20), 0, 1200, 'the lift to come down');
-  yield* until(c, () => c.tx >= 23.35, IN_RIGHT, 120, 'onto the lift');
+  yield* until(c, () => c.tx >= 23.6, IN_RIGHT, 120, 'onto the lift');
   yield* until(c, () => liftAt(c, 8) && grounded(c), 0, 600, 'the lift to reach the deck');
   yield* go(c, 21, { noHop: true });
 }
