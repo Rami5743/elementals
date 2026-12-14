@@ -10,11 +10,14 @@ floating stone can ever press the plate that holds the bridge for good; then Wat
 wind tile (still freezing) to let the kite down and Air walks home last.
 
 ## What passes
-- level.json valid; the solution runs and `check` reports no problems: solved in 24.9 s, no gems yet. Ice block (x=29) added so Fire must cross before the stone: makes Water's relief necessary.
+- `check`: no problems. Solved in 32.5 s (par 65 s), 4/4 gems, both shortcut scripts fail at the
+  pit (x≈21.7). Far bank rebuilt: the stone's road (pool, ice, keel) is a 1-tile crawl under a
+  shelf, so nobody has to hop the sludge keel; exits and Water's seat are on the shelf.
 
 ## What fails
-- Nothing fails. Still to do: under 30 s (look for a real extra phase), gems, shortcut scripts,
-  recovery.mjs, NOTES.md, meta.json, novelty, build/catalog.
+- Nothing. Still to do: signs/hints, meta.json, NOTES.md, recovery.mjs, review checklist,
+  novelty, build + catalog.
 
 ## Next
-- Shortcut scripts: head-holding seatDoor, Earth pressing the keel from the hole edge, Fire leaving early.
+- recovery.mjs: Fire leaves early (falls in the pit, ladder back), stone pushed into a thawed
+  pool, Water lets the kite down before the stone is in.
