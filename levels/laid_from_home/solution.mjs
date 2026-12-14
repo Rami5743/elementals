@@ -5,7 +5,7 @@ import { clear, climbAboard, rideAlong } from '../_lib.mjs';
 
 export const FLOOR = 14 * TILE;     // the halls' floor
 export const STEP = 13 * TILE;      // the raised floor at home, west of the scale
-const CRAWL = 16 * TILE;            // the water surface in the crawl
+export const CRAWL = 16 * TILE;            // the water surface in the crawl
 export const stoneX = (c) => c.ent('stone').s.x / TILE;
 
 /** Walk toward tile `x`, hopping, so a partner in the way is no obstacle. */
@@ -40,16 +40,20 @@ export function* swimHome(c) {
   if (c.bottom !== FLOOR) throw new Error(`water is not home (bottom ${c.bottom})`);
 }
 
-/** Water up to the second bridge: home, the gem, the first bridge, back out, the flames, home again, the deck. */
-function* water0(c) {
+/** Water, phase 1: swims home, takes her gem, and lays the bridge for Fire. */
+export function* waterA(c) {
   yield* swimHome(c);
   yield* upStep(c, 9);
   yield* jump(c, 0);                                                       // her gem, over the step
   yield* go(c, 14);                                                        // out onto the deck: it grows under her
   c.flag('water_holds');
-  yield* until(c, () => c.ent('torch').s.on === 1, 0, 1500, 'the torch');
+}
+
+/** Water, phase 2: back out once the torch is lit, the flames, and home again by the crawl to lay the bridge. */
+export function* waterB(c) {
+  yield* until(c, () => c.ent('torch').s.on === 1, 0, 3000, 'the torch');
   yield* go(c, 28);                                                        // back out east (the bridge grows under her again)
-  yield* until(c, () => c.ent('cell').s.open >= 90, 0, 1500, 'the cell door');
+  yield* until(c, () => c.ent('cell').s.open >= 90, 0, 3000, 'the cell door');
   yield* go(c, 30);
   yield* clear(c, 'flames', IN_RIGHT);
   c.flag('flames_out');
@@ -58,60 +62,94 @@ function* water0(c) {
   c.flag('water_holds_again');
 }
 
-/** Water: lays the bridge for Fire, goes back out for the flames, then swims home again to lay it for the rest. */
-const water = function* (c) {
-  yield* water0(c);
+/** Water, phase 3: steps home ahead of the stone and goes in when the scale opens the gate. */
+export function* waterC(c) {
   yield* until(c, () => stoneX(c) < 15.6, 0, 3000, 'the stone on the bridge');
-  yield* upStep(c, 8);                                                     // step home ahead of it, past the scale
+  yield* upStep(c, 8);                                                     // past the scale, onto the step
   yield* until(c, () => c.ent('g').s.open >= 28, 0, 3000, 'the gate');
   yield* go(c, 2);
+}
+
+function* water0(c) { yield* waterA(c); yield* waterB(c); }
+
+/** Water: lays the bridge for Fire, goes back out for the flames, then swims home again to lay it for the rest. */
+const water = function* (c) {
+  yield* waterA(c);
+  yield* waterB(c);
+  yield* waterC(c);
 };
 
-/** Fire up to the second bridge: across on Water's, the torch, back out, the gem, the seat, down behind the stone. */
-function* fire0(c) {
+/** Fire, phase 1: across on Water's bridge, hopping her, and up the step to light the torch. */
+export function* fireA(c) {
   yield* waitFlag(c, 'water_holds');
-  yield* go(c, 12.5);                                                      // under the ledge, over the deck hopping Water
-  yield* upStep(c, 9);                                                     // the torch
+  yield* go(c, 12.5);
+  yield* upStep(c, 9);
   yield* until(c, () => c.ent('torch').s.on === 1, IN_LEFT, 60, 'the torch');
-  yield* until(c, () => c.player('water').x > 18.5 * TILE, 0, 1500, 'water out ahead');
+}
+
+/** Fire, phase 2: back out behind Water, his gem, and down his own trapdoor over the lava into the seat. */
+export function* fireB(c) {
+  yield* until(c, () => c.player('water').x > 18.5 * TILE, 0, 3000, 'water out ahead');
   yield* go(c, 27);                                                        // out over the deck he lays himself
   yield* jump(c, 0);                                                       // his gem, by the cell door
   yield* go(c, 25);
   yield* until(c, () => c.me.grounded === 1 && c.bottom === CRAWL, IN_DOWN, 120, 'his crawl');
-  yield* go(c, 30);                                                        // over the lava into his seat: the cell opens
+  yield* go(c, 30);                                                        // into the seat: the cell opens
+}
+
+/** Fire, phase 3: out of the seat once the stone is past, and home across the deck behind Earth. */
+export function* fireC(c) {
   yield* until(c, () => stoneX(c) < 23.5, 0, 4000, 'the stone out and past his trapdoor');
   yield* go(c, 25);
   yield* jump(c, 0);
   if (c.bottom !== FLOOR) throw new Error(`fire is not back up (bottom ${c.bottom})`);
   yield* go(c, 21);                                                        // close up behind Earth
-  yield* waitFlag(c, 'water_holds_again');
 }
 
-/** Fire: crosses on Water's bridge, lights the torch, goes back out and sits in his lava seat. */
-const fire = function* (c) {
-  yield* fire0(c);
-  yield* until(c, () => c.player('earth').x < 17 * TILE, 0, 1500, 'earth onto the deck');
-  yield* go(c, 15);                                                        // across behind Earth while the deck is loaded
+/** Fire, phase 4: across behind Earth while the deck is loaded, and in when the gate opens. */
+export function* fireD(c) {
+  yield* waitFlag(c, 'water_holds_again');
+  yield* until(c, () => c.player('earth').x < 17 * TILE, 0, 3000, 'earth onto the deck');
+  yield* go(c, 15);
   yield* until(c, () => c.ent('g').s.open >= 28, 0, 3000, 'the gate');
-  yield* until(c, () => c.player('earth').x < 7 * TILE, 0, 900, 'earth ahead');
+  yield* until(c, () => c.player('earth').x < 7 * TILE, 0, 3000, 'earth ahead');
   yield* upStep(c, 4);
+}
+
+function* fire0(c) { yield* fireA(c); yield* fireB(c); yield* fireC(c); yield* waitFlag(c, 'water_holds_again'); }
+
+/** Fire: crosses on Water's bridge, lights the torch, goes back out and sits in his seat at the end of the lava crawl. */
+const fire = function* (c) {
+  yield* fireA(c);
+  yield* fireB(c);
+  yield* fireC(c);
+  yield* fireD(c);
 };
 
-/** Earth: pushes the stone out of the cell, across, and onto the scale that opens the exits. */
-const earth = function* (c) {
+/** Earth, phase 1: his gem, then the stone out of the cell to the east gate once the flames are out. */
+export function* earthA(c) {
   yield* go(c, 35);
   yield* jump(c, 0);                                                       // his gem, up in the cell
   yield* waitFlag(c, 'flames_out');
   yield* until(c, () => c.player('water').y > 14.5 * TILE, 0, 600, 'water down the trapdoor');
   yield* until(c, () => stoneX(c) <= 19.05, IN_LEFT, 3000, 'the stone to the east gate');
+}
+
+/** Earth, phase 2: across with Fire behind him, the stone onto the scale, and in. */
+export function* earthB(c, waitForFire = true) {
   yield* waitFlag(c, 'water_holds_again');
-  yield* until(c, () => c.player('fire').x < 21.5 * TILE && c.player('fire').grounded === 1, 0, 1500, 'fire behind');
+  if (waitForFire) yield* until(c, () => c.player('fire').x < 21.5 * TILE && c.player('fire').grounded === 1, 0, 3000, 'fire behind');
   yield* until(c, () => c.ent('stone').s.x <= 11 * TILE + 2, IN_LEFT, 3000, 'the stone onto the scale');
   yield* until(c, () => c.ent('g').s.open >= 28, 0, 600, 'the gate');
-  yield* until(c, () => c.player('water').x < 6 * TILE, 0, 900, 'water ahead');
+  yield* until(c, () => c.player('water').x < 6 * TILE, 0, 3000, 'water ahead');
   yield* upStep(c, 3);
-};
+}
 
+/** Earth: pushes the stone out of the cell, across, and onto the scale that opens the exits. */
+const earth = function* (c) {
+  yield* earthA(c);
+  yield* earthB(c);
+};
 
 // --- Shortcuts that must fail -------------------------------------------------------------------
 
