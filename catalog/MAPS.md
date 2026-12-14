@@ -18656,6 +18656,52 @@ Entities:
   X  exit_water   exit       at (38,18)  water
 ```
 
+## Swing Vote (`swing_vote`) — 2p, core `the-light-one-rides-up-first-to-throw-down-her-own-makeweight`
+
+```
+Swing Vote (swing_vote) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #########..............#################
+ 2  #########............X.#################
+ 3  #########......x.tp..X.#################
+ 4  ############.#####.#####################
+ 5  ######*.D..#.#...#.#.....###############
+ 6  ######..D..#.#...#.#.....###############
+ 7  ######..D......@..p..@...###############
+ 8  ######uu##########u####..###############
+ 9  ######..###############..###############
+10  ######..###############..###############
+11  ######..###############..###############
+12  ######..###############..###############
+13  ######..###############..###############
+14  #.X..D..............*....###############
+15  #.X..D...................###############
+16  ######..#................###############
+17  ######..#................###############
+18  #######################EE###############
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (15,7)  air (21,7)
+Entities:
+  u  rope         pulley     at (6,8)  2x1  range 8  ratio 2  second platform at (18,8)  platforms weigh 0 and 1
+  x  crate        box        at (15,3)
+  t  torch        torch      at (17,3)  -> gate
+  p  seat         plate      at (18,7)  -> wicket
+  D  wicket       door       at (8,5)  1x3  <- seat
+  p  key          plate      at (18,3)  -> gate
+  D  gate         door       at (5,14)  1x2  <- torch, key (needs 2)
+  E  lift         elevator   at (23,18)  2x1  mode loop  speed 3  pause 90  path (23,18)-(23,8)
+  *  gem_8        gem        at (20,14)  fire
+  *  gem_9        gem        at (6,5)  air
+  X  exit_10      exit       at (2,14)  air
+  X  exit_11      exit       at (21,2)  fire
+```
+
 ## Laid From Home (`laid_from_home`) — 3p, core `the-bridge-home-grows-only-from-home-so-the-swimmer-lays-it`
 
 ```
