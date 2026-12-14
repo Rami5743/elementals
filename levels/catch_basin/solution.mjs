@@ -6,7 +6,7 @@
 // A stone nobody stands in front of skims the pool, falls past the post and rides a belt into the
 // sump; one stone floating in the sump holds the door to Water's post open; Air's second turbine
 // runs the hoist that lifts it back to the hilltop.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, until, wait, waitFlag, runJump, climbOnto } from '../../kit.mjs';
 
 const sx = (c, id) => c.ent(id).s.x / TILE;            // a stone's left edge, in tiles
 const sy = (c, id) => c.ent(id).s.y / TILE;
@@ -185,9 +185,56 @@ export const water = function* (c) {
   yield* go(c, 2);
 };
 
+// ---- shortcuts that must fail ----
+// 1. Fire takes a running jump at the left pool from the outer floor, no islands (roof two tiles up)
+const fireJumpsThePool = function* (c) {
+  yield* go(c, 1);
+  yield* runJump(c, 1, 5, 11);
+  yield* go(c, 13);
+  yield* bound(c, 26);
+  yield* crossOut(c, 1);
+  yield* go(c, 35);
+};
+// 2. Earth drops through the hoist's one-way mouth to stand on the sump plate himself
+const earthIsTheKey = function* (c) {
+  yield* go(c, 18);
+  yield* jump(c, 1, { hold: 16, steerUntil: 20.1 });
+  yield* go(c, 22);
+  yield* go(c, 23);
+  yield* wait(c, 5, IN_DOWN);
+  yield* until(c, () => c.ent('doorW').s.open >= 60, 0, 1200, 'the door, with Earth on the plate');
+  yield* wait(c, 1200);
+};
+// 3. Water walks to her post with nothing in the sump
+const waterWalksToPost = function* (c) {
+  yield* until(c, () => c.tx < 35, IN_LEFT, 300, 'Water past her door');
+  yield* go(c, 33);
+  yield* wait(c, 600);
+};
+// 4. Air opens the gates once, then stands in the left gateway as a doorstop for good
+const airHoldsGate = function* (c) {
+  yield* toHump(c);
+  yield* jump(c, 0);
+  yield* jump(c, -1, { hold: 14, steerUntil: 15.2 });   // over Earth and A, under the open gate
+  yield* until(c, () => c.tx < 14.7, IN_LEFT, 120, 'Air under the gate');
+  yield* wait(c, 3000);
+};
+const earthPushesAtAir = function* (c) {
+  yield* until(c, () => P(c, 'air').x < 15 * TILE, 0, 600, 'Air in the gateway');
+  yield* until(c, () => sy(c, 'stoneA') > 7.4, IN_LEFT, 2000, 'stone A past Air');
+};
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
-  sets: [{ elements: ['fire', 'water', 'earth', 'air'], scripts: { fire, water, earth, air } }],
+  sets: [{
+    elements: ['fire', 'water', 'earth', 'air'],
+    scripts: { fire, water, earth, air },
+    shortcuts: [
+      { name: 'Fire jumps the left pool without islands', scripts: { fire: fireJumpsThePool, water, earth, air } },
+      { name: 'Earth drops into the sump to hold the plate himself', scripts: { fire, water, earth: earthIsTheKey, air } },
+      { name: 'Water walks to her post with no stone in the sump', scripts: { fire, water: waterWalksToPost, earth, air } },
+      { name: 'Air stands in the left gateway instead of turning the turbine', scripts: { fire, water, earth: earthPushesAtAir, air: airHoldsGate } },
+    ],
+  }],
   roles: {
     'fire,water,earth,air': {
       fire: 'Stands in his lava so the left stones stop as islands; crosses on the ones Water stops.',
