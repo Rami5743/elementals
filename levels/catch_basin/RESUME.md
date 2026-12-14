@@ -11,9 +11,9 @@ fourth; Fire and Water then swap sides over each other's islands.
 - Commit fdff5b0: single-sump version, `check` no problems, solved in 43.1 s.
 
 ## What fails
-- 13-tile hill, hoist mouths beside the gates: check no problems, 43.5 s, 4/4 gems, 4 shortcuts fail for the right reasons.
+- 13-tile hill, jam-free hoist mouths, belt queue doors: check no problems, 41.8 s, 4/4 gems; 4 shortcuts fail; recovery.mjs 3/3 cases win.
 
 
 
 ## Next
-recovery.mjs (left miss, right miss with Water absent, key hoisted too early), NOTES, meta, novelty, build+catalog.
+NOTES, meta, ideas key, novelty, build+catalog.

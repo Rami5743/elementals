@@ -8,8 +8,8 @@
 // runs the hoist that lifts it back to the hilltop.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, until, wait, waitFlag, runJump, climbOnto } from '../../kit.mjs';
 
-const sx = (c, id) => c.ent(id).s.x / TILE;            // a stone's left edge, in tiles
-const sy = (c, id) => c.ent(id).s.y / TILE;
+export const sx = (c, id) => c.ent(id).s.x / TILE;            // a stone's left edge, in tiles
+export const sy = (c, id) => c.ent(id).s.y / TILE;
 export const P = (c, el) => c.player(el);
 export const gateOpen = (c, id) => c.ent(id).s.open >= 90;
 export const gateShut = (c, id) => c.ent(id).s.open < 4;
@@ -81,16 +81,25 @@ export function* gateWindow(c, ready, done) {
 /** @type {import('../../kit.mjs').Script} */
 export const air = function* (c) {
   yield* gateWindow(c, () => c.has('fireReady') && c.has('earthL'), () => c.has('leftDone'));   // the pair for Fire
+  yield* airKey(c);
+  yield* airRest(c);
+};
+export function* airKey(c) {
   yield* until(c, () => P(c, 'earth').x > 16.5 * TILE, 0, 600, 'Earth out of the corner');
   yield* go(c, 14);                                    // off the hump so Earth can cross it
   yield* jump(c, 0);                                   // the gem in the corner
   yield* until(c, () => c.has('earthKey'), 0, 3000, 'Earth across');
   yield* gateWindow(c, () => true, () => c.has('keySent'));                                      // the key, past everyone
+}
+export function* airRest(c) {
   yield* gateWindow(c, () => c.has('waterReady') && c.has('earthR'), () => c.has('rightOne'));   // one for Water
   yield* go(c, 21);                                    // the hoists
   yield* jump(c, 0);
   yield* until(c, () => keyHome(c), 0, 1200, 'the key back on the hilltop');
   yield* gateWindow(c, () => c.has('earthLast'), () => c.has('rightDone'));                      // the key, for Water
+  yield* airHome(c);
+}
+export function* airHome(c) {
   const out = () => P(c, 'water').x < 11 * TILE && P(c, 'earth').x > 31 * TILE && P(c, 'fire').x > 31 * TILE;
   while (!out()) {                                     // hold the gates while the others swap sides
     if (c.me.grounded === 1) yield* jump(c, 0); else yield 0;
@@ -99,7 +108,7 @@ export const air = function* (c) {
   yield* go(c, 8);
   yield* crossOut(c, -1);
   yield* go(c, 1);
-};
+}
 
 /** @type {import('../../kit.mjs').Script} */
 export const earth = function* (c) {
@@ -107,13 +116,21 @@ export const earth = function* (c) {
   c.flag('earthL');
   yield* until(c, () => gateOpen(c, 'gateL'), 0, 3000, 'gate L');
   yield* shove(c, 'stoneA', -1);
+  yield* earthB(c);
+  yield* earthKey(c);
+  yield* earthC(c);
+  yield* earthLast(c);
+};
+export function* earthB(c) {
   yield* go(c, 14.2, { tol: 3 });
   yield* jump(c, 1, { hold: 14, steerUntil: 17.4 });   // over B
   yield* go(c, 17);
   yield* shove(c, 'stoneB', -1);
   yield* until(c, () => parked(c, 'stoneA') && parked(c, 'stoneB'), 0, 600, 'both stones in pool L');
   c.flag('leftDone');
-  // across the hump and C, to send D past everyone: the key
+}
+// across the hump and C, to send D past everyone: the key
+export function* earthKey(c) {
   yield* go(c, 17.5);
   yield* until(c, () => P(c, 'air').x < 16 * TILE && gateShut(c, 'gateL'), 0, 900, 'Air off the hump');
   yield* go(c, 18);
@@ -125,7 +142,9 @@ export const earth = function* (c) {
   yield* until(c, () => gateOpen(c, 'gateR'), 0, 3000, 'gate R');
   yield* shove(c, 'stoneD', 1);
   c.flag('keySent');
-  // one for Water, once she is on her post
+}
+// one for Water, once she is on her post
+export function* earthC(c) {
   yield* until(c, () => gateShut(c, 'gateR'), 0, 600, 'gate R shut');
   yield* go(c, 23.4, { tol: 3 });
   yield* jump(c, -1, { hold: 30, steerUntil: 21.0 });  // back over C
@@ -135,7 +154,9 @@ export const earth = function* (c) {
   yield* shove(c, 'stoneC', 1);
   yield* until(c, () => parked(c, 'stoneC'), 0, 600, 'stone C in pool W');
   c.flag('rightOne');
-  // the key comes back up the right hoist, beside the gate: push it out as the fourth
+}
+// the key comes back up the right hoist, beside the gate: push it out as the fourth; then home
+export function* earthLast(c) {
   yield* go(c, 23);
   yield* jump(c, 0);                                  // the gem above
   yield* go(c, 23.6, { tol: 3 });
@@ -145,13 +166,16 @@ export const earth = function* (c) {
   yield* shove(c, 'stoneD', 1);
   yield* until(c, () => parked(c, 'stoneD'), 0, 600, 'stone D in pool W');
   c.flag('rightDone');
-  // home: wait while Water and Fire swap sides, then down the right flank behind Fire
+  yield* earthHome(c);
+}
+// home: wait while Water and Fire swap sides, then down the right flank behind Fire
+export function* earthHome(c) {
   yield* go(c, 23);
   yield* until(c, () => P(c, 'water').x < 12 * TILE && P(c, 'fire').x > 31 * TILE && gateOpen(c, 'gateR'), 0, 6000, 'the swap');
   yield* go(c, 30);
   yield* crossOut(c, 1);
   yield* go(c, 36);
-};
+}
 
 /** @type {import('../../kit.mjs').Script} */
 export const fire = function* (c) {
@@ -173,6 +197,9 @@ export const fire = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 export const water = function* (c) {
   yield* until(c, () => c.ent('doorW').s.open >= 60, 0, 6000, 'the door to her post');
+  yield* waterPost(c);
+};
+export function* waterPost(c) {
   yield* go(c, 34);                                   // drop onto the water post
   yield* until(c, () => c.me.grounded === 1 && c.me.y > 12 * TILE, 0, 120, 'Water lands');
   c.flag('waterReady');
@@ -185,7 +212,7 @@ export const water = function* (c) {
   yield* bound(c, 10);                                // over Earth, Air and Fire to the left flank
   yield* crossOut(c, -1);                             // over island L to the outer floor
   yield* go(c, 2);
-};
+}
 
 // ---- shortcuts that must fail ----
 // 1. Fire takes a running jump at the left pool from the outer floor, no islands (roof two tiles up)

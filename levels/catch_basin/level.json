@@ -121,7 +121,9 @@
       "duration": 150,
       "targets": [
         "hoistL",
-        "hoistR"
+        "hoistR",
+        "queueL",
+        "queueR"
       ]
     },
     {
@@ -140,7 +142,7 @@
           7
         ]
       ],
-      "speed": 3
+      "speed": 12
     },
     {
       "id": "hoistR",
@@ -158,7 +160,7 @@
           7
         ]
       ],
-      "speed": 3
+      "speed": 12
     },
     {
       "id": "sumpPlate",
@@ -167,8 +169,35 @@
       "y": 18,
       "weight": "heavy",
       "targets": [
-        "doorW"
+        "doorW",
+        "queueR"
       ]
+    },
+    {
+      "id": "sumpPlateL",
+      "type": "plate",
+      "x": 13,
+      "y": 18,
+      "weight": "heavy",
+      "targets": [
+        "queueL"
+      ]
+    },
+    {
+      "id": "queueL",
+      "type": "door",
+      "x": 8,
+      "y": 17,
+      "h": 2,
+      "invert": true
+    },
+    {
+      "id": "queueR",
+      "type": "door",
+      "x": 30,
+      "y": 17,
+      "h": 2,
+      "invert": true
     },
     {
       "id": "doorW",
