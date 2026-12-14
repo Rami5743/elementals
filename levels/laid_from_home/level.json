@@ -1,0 +1,259 @@
+{
+ "id": "laid_from_home",
+ "name": "Laid From Home",
+ "order": 427,
+ "description": "The bridge home only grows from the home side.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 3600,
+ "hints": [
+  "Watch the bridge: it appears under whoever walks out from home, and never from the east.",
+  "Only Water can get home without the bridge: the crawl under the floor is full of water.",
+  "Water lays the bridge for Fire, Fire lights the torch, then Water goes back out for the flames while Fire holds the bridge."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "#......................................#",
+  "#......................................#",
+  "#......................................#",
+  "######S####=##....######=###############",
+  "###########..............###############",
+  "###########WWWWWWWWWWWWW################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   21,
+   13
+  ],
+  "water": [
+   26,
+   13
+  ],
+  "earth": [
+   35,
+   13
+  ]
+ },
+ "entities": [
+  {
+   "id": "bridge",
+   "type": "door",
+   "x": 14,
+   "y": 14,
+   "w": 4,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "deck_14_11",
+   "type": "plate",
+   "x": 14,
+   "y": 11,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_14_12",
+   "type": "plate",
+   "x": 14,
+   "y": 12,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_14_13",
+   "type": "plate",
+   "x": 14,
+   "y": 13,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_15_11",
+   "type": "plate",
+   "x": 15,
+   "y": 11,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_15_12",
+   "type": "plate",
+   "x": 15,
+   "y": 12,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_15_13",
+   "type": "plate",
+   "x": 15,
+   "y": 13,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_16_11",
+   "type": "plate",
+   "x": 16,
+   "y": 11,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_16_12",
+   "type": "plate",
+   "x": 16,
+   "y": 12,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_16_13",
+   "type": "plate",
+   "x": 16,
+   "y": 13,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_17_11",
+   "type": "plate",
+   "x": 17,
+   "y": 11,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_17_12",
+   "type": "plate",
+   "x": 17,
+   "y": 12,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "deck_17_13",
+   "type": "plate",
+   "x": 17,
+   "y": 13,
+   "targets": [
+    "bridge",
+    "eg"
+   ]
+  },
+  {
+   "id": "eg",
+   "type": "door",
+   "x": 18,
+   "y": 11,
+   "h": 3
+  },
+  {
+   "id": "g",
+   "type": "door",
+   "x": 6,
+   "y": 11,
+   "h": 3
+  },
+  {
+   "id": "hp",
+   "type": "plate",
+   "x": 12,
+   "y": 13,
+   "weight": "heavy",
+   "targets": [
+    "g"
+   ]
+  },
+  {
+   "id": "torch",
+   "type": "torch",
+   "x": 8,
+   "y": 13,
+   "targets": [
+    "cell"
+   ]
+  },
+  {
+   "id": "cell",
+   "type": "door",
+   "x": 28,
+   "y": 11,
+   "h": 3
+  },
+  {
+   "id": "flames",
+   "type": "firewall",
+   "x": 30,
+   "y": 11,
+   "h": 3
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 32,
+   "y": 13
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 4,
+   "y": 12
+  }
+ ]
+}
