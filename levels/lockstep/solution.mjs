@@ -9,7 +9,7 @@
 // The torch starts the mesa lift and opens the way into pit B, whose feet are light plates: Fire is
 // the footing there and Earth crosses on the tops. Fire leaves pit B on a gale that blows only while
 // Earth stands on the wind key on the far bank.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, waitFlag } from '../../kit.mjs';
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, waitFlag } from '../../kit.mjs';
 
 const WALK_TOP = 5 * TILE;
 const PIT_FLOOR = 21 * TILE;
@@ -172,8 +172,12 @@ const earthHopsOnFire = function* (c) {
   yield* until(c, () => c.bottom === PIT_FLOOR && c.me.grounded === 1, 0, 200, 'down into pit B');
   yield* waitFlag(c, 'fireInShaft');
   yield* go(c, 30, { noHop: true });
-  yield* until(c, () => c.bottom <= PIT_FLOOR - 30 && c.me.grounded === 1, IN_RIGHT | (c.state.tick % 30 < 15 ? 16 : 0), 300, 'onto Fire');
-  for (let t = 0; t < 900; t++) { yield t % 24 < 12 ? 16 : 0; if (c.bottom <= WALK_TOP) break; }
+  for (let t = 0; !(c.bottom === PIT_FLOOR - 30 && c.me.grounded === 1); t++) {   // up onto Fire's head
+    if (t > 600) throw new Error('earth could not climb onto Fire');
+    const d = 31.5 * TILE - c.cx;
+    yield (t % 40 < 14 ? IN_JUMP : 0) | (Math.abs(d) > 3 ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0);
+  }
+  for (let t = 0; t < 900; t++) { yield t % 24 < 12 ? IN_JUMP : 0; if (c.bottom <= WALK_TOP) break; }
   if (c.bottom > WALK_TOP) throw new Error(`earth never rose out of pit B (feet at row ${(c.bottom / TILE).toFixed(2)})`);
   yield* until(c, () => c.tx > 32 && c.me.grounded === 1, IN_RIGHT, 300, 'onto the far bank');
   yield* go(c, 38, { noHop: true });

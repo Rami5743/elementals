@@ -10,7 +10,11 @@
     ]
   ],
   "parTicks": 3600,
-  "hints": [],
+  "hints": [
+    "Look at what each pillar comes down onto. Nothing under it, no pillar.",
+    "A pillar keeps its top for a moment after its footing walks away, and the next one is there the instant someone is under it. The short pillar keeps its top for almost no time at all.",
+    "Earth: ride up and push the stone into the short pillar's well, then stand under pillar 2 and walk out to pillar 3 as Fire hops. The torch fetches Earth up the mesa; in the second pit Fire is the footing."
+  ],
   "tiles": [
     "########################################",
     "#......................................#",
@@ -167,7 +171,7 @@
         ]
       ],
       "mode": "loop",
-      "speed": 3,
+      "speed": 4,
       "pause": 90
     },
     {
@@ -197,7 +201,7 @@
         ]
       ],
       "mode": "loop",
-      "speed": 3,
+      "speed": 4,
       "pause": 90
     },
     {
@@ -226,6 +230,12 @@
       "targets": [
         "galeB"
       ]
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 1,
+      "text": "A pillar stands on whoever is under it."
     },
     {
       "type": "gem",
