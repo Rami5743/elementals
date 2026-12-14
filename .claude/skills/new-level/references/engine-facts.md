@@ -279,6 +279,11 @@ Measured while building levels that were later closed as unworkable (section 4½
 - A **pool takes no `latch`**: the field is accepted and silently ignored. A pool stays frozen for
   `duration` ticks after its pad is left; to keep it frozen for good, give it a long `duration`
   (doldrums, 2026-12-13).
+- **Hats in the wind, measured against the docs:** MECHANICS.md says nobody wearing a crate is
+  lifted by a draught. True for Fire (sinks through a 2.7 gale in a hat), but **Air wearing a crate
+  still flies** in a 1.54 fan and a 2.7 gale; only the 0.9 breeze holds her down (change_of_hats,
+  2026-12-14). A level built on this rests on behaviour the docs deny: if a kit update ever makes
+  the simulation match the docs, change_of_hats breaks, so the nightly kit check must re-run it.
 
 ## What `check` does and does not catch
 
