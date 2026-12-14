@@ -2,7 +2,7 @@
   "id": "rewind",
   "name": "Rewind",
   "order": 425,
-  "description": "The gale blows only while its turbine spins, and the turbine hangs in somebody else's wind.",
+  "description": "The gale over the lava runs on a turbine nobody can stand at: it hangs halfway up the breeze only Air rides.",
   "supports": [
     [
       "fire",
@@ -12,7 +12,11 @@
     ]
   ],
   "parTicks": 3600,
-  "hints": [],
+  "hints": [
+    "The gale over the lava blows only while the turbine in Air's shaft is turning, and it runs down in two seconds: not long enough for anyone to reach the top.",
+    "Air touches the turbine every time she passes it, going up or coming down. Let go of the breeze when she is at the top and she falls back through it; take hold again and she rises through it once more.",
+    "Fire rides up alone first and lights the torch, then drops back down the gale to carry Earth. Water keeps off her pad until Air has dropped down her shaft, then pumps the breeze for the last ride."
+  ],
   "tiles": [
     "########################################",
     "########################################",

@@ -8,11 +8,11 @@ while nobody holds it. Fire goes up first alone to light the torch, comes back d
 winds the gale a second time; Water stays below holding the breeze that brings Air up last.
 
 ## What passes
-`check`: solved in 25.2 s with the 2 s clock (each ride needs Air pumped through the turbine twice); all four needed.
+check: no problems, 28.1 s, 4/4 gems, 4 shortcuts fail for the right reasons; recovery.mjs 3/3; novelty PASS (invented:
+clock-wound-only-in-passing); audit ok. NOTES.md (with the under-30 s length line), meta.json (order 425), hints written.
 
 ## What fails
-Nothing in check: 28.1 s, 4/4 gems, 4 shortcuts fail for the right reasons; recovery.mjs 3/3 cases win. Missing: NOTES/meta, hints, ideas key, novelty, build/catalog.
+Nothing known.
 
 ## Next
-Plan a further real phase toward 30 s; gems via tools/gem-spots.mjs; shortcut scripts (Earth rides the first wind,
-Water idle / Fire ferries Air, tower to the turbine); recovery.mjs.
+Run tools/build.mjs and tools/catalog.mjs, commit the generated files with the level, push.
