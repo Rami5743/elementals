@@ -24,8 +24,8 @@ function* offBalcony(c, x, glide = false) {
   yield* go(c, x);
 }
 
-/** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
+// ---- Fire --------------------------------------------------------------------------------------
+export function* fireSendsTheCrateDown(c) {
   // 1. Up alone: across the lava, through the passage, into the updraft.
   yield* go(c, 22);
   yield* rideUp(c);
@@ -37,11 +37,15 @@ const fire = function* (c) {
   yield* until(c, () => c.tx <= 21.55, IN_LEFT, 100, 'the trapdoor');
   yield* until(c, () => feet(c) > 17.5 && c.me.grounded === 1, IN_DOWN, 200, 'the lower hall');
   c.flag('fireDown');
+}
+function* fireIsTheLadder(c) {
   // 4. Be Air's ladder: stand at the bank, carry her into the lava under the stand.
   yield* go(c, 21);
   yield* until(c, () => c.has('airOn'), 0, 1200, 'Air on my head');
   yield* until(c, () => c.tx >= 23.45, IN_RIGHT, 200, 'under the stand');
   yield* until(c, () => c.has('airHatted'), 0, 600, 'Air to take the crate');
+}
+export function* fireWearsItDown(c) {
   // 5. Up after her.
   yield* wait(c, 30);
   yield* rideUp(c);
@@ -60,10 +64,17 @@ const fire = function* (c) {
   // 8. Into the crawl: the roof takes the hat off onto the plate.
   yield* until(c, () => stilled(c) && c.tx < 6, IN_LEFT, 200, 'the hat off');
   yield* go(c, 2);
-};
+}
 
 /** @type {import('../../kit.mjs').Script} */
-const air = function* (c) {
+const fire = function* (c) {
+  yield* fireSendsTheCrateDown(c);
+  yield* fireIsTheLadder(c);
+  yield* fireWearsItDown(c);
+};
+
+// ---- Air ---------------------------------------------------------------------------------------
+function* airTakesTheCrateOffTheStand(c) {
   yield* go(c, 16);
   yield* until(c, () => c.has('fireDown'), 0, 3000, 'Fire back down');
   yield* until(c, () => c.player('fire').grounded === 1 && Math.abs(c.player('fire').x / TILE - 20.6) < 0.4, 0, 600, 'Fire at the bank');
@@ -74,6 +85,8 @@ const air = function* (c) {
   yield* jump(c, 0);
   yield* until(c, () => c.me.grounded === 1 && feet(c) < 15.2, 0, 100, 'the stand');
   c.flag('airHatted');
+}
+export function* airFliesItUpAndFollows(c) {
   yield* rideUp(c);
   yield* offBalcony(c, 14, true);
   // Up through the shelf, and drop back through it: the crate stays on the shelf.
@@ -91,12 +104,140 @@ const air = function* (c) {
   yield* until(c, () => feet(c) > 16.5 && c.me.grounded === 1, 0, 300, 'the crate at the bottom');
   yield* jump(c, -1, { steerUntil: 5.5 });
   yield* go(c, 5);
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const air = function* (c) {
+  yield* airTakesTheCrateOffTheStand(c);
+  yield* airFliesItUpAndFollows(c);
+};
+
+// ---- Shortcuts that must fail ------------------------------------------------------------------
+const hatted = (c) => Math.abs(crateTx(c) - c.tx) < 0.6 && crate(c).y + 28 <= c.me.y + 2 && crate(c).y + 28 >= c.me.y - 4;
+const bothHome = function* (c, x) { yield* go(c, x); };
+
+// 1. Air jumps from the bank under the stand herself: the low roof over the bank kills the jump.
+const fireWaitsForAirAlone = function* (c) {
+  yield* fireSendsTheCrateDown(c);
+  yield* go(c, 15);
+  yield* until(c, () => c.has('airHatted'), 0, 3000, 'Air to take the crate alone');
+  yield* go(c, 22);
+  yield* fireWearsItDown(c);
+};
+const airJumpsForTheStand = function* (c) {
+  yield* go(c, 18);
+  yield* until(c, () => c.has('fireDown'), 0, 3000, 'Fire back down');
+  for (let i = 0; i < 3 && !hatted(c); i++) {
+    yield* go(c, 18);
+    yield* until(c, () => c.tx >= 22.3, IN_RIGHT, 200, 'the bank edge');
+    for (let t = 0; t < 30; t++) yield IN_RIGHT | IN_JUMP;
+    yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'landing');
+  }
+  if (!hatted(c)) yield* until(c, () => false, 0, 6000, 'a way onto the stand');
+  c.flag('airHatted');
+  yield* airFliesItUpAndFollows(c);
+};
+
+// 2. Push the crate west along the hall into the downwell, so it lands on the plate by itself.
+const firePushesTheCrateWest = function* (c) {
+  yield* go(c, 22);
+  yield* rideUp(c);
+  yield* offBalcony(c, 16);
+  for (let t = 0; t < 20; t++) yield IN_RIGHT | IN_JUMP;          // hop over the crate
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 19.3, IN_RIGHT, 200, 'east of the crate');
+  yield* wait(c, 400, IN_LEFT);                                   // it stops against the walkway's foot
+  yield* until(c, () => stilled(c), IN_LEFT, 3000, 'the crate to fall into the downwell');
+  yield* go(c, 13); yield* jump(c, -1, { steerUntil: 10.5 });
+  yield* until(c, () => c.tx < 7.6, IN_LEFT, 200, 'over the downwell');
+  yield* until(c, () => feet(c) > 17.5 && c.me.grounded === 1, 0, 300, 'the bottom');
+  yield* go(c, 2);
+};
+const airWaits = function* (c) { yield* until(c, () => false, 0, 6000, 'nothing'); };
+
+// 3. Air stands on the crate on Fire's head and rides down the downwell with him.
+const fireCarriesAir = function* (c) {
+  yield* fireSendsTheCrateDown(c);
+  yield* fireIsTheLadder(c);
+  yield* wait(c, 30);
+  yield* rideUp(c);
+  yield* until(c, () => onShelf(c), 0, 1500, 'the crate on the shelf');
+  yield* until(c, () => c.player('air').x / TILE > 14.5 && c.player('air').grounded === 1, 0, 600, 'Air out of the way');
+  yield* offBalcony(c, 15);
+  yield* until(c, () => Math.abs(c.tx - crateTx(c)) < 0.15, c.tx > crateTx(c) ? IN_LEFT : IN_RIGHT, 200, 'under the crate');
+  yield* wait(c, 3);
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1 && feet(c) < 10.1, 0, 100, 'landing on the shelf');
+  yield* go(c, 14);                                                // down to the floor, where Air can climb on
+  c.flag('fireOnShelf');
+  yield* until(c, () => c.has('airOnHat'), 0, 600, 'Air on the hat');
+  yield* jump(c, -1, { steerUntil: 12.3 });                       // back onto the shelf with Air on top
+  yield* until(c, () => c.tx < 7.6, IN_LEFT, 200, 'over the downwell');
+  yield* until(c, () => feet(c) > 17.5 && c.me.grounded === 1, 0, 300, 'the bottom of the downwell');
+  yield* until(c, () => stilled(c) && c.tx < 6, IN_LEFT, 200, 'the hat off');
+  yield* go(c, 2);
+};
+const airRidesOnTheHat = function* (c) {
+  yield* airTakesTheCrateOffTheStand(c);
+  yield* rideUp(c);
+  yield* offBalcony(c, 14, true);
+  yield* go(c, 12, { tol: 0.05 });
+  yield* jump(c, 0);
+  yield* until(c, () => Math.abs(feet(c) - 10) < 0.02 && c.me.grounded === 1, 0, 120, 'standing on the shelf');
+  yield* drop(c);
+  yield* go(c, 18);
+  yield* until(c, () => c.has('fireOnShelf') && c.player('fire').grounded === 1, 0, 3000, 'Fire on the floor in the hat');
+  yield* go(c, 15);
+  yield* jump(c, -1, { steerUntil: 14.5 });
+  yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing');
+  if (feet(c) > 10.5) throw new Error('air could not get onto the hat');
+  c.flag('airOnHat');
+  yield* until(c, () => feet(c) > 16.5 && c.me.grounded === 1, 0, 1500, 'the bottom of the downwell');
+  yield* jump(c, -1, { steerUntil: 5.5 });
+  yield* go(c, 5);
+};
+
+// 4. Air keeps the crate and walks it into the downwell herself.
+const fireWaitsBelow = function* (c) {
+  yield* fireSendsTheCrateDown(c);
+  yield* fireIsTheLadder(c);
+  yield* wait(c, 30);
+  yield* rideUp(c);
+  yield* offBalcony(c, 18);
+  yield* until(c, () => stilled(c), 0, 3000, 'the downwell stilled');
+  yield* go(c, 13); yield* jump(c, -1, { steerUntil: 10.5 });
+  yield* until(c, () => c.tx < 7.6, IN_LEFT, 200, 'over the downwell');
+  yield* until(c, () => feet(c) > 16.5 && c.me.grounded === 1, 0, 300, 'the bottom');
+  yield* jump(c, -1, { steerUntil: 5.5 });
+  yield* go(c, 4);
+};
+const airSinksInTheHat = function* (c) {
+  yield* airTakesTheCrateOffTheStand(c);
+  yield* rideUp(c);
+  yield* offBalcony(c, 14, true);
+  yield* go(c, 12, { tol: 0.05 });
+  yield* jump(c, 0);
+  yield* until(c, () => Math.abs(feet(c) - 10) < 0.02 && c.me.grounded === 1, 0, 120, 'standing on the shelf');
+  yield* until(c, () => c.tx < 7.6, IN_LEFT, 200, 'over the downwell');
+  yield* until(c, () => feet(c) > 16.5 && c.me.grounded === 1, 0, 600, 'the bottom of the downwell');
+  yield* until(c, () => stilled(c), IN_LEFT, 200, 'the hat off');
+  yield* until(c, () => c.tx > 7.2, IN_RIGHT, 100, 'back out');
+  yield* jump(c, -1, { steerUntil: 5.5 });
+  yield* go(c, 5);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
-    { elements: ['fire', 'air'], scripts: { fire, air }, shortcuts: [] },
+    {
+      elements: ['fire', 'air'],
+      scripts: { fire, air },
+      shortcuts: [
+        { name: 'Air jumps from the bank under the stand without Fire', scripts: { fire: fireWaitsForAirAlone, air: airJumpsForTheStand } },
+        { name: 'The crate is pushed west into the downwell', scripts: { fire: firePushesTheCrateWest, air: airWaits } },
+        { name: 'Air rides down the downwell on the crate on Fire', scripts: { fire: fireCarriesAir, air: airRidesOnTheHat } },
+        { name: 'Air wears the crate down the downwell herself', scripts: { fire: fireWaitsBelow, air: airSinksInTheHat } },
+      ],
+    },
   ],
   roles: {
     'fire,air': {
