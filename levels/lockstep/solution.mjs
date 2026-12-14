@@ -12,8 +12,8 @@
 import { IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, waitFlag } from '../../kit.mjs';
 
 const WALK_TOP = 5 * TILE;
-const PIT_FLOOR = 20 * TILE;
-const HEIGHT = { p1: 4, p2: 15, p3: 15, p4: 15, p5: 15 };
+const PIT_FLOOR = 21 * TILE;
+const HEIGHT = { p1: 4, p2: 16, p3: 16, p4: 16, p5: 16 };
 const LIFT_TOP = 5 * TILE;
 const topThere = (c, id) => c.ent(id).s.open < HEIGHT[id] * TILE - 8; // the pillar's top is in the walkway
 
@@ -24,29 +24,19 @@ function* hopTo(c, x, ready, what) {
   if (c.bottom !== WALK_TOP || Math.abs(c.tx - (x + 0.5)) > 0.6) throw new Error(`${c.me.element} missed ${x} (at ${c.tx.toFixed(2)}, ${(c.bottom / TILE).toFixed(2)})`);
 }
 
-/** Shuffle until the body is centred on tile x (to fit a one-tile shaft). */
-function* centre(c, x) {
-  for (let t = 0; t < 120; t++) {
-    const d = (x + 0.5) * TILE - c.cx;
-    if (Math.abs(d) < 1.5) return;
-    yield Math.abs(d) < 3 ? (t % 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT) : d > 0 ? IN_RIGHT : IN_LEFT;
-  }
-}
-
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   // Pit A: the stone, then Earth, are the footings.
   yield* until(c, () => topThere(c, 'p1') && c.has('earthDown'), 0, 3000, 'the short pillar and Earth below');
   yield* go(c, 3, { noHop: true });
-  if (c.ent('bankLift').s.y !== LIFT_TOP) yield* leap(c, 6);  // over the lift shaft if the lift is away
+  yield* leap(c, 6);                                        // onto the kerb (over the lift shaft if the lift is away)
   yield* go(c, 12, { noHop: true });                        // straight off the bank onto the short pillar
   yield* hopTo(c, 15, () => topThere(c, 'p2'), 'pillar 2');
   c.flag('onP2');
   yield* hopTo(c, 18, () => topThere(c, 'p3'), 'pillar 3');
   yield* hopTo(c, 21, () => true, 'the mesa');
   c.flag('onMesa');
-  yield* go(c, 22, { noHop: true });                        // the torch: mesa lift and pit B gate
-  yield* leap(c, 25);                                       // over the lift shaft
+  yield* go(c, 25, { noHop: true });                        // over the parked lift to the torch: lift and pit B gate
   yield* go(c, 26, { noHop: true });
   yield* until(c, () => c.bottom === PIT_FLOOR && c.me.grounded === 1, IN_RIGHT, 200, 'down into pit B');
   // Pit B: Fire is the footing.
@@ -65,9 +55,11 @@ const fire = function* (c) {
 const earth = function* (c) {
   // Up out of the pit he needs to be in: the stone is on the bank.
   yield* go(c, 6, { noHop: true });                         // along the tunnel to the bank lift
-  yield* until(c, () => c.ent('bankLift').s.y >= 19 * TILE, 0, 1200, 'the bank lift down');
+  yield* until(c, () => c.ent('bankLift').s.y >= 20 * TILE, 0, 1200, 'the bank lift down');
   yield* leap(c, 5);
   yield* until(c, () => c.bottom === WALK_TOP && c.me.grounded === 1, 0, 1200, 'the bank lift up');
+  yield* leap(c, 6);                                        // over the kerb, down behind the stone
+  yield* go(c, 7, { noHop: true });
   // The stone goes first: off the bank into the short pillar's well.
   const stoneY = c.ent('stone').s.y;
   yield* until(c, () => c.ent('stone').s.y > stoneY || c.tx > 10.85, IN_RIGHT, 400, 'the stone over the lip');
@@ -83,10 +75,9 @@ const earth = function* (c) {
   yield* go(c, 18, { noHop: true });                        // out from under it, under pillar 3
   yield* waitFlag(c, 'onMesa');
   // Up the mesa.
-  yield* go(c, 23, { noHop: true });
-  yield* until(c, () => c.ent('lift').s.y >= 19 * TILE, 0, 1200, 'the lift down');
-  yield* leap(c, 24);                                       // onto the lift, a step up
-  yield* centre(c, 24);                                     // the shaft is one tile wide
+  yield* go(c, 21, { noHop: true });
+  yield* until(c, () => c.ent('lift').s.y >= 20 * TILE, 0, 1200, 'the lift down');
+  yield* leap(c, 22);                                       // onto the lift, a step up
   yield* until(c, () => c.bottom === WALK_TOP && c.me.grounded === 1, 0, 1200, 'the lift up');
   yield* go(c, 26, { noHop: true });
   // Pit B: the rider.
