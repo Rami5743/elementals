@@ -62,12 +62,67 @@ const earth = function* (c) {
   yield* leap(c, 32);
 };
 
+
+// ---- Shortcuts that must fail ----
+
+// Earth leans over the keel's hole instead of fetching the stone (a body may overhang a liquid by
+// 4 px), and Water lets the kite down: the keel is below the floor, so nothing but a float reaches it.
+const earthAtTheKeel = function* (c) {
+  yield* until(c, () => bridgeUp(c), 0, FOREVER, 'the bridge');
+  yield* go(c, 24);
+  yield* until(c, () => waterSeated(c), 0, FOREVER, 'Water in her seat');
+  yield* until(c, () => c.ent('ice').s.gone === 1, 0, FOREVER, 'the ice block to melt');
+  yield* jump(c, 1, { hold: 14, steerUntil: 27 }); // hop the stone onto the ice
+  yield* go(c, 29.22); // right edge 4 px over the hole
+  c.flag('earthAtKeel');
+  yield* wait(c, 3000);
+};
+const waterLetsGoForEarth = function* (c) {
+  yield* until(c, () => bridgeUp(c) && on(c, 'scale'), 0, FOREVER, 'the bridge and the seat door');
+  yield* go(c, 28);
+  yield* leap(c, 31);
+  yield* go(c, 37.5);
+  yield* until(c, () => c.has('earthAtKeel'), 0, FOREVER, 'Earth at the keel');
+  yield* go(c, 38);
+  yield* wait(c, 3000);
+};
+const airComesDownEarly = function* (c) {
+  yield* go(c, 3);
+  yield* until(c, () => !on(c, 'wind') && c.me.grounded === 1 && c.state.tick > 200, 0, FOREVER, 'the wind to drop');
+  yield* go(c, 29);
+  yield* leap(c, 31);
+  yield* go(c, 33);
+};
+
+// Fire leaves his seat while Water only freezes (she sits on the pad tile alone), hoping to cross
+// before the kite falls: the bridge goes out from under him and he drops into the pit.
+const waterOnlyFreezes = function* (c) {
+  yield* until(c, () => bridgeUp(c) && on(c, 'scale'), 0, FOREVER, 'the bridge and the seat door');
+  yield* go(c, 28);
+  yield* leap(c, 31);
+  yield* go(c, 38);
+  yield* wait(c, 4000);
+};
+const fireHurries = function* (c) {
+  yield* go(c, 1);
+  yield* until(c, () => on(c, 'pad'), 0, FOREVER, 'Water on the pad');
+  yield* jump(c, 1, { hold: 14, steerUntil: 3 });
+  yield* go(c, 28);
+  yield* until(c, () => c.ent('ice').s.gone === 1, IN_RIGHT, 600, 'the ice block to melt');
+  yield* go(c, 29);
+  yield* leap(c, 31);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
+      shortcuts: [
+        { name: 'Earth leans over the keel instead of the stone', scripts: { fire, water: waterLetsGoForEarth, earth: earthAtTheKeel, air: airComesDownEarly } },
+        { name: 'Fire crosses while Water only freezes', scripts: { fire: fireHurries, water: waterOnlyFreezes, earth, air } },
+      ],
     },
   ],
   roles: {
