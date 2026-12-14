@@ -1,13 +1,13 @@
 # Swing Vote: resume notes
 
 ## Design
-Fire + Air (switched from Water: no lethal pool on the crate's path), one rope (two 2-wide pans, range 6) and one crate: on a rope Air pulls a half, so only crate + Air (1.5) lifts Water (1), and the crate has to be sent to the top first by Water and Air riding down against it. At the end Air's half tips the rope, lifting Water into the key plate over the raised far pan, which opens Air's own door at the foot of Air's pan; Air walks out because crate against Water is an exact tie.
+Fire + Air, one rope: pan A (2 wide, first) deck to low landing, pan B (2 wide, second, 2:1 snatch block, own weight 1) deck to the sealed cage; on the rope Fire 1, crate 1, Air 0.5, B side halved. Fire's weight first sends Air up to the cage to throw the crate down; then crate + Air (1.5) outweigh Fire on B (1), Air's half being the casting vote, and Fire rides up to light the torch that opens Air's gate.
 
 ## What passes
-level.json validates (Fire + Air; rope A 6-7 upper floor to low landing, B pocket 17-18 to cage; crate on B; key+torch -> gate; breeze 0.9; service lift on a one-way floor).
+`node kit.mjs check swing_vote`: no problems, solved in 23.8 s (par 60 s), no gems yet.
 
 ## What fails
-Nothing built yet.
+Nothing in check. Still to do: gems (tools/gem-spots.mjs), shortcuts list, recovery.mjs, NOTES.md, meta.json, par 2x, length (23.8 s < 30: plan a further phase or justify).
 
 ## Next
-Probe: does the 0.9 breeze lift Air with Fire on her head? Then solution.mjs.
+Gems, then shortcut scripts (Fire boosted into the cage; Air boosted into the cage before phase 1; crate alone lifts Fire).

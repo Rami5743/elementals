@@ -1,94 +1,92 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Swing Vote (Fire + Air). One rope: pan A (2 wide) runs from the deck down to the low landing,
+// pan B (1 wide, on a 2:1 snatch block, with a weight of its own) runs from the deck up to the
+// cage. On the rope Air pulls a half, Fire and the crate one each, and B's side counts half of
+// what it carries plus half of its own weight. So Fire lifts Air, the crate alone only ties with
+// Fire, and the crate with Air on it lifts Fire.
+import { IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const DOWN = 10 * TILE;                       // A's full drop
+const ropeD = (c) => c.ent('rope').s.d;
+const ropeAt = (c, d) => Math.abs(ropeD(c) - d) < 1;
+const grounded = (c) => c.me.grounded === 1;
+const liftAt = (c, row) => Math.abs(c.ent('lift').s.y - row * TILE) < 1;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Ride the service lift from the low landing up to the deck. */
+function* liftUp(c) {
+  yield* go(c, 21);
+  yield* until(c, () => !liftAt(c, 20), 0, 1200, 'the lift to leave the bottom');
+  yield* until(c, () => liftAt(c, 20), 0, 1200, 'the lift to come down');
+  yield* until(c, () => c.tx >= 23.35, IN_RIGHT, 120, 'Fire onto the lift');
+  yield* until(c, () => liftAt(c, 8) && grounded(c), 0, 600, 'the lift to reach the deck');
+  yield* go(c, 21, { noHop: true });
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/** Push the crate left until its left edge is at or left of `px`, or it starts to fall. */
+function* pushLeft(c, px, stopAt, what) {
+  const y0 = c.ent('crate').s.y;
+  yield* until(c, () => c.ent('crate').s.x <= px || c.ent('crate').s.y > y0 + 4 || c.tx <= stopAt, IN_LEFT, 900, what);
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const air = function* (c) {
+  // 1. Onto B, the lightweight passenger.
+  yield* go(c, 18.5, { noHop: true });
+  c.flag('airOnB');
+  // 2. Fire on A sends her up to the cage.
+  yield* until(c, () => ropeAt(c, DOWN) && grounded(c), 0, 1200, 'the ride up to the cage');
+  // 3. Throw the crate down the hole.
+  yield* go(c, 16.5, { noHop: true });
+  yield* pushLeft(c, -1, 13.15, 'the crate to go down the hole');
+  yield* until(c, () => c.ent('crate').s.y >= 7 * TILE - 30, 0, 300, 'the crate to land on the deck');
+  c.flag('crateDown');
+  // 4. Back onto B: once Fire steps off A, her half and B's own weight bring it down.
+  yield* go(c, 18.5, { noHop: true });
+  c.flag('airBackOnB');
+  yield* until(c, () => ropeAt(c, 0) && grounded(c), 0, 1500, 'the ride back down');
+  // 5. Off B to the left, and the crate out of its hole towards A.
+  yield* go(c, 13.5, { noHop: true });
+  c.flag('airOffB');
+  yield* pushLeft(c, 9 * TILE, 9.2, 'the crate along the deck');
+  // 6. Once Fire stands on B, the crate onto A (a tie), then Air beside it (the casting half).
+  yield* waitFlag(c, 'fireOnB');
+  yield* pushLeft(c, 7 * TILE + 2, 8.4, 'the crate onto A');
+  yield* go(c, 6);                                       // hop over it onto A's near half
+  yield* until(c, () => ropeAt(c, DOWN) && grounded(c), 0, 1500, 'the ride down with the crate');
+  // 7. Fire has lit the torch: out through the gate.
+  yield* until(c, () => c.ent('gate').s.open >= 60, 0, 1500, 'the gate');
+  yield* go(c, 2, { noHop: true });
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const fire = function* (c) {
+  // 1. Once Air stands on B, onto A: Fire outweighs her and rides down to the low landing.
+  yield* waitFlag(c, 'airOnB');
+  yield* go(c, 6.5, { noHop: true });
+  yield* until(c, () => ropeAt(c, DOWN) && grounded(c), 0, 1200, 'the ride down');
+  // 2. Hold A down until the crate is thrown and Air is back on B, then step off.
+  yield* until(c, () => c.has('crateDown') && c.has('airBackOnB'), 0, 3000, 'Air to throw the crate');
+  yield* go(c, 8, { noHop: true });
+  // 3. Down to the floor, up the service lift, along the deck to B.
+  yield* go(c, 10, { noHop: true });
+  yield* liftUp(c);
+  yield* until(c, () => c.has('airOffB') && ropeAt(c, 0), 0, 2000, 'B free at the deck');
+  yield* go(c, 18.5, { noHop: true });
+  c.flag('fireOnB');
+  // 4. Air's half tips the rope: up to the cage, light the torch, home.
+  yield* until(c, () => ropeAt(c, DOWN) && grounded(c), 0, 2000, 'the ride up to the cage');
+  yield* until(c, () => c.ent('torch').s.on === 1, IN_LEFT, 300, 'the torch');
+  yield* go(c, 21, { noHop: true });
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
-    {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
-    },
+    { elements: ['fire', 'air'], scripts: { fire, air } },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,air': {
+      fire: 'The counterweight that sends Air up, then the passenger the crate and Air send up; lights the torch.',
+      air: 'Rides up to throw the crate down, then casts the half that tips the rope.',
     },
   },
 };
