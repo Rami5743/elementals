@@ -1,94 +1,101 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Change of Hats: Fire + Air. The crate rides the updraft up only on Air's head, and down the
+// downwell only on Fire's.
+import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, drop, go, jump, until, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const crate = (c) => c.ent('crate').s;
+const crateTx = (c) => (crate(c).x + 14) / TILE;
+const crateTy = (c) => crate(c).y / TILE;
+const feet = (c) => c.bottom / TILE;
+const onStand = (c) => Math.abs(crateTx(c) - 23.5) < 0.3 && crateTy(c) > 13.5 && crateTy(c) < 14.5;
+const onShelf = (c) => Math.abs(crateTx(c) - 12.5) < 0.3 && crateTy(c) > 8.5 && crateTy(c) < 9.5;
+const stilled = (c) => c.ent('downwell').s.on === 0;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+// Ride the updraft from the lava pocket and step off onto the balcony, then down into the hall.
+function* rideUp(c) {
+  yield* until(c, () => c.tx >= 25.2, IN_RIGHT, 300, 'the updraft');
+  yield* until(c, () => feet(c) < 3.2, 0, 400, 'the top of the updraft');
+  yield* until(c, () => c.tx <= 23.4 && c.me.grounded === 1, IN_LEFT, 200, 'the balcony');
+}
+function* offBalcony(c, x) {
+  yield* until(c, () => c.tx <= 21.3, IN_LEFT, 200, 'the balcony edge');
+  yield* until(c, () => c.me.grounded === 1 && feet(c) > 11.5, IN_LEFT, 300, 'the hall floor');
+  yield* go(c, x);
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const fire = function* (c) {
+  // 1. Up alone: across the lava, through the passage, into the updraft.
+  yield* go(c, 22);
+  yield* rideUp(c);
+  yield* offBalcony(c, 19);
+  // 2. Over the crate, then push it east through the crawl and down the chute onto the stand.
+  yield* jump(c, -1, { steerUntil: 14 });
+  yield* go(c, 14);
+  yield* until(c, () => crateTy(c) > 12.5 || c.tx >= 22.2, IN_RIGHT, 600, 'the crate to the chute');
+  yield* until(c, () => onStand(c), 0, 200, 'the crate on the stand');
+  // 3. Back down to the lower hall through the trapdoor in the crawl.
+  yield* go(c, 21.5);
+  yield* until(c, () => feet(c) > 17.5 && c.me.grounded === 1, IN_DOWN, 200, 'the lower hall');
+  c.flag('fireDown');
+  // 4. Be Air's ladder: stand at the bank, carry her into the lava under the stand.
+  yield* go(c, 21);
+  yield* until(c, () => c.has('airOn'), 0, 1200, 'Air on my head');
+  yield* until(c, () => c.tx >= 23.45, IN_RIGHT, 200, 'under the stand');
+  yield* until(c, () => c.has('airHatted'), 0, 600, 'Air to take the crate');
+  // 5. Up after her.
+  yield* wait(c, 30);
+  yield* rideUp(c);
+  yield* until(c, () => onShelf(c), 0, 1500, 'the crate on the shelf');
+  yield* until(c, () => c.player('air').x / TILE < 11, 0, 600, 'Air out of the way');
+  yield* offBalcony(c, 12.5);
+  // 6. Take the crate off the shelf: jump up through it.
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1, 0, 100, 'landing');
+  yield* go(c, 9);
+  // 7. Hop the step and walk into the downwell: the hat keeps the wind off.
+  yield* jump(c, -1, { steerUntil: 7.5 });
+  yield* until(c, () => feet(c) > 17.5 && c.me.grounded === 1, IN_LEFT, 300, 'the bottom of the downwell');
+  // 8. Into the crawl: the roof takes the hat off onto the plate.
+  yield* until(c, () => stilled(c) && c.tx < 6, IN_LEFT, 200, 'the hat off');
+  yield* go(c, 2.5);
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const air = function* (c) {
+  yield* go(c, 16);
+  yield* until(c, () => c.has('fireDown'), 0, 3000, 'Fire back down');
+  yield* until(c, () => c.player('fire').grounded === 1 && Math.abs(c.player('fire').x / TILE - 20.6) < 0.4, 0, 600, 'Fire at the bank');
+  yield* climbOnto(c, 'fire');
+  c.flag('airOn');
+  yield* until(c, () => c.player('fire').x / TILE >= 23.3, 0, 300, 'under the stand');
+  // Jump off Fire's head up through the stand: the crate lands on my head and I land on the stand.
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1 && feet(c) < 15.2, 0, 100, 'the stand');
+  c.flag('airHatted');
+  yield* rideUp(c);
+  yield* offBalcony(c, 14);
+  // Onto the shelf, and drop through it: the crate stays on the shelf.
+  yield* jump(c, -1, { steerUntil: 12.5 });
+  yield* until(c, () => feet(c) < 10.2 && c.me.grounded === 1, 0, 60, 'the shelf');
+  yield* drop(c);
+  yield* go(c, 10);
+  // Wait for Fire to still the downwell from below, then follow him down.
+  yield* until(c, () => stilled(c), 0, 3000, 'the downwell stilled');
+  yield* jump(c, -1, { steerUntil: 7.5 });
+  yield* until(c, () => feet(c) > 16.5 && c.me.grounded === 1, IN_LEFT, 300, 'the crate at the bottom');
+  yield* jump(c, -1, { steerUntil: 5.5 });
+  yield* go(c, 5.5);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
-    {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
-    },
+    { elements: ['fire', 'air'], scripts: { fire, air }, shortcuts: [] },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,air': {
+      fire: 'Fetches the crate down to the hat stand, is the ladder over the lava, and wears the crate down the downwell.',
+      air: 'Takes the crate from the stand and flies it up, then leaves it on the shelf and follows Fire down once the wind is stilled.',
     },
   },
 };

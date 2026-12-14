@@ -15,11 +15,11 @@ U (x 2-7): G2 column bottom = plate P (inverted to G2), crawl west scrapes Fire'
 Fire's exit at the crawl's end, Air's exit on the ledge above the crawl.
 
 ## What passes
-Nothing yet: design only.
+level.json validates; spawns safe. Fire rides up, crosses into the hall and pushes the crate.
 
 ## What fails
-Not built yet.
+fire timed out waiting for the crate on the stand at tick 772 (at 22.38)
 
 ## Next
-Write the generator in scratchpad/change_of_hats/gen.mjs, measure where riders park at G1's top,
-then the solution.
+Trace the crate in the crawl (--trace 10 --ents crate); generator is scratchpad/change_of_hats/gen.mjs
+(copy also kept below if scratchpad is lost: rebuild from level.json directly).
