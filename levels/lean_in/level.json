@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 2700,
   "hints": [
     "Earth's plate raises the first door, but it drops long before Earth can reach it. Somebody has to keep it up for him.",
     "A closing door comes to rest on whoever is in its slot. Lean into the slot from a ledge halfway up and the doorway underneath stays open.",
@@ -95,6 +95,12 @@
       "y": 5,
       "h": 8,
       "strength": 0.9
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 10,
+      "text": "A falling door stops on whoever is in its way."
     },
     {
       "id": "gem_fire",
