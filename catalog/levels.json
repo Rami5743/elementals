@@ -3849,6 +3849,48 @@
   ]
  },
  {
+  "id": "catch_basin",
+  "name": "Catch Basin",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "motor",
+  "core": "only-a-pools-own-element-can-stop-the-stone-and-the-first-must-be-thrown-away",
+  "ideas": [
+   "owner-parks-the-runaway",
+   "key-sent-past-everyone-first",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 428,
+  "line": "a runaway that only the pool's owner can stop. A rolling stone skims across any liquid as if it were floor and stops only against a body. Over a pool of sludge, the only body that can stand in its way is the element whose own liquid fills the last tile of that pool, so that element alone decides where the stone stops. It floats there for good as a stepping stone, and a second stone stops against the first. A stone nobody waits for skims on and drops away.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:rolling-boulder",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "causeway",
   "name": "Causeway",
   "source": "mine",

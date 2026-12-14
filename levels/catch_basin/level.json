@@ -1,0 +1,288 @@
+{
+  "id": "catch_basin",
+  "name": "Catch Basin",
+  "order": 428,
+  "description": "A runaway stone skims every pool, unless the pool's own element stands in its way.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Watch a stone that nobody stands in front of: it skims straight over the pool and drops away below.",
+    "Stand in your own liquid at the far end of a pool: the stone stops just before you and floats there for good. A second one stops against the first.",
+    "Water's door opens only while a stone floats in the right sump. Send one right before she can stand at her post, then hoist it back up for her."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#############.............##############",
+    "############...............#############",
+    "###########.................############",
+    "##########.........#.........###########",
+    "#########../#=###########=#\\..##########",
+    "########../##.###########.##\\..#########",
+    "#......../###.###########.###\\.........#",
+    "#......./####.###########.####\\........#",
+    "####....#####.###########.#####....#####",
+    "###.....#####.###########.#####.....####",
+    "###.LSSS#####.###########.#####SSSW.####",
+    "###.#########.###########.#########.####",
+    "###.#########.###########.#########.####",
+    "###...........###########...........####",
+    "###...........###########...........####",
+    "###..........S###########S..........####",
+    "#############.###########.##############",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      2,
+      11
+    ],
+    "water": [
+      38,
+      11
+    ],
+    "earth": [
+      15,
+      7
+    ],
+    "air": [
+      20,
+      7
+    ]
+  },
+  "entities": [
+    {
+      "id": "stoneA",
+      "type": "boulder",
+      "x": 14,
+      "y": 7,
+      "rolls": true
+    },
+    {
+      "id": "stoneB",
+      "type": "boulder",
+      "x": 16,
+      "y": 7,
+      "rolls": true
+    },
+    {
+      "id": "stoneC",
+      "type": "boulder",
+      "x": 22,
+      "y": 7,
+      "rolls": true
+    },
+    {
+      "id": "stoneD",
+      "type": "boulder",
+      "x": 25,
+      "y": 7,
+      "rolls": true
+    },
+    {
+      "id": "gateL",
+      "type": "door",
+      "x": 12,
+      "y": 5,
+      "h": 3
+    },
+    {
+      "id": "gateR",
+      "type": "door",
+      "x": 26,
+      "y": 5,
+      "h": 3
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 19,
+      "y": 4,
+      "duration": 150,
+      "targets": [
+        "gateL",
+        "gateR"
+      ]
+    },
+    {
+      "id": "hoistLever",
+      "type": "lever",
+      "x": 21,
+      "y": 7,
+      "targets": [
+        "hoistL",
+        "hoistR",
+        "queueL",
+        "queueR"
+      ]
+    },
+    {
+      "id": "hoistL",
+      "type": "elevator",
+      "x": 13,
+      "y": 20,
+      "w": 1,
+      "path": [
+        [
+          13,
+          20
+        ],
+        [
+          13,
+          7
+        ]
+      ],
+      "speed": 12
+    },
+    {
+      "id": "hoistR",
+      "type": "elevator",
+      "x": 25,
+      "y": 20,
+      "w": 1,
+      "path": [
+        [
+          25,
+          20
+        ],
+        [
+          25,
+          7
+        ]
+      ],
+      "speed": 12
+    },
+    {
+      "id": "sumpPlate",
+      "type": "plate",
+      "x": 25,
+      "y": 18,
+      "weight": "heavy",
+      "targets": [
+        "doorW",
+        "queueR"
+      ]
+    },
+    {
+      "id": "sumpPlateL",
+      "type": "plate",
+      "x": 13,
+      "y": 18,
+      "weight": "heavy",
+      "targets": [
+        "queueL"
+      ]
+    },
+    {
+      "id": "queueL",
+      "type": "door",
+      "x": 8,
+      "y": 17,
+      "h": 2,
+      "invert": true
+    },
+    {
+      "id": "queueR",
+      "type": "door",
+      "x": 30,
+      "y": 17,
+      "h": 2,
+      "invert": true
+    },
+    {
+      "id": "doorW",
+      "type": "door",
+      "x": 37,
+      "y": 10,
+      "h": 2
+    },
+    {
+      "id": "beltL",
+      "type": "belt",
+      "x": 3,
+      "y": 19,
+      "w": 10,
+      "speed": 2
+    },
+    {
+      "id": "beltR",
+      "type": "belt",
+      "x": 26,
+      "y": 19,
+      "w": 10,
+      "speed": -2
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 15,
+      "y": 4
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 32,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 23,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 14,
+      "y": 4
+    },
+    {
+      "type": "checkpoint",
+      "x": 1,
+      "y": 10
+    },
+    {
+      "type": "checkpoint",
+      "x": 17,
+      "y": 6
+    },
+    {
+      "type": "checkpoint",
+      "x": 38,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 1,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 35,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 36,
+      "y": 10
+    }
+  ]
+}

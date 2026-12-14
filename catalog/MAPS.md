@@ -18763,3 +18763,65 @@ Entities:
   X  exit_26      exit       at (3,11)  earth
   X  exit_27      exit       at (4,11)  fire
 ```
+
+## Catch Basin (`catch_basin`) — 4p, core `only-a-pools-own-element-can-stop-the-stone-and-the-first-must-be-thrown-away`
+
+```
+Catch Basin (catch_basin) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  #############.**...T......##############
+ 5  ############D..........*..D#############
+ 6  ###########.D....!........D.############
+ 7  ##########..D.O@O!.#@lO..OD..###########
+ 8  #########../#=###########=#\..##########
+ 9  ########../##.###########.##\..#########
+10  #XX....../###.###########.###\..*..XXD!#
+11  #X@...../####.###########.####\....XXD@#
+12  ####....#####.###########.#####....#####
+13  ###.....#####.###########.#####.....####
+14  ###.LSSS#####.###########.#####SSSW.####
+15  ###.#########.###########.#########.####
+16  ###.#########.###########.#########.####
+17  ###.....D.....###########.....D.....####
+18  ###.....D....p###########p....D.....####
+19  ###>>>>>>>>>>S###########S<<<<<<<<<<####
+20  #############E###########E##############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,11)  water (38,11)  earth (15,7)  air (20,7)
+Entities:
+  O  stoneA       boulder    at (14,7)
+  O  stoneB       boulder    at (16,7)
+  O  stoneC       boulder    at (22,7)
+  O  stoneD       boulder    at (25,7)
+  D  gateL        door       at (12,5)  1x3  <- turbine
+  D  gateR        door       at (26,5)  1x3  <- turbine
+  T  turbine      turbine    at (19,4)  -> gateL, gateR  duration 150
+  l  hoistLever   lever      at (21,7)  -> hoistL, hoistR, queueL, queueR
+  E  hoistL       elevator   at (13,20)  <- hoistLever  speed 12  path (13,20)-(13,7)
+  E  hoistR       elevator   at (25,20)  <- hoistLever  speed 12  path (25,20)-(25,7)
+  p  sumpPlate    plate      at (25,18)  -> doorW, queueR  weight heavy
+  p  sumpPlateL   plate      at (13,18)  -> queueL  weight heavy
+  D  queueL       door       at (8,17)  1x2  <- hoistLever, sumpPlateL  invert
+  D  queueR       door       at (30,17)  1x2  <- hoistLever, sumpPlate  invert
+  D  doorW        door       at (37,10)  1x2  <- sumpPlate
+  >  beltL        belt       at (3,19)  10x1  speed 2
+  >  beltR        belt       at (26,19)  10x1  speed -2
+  *  gem_17       gem        at (15,4)  fire
+  *  gem_18       gem        at (32,10)  water
+  *  gem_19       gem        at (23,5)  earth
+  *  gem_20       gem        at (14,4)  air
+  !  checkpoint_21 checkpoint at (1,10)
+  !  checkpoint_22 checkpoint at (17,6)
+  !  checkpoint_23 checkpoint at (38,10)
+  X  exit_24      exit       at (2,10)  water
+  X  exit_25      exit       at (1,10)  air
+  X  exit_26      exit       at (35,10)  fire
+  X  exit_27      exit       at (36,10)  earth
+```
