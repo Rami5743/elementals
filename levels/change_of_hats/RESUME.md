@@ -15,12 +15,12 @@ U (x 2-7): G2 column bottom = plate P (inverted to G2), crawl west scrapes Fire'
 Fire's exit at the crawl's end, Air's exit on the ledge above the crawl.
 
 ## What passes
-check: no problems, solved in 25.9 s with both gems, par 3300; four shortcut scripts all fail for
-the intended reason; recovery.mjs: three cases ok.
+Everything: check no problems (25.9 s, 2/2 gems, par 3300), four shortcuts fail for the right
+reason, recovery.mjs 3/3 ok, novelty PASS (invented: hat-rises-on-air-sinks-on-fire), audit ok,
+solo passes (written), NOTES.md with the length line and review checklist.
 
 ## What fails
-Nothing in check. Still to write: meta.json, NOTES.md, ideas.mjs key, signs/hints.
+Nothing.
 
 ## Next
-meta + NOTES + coin `hat-rises-on-air-sinks-on-fire` in tools/ideas.mjs, novelty, review
-checklist, audit --fast, build.mjs, catalog.mjs. Generator: scratchpad/change_of_hats/gen.mjs.
+Done once build.mjs + catalog.mjs are committed and pushed.

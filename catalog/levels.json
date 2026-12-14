@@ -3978,6 +3978,38 @@
   ]
  },
  {
+  "id": "change_of_hats",
+  "name": "Change of Hats",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-crate-goes-up-the-wind-on-air-and-down-it-on-fire",
+  "ideas": [
+   "hat-rises-on-air-sinks-on-fire",
+   "crate-worn-as-a-hat",
+   "hat-grounds-the-wearer",
+   "twist-backwards"
+  ],
+  "order": 420,
+  "line": "the wind treats the crate differently on each of your heads. Fire wearing it sinks through a 2.7 gale; Air wearing it still flies. So the one crate goes up the wind only on Air and down it only on Fire, and has to change heads at the top.",
+  "tokens": [
+   "ent:box",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:lifts-all",
+   "opt:invert:fan",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "changing_of_the_guard",
   "name": "Changing of the Guard",
   "source": "mine",
