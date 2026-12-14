@@ -3,7 +3,7 @@
 // cage. On the rope Air pulls a half, Fire and the crate one each, and B's side counts half of
 // what it carries plus half of its own weight. So Fire lifts Air, the crate alone only ties with
 // Fire, and the crate with Air on it lifts Fire.
-import { IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
 
 const DOWN = 10 * TILE;                       // A's full drop
 const ropeD = (c) => c.ent('rope').s.d;
@@ -49,12 +49,16 @@ const air = function* (c) {
   yield* pushLeft(c, 9 * TILE, 9.2, 'the crate along the deck');
   // 6. Once Fire stands on B, the crate onto A (a tie), then Air beside it (the casting half).
   yield* waitFlag(c, 'fireOnB');
-  yield* pushLeft(c, 7 * TILE + 2, 8.4, 'the crate onto A');
-  yield* go(c, 6);                                       // hop over it onto A's near half
+  yield* pushLeft(c, 7 * TILE + 3, 8.4, 'the crate onto A');
+  yield* wait(c, 4);
+  yield* leap(c, 6);                                     // over it onto A's near half
+  yield* jump(c, 0);                                     // her gem, over A
   yield* until(c, () => ropeAt(c, DOWN) && grounded(c), 0, 1500, 'the ride down with the crate');
-  // 7. Fire has lit the torch: out through the gate.
+  // 7. Fire has lit the torch and stands in the key: out through the gate. The crate alone
+  //    ties with Fire, so he stays up in the key after she has gone.
   yield* until(c, () => c.ent('gate').s.open >= 60, 0, 1500, 'the gate');
   yield* go(c, 2, { noHop: true });
+  c.flag('airHome');
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -67,7 +71,8 @@ const fire = function* (c) {
   yield* until(c, () => c.has('crateDown') && c.has('airBackOnB'), 0, 3000, 'Air to throw the crate');
   yield* go(c, 8, { noHop: true });
   // 3. Down to the floor, up the service lift, along the deck to B.
-  yield* go(c, 10, { noHop: true });
+  yield* go(c, 20, { noHop: true });
+  yield* jump(c, 0);                                     // his gem, over the landing
   yield* liftUp(c);
   yield* until(c, () => c.has('airOffB') && ropeAt(c, 0), 0, 2000, 'B free at the deck');
   yield* go(c, 18.5, { noHop: true });
@@ -75,6 +80,8 @@ const fire = function* (c) {
   // 4. Air's half tips the rope: up to the cage, light the torch, home.
   yield* until(c, () => ropeAt(c, DOWN) && grounded(c), 0, 2000, 'the ride up to the cage');
   yield* until(c, () => c.ent('torch').s.on === 1, IN_LEFT, 300, 'the torch');
+  yield* go(c, 18.5, { noHop: true });                   // back into the key
+  yield* waitFlag(c, 'airHome');
   yield* go(c, 21, { noHop: true });
 };
 

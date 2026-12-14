@@ -83,12 +83,22 @@
       ]
     },
     {
+      "id": "key",
+      "type": "plate",
+      "x": 18,
+      "y": 2,
+      "w": 2,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
       "id": "gate",
       "type": "door",
       "x": 5,
       "y": 16,
       "h": 2,
-      "latch": true
+      "required": 2
     },
     {
       "id": "lift",
@@ -108,6 +118,18 @@
       "mode": "loop",
       "speed": 3,
       "pause": 90
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 6,
+      "y": 5
     },
     {
       "type": "exit",
