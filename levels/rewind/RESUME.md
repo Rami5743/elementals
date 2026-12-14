@@ -8,7 +8,7 @@ while nobody holds it. Fire goes up first alone to light the torch, comes back d
 winds the gale a second time; Water stays below holding the breeze that brings Air up last.
 
 ## What passes
-`check`: solved in 23.7 s, no deaths, all four proven necessary; one ? note (pocket door can be held).
+`check`: solved in 25.2 s with the 2 s clock (each ride needs Air pumped through the turbine twice); all four needed.
 
 ## What fails
 Nothing in check. Missing: gems, shortcuts, recovery.mjs, NOTES/meta, and the solve is under 30 s.

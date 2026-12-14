@@ -18,7 +18,11 @@ function* rideOut(c, dir, landX, what) {
 const air = function* (c) {
   yield* go(c, 33);                                       // through the crawl to the foot of the breeze
   yield* until(c, () => on(c, 'breeze'), 0, 900, 'the breeze (Earth on his post)');
-  yield* rideOut(c, -1, 31, 'Air, first wind');           // past the turbine: the gale starts
+  // Pass 1, rising: the gale starts. Earth lets go at the top, she falls back through the turbine
+  // (pass 2), he takes hold again and she rises through it a third time and steps out.
+  yield* until(c, () => c.me.y < 4.6 * TILE, 0, 600, 'Air at the top');
+  yield* until(c, () => c.me.y > 13 * TILE || c.me.grounded === 1, 0, 600, 'Air falling back');
+  yield* rideOut(c, -1, 31, 'Air, first wind');
   c.flag('airUp');
   yield* go(c, 30);
   // Second wind: wait for Fire and Earth at the gale's foot and for the breeze to be let go.
@@ -37,6 +41,11 @@ const air = function* (c) {
 const earth = function* (c) {
   yield* until(c, () => P(c, 'air').x > 22 * TILE, 0, 600, 'Air ahead');
   yield* go(c, 27);                                       // the heavy plate: the breeze blows
+  // Pump: let go once Air is at the top, so she falls back through the turbine, and take hold again.
+  yield* until(c, () => P(c, 'air').y < 4.6 * TILE, 0, 900, 'Air at the top');
+  yield* go(c, 25);
+  yield* until(c, () => P(c, 'air').y > 13 * TILE, 0, 300, 'Air back through the turbine');
+  yield* go(c, 27);
   yield* waitFlag(c, 'airUp');
   yield* waitFlag(c, 'fireAtMouth');
   yield* go(c, 8);                                        // let the breeze go; walk to the lava tunnel
@@ -75,7 +84,7 @@ const water = function* (c) {
   yield* until(c, () => c.ent('pocket').s.open >= 30, 0, FOREVER, 'the pocket door');
   yield* until(c, () => !c.has('airUp') || P(c, 'air').y < 10 * TILE, 0, FOREVER, 'Air clear');
   yield* go(c, 38);                                       // into the pocket: wait OFF the pad
-  yield* waitFlag(c, 'airDown');
+  yield* until(c, () => c.has('pairReady') && P(c, 'air').y > 13 * TILE, 0, FOREVER, 'Air through the turbine, falling');
   yield* go(c, 37);                                       // on the pad: the breeze lifts Air home
   yield* waitFlag(c, 'airHome');
   yield* go(c, 38);
