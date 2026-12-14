@@ -1,4 +1,4 @@
-# RESUME — gangway (3p, Fire + Water + Earth, motor off)
+# RESUME — laid_from_home (3p, Fire + Water + Earth, motor off)
 
 ## Design
 The only bridge between the east hall and home is a wide door that exists only while something is over it, so it
@@ -14,4 +14,4 @@ Design only (no level.json yet). Order 427.
 Nothing built yet.
 
 ## Next
-Write the generator in the scratchpad (gangway/gen.mjs), produce level.json, run `node kit.mjs show gangway`.
+Write the generator in the scratchpad (laid_from_home/gen.mjs), produce level.json, run `node kit.mjs show laid_from_home`.

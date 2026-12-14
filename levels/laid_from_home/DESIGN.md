@@ -1,4 +1,4 @@
-# Gangway — design on paper
+# Laid From Home — design on paper
 
 Group: Fire + Water + Earth. Motor: off.
 
