@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 328 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 329 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (112)
+## 2 players — this repo (113)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -475,6 +475,10 @@ Totals: 79 campaign levels, 328 in this repo, of which 11 now ship in the campai
   - idea: the wind treats the crate differently on each of your heads. Fire wearing it sinks through a 2.7 gale; Air wearing it still flies. So the one crate goes up the wind only on Air and down it only on Fire, and has to change heads at the top.
   - ideas: hat-rises-on-air-sinks-on-fire, crate-worn-as-a-hat, hat-grounds-the-wearer, twist-backwards
   - features: ent:box ent:fan ent:plate opt:fan:lifts-all opt:invert:fan tile:lava tile:one-way
+- **Lockstep** `lockstep` (2p: fire+earth) core=`the-footing-walks-out-from-under-the-riders-pillar` challenge=motor par=3600
+  - idea: a pillar that stands only on whoever is under it. The rider on top is held up by a partner on the pit floor, and the footing moves the rider on by walking out from under him.
+  - ideas: pillar-stands-on-its-footing, stilt-stands-as-long-as-it-is-tall, object-as-permanent-switch, twist-sacrifice
+  - features: ent:boulder ent:door ent:elevator ent:fan ent:plate ent:torch opt:elevator:loop opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:latch
 
 ## 2 players — campaign (34)
 

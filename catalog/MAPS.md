@@ -18447,3 +18447,59 @@ Entities:
   X  exit_water   exit       at (25,12)  water
   X  exit_fire    exit       at (38,12)  fire
 ```
+
+## Lockstep (`lockstep`) — 2p, core `the-footing-walks-out-from-under-the-riders-pillar`
+
+```
+Lockstep (lockstep) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #..............................^.......#
+ 2  #...........*..................^.......#
+ 3  #..............................^...X..X#
+ 4  #.@...#.O................t.....^...X.pX#
+ 5  ####EE#####DD..D..D..#EE###.D.D^########
+ 6  ####..#####DD..D..D..#..###.D.D^########
+ 7  ####..#####DD..D..D..#..###.D.D^########
+ 8  ####..#####pp..D..D..#..###.D.D^########
+ 9  ####..#######..D..D..#..###.D.D^########
+10  ####..#######..D..D..#..###.D.D^########
+11  ####..#######..D..D..#..###.D.D^########
+12  ####..#######..D..D..#..###.D.D^########
+13  ####..#######..D..D..#..###.D.D^########
+14  ####..#######..D..D..#..###.D.D^########
+15  ####..#######..D..D..#..###.D.D^########
+16  ####..#######..D..D..#..###.D.D^########
+17  ####..#######..D..D..#..###.D*D^########
+18  ####...##......D..D.......D.D.D^########
+19  ####...##......D..D.......D.D.D^########
+20  ####..........@p..p.......D.p.p^########
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,4)  earth (14,20)
+Entities:
+  D  p1           door       at (11,5)  2x4  <- foot1  invert
+  p  foot1        plate      at (11,8)  2x1  -> p1  weight heavy
+  D  p2           door       at (15,5)  1x16  <- foot2  invert
+  p  foot2        plate      at (15,20)  -> p2  weight heavy
+  D  p3           door       at (18,5)  1x16  <- foot3  invert
+  p  foot3        plate      at (18,20)  -> p3  weight heavy
+  D  p4           door       at (28,5)  1x16  <- foot4  invert
+  p  foot4        plate      at (28,20)  -> p4
+  D  p5           door       at (30,5)  1x16  <- foot5  invert
+  p  foot5        plate      at (30,20)  -> p5
+  O  stone        boulder    at (8,4)
+  E  bankLift     elevator   at (4,5)  2x1  mode loop  speed 4  pause 90  path (4,5)-(4,20)
+  t  torch        torch      at (25,4)  -> lift, gate
+  E  lift         elevator   at (22,5)  2x1  <- torch  mode loop  speed 4  pause 90  path (22,5)-(22,20)
+  D  gate         door       at (26,18)  1x3  <- torch  latch
+  ^  galeB        fan        at (31,1)  1x20  <- windkey  strength 2
+  p  windkey      plate      at (37,4)  -> galeB  weight heavy
+  "  sign_17      sign       at (13,1)  "A pillar stands on whoever is under it."
+  *  gem_18       gem        at (12,2)  earth
+  *  gem_19       gem        at (29,17)  fire
+  X  exit_20      exit       at (35,3)  fire
+  X  exit_21      exit       at (38,3)  earth
+```

@@ -8751,6 +8751,42 @@
   ]
  },
  {
+  "id": "lockstep",
+  "name": "Lockstep",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-footing-walks-out-from-under-the-riders-pillar",
+  "ideas": [
+   "pillar-stands-on-its-footing",
+   "stilt-stands-as-long-as-it-is-tall",
+   "object-as-permanent-switch",
+   "twist-sacrifice"
+  ],
+  "order": 424,
+  "line": "a pillar that stands only on whoever is under it. The rider on top is held up by a partner on the pit floor, and the footing moves the rider on by walking out from under him.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "opt:elevator:loop",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:latch"
+  ]
+ },
+ {
   "id": "lofts",
   "name": "Lofts",
   "source": "mine",

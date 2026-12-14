@@ -10,4 +10,4 @@ check: No problems (27.7 s, par 60 s, 2/2 gems, three shortcuts fail for the rig
 Nothing.
 
 ## Next
-Done once build.mjs and catalog.mjs outputs are committed and pushed.
+Done: build.mjs and catalog.mjs run and committed.
