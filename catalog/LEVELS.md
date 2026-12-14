@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 328 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 329 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (112)
@@ -1189,7 +1189,7 @@ Totals: 79 campaign levels, 328 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (104)
+## 4 players — this repo (105)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1600,6 +1600,10 @@ Totals: 79 campaign levels, 328 in this repo, of which 11 now ship in the campai
   - idea: the plate that lets a stone go lies in that stone's own path. Fire opens the launch gate by standing at the foot of the chute, so he is also the stone's brake, and the stone only goes anywhere if he gets out of its way at the right moment: after it is through the gate, before it reaches him. He does it twice, for two opposite reasons.
   - ideas: opener-stands-in-the-path, first-run-through-second-stopped, twist-self-block
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:invert:door opt:required:2 opt:rolling-boulder tile:lava tile:one-way tile:slope tile:water
+- **Kite Bridge** `kite_bridge` (4p: fire+water+earth+air) core=`the-kite-can-never-cross-the-bridge-she-holds` challenge=mind par=4200
+  - idea: the keel, a heavy plate hung inside a sludge hole that no body can ever hold. Only a floating stone presses it, and then for good. Here it relieves a kite: Air holds the only bridge from the top of her wind and can never walk the bridge she holds. So the bridge stays for her only once Earth has floated the stone into the keel on the far bank.
+  - ideas: keel-only-a-float-can-press, kite-holds-the-gate-while-the-wind-is-kept, seam-is-two-keys, twist-backwards, machine-strands-operator
+  - features: ent:boulder ent:door ent:fan ent:freezepad ent:ice ent:plate ent:pool opt:fan:lifts-air opt:heavy-plate opt:invert:door opt:pool-timed opt:wide-door tile:lava tile:one-way tile:slope tile:sludge tile:water
 
 ## 4 players — campaign (23)
 

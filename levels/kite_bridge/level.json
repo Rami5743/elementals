@@ -1,0 +1,234 @@
+{
+ "id": "kite_bridge",
+ "name": "Kite Bridge",
+ "order": 422,
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "description": "Air holds the bridge from the sky. She can never walk the bridge she holds.",
+ "tiles": [
+  "########################################",
+  "###.####################################",
+  "###.####################################",
+  "###.####################################",
+  "###.####################################",
+  "###.####################################",
+  "###.####################################",
+  "#................#######################",
+  "#................######................#",
+  "#................######................#",
+  "#................######................#",
+  "#.........................###.######..##",
+  "#.##############=#....#\\.......#####WW##",
+  "#L##############.#....####WWW#.#########",
+  "################=#....########.#########",
+  "################.#....########S#########",
+  "################=.....##################",
+  "################......##################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   2,
+   11
+  ],
+  "air": [
+   5,
+   11
+  ],
+  "water": [
+   7,
+   11
+  ],
+  "earth": [
+   9,
+   11
+  ]
+ },
+ "entities": [
+  {
+   "id": "wind",
+   "type": "fan",
+   "x": 3,
+   "y": 1,
+   "w": 1,
+   "h": 11,
+   "strength": 0.9
+  },
+  {
+   "id": "kite",
+   "type": "plate",
+   "x": 3,
+   "y": 1,
+   "targets": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "fireSeat",
+   "type": "plate",
+   "x": 1,
+   "y": 12,
+   "targets": [
+    "wind"
+   ]
+  },
+  {
+   "id": "bridge",
+   "type": "door",
+   "x": 18,
+   "y": 12,
+   "w": 4,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "scale",
+   "type": "plate",
+   "x": 34,
+   "y": 10,
+   "weight": "heavy",
+   "targets": [
+    "seatDoor"
+   ]
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 24,
+   "y": 12
+  },
+  {
+   "id": "pool",
+   "type": "pool",
+   "x": 26,
+   "y": 13,
+   "w": 3,
+   "duration": 900
+  },
+  {
+   "id": "ice",
+   "type": "ice",
+   "x": 29,
+   "y": 10,
+   "h": 3
+  },
+  {
+   "id": "keel",
+   "type": "plate",
+   "x": 30,
+   "y": 14,
+   "weight": "heavy",
+   "targets": [
+    "bridge",
+    "seatDoor"
+   ]
+  },
+  {
+   "id": "seatDoor",
+   "type": "door",
+   "x": 35,
+   "y": 8,
+   "w": 1,
+   "h": 3
+  },
+  {
+   "id": "waterSeat",
+   "type": "plate",
+   "x": 36,
+   "y": 11,
+   "targets": [
+    "wind"
+   ]
+  },
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 37,
+   "y": 11,
+   "targets": [
+    "pool"
+   ]
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 25,
+   "y": 8
+  },
+  {
+   "type": "sign",
+   "x": 5,
+   "y": 7,
+   "text": "The kite holds the bridge while her wind blows."
+  },
+  {
+   "type": "sign",
+   "x": 5,
+   "y": 8,
+   "text": "Water sits on two tiles: one keeps it, one freezes the pool."
+  },
+  {
+   "type": "sign",
+   "x": 26,
+   "y": 8,
+   "text": "Nobody can stand in the keel."
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 32,
+   "y": 9
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 31,
+   "y": 9
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 30,
+   "y": 9
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 33,
+   "y": 9
+  }
+ ],
+ "parTicks": 4200,
+ "hints": [
+  "Air's plate at the top of the wind is what holds the bridge, and the wind can be kept from either bank.",
+  "Water's seat has two tiles: one keeps the wind, the other freezes the pool. Sitting on the join does both, and then Fire can leave his.",
+  "Water crosses first and sits on both tiles; Fire crosses and melts the ice; Earth pushes the stone over the ice into the keel; then Water moves onto the pad alone and Air comes down."
+ ]
+}
