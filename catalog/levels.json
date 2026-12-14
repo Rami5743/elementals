@@ -8358,6 +8358,38 @@
   ]
  },
  {
+  "id": "lean_in",
+  "name": "Lean In",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "motor",
+  "core": "door-held-from-upstairs-keeps-the-floor-open",
+  "ideas": [
+   "door-held-from-upstairs",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 423,
+  "line": "a door held open from upstairs. A closing portcullis stops on the first body in its slot, and that body does not have to be on the floor: a player standing at the very lip of a ledge halfway up, leaning a few pixels out over the slot, takes the door on their head, and every doorway below them stays open for as long as they stand there. The floor can never hold it.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "leapfrog",
   "name": "Leapfrog",
   "source": "mine",
