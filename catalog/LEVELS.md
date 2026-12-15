@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 336 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 337 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (114)
@@ -1209,7 +1209,7 @@ Totals: 79 campaign levels, 336 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (107)
+## 4 players — this repo (108)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1632,6 +1632,10 @@ Totals: 79 campaign levels, 336 in this repo, of which 11 now ship in the campai
   - idea: a runaway that only the pool's owner can stop. A rolling stone skims across any liquid as if it were floor and stops only against a body. Over a pool of sludge, the only body that can stand in its way is the element whose own liquid fills the last tile of that pool, so that element alone decides where the stone stops. It floats there for good as a stepping stone, and a second stone stops against the first. A stone nobody waits for skims on and drops away.
   - ideas: owner-parks-the-runaway, key-sent-past-everyone-first, timed-window, twist-order
   - features: ent:belt ent:boulder ent:door ent:elevator ent:lever ent:plate ent:turbine opt:belt:walkable opt:heavy-plate opt:invert:door opt:rolling-boulder opt:turbine-timed tile:lava tile:one-way tile:slope tile:sludge tile:water
+- **Back Room** `back_room` (4p: fire+water+earth+air) core=`airs-airlock-stands-inside-earths-home-so-fire-carries-both-in` challenge=mind par=3600
+  - idea: an airlock inside somebody else's home. Every door stands behind an airlock whose doorstep is a partner's liquid, so you go home on that partner's head. Air's airlock is inside Earth's home, behind Earth's own lava airlock, so her carrier and Air herself both have to be carried into a home that is not hers first, one press each.
+  - ideas: airlock-inside-a-home, airlock-with-no-room, doorstep-owner-is-the-only-wedge, carriers-in-a-circle, twist-order
+  - features: ent:button ent:door ent:freezepad ent:pool opt:button-timed opt:button:timed opt:invert:door opt:pool-timed tile:lava tile:mist tile:mud tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

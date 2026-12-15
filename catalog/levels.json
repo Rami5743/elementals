@@ -3074,6 +3074,45 @@
   ]
  },
  {
+  "id": "back_room",
+  "name": "Back Room",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "mind",
+  "core": "airs-airlock-stands-inside-earths-home-so-fire-carries-both-in",
+  "ideas": [
+   "airlock-inside-a-home",
+   "airlock-with-no-room",
+   "doorstep-owner-is-the-only-wedge",
+   "carriers-in-a-circle",
+   "twist-order"
+  ],
+  "order": 431,
+  "line": "an airlock inside somebody else's home. Every door stands behind an airlock whose doorstep is a partner's liquid, so you go home on that partner's head. Air's airlock is inside Earth's home, behind Earth's own lava airlock, so her carrier and Air herself both have to be carried into a home that is not hers first, one press each.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:freezepad",
+   "ent:pool",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "backshunt",
   "name": "Backshunt",
   "source": "mine",
