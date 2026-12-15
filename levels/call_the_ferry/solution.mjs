@@ -109,12 +109,70 @@ export const air = function* (c) {
   yield* go(c, 25, { noHop: true });
 };
 
+// --- shortcuts that must fail -------------------------------------------------------------------
+
+// 1. Out over the sill the second time too, so Earth never has to call: the sill has thawed (Water is
+//    over the pit, nowhere near her pad), and Air walks onto water.
+const sillTwiceAir = function* (c) {
+  yield* ferryOver(c, 25);
+  yield* intoTheKeyCell(c);
+  yield* outOverTheSill(c);
+  yield* homeOverThePit(c);
+  c.flag('air-home');
+  yield* waitFlag(c, 'water-aboard');
+  yield* ferryOver(c, 25);
+  yield* until(c, () => c.has('water-on-post'), 0, 1200, 'water to her post');
+  yield* intoTheKeyCell(c);
+  yield* until(c, () => c.player('earth').x > 5 * TILE, 0, 3000, 'earth out');
+  yield* go(c, 33, { noHop: true });
+  yield* until(c, () => c.bottom <= 6 * TILE - 2, IN_JUMP, 60, 'air up the shaft');
+  yield* until(c, () => c.tx >= 34.4, IN_RIGHT | IN_JUMP, 60, 'air into the crawl');
+  yield* until(c, () => c.tx >= 36.5 || c.me.dead, IN_RIGHT, 120, 'air over the sill');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 13 * TILE, 0, 200, 'air down the chute');
+  yield* homeOverThePit(c);
+  c.flag('air-home-2');
+  yield* waitFlag(c, 'earth-aboard');
+  yield* ferryOver(c, 25.4);
+  yield* until(c, () => c.has('earth-off'), 0, 300, 'earth off');
+  yield* go(c, 25, { noHop: true });
+};
+const sillTwiceEarth = function* (c) {
+  yield* until(c, () => egateOpen(c), 0, 6000, 'earth\'s gate');
+  yield* go(c, 9, { noHop: true });                        // straight to the lip, no call
+  yield* waitFlag(c, 'air-home-2');
+  yield* climbOnto(c, 'air');
+  c.flag('earth-aboard');
+  yield* ride(c);
+  yield* go(c, 24, { noHop: true });
+  c.flag('earth-off');
+};
+
+// 2. Water stays on the near bank to call the ferry out both times: then nobody stands in her post,
+//    and Earth's cell never opens.
+const homebodyWater = function* (c) {
+  yield* until(c, () => wgateOpen(c), 0, 3000, 'water\'s gate');
+  yield* go(c, 10, { noHop: true });
+  yield* until(c, () => false, 0, 9000, 'the end');
+};
+const homebodyAir = function* (c) {
+  yield* ferryOver(c, 25);
+  yield* intoTheKeyCell(c);
+  yield* outOverTheSill(c);
+  yield* homeOverThePit(c);
+  yield* ferryOver(c, 25);                                 // alone again, back onto the key
+  yield* intoTheKeyCell(c);
+  yield* until(c, () => egateOpen(c), 0, 4000, 'earth\'s gate to open with nobody in the post');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['water', 'earth', 'air'],
     scripts: { water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Air leaves over the sill the second time too, so Earth never calls', scripts: { water, earth: sillTwiceEarth, air: sillTwiceAir } },
+      { name: 'Water stays on the near bank and calls both times', scripts: { water: homebodyWater, earth, air: homebodyAir } },
+    ],
   }],
   roles: {
     'water,earth,air': {
