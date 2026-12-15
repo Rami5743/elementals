@@ -9518,6 +9518,40 @@
   ]
  },
  {
+  "id": "oarlock",
+  "name": "Oarlock",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "shutters-row-the-float-and-the-rower-keeps-the-wicket",
+  "ideas": [
+   "float-rowed-by-the-shutter",
+   "rowers-hold-each-others-wicket",
+   "liquid-lane",
+   "twist-order"
+  ],
+  "order": 429,
+  "line": "a stone floating in a tunnel one tile high, which no body can push, rowed by shutters: each element rows it over its own liquid from a seat beyond it, and while one rows, the other gets through.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:wide-door",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "one_plank_each",
   "name": "One Plank Each",
   "source": "mine",

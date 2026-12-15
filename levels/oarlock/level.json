@@ -1,0 +1,163 @@
+{
+ "id": "oarlock",
+ "name": "Oarlock",
+ "order": 429,
+ "description": "Nobody here can push the stone. A shutter can.",
+ "supports": [
+  [
+   "water",
+   "air"
+  ]
+ ],
+ "parTicks": 2700,
+ "hints": [
+  "Nobody here can push a stone that floats. Watch the long shutters in the tunnel under it.",
+  "Each shutter shoots out while its owner sits in the little bay above their own liquid, and shoves the stone ahead of it. The wicket between the stairs is open while either of you sits.",
+  "Water rows first, from the bay beyond the stone. Air goes through the wicket while Water sits, rows the mist once the stone has reached it, and stays seated until Water is through."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "#................#....########....######",
+  "#................#....########....######",
+  "#................#....########....######",
+  "#................#....########....######",
+  "#......................................#",
+  "#......................................#",
+  "########VVVVVVV#=#=###WWWWWWWW##########",
+  "######.#########.#.#.###################",
+  "######=#########=#=#=###################",
+  "##..............................########",
+  "###WWWWWWWWWWWWWWVVVVVVVVVVVVVVV########",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   3,
+   8
+  ],
+  "air": [
+   5,
+   8
+  ]
+ },
+ "entities": [
+  {
+   "id": "oar1",
+   "type": "door",
+   "x": 2,
+   "y": 12,
+   "w": 15,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "seat1",
+   "type": "plate",
+   "x": 6,
+   "y": 10,
+   "targets": [
+    "oar1",
+    "wicket"
+   ]
+  },
+  {
+   "id": "oar2",
+   "type": "door",
+   "x": 17,
+   "y": 12,
+   "w": 14,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "seat2",
+   "type": "plate",
+   "x": 20,
+   "y": 10,
+   "targets": [
+    "oar2",
+    "wicket"
+   ]
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "id": "scale",
+   "type": "plate",
+   "x": 31,
+   "y": 12,
+   "weight": "heavy",
+   "targets": [
+    "gate"
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 34,
+   "y": 7,
+   "h": 2
+  },
+  {
+   "id": "wicket",
+   "type": "door",
+   "x": 17,
+   "y": 7,
+   "h": 2
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "id": "gem_air",
+   "type": "gem",
+   "element": "air",
+   "x": 22,
+   "y": 12
+  },
+  {
+   "id": "checkpoint",
+   "type": "checkpoint",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "id": "sign",
+   "type": "sign",
+   "x": 1,
+   "y": 4,
+   "text": "Nothing here can push a floating stone."
+  },
+  {
+   "id": "exit_water",
+   "type": "exit",
+   "element": "water",
+   "x": 36,
+   "y": 7
+  },
+  {
+   "id": "exit_air",
+   "type": "exit",
+   "element": "air",
+   "x": 37,
+   "y": 7
+  }
+ ]
+}

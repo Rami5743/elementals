@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 337 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 338 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (114)
+## 2 players — this repo (115)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -483,6 +483,10 @@ Totals: 79 campaign levels, 337 in this repo, of which 11 now ship in the campai
   - idea: a rope where the light player has to go up first, as the heavy one's passenger, to throw down the crate that, with her own half on top, is the only thing that can send him up.
   - ideas: light-one-climbs-first-to-fetch-the-makeweight, air-casts-the-deciding-half, outweighed-holds-the-key, twist-order
   - features: ent:box ent:door ent:elevator ent:plate ent:pulley ent:torch opt:elevator:loop opt:required:2 opt:seesaw-range tile:one-way
+- **Oarlock** `oarlock` (2p: water+air) core=`shutters-row-the-float-and-the-rower-keeps-the-wicket` challenge=mind par=2700
+  - idea: a stone floating in a tunnel one tile high, which no body can push, rowed by shutters: each element rows it over its own liquid from a seat beyond it, and while one rows, the other gets through.
+  - ideas: float-rowed-by-the-shutter, rowers-hold-each-others-wicket, liquid-lane, twist-order
+  - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:mist tile:one-way tile:water
 
 ## 2 players — campaign (34)
 
