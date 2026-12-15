@@ -6,10 +6,13 @@ partner's head; Air's airlock is inside Earth's home, so Fire must carry Air in 
 Water's freeze pad (in her home) ices Fire's doorstep, which cuts the circle so Fire goes last.
 
 ## Passes
-level.json validates (generator: scratchpad back_room/gen.mjs). solution.mjs solves it in 28.4 s with all 4 gems, no deaths, all four needed. recovery.mjs: 3 mistakes all recover and win.
+`node kit.mjs check back_room`: No problems. 28.4 s, par 60 s, 4/4 gems, all four needed, three
+shortcut scripts fail for the right reasons. recovery.mjs: 3 mistakes, all win with nobody dead.
+novelty: PASS (invented) `airlock-inside-a-home`. audit --fast: ok. NOTES.md written with the
+length line (under 30 s). Generator: scratchpad back_room/gen.mjs.
 
 ## Fails
-Only warning: NOTES.md missing. No shortcut scripts yet. Under 30 s (needs the length line).
+Nothing known.
 
 ## Next
-Shortcut scripts (Air hops the mud airlock; Air up her hatch; Earth follows Fire into lava); NOTES.md; hints; novelty; build+catalog.
+Done once build.mjs + catalog.mjs output is committed and pushed.

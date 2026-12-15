@@ -12,7 +12,11 @@
     ]
   ],
   "parTicks": 3600,
-  "hints": [],
+  "hints": [
+    "Look at the strip of liquid in front of each door: only that liquid's owner can stand in the doorway, so you go home on their head.",
+    "Air's door is not in this room. It is inside Earth's home, behind the lava, and only Earth can stand on its mud.",
+    "Water goes home first on Air (Earth can ride Fire in on the same press). Then Fire carries Air in too, Earth carries her home, and Fire goes round to his door over the ice Water makes."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -170,6 +174,13 @@
       "targets": [
         "step_f"
       ]
+    },
+    {
+      "id": "sign_door",
+      "type": "sign",
+      "x": 14,
+      "y": 9,
+      "text": "A shutting door waits on your head."
     },
     {
       "id": "gem_fire",

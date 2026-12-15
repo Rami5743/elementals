@@ -149,6 +149,51 @@ export function* fireGoesHome(c) {
   yield* go(c, 38);
 }
 
+// ---- Shortcuts that must fail -------------------------------------------------------------------
+/** Earth, carried in, just goes to his door and never carries Air. */
+const earthIdles = function* (c) { yield* earthRidesFire(c); yield* go(c, 10); };
+/** Air, inside Earth's home, presses key A herself and tries to hop the mud strip as it runs out. */
+const airHopsTheMud = function* (c) {
+  yield* airCarriesWater(c);
+  yield* airRidesFire(c);
+  for (const hold of [12, 30, 6, 20]) {
+    yield* go(c, 7);
+    yield* interact(c);
+    yield* go(c, 6.75, { tol: 2 });
+    yield* until(c, () => c.ent('key_a').s.on === 0, 0, 600, 'key A to run out');
+    for (let t = 0; t < 40; t++) yield IN_LEFT | (t < hold ? IN_JUMP : 0);
+    if (c.tx < 4) break;
+  }
+  yield* go(c, 1);
+};
+/** Air goes down into the crawl and jumps for her own home's hatch from underneath. */
+const airClimbsHerHatch = function* (c) {
+  yield* airCarriesWater(c);
+  yield* go(c, 20);
+  yield* downStairs(c);
+  yield* go(c, 2);
+  for (let i = 0; i < 6; i++) yield* jump(c, 0);
+  yield* until(c, () => c.bottom <= 14 * TILE, 0, 60, 'Air up through her hatch');
+  yield* go(c, 1);
+};
+/** Fire stands in the lava doorstep alone; Earth walks in right behind him instead of riding. */
+const fireWedgesAlone = function* (c) {
+  yield* go(c, 16);
+  yield* waitFlag(c, 'waterOnAir');
+  yield* interact(c);
+  c.flag('keyW1');
+  yield* go(c, 12);
+  yield* throughWhenKeyRunsOut(c, 'i_e');
+  yield* go(c, 10);                                    // on into Earth's home, leaving the way
+  for (;;) yield 0;
+};
+const earthFollowsFire = function* (c) {
+  yield* until(c, () => c.player('fire').x < 12.5 * TILE, 0, 900, 'Fire in the lava doorstep');
+  yield* go(c, 13, { tol: 0.4 });                      // right behind him
+  yield* until(c, () => opened(c, 'i_e'), 0, 900, 'the inner door');
+  yield* go(c, 8);
+};
+
 const fire = function* (c) { yield* fireCarriesEarth(c); yield* fireCarriesAir(c); yield* fireGoesHome(c); };
 const water = function* (c) { yield* waterRidesAir(c); yield* waterFreezes(c); };
 const earth = function* (c) { yield* earthRidesFire(c); yield* earthCarriesAir(c); };
@@ -159,7 +204,11 @@ export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Air hops the mud strip in Earth\'s home as key A runs out', scripts: { fire, water, earth: earthIdles, air: airHopsTheMud } },
+      { name: 'Air jumps up her own hatch from the crawl', scripts: { fire, water, earth, air: airClimbsHerHatch } },
+      { name: 'Earth walks into his home behind Fire instead of riding him', scripts: { fire: fireWedgesAlone, water: function* (c) { yield* waterRidesAir(c); yield* waterFreezes(c); }, earth: earthFollowsFire, air: function* (c) { yield* airCarriesWater(c); } } },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {
