@@ -56,6 +56,9 @@ export function* waterRows(c) {
   // keep rowing until the stone is over and Air is through the wicket and rowing herself
   yield* until(c, () => stoneAt(c, B) && c.ent('seat2').s.on === 1, 0, 2400, 'the stone across and Air on her seat');
   yield* standUp(c);
+  // the gem the stone sat beside: reachable only now that the stone has gone
+  yield* until(c, () => c.ent('oar1').s.open >= (B - 2) * TILE - 1, 0, 600, 'the oar drawn right back');
+  yield* go(c, 3, { noHop: true });
   yield* upStair(c, STAIR_W);
   yield* go(c, 19, { noHop: true });
   c.flag('waterThrough');
@@ -92,6 +95,7 @@ export function* airOverTheMist(c) {
 export function* airRows(c) {
   yield* until(c, () => wicketOpen(c), 0, 3000, 'the wicket');
   yield* downStair(c, STAIR_A);
+  yield* go(c, 21, { noHop: true });   // her gem, a few steps along the mist
   yield* until(c, () => stoneAt(c, B), 0, 3000, 'the stone at the mist');
   yield* sit(c, BAY_A);
   // keep the wicket open until Water is through it
@@ -120,13 +124,62 @@ const air = function* (c) {
   yield* airHome(c);
 };
 
+// ---- shortcuts that must fail
+// 1. Air props the wicket on her head so that Water can follow her through without Air rowing.
+//    A shutting door rests at the height of whoever holds it: 28 px under Air, and Water is 30.
+const waterUnderThePropAir = function* (c) {
+  yield* waterOverTheMist(c);
+  yield* downStair(c, STAIR_W);
+  yield* sit(c, BAY_W);
+  yield* until(c, () => stoneAt(c, B) && c.has('airProps'), 0, 2400, 'Air under the wicket');
+  yield* standUp(c);
+  yield* upStair(c, STAIR_W);
+  yield* go(c, 19, { noHop: true });                       // under the propped wicket: too low
+};
+const airPropsTheWicket = function* (c) {
+  yield* airOverTheMist(c);
+  yield* until(c, () => wicketOpen(c), 0, 3000, 'the wicket');
+  yield* go(c, 17, { noHop: true });
+  c.flag('airProps');
+  yield* wait(c, 3000);
+};
+// 2. Air goes to row first: the wicket is shut until somebody sits.
+const waterWaitsAshore = function* (c) {
+  yield* waterOverTheMist(c);
+  yield* go(c, 15, { noHop: true });
+  yield* wait(c, 3000);
+};
+const airRowsFirst = function* (c) {
+  yield* airOverTheMist(c);
+  yield* go(c, STAIR_A, { noHop: true, max: 600 });         // the wicket is in the way
+};
+// 3. Air glides over Water's strip alone, from the tall middle hall into the low roof.
+const waterRowsAndWaits = function* (c) {
+  yield* waterOverTheMist(c);
+  yield* downStair(c, STAIR_W);
+  yield* sit(c, BAY_W);
+  yield* wait(c, 3000);
+};
+const airGlidesTheWater = function* (c) {
+  yield* airOverTheMist(c);
+  yield* until(c, () => wicketOpen(c), 0, 3000, 'the wicket');
+  yield* go(c, 19, { noHop: true });
+  yield* until(c, () => c.tx >= 21.6, IN_RIGHT, 200, 'a run-up');
+  yield* jump(c, 1, { hold: 30, steerUntil: 31 });           // glide as far as the roof allows
+  yield* until(c, () => grounded(c) && c.tx >= 30, IN_RIGHT | 16, 400, 'the far bank');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['water', 'air'],
       scripts: { water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air props the wicket for Water', scripts: { water: waterUnderThePropAir, air: airPropsTheWicket } },
+        { name: 'Air goes to row before Water sits', scripts: { water: waterWaitsAshore, air: airRowsFirst } },
+        { name: 'Air glides over the water strip alone', scripts: { water: waterRowsAndWaits, air: airGlidesTheWater } },
+      ],
     },
   ],
   roles: {
