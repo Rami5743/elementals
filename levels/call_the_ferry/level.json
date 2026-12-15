@@ -153,6 +153,12 @@
    "y": 12
   },
   {
+   "type": "sign",
+   "x": 6,
+   "y": 4,
+   "text": "These cells open while Air stands on the key over there."
+  },
+  {
    "type": "exit",
    "element": "water",
    "x": 27,

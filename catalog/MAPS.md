@@ -18825,3 +18825,53 @@ Entities:
   X  exit_26      exit       at (35,10)  fire
   X  exit_27      exit       at (36,10)  earth
 ```
+
+## Call the Ferry (`call_the_ferry`) — 3p, core `the-freed-passenger-calls-the-ferry-out-and-the-first-caller-is-the-second-key`
+
+```
+Call the Ferry (call_the_ferry) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #####........................###########
+ 2  #####........................###########
+ 3  #####........................^....######
+ 4  #####........................^###.######
+ 5  #####........................^###..D.###
+ 6  #####........................^###.##.###
+ 7  #...D........................^#...##.###
+ 8  #.@.D........................^#p..##.###
+ 9  #####........................^##D###.###
+10  #...D...*....................^##.###.###
+11  #...D...................XX.X.^.........#
+12  #.@.D..p*...@...........XX.X.^.........#
+13  ##############........################=#
+14  ###############.......################p#
+15  ###############.......################W#
+16  ################.*....##################
+17  ################......##################
+18  ####################=###################
+19  ####################p###################
+20  ####################W###################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (2,12)  water (2,8)  air (12,12)
+Entities:
+  D  wgate        door       at (4,7)  1x2  <- key
+  D  egate        door       at (4,10)  1x3  <- key, post (needs 2)
+  p  key          plate      at (31,8)  -> wgate, egate
+  p  post         plate      at (38,14)  -> egate
+  p  call         plate      at (7,12)  -> trap  weight heavy
+  D  trap         door       at (32,9)  <- call
+  p  wcall        plate      at (20,19)  -> side
+  D  side         door       at (35,5)  <- wcall
+  ^  breeze       fan        at (29,3)  1x10  strength 0.9
+  *  gem_water    gem        at (17,16)  water
+  *  gem_earth    gem        at (8,10)  earth
+  *  gem_air      gem        at (8,12)  air
+  "  sign_12      sign       at (6,4)  "These cells open while Air stands on the key over there."
+  X  exit_13      exit       at (27,11)  water
+  X  exit_14      exit       at (24,11)  earth
+  X  exit_15      exit       at (25,11)  air
+```

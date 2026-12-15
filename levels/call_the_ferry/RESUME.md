@@ -1,17 +1,18 @@
 # RESUME — call_the_ferry (3p Water + Earth + Air, motor off, order 430)
 
 ## Design
-Air is the only ferry over the pit and only one way (the 0.9 breeze home lifts nobody on her head);
-both passengers' cells open only while Air stands on the key in a cell she cannot climb out of, so each
-freed passenger must call her out from the near bank first: Water by freezing the crawl's sill, Earth
-by weighing the call plate that opens the trapdoor (Water is across by then and cannot call).
+Air is the only ferry over the pit, and both passengers' cells open only while she stands on the key in
+a cell she cannot climb out of; each freed passenger must call her out (Water from a pool in the pit
+floor opens the crawl door, Earth's weight opens the trapdoor), and Water, the first caller, is the
+second lock's key across the pit, so the second stranding needs Earth's call.
 
 ## What passes
-check: no problems, 34.3 s, no deaths, co-op tests pass. Generator: scratchpad call_the_ferry/gen.mjs.
+check: no problems, 38.7 s, 3/3 gems, par 80 s, 2 shortcuts fail for the stated reason; recovery.mjs
+10/10 (9 mistakes + plain); novelty PASS (invented: first-caller-becomes-the-second-key); audit ok;
+NOTES with review checklist. Solo: not solo (co-op only). Generator: scratchpad call_the_ferry/gen.mjs.
 
 ## What fails
-Nothing yet, but no gems, no shortcut scripts, no NOTES.md, no recovery.mjs, no novelty run.
+Nothing.
 
 ## Next
-Shortcut scripts (sill second time, stack/glide past pit, Water through trapdoor), gems via
-tools/gem-spots.mjs, par 2x, hints, NOTES, recovery.mjs, ideas.mjs + meta.json, build + catalog.
+Done once tools/build.mjs and tools/catalog.mjs are run and committed.
