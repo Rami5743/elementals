@@ -2,7 +2,7 @@
 // breeze that lifts her to the key cell lifts nobody on her head). Both passengers start shut in, and
 // both cells open only while Air stands on the key in the key cell, which she cannot climb out of.
 // Each time, the passenger she frees has to call her out from the near bank before she can carry
-// them: Water by standing in her pool there (it opens the door of the crawl out of the cell), Earth by
+// them: Water by standing in her pool in the pit (it opens the door of the crawl out of the cell), Earth by
 // standing on the heavy plate that opens the cell's trapdoor. Earth's cell also wants Water standing
 // in her post on the far bank, so Water must be called out and carried first, and by the time Air is
 // shut in for Earth, Water is over the pit and cannot call any more.
@@ -70,12 +70,21 @@ export function* climbOut(c) {
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'water back on the ledge');
 }
 
-/** Water: down the near-side steps into the pit for her gem, and back up to the lip. */
-export function* gemInThePit(c) {
+/** Water: down the near-side steps into the pit and into her call, the pocket in its floor. */
+export function* intoHerCall(c) {
   yield* go(c, 14, { noHop: true });
   yield* go(c, 16.5, { noHop: true });
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 18 * TILE, 0, 120, 'water in the pit');
-  yield* go(c, 18, { noHop: true });
+  yield* go(c, 20, { noHop: true });
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE, 0, 120, 'water in her call');
+}
+
+/** Water: out of her call, a hop for her gem, and back up the steps to the lip. */
+export function* upFromThePit(c) {
+  yield* climbOut(c);
+  yield* go(c, 17.5, { noHop: true });
+  yield* jump(c, 0, { hold: 12 });
   yield* go(c, 16, { noHop: true });
   yield* leap(c, 15);
   yield* leap(c, 14);
@@ -85,13 +94,10 @@ export function* gemInThePit(c) {
 
 export const water = function* (c) {
   yield* until(c, () => wgateOpen(c), 0, 3000, 'water\'s gate');
-  yield* go(c, 10, { noHop: true });                       // down into her call: Air's crawl door opens
-  yield* drop(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 15 * TILE, 0, 120, 'water in her call');
+  yield* intoHerCall(c);                                   // Air's crawl door opens
   c.flag('water-calls');
   yield* until(c, () => c.has('air-past-door'), 0, 1200, 'air through the crawl door');
-  yield* climbOut(c);
-  yield* gemInThePit(c);                                   // while the ferry comes home
+  yield* upFromThePit(c);
   yield* until(c, () => c.has('air-home'), 0, 1200, 'air home');
   yield* climbOnto(c, 'air');
   c.flag('water-aboard');
@@ -185,8 +191,7 @@ const crawlTwiceEarth = function* (c) {
 //    and Earth's cell never opens.
 const homebodyWater = function* (c) {
   yield* until(c, () => wgateOpen(c), 0, 3000, 'water\'s gate');
-  yield* go(c, 10, { noHop: true });
-  yield* drop(c);
+  yield* intoHerCall(c);
   yield* until(c, () => false, 0, 9000, 'the end');
 };
 const homebodyAir = function* (c) {
@@ -206,12 +211,12 @@ export const solutions = {
     scripts: { water, earth, air },
     shortcuts: [
       { name: 'Air leaves through the crawl door the second time too, so Earth never calls', scripts: { water, earth: crawlTwiceEarth, air: crawlTwiceAir } },
-      { name: 'Water stays on the near bank and calls both times', scripts: { water: homebodyWater, earth, air: homebodyAir } },
+      { name: 'Water stays behind and calls both times', scripts: { water: homebodyWater, earth, air: homebodyAir } },
     ],
   }],
   roles: {
     'water,earth,air': {
-      water: 'Freed first; calls the ferry out by standing in her pool on the near bank (it opens the crawl door), then rides over and stands in her post, the second key to Earth\'s cell.',
+      water: 'Freed first; calls the ferry out by standing in her pool in the floor of the pit (it opens the crawl door), then rides over and stands in her post, the second key to Earth\'s cell.',
       earth: 'Freed last; his weight on the call plate opens the key cell\'s trapdoor so Air can come back for him.',
       air: 'The only ferry, and only one way. Shuts herself in the key cell twice, once for each passenger.',
     },
