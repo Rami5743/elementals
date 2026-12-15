@@ -172,6 +172,34 @@
       ]
     },
     {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 33,
+      "y": 10
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 27,
+      "y": 11
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 7,
+      "y": 11
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 22,
+      "y": 9
+    },
+    {
       "id": "exit_air",
       "type": "exit",
       "element": "air",

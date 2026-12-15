@@ -49,7 +49,9 @@ export function* airCarriesWater(c) {
   yield* go(c, 23);                                    // into the mist doorstep
   yield* throughWhenKeyRunsOut(c, 'i_w');
   yield* waitFlag(c, 'waterHome');
-  yield* go(c, 21);                                    // back out into the room
+  yield* go(c, 22);                                    // back out into the room
+  yield* jump(c, 0);                                   // her gem, high in the west room
+  yield* go(c, 21);
   c.flag('airBack');
 }
 export function* waterRidesAir(c) {
@@ -81,11 +83,13 @@ export function* earthRidesFire(c) {
   yield* throughWhenKeyRunsOut(c, 'i_e');
   yield* go(c, 7);                                     // off Fire's head, into his home, to key A
   c.flag('earthHome');
+  yield* jump(c, 0);                                   // his gem, over key A
 }
 
 // ---- Stage 2: Water holds her freeze pad until Fire is home ----------------------------------------
 export function* waterFreezes(c) {
   yield* go(c, 27);
+  yield* jump(c, 0);                                   // her gem, over the pad
   yield* until(c, () => c.player('fire').x > 37 * TILE, 0, 9000, 'Fire home');
   yield* go(c, 25);
 }
@@ -135,6 +139,8 @@ export function* airRidesEarth(c) {
 // ---- Stage 5: Fire goes round and home over the ice ------------------------------------------------
 export function* fireGoesHome(c) {
   yield* westToEast(c);
+  yield* go(c, 33);
+  yield* jump(c, 0);                                   // his gem, up in the east room's corner
   yield* go(c, 32);
   yield* until(c, () => frozen(c), 0, 600, 'the water doorstep to freeze');
   yield* interact(c);

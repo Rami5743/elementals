@@ -6,10 +6,10 @@ partner's head; Air's airlock is inside Earth's home, so Fire must carry Air in 
 Water's freeze pad (in her home) ices Fire's doorstep, which cuts the circle so Fire goes last.
 
 ## Passes
-level.json validates (generator: scratchpad back_room/gen.mjs). solution.mjs solves it in 27.2 s, no deaths, all four needed.
+level.json validates (generator: scratchpad back_room/gen.mjs). solution.mjs solves it in 28.4 s with all 4 gems, no deaths, all four needed. recovery.mjs: 3 mistakes all recover and win.
 
 ## Fails
-Only warning: NOTES.md missing. No gems, no shortcuts, no recovery.mjs yet. Under 30 s.
+Only warning: NOTES.md missing. No shortcut scripts yet. Under 30 s (needs the length line).
 
 ## Next
-Consider a further phase toward 30 s; gems (tools/gem-spots.mjs); shortcuts; recovery.mjs; NOTES.md.
+Shortcut scripts (Air hops the mud airlock; Air up her hatch; Earth follows Fire into lava); NOTES.md; hints; novelty; build+catalog.
