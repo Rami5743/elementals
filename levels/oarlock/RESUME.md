@@ -1,13 +1,13 @@
 # Oarlock — resume notes
 
 ## Design (two sentences)
-Water + Air, motor off. A boulder floats on Water's lake where nobody in this group can push it (no Earth); the only oar is a wide door (a "shutter") closing over the lake, which shoves the float — and whoever rides it — to the shutter's tip, and the stone is the only thing heavy enough for the heavy plates.
+Water + Air, motor off: a boulder floats in a one-tile tunnel over Water's lake and corks it; nobody can push a float, but a shutter (a wide door, inverted on a seat plate in a bay over the lake) shoves it east when Water sits in the bay, and only Water can get there, by riding Air over the mist and dropping in beyond the stone. The stone is rowed onto a wooden ledge at the far end, Air jumps up under it to wear it, carries it back west, and a lintel strips it onto the heavy plate that opens her gate, while Water walks home through the uncorked tunnel.
 
 ## What passes
-Measured (scratchpad probes): a closing wide door shoves a floating boulder or crate along a lake; ice changes nothing about the shove; water tiles are solid walls to Water and kill Air on contact.
+level.json validates; the scripted solution runs: ferry, drop-in, rowing, Air takes the stone through the grating, carries it home under the lintel, gate opens.
 
 ## What fails
-Nothing built yet: design stage, no level.json.
+`water could not reach x=5 (at 6.34)`: Water's final climb out of the stairwell under the west grating.
 
 ## Next
-Pin down the puzzle (who keeps each shutter, what the stone keys, the twist), then write level.json with a generator in the scratchpad.
+Fix Water's last climb; then shortcuts (Air presses the seat? Water skips the ferry by a boost?), gems, par, NOTES, recovery.mjs. Generator lives in the scratchpad: oarlock/gen.mjs (copy kept in this commit message history? no — regenerate by editing level.json if lost).
