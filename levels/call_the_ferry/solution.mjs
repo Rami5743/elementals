@@ -5,7 +5,7 @@
 // of the crawl out of the cell, Earth by standing on the plate that opens the cell's trapdoor. Earth's
 // cell also wants Water standing in her post on the far bank, so Water must be called out and carried
 // first, and by the time Air is shut in for Earth, Water is over the pit and cannot call any more.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag, climbOnto, jump, leap } from '../../kit.mjs';
 
 export const wgateOpen = (c) => c.ent('wgate').s.open >= 60;
 export const egateOpen = (c) => c.ent('egate').s.open >= 90;
@@ -63,11 +63,25 @@ export function* outThroughTheTrap(c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 13 * TILE, 0, 200, 'air down through the trapdoor');
 }
 
+/** Water: down the near-side steps into the pit for her gem, and back up to the lip. */
+export function* gemInThePit(c) {
+  yield* go(c, 14, { noHop: true });
+  yield* go(c, 16.5, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 18 * TILE, 0, 120, 'water in the pit');
+  yield* go(c, 18, { noHop: true });
+  yield* go(c, 16, { noHop: true });
+  yield* leap(c, 15);
+  yield* leap(c, 14);
+  yield* leap(c, 13);
+  yield* go(c, 11, { noHop: true });
+}
+
 export const water = function* (c) {
   yield* until(c, () => wgateOpen(c), 0, 3000, 'water\'s gate');
   yield* go(c, 10, { noHop: true });                       // the freeze pad: call the ferry
   c.flag('water-calls');
   yield* until(c, () => c.has('air-past-sill'), 0, 1200, 'air past the sill');
+  yield* gemInThePit(c);                                   // while the ferry comes home
   yield* until(c, () => c.has('air-home'), 0, 1200, 'air home');
   yield* climbOnto(c, 'air');
   c.flag('water-aboard');
@@ -82,6 +96,10 @@ export const earth = function* (c) {
   yield* until(c, () => egateOpen(c), 0, 6000, 'earth\'s gate');
   yield* go(c, 7, { noHop: true });                        // the call plate: open the trapdoor
   c.flag('earth-calls');
+  yield* until(c, () => c.has('air-out-2'), 0, 3000, 'air out through the trapdoor');
+  yield* go(c, 8, { noHop: true });                        // a jump for the gem over the call plate
+  yield* jump(c, 0);
+  yield* go(c, 7, { noHop: true });
   yield* waitFlag(c, 'air-home-2');
   yield* climbOnto(c, 'air');
   c.flag('earth-aboard');
@@ -101,7 +119,10 @@ export const air = function* (c) {
   yield* until(c, () => c.has('water-on-post'), 0, 1200, 'water to her post');
   yield* intoTheKeyCell(c);
   yield* outThroughTheTrap(c);
+  c.flag('air-out-2');
   yield* homeOverThePit(c);
+  yield* go(c, 8.2, { noHop: true, tol: 4 });             // the gem by the call plate
+  yield* go(c, 12.6, { noHop: true });
   c.flag('air-home-2');
   yield* waitFlag(c, 'earth-aboard');
   yield* ferryOver(c, 25.4);

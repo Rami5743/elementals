@@ -2,7 +2,7 @@
  "id": "call_the_ferry",
  "name": "Call the Ferry",
  "order": 430,
- "description": "Air is the only way over, and every key on the far bank keeps somebody shut in.",
+ "description": "Air is the only way over. To let you out she has to shut herself in, and you have to let her out.",
  "supports": [
   [
    "water",
@@ -10,8 +10,12 @@
    "air"
   ]
  ],
- "parTicks": 3600,
- "hints": [],
+ "parTicks": 4500,
+ "hints": [
+  "Both cells open from the key cell on the far bank, and only Air can get into it. Once she is on the key, she cannot jump back out.",
+  "Air gets out of the key cell two ways: over the water sill in the crawl, when Water stands on her freeze pad, or down the trapdoor, when Earth stands on the heavy plate. Both of those are on the near bank.",
+  "Earth's cell also wants Water in her post across the pit. So Water is freed first, calls Air out, and rides over; the second time Air is shut in, only Earth can call her."
+ ],
  "tiles": [
   "########################################",
   "#####........................###########",
@@ -127,6 +131,27 @@
    "w": 1,
    "h": 10,
    "strength": 0.9
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "id": "gem_earth",
+   "type": "gem",
+   "element": "earth",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "id": "gem_air",
+   "type": "gem",
+   "element": "air",
+   "x": 8,
+   "y": 12
   },
   {
    "type": "exit",
