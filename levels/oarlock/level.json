@@ -9,8 +9,12 @@
    "air"
   ]
  ],
- "parTicks": 3600,
- "hints": [],
+ "parTicks": 2700,
+ "hints": [
+  "Nobody here can push a stone that floats. Watch the long shutters in the tunnel under it.",
+  "Each shutter shoots out while its owner sits in the little bay above their own liquid, and shoves the stone ahead of it. The wicket between the stairs is open while either of you sits.",
+  "Water rows first, from the bay beyond the stone. Air goes through the wicket while Water sits, rows the mist once the stone has reached it, and stays seated until Water is through."
+ ],
  "tiles": [
   "########################################",
   "########################################",
@@ -133,6 +137,13 @@
    "type": "checkpoint",
    "x": 20,
    "y": 7
+  },
+  {
+   "id": "sign",
+   "type": "sign",
+   "x": 1,
+   "y": 4,
+   "text": "Nothing here can push a floating stone."
   },
   {
    "id": "exit_water",
