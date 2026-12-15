@@ -7,11 +7,10 @@ holds the plate in a key cell she cannot climb out of, so the freed Earth must f
 from Fire+Water+Air in DESIGN.md: that version was too close to return_fare.)
 
 ## What passes
-level.json validates (generator: scratchpad call_the_ferry/gen.mjs).
+check: solution runs, 18.1 s, no deaths, co-op tests pass (no gems yet, no NOTES).
 
 ## What fails
-No solution.mjs yet.
+Too short (18 s < 20): needs a second phase of the puzzle. No gems, no shortcuts, no NOTES.
 
 ## Next
-Write solution.mjs: Air ferries Water, up the breeze into the keyhole, Earth to the call plate, Air out,
-glide back, ferry Earth.
+Design a further phase (the ferry's second claim), then gems, shortcuts, recovery.mjs, NOTES.
