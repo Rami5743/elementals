@@ -113,7 +113,7 @@ campaign level uses a wide door as a ram on anything floating.
 
 ## Length
 
-The solution runs 22.5 s, under 30. The core (each element rows the stone over its own liquid) is
+The solution runs 22.7 s, under 30. The core (each element rows the stone over its own liquid) is
 two rows; the phase beyond it, planned from the start, is the wicket relay and the two crossings by
 carrying, which make the rows depend on each other. Two further phases were tried and dropped:
 
@@ -149,6 +149,6 @@ carrying, which make the rows depend on each other. Two further phases were trie
     tunnel and the stairs leave no room for one.
 14. *Plate on a one-way ledge?* The seats hang above gratings, which is the point: only someone
     standing on the grating, having come up from the liquid, presses one. From above there is rock.
-15. *Too long or abstract?* 22.5 s, two physical machines in plain view.
+15. *Too long or abstract?* 22.7 s, two physical machines in plain view.
 16. *Nothing to do but the solution?* The wrong plans (push the stone, Air rows first, Air props
     the wicket, Air sits too soon, stand up too early) are each natural and each visibly fail.

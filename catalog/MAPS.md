@@ -18825,3 +18825,51 @@ Entities:
   X  exit_26      exit       at (35,10)  fire
   X  exit_27      exit       at (36,10)  earth
 ```
+
+## Oarlock (`oarlock`) — 2p, core `shutters-row-the-float-and-the-rower-keeps-the-wicket`
+
+```
+Oarlock (oarlock) for water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #................#....########....######
+ 4  #................#....########....######
+ 5  #................#....########....######
+ 6  #................#....########....######
+ 7  #................D..!.............D.XX.#
+ 8  #..@.@...........D..!.............D.XX.#
+ 9  ########VVVVVVV#=#=###WWWWWWWW##########
+10  ######p#########.#.#p###################
+11  ######=#########=#=#=###################
+12  ##D*ODDDDDDDDDDDDDDDDD*DDDDDDDDp########
+13  ###WWWWWWWWWWWWWWVVVVVVVVVVVVVVV########
+14  ########################################
+15  ########################################
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (3,8)  air (5,8)
+Entities:
+  D  oar1         door       at (2,12)  15x1  <- seat1  invert
+  p  seat1        plate      at (6,10)  -> oar1, wicket
+  D  oar2         door       at (17,12)  14x1  <- seat2  invert
+  p  seat2        plate      at (20,10)  -> oar2, wicket
+  O  stone        boulder    at (4,12)
+  p  scale        plate      at (31,12)  -> gate  weight heavy
+  D  gate         door       at (34,7)  1x2  <- scale
+  D  wicket       door       at (17,7)  1x2  <- seat1, seat2
+  *  gem_water    gem        at (3,12)  water
+  *  gem_air      gem        at (22,12)  air
+  !  checkpoint   checkpoint at (20,7)
+  "  sign         sign       at (1,4)  "Nothing here can push a floating stone."
+  X  exit_water   exit       at (36,7)  water
+  X  exit_air     exit       at (37,7)  air
+```

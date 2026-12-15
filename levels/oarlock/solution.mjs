@@ -5,7 +5,7 @@ import { IN_LEFT, IN_RIGHT, TILE, climbOnto, drop, go, jump, leap, until, wait }
 // ---- reading the level
 export const B = 17;     // first mist tile: where oar 1 leaves the stone
 export const L = 31;     // last mist tile: the scale under the stone's last stop
-export const BAY_W = 6, STAIR_W = 16, STAIR_A = 18, BAY_A = 19;
+export const BAY_W = 6, STAIR_W = 16, STAIR_A = 18, BAY_A = 20;
 export const stoneX = (c) => c.ent('stone').s.x / TILE;
 export const stoneAt = (c, x) => stoneX(c) >= x - 0.05;
 export const grounded = (c) => c.me.grounded === 1;
@@ -95,7 +95,7 @@ export function* airOverTheMist(c) {
 export function* airRows(c) {
   yield* until(c, () => wicketOpen(c), 0, 3000, 'the wicket');
   yield* downStair(c, STAIR_A);
-  yield* go(c, 21, { noHop: true });   // her gem, a few steps along the mist
+  yield* go(c, 22, { noHop: true });   // her gem, a few steps along the mist
   yield* until(c, () => stoneAt(c, B), 0, 3000, 'the stone at the mist');
   yield* sit(c, BAY_A);
   // keep the wicket open until Water is through it
