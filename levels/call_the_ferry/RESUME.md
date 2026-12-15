@@ -1,15 +1,17 @@
-# RESUME — call_the_ferry (3p Fire + Water + Air, motor off, order 430)
+# RESUME — call_the_ferry (3p Water + Earth + Air, motor off, order 430)
 
 ## Design
-Air is the only ferry over a pit; Water's cell opens only while Fire holds a lava plate and Air holds
-a plate in a key cell she cannot leave, so the freed Water must first freeze the cell's water sill
-to call the ferry home. Full plan in DESIGN.md.
+Air is the only ferry over a pit; Earth's cell opens only while Water stands in her water post and Air
+holds the plate in a key cell she cannot climb out of, so the freed Earth must first stand on his heavy
+"call" plate (it opens the key cell's hatch) before Air can come back and carry him. (Group changed
+from Fire+Water+Air in DESIGN.md: that version was too close to return_fare.)
 
 ## What passes
-Design written. No JSON yet.
+level.json validates (generator: scratchpad call_the_ferry/gen.mjs).
 
 ## What fails
-Nothing built yet.
+No solution.mjs yet.
 
 ## Next
-Generator script for level.json (scratchpad call_the_ferry/gen.mjs), then validate with show/check.
+Write solution.mjs: Air ferries Water, up the breeze into the keyhole, Earth to the call plate, Air out,
+glide back, ferry Earth.
