@@ -1,10 +1,16 @@
-// Call the Ferry: Air is the only way over the pit. Earth's cell opens only while Water stands in her
-// post and Air holds the plate in the key cell, which Air cannot climb out of; Earth's weight on the
-// call plate opens the key cell's hatch, and only then can Air come back for him.
+// Call the Ferry: Air is the only way over the pit, and only one way: the breeze that takes her back
+// lifts nobody standing on her head. Both passengers start shut in, and both cells open only while Air
+// stands on the key in the key cell, which she cannot climb out of. Each time, the passenger she
+// frees has to call her out from the near bank before she can carry them: Water by freezing the sill
+// of the crawl out of the cell, Earth by standing on the plate that opens the cell's trapdoor. Earth's
+// cell also wants Water standing in her post on the far bank, so Water must be called out and carried
+// first, and by the time Air is shut in for Earth, Water is over the pit and cannot call any more.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
 
-export const gateOpen = (c) => c.ent('gate').s.open >= 90;
-export const hatchOpen = (c) => c.ent('hatch').s.open >= 60;
+export const wgateOpen = (c) => c.ent('wgate').s.open >= 60;
+export const egateOpen = (c) => c.ent('egate').s.open >= 90;
+export const trapOpen = (c) => c.ent('trap').s.open >= 30;
+export const sillFrozen = (c) => c.ent('sill').s.on === 1;
 
 /** Ride along on Air's head without pressing anything until Air has landed. */
 export function* ride(c) {
@@ -12,7 +18,7 @@ export function* ride(c) {
   yield* until(c, () => c.player('air').grounded === 1 && c.me.grounded === 1, 0, 600, 'the landing');
 }
 
-/** Air, at the near lip: jump with the rider and glide east, dropping onto the far bank at x. */
+/** Air, at the near lip: jump (with or without a rider) and glide east onto the far bank, then walk to x. */
 export function* ferryOver(c, x = 25) {
   yield* go(c, 12.6, { noHop: true });
   yield* until(c, () => c.me.grounded !== 1, IN_RIGHT | IN_JUMP, 60, 'air to take off');
@@ -21,40 +27,62 @@ export function* ferryOver(c, x = 25) {
   yield* go(c, x, { noHop: true });
 }
 
-/** Air: up the breeze, east through the keyhole and down the shaft onto the key. */
+/** Air: up the breeze, east through the keyhole, down the shaft and onto the key. */
 export function* intoTheKeyCell(c) {
   yield* go(c, 29, { noHop: true });
-  yield* until(c, () => c.bottom <= 5 * TILE + 2, 0, 600, 'the breeze to lift air');
+  yield* until(c, () => c.bottom <= 4 * TILE + 2, 0, 600, 'the breeze to lift air');
   yield* until(c, () => c.tx >= 33, IN_RIGHT, 200, 'air through the keyhole');
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'air down the shaft');
-  yield* go(c, 35, { noHop: true });
-}
-
-/** Air: out through the hatch, up the breeze, and glide home to the near lip. */
-export function* homeFromTheKeyCell(c) {
-  yield* until(c, () => hatchOpen(c), 0, 3000, 'the hatch');
   yield* go(c, 31, { noHop: true });
-  yield* until(c, () => c.tx < 29.6, IN_LEFT, 200, 'air into the breeze');
-  yield* until(c, () => c.bottom <= 5 * TILE + 2, 0, 600, 'the breeze to lift air');
-  yield* until(c, () => c.tx <= 12 || c.me.grounded === 1, IN_LEFT | IN_JUMP, 900, 'air back over the pit');
-  yield* until(c, () => c.me.grounded === 1, 0, 300, 'air to land on the near bank');
 }
 
-const water = function* (c) {
+/** Air, from the corridor under the key cell: up the breeze and glide home to the near lip. */
+export function* homeOverThePit(c) {
+  yield* go(c, 29, { noHop: true });
+  yield* until(c, () => c.bottom <= 4 * TILE + 2, 0, 600, 'the breeze to lift air');
+  yield* until(c, () => c.tx <= 12.5 || c.me.grounded === 1, IN_LEFT | IN_JUMP, 900, 'air back over the pit');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'air to land on the near bank');
+  yield* go(c, 12.6, { noHop: true });
+}
+
+/** Air: out of the key cell over the frozen sill and down the chute (Water is on her freeze pad). */
+export function* outOverTheSill(c) {
+  yield* until(c, () => sillFrozen(c), 0, 3000, 'the sill to freeze');
+  yield* go(c, 33, { noHop: true });
+  yield* until(c, () => c.bottom <= 6 * TILE - 2, IN_JUMP, 60, 'air up the shaft');
+  yield* until(c, () => c.tx >= 34.4, IN_RIGHT | IN_JUMP, 60, 'air into the crawl');
+  yield* until(c, () => c.tx >= 36.5, IN_RIGHT, 120, 'air over the sill');
+  c.flag('air-past-sill');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 13 * TILE, 0, 200, 'air down the chute');
+}
+
+/** Air: out through the trapdoor Earth opens from the near bank. */
+export function* outThroughTheTrap(c) {
+  yield* until(c, () => trapOpen(c), 0, 3000, 'the trapdoor');
+  yield* go(c, 32, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 13 * TILE, 0, 200, 'air down through the trapdoor');
+}
+
+export const water = function* (c) {
+  yield* until(c, () => wgateOpen(c), 0, 3000, 'water\'s gate');
+  yield* go(c, 10, { noHop: true });                       // the freeze pad: call the ferry
+  c.flag('water-calls');
+  yield* until(c, () => c.has('air-past-sill'), 0, 1200, 'air past the sill');
+  yield* until(c, () => c.has('air-home'), 0, 1200, 'air home');
   yield* climbOnto(c, 'air');
   c.flag('water-aboard');
   yield* ride(c);
-  yield* go(c, 37, { noHop: true });
+  yield* go(c, 38, { noHop: true });
   c.flag('water-on-post');
   yield* until(c, () => c.player('earth').x > 5 * TILE, 0, 4000, 'earth out of the cell');
   yield* go(c, 27, { noHop: true });
 };
 
-const earth = function* (c) {
-  yield* until(c, () => gateOpen(c), 0, 4000, 'the gate');
-  yield* go(c, 7, { noHop: true });
+export const earth = function* (c) {
+  yield* until(c, () => egateOpen(c), 0, 6000, 'earth\'s gate');
+  yield* go(c, 7, { noHop: true });                        // the call plate: open the trapdoor
   c.flag('earth-calls');
-  yield* waitFlag(c, 'air-home');
+  yield* waitFlag(c, 'air-home-2');
   yield* climbOnto(c, 'air');
   c.flag('earth-aboard');
   yield* ride(c);
@@ -62,14 +90,19 @@ const earth = function* (c) {
   c.flag('earth-off');
 };
 
-const air = function* (c) {
+export const air = function* (c) {
+  yield* ferryOver(c, 25);                                 // alone, the first time
+  yield* intoTheKeyCell(c);
+  yield* outOverTheSill(c);
+  yield* homeOverThePit(c);
+  c.flag('air-home');
   yield* waitFlag(c, 'water-aboard');
   yield* ferryOver(c, 25);
   yield* until(c, () => c.has('water-on-post'), 0, 1200, 'water to her post');
   yield* intoTheKeyCell(c);
-  yield* homeFromTheKeyCell(c);
-  yield* go(c, 11, { noHop: true });
-  c.flag('air-home');
+  yield* outThroughTheTrap(c);
+  yield* homeOverThePit(c);
+  c.flag('air-home-2');
   yield* waitFlag(c, 'earth-aboard');
   yield* ferryOver(c, 25.4);
   yield* until(c, () => c.has('earth-off'), 0, 300, 'earth off');
@@ -85,9 +118,9 @@ export const solutions = {
   }],
   roles: {
     'water,earth,air': {
-      water: 'Rides over first and holds her post in her own water: one of the two keys to Earth\'s cell.',
-      earth: 'Locked in until both far keys are held; then his weight on the call plate opens the key cell for Air.',
-      air: 'The only ferry. Shuts herself in the key cell as the second key, and comes back only when Earth calls.',
+      water: 'Freed first; calls the ferry out by freezing the key cell\'s sill, then rides over and stands in her post, the second key to Earth\'s cell.',
+      earth: 'Freed last; his weight on the call plate opens the key cell\'s trapdoor so Air can come back for him.',
+      air: 'The only ferry, and only one way. Shuts herself in the key cell twice, once for each passenger.',
     },
   },
 };

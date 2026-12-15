@@ -1,16 +1,17 @@
 # RESUME — call_the_ferry (3p Water + Earth + Air, motor off, order 430)
 
 ## Design
-Air is the only ferry over a pit; Earth's cell opens only while Water stands in her water post and Air
-holds the plate in a key cell she cannot climb out of, so the freed Earth must first stand on his heavy
-"call" plate (it opens the key cell's hatch) before Air can come back and carry him. (Group changed
-from Fire+Water+Air in DESIGN.md: that version was too close to return_fare.)
+Air is the only ferry over the pit and only one way (the 0.9 breeze home lifts nobody on her head);
+both passengers' cells open only while Air stands on the key in a cell she cannot climb out of, so each
+freed passenger must call her out from the near bank first: Water by freezing the crawl's sill, Earth
+by weighing the call plate that opens the trapdoor (Water is across by then and cannot call).
 
 ## What passes
-check: solution runs, 18.1 s, no deaths, co-op tests pass (no gems yet, no NOTES).
+check: no problems, 34.3 s, no deaths, co-op tests pass. Generator: scratchpad call_the_ferry/gen.mjs.
 
 ## What fails
-Too short (18 s < 20): needs a second phase of the puzzle. No gems, no shortcuts, no NOTES.
+Nothing yet, but no gems, no shortcut scripts, no NOTES.md, no recovery.mjs, no novelty run.
 
 ## Next
-Design a further phase (the ferry's second claim), then gems, shortcuts, recovery.mjs, NOTES.
+Shortcut scripts (sill second time, stack/glide past pit, Water through trapdoor), gems via
+tools/gem-spots.mjs, par 2x, hints, NOTES, recovery.mjs, ideas.mjs + meta.json, build + catalog.
