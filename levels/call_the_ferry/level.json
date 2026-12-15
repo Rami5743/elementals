@@ -13,7 +13,7 @@
  "parTicks": 4500,
  "hints": [
   "Both cells open from the key cell on the far bank, and only Air can get into it. Once she is on the key, she cannot jump back out.",
-  "Air gets out of the key cell two ways: over the water sill in the crawl, when Water stands on her freeze pad, or down the trapdoor, when Earth stands on the heavy plate. Both of those are on the near bank.",
+  "Air gets out of the key cell two ways: through the door in the crawl, while Water stands in her pool on the near bank, or down the trapdoor, while Earth stands on the heavy plate. Both of those are on the near bank.",
   "Earth's cell also wants Water in her post across the pit. So Water is freed first, calls Air out, and rides over; the second time Air is shut in, only Earth can call her."
  ],
  "tiles": [
@@ -23,16 +23,16 @@
   "#####.............................######",
   "#####.........................###.######",
   "#####.........................###....###",
-  "#####.........................###.#W.###",
+  "#####.........................###.##.###",
   "#.............................#...##.###",
   "#.............................#...##.###",
   "#####.........................##.###.###",
   "#.............................##.###.###",
   "#......................................#",
   "#......................................#",
-  "##############........################W#",
-  "###############.......##################",
-  "###############.......##################",
+  "##########=###........################=#",
+  "##########.####.......################.#",
+  "##########W####.......################W#",
   "################......##################",
   "################......##################",
   "########################################",
@@ -84,7 +84,7 @@
    "id": "post",
    "type": "plate",
    "x": 38,
-   "y": 12,
+   "y": 14,
    "targets": [
     "egate"
    ]
@@ -107,21 +107,20 @@
    "h": 1
   },
   {
-   "id": "pad",
-   "type": "freezepad",
+   "id": "wcall",
+   "type": "plate",
    "x": 10,
-   "y": 12,
+   "y": 14,
    "targets": [
-    "sill"
+    "side"
    ]
   },
   {
-   "id": "sill",
-   "type": "pool",
+   "id": "side",
+   "type": "door",
    "x": 35,
-   "y": 6,
-   "w": 1,
-   "duration": 60
+   "y": 5,
+   "h": 1
   },
   {
    "id": "breeze",
