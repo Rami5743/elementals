@@ -1,0 +1,180 @@
+{
+ "id": "call_the_ferry",
+ "name": "Call the Ferry",
+ "order": 430,
+ "description": "Air is the only way over. To let you out she has to shut herself in, and you have to let her out.",
+ "supports": [
+  [
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 4800,
+ "hints": [
+  "Both cells open from the key cell on the far bank, and only Air can get into it. Once she is on the key, she cannot jump back out.",
+  "Air gets out of the key cell two ways: through the door in the crawl, while Water stands in her pool down in the pit, or down the trapdoor, while Earth stands on the heavy plate. Neither of them is on the far bank.",
+  "Earth's cell also wants Water in her post across the pit. So Water is freed first, calls Air out, and rides over; the second time Air is shut in, only Earth can call her."
+ ],
+ "tiles": [
+  "########################################",
+  "#####........................###########",
+  "#####........................###########",
+  "#####.............................######",
+  "#####.........................###.######",
+  "#####.........................###....###",
+  "#####.........................###.##.###",
+  "#.............................#...##.###",
+  "#.............................#...##.###",
+  "#####.........................##.###.###",
+  "#.............................##.###.###",
+  "#......................................#",
+  "#......................................#",
+  "##############........################=#",
+  "###############.......################.#",
+  "###############.......################W#",
+  "################......##################",
+  "################......##################",
+  "####################=###################",
+  "####################.###################",
+  "####################W###################",
+  "########################################"
+ ],
+ "spawns": {
+  "earth": [
+   2,
+   12
+  ],
+  "water": [
+   2,
+   8
+  ],
+  "air": [
+   12,
+   12
+  ]
+ },
+ "entities": [
+  {
+   "id": "wgate",
+   "type": "door",
+   "x": 4,
+   "y": 7,
+   "h": 2
+  },
+  {
+   "id": "egate",
+   "type": "door",
+   "x": 4,
+   "y": 10,
+   "h": 3,
+   "required": 2
+  },
+  {
+   "id": "key",
+   "type": "plate",
+   "x": 31,
+   "y": 8,
+   "targets": [
+    "wgate",
+    "egate"
+   ]
+  },
+  {
+   "id": "post",
+   "type": "plate",
+   "x": 38,
+   "y": 14,
+   "targets": [
+    "egate"
+   ]
+  },
+  {
+   "id": "call",
+   "type": "plate",
+   "x": 7,
+   "y": 12,
+   "weight": "heavy",
+   "targets": [
+    "trap"
+   ]
+  },
+  {
+   "id": "trap",
+   "type": "door",
+   "x": 32,
+   "y": 9,
+   "h": 1
+  },
+  {
+   "id": "wcall",
+   "type": "plate",
+   "x": 20,
+   "y": 19,
+   "targets": [
+    "side"
+   ]
+  },
+  {
+   "id": "side",
+   "type": "door",
+   "x": 35,
+   "y": 5,
+   "h": 1
+  },
+  {
+   "id": "breeze",
+   "type": "fan",
+   "x": 29,
+   "y": 3,
+   "w": 1,
+   "h": 10,
+   "strength": 0.9
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "id": "gem_earth",
+   "type": "gem",
+   "element": "earth",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "id": "gem_air",
+   "type": "gem",
+   "element": "air",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "sign",
+   "x": 6,
+   "y": 4,
+   "text": "These cells open while Air stands on the key over there."
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 27,
+   "y": 11
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 25,
+   "y": 11
+  }
+ ]
+}

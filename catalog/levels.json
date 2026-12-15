@@ -3572,6 +3572,39 @@
   ]
  },
  {
+  "id": "call_the_ferry",
+  "name": "Call the Ferry",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-freed-passenger-calls-the-ferry-out-and-the-first-caller-is-the-second-key",
+  "ideas": [
+   "first-caller-becomes-the-second-key",
+   "ferryman-is-a-key",
+   "twist-stranding",
+   "twist-order"
+  ],
+  "order": 430,
+  "line": "a ferry that frees each passenger only by shutting itself in as the key, and is let out only by the passenger it freed, calling from that passenger's own post. The first caller is the second lock's key, so she is across the pit, out of reach of any call, when the ferry is shut in the second time.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "cargo",
   "name": "Cargo",
   "source": "mine",
