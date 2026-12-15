@@ -49,14 +49,19 @@ export function* waterOverTheMist(c) {
   yield* until(c, () => grounded(c), 0, 120, 'off Air');
   c.flag('waterAshore');
 }
+export const wicketOpen = (c) => c.ent('wicket').s.open >= 60;
 export function* waterRows(c) {
   yield* downStair(c, STAIR_W);
   yield* sit(c, BAY_W);
-  yield* until(c, () => stoneAt(c, B), 0, 1200, 'the stone across the water');
+  // keep rowing until the stone is over and Air is through the wicket and rowing herself
+  yield* until(c, () => stoneAt(c, B) && c.ent('seat2').s.on === 1, 0, 2400, 'the stone across and Air on her seat');
   yield* standUp(c);
   yield* upStair(c, STAIR_W);
+  yield* go(c, 19, { noHop: true });
+  c.flag('waterThrough');
 }
 export function* waterOverTheWater(c) {
+  yield* until(c, () => c.has('airUp'), 0, 3000, 'Air up from the mist');
   yield* go(c, 21, { noHop: true });
   c.flag('waterAtEdge');
   yield* until(c, () => c.has('airAboard'), 0, 4000, 'Air aboard');
@@ -80,18 +85,20 @@ export function* airOverTheMist(c) {
   yield* go(c, 7);
   c.flag('airAtEdge');
   yield* until(c, () => c.has('waterAboard'), 0, 2000, 'Water aboard');
-  yield* go(c, 17, { noHop: true });
+  yield* go(c, 15, { noHop: true });
   c.flag('mistCrossed');
   yield* until(c, () => c.has('waterAshore'), 0, 600, 'Water ashore');
 }
 export function* airRows(c) {
-  yield* go(c, 20, { noHop: true });
-  yield* until(c, () => stoneAt(c, B), 0, 3000, 'the stone at the mist');
+  yield* until(c, () => wicketOpen(c), 0, 3000, 'the wicket');
   yield* downStair(c, STAIR_A);
+  yield* until(c, () => stoneAt(c, B), 0, 3000, 'the stone at the mist');
   yield* sit(c, BAY_A);
-  yield* until(c, () => stoneAt(c, L), 0, 1200, 'the stone across the mist');
+  // keep the wicket open until Water is through it
+  yield* until(c, () => stoneAt(c, L) && c.has('waterThrough'), 0, 2400, 'the stone across and Water through');
   yield* standUp(c);
   yield* upStair(c, STAIR_A);
+  c.flag('airUp');
 }
 export function* airOverTheWater(c) {
   yield* until(c, () => c.has('waterAtEdge') && c.player('water').vx === 0, 0, 3000, 'Water at the edge of the water');
