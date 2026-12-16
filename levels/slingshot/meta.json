@@ -2,5 +2,10 @@
   "order": 436,
   "challenge": "motor",
   "core": "a-ten-tile-wall-climbed-only-by-a-double-throw-with-air-in-the-stack",
-  "ideas": ["double-throw-needs-air-under-it", "the-flier-is-thrown-second", "throw-off-a-jumping-partner"]
+  "ideas": [
+    "double-throw-needs-air-under-it",
+    "the-flier-is-thrown-second",
+    "throw-off-a-jumping-partner",
+    "twist-order"
+  ]
 }

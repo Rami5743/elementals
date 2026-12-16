@@ -6,13 +6,13 @@ Air in the stack and 10.6+ with her, and the gallery is 10 up; nothing lifts Ear
 run by Air from the top, so Earth goes up first (Air under him) and Air second; Air's gale lifts the rest.
 
 ## What passes
-check: no problems, 24.3 s, 4/4 gems, 3 shortcut scripts fail for the right reasons.
-Layout v2: hall ends in a wall under the lip, so the base stands where the throw works (248 timing
-pairs for Earth's throw, 334 for Air's). Generator: levels/slingshot/gen.mjs. Probes in scratchpad.
+check: no problems (24.6 s, par 50 s, 4/4 gems, 3 shortcut scripts fail for the right reasons).
+recovery.mjs: 3/3 mistakes recover and win. novelty: PASS (invented). audit --fast: ok.
+Throw windows (scratchpad probe): Earth's 275 timing pairs (17/21-tick spreads), Air's 374 (22/22),
+no-Air 0. Generator: levels/slingshot/gen.mjs (edit it, not level.json).
 
 ## What fails
-Nothing fails. Missing: NOTES.md, meta.json, hints, par (set 2x), recovery.mjs, idea keys, publish.
+Nothing. Under 30 s: NOTES.md names the further phases tried and why they were not puzzle.
 
 ## Next
-Par 3000, hints, NOTES.md (with the under-30 s line), meta.json, coined keys in tools/ideas.mjs,
-recovery.mjs, novelty, audit --fast, build.mjs, catalog.mjs.
+Done once build.mjs and catalog.mjs have run and everything is committed and pushed.
