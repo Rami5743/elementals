@@ -7,7 +7,7 @@ open(1, 20, 1, 3);
 // the well: one wide, from the hole in the hall floor down to its floor at row 14
 open(6, 6, 4, 13);
 // return: thermal (x1, rows 5-19), chamber at its top, one-high tunnel into the well at row 6
-open(1, 1, 5, 19); open(2, 4, 5, 6); open(5, 5, 6, 6);
+open(1, 1, 5, 19); open(2, 4, 5, 6); open(5, 5, 6, 6); open(3, 3, 7, 7);   // pocket: a passenger can stand aside
 // foot crawl (row 13) to the fall shaft (x9, rows 13-19)
 open(7, 8, 13, 13); open(9, 9, 13, 19);
 // junction under the shaft: row 19 x8 and x10

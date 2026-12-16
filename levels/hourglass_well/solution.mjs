@@ -23,6 +23,17 @@ export function* leaveFoot(c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, 0, 300, 'land at the foot of the shaft');
 }
 
+/** From the chamber at the top of the thermal: right, over the pocket, through the tunnel, into the well. */
+export function* intoWellFromChamber(c, max = 300) {
+  let h = 0;
+  for (let t = 0; t < max; t++) {
+    if (c.tx >= 6 && !c.me.grounded) return;
+    if (c.me.grounded && c.tx > 2.4 && c.tx < 4.2 && c.bottom > 7 * TILE) h = 12;   // in the pocket, or on whoever waits in it: hop on
+    yield IN_RIGHT | (h-- > 0 ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element} could not get from the chamber into the well`);
+}
+
 /** Wait until this player is the foot of the stack (standing on the well floor). */
 export function* waitFoot(c, max = 6000) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === WELL_FLOOR, 0, max, 'be the foot');
@@ -77,7 +88,7 @@ const water = function* (c) {
   yield* climbAboard(c, 'air');
   c.flag('waterAboard');
   yield* rideAlong(c, 'air', () => c.has('airInChamber'), 1200);
-  yield* until(c, () => c.tx >= 6 && !c.me.grounded, IN_RIGHT, 200, 'into the tunnel and the well');
+  yield* intoWellFromChamber(c);
   yield* waitFoot(c, 300);
   c.flag('waterIn');
   yield* waitFlag(c, 'fireHome');
@@ -104,7 +115,7 @@ const air = function* (c) {
   yield* go(c, 2);
   c.flag('airInChamber');
   yield* waitFlag(c, 'waterIn');
-  yield* go(c, WELL, { noHop: true });
+  yield* intoWellFromChamber(c);
   yield* until(c, () => c.me.grounded === 1 && c.tx > 5.2 && c.tx < 6.8, 0, 300, 'land on Water');
   c.flag('airIn');
   yield* waitFlag(c, 'waterHome');
