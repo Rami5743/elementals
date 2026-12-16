@@ -118,6 +118,12 @@
       "y": 14
     },
     {
+      "type": "sign",
+      "x": 13,
+      "y": 9,
+      "text": "Each lid answers to the other well."
+    },
+    {
       "type": "checkpoint",
       "x": 5,
       "y": 12
