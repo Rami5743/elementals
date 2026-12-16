@@ -31,8 +31,8 @@ export function* upThrough(c, rowTop) {
 
 /** From the start room, over the kerb and down into the trough, to the right of the resting stone. */
 export function* earthIntoTrough(c) {
-  yield* go(c, 4);
-  yield* jump(c, 1, { hold: 7, steerUntil: 6.4 });
+  yield* go(c, 2);
+  yield* jump(c, 1, { hold: 7, steerUntil: 4.4 });
   yield* go(c, 11.8);
   yield* bound(c, 14.7);
 }
@@ -62,7 +62,9 @@ export function* earthDownToStone(c) {
   yield* until(c, () => resting(c), 0, 900, 'the stone to settle');
   yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 60, 'stepping off');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
-  yield* bound(c, 11.9);
+  yield* bound(c, 11.6);
+  // make sure he is down beside it, not standing on it
+  yield* until(c, () => c.me.grounded === 1 && c.bottom > 18.5 * TILE && c.me.x + 26 <= ent(c, 'stone').x + 1, IN_LEFT, 90, 'down to the left of the stone');
 }
 /** Hold: push it a little way up the right bank and stand under it, so it stays off its plates. */
 export function* earthHold(c) {
