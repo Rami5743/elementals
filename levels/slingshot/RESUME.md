@@ -1,17 +1,17 @@
 # RESUME: slingshot (4p, motor ON, order 436)
 
 ## Design
-Throws: a rider who jumps off a partner partway up the partner's own jump goes far higher than any
-boost, and how high depends on WHO throws WHOM (Air's jump carries a rider highest, Earth's lowest),
-so ledges at different heights, and liquids that decide who can stand at each foot, name the pairs;
-every throw leaves its thrower below, and the ones thrown up must bring the throwers up after them.
+A double throw (three stacked, each jumping off the one below mid-jump) reaches 9.63 tiles without
+Air in the stack and 10.59+ with her, and the gallery is 10 up; nothing lifts Earth, and the gale
+that lifts the others is run by Air from the top, so Earth goes up first (Air in his stack), Air second.
 
 ## What passes
-Nothing built yet: design written out first (DESIGN.md).
+check: solved in 23.9 s, no deaths, co-op tests pass. No gems, no shortcuts, no NOTES yet.
+Generator: levels/slingshot/gen.mjs (edit it, not level.json). Probes in the scratchpad.
 
 ## What fails
-No level.json yet.
+Nothing fails; the level is under 30 s and has no gems, shortcut scripts, NOTES or recovery.mjs.
 
 ## Next
-Measure the throw height of every thrower/rider pair with a probe (scratchpad), then fix the ledge
-heights and write the generator.
+Add a further phase (design for 30 s), gems via tools/gem-spots.mjs, shortcut scripts (no-Air
+trio, Air first, rider on the gale), recovery.mjs, NOTES.md, meta.json, coined idea keys.

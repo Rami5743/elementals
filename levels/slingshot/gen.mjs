@@ -11,8 +11,8 @@ open(1, 27, 16, 18);
 open(28, 29, 18, 18);
 // The gale shaft, one tile wide, from its foot up through a hole in the gallery floor.
 open(30, 30, 9, 18);
-// The throw shaft: two wide, from the hatch in the hall roof (row 15) to a hole in the gallery floor.
-open(16, 17, 9, 15);
+// The throw shaft: three wide, from the hatch in the hall roof (row 15) to a hole in the gallery floor.
+open(15, 17, 9, 15);
 // The gallery: floor row 9, ten tiles above the hall floor.
 open(13, 38, 2, 8);
 
@@ -32,7 +32,7 @@ const level = {
   spawns: { air: [3, 18], fire: [5, 18], water: [9, 18], earth: [12, 18] },
   entities: [
     // The hatch over the throw shaft: open while either key is held.
-    { id: 'hatch', type: 'door', x: 16, y: 15, w: 2, h: 1 },
+    { id: 'hatch', type: 'door', x: 15, y: 15, w: 3, h: 1 },
     { id: 'hallKey', type: 'plate', x: 7, y: 18, targets: ['hatch'] },
     { id: 'galleryKey', type: 'plate', x: 22, y: 8, weight: 'heavy', targets: ['hatch'] },
     // The gale (lifts Fire, Water and Air, never Earth), run by Air's turbine on the gallery.
