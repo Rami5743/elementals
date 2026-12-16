@@ -210,6 +210,22 @@ const fireClimbsEarth = function* (c) {
   yield* go(c, 28);
 };
 
+/** Skip the race: from the right bank, jump up the drop to the key behind the walkway door. */
+const earthClimbsToTheKey = function* (c) {
+  yield* earthIntoTrough(c);
+  for (const from of [17, 16.6, 17.4, 15.6]) {
+    yield* go(c, from, { tol: 4, max: 300 });
+    yield* jump(c, -1, { hold: 30, steerUntil: 12.5 });
+    if (c.bottom <= 14 * TILE && c.tx < 14) break;
+  }
+  if (!(c.bottom <= 14 * TILE && c.tx < 14)) throw new Error('earth could not get up to the key from the trough');
+  yield* go(c, 13, { tol: 4 });
+  yield* earthDownToStone(c);
+  yield* earthHold(c);
+  yield* earthHaul(c);
+  yield* earthClimb(c);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
@@ -219,6 +235,7 @@ export const solutions = {
       { name: 'Fire runs out in the first swing, so nobody has to hold the stone', scripts: { fire: fireRunsTheFirstSwing, earth: earthSkipsTheHold } },
       { name: 'Earth pushes the stone at the gate with nobody standing in it', scripts: { fire: fireWaitsBeyondTheGate, earth: earthPushesAtTheGate } },
       { name: 'The stone stays behind and they climb the wall off each other', scripts: { fire: fireClimbsEarth, earth: earthLadder } },
+      { name: 'Earth skips the race by jumping up the drop to the key', scripts: { fire, earth: earthClimbsToTheKey } },
     ],
   }],
   roles: {

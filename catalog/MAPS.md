@@ -18979,3 +18979,51 @@ Entities:
   X  exit_water   exit       at (25,12)  water
   X  exit_fire    exit       at (38,12)  fire
 ```
+
+## Upswing (`upswing`) — 2p, core `a-head-hands-the-gate-to-its-own-key`
+
+```
+Upswing (upswing) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ####################......D.........D..#
+ 9  ####################......DXX.......D..#
+10  ####################......DXX.......D.@#
+11  #........*..D...##.D......###LLL########
+12  #...........D...#..D......##############
+13  #...........Dp..#..D.....*##############
+14  #...======####..../#####################
+15  #@.#ppppp......../######################
+16  #########\....../#######################
+17  ##########\..../########################
+18  ###########\.p/#########################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (1,15)  fire (38,10)
+Entities:
+  O  stone        boulder    at (13,18)
+  p  shelf        plate      at (4,15)  5x1  -> fuse, wicket  weight heavy
+  p  rest         plate      at (13,18)  -> fuse, gate, wicket  weight heavy
+  D  fuse         door       at (12,11)  1x3  <- shelf, rest  invert
+  p  key          plate      at (13,13)  -> cell
+  D  cell         door       at (36,8)  1x3  <- key  latch
+  D  gate         door       at (19,11)  1x3  <- rest
+  D  wicket       door       at (26,8)  1x3  <- shelf, rest  invert
+  *  earth_gem    gem        at (9,11)  earth
+  *  fire_gem     gem        at (25,13)  fire
+  "  sign_10      sign       at (1,11)  "These doors open while the stone moves."
+  "  sign_11      sign       at (20,8)  "A shutting gate rests on a head."
+  X  exit_12      exit       at (27,9)  earth
+  X  exit_13      exit       at (28,9)  fire
+```
