@@ -60,14 +60,14 @@ export function* fireBackDown(c) {
 }
 export function* fireHome(c) {
   yield* until(c, () => onSeam(c) && shut(c, 'lidL') && shut(c, 'lidW'), 0, 3000, 'the crate on the seam');
-  yield* upStairs(c, 7.85, 7, IN_LEFT);
+  yield* upStairs(c, 6.85, 6, IN_LEFT);
   yield* go(c, 37);
 }
 
 /** Water: down into her crawl and onto her plate, which shuts the lava lid. */
 export function* waterPier(c) {
   yield* go(c, 30);
-  yield* downStairs(c, 24, IN_LEFT);
+  yield* downStairs(c, 23, IN_LEFT);
   yield* go(c, 17);
   c.flag('waterPier');
 }
@@ -91,7 +91,7 @@ export function* waterPush(c) {
 }
 export function* waterHome(c) {
   yield* until(c, () => shut(c, 'lidL') && shut(c, 'lidW'), 0, 600, 'both lids');
-  yield* upStairs(c, 24.1, 25, IN_RIGHT);
+  yield* upStairs(c, 25.1, 26, IN_RIGHT);
   yield* until(c, () => c.player('fire').x > 26 * TILE, 0, 3000, 'Fire to hop past');
   yield* go(c, 2);
 }
@@ -131,7 +131,7 @@ const fireRidesWater = function* (c) {
 const waterCarriesFire = function* (c) {
   yield* waterPier(c);
   yield* waitFlag(c, 'onHead');
-  yield* upStairs(c, 24.1, 25, IN_RIGHT);
+  yield* upStairs(c, 25.1, 26, IN_RIGHT);
   yield* wait(c, 600);
   yield* go(c, 2);
 };
