@@ -7,10 +7,10 @@ bottom for Water's door, and Fire must light the torch from a partner's head fir
 is flown back up the thermal by Air (after she douses its flames), and floors the second load W-A-E.
 
 ## What passes
-level.json validates (generator: scratchpad hourglass_well/gen.mjs, copy in levels/hourglass_well/gen.mjs).
+check: solved in 35.9 s, no deaths, every player necessary. (Two ? notes about doors held open.)
 
 ## What fails
-solution: fire timed out waiting for "land in the well" (landing test too tight).
+Nothing yet. Missing: gems, shortcuts, NOTES.md, recovery.mjs, par, meta.json, novelty, build/catalog.
 
 ## Next
-Loosen the landing test, run check until the scripts pass, then shortcuts + NOTES + recovery.mjs.
+Shortcut scripts (Earth hops for Fire's lift; Fire alone first; doors held), gems via tools/gem-spots.mjs.

@@ -13,8 +13,8 @@ const liftTop = (c) => c.ent('fireLift').s.y <= 10 * TILE;
 
 /** From the hall: walk over the hole and drop into the well, onto whoever is already in it. */
 export function* dropIn(c) {
-  yield* go(c, WELL, { noHop: true });
-  yield* until(c, () => c.me.grounded === 1 && c.tx > 5.5 && c.tx < 6.5 && c.bottom > 5 * TILE, 0, 300, 'land in the well');
+  yield* go(c, WELL);
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 5.2 && c.tx < 6.8 && c.bottom > 5 * TILE, 0, 300, 'land in the well');
 }
 
 /** From the foot of the well: walk out through the crawl and fall down the shaft to the rooms. */
@@ -42,16 +42,16 @@ export function* upStep2(c) {
 const fire = function* (c) {
   yield* dropIn(c);
   yield* leaveFoot(c);
-  yield* go(c, 7);
+  yield* go(c, 3);
   c.flag('fireDown');
   yield* waitFlag(c, 'waterUnderTorch');
   yield* climbAboard(c, 'water');
   yield* until(c, () => lit(c), IN_JUMP, 60, 'the torch');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'land back on Water');
   yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, IN_RIGHT, 200, 'step down off Water');
-  yield* go(c, 7);
   c.flag('torch');
-  yield* waitFlag(c, 'airDown');
+  yield* go(c, 13);
+  c.flag('fireGone');
   yield* go(c, 36);                                   // along row 19 to the lift
   c.flag('onLift');
   yield* until(c, () => liftTop(c), 0, 9000, 'the lift to carry Fire up');
@@ -84,6 +84,7 @@ const water = function* (c) {
 
 const air = function* (c) {
   yield* waitFlag(c, 'doused');
+  yield* waitFlag(c, 'fireGone');
   yield* dropIn(c);
   yield* leaveFoot(c);
   yield* go(c, 4);
@@ -91,13 +92,13 @@ const air = function* (c) {
   c.flag('airReady');
   yield* waitFlag(c, 'waterAboard');
   yield* until(c, () => c.tx <= 1.5, IN_LEFT, 200, 'into the thermal');
-  yield* until(c, () => c.bottom <= 6 * TILE, 0, 600, 'rise to the top of the thermal');
+  yield* until(c, () => c.bottom <= 7 * TILE - 4, 0, 600, 'rise to the top of the thermal');
   yield* until(c, () => c.me.grounded === 1 && c.tx >= 2, IN_RIGHT, 200, 'into the chamber');
-  yield* go(c, 2.5);
+  yield* go(c, 2);
   c.flag('airInChamber');
   yield* waitFlag(c, 'waterIn');
   yield* go(c, WELL, { noHop: true });
-  yield* until(c, () => c.me.grounded === 1 && c.tx > 5.5 && c.tx < 6.5, 0, 300, 'land on Water');
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 5.2 && c.tx < 6.8, 0, 300, 'land on Water');
   c.flag('airIn');
   yield* waitFlag(c, 'waterHome');
   yield* waitFoot(c);
