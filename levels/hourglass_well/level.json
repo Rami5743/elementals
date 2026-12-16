@@ -13,9 +13,9 @@
  ],
  "parTicks": 5400,
  "hints": [
-  "The plates in the well read who stands at which height. When the bottom one walks out, everyone above sinks one storey.",
-  "Fire can reach the torch only from a partner's head, and nobody can bring that partner back up except Air, through the warm draught.",
-  "Earth goes in last."
+  "The plates in the wall of the well read who stands at which height. Watch what happens to everyone above when the one at the bottom walks out.",
+  "Fire reaches the torch only from a partner's head. The warm draught lifts nobody but Air, and her one passenger, and only once Water has put its flames out.",
+  "Earth third in the well sends Fire up; Earth second lets Water in. So Water at the bottom, Air on her, Earth last: Water has to come down, douse, and be flown back up."
  ],
  "tiles": [
   "########################################",
@@ -89,10 +89,11 @@
    ]
   },
   {
-   "id": "floorWind",
-   "type": "turbine",
+   "id": "key2h",
+   "type": "plate",
    "x": 6,
-   "y": 13,
+   "y": 12,
+   "weight": "heavy",
    "targets": [
     "waterDoor"
    ]
@@ -188,6 +189,12 @@
    "element": "earth",
    "x": 5,
    "y": 17
+  },
+  {
+   "type": "sign",
+   "x": 11,
+   "y": 14,
+   "text": "The lift runs while three stand in the well, Earth on top."
   },
   {
    "type": "exit",

@@ -8,12 +8,14 @@
 //    pocket in the chamber floor while Air goes down the well again and flies Water up; then the
 //    second load goes in as Water, Air, Earth.
 // 2. The second load goes in the wrong way round, Air under Water: Fire rides home, but when Air
-//    and then Water have walked out, Water's door is shut (nobody is left at the bottom of the
-//    well). Earth walks out too, Air comes back from her room, flies Water up, and they go in again
-//    Water first.
-// 3. Water walks home before dousing the flames (her door is open while Air stands at the bottom):
-//    nobody can fly. She presses the button inside her room, walks out while her door is open,
-//    douses the flames, and the level goes on as written.
+//    and then Water have walked out, Earth has sunk to the bottom, past storey 2, and Water's door
+//    is shut. Earth walks out of the foot, Air comes back from her room and flies him up again, and
+//    Air and Earth go in as a pair, Air under Earth, which puts Earth at storey 2 for Water's door.
+// 3. Air flies up alone and drops into the well, leaving Water in the rooms below: Air is at the
+//    bottom with nothing on her. She walks straight out of the foot again, goes back to the left
+//    room and flies Water up.
+// (Water can always let herself out of her own room with the button inside it, so she is never
+//  shut in there either: her door opens from inside for 5 s.)
 import fs from 'node:fs';
 import { Director, IN_JUMP, IN_INTERACT, IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 import { climbAboard, rideAlong } from '../_lib.mjs';
@@ -29,7 +31,9 @@ const liftTop = (c) => c.ent('fireLift').s.y <= 10 * TILE;
 function* flyUp(c) {
   yield* until(c, () => c.tx <= 1.5, IN_LEFT, 300, 'into the thermal');
   yield* until(c, () => c.bottom <= 7 * TILE - 4, 0, 600, 'rise to the top of the thermal');
-  yield* until(c, () => c.me.grounded === 1 && c.tx >= 2, IN_RIGHT, 200, 'into the chamber');
+  yield* until(c, () => c.tx >= 2.1, IN_RIGHT, 200, 'over the chamber');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'land in the chamber');
+  if (c.bottom === 8 * TILE) yield* until(c, () => c.me.grounded === 1 && c.bottom === 7 * TILE, IN_LEFT | IN_JUMP, 60, 'out of the pocket');
   yield* go(c, 2);
 }
 /** A passenger: ride Air up and step off into the chamber (into the pocket if `pocket`). */
@@ -172,21 +176,9 @@ const cases = {
       yield* go(c, 24);
       yield* wait(c, 120);
       if (c.ent('waterDoor').s.open > 0) throw new Error('the mistake did not happen: Water\'s door is open');
-      // recover: back to the left room, and wait for Air
-      yield* go(c, 18);
-      yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, IN_LEFT, 200, 'off the step');
-      yield* go(c, 6);
-      c.flag('m_waterBack');
-      yield* waitFlag(c, 'm_airBack');
-      yield* climbAboard(c, 'air');
-      c.flag('m_waterAboard');
-      yield* ridePassenger(c, 'm_airInChamber');
-      yield* intoWellFromChamber(c);
-      yield* waitFoot(c, 300);
-      c.flag('m_waterIn');
-      yield* until(c, () => c.has('m_airIn'), 0, 600, 'Air on top');
-      yield* leaveFoot(c);
-      yield* upStep1(c);
+      c.flag('m_stuck');
+      // recover: wait by the door for Earth to be put back at storey 2, on Air
+      yield* until(c, () => c.ent('waterDoor').s.open >= 32, 0, 6000, 'Water\'s door to open again');
       yield* go(c, 31);
       c.flag('m_waterHome');
     },
@@ -211,110 +203,96 @@ const cases = {
       yield* upStep2(c);
       yield* go(c, 27);                                  // her door is open (the torch is lit)
       c.flag('m_airOut');
-      yield* waitFlag(c, 'm_waterBack');
+      yield* waitFlag(c, 'm_stuck');
       yield* go(c, 23);                                  // back out of her room, down to the left room
       yield* go(c, 21);
       yield* until(c, () => c.me.grounded === 1 && c.bottom === 18 * TILE, IN_LEFT, 200, 'down to step 1');
       yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, IN_LEFT, 200, 'down to the floor');
       yield* go(c, 4);
       c.flag('m_airBack');
-      yield* waitFlag(c, 'm_waterAboard');
-      yield* flyUp(c);
+      yield* waitFlag(c, 'm_earthAboard');
+      yield* flyUp(c);                                   // Earth up, to wait in the pocket
       c.flag('m_airInChamber');
-      yield* waitFlag(c, 'm_waterIn');
+      yield* waitFlag(c, 'm_earthParked');
       yield* intoWellFromChamber(c);
-      yield* yield_landed(c);
-      c.flag('m_airIn');
+      yield* waitFoot(c, 300);
+      c.flag('m_airIn2');
       yield* waitFlag(c, 'm_waterHome');
-      yield* waitFoot(c);
       yield* leaveFoot(c);
       yield* upStep1(c);
       yield* upStep2(c);
       yield* go(c, 27);
+      c.flag('m_airHome');
     },
     earth: function* (c) {
       yield* waitFlag(c, 'waterIn');
       yield* waitFlag(c, 'onLift');
       yield* dropIn(c);
-      yield* waitFlag(c, 'm_airOut');
-      yield* waitFlag(c, 'm_waterBack');
+      yield* waitFlag(c, 'm_stuck');
       yield* waitFoot(c);
-      yield* leaveFoot(c);                               // out of the way, then home
+      yield* leaveFoot(c);                               // out of the foot, to be flown up again
+      yield* go(c, 6);
+      yield* waitFlag(c, 'm_airBack');
+      yield* climbAboard(c, 'air');
+      c.flag('m_earthAboard');
+      yield* ridePassenger(c, 'm_airInChamber', true);
+      c.flag('m_earthParked');
+      yield* waitFlag(c, 'm_airIn2');
+      yield* intoWellFromChamber(c);                     // onto Air: storey 2
+      yield* until(c, () => c.me.grounded === 1, 0, 300, 'land on Air');
+      yield* waitFlag(c, 'm_airHome');
+      yield* waitFoot(c);
+      yield* leaveFoot(c);
       yield* go(c, 12);
     },
   },
 
-  'Water walks home before dousing the flames': {
-    fire: function* (c) {
-      yield* dropIn(c);
-      yield* leaveFoot(c);
-      yield* go(c, 3);
-      c.flag('fireDown');
-      yield* waitFlag(c, 'm_airOut');
-      yield* climbAboard(c, 'air');                      // Air is the step this time
-      yield* until(c, () => lit(c), IN_JUMP, 60, 'the torch');
-      yield* until(c, () => c.me.grounded === 1, 0, 120, 'land back on Air');
-      yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, IN_RIGHT, 200, 'step down off Air');
-      c.flag('torch');
-      yield* go(c, 13);
-      c.flag('fireGone');
-      yield* go(c, 36);
-      c.flag('onLift');
-      yield* tail.fire(c);
-    },
+  'Air flies up alone and drops into the well, leaving Water below': {
+    fire: N.fire,
     water: function* (c) {
       yield* waitFlag(c, 'fireDown');
       yield* dropIn(c);
       yield* leaveFoot(c);
-      c.flag('m_waterDown');
-      yield* waitFlag(c, 'm_airAtFoot');
-      yield* upStep1(c);
-      yield* go(c, 31);                                  // the mistake: home, with the flames still up
-      c.flag('m_waterHome');
-      yield* waitFlag(c, 'torch');
-      yield* wait(c, 60);
-      yield* go(c, 30);
-      yield* until(c, () => c.ent('backDoor').s.on === 1, IN_INTERACT, 10, 'press the back-door button');
-      yield* go(c, 21);
-      yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, IN_LEFT, 200, 'down to the floor');
       yield* go(c, 4);
+      c.flag('waterUnderTorch');
+      yield* waitFlag(c, 'torch');
       yield* until(c, () => c.ent('flames').s.gone === 1, IN_LEFT, 200, 'douse the flames');
+      yield* waitFlag(c, 'fireGone');
       yield* go(c, 6);
-      c.flag('m_doused');
+      c.flag('doused');
       yield* waitFlag(c, 'm_airBack');
       yield* climbAboard(c, 'air');
       c.flag('m_waterAboard');
       yield* ridePassenger(c, 'm_airInChamber');
       yield* intoWellFromChamber(c);
       yield* waitFoot(c, 300);
-      c.flag('m_waterIn');
+      c.flag('waterIn');
       yield* tail.water(c);
     },
     air: function* (c) {
-      yield* waitFlag(c, 'm_waterDown');
+      yield* waitFlag(c, 'doused');
       yield* dropIn(c);
-      yield* waitFoot(c, 300);
-      c.flag('m_airAtFoot');
-      yield* waitFlag(c, 'm_waterHome');
       yield* leaveFoot(c);
       yield* go(c, 4);
-      c.flag('m_airOut');
-      yield* waitFlag(c, 'fireGone');
-      yield* until(c, () => c.ent('flames').s.gone === 0 && c.tx <= 3.6, IN_LEFT, 120, 'the flames still up');
+      c.flag('airDown');
+      yield* flyUp(c);                                   // the mistake: nobody aboard
+      yield* intoWellFromChamber(c);
+      yield* waitFoot(c, 300);                           // alone at the bottom of the well
+      yield* wait(c, 60);
+      yield* leaveFoot(c);                               // recover: out again, and fetch Water
       yield* go(c, 4);
-      yield* waitFlag(c, 'm_doused');
       c.flag('m_airBack');
       yield* waitFlag(c, 'm_waterAboard');
       yield* flyUp(c);
       c.flag('m_airInChamber');
-      yield* waitFlag(c, 'm_waterIn');
+      yield* waitFlag(c, 'waterIn');
       yield* intoWellFromChamber(c);
       yield* yield_landed(c);
-      c.flag('m_airIn');
+      c.flag('airIn');
       yield* tail.air(c);
     },
     earth: function* (c) {
-      yield* waitFlag(c, 'm_airIn');
+      yield* waitFlag(c, 'airIn');
       yield* waitFlag(c, 'onLift');
       yield* dropIn(c);
       yield* tail.earth(c);

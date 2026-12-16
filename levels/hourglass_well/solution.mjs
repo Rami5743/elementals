@@ -1,7 +1,7 @@
 // Hourglass Well: solution scripts (fire + water + earth + air).
 // The well (x6) is a queue: in at the top (the hole in the hall floor), out at the bottom (the crawl
 // to the right of its floor). Storey plates: heavy plate at storey 3 (row 11), with light plates at
-// storeys 2 and 1, runs Fire's lift (all three at once); the turbine at storey 1 (row 13) opens Water's door; the torch in the left room opens Air's door.
+// storeys 2 and 1, runs Fire's lift (all three at once); a heavy plate at storey 2 (row 12) opens Water's door; the torch in the left room opens Air's door.
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 import { climbAboard, rideAlong } from '../_lib.mjs';
 
@@ -238,8 +238,8 @@ export const solutions = {
     'fire,water,earth,air': {
       fire: 'Lights the torch from Water\'s head (Air\'s door), then rides his lift while Earth stands third in the well.',
       water: 'Douses the flames at the foot of the thermal, then is flown back up to be the floor of the second load.',
-      earth: 'The heavy key: dropped in last, onto two others, so he stands at storey 3 for Fire\'s lift.',
-      air: 'Flies Water back up the thermal, and stands at the bottom of the well to open Water\'s door.',
+      earth: 'The heavy key: dropped in last, onto two others, so he stands at storey 3 for Fire\'s lift and sinks to storey 2 for Water\'s door.',
+      air: 'The only one the warm draught lifts: flies Water back up, then stands between her and Earth in the second load.',
     },
   },
 };
