@@ -3,15 +3,15 @@ import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait } from '../../kit.mjs
 import { climbOnto, rideAlong } from '../_lib.mjs';
 
 const HALL = 19 * TILE;      // hall floor (feet)
-const LIP = 9 * TILE;        // gallery floor (feet)
+export const LIP = 9 * TILE;        // gallery floor (feet)
 
 // --- reading the game -----------------------------------------------------------------------
-const P = (c, e) => c.player(e);
+export const P = (c, e) => c.player(e);
 const H = { fire: 30, water: 30, earth: 30, air: 28 };
 const W = { fire: 22, water: 22, earth: 26, air: 20 };
 const feet = (c, e) => P(c, e).y + H[e];
-const mid = (c, e) => P(c, e).x + W[e] / 2;
-const onHead = (c, top, bottom) => {
+export const mid = (c, e) => P(c, e).x + W[e] / 2;
+export const onHead = (c, top, bottom) => {
   const a = P(c, top), b = P(c, bottom);
   return a.grounded === 1 && Math.abs(feet(c, top) - b.y) <= 1 && Math.abs(mid(c, top) - mid(c, bottom)) < 18;
 };
@@ -21,6 +21,7 @@ const stacked = (c, [lo, mid, top]) => {
   return l.grounded === 1 && feet(c, lo) === HALL && onHead(c, mid, lo) && onHead(c, top, mid) &&
     l.vx === 0 && P(c, mid).vx === 0 && P(c, top).vx === 0 && P(c, top).vy === 0;
 };
+export const onGalleryOf = (c, e) => P(c, e).grounded === 1 && feet(c, e) === LIP;
 export const hatchOpen = (c) => c.ent('hatch').s.open >= 60;
 const onGallery = (c, e) => P(c, e).grounded === 1 && feet(c, e) === LIP;
 
@@ -29,11 +30,26 @@ const onGallery = (c, e) => P(c, e).grounded === 1 && feet(c, e) === LIP;
  * it; they start on the same tick. The bottom jumps at 0, the middle at `d1`, the top at `d2`,
  * and the top steers onto the gallery (to the right) once its feet are above the lip.
  */
-export function* doubleThrow(c, stack, d1 = 16, d2 = 34, land = 19) {
-  yield* until(c, () => stacked(c, stack), 0, 3000, `the stack ${stack.join('<')}`);
+export function* doubleThrow(c, stack, d1 = 16, d2 = 34, land = 19, mustLand = true) {
+  // The bottom of the stack waits until it has stood settled for a moment, then names the tick the
+  // throw starts on; everyone counts from that same tick, whatever order the scripts run in.
   const role = stack.indexOf(c.me.element);
-  const at = [0, d1, d2][role];
-  for (let t = 0; t < at; t++) yield 0;
+  const key = () => { for (let t = c.state.tick; t <= c.state.tick + 8; t++) if (c.has(`throwAt:${t}`)) return t; return undefined; };
+  let startAt;
+  if (role === 0) {
+    for (let n = 0, t = 0; n < 6; t++) {
+      yield 0;
+      n = stacked(c, stack) ? n + 1 : 0;
+      if (t > 3000) throw new Error(`the stack ${stack.join('<')} never formed`);
+    }
+    startAt = c.state.tick + 4;
+    c.flag(`throwAt:${startAt}`);
+  } else {
+    yield* until(c, () => key() !== undefined, 0, 3000, `the stack ${stack.join('<')}`);
+    startAt = key();
+  }
+  const at = startAt + [0, d1, d2][role];
+  while (c.state.tick < at) yield 0;
   if (role < 2) {
     for (let t = 0; t < 30; t++) yield IN_JUMP;
     yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing after the throw');
@@ -46,8 +62,12 @@ export function* doubleThrow(c, stack, d1 = 16, d2 = 34, land = 19) {
     yield (t < 30 ? IN_JUMP : 0) | (above ? IN_RIGHT : 0);
     if (c.me.grounded === 1 && t > 10) break;
   }
-  if (c.bottom !== LIP) throw new Error(`${c.me.element} was not thrown onto the gallery (bottom ${c.bottom})`);
+  if (c.bottom !== LIP) {
+    if (mustLand) throw new Error(`${c.me.element} was not thrown onto the gallery (bottom ${c.bottom})`);
+    return false;
+  }
   yield* go(c, land);
+  return true;
 }
 
 /** Walk right until the wall at x18 stops you: the throw spot, flush under the gallery's lip. */
@@ -72,51 +92,67 @@ export function* rideGale(c, offAt) {
   yield* until(c, () => c.tx >= offAt, IN_RIGHT, 300, 'off the gale onto the gallery');
   yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
 }
-const settledOn = (c, e, x0) => P(c, e).grounded === 1 && P(c, e).vx === 0 && mid(c, e) > x0 * TILE;
+export const settledOn = (c, e, x0) => P(c, e).grounded === 1 && P(c, e).vx === 0 && mid(c, e) > x0 * TILE;
 
 // --- the solution ---------------------------------------------------------------------------
 // Throw 1: Water (bottom), Air, Earth (thrown), with Fire on the hall key.
 // Throw 2: Water (bottom), Fire, Air (thrown), with Earth on the gallery's heavy key.
 // Then Air keeps the turbine turning, and Fire and Water ride the gale.
-const S1 = ['water', 'air', 'earth'];
-const S2 = ['water', 'fire', 'air'];
+export const S1 = ['water', 'air', 'earth'];
+export const S2 = ['water', 'fire', 'air'];
 
-const fire = function* (c) {
+// Each player's part, split where recovery.mjs needs to pick it up again.
+export const fireToKey = function* (c) {
   yield* go(c, 5);
   yield* hopUp(c);                                   // Fire's gem
   yield* go(c, 8);                                   // hold the hatch from the hall
+};
+export const fireAfterKey = function* (c) {
   yield* until(c, () => onGallery(c, 'earth') && c.ent('galleryKey').s.on === 1 && c.has('airAside'), 0, 4000, 'Earth on the gallery key');
   yield* go(c, 16);
   yield* climbOnto(c, 'water');
   yield* doubleThrow(c, S2, 16, 32);
+  yield* fireUpTheGale(c);
+};
+export const fireUpTheGale = function* (c) {
   yield* until(c, () => c.ent('gale').s.on === 1, 0, 3000, 'the gale');
   yield* rideGale(c, 4.2);
   yield* go(c, 5);
   c.flag('fireUp');
 };
+const fire = function* (c) { yield* fireToKey(c); yield* fireAfterKey(c); };
 
-const water = function* (c) {
+export const waterToWall = function* (c) {
   yield* until(c, () => hatchOpen(c), 0, 600, 'the hatch');
   yield* toWall(c);
-  yield* doubleThrow(c, S1, 16, 36);
+};
+export const waterAfterThrow1 = function* (c) {
   yield* doubleThrow(c, S2, 16, 32);
+  yield* waterUpTheGale(c);
+};
+export const waterUpTheGale = function* (c) {
   yield* until(c, () => c.has('fireUp'), 0, 3000, 'Fire up the gale');
   yield* rideGale(c, 6.2);
   yield* go(c, 10);
   yield* hopUp(c);                                   // Water's gem
   yield* go(c, 7);
 };
+const water = function* (c) { yield* waterToWall(c); yield* doubleThrow(c, S1, 16, 36); yield* waterAfterThrow1(c); };
 
-const air = function* (c) {
+export const airOntoWater = function* (c) {
   yield* until(c, () => hatchOpen(c), 0, 600, 'the hatch');
   yield* go(c, 16);
   yield* until(c, () => settledOn(c, 'water', 16.8), 0, 600, 'Water at the wall');
   yield* climbOnto(c, 'water');
-  yield* doubleThrow(c, S1, 16, 36);
+};
+export const airAfterThrow1 = function* (c) {
   yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
   yield* go(c, 12);                                  // step aside while Fire comes over
   c.flag('airAside');
-  yield* until(c, () => onHead(c, 'fire', 'water'), 0, 900, 'Fire on Water');
+  yield* airSecondThrow(c);
+};
+export const airSecondThrow = function* (c) {
+  yield* until(c, () => onHead(c, 'fire', 'water'), 0, 1500, 'Fire on Water');
   yield* go(c, 16);
   yield* climbOnto(c, 'fire');
   yield* doubleThrow(c, S2, 16, 32, 19);             // onto the gallery
@@ -125,17 +161,20 @@ const air = function* (c) {
   yield* until(c, () => onGallery(c, 'water') && onGallery(c, 'fire'), 0, 4000, 'Fire and Water up');
   yield* go(c, 23);
 };
+const air = function* (c) { yield* airOntoWater(c); yield* doubleThrow(c, S1, 16, 36); yield* airAfterThrow1(c); };
 
-const earth = function* (c) {
-  yield* until(c, () => onHead(c, 'air', 'water'), 0, 900, 'Air on Water');
+export const earthOntoAir = function* (c) {
+  yield* until(c, () => onHead(c, 'air', 'water'), 0, 1500, 'Air on Water');
   yield* go(c, 16);
   yield* climbOnto(c, 'air');
-  yield* doubleThrow(c, S1, 16, 36, 22);             // onto the gallery and onto its heavy key
+};
+export const earthAfterThrow1 = function* (c) {
   yield* until(c, () => onGallery(c, 'air'), 0, 4000, 'Air on the gallery');
   yield* go(c, 29);
   yield* hopUp(c);                                   // Earth's gem
   yield* go(c, 25);
 };
+const earth = function* (c) { yield* earthOntoAir(c); yield* doubleThrow(c, S1, 16, 36, 22); yield* earthAfterThrow1(c); };
 
 // --- shortcuts that must fail -----------------------------------------------------------------
 // 1. A stack without Air. Air holds the hall key; Water, Fire and Earth do the double throw at its
