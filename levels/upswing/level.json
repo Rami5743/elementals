@@ -60,7 +60,8 @@
       "y": 15,
       "w": 3,
       "targets": [
-        "fuse"
+        "fuse",
+        "wicket"
       ]
     },
     {
@@ -71,7 +72,8 @@
       "y": 18,
       "targets": [
         "fuse",
-        "gate"
+        "gate",
+        "wicket"
       ]
     },
     {
@@ -105,6 +107,28 @@
       "x": 19,
       "y": 11,
       "h": 3
+    },
+    {
+      "id": "wicket",
+      "type": "door",
+      "x": 26,
+      "y": 8,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "earth_gem",
+      "type": "gem",
+      "element": "earth",
+      "x": 9,
+      "y": 11
+    },
+    {
+      "id": "fire_gem",
+      "type": "gem",
+      "element": "fire",
+      "x": 25,
+      "y": 13
     },
     {
       "type": "exit",

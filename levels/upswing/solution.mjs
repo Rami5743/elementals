@@ -54,6 +54,9 @@ const earth = function* (c) {
   c.flag('released');
   // race the swing: up onto the walkway and through the fuse door to the key
   yield* upThrough(c, 14);
+  // the gem hangs over the walkway: take it on the way, without losing the swing
+  yield* go(c, 9, { tol: 5 });
+  yield* jump(c, 1, { hold: 30, steerUntil: 10 });
   yield* go(c, 13, { tol: 4 });
   yield* until(c, () => ent(c, 'cell').open > 0, 0, 60, 'the cell to open');
   // wait for the stone to settle, then drop to the bottom on its left
@@ -62,6 +65,13 @@ const earth = function* (c) {
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
   // down on the right bank: hop back over the stone to its left
   yield* bound(c, 11.9);
+  // hold it: push it a little way up the right bank and stand under it, so the doors stay open
+  yield* until(c, () => stoneX(c) >= 14.5, IN_RIGHT, 300, 'the stone up the bank');
+  c.flag('holding');
+  yield* waitFlag(c, 'fire-through');
+  // let it back down onto its plate: the gate opens
+  yield* go(c, 11.6, { tol: 3 });
+  yield* until(c, () => resting(c), 0, 600, 'the stone to settle on its plate');
   yield* waitFlag(c, 'fire-in-gate');
   // haul it up the right bank into Fire, who stands in the gateway
   yield* until(c, () => ent(c, 'stone').x + 30 >= c.player('fire').x - 1 && stoneX(c) > 17, IN_RIGHT, 1200, 'the stone up to Fire');
@@ -78,14 +88,18 @@ const earth = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   yield* until(c, () => ent(c, 'cell').open >= 40, 0, FOREVER, 'the cell to open');
-  // over the lava, off the ledge, down to the gate
+  // over the lava to the wicket, which is open only while the stone is off its plates
+  yield* go(c, 27);
+  yield* until(c, () => ent(c, 'wicket').open >= 40, 0, FOREVER, 'the wicket');
   yield* go(c, 25.5);
+  c.flag('fire-through');
   yield* go(c, 20.6);
   yield* until(c, () => resting(c) && ent(c, 'gate').open >= 90, 0, 1500, 'the gate to open');
   yield* go(c, 19.75, { tol: 2 });
   c.flag('fire-in-gate');
   yield* waitFlag(c, 'stone-at-fire');
   // step out ahead of the stone: the gate drops onto it
+  yield* go(c, 25, { tol: 4 }); // the gem by the wall
   yield* go(c, 21.5, { tol: 4 });
   // when it reaches him, hop up onto it and ride it to the wall
   yield* until(c, () => ent(c, 'stone').x + 30 >= c.me.x - 2, 0, 900, 'the stone to reach Fire');
