@@ -1,0 +1,164 @@
+{
+  "id": "upswing",
+  "name": "Upswing",
+  "order": 432,
+  "description": "The gate opens only while the stone rests on its plate, so the stone can never pass it alone.",
+  "supports": [
+    [
+      "fire",
+      "earth"
+    ]
+  ],
+  "parTicks": 2700,
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "####################...................#",
+    "####################...................#",
+    "####################...................#",
+    "#...............##........###LLL########",
+    "#...............#.........##############",
+    "#...............#.........##############",
+    "#...======####..../#####################",
+    "#..#............./######################",
+    "#########\\....../#######################",
+    "##########\\..../########################",
+    "###########\\../#########################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      1,
+      15
+    ],
+    "fire": [
+      38,
+      10
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 13,
+      "y": 18,
+      "rolls": true
+    },
+    {
+      "id": "shelf",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 4,
+      "y": 15,
+      "w": 5,
+      "targets": [
+        "fuse",
+        "wicket"
+      ]
+    },
+    {
+      "id": "rest",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 13,
+      "y": 18,
+      "targets": [
+        "fuse",
+        "gate",
+        "wicket"
+      ]
+    },
+    {
+      "id": "fuse",
+      "type": "door",
+      "x": 12,
+      "y": 11,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "x": 13,
+      "y": 13,
+      "targets": [
+        "cell"
+      ]
+    },
+    {
+      "id": "cell",
+      "type": "door",
+      "x": 36,
+      "y": 8,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 19,
+      "y": 11,
+      "h": 3
+    },
+    {
+      "id": "wicket",
+      "type": "door",
+      "x": 26,
+      "y": 8,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "earth_gem",
+      "type": "gem",
+      "element": "earth",
+      "x": 9,
+      "y": 11
+    },
+    {
+      "id": "fire_gem",
+      "type": "gem",
+      "element": "fire",
+      "x": 25,
+      "y": 13
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 11,
+      "text": "These doors open while the stone moves."
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 8,
+      "text": "A shutting gate rests on a head."
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 27,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 28,
+      "y": 9
+    }
+  ],
+  "hints": [
+    "Watch the doors while the stone swings: the two small ones open, the big gate shuts.",
+    "Push the stone a little way up a bank and stand below it: it stays off its plates for as long as you stay.",
+    "The big gate opens only while the stone lies at the bottom, so it shuts as soon as you push the stone toward it. Fire can stand in the gateway and take it on his head.",
+    "Fire steps out only when the stone is under the edge of the gate: then it rests on the stone, and Earth follows the stone through."
+  ]
+}

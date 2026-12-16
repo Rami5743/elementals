@@ -14039,6 +14039,41 @@
   ]
  },
  {
+  "id": "upswing",
+  "name": "Upswing",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "motor",
+  "core": "a-head-hands-the-gate-to-its-own-key",
+  "ideas": [
+   "the-key-cannot-pass-its-own-gate",
+   "held-swing-keeps-the-fuse-lit",
+   "pendulum-stone-is-a-fuse",
+   "timed-window"
+  ],
+  "order": 432,
+  "line": "a gate whose only key is a stone lying on its plate can never let that stone through, because pushing the stone toward it is what shuts it. The way through is a head: Fire stands in the gateway, the gate comes down on him as the stone leaves its plate, and he steps out only once the stone has nosed in under the edge, so the gate settles on the stone and then on Earth behind it.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:latch",
+   "opt:rolling-boulder",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "veto_dispatch",
   "name": "Veto Dispatch",
   "source": "mine",
