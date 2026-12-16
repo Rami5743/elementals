@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 342 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 343 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (116)
@@ -1225,7 +1225,7 @@ Totals: 79 campaign levels, 342 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (109)
+## 4 players — this repo (110)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1656,6 +1656,10 @@ Totals: 79 campaign levels, 342 in this repo, of which 11 now ship in the campai
   - idea: a well that is a queue. It is one tile wide; you can get into it only at the top (drop through the hole in the hall floor onto whoever is already in it) and out only at the bottom (walk out through a crawl one tile high, which scrapes everyone above off the one leaving). So the first one in is the first one out, and every time the foot walks out the whole stack sinks exactly one storey, each body onto the plate one storey lower than the one it was holding. The plates in the well's wall are therefore read as a timetable: what stands at storey 3 after the first person has left was decided by the order the well was loaded, and the people who need that key are the ones already outside, waiting for the stack to sink onto it (`stack-sinks-a-storey-when-the-foot-leaves`, coined here).
   - ideas: stack-sinks-a-storey-when-the-foot-leaves, well-reads-the-stack-by-storey, fan-passenger, twist-order
   - features: ent:button ent:door ent:elevator ent:fan ent:firewall ent:plate ent:torch opt:button-timed opt:button:timed opt:fan:hang-time opt:heavy-plate opt:required:3
+- **Slingshot** `slingshot` (4p: fire+water+earth+air) core=`a-ten-tile-wall-climbed-only-by-a-double-throw-with-air-in-the-stack` challenge=motor par=3000
+  - idea: the double throw needs Air under it. Three players stacked, each jumping off the one below partway up its jump, throw the top one far higher than any ladder: 9.6 tiles without Air in the stack, 10.6 or more with her anywhere in it. The gallery is exactly ten tiles up.
+  - ideas: double-throw-needs-air-under-it, the-flier-is-thrown-second, throw-off-a-jumping-partner, twist-order
+  - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-all opt:turbine-timed opt:wide-door tile:one-way
 
 ## 4 players — campaign (23)
 

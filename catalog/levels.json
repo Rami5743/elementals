@@ -12133,6 +12133,39 @@
   ]
  },
  {
+  "id": "slingshot",
+  "name": "Slingshot",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "a-ten-tile-wall-climbed-only-by-a-double-throw-with-air-in-the-stack",
+  "ideas": [
+   "double-throw-needs-air-under-it",
+   "the-flier-is-thrown-second",
+   "throw-off-a-jumping-partner",
+   "twist-order"
+  ],
+  "order": 436,
+  "line": "the double throw needs Air under it. Three players stacked, each jumping off the one below partway up its jump, throw the top one far higher than any ladder: 9.6 tiles without Air in the stack, 10.6 or more with her anywhere in it. The gallery is exactly ten tiles up.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "slipway",
   "name": "Slipway",
   "source": "mine",

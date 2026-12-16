@@ -1,0 +1,163 @@
+{
+  "id": "slingshot",
+  "name": "Slingshot",
+  "order": 436,
+  "description": "Ten tiles up and no ladder: three of you can throw the fourth that high, but only with Air in the stack.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Jump off a partner just after they jump and you go much higher; a stack of three, each jumping off the one below, goes higher still. Try it with and without Air in the stack: the gallery is ten tiles up.",
+    "The gale lifts Fire, Water and Air but never Earth, and only Air can start it, from the turbine up on the gallery. So Earth has to be thrown, and only a stack with Air in it throws anyone ten tiles.",
+    "Fire on the hall plate; Water at the wall, Air on her, Earth on top: throw Earth, and he stands on the gallery plate. Then Water, Fire and Air throw Air, and she keeps the turbine turning while the other two ride the gale."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "##.#############==######################",
+    "##.#############..######################",
+    "##.#############..######################",
+    "##.#############..######################",
+    "##.#############..######################",
+    "##.#############..######################",
+    "##.#############..######################",
+    "##.#..............######################",
+    "##.#..............######################",
+    "##................######################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      18
+    ],
+    "earth": [
+      10,
+      18
+    ],
+    "air": [
+      12,
+      18
+    ],
+    "water": [
+      14,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 16,
+      "y": 15,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "hallKey",
+      "type": "plate",
+      "x": 8,
+      "y": 18,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "galleryKey",
+      "type": "plate",
+      "x": 22,
+      "y": 8,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 20,
+      "y": 8,
+      "duration": 120,
+      "targets": [
+        "gale"
+      ]
+    },
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 2,
+      "y": 3,
+      "w": 1,
+      "h": 16,
+      "strength": 2.7
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 16,
+      "text": "Jump off a partner just after they jump."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 5,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 10,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 19,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 29,
+      "y": 6
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 7,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 23,
+      "y": 7
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 25,
+      "y": 7
+    }
+  ]
+}

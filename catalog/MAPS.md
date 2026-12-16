@@ -19137,6 +19137,54 @@ Entities:
   X  exit_19      exit       at (12,18)  earth
 ```
 
+## Slingshot (`slingshot`) — 4p, core `a-ten-tile-wall-climbed-only-by-a-double-throw-with-air-in-the-stack`
+
+```
+Slingshot (slingshot) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #......................................#
+ 3  #.^....................................#
+ 4  #.^....................................#
+ 5  #.^.......*........*...................#
+ 6  #.^..........................*.........#
+ 7  #.^..X.X...............X.X.............#
+ 8  #.^..X.X............T.pX.X.............#
+ 9  ##^#############==######################
+10  ##^#############..######################
+11  ##^#############..######################
+12  ##^#############..######################
+13  ##^#############..######################
+14  ##^#############..######################
+15  ##^#############DD######################
+16  ##^#.*............######################
+17  ##^#..............######################
+18  ##^...@.p.@.@.@...######################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,18)  earth (10,18)  air (12,18)  water (14,18)
+Entities:
+  D  hatch        door       at (16,15)  2x1  <- hallKey, galleryKey
+  p  hallKey      plate      at (8,18)  -> hatch
+  p  galleryKey   plate      at (22,8)  -> hatch
+  T  turbine      turbine    at (20,8)  -> gale  duration 120
+  ^  gale         fan        at (2,3)  1x16  <- turbine  strength 2.7
+  "  sign_5       sign       at (4,16)  "Jump off a partner just after they jump."
+  *  gem_6        gem        at (5,16)  fire
+  *  gem_7        gem        at (10,5)  water
+  *  gem_8        gem        at (19,5)  air
+  *  gem_9        gem        at (29,6)  earth
+  X  exit_10      exit       at (5,7)  fire
+  X  exit_11      exit       at (7,7)  water
+  X  exit_12      exit       at (23,7)  air
+  X  exit_13      exit       at (25,7)  earth
+```
+
 ## Key in the Car (`key_in_the_car`) — 3p, core `the-stone-in-the-car-opens-the-gate-at-whichever-end-it-stops`
 
 ```
