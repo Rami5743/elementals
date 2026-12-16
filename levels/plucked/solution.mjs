@@ -39,10 +39,10 @@ const earth = function* (c) {
   c.flag('earth-on-scale');
   yield* waitFlag(c, 'fire-off');
   // port the stone: push it to the left end of the lift, ride up, push it home along the corridor
-  yield* until(c, () => stone(c).x <= 31.15 * TILE || c.tx <= 32.5, IN_LEFT, 400, 'the stone onto the lift');
+  yield* until(c, () => stone(c).x <= 31.1 * TILE || c.tx <= 32.55, IN_LEFT, 400, 'the stone onto the lift');
   yield* wait(c, 4);
   yield* until(c, () => c.ent('lift_btn').s.on === 1, IN_INTERACT, 10, 'the lift button');
-  yield* until(c, () => c.ent('lift').s.d >= 14 * TILE - 1, 0, 400, 'the lift at the top');
+  yield* until(c, () => c.ent('lift').s.d >= 16 * TILE - 1, 0, 400, 'the lift at the top');
   yield* until(c, () => stone(c).y > 3.6 * TILE || c.tx < 14.42, IN_LEFT, 900, 'the stone into the drop');
   yield* until(c, () => stoneHome(c), 0, 200, 'the stone home in the pocket');
   c.flag('stone-home');
