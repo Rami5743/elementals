@@ -114,7 +114,8 @@ All are scripts in `solution.mjs` (`shortcuts`), and `check` reports each one fa
 - **Water jumps the open lid** from her bank: four tiles, nobody clears them; she lands in her well.
 - Lids and the seam gate cannot be held open with a head: the lids are floors, and nobody can stand
   in the seam gate's doorway (sludge). `check` lists no ? notes.
-- Boosting out of a well onto the pillar would need the partner in your own liquid, where they die.
+- Boosting out of a well onto the pillar would need the partner down in your well with you (on your
+  head), and they can only get there after they have already crossed.
 
 ## Kinship with the campaign
 

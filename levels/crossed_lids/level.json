@@ -9,6 +9,12 @@
       "water"
     ]
   ],
+  "solo": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
   "parTicks": 2700,
   "hints": [
     "Watch which lid moves when you stand at the bottom of your own pit.",

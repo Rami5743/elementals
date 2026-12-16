@@ -19081,3 +19081,50 @@ Entities:
   X  exit_18      exit       at (27,14)  air
   X  exit_19      exit       at (12,18)  earth
 ```
+
+## Crossed Lids (`crossed_lids`) — 2p, core `each-well-plate-shuts-the-other-lid-and-only-a-crate-on-the-seam-shuts-both`
+
+```
+Crossed Lids (crossed_lids) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  #......................................#
+ 8  #......................................#
+ 9  #...............*......................#
+10  #......................................#
+11  #......................................#
+12  #.X..!......................!........X.#
+13  #.X.@!..........x...........!......@.X.#
+14  ######====##DDDD#*DDD##====#############
+15  ######....##....#....##....#############
+16  #######...##....#....##...##############
+17  #######...##....#....##...##############
+18  ########\.......D......./###############
+19  ##########LLLLLLSWWWWWW#################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (4,13)  water (35,13)
+Entities:
+  D  lidL         door       at (12,14)  4x1  <- plateW  invert
+  D  lidW         door       at (17,14)  4x1  <- plateF  invert
+  p  plateF       plate      at (15.5,18)  -> lidW, seamGate
+  p  plateW       plate      at (16.5,18)  -> lidL, seamGate
+  D  seamGate     door       at (16,18)  <- plateF, plateW (needs 2)
+  x  crate        box        at (16,13)
+  *  gemF         gem        at (16,9)  fire
+  *  gemW         gem        at (17,14)  water
+  "  sign_8       sign       at (13,9)  "Each lid answers to the other well."
+  !  checkpoint_9 checkpoint at (5,12)
+  !  checkpoint_10 checkpoint at (28,12)
+  X  exit_11      exit       at (2,12)  water
+  X  exit_12      exit       at (37,12)  fire
+```

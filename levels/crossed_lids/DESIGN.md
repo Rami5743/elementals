@@ -1,5 +1,7 @@
 # Crossed Lids — design on paper (2p, Fire + Water, motor off)
 
+(The paper design as first written. The built level adds the seam gate and sloped stairwells; NOTES.md describes what was built.)
+
 Core: two pits side by side, lava on the left, water on the right, a two-tile pillar between them.
 Each pit has a lid (a wide door flush with the floor) wired inverted to a plate down in the OTHER
 pit, at the two ends of a one-tile crawl under the pillar where the lava meets the water.
