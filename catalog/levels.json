@@ -4883,6 +4883,43 @@
   ]
  },
  {
+  "id": "crossed_lids",
+  "name": "Crossed Lids",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-well-plate-shuts-the-other-lid-and-only-a-crate-on-the-seam-shuts-both",
+  "ideas": [
+   "each-pier-bridges-the-other-well",
+   "seam-is-two-keys",
+   "quorum",
+   "float-moves-only-for-its-wader",
+   "twist-stranding"
+  ],
+  "order": 435,
+  "line": "two wells whose lids are wired crosswise: the plate at the bottom of your own well shuts your partner's lid, never yours, so taking turns can never swap two players' banks, and the only thing that holds both lids is a crate floated onto the strip of sludge between the two plates.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "crossed_signals",
   "name": "Crossed Signals",
   "source": "mine",

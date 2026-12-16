@@ -1,0 +1,155 @@
+{
+  "id": "crossed_lids",
+  "name": "Crossed Lids",
+  "order": 435,
+  "description": "Each well has a lid. Each lid answers to the other well.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "solo": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 2700,
+  "hints": [
+    "Watch which lid moves when you stand at the bottom of your own pit.",
+    "Neither of you can ever close the lid over your own pit, and nobody can stand on the strip of sludge between the two.",
+    "Knock the crate into the open pit, then float it onto the sludge between the plates: it holds both lids, for good."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "######====##....#....##====#############",
+    "######....##....#....##....#############",
+    "#######...##....#....##...##############",
+    "#######...##....#....##...##############",
+    "########\\.............../###############",
+    "##########LLLLLLSWWWWWW#################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      4,
+      13
+    ],
+    "water": [
+      35,
+      13
+    ]
+  },
+  "entities": [
+    {
+      "id": "lidL",
+      "type": "door",
+      "x": 12,
+      "y": 14,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "lidW",
+      "type": "door",
+      "x": 17,
+      "y": 14,
+      "w": 4,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "plateF",
+      "type": "plate",
+      "x": 15.5,
+      "y": 18,
+      "targets": [
+        "lidW",
+        "seamGate"
+      ]
+    },
+    {
+      "id": "plateW",
+      "type": "plate",
+      "x": 16.5,
+      "y": 18,
+      "targets": [
+        "lidL",
+        "seamGate"
+      ]
+    },
+    {
+      "id": "seamGate",
+      "type": "door",
+      "x": 16,
+      "y": 18,
+      "w": 1,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 16,
+      "y": 13
+    },
+    {
+      "id": "gemF",
+      "type": "gem",
+      "element": "fire",
+      "x": 16,
+      "y": 9
+    },
+    {
+      "id": "gemW",
+      "type": "gem",
+      "element": "water",
+      "x": 17,
+      "y": 14
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 9,
+      "text": "Each lid answers to the other well."
+    },
+    {
+      "type": "checkpoint",
+      "x": 5,
+      "y": 12
+    },
+    {
+      "type": "checkpoint",
+      "x": 28,
+      "y": 12
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 12
+    }
+  ]
+}
