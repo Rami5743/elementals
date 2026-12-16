@@ -18,9 +18,10 @@ export function* downStairs(c, x, dir) {
 
 /** From the well, up the slope onto the low step `s1`, onto the high step `s2`, and up through the grating. */
 export function* upStairs(c, s1, s2, dir) {
-  yield* go(c, s1, { tol: 6 });                                 // up the slope through the crawl
-  yield* jump(c, dir, { hold: 30, steerUntil: s2 });
-  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on the high step');
+  yield* go(c, s1, { tol: 6 });                                 // up the slope, against the high step
+  let t = 0;
+  yield* until(c, () => t++ > 6 && c.me.grounded === 1 && c.bottom === 16 * TILE, dir | (t < 20 ? IN_JUMP : 0), 120, 'onto the high step');
+  yield* wait(c, 2);
   yield* jump(c, 0, { hold: 30 });                              // up through the grating
   yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK, 0, 120, 'the grating');
 }
@@ -38,8 +39,17 @@ export function* fireKnock(c) {
   yield* until(c, () => crate(c).y > 13.5 * TILE, IN_RIGHT, 300, 'the crate to fall');
   yield* until(c, () => crateDown(c), 0, 120, 'the crate to land');
 }
+/** Fire: back over the lava lid (the crate in the water well holds it shut), down into his own well, onto his plate. */
+export function* fireBackDown(c) {
+  yield* until(c, () => shut(c, 'lidL'), 0, 600, 'the lava lid, held by the crate');
+  yield* go(c, 10);
+  yield* downStairs(c, 10, IN_RIGHT);
+  yield* go(c, 15);                                            // his plate: shuts the water lid, half-opens the seam gate
+  c.flag('fireOnPlate');
+}
 export function* fireHome(c) {
-  yield* until(c, () => shut(c, 'lidL') && shut(c, 'lidW'), 0, 3000, 'both lids');
+  yield* until(c, () => onSeam(c) && shut(c, 'lidL') && shut(c, 'lidW'), 0, 3000, 'the crate on the seam');
+  yield* upStairs(c, 8.85, 8, IN_LEFT);
   yield* go(c, 37);
 }
 
@@ -58,19 +68,22 @@ export function* waterClear(c) {
 export function* waterPush(c) {
   yield* until(c, () => crateDown(c), 0, 600, 'the crate in the water');
   yield* go(c, 18.5, { tol: 4 });
+  yield* until(c, () => crate(c).x < 17.2 * TILE, IN_LEFT, 300, 'the crate against the seam gate');
+  yield* until(c, () => c.ent('seamGate').s.open >= 32, 0, 3000, 'the seam gate (both plates)');
   // push it left onto the sludge seam: as far as she can go without touching the sludge
   yield* until(c, () => c.me.x <= 16 * TILE + 30, IN_LEFT, 600, 'the crate onto the seam');
 }
 export function* waterHome(c) {
   yield* until(c, () => shut(c, 'lidL') && shut(c, 'lidW'), 0, 600, 'both lids');
-  yield* until(c, () => c.player('fire').x > 26 * TILE, 0, 3000, 'Fire past the stairwell');
   yield* upStairs(c, 23.1, 24, IN_RIGHT);
+  yield* until(c, () => c.player('fire').x > 25 * TILE, 0, 3000, 'Fire to hop past');
   yield* go(c, 2);
 }
 
 const fire = function* (c) {
   yield* fireToPillar(c);
   yield* fireKnock(c);
+  yield* fireBackDown(c);
   yield* fireHome(c);
 };
 const water = function* (c) {

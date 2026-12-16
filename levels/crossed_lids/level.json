@@ -74,7 +74,8 @@
       "x": 15.5,
       "y": 18,
       "targets": [
-        "lidW"
+        "lidW",
+        "seamGate"
       ]
     },
     {
@@ -83,8 +84,18 @@
       "x": 16.5,
       "y": 18,
       "targets": [
-        "lidL"
+        "lidL",
+        "seamGate"
       ]
+    },
+    {
+      "id": "seamGate",
+      "type": "door",
+      "x": 16,
+      "y": 18,
+      "w": 1,
+      "h": 1,
+      "required": 2
     },
     {
       "id": "crate",
