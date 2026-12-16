@@ -8211,6 +8211,43 @@
   ]
  },
  {
+  "id": "key_in_the_car",
+  "name": "Key in the Car",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-stone-in-the-car-opens-the-gate-at-whichever-end-it-stops",
+  "ideas": [
+   "car-load-is-a-key-at-both-ends",
+   "machine-strands-operator",
+   "twist-backwards"
+  ],
+  "order": 437,
+  "line": "a lift with a heavy plate under each of its stops, so whatever heavy rides in the car is a key at whichever end it stands. At the bottom it opens the cell of the player who runs the lift; at the top it opens the way home. The one stone that can be that key starts upstairs, and has to be sent *down* the open shaft, away from the gate it is for, before it can come back up as anything.",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "opt:button:hold",
+   "opt:heavy-plate",
+   "opt:invert:elevator",
+   "opt:rolling-boulder",
+   "tile:lava",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "kicked_upstairs",
   "name": "Kicked Upstairs",
   "source": "mine",

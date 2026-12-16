@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 341 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 342 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (116)
@@ -633,7 +633,7 @@ Totals: 79 campaign levels, 341 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (116)
+## 3 players — this repo (117)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1096,6 +1096,10 @@ Totals: 79 campaign levels, 341 in this repo, of which 11 now ship in the campai
   - idea: a wind that lifts the passenger off a moving ferry. A rolling stone is the only boat over the sludge. A gale stands over the end of its run, and it lifts a light rider straight off the stone into a loft, while the stone rolls on without her. Earth, whom no wind lifts, always rides through. So *where you get off* is decided by whether the wind is blowing at the moment you pass. The wind is stilled by the same scale that opens the gate. So the one who opens the gate is also the one who must let it go again, in the second or two while the stone is between the gate and the wind.
   - ideas: gale-plucks-the-rider-off-the-ferry, stone-ferry, timed-window, twist-undo
   - features: ent:boulder ent:button ent:door ent:elevator ent:fan ent:plate opt:button-timed opt:button:hold opt:button:timed opt:elevator:powered opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan opt:required:2 opt:rolling-boulder tile:lava tile:mud tile:one-way tile:slope tile:sludge tile:water
+- **Key in the Car** `key_in_the_car` (3p: fire+water+earth) core=`the-stone-in-the-car-opens-the-gate-at-whichever-end-it-stops` challenge=mind par=3900
+  - idea: a lift with a heavy plate under each of its stops, so whatever heavy rides in the car is a key at whichever end it stands. At the bottom it opens the cell of the player who runs the lift; at the top it opens the way home. The one stone that can be that key starts upstairs, and has to be sent *down* the open shaft, away from the gate it is for, before it can come back up as anything.
+  - ideas: car-load-is-a-key-at-both-ends, machine-strands-operator, twist-backwards
+  - features: ent:boulder ent:button ent:door ent:elevator ent:lever ent:plate opt:button:hold opt:heavy-plate opt:invert:elevator opt:rolling-boulder tile:lava tile:slope tile:water
 
 ## 3 players — campaign (30)
 

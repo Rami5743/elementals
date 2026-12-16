@@ -1,0 +1,187 @@
+{
+  "id": "key_in_the_car",
+  "name": "Key in the Car",
+  "order": 437,
+  "description": "Whatever heavy rides in the car opens a gate at whichever end it stops.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Look at what lies under each end of the lift.",
+    "Anything heavy standing in the car presses the plate where the car stops: Fire's cell below, the home gate above.",
+    "Fire can only come out while something heavy waits in the car below, and then only Water's lever can raise it. Push the stone down the shaft."
+  ],
+  "tiles": [
+    "########################################",
+    "####.......................#############",
+    "####.......................#############",
+    "#..........................#############",
+    "#WWW#####.##########.......#############",
+    "#########.##########\\......#############",
+    "#########.###########\\.....#############",
+    "#########.################.#############",
+    "#########.################.#############",
+    "#########.################.#############",
+    "#########.################.#############",
+    "#########.################.#############",
+    "#########.################.#############",
+    "#########.################.#############",
+    "#########.################.#############",
+    "#########.################.#############",
+    "#########.################.#############",
+    "#..........................#############",
+    "#..........................#############",
+    "#..........................#############",
+    "#LLLLL##################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      12,
+      19
+    ],
+    "water": [
+      14,
+      19
+    ],
+    "earth": [
+      16,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "car",
+      "type": "elevator",
+      "x": 26,
+      "y": 7,
+      "w": 1,
+      "path": [
+        [
+          26,
+          7
+        ],
+        [
+          26,
+          20
+        ]
+      ],
+      "speed": 3,
+      "invert": true
+    },
+    {
+      "id": "landing",
+      "type": "plate",
+      "x": 26,
+      "y": 19,
+      "weight": "heavy",
+      "targets": [
+        "cell_gate"
+      ]
+    },
+    {
+      "id": "top_scale",
+      "type": "plate",
+      "x": 26,
+      "y": 6,
+      "weight": "heavy",
+      "targets": [
+        "home_gate"
+      ]
+    },
+    {
+      "id": "cell_gate",
+      "type": "door",
+      "x": 8,
+      "y": 17,
+      "h": 3
+    },
+    {
+      "id": "home_gate",
+      "type": "door",
+      "x": 9,
+      "y": 1,
+      "h": 3
+    },
+    {
+      "id": "cell_button",
+      "type": "button",
+      "mode": "hold",
+      "x": 2,
+      "y": 19,
+      "targets": [
+        "car"
+      ]
+    },
+    {
+      "id": "nook_lever",
+      "type": "lever",
+      "x": 1,
+      "y": 3,
+      "targets": [
+        "car"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 24,
+      "y": 6,
+      "rolls": true
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 5,
+      "y": 2
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 6,
+      "y": 2
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 7,
+      "y": 2
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 6,
+      "y": 17
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 15,
+      "y": 17
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 18,
+      "y": 1
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 10,
+      "y": 17,
+      "text": "The lift rises while the button is held or the lever is on."
+    }
+  ]
+}
