@@ -129,6 +129,7 @@ together. `twist-order`×44, `twist-undo`×43, `quorum`×30, `timed-window`×16,
 - `airlock-inside-a-home` — Airlocks whose doorstep is a one-tile strip of somebody else's liquid are passed only on that liquid's owner's head, and one of them stands INSIDE another player's home: Air's mud airlock is in Earth's back room, behind Earth's own lava airlock. So both its carrier (Earth, the only one who stands in mud) and its rider (Air) have to be let into somebody else's home first, one press each, by the outer home's carrier (Fire, the only one who stands in lava). The rider's own door is not in the room she starts in, so the step nobody plans is carrying Air into a home that is not hers; and Air is also the only carrier over the mist into Water's home, so she has to stay out until Water is in. One key drives two airlocks, so the first press can send Water home on Air and Earth in on Fire at once; Water's freeze pad, from inside her home, ices Fire's water doorstep, which is the one cut in the circle (Fire on Water, Water on Air, Air on Earth, Earth on Fire) and makes Fire the one who goes last, alone.
 - `float-rowed-by-the-shutter` — A boulder floating in a tunnel one tile high is a wall nobody passes and nobody can push (measured: Water leaning on it in her own lake moves it not a pixel; she does push a floating crate), but a wide door laid along the tunnel's row shoves it, and anyone riding it, as far as the door's tip as it shuts, and a body standing in its path stops the shove until it steps aside. Wired inverted to a seat in a bay above the liquid, the shutter rows the stone only while someone sits there, and only the liquid's owner can stand under the bay to climb into it: so where the tunnel runs over Water's lake and then Air's mist, each stretch is rowed by its own element, and each rower must first get past the stone that corks the tunnel, by being carried over the partner's liquid up top.
 - `rowers-hold-each-others-wicket` — The one door between the two rowers' stairs is open while either seat is held, so each can only reach their seat while the other is sitting: Water rows first and Air slips through behind her, Air rows second and has to stay seated, her stone long delivered, until Water is through. A shutting door rests at the height of whoever stands under it, so Air (28 px) cannot prop it for Water (30), and sitting too soon is its own trap: Air's shutter, shot out empty, blocks the stone a tile short of the mist until she stands up again.
+- `stack-sinks-a-storey-when-the-foot-leaves` — A one-wide well that people drop into at the top and can leave only at the bottom, through a crawl one tile high that scrapes everybody above off the one walking out, so the well is a queue: first in, first out, and every time the foot walks out the whole stack sinks exactly one storey, each body onto the plate one storey lower than the one it was holding. Keys hung at the storeys (a heavy plate only Earth holds, a turbine only Air turns, light plates anyone holds) are therefore read as a timetable, not a combination: what stands at storey k after the n-th person has left is decided by the order the well was loaded, and the people who need a key are the ones who have already left, waiting outside for the stack to sink onto it. Nobody already in the well can change their place in it, so a wrong load is undone only by coming back round to the top.
 
 ## Pairings not yet seen at this count
 
@@ -137,12 +138,12 @@ target.
 - feed-the-engine-mid-ride + lift-corner-path
 - foot-plate-in-its-own-gust + lift-corner-path
 - climb-up-to-ride-down + machine-strands-operator
+- machine-strands-operator + stack-sinks-a-storey-when-the-foot-leaves
 - lock-per-element + twist-stranding
 - lift-corner-path + pad-is-a-points-switch
 - lift-corner-path + slab-breaks-whole
 - ferryman-is-a-key + wide-door
 - lift-corner-path + seat-keeper-stands-up-to-send-his-relief-up
-- twist-self-block + water-lends-her-seats-on-ice
 - machine-strands-operator + outweighed-holds-the-key
 - lift-corner-path + water-held-aloft-on-the-pad
 - climb-up-to-ride-down + twist-self-block

@@ -18979,3 +18979,57 @@ Entities:
   X  exit_water   exit       at (25,12)  water
   X  exit_fire    exit       at (38,12)  fire
 ```
+
+## Hourglass Well (`hourglass_well`) — 4p, core `load-the-well-so-the-stack-sinks-onto-each-key-as-its-owner-waits-outside`
+
+```
+Hourglass Well (hourglass_well) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #....................###################
+ 2  #....................###################
+ 3  #.........@@@@.......###################
+ 4  ######.#################################
+ 5  #^...#.#################################
+ 6  #^.....#################################
+ 7  #^#.##.#################################
+ 8  #^####.##############################.X#
+ 9  #^####.#############################..X#
+10  #^####.#############################.###
+11  #^####p#############################.###
+12  #^####p#############################.###
+13  #^####p...##########################.###
+14  #^#...###.#............####X########.###
+15  #^#.t...#.#..............D.X########.###
+16  #^#...*.#.#...*......##########X####.###
+17  #^#..*.*#.#..............D....bX####.###
+18  #^F.....#.#.X......#################.###
+19  #^F.........X........................###
+20  ####################################E###
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (10,3)  water (11,3)  earth (12,3)  air (13,3)
+Entities:
+  p  key3         plate      at (6,11)  -> fireLift  weight heavy
+  p  key2         plate      at (6,12)  -> fireLift
+  p  key1         plate      at (6,13)  -> fireLift
+  p  key2h        plate      at (6,12)  -> waterDoor  weight heavy
+  b  backDoor     button     at (30,17)  -> waterDoor  mode timed  duration 300
+  t  torch        torch      at (4,15)  -> airDoor
+  F  flames       firewall   at (2,18)  1x2
+  ^  thermal      fan        at (1,5)  1x15  strength 1.54
+  E  fireLift     elevator   at (36,20)  <- key3, key2, key1 (needs 3)  path (36,20)-(36,10)
+  D  waterDoor    door       at (25,17)  <- key2h, backDoor
+  D  airDoor      door       at (25,15)  <- torch
+  *  gem_11       gem        at (6,16)  fire
+  *  gem_12       gem        at (7,17)  water
+  *  gem_13       gem        at (14,16)  air
+  *  gem_14       gem        at (5,17)  earth
+  "  sign_15      sign       at (11,14)  "The lift runs while three stand in the well, Earth on top."
+  X  exit_16      exit       at (38,8)  fire
+  X  exit_17      exit       at (31,16)  water
+  X  exit_18      exit       at (27,14)  air
+  X  exit_19      exit       at (12,18)  earth
+```
