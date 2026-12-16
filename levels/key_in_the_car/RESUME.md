@@ -17,11 +17,13 @@ stone down shaft into car -> Water rides on stone (Fire holds) -> Water to lever
 car down with stone -> G opens -> Fire out, onto stone -> Water lever on -> up -> X open -> exits.
 
 ## What passes
-level.json validates (generator: scratchpad/key_in_the_car/gen.mjs). Stone sits on an apron with a slope
-behind it (pushed left it rolls back), so it can never be wedged; it can enter the car only from the top.
+level.json validates; the scripted solution wins in 36.3 s (par 4500 ticks = 2x), each player necessary.
+Generator: scratchpad/key_in_the_car/gen.mjs (stone at x=24; cell floor rock at x=6..7, since Fire
+cannot jump off lava).
 
 ## What fails
-solution.mjs is still the scaffold: `solution.mjs has no scripts for this group`.
+Nothing in check yet, but no gems, no shortcut scripts, no NOTES/meta/recovery.mjs.
 
 ## Next
-Write plain scripts for fire/water/earth following the intended plan; then shortcuts.
+Gems via tools/gem-spots.mjs; shortcuts (no stone: Earth holds the home gate; gate held by a body);
+NOTES.md, meta.json (order 437), recovery.mjs, review checklist, novelty, build + catalog.
