@@ -16,14 +16,12 @@ export function* downStairs(c, x, dir) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * TILE, dir, 300, 'the crawl');
 }
 
-/** From the crawl, up the stairwell at x (step tiles s1 nearer the crawl, s2 nearer the bank). */
+/** From the well, up the slope onto the low step `s1`, onto the high step `s2`, and up through the grating. */
 export function* upStairs(c, s1, s2, dir) {
-  yield* go(c, s1 + (dir > 0 ? -1 : 1), { tol: 6 });          // the beach
-  yield* jump(c, dir, { hold: 14, steerUntil: s1 });
-  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on the low step');
+  yield* go(c, s1, { tol: 6 });                                 // up the slope through the crawl
   yield* jump(c, dir, { hold: 30, steerUntil: s2 });
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on the high step');
-  yield* jump(c, 0, { hold: 30 });                             // up through the grating
+  yield* jump(c, 0, { hold: 30 });                              // up through the grating
   yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK, 0, 120, 'the grating');
 }
 
@@ -54,7 +52,7 @@ export function* waterPier(c) {
 }
 export function* waterClear(c) {
   yield* waitFlag(c, 'fireOnPillar');
-  yield* go(c, 19);                                            // out from under the shaft
+  yield* go(c, 19.5);                                          // out from under the pillar's edge
   c.flag('waterClear');
 }
 export function* waterPush(c) {
@@ -66,7 +64,7 @@ export function* waterPush(c) {
 export function* waterHome(c) {
   yield* until(c, () => shut(c, 'lidL') && shut(c, 'lidW'), 0, 600, 'both lids');
   yield* until(c, () => c.player('fire').x > 26 * TILE, 0, 3000, 'Fire past the stairwell');
-  yield* upStairs(c, 23, 24, IN_RIGHT);
+  yield* upStairs(c, 23.1, 24, IN_RIGHT);
   yield* go(c, 2);
 }
 
