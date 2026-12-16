@@ -109,16 +109,75 @@ const water = function* (c) {
   yield* waterHome(c);
 };
 
+// ---- Shortcuts that must fail -------------------------------------------------------------------
+
+/** Fire, on the pillar with only the lava lid shut, simply walks on over the open water lid. */
+const fireWalksOn = function* (c) {
+  yield* fireToPillar(c);
+  yield* go(c, 37);
+};
+const waterJustPiers = function* (c) {
+  yield* waterPier(c);
+  yield* wait(c, 6000);
+};
+/** Fire drops off the pillar onto Water's head in her well, and she carries him out up her stairwell. */
+const fireRidesWater = function* (c) {
+  yield* fireToPillar(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom < 19 * TILE - 20 && c.tx > 16.9, IN_RIGHT, 200, "Water's head");
+  c.flag('onHead');
+  yield* wait(c, 900);
+  yield* go(c, 37);
+};
+const waterCarriesFire = function* (c) {
+  yield* waterPier(c);
+  yield* waitFlag(c, 'onHead');
+  yield* upStairs(c, 24.1, 25, IN_RIGHT);
+  yield* wait(c, 600);
+  yield* go(c, 2);
+};
+/** The crate is knocked in, but Fire stays up on the pillar: Water tries to float it onto the seam alone. */
+const fireStaysUp = function* (c) {
+  yield* fireToPillar(c);
+  yield* fireKnock(c);
+  yield* until(c, () => shut(c, 'lidW'), 0, 5000, 'the water lid');
+  yield* go(c, 37);
+};
+const waterSeamsAlone = function* (c) {
+  yield* waterPier(c);
+  yield* waterClear(c);
+  yield* until(c, () => crateDown(c), 0, 600, 'the crate in the water');
+  yield* go(c, 18.5, { tol: 4 });
+  yield* until(c, () => onSeam(c), IN_LEFT, 1200, 'the crate onto the seam');
+  yield* waterHome(c);
+};
+/** Water takes a running jump from her bank over the open water lid at the pillar. */
+const waterJumpsTheLid = function* (c) {
+  yield* go(c, 26);
+  yield* until(c, () => c.tx < 22 || c.me.grounded === 0, IN_LEFT, 120, 'the edge');
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT | IN_JUMP, 120, 'landing');
+  yield* go(c, 2);
+};
+const fireWaits = function* (c) {
+  yield* go(c, 10);
+  yield* wait(c, 6000);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water'],
     scripts: { fire, water },
+    shortcuts: [
+      { name: 'Fire walks on from the pillar over the open water lid', scripts: { fire: fireWalksOn, water: waterJustPiers } },
+      { name: "Fire rides out of the water well on Water's head", scripts: { fire: fireRidesWater, water: waterCarriesFire } },
+      { name: 'Water floats the crate onto the seam while Fire stays up on the pillar', scripts: { fire: fireStaysUp, water: waterSeamsAlone } },
+      { name: 'Water jumps the open water lid from her bank', scripts: { fire: fireWaits, water: waterJumpsTheLid } },
+    ],
   }],
   roles: {
     'fire,water': {
-      fire: 'Walks the lava lid Water shuts for him, knocks the crate off the pillar into the open water pit.',
-      water: 'Stands on her plate at the bottom of her own pit to shut the lava lid, then floats the crate onto the seam.',
+      fire: 'Walks the lava lid Water shuts for him, knocks the crate off the pillar into her open well, then goes home and down into his own well to stand on the plate the seam gate also needs.',
+      water: 'Stands on her plate down in her own well to shut the lava lid for Fire, then floats the crate through the seam gate onto the sludge, where it holds both lids for good.',
     },
   },
 };
