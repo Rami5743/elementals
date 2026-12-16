@@ -19028,6 +19028,61 @@ Entities:
   X  exit_13      exit       at (28,9)  fire
 ```
 
+## Plucked (`plucked`) — 3p, core `the-gale-over-the-ferry-lifts-whoever-rides-light-unless-the-key-holder-lets-go-in-time`
+
+```
+Plucked (plucked) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##.............................^^^######
+ 2  ##.............................^^^######
+ 3  ##..#########.#################^^^######
+ 4  #.............######......^^..#^^^######
+ 5  #.==..........######......^^..#^^^######
+ 6  #....@*...@.@OD#####.X....^^..#^^^######
+ 7  ######===####\D.####.X....^^.*#^^^######
+ 8  ######.b.#####\....#######^^###^^^######
+ 9  ######WWW######\....######^^###^^^######
+10  ################SS\..#####^^###^^^######
+11  ###################\..####^^###^^^######
+12  ####################\..###^^###^^^######
+13  #####################\..##^^###^^^######
+14  ######################\..#.^###^^^######
+15  #######################\...^###^^^######
+16  ########################\pppD..^^^*..###
+17  #########################MM\D.....X.X###
+18  ############################\...b.XpX.b#
+19  ###############################EEE###LL#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (5,6)  fire (10,6)  earth (12,6)
+Entities:
+  O  stone        boulder    at (13,6)
+  D  gate         door       at (14,6)  1x2  <- hold_s, hold_f, scale (needs 2)
+  b  hold_s       button     at (7,8)  -> gate  mode hold
+  b  hold_f       button     at (38,18)  -> gate  mode hold
+  p  scale        plate      at (35,18)  -> gate, gale, gale_hi  weight heavy
+  ^  gale         fan        at (27,4)  1x13  <- scale  strength 2  invert
+  ^  gale_hi      fan        at (26,4)  1x10  <- scale  strength 2  invert
+  p  keel         plate      at (25,16)  3x1  -> far  weight heavy
+  D  far          door       at (28,16)  1x2  <- keel
+  E  lift         elevator   at (31,19)  3x1  <- lift_btn  mode powered  speed 3  path (31,19)-(31,3)
+  b  lift_btn     button     at (32,18)  -> lift  mode timed  duration 360
+  ^  updraft      fan        at (31,1)  3x16  strength 2
+  X  exit_12      exit       at (21,6)  water
+  *  gem_13       gem        at (6,6)  fire
+  *  gem_14       gem        at (29,7)  water
+  *  gem_15       gem        at (34,16)  earth
+  "  sign_16      sign       at (4,4)  "Any two keys open the gate."
+  "  sign_17      sign       at (20,4)  "The wind takes whoever rides light."
+  "  sign_18      sign       at (30,16)  "The scale stills it."
+  X  exit_19      exit       at (36,17)  fire
+  X  exit_20      exit       at (34,17)  earth
+```
+
 ## Hourglass Well (`hourglass_well`) — 4p, core `load-the-well-so-the-stack-sinks-onto-each-key-as-its-owner-waits-outside`
 
 ```
