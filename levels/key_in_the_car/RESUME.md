@@ -17,13 +17,13 @@ stone down shaft into car -> Water rides on stone (Fire holds) -> Water to lever
 car down with stone -> G opens -> Fire out, onto stone -> Water lever on -> up -> X open -> exits.
 
 ## What passes
-level.json validates; the scripted solution wins in 36.3 s (par 4500 ticks = 2x), each player necessary.
-Generator: scratchpad/key_in_the_car/gen.mjs (stone at x=24; cell floor rock at x=6..7, since Fire
-cannot jump off lava).
+check: no problems, 38.5 s, par 4800 (2x), 3/3 gems, every player necessary, the no-stone shortcut
+fails at the shut home gate. recovery.mjs: 4/4 cases win. The car starts at the top with `invert`
+(pressing still = up), so its bottom stop sits in the rock floor: no notch under the landing.
 
 ## What fails
-Nothing in check yet, but no gems, no shortcut scripts, no NOTES/meta/recovery.mjs.
+Nothing in check. Still to do: NOTES.md, meta.json, hints, ideas.mjs key, novelty, review checklist,
+build + catalog.
 
 ## Next
-Gems via tools/gem-spots.mjs; shortcuts (no stone: Earth holds the home gate; gate held by a body);
-NOTES.md, meta.json (order 437), recovery.mjs, review checklist, novelty, build + catalog.
+meta.json (order 437, ideas incl. coined key), NOTES.md, novelty, then build/catalog and push.

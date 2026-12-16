@@ -7,17 +7,21 @@
 // rides home on it while Water raises the car from upstairs.
 import { FOREVER, IN_INTERACT, IN_RIGHT, TILE, go, jump, runJump, until } from '../../kit.mjs';
 
-const TOP = 7 * TILE; // the car's platform at the gallery
-const BOTTOM = 20 * TILE; // the car's platform at the hall
-const carY = (c) => c.ent('car').s.y;
-const carUp = (c) => carY(c) <= TOP;
-const carDown = (c) => carY(c) >= BOTTOM;
-const stone = (c) => c.ent('stone').s;
-const stoneInCarBelow = (c) => carDown(c) && stone(c).y >= BOTTOM - 31 && stone(c).x >= 26 * TILE - 2;
-const stoneInCarAbove = (c) => carUp(c) && stone(c).y <= TOP - 29 && stone(c).x >= 26 * TILE - 2;
+export const TOP = 7 * TILE; // the car's platform at the gallery
+export const BOTTOM = 20 * TILE; // the car's platform at the hall
+export const carY = (c) => c.ent('car').s.y;
+export const carUp = (c) => carY(c) <= TOP;
+export const carDown = (c) => carY(c) >= BOTTOM;
+export const stone = (c) => c.ent('stone').s;
+export const stoneInCarBelow = (c) => carDown(c) && stone(c).y >= BOTTOM - 31 && stone(c).x >= 26 * TILE - 2;
+export const earthInCarBelow = (c) => {
+  const e = c.player('earth');
+  return carDown(c) && e.grounded === 1 && e.y + 30 === BOTTOM && e.x > 25.5 * TILE;
+};
+export const stoneInCarAbove = (c) => carUp(c) && stone(c).y <= TOP - 29 && stone(c).x >= 26 * TILE - 2;
 
 /** Land on top of the stone in the car (it stands at x=26, against the wall). */
-function* boardStone(c) {
+export function* boardStone(c) {
   yield* go(c, 24.5);
   yield* jump(c, 1, { steerUntil: 26 });
   yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 120, 'landing on the stone');
@@ -25,21 +29,21 @@ function* boardStone(c) {
 }
 
 /** From the apron beside the shaft, up the slope and the step to the upper gallery. */
-function* upToGallery(c) {
+export function* upToGallery(c) {
   yield* go(c, 21);
   yield* jump(c, -1, { steerUntil: 18 });
   if (c.bottom > 4 * TILE) throw new Error(`${c.me.element} missed the step (bottom ${c.bottom})`);
 }
 
 /** Over the sludge under the home gate (the gate must be open). */
-function* throughHomeGate(c) {
+export function* throughHomeGate(c) {
   yield* go(c, 12);
   yield* until(c, () => c.ent('home_gate').s.open >= 96, 0, FOREVER, 'the home gate');
   yield* runJump(c, 12, 10.3, 7.5);
 }
 
 /** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+export const earth = function* (c) {
   // Board the empty car once it has come down: Earth's weight on the landing opens Fire's cell.
   // (Stand on the landing before it arrives and the car stops on your head instead.)
   yield* go(c, 24.5);
@@ -64,14 +68,15 @@ const earth = function* (c) {
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
+export const fire = function* (c) {
   yield* go(c, 11);
   yield* until(c, () => c.ent('cell_gate').s.open >= 96, 0, FOREVER, 'the cell gate');
   yield* runJump(c, 11, 9.6, 6.5);
   yield* go(c, 6);
   yield* jump(c, 0); // the gem over the cell's doorstep
   yield* go(c, 2);
-  // Send Earth up, and hold until he is off the car.
+  // Send Earth up once he is standing in the car, and hold until he is off it.
+  yield* until(c, () => earthInCarBelow(c), 0, FOREVER, 'Earth in the car');
   yield* until(c, () => c.has('earthOff'), IN_INTERACT, FOREVER, 'Earth off the car');
   // Let go: the car comes down. Wait for the stone and Water in it, then send them up.
   yield* until(c, () => stoneInCarBelow(c) && c.has('waterAboard'), 0, FOREVER, 'Water on the stone');
@@ -90,7 +95,7 @@ const fire = function* (c) {
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const water = function* (c) {
+export const water = function* (c) {
   yield* go(c, 15);
   yield* jump(c, 0); // the gem over the hall
   yield* go(c, 20);
