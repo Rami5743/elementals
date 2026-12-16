@@ -86,6 +86,9 @@ const fire = function* (c) {
   yield* waitFlag(c, 'stone-at-fire');
   // step out ahead of the stone: the gate drops onto it
   yield* go(c, 21.5, { tol: 4 });
+  // when it reaches him, hop up onto it and ride it to the wall
+  yield* until(c, () => ent(c, 'stone').x + 30 >= c.me.x - 2, 0, 900, 'the stone to reach Fire');
+  yield* jump(c, -1, { hold: 12, steerUntil: 21.2 });
   yield* waitFlag(c, 'stone-at-wall');
   yield* jump(c, 1, { hold: 30, steerUntil: 27 });
   c.flag('fire-up');
