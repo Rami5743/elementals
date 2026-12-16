@@ -17,13 +17,13 @@ stone down shaft into car -> Water rides on stone (Fire holds) -> Water to lever
 car down with stone -> G opens -> Fire out, onto stone -> Water lever on -> up -> X open -> exits.
 
 ## What passes
-check: no problems, 38.5 s, par 4800 (2x), 3/3 gems, every player necessary, the no-stone shortcut
-fails at the shut home gate. recovery.mjs: 4/4 cases win. The car starts at the top with `invert`
-(pressing still = up), so its bottom stop sits in the rock floor: no notch under the landing.
+check: no problems, 31.6 s, par 3900 (2x), 3/3 gems, every player necessary, no-stone shortcut fails
+at the shut home gate. recovery.mjs 4/4. novelty PASS (invented: car-load-is-a-key-at-both-ends).
+audit --fast: ok. Car speed 3, starts at the top with `invert`; landing in rock; chute (not sludge)
+under the home gate; plain floor under the cell gate (holding it skips nothing, NOTES says why).
 
 ## What fails
-Nothing in check. Still to do: NOTES.md, meta.json, hints, ideas.mjs key, novelty, review checklist,
-build + catalog.
+Nothing.
 
 ## Next
-meta.json (order 437, ideas incl. coined key), NOTES.md, novelty, then build/catalog and push.
+Done unless review feedback: build + catalog are run in the final commit.

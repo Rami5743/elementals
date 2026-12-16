@@ -19136,3 +19136,52 @@ Entities:
   X  exit_18      exit       at (27,14)  air
   X  exit_19      exit       at (12,18)  earth
 ```
+
+## Key in the Car (`key_in_the_car`) — 3p, core `the-stone-in-the-car-opens-the-gate-at-whichever-end-it-stops`
+
+```
+Key in the Car (key_in_the_car) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ####.....D........*........#############
+ 2  ####.XXX.D.................#############
+ 3  #l...XXX.D.................#############
+ 4  #WWW#####.##########.......#############
+ 5  #########.##########\......#############
+ 6  #########.###########\..O.p#############
+ 7  #########.################E#############
+ 8  #########.################.#############
+ 9  #########.################.#############
+10  #########.################.#############
+11  #########.################.#############
+12  #########.################.#############
+13  #########.################.#############
+14  #########.################.#############
+15  #########.################.#############
+16  #########.################.#############
+17  #.....*.D......*...........#############
+18  #.......D..................#############
+19  #.b.....D...@.@.@.........p#############
+20  #LLLLL##################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (12,19)  water (14,19)  earth (16,19)
+Entities:
+  E  car          elevator   at (26,7)  <- cell_button, nook_lever  speed 3  invert  path (26,7)-(26,20)
+  p  landing      plate      at (26,19)  -> cell_gate  weight heavy
+  p  top_scale    plate      at (26,6)  -> home_gate  weight heavy
+  D  cell_gate    door       at (8,17)  1x3  <- landing
+  D  home_gate    door       at (9,1)  1x3  <- top_scale
+  b  cell_button  button     at (2,19)  -> car  mode hold
+  l  nook_lever   lever      at (1,3)  -> car
+  O  stone        boulder    at (24,6)
+  X  exit_water   exit       at (5,2)  water
+  X  exit_earth   exit       at (6,2)  earth
+  X  exit_fire    exit       at (7,2)  fire
+  *  gem_fire     gem        at (6,17)  fire
+  *  gem_water    gem        at (15,17)  water
+  *  gem_earth    gem        at (18,1)  earth
+  "  sign         sign       at (10,17)  "The lift rises while the button is held or the lever is on."
+```
