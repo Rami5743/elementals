@@ -10129,6 +10129,52 @@
   ]
  },
  {
+  "id": "plucked",
+  "name": "Plucked",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-gale-over-the-ferry-lifts-whoever-rides-light-unless-the-key-holder-lets-go-in-time",
+  "ideas": [
+   "gale-plucks-the-rider-off-the-ferry",
+   "stone-ferry",
+   "timed-window",
+   "twist-undo"
+  ],
+  "order": 433,
+  "line": "a wind that lifts the passenger off a moving ferry. A rolling stone is the only boat over the sludge. A gale stands over the end of its run, and it lifts a light rider straight off the stone into a loft, while the stone rolls on without her. Earth, whom no wind lifts, always rides through. So *where you get off* is decided by whether the wind is blowing at the moment you pass. The wind is stilled by the same scale that opens the gate. So the one who opens the gate is also the one who must let it go again, in the second or two while the stone is between the gate and the wind.",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:hold",
+   "opt:button:timed",
+   "opt:elevator:powered",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:fan",
+   "opt:required:2",
+   "opt:rolling-boulder",
+   "tile:lava",
+   "tile:mud",
+   "tile:one-way",
+   "tile:slope",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "plumb_line",
   "name": "Plumb Line",
   "source": "mine",
