@@ -17,10 +17,11 @@ stone down shaft into car -> Water rides on stone (Fire holds) -> Water to lever
 car down with stone -> G opens -> Fire out, onto stone -> Water lever on -> up -> X open -> exits.
 
 ## What passes
-Nothing yet: scaffold only.
+level.json validates (generator: scratchpad/key_in_the_car/gen.mjs). Stone sits on an apron with a slope
+behind it (pushed left it rolls back), so it can never be wedged; it can enter the car only from the top.
 
 ## What fails
-level.json not written yet.
+solution.mjs is still the scaffold: `solution.mjs has no scripts for this group`.
 
 ## Next
-Write the generator in the scratchpad, produce level.json, run show/check.
+Write plain scripts for fire/water/earth following the intended plan; then shortcuts.
