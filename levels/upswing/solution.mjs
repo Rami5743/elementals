@@ -54,13 +54,14 @@ const earth = function* (c) {
   c.flag('released');
   // race the swing: up onto the walkway and through the fuse door to the key
   yield* upThrough(c, 14);
-  yield* go(c, 11.3, { tol: 4 });
+  yield* go(c, 13, { tol: 4 });
   yield* until(c, () => ent(c, 'cell').open > 0, 0, 60, 'the cell to open');
   // wait for the stone to settle, then drop to the bottom on its left
   yield* until(c, () => resting(c), 0, 900, 'the stone to settle');
   yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 60, 'stepping off');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
-  yield* until(c, () => c.cx + 13 < ent(c, 'stone').x - 1, IN_LEFT, 60, 'to the stone\'s left');
+  // down on the right bank: hop back over the stone to its left
+  yield* bound(c, 11.9);
   yield* waitFlag(c, 'fire-in-gate');
   // haul it up the right bank into Fire, who stands in the gateway
   yield* until(c, () => ent(c, 'stone').x + 30 >= c.player('fire').x - 1 && stoneX(c) > 17, IN_RIGHT, 1200, 'the stone up to Fire');
