@@ -258,7 +258,7 @@ export const solutions = {
   }],
   roles: {
     'fire,water,earth,air': {
-      earth: 'Too heavy for any wind: thrown first, and holds the hatch from the gallery for the second throw.',
+      earth: 'No wind lifts him, and only a stack with Air in it throws him ten tiles: thrown first, he holds the hatch from the gallery for the second throw.',
       air: 'The middle of the first stack (without her nobody goes ten tiles), thrown second, keeps the gale blowing.',
       fire: 'Holds the hatch from the hall for the first throw, then the middle of the second stack; rides the gale.',
       water: 'The bottom of both stacks, flush against the wall under the lip; rides the gale.',

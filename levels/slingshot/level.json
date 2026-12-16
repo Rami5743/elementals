@@ -11,8 +11,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 3000,
+  "hints": [
+    "Jump off a partner just after they jump and you go much higher; a stack of three, each jumping off the one below, goes higher still. Try it with and without Air in the stack: the gallery is ten tiles up.",
+    "The gale lifts Fire, Water and Air but never Earth, and only Air can start it, from the turbine up on the gallery. So Earth has to be thrown, and only a stack with Air in it throws anyone ten tiles.",
+    "Fire on the hall plate; Water at the wall, Air on her, Earth on top: throw Earth, and he stands on the gallery plate. Then Water, Fire and Air throw Air, and she keeps the turbine turning while the other two ride the gale."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -78,7 +82,6 @@
       "type": "plate",
       "x": 22,
       "y": 8,
-      "weight": "heavy",
       "targets": [
         "hatch"
       ]
@@ -101,6 +104,12 @@
       "w": 1,
       "h": 16,
       "strength": 2.7
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 16,
+      "text": "Jump off a partner just after they jump."
     },
     {
       "type": "gem",
