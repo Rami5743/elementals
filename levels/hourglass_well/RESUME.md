@@ -1,16 +1,16 @@
 # RESUME: hourglass_well (4p, motor off, order 434)
 
 ## Design
-A one-wide well is the only way from the upper hall to the lower one: bodies drop in at the top and
-leave only at the bottom, through a crawl, so the well is a queue, and every time the foot walks out
-the whole stack sinks one storey. Plates hung at each storey of the well read who stands at which
-height, so the order you drop in is a program that runs as the foot keeps leaving.
+A one-wide well is a queue: in at the top, out at the bottom, and when the foot walks out everyone
+above sinks a storey onto the next plate. Earth must stand third (storey 3) for Fire's lift, Air at the
+bottom for Water's door, and Fire must light the torch from a partner's head first, so Water goes down,
+is flown back up the thermal by Air (after she douses its flames), and floors the second load W-A-E.
 
 ## What passes
-Nothing yet: design only (DESIGN.md).
+level.json validates (generator: scratchpad hourglass_well/gen.mjs, copy in levels/hourglass_well/gen.mjs).
 
 ## What fails
-Not built.
+solution: fire timed out waiting for "land in the well" (landing test too tight).
 
 ## Next
-Settle the plate logic on paper, then write the generator (scratchpad/hourglass_well/gen.mjs).
+Loosen the landing test, run check until the scripts pass, then shortcuts + NOTES + recovery.mjs.

@@ -1,94 +1,137 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Hourglass Well: solution scripts (fire + water + earth + air).
+// The well (x6) is a queue: in at the top (the hole in the hall floor), out at the bottom (the crawl
+// to the right of its floor). Storey plates: heavy plate at storey 3 (row 8) runs Fire's lift; the
+// turbine at storey 1 (row 10) opens Water's door; the torch in the left room opens Air's door.
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
+import { climbAboard, rideAlong } from '../_lib.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const WELL = 6;
+const WELL_FLOOR = 11 * TILE;
+const LOW = 20 * TILE;                       // floor of the left and right rooms
+const lit = (c) => c.ent('torch').s.on === 1;
+const liftTop = (c) => c.ent('fireLift').s.y <= 10 * TILE;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** From the hall: walk over the hole and drop into the well, onto whoever is already in it. */
+export function* dropIn(c) {
+  yield* go(c, WELL, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 5.5 && c.tx < 6.5 && c.bottom > 5 * TILE, 0, 300, 'land in the well');
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/** From the foot of the well: walk out through the crawl and fall down the shaft to the rooms. */
+export function* leaveFoot(c) {
+  yield* until(c, () => c.tx >= 9 && !c.me.grounded, IN_RIGHT, 300, 'walk out of the foot');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, 0, 300, 'land at the foot of the shaft');
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+/** Wait until this player is the foot of the stack (standing on the well floor). */
+export function* waitFoot(c, max = 6000) {
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === WELL_FLOOR, 0, max, 'be the foot');
+}
+
+/** From the right room's low floor up the first step (top at row 18). */
+export function* upStep1(c) {
+  yield* go(c, 18);
+  yield* jump(c, 1, { steerUntil: 19.5 });
+}
+/** From the first step up the second (top at row 16). */
+export function* upStep2(c) {
+  yield* go(c, 20);
+  yield* jump(c, 1, { steerUntil: 21.5 });
+}
+
+const fire = function* (c) {
+  yield* dropIn(c);
+  yield* leaveFoot(c);
+  yield* go(c, 7);
+  c.flag('fireDown');
+  yield* waitFlag(c, 'waterUnderTorch');
+  yield* climbAboard(c, 'water');
+  yield* until(c, () => lit(c), IN_JUMP, 60, 'the torch');
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'land back on Water');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, IN_RIGHT, 200, 'step down off Water');
+  yield* go(c, 7);
+  c.flag('torch');
+  yield* waitFlag(c, 'airDown');
+  yield* go(c, 36);                                   // along row 19 to the lift
+  c.flag('onLift');
+  yield* until(c, () => liftTop(c), 0, 9000, 'the lift to carry Fire up');
+  yield* go(c, 38);
+  c.flag('fireHome');
 };
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+
+const water = function* (c) {
+  yield* waitFlag(c, 'fireDown');
+  yield* dropIn(c);
+  yield* leaveFoot(c);
+  yield* go(c, 5);
+  c.flag('waterUnderTorch');
+  yield* waitFlag(c, 'torch');
+  yield* until(c, () => c.ent('flames').s.gone === 1, IN_LEFT, 200, 'douse the flames');
+  c.flag('doused');
+  yield* waitFlag(c, 'airReady');
+  yield* climbAboard(c, 'air');
+  c.flag('waterAboard');
+  yield* rideAlong(c, 'air', () => c.has('airInChamber'), 1200);
+  yield* until(c, () => c.tx >= 6 && !c.me.grounded, IN_RIGHT, 200, 'into the tunnel and the well');
+  yield* waitFoot(c, 300);
+  c.flag('waterIn');
+  yield* waitFlag(c, 'fireHome');
+  yield* leaveFoot(c);
+  yield* upStep1(c);
+  yield* go(c, 31);
+  c.flag('waterHome');
+};
+
+const air = function* (c) {
+  yield* waitFlag(c, 'doused');
+  yield* dropIn(c);
+  yield* leaveFoot(c);
+  yield* go(c, 4);
+  c.flag('airDown');
+  c.flag('airReady');
+  yield* waitFlag(c, 'waterAboard');
+  yield* until(c, () => c.tx <= 1.5, IN_LEFT, 200, 'into the thermal');
+  yield* until(c, () => c.bottom <= 6 * TILE, 0, 600, 'rise to the top of the thermal');
+  yield* until(c, () => c.me.grounded === 1 && c.tx >= 2, IN_RIGHT, 200, 'into the chamber');
+  yield* go(c, 2.5);
+  c.flag('airInChamber');
+  yield* waitFlag(c, 'waterIn');
+  yield* go(c, WELL, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 5.5 && c.tx < 6.5, 0, 300, 'land on Water');
+  c.flag('airIn');
+  yield* waitFlag(c, 'waterHome');
+  yield* waitFoot(c);
+  yield* leaveFoot(c);
+  yield* upStep1(c);
+  yield* upStep2(c);
+  yield* go(c, 27);
+  c.flag('airHome');
+};
+
+const earth = function* (c) {
+  yield* waitFlag(c, 'airIn');
+  yield* waitFlag(c, 'onLift');
+  yield* dropIn(c);
+  c.flag('earthIn');
+  yield* waitFlag(c, 'airHome');
+  yield* waitFoot(c);
+  yield* leaveFoot(c);
+  yield* go(c, 12);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
-  sets: [
-    {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
-    },
-  ],
+  sets: [{
+    elements: ['fire', 'water', 'earth', 'air'],
+    scripts: { fire, water, earth, air },
+    shortcuts: [],
+  }],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth,air': {
+      fire: 'Lights the torch from Water\'s head (Air\'s door), then rides his lift while Earth stands third in the well.',
+      water: 'Douses the flames at the foot of the thermal, then is flown back up to be the floor of the second load.',
+      earth: 'The heavy key: dropped in last, onto two others, so he stands at storey 3 for Fire\'s lift.',
+      air: 'Flies Water back up the thermal, and stands at the bottom of the well to open Water\'s door.',
     },
   },
 };
