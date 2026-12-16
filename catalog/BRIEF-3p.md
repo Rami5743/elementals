@@ -131,6 +131,7 @@ together. `twist-order`×44, `twist-undo`×43, `quorum`×30, `timed-window`×16,
 - `rowers-hold-each-others-wicket` — The one door between the two rowers' stairs is open while either seat is held, so each can only reach their seat while the other is sitting: Water rows first and Air slips through behind her, Air rows second and has to stay seated, her stone long delivered, until Water is through. A shutting door rests at the height of whoever stands under it, so Air (28 px) cannot prop it for Water (30), and sitting too soon is its own trap: Air's shutter, shot out empty, blocks the stone a tile short of the mist until she stands up again.
 - `the-key-cannot-pass-its-own-gate` — A gate keyed only by a stone lying on its plate can never let that stone through: the moment the stone is pushed off the plate toward it, it starts to shut. A partner standing in the gateway takes it on his head as it comes down (a closing gate rests on the first body under it), and steps out ahead only once the stone has nosed in under the edge, so the gate settles on the stone instead, and then on the pusher following it. The doorstop, usually the cheat that lets people past a gate they should not pass, is here the only way the gate's own key gets through. Measured: a stone pushed up a bank into a holder standing at the far side of a one-tile gateway overlaps the gate's column by about 10 px when it touches him, enough for the gate to come to rest on it when he walks on; if he goes too early the gate shuts in front of the stone, which rolls back down into the trough and settles on its plate again, so the try is repeated in place.
 - `held-swing-keeps-the-fuse-lit` — Doors wired inverted to a swinging stone's resting plates are open while the stone moves, and equally while it is held off every plate by a body standing below it on a bank: so the same fuse that its winder must race the first time (he cannot be both the brake and the runner) becomes a door he can hold open as long as a partner needs, but never for himself. A second fuse door far from where the partner is let out (too far to reach in what is left of the first swing) makes the hold necessary.
+- `stack-sinks-a-storey-when-the-foot-leaves` — A one-wide well that people drop into at the top and can leave only at the bottom, through a crawl one tile high that scrapes everybody above off the one walking out, so the well is a queue: first in, first out, and every time the foot walks out the whole stack sinks exactly one storey, each body onto the plate one storey lower than the one it was holding. Keys hung at the storeys (a heavy plate only Earth holds, a turbine only Air turns, light plates anyone holds) are therefore read as a timetable, not a combination: what stands at storey k after the n-th person has left is decided by the order the well was loaded, and the people who need a key are the ones who have already left, waiting outside for the stack to sink onto it. Nobody already in the well can change their place in it, so a wrong load is undone only by coming back round to the top.
 
 ## Pairings not yet seen at this count
 
@@ -139,6 +140,7 @@ target.
 - feed-the-engine-mid-ride + lift-corner-path
 - foot-plate-in-its-own-gust + lift-corner-path
 - climb-up-to-ride-down + machine-strands-operator
+- machine-strands-operator + stack-sinks-a-storey-when-the-foot-leaves
 - lock-per-element + twist-stranding
 - lift-corner-path + pad-is-a-points-switch
 - lift-corner-path + slab-breaks-whole
@@ -147,7 +149,6 @@ target.
 - machine-strands-operator + outweighed-holds-the-key
 - lift-corner-path + water-held-aloft-on-the-pad
 - climb-up-to-ride-down + twist-self-block
-- clock-wound-only-in-passing + machine-strands-operator
 
 ## This repo's 3-player levels
 

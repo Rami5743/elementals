@@ -7962,6 +7962,43 @@
   ]
  },
  {
+  "id": "hourglass_well",
+  "name": "Hourglass Well",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "load-the-well-so-the-stack-sinks-onto-each-key-as-its-owner-waits-outside",
+  "ideas": [
+   "stack-sinks-a-storey-when-the-foot-leaves",
+   "well-reads-the-stack-by-storey",
+   "fan-passenger",
+   "twist-order"
+  ],
+  "order": 434,
+  "line": "a well that is a queue. It is one tile wide; you can get into it only at the top (drop through the hole in the hall floor onto whoever is already in it) and out only at the bottom (walk out through a crawl one tile high, which scrapes everyone above off the one leaving). So the first one in is the first one out, and every time the foot walks out the whole stack sinks exactly one storey, each body onto the plate one storey lower than the one it was holding. The plates in the well's wall are therefore read as a timetable: what stands at storey 3 after the first person has left was decided by the order the well was loaded, and the people who need that key are the ones already outside, waiting for the stack to sink onto it (`stack-sinks-a-storey-when-the-foot-leaves`, coined here).",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:firewall",
+   "ent:plate",
+   "ent:torch",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:hang-time",
+   "opt:heavy-plate",
+   "opt:required:3"
+  ]
+ },
+ {
   "id": "house_of_cards",
   "name": "House of Cards",
   "source": "mine",

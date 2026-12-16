@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 339 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 340 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (116)
@@ -1217,7 +1217,7 @@ Totals: 79 campaign levels, 339 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (108)
+## 4 players — this repo (109)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1644,6 +1644,10 @@ Totals: 79 campaign levels, 339 in this repo, of which 11 now ship in the campai
   - idea: an airlock inside somebody else's home. Every door stands behind an airlock whose doorstep is a partner's liquid, so you go home on that partner's head. Air's airlock is inside Earth's home, behind Earth's own lava airlock, so her carrier and Air herself both have to be carried into a home that is not hers first, one press each.
   - ideas: airlock-inside-a-home, airlock-with-no-room, doorstep-owner-is-the-only-wedge, carriers-in-a-circle, twist-order
   - features: ent:button ent:door ent:freezepad ent:pool opt:button-timed opt:button:timed opt:invert:door opt:pool-timed tile:lava tile:mist tile:mud tile:one-way tile:water
+- **Hourglass Well** `hourglass_well` (4p: fire+water+earth+air) core=`load-the-well-so-the-stack-sinks-onto-each-key-as-its-owner-waits-outside` challenge=mind par=5400
+  - idea: a well that is a queue. It is one tile wide; you can get into it only at the top (drop through the hole in the hall floor onto whoever is already in it) and out only at the bottom (walk out through a crawl one tile high, which scrapes everyone above off the one leaving). So the first one in is the first one out, and every time the foot walks out the whole stack sinks exactly one storey, each body onto the plate one storey lower than the one it was holding. The plates in the well's wall are therefore read as a timetable: what stands at storey 3 after the first person has left was decided by the order the well was loaded, and the people who need that key are the ones already outside, waiting for the stack to sink onto it (`stack-sinks-a-storey-when-the-foot-leaves`, coined here).
+  - ideas: stack-sinks-a-storey-when-the-foot-leaves, well-reads-the-stack-by-storey, fan-passenger, twist-order
+  - features: ent:button ent:door ent:elevator ent:fan ent:firewall ent:plate ent:torch opt:button-timed opt:button:timed opt:fan:hang-time opt:heavy-plate opt:required:3
 
 ## 4 players — campaign (23)
 
