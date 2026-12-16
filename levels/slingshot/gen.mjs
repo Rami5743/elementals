@@ -16,6 +16,9 @@ open(2, 2, 9, 18);
 open(16, 17, 9, 15);
 // The gallery: floor row 9, ten tiles above the hall floor.
 open(1, 38, 2, 8);
+// The throw shaft's mouth is capped with one-way ledges: a throw that clears the lip lands on them,
+// and anyone on the gallery can drop back down through them.
+open(16, 17, 9, 9, '=');
 
 const tiles = g.map((r) => r.join(''));
 for (const r of tiles) if (r.length !== 40) throw new Error('row ' + r);

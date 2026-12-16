@@ -56,11 +56,11 @@ export function* doubleThrow(c, stack, d1 = 16, d2 = 34, land = 19, mustLand = t
     return;
   }
   // the one thrown
-  let t = 0;
-  for (; t < 200; t++) {
+  // (Grounded can flicker on for a tick while passing up through the ledges: wait for three.)
+  for (let t = 0, g = 0; t < 200 && g < 3; t++) {
     const above = c.bottom <= LIP - 2;
     yield (t < 30 ? IN_JUMP : 0) | (above ? IN_RIGHT : 0);
-    if (c.me.grounded === 1 && t > 10) break;
+    g = c.me.grounded === 1 && t > 10 ? g + 1 : 0;
   }
   if (c.bottom !== LIP) {
     if (mustLand) throw new Error(`${c.me.element} was not thrown onto the gallery (bottom ${c.bottom})`);

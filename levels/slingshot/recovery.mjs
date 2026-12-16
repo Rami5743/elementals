@@ -1,7 +1,7 @@
 // Recovery proofs for Slingshot: `node levels/slingshot/recovery.mjs` from the kit folder.
 // Each case plays a plausible mistake, recovers from it in place, and must still win with nobody
-// dead. There is no liquid and nothing to fall into but the two shafts, which both lead back to the
-// hall, so a mistake can only cost time; these show it never costs the level. Exits non-zero if
+// dead. There is no liquid, and the only holes (the dead gale's, and the throw shaft through its ledges)
+// lead back to the hall, so a mistake can only cost time; these show it never costs the level. Exits non-zero if
 // any case fails.
 //
 // 1. "Air flies, so Air goes up first": Water and Fire throw her (it works: 10.9 tiles), and then
@@ -9,13 +9,13 @@
 //    the throw shaft while Earth still holds the hall key, drops onto Water's head at the foot of the
 //    wall, and the stack Water < Air < Earth goes again, with Fire taking the hall key over.
 // 2. "Fire goes second": after Earth, Water and Air throw Fire. He is up with nothing to do, and the
-//    two left below cannot throw Air (a pair reaches 7.3). Fire walks off the gallery into the hole
-//    of the dead gale, falls to its foot, crawls back into the hall, and the second throw is done as
-//    Water < Fire < Air.
+//    two left below cannot throw Air (a pair reaches 7.3). Fire drops back down through the ledges
+//    capping the throw shaft (Earth holds the hatch from the gallery) onto Water's head, and the
+//    second throw is done as Water < Fire < Air.
 // 3. A mistimed throw: Air jumps far too late in the first throw, and Earth falls back short of the
 //    lip. Everyone lands in the hall; the stack is built again and thrown again.
 import fs from 'node:fs';
-import { Director, IN_LEFT, TILE, go, until } from '../../kit.mjs';
+import { Director, IN_DOWN, IN_LEFT, TILE, go, until } from '../../kit.mjs';
 import { climbOnto } from '../_lib.mjs';
 import {
   S1, S2, P, mid, onHead, settledOn, hatchOpen, onGalleryOf, doubleThrow, toWall,
@@ -26,10 +26,11 @@ import {
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
 const onKey = (c, e) => Math.abs(mid(c, e) - 8.5 * TILE) < 6 && P(c, e).grounded === 1;
 
-/** Walk left off the gallery into a hole (the throw shaft, or the gale's) and fall to the bottom. */
-function* dropDown(c, edge) {
-  yield* until(c, () => c.tx <= edge, IN_LEFT, 900, `to the hole at ${edge}`);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom > 10 * TILE, 0, 300, 'falling back down');
+/** Back down the throw shaft: onto its capping ledges, Down to drop through, and fall to the foot. */
+function* dropDown(c) {
+  yield* until(c, () => c.tx <= 17.3, IN_LEFT, 900, 'to the throw shaft');
+  yield* until(c, () => c.bottom > 9 * TILE + 8, IN_DOWN, 60, 'dropping through the ledge');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'falling back down');
 }
 
 const cases = {
@@ -68,8 +69,7 @@ const cases = {
       // Nobody below can throw Earth now. Back down the throw shaft (Earth still holds the hatch),
       // once Fire is off Water's head, onto Water at the foot of the wall.
       yield* until(c, () => !onHead(c, 'fire', 'water') && P(c, 'fire').grounded === 1 && mid(c, 'fire') < 12 * TILE, 0, 900, 'Fire off the stack');
-      yield* until(c, () => c.tx <= 17.3, IN_LEFT, 600, 'to the throw shaft');
-      yield* until(c, () => c.me.grounded === 1 && c.bottom > 10 * TILE, 0, 300, 'falling back down');
+      yield* dropDown(c);
       if (!onHead(c, 'air', 'water')) { yield* go(c, 16); yield* climbOnto(c, 'water'); }
       c.flag('m_airBack');
       yield* doubleThrow(c, S1, 16, 36);
@@ -87,7 +87,7 @@ const cases = {
       // Up, and no use: once Air is off Water's head, walk back into the throw shaft (Earth still
       // holds the hatch) and drop onto Water at the foot of the wall.
       yield* until(c, () => c.has('m_airOff'), 0, 900, 'Air off the stack');
-      yield* dropDown(c, 17.3);
+      yield* dropDown(c);
       c.flag('m_fireBack');
       if (!onHead(c, 'fire', 'water')) { yield* go(c, 16); yield* climbOnto(c, 'water'); }
       yield* doubleThrow(c, S2, 16, 32);
