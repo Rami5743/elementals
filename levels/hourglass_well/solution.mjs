@@ -1,12 +1,12 @@
 // Hourglass Well: solution scripts (fire + water + earth + air).
 // The well (x6) is a queue: in at the top (the hole in the hall floor), out at the bottom (the crawl
-// to the right of its floor). Storey plates: heavy plate at storey 3 (row 8) runs Fire's lift; the
-// turbine at storey 1 (row 10) opens Water's door; the torch in the left room opens Air's door.
+// to the right of its floor). Storey plates: heavy plate at storey 3 (row 11), with light plates at
+// storeys 2 and 1, runs Fire's lift (all three at once); the turbine at storey 1 (row 13) opens Water's door; the torch in the left room opens Air's door.
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 import { climbAboard, rideAlong } from '../_lib.mjs';
 
 const WELL = 6;
-const WELL_FLOOR = 11 * TILE;
+const WELL_FLOOR = 14 * TILE;
 const LOW = 20 * TILE;                       // floor of the left and right rooms
 const lit = (c) => c.ent('torch').s.on === 1;
 const liftTop = (c) => c.ent('fireLift').s.y <= 10 * TILE;
@@ -48,7 +48,8 @@ const fire = function* (c) {
   yield* climbAboard(c, 'water');
   yield* until(c, () => lit(c), IN_JUMP, 60, 'the torch');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'land back on Water');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, IN_RIGHT, 200, 'step down off Water');
+  yield* jump(c, 1, { steerUntil: 6.4 });             // off Water's head, through Fire's gem
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW, 0, 200, 'land in the left room');
   c.flag('torch');
   yield* go(c, 13);
   c.flag('fireGone');
@@ -63,10 +64,14 @@ const water = function* (c) {
   yield* waitFlag(c, 'fireDown');
   yield* dropIn(c);
   yield* leaveFoot(c);
-  yield* go(c, 5);
+  yield* go(c, 4);
   c.flag('waterUnderTorch');
   yield* waitFlag(c, 'torch');
   yield* until(c, () => c.ent('flames').s.gone === 1, IN_LEFT, 200, 'douse the flames');
+  yield* waitFlag(c, 'fireGone');
+  yield* go(c, 7);
+  yield* jump(c, 0);                                  // Water's gem, high in the corner
+  yield* go(c, 3);
   c.flag('doused');
   yield* waitFlag(c, 'airReady');
   yield* climbAboard(c, 'air');
@@ -87,6 +92,8 @@ const air = function* (c) {
   yield* waitFlag(c, 'fireGone');
   yield* dropIn(c);
   yield* leaveFoot(c);
+  yield* go(c, 14);
+  yield* jump(c, 0);                                  // Air's gem in the right room
   yield* go(c, 4);
   c.flag('airDown');
   c.flag('airReady');
@@ -117,6 +124,8 @@ const earth = function* (c) {
   yield* waitFlag(c, 'airHome');
   yield* waitFoot(c);
   yield* leaveFoot(c);
+  yield* go(c, 5);
+  yield* jump(c, 0);                                  // Earth's gem, back in the left room
   yield* go(c, 12);
 };
 

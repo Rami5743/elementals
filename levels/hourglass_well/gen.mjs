@@ -4,18 +4,18 @@ const g = Array.from({ length: 22 }, () => Array(40).fill('#'));
 const open = (x0, x1, y0, y1, ch = '.') => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y][x] = ch; };
 // upper hall (start)
 open(1, 20, 1, 3);
-// the well: one wide, from the hole in the hall floor down to its floor at row 11
-open(6, 6, 4, 10);
+// the well: one wide, from the hole in the hall floor down to its floor at row 14
+open(6, 6, 4, 13);
 // return: thermal (x1, rows 5-19), chamber at its top, one-high tunnel into the well at row 6
 open(1, 1, 5, 19); open(2, 4, 5, 6); open(5, 5, 6, 6);
-// foot crawl (row 10) to the fall shaft (x9, rows 10-19)
-open(7, 8, 10, 10); open(9, 9, 10, 19);
+// foot crawl (row 13) to the fall shaft (x9, rows 13-19)
+open(7, 8, 13, 13); open(9, 9, 13, 19);
 // junction under the shaft: row 19 x8 and x10
 open(8, 8, 19, 19); open(10, 10, 19, 19);
-// left room (torch, flames): x3-7 rows 13-19; firewall cell x2 rows 18-19
-open(3, 7, 13, 19); open(2, 2, 18, 19);
-// right room x11-22 rows 13-19, with two steps
-open(11, 22, 13, 19);
+// left room (torch, flames): x3-5 rows 14-19, x6-7 rows 15-19; firewall cell x2 rows 18-19
+open(3, 5, 14, 19); open(6, 7, 15, 19); open(2, 2, 18, 19);
+// right room x11-22 rows 14-19, with two steps
+open(11, 22, 14, 19);
 open(19, 20, 18, 19, '#');      // step 1, top at row 18
 open(21, 22, 16, 19, '#');      // step 2, top at row 16
 // passages
@@ -31,7 +31,7 @@ const level = {
   id: 'hourglass_well', name: 'Hourglass Well', order: 434,
   description: 'You can only get into the well at the top and out at the bottom, and whoever leaves lets everyone above sink one storey.',
   supports: [['fire', 'water', 'earth', 'air']],
-  parTicks: 6000,
+  parTicks: 5400,
   hints: [
     'The plates in the well read who stands at which height. When the bottom one walks out, everyone above sinks one storey.',
     'Fire can reach the torch only from a partner\'s head, and nobody can bring that partner back up except Air, through the warm draught.',
@@ -40,14 +40,20 @@ const level = {
   tiles,
   spawns: { fire: [10, 3], water: [11, 3], earth: [12, 3], air: [13, 3] },
   entities: [
-    { id: 'key3', type: 'plate', x: 6, y: 8, weight: 'heavy', targets: ['fireLift'] },
-    { id: 'floorWind', type: 'turbine', x: 6, y: 10, targets: ['waterDoor'] },
-    { id: 'torch', type: 'torch', x: 5, y: 15, targets: ['airDoor'] },
+    { id: 'key3', type: 'plate', x: 6, y: 11, weight: 'heavy', targets: ['fireLift'] },
+    { id: 'key2', type: 'plate', x: 6, y: 12, targets: ['fireLift'] },
+    { id: 'key1', type: 'plate', x: 6, y: 13, targets: ['fireLift'] },
+    { id: 'floorWind', type: 'turbine', x: 6, y: 13, targets: ['waterDoor'] },
+    { id: 'torch', type: 'torch', x: 4, y: 15, targets: ['airDoor'] },
     { id: 'flames', type: 'firewall', x: 2, y: 18, h: 2 },
     { id: 'thermal', type: 'fan', x: 1, y: 5, w: 1, h: 15, strength: 1.54 },
-    { id: 'fireLift', type: 'elevator', x: 36, y: 20, w: 1, path: [[36, 20], [36, 10]] },
+    { id: 'fireLift', type: 'elevator', x: 36, y: 20, w: 1, path: [[36, 20], [36, 10]], required: 3 },
     { id: 'waterDoor', type: 'door', x: 25, y: 17, h: 1 },
     { id: 'airDoor', type: 'door', x: 25, y: 15, h: 1 },
+    { type: 'gem', element: 'fire', x: 6, y: 16 },
+    { type: 'gem', element: 'water', x: 7, y: 17 },
+    { type: 'gem', element: 'air', x: 14, y: 16 },
+    { type: 'gem', element: 'earth', x: 5, y: 17 },
     { type: 'exit', element: 'fire', x: 38, y: 8 },
     { type: 'exit', element: 'water', x: 31, y: 16 },
     { type: 'exit', element: 'air', x: 27, y: 14 },

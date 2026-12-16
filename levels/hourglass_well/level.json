@@ -11,7 +11,7 @@
    "air"
   ]
  ],
- "parTicks": 6000,
+ "parTicks": 5400,
  "hints": [
   "The plates in the well read who stands at which height. When the bottom one walks out, everyone above sinks one storey.",
   "Fire can reach the torch only from a partner's head, and nobody can bring that partner back up except Air, through the warm draught.",
@@ -28,11 +28,11 @@
   "#.####.#################################",
   "#.####.##############################..#",
   "#.####.#############################...#",
+  "#.####.#############################.###",
+  "#.####.#############################.###",
+  "#.####.#############################.###",
   "#.####....##########################.###",
-  "#.#######.##########################.###",
-  "#.#######.##########################.###",
-  "#.#.....#.#............#############.###",
-  "#.#.....#.#............####.########.###",
+  "#.#...###.#............####.########.###",
   "#.#.....#.#.................########.###",
   "#.#.....#.#..........##########.####.###",
   "#.#.....#.#.....................####.###",
@@ -64,8 +64,26 @@
    "id": "key3",
    "type": "plate",
    "x": 6,
-   "y": 8,
+   "y": 11,
    "weight": "heavy",
+   "targets": [
+    "fireLift"
+   ]
+  },
+  {
+   "id": "key2",
+   "type": "plate",
+   "x": 6,
+   "y": 12,
+   "targets": [
+    "fireLift"
+   ]
+  },
+  {
+   "id": "key1",
+   "type": "plate",
+   "x": 6,
+   "y": 13,
    "targets": [
     "fireLift"
    ]
@@ -74,7 +92,7 @@
    "id": "floorWind",
    "type": "turbine",
    "x": 6,
-   "y": 10,
+   "y": 13,
    "targets": [
     "waterDoor"
    ]
@@ -82,7 +100,7 @@
   {
    "id": "torch",
    "type": "torch",
-   "x": 5,
+   "x": 4,
    "y": 15,
    "targets": [
     "airDoor"
@@ -119,7 +137,8 @@
      36,
      10
     ]
-   ]
+   ],
+   "required": 3
   },
   {
    "id": "waterDoor",
@@ -134,6 +153,30 @@
    "x": 25,
    "y": 15,
    "h": 1
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 5,
+   "y": 17
   },
   {
    "type": "exit",
