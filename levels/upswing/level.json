@@ -9,7 +9,7 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 2700,
   "tiles": [
     "########################################",
     "########################################",
@@ -19,9 +19,9 @@
     "########################################",
     "########################################",
     "########################################",
-    "####################..................##",
-    "####################..................##",
-    "####################..................##",
+    "####################...................#",
+    "####################...................#",
+    "####################...................#",
     "#...............##........###LLL########",
     "#...............#.........##############",
     "#...............#.........##############",
@@ -40,7 +40,7 @@
       15
     ],
     "fire": [
-      35,
+      38,
       10
     ]
   },
@@ -96,7 +96,7 @@
     {
       "id": "cell",
       "type": "door",
-      "x": 33,
+      "x": 36,
       "y": 8,
       "h": 3,
       "latch": true
@@ -131,6 +131,18 @@
       "y": 13
     },
     {
+      "type": "sign",
+      "x": 1,
+      "y": 11,
+      "text": "These doors open while the stone moves."
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 8,
+      "text": "A shutting gate rests on a head."
+    },
+    {
       "type": "exit",
       "element": "earth",
       "x": 27,
@@ -144,9 +156,9 @@
     }
   ],
   "hints": [
-    "The door on the walkway is open only while the stone is moving.",
-    "The gate on the far side of the trough opens only while the stone lies still at the bottom.",
-    "A closing gate comes to rest on whoever stands under it.",
-    "Hold the gate up on your head, and step out only when the stone is already under its edge."
+    "Watch the doors while the stone swings: the two small ones open, the big gate shuts.",
+    "Push the stone a little way up a bank and stand below it: it stays off its plates for as long as you stay.",
+    "The big gate opens only while the stone lies at the bottom, so it shuts as soon as you push the stone toward it. Fire can stand in the gateway and take it on his head.",
+    "Fire steps out only when the stone is under the edge of the gate: then it rests on the stone, and Earth follows the stone through."
   ]
 }
