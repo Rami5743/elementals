@@ -129,12 +129,99 @@ const earth = function* (c) {
   yield* go(c, 12);
 };
 
+
+// ---- Shortcuts that must fail -------------------------------------------------------------------
+
+/** 1. Nobody comes back up: Fire goes down alone and waits on his lift, and the hall loads W, A, E. */
+const s1 = {
+  fire: function* (c) {
+    yield* dropIn(c);
+    yield* leaveFoot(c);
+    yield* go(c, 36);
+    c.flag('onLift');
+    yield* until(c, () => liftTop(c), 0, 3000, 'the lift to carry Fire up');
+    yield* go(c, 38);
+    c.flag('fireHome');
+  },
+  water: function* (c) {
+    yield* waitFlag(c, 'onLift');
+    yield* dropIn(c);
+    c.flag('waterIn');
+    yield* waitFlag(c, 'fireHome');
+    yield* leaveFoot(c);
+    yield* upStep1(c);
+    yield* go(c, 31);
+    c.flag('waterHome');
+  },
+  air: function* (c) {
+    yield* waitFlag(c, 'waterIn');
+    yield* dropIn(c);
+    c.flag('airIn');
+    yield* waitFlag(c, 'waterHome');
+    yield* waitFoot(c);
+    yield* leaveFoot(c);
+    yield* upStep1(c);
+    yield* upStep2(c);
+    yield* go(c, 27, { max: 600 });                   // Air's door: the torch was never lit
+  },
+  earth: function* (c) {
+    yield* waitFlag(c, 'airIn');
+    yield* dropIn(c);
+    yield* waitFlag(c, 'waterHome');
+    yield* wait(c, 900);
+    yield* waitFoot(c);
+    yield* leaveFoot(c);
+    yield* go(c, 12);
+  },
+};
+
+/** 2. Earth alone at the foot of the well hops, to pump Fire's lift up with the storey-3 plate. */
+const s2 = {
+  fire: function* (c) {
+    yield* dropIn(c);
+    yield* leaveFoot(c);
+    yield* go(c, 36);
+    c.flag('onLift');
+    yield* until(c, () => liftTop(c), 0, 2400, 'the lift to carry Fire up');
+    yield* go(c, 38);
+  },
+  earth: function* (c) {
+    yield* waitFlag(c, 'onLift');
+    yield* dropIn(c);
+    for (let t = 0; t < 2400; t++) yield (t % 10) < 8 ? IN_JUMP : 0;
+  },
+  water: function* (c) { yield* wait(c, 1); },
+  air: function* (c) { yield* wait(c, 1); },
+};
+
+/** 3. Fire lights the torch alone, jumping under it every way he can. */
+const s3 = {
+  fire: function* (c) {
+    yield* dropIn(c);
+    yield* leaveFoot(c);
+    yield* go(c, 4);
+    for (let k = 0; k < 12 && !lit(c); k++) {
+      const dir = [0, 1, -1][k % 3];
+      yield* jump(c, dir, { steerUntil: 4 + dir * 0.4 });
+      yield* go(c, 4);
+    }
+    if (!lit(c)) throw new Error('fire could not reach the torch alone');
+  },
+  water: function* (c) { yield* wait(c, 1); },
+  earth: function* (c) { yield* wait(c, 1); },
+  air: function* (c) { yield* wait(c, 1); },
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Nobody comes back up: Fire waits on his lift and the hall loads Water, Air, Earth', scripts: s1 },
+      { name: 'Earth hops at the foot of the well to pump Fire\'s lift', scripts: s2, maxTicks: 3000 },
+      { name: 'Fire lights the torch alone', scripts: s3, maxTicks: 2000 },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {

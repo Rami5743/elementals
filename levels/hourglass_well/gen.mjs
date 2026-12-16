@@ -44,6 +44,7 @@ const level = {
     { id: 'key2', type: 'plate', x: 6, y: 12, targets: ['fireLift'] },
     { id: 'key1', type: 'plate', x: 6, y: 13, targets: ['fireLift'] },
     { id: 'floorWind', type: 'turbine', x: 6, y: 13, targets: ['waterDoor'] },
+    { id: 'backDoor', type: 'button', x: 30, y: 17, mode: 'timed', duration: 300, targets: ['waterDoor'] },
     { id: 'torch', type: 'torch', x: 4, y: 15, targets: ['airDoor'] },
     { id: 'flames', type: 'firewall', x: 2, y: 18, h: 2 },
     { id: 'thermal', type: 'fan', x: 1, y: 5, w: 1, h: 15, strength: 1.54 },

@@ -98,6 +98,17 @@
    ]
   },
   {
+   "id": "backDoor",
+   "type": "button",
+   "x": 30,
+   "y": 17,
+   "mode": "timed",
+   "duration": 300,
+   "targets": [
+    "waterDoor"
+   ]
+  },
+  {
    "id": "torch",
    "type": "torch",
    "x": 4,
