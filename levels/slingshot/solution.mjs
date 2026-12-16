@@ -55,7 +55,14 @@ export function* doubleThrow(c, stack, d1 = 16, d2 = 34, land = 19) {
 const S1 = ['water', 'air', 'earth'];
 const S2 = ['fire', 'water', 'air'];
 
+/** Jump straight up where you stand (for a gem overhead). */
+function* hopUp(c) {
+  for (let t = 0; t < 4 || c.me.grounded !== 1; t++) { yield t < 30 ? IN_JUMP : 0; if (t > 200) throw new Error('no landing'); }
+}
+
 const fire = function* (c) {
+  yield* go(c, 1);
+  yield* hopUp(c);                                   // Fire's gem
   yield* go(c, 7);                                   // hold the hatch from the hall
   yield* until(c, () => onGallery(c, 'earth') && c.ent('galleryKey').s.on === 1, 0, 4000, 'Earth on the gallery key');
   yield* until(c, () => c.has('clear1'), 0, 900, 'Water and Air off the spot');
@@ -79,6 +86,8 @@ const water = function* (c) {
   yield* climbOnto(c, 'fire');
   yield* doubleThrow(c, S2, 16, 32);
   yield* until(c, () => c.ent('gale').s.on === 1, 0, 3000, 'the gale');
+  yield* go(c, 26);
+  yield* hopUp(c);                                   // Water's gem
   yield* go(c, 30);
   yield* until(c, () => c.bottom <= 4 * TILE, 0, 600, 'rising in the gale');
   yield* until(c, () => c.tx >= 35, IN_RIGHT, 300, 'off the gale onto the gallery');
@@ -98,7 +107,9 @@ const air = function* (c) {
   yield* until(c, () => onHead(c, 'water', 'fire'), 0, 900, 'Water on Fire');
   yield* go(c, 18);
   yield* climbOnto(c, 'water');
-  yield* doubleThrow(c, S2, 16, 32, 27);             // onto the gallery and on to the turbine
+  yield* doubleThrow(c, S2, 16, 32, 20);             // onto the gallery
+  yield* hopUp(c);                                   // Air's gem, a full jump up
+  yield* go(c, 27);                                  // the turbine
   yield* until(c, () => c.has('waterUp') && onGallery(c, 'fire'), 0, 4000, 'Fire and Water up');
   yield* go(c, 25);
 };
@@ -109,6 +120,8 @@ const earth = function* (c) {
   yield* climbOnto(c, 'air');
   yield* doubleThrow(c, S1, 16, 36, 22);             // onto the gallery and onto its heavy key
   yield* until(c, () => onGallery(c, 'air'), 0, 4000, 'Air on the gallery');
+  yield* go(c, 23);
+  yield* hopUp(c);                                   // Earth's gem
   yield* go(c, 24);
 };
 

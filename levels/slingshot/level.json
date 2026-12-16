@@ -103,6 +103,30 @@
       "strength": 2.7
     },
     {
+      "type": "gem",
+      "element": "fire",
+      "x": 1,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 26,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 20,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 23,
+      "y": 6
+    },
+    {
       "type": "exit",
       "element": "earth",
       "x": 24,

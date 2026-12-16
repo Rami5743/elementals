@@ -38,6 +38,10 @@ const level = {
     // The gale (lifts Fire, Water and Air, never Earth), run by Air's turbine on the gallery.
     { id: 'turbine', type: 'turbine', x: 27, y: 8, duration: 120, targets: ['gale'] },
     { id: 'gale', type: 'fan', x: 30, y: 3, w: 1, h: 16, strength: 2.7 },
+    { type: 'gem', element: 'fire', x: 1, y: 16 },
+    { type: 'gem', element: 'water', x: 26, y: 16 },
+    { type: 'gem', element: 'air', x: 20, y: 5 },
+    { type: 'gem', element: 'earth', x: 23, y: 6 },
     { type: 'exit', element: 'earth', x: 24, y: 7 },
     { type: 'exit', element: 'air', x: 25, y: 7 },
     { type: 'exit', element: 'fire', x: 34, y: 7 },
