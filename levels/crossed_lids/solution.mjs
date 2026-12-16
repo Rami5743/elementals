@@ -26,11 +26,23 @@ export function* upStairs(c, s1, s2, dir) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK, 0, 120, 'the grating');
 }
 
+/** A small hop that lands centred on `cx` (px): onto a crate. */
+export function* hopOnto(c, cx) {
+  const dir = cx > c.cx ? IN_RIGHT : IN_LEFT;
+  for (let t = 0; t < 8; t++) yield IN_JUMP | (Math.abs(c.cx - cx) > 3 ? dir : 0);
+  yield* until(c, () => c.me.grounded === 1, Math.abs(c.cx - cx) > 3 ? 0 : 0, 60, 'landing');
+  while (Math.abs(c.cx - cx) > 3) yield c.cx < cx ? IN_RIGHT : IN_LEFT;
+}
+
 /** Fire: wait for the lava lid, cross it to the pillar, knock the crate into the water pit. */
 export function* fireToPillar(c) {
   yield* go(c, 10);
   yield* until(c, () => shut(c, 'lidL'), 0, 3000, 'the lava lid to shut');
-  yield* go(c, 15.6, { tol: 4 });                              // against the crate, on the lid
+  yield* go(c, 15.3, { tol: 4 });                              // beside the crate, on the lid
+  yield* hopOnto(c, 16.5 * TILE);                              // up onto the crate
+  yield* jump(c, 0, { hold: 30 });                             // his gem: only the crate's top is high enough
+  yield* until(c, () => c.me.grounded === 1, 0, 90, 'back on the crate');
+  yield* until(c, () => c.tx <= 15.4 && c.me.grounded === 1, IN_LEFT, 60, 'back onto the lid');
   yield* until(c, () => c.tx >= 16.2 && c.me.grounded === 1, IN_RIGHT, 120, 'onto the pillar');
   c.flag('fireOnPillar');
 }
@@ -42,21 +54,20 @@ export function* fireKnock(c) {
 /** Fire: back over the lava lid (the crate in the water well holds it shut), down into his own well, onto his plate. */
 export function* fireBackDown(c) {
   yield* until(c, () => shut(c, 'lidL'), 0, 600, 'the lava lid, held by the crate');
-  yield* go(c, 10);
-  yield* downStairs(c, 10, IN_RIGHT);
+  yield* downStairs(c, 9, IN_RIGHT);
   yield* go(c, 15);                                            // his plate: shuts the water lid, half-opens the seam gate
   c.flag('fireOnPlate');
 }
 export function* fireHome(c) {
   yield* until(c, () => onSeam(c) && shut(c, 'lidL') && shut(c, 'lidW'), 0, 3000, 'the crate on the seam');
-  yield* upStairs(c, 8.85, 8, IN_LEFT);
+  yield* upStairs(c, 7.85, 7, IN_LEFT);
   yield* go(c, 37);
 }
 
 /** Water: down into her crawl and onto her plate, which shuts the lava lid. */
 export function* waterPier(c) {
   yield* go(c, 30);
-  yield* downStairs(c, 23, IN_LEFT);
+  yield* downStairs(c, 24, IN_LEFT);
   yield* go(c, 17);
   c.flag('waterPier');
 }
@@ -68,6 +79,11 @@ export function* waterClear(c) {
 export function* waterPush(c) {
   yield* until(c, () => crateDown(c), 0, 600, 'the crate in the water');
   yield* go(c, 18.5, { tol: 4 });
+  yield* hopOnto(c, crate(c).x + 14);                          // onto the floating crate
+  yield* jump(c, 0, { hold: 30 });                             // her gem, under her own lid: only from the crate
+  yield* until(c, () => c.me.grounded === 1, 0, 90, 'back on the crate');
+  yield* until(c, () => c.tx >= 18.4 && c.me.grounded === 1, IN_RIGHT, 90, 'back into the water');
+  yield* go(c, 18.5, { tol: 4 });
   yield* until(c, () => crate(c).x < 17.2 * TILE, IN_LEFT, 300, 'the crate against the seam gate');
   yield* until(c, () => c.ent('seamGate').s.open >= 32, 0, 3000, 'the seam gate (both plates)');
   // push it left onto the sludge seam: as far as she can go without touching the sludge
@@ -75,8 +91,8 @@ export function* waterPush(c) {
 }
 export function* waterHome(c) {
   yield* until(c, () => shut(c, 'lidL') && shut(c, 'lidW'), 0, 600, 'both lids');
-  yield* upStairs(c, 23.1, 24, IN_RIGHT);
-  yield* until(c, () => c.player('fire').x > 25 * TILE, 0, 3000, 'Fire to hop past');
+  yield* upStairs(c, 24.1, 25, IN_RIGHT);
+  yield* until(c, () => c.player('fire').x > 26 * TILE, 0, 3000, 'Fire to hop past');
   yield* go(c, 2);
 }
 
