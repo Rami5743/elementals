@@ -40,7 +40,10 @@ function* throughHomeGate(c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  // Board the empty car: Earth's weight on the landing opens Fire's cell.
+  // Board the empty car once it has come down: Earth's weight on the landing opens Fire's cell.
+  // (Stand on the landing before it arrives and the car stops on your head instead.)
+  yield* go(c, 24.5);
+  yield* until(c, () => carDown(c), 0, FOREVER, 'the car to come down');
   yield* go(c, 26);
   yield* until(c, () => carUp(c), 0, FOREVER, 'the car to reach the top');
   yield* go(c, 25);
@@ -51,6 +54,8 @@ const earth = function* (c) {
   yield* until(c, () => stone(c).y > TOP - 28, IN_RIGHT, 600, 'the stone to fall');
   yield* until(c, () => stone(c).y >= BOTTOM - 31, 0, 600, 'the stone to land in the car');
   yield* upToGallery(c);
+  yield* go(c, 18);
+  yield* jump(c, 0); // the gem under the gallery roof
   yield* go(c, 16);
   // Home once Fire is on his way up on the stone.
   yield* until(c, () => c.has('fireAboard') && stoneInCarAbove(c), 0, FOREVER, 'Fire on the stone at the top');
@@ -63,6 +68,8 @@ const fire = function* (c) {
   yield* go(c, 11);
   yield* until(c, () => c.ent('cell_gate').s.open >= 96, 0, FOREVER, 'the cell gate');
   yield* runJump(c, 11, 9.6, 6.5);
+  yield* go(c, 6);
+  yield* jump(c, 0); // the gem over the cell's doorstep
   yield* go(c, 2);
   // Send Earth up, and hold until he is off the car.
   yield* until(c, () => c.has('earthOff'), IN_INTERACT, FOREVER, 'Earth off the car');
@@ -84,6 +91,8 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
+  yield* go(c, 15);
+  yield* jump(c, 0); // the gem over the hall
   yield* go(c, 20);
   yield* until(c, () => stoneInCarBelow(c), 0, FOREVER, 'the stone in the car');
   yield* boardStone(c);
@@ -100,13 +109,85 @@ const water = function* (c) {
   yield* go(c, 5);
 };
 
+
+// --- Shortcuts that must fail -------------------------------------------------------------------
+
+/** Land on a partner's head in the car (the partner stands at x=26). */
+function* boardPartner(c, partner) {
+  yield* go(c, 24.5);
+  yield* jump(c, 1, { steerUntil: 26 });
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 120, `landing on ${partner}`);
+  if (c.bottom !== c.player(partner).y) throw new Error(`${c.me.element} is not on ${partner}`);
+}
+
+/** Off the car to the left, over the stone that was never moved, and up to the gallery. */
+function* pastTheStone(c) {
+  yield* go(c, 25);
+  yield* jump(c, -1, { steerUntil: 22.5 });
+  yield* upToGallery(c);
+}
+
+/** Through the home gate, giving up if it does not open. */
+function* tryHomeGate(c) {
+  yield* go(c, 12);
+  yield* until(c, () => c.ent('home_gate').s.open >= 96, 0, 600, 'the home gate (Earth is not in the car)');
+  yield* runJump(c, 12, 10.3, 7.5);
+}
+
+const earthIsTheKey = function* (c) {
+  yield* go(c, 24.5);
+  yield* until(c, () => carDown(c), 0, FOREVER, 'the car to come down');
+  yield* go(c, 26);
+  // Stay in the car the whole time: the key at both ends, with riders on his head.
+  yield* until(c, () => c.player('fire').x < 8 * TILE && carUp(c), 0, FOREVER, 'Fire through the home gate');
+  yield* pastTheStone(c);
+  yield* tryHomeGate(c);
+  yield* go(c, 6);
+};
+const fireRidesEarth = function* (c) {
+  yield* go(c, 11);
+  yield* until(c, () => c.ent('cell_gate').s.open >= 96, 0, FOREVER, 'the cell gate');
+  yield* runJump(c, 11, 9.6, 6.5);
+  yield* go(c, 2);
+  yield* until(c, () => c.has('waterAboard'), 0, FOREVER, 'Water on Earth');
+  yield* until(c, () => c.has('waterPast'), IN_INTERACT, FOREVER, 'Water through the home gate');
+  yield* until(c, () => carDown(c) && c.ent('cell_gate').s.open >= 96, 0, FOREVER, 'Earth back at the bottom');
+  yield* runJump(c, 5, 7.2, 10.5);
+  yield* boardPartner(c, 'earth');
+  c.flag('fireAboard');
+  yield* until(c, () => carUp(c), 0, FOREVER, 'the car at the top');
+  yield* pastTheStone(c);
+  yield* tryHomeGate(c);
+  yield* go(c, 7);
+};
+const waterRidesEarth = function* (c) {
+  yield* go(c, 22);
+  yield* until(c, () => carDown(c) && c.player('earth').x > 25.8 * TILE && c.player('earth').grounded === 1, 0, FOREVER, 'Earth in the car');
+  yield* boardPartner(c, 'earth');
+  c.flag('waterAboard');
+  yield* until(c, () => carUp(c), 0, FOREVER, 'the car at the top');
+  yield* pastTheStone(c);
+  yield* tryHomeGate(c);
+  c.flag('waterPast');
+  yield* go(c, 1);
+  yield* until(c, () => c.has('fireAboard'), 0, FOREVER, 'Fire on Earth');
+  yield* until(c, () => c.ent('nook_lever').s.on === 1, IN_INTERACT, 10, 'the lever');
+  yield* go(c, 5);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        {
+          name: 'no stone: Earth rides in the car as the key at both ends, everyone else on his head',
+          scripts: { fire: fireRidesEarth, water: waterRidesEarth, earth: earthIsTheKey },
+          maxTicks: 6000,
+        },
+      ],
     },
   ],
   roles: {
