@@ -7,6 +7,8 @@ export const ent = (c, id) => c.ent(id).s;
 export const stoneX = (c) => ent(c, 'stone').x / TILE; // the stone's left edge, in tiles
 const stoneStill = (c) => Math.abs(ent(c, 'stone').vx) < 0.01 && Math.abs(ent(c, 'stone').vy) < 0.01;
 export const resting = (c) => ent(c, 'rest').on === 1 && stoneStill(c);
+/** Earth on the ground just to the left of the stone (not standing on it). */
+export const besideStone = (c) => c.me.grounded === 1 && c.me.x + 26 <= ent(c, 'stone').x + 1;
 
 /** A hopping walk: jump whenever grounded, steer to tile x. */
 export function* bound(c, x, hold = 14, max = 900) {
@@ -64,7 +66,7 @@ export function* earthDownToStone(c) {
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
   yield* bound(c, 11.6);
   // make sure he is down beside it, not standing on it
-  yield* until(c, () => c.me.grounded === 1 && c.bottom > 18.5 * TILE && c.me.x + 26 <= ent(c, 'stone').x + 1, IN_LEFT, 90, 'down to the left of the stone');
+  yield* until(c, () => besideStone(c), IN_LEFT, 90, 'down to the left of the stone');
 }
 /** Hold: push it a little way up the right bank and stand under it, so it stays off its plates. */
 export function* earthHold(c) {
