@@ -10,8 +10,12 @@
       "earth"
     ]
   ],
-  "parTicks": 4200,
-  "hints": [],
+  "parTicks": 4500,
+  "hints": [
+    "Watch what the wind over the river does to whoever rides the stone, and what the scale on the far bank does to the wind.",
+    "Fire has to cross with the wind stilled, so Earth must reach the far bank first, by the corridor and the lift shaft, and stand on the scale.",
+    "For Water: Fire holds his button, Earth steps onto the scale to open the gate and steps off again once the stone is out, before it reaches the wind."
+  ],
   "tiles": [
     "########################################",
     "##................................######",
@@ -180,6 +184,42 @@
       "element": "water",
       "x": 21,
       "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 6,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 29,
+      "y": 7
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 34,
+      "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 4,
+      "text": "Any two keys open the gate."
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 4,
+      "text": "The wind takes whoever rides light."
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 16,
+      "text": "The scale stills it."
     },
     {
       "type": "exit",

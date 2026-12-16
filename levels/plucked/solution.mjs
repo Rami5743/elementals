@@ -1,5 +1,5 @@
 // Plucked: the solution, one script per player, sequenced with flags.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_INTERACT, TILE, go, until, wait, waitFlag, drop, leap } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_INTERACT, IN_DOWN, TILE, go, until, wait, waitFlag, drop, leap } from '../../kit.mjs';
 
 const stone = (c) => c.ent('stone').s;
 const gateOpen = (c) => c.ent('gate').s.open >= 60;
@@ -35,6 +35,8 @@ export function* earthDownToF(c) {
 
 const earth = function* (c) {
   yield* earthDownToF(c);
+  yield* go(c, 34, { noHop: true });
+  yield* hopTo(c, 34, 1, 16);                        // his gem over his door
   yield* go(c, 35, { noHop: true });                 // onto the scale: the wind dies, one key in
   c.flag('earth-on-scale');
   yield* waitFlag(c, 'fire-off');
@@ -57,7 +59,7 @@ const earth = function* (c) {
 };
 
 const fire = function* (c) {
-  yield* waitFlag(c, 'earth-on-scale');
+  yield* go(c, 6, { noHop: true });                  // his gem, while Earth heads down
   yield* go(c, 12, { noHop: true });
   yield* hopTo(c, 13, 1, 8);                         // onto the stone
   c.flag('fire-aboard');
@@ -73,11 +75,11 @@ const fire = function* (c) {
 };
 
 const water = function* (c) {
-  yield* waitFlag(c, 'fire-aboard');
   yield* go(c, 7, { noHop: true });
   yield* drop(c);                                    // into her cell
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 9 * TILE - 1, 0, 60, 'water in her cell');
-  yield* until(c, () => stoneClear(c), IN_INTERACT, 600, 'the stone out of the gate');
+  yield* waitFlag(c, 'fire-aboard');
+  yield* until(c, () => stoneClear(c), IN_INTERACT, 1500, 'the stone out of the gate');
   yield* wait(c, 5);
   yield* hopTo(c, 7, 1, 14);                         // back up through the ledge
   yield* until(c, () => c.bottom <= 7 * TILE + 1 && c.me.grounded === 1, 0, 60, 'water out of her cell');
@@ -87,6 +89,80 @@ const water = function* (c) {
   c.flag('water-aboard');
   yield* until(c, () => c.bottom < 8 * TILE && c.me.grounded === 0, 0, 900, 'the wind');
   yield* until(c, () => c.bottom <= 5 * TILE, 0, 300, 'up into the loft');
+  yield* go(c, 29, { noHop: true });                 // her gem in the far corner
+  yield* go(c, 21, { noHop: true });
+};
+
+// ---- shortcuts that must fail ----------------------------------------------------------------
+
+/** A light player climbs into the corridor and tries to go down the lift shaft to the far bank. */
+export function* lightUpToTheCorridor(c) {
+  yield* go(c, 4);
+  yield* hopTo(c, 3, -1, 14);
+  yield* until(c, () => c.bottom <= 5 * TILE + 1 && c.me.grounded === 1, 0, 60, 'on the ledge');
+  yield* go(c, 2.5, { noHop: true, tol: 3 });
+  yield* hopTo(c, 4, 1, 20);
+  yield* until(c, () => c.bottom <= 3 * TILE + 1 && c.me.grounded === 1, 0, 60, 'in the corridor');
+  yield* go(c, 12.3, { noHop: true, tol: 2 });
+  yield* hopTo(c, 14, 1, 14);
+}
+const fireDownTheShaft = function* (c) {
+  yield* lightUpToTheCorridor(c);
+  yield* go(c, 30, { noHop: true });
+  yield* until(c, () => c.bottom >= 18 * TILE, IN_RIGHT | IN_DOWN, 900, 'fire down the lift shaft');
+};
+const fireRidesTheLiftDown = function* (c) {
+  yield* until(c, () => c.player('earth').y + 30 >= 17 * TILE - 1, 0, 3000, 'earth down');
+  yield* lightUpToTheCorridor(c);
+  yield* go(c, 30, { noHop: true });
+  c.flag('fire-at-shaft');
+  yield* until(c, () => c.ent('lift').s.d >= 16 * TILE - 1, 0, 3000, 'the lift at the top');
+  yield* until(c, () => c.tx >= 32, IN_RIGHT, 60, 'onto the lift');
+  yield* until(c, () => c.bottom >= 18 * TILE, 0, 900, 'fire carried down on the lift');
+};
+const earthSendsTheLiftUp = function* (c) {
+  yield* earthDownToF(c);
+  yield* go(c, 32, { noHop: true });
+  yield* waitFlag(c, 'fire-at-shaft');
+  yield* until(c, () => c.ent('lift_btn').s.on === 1, IN_INTERACT, 10, 'the lift button');
+  yield* until(c, () => c.bottom < 12 * TILE, 0, 400, 'earth up');
+  yield* until(c, () => c.ent('lift').s.d < 1, 0, 900, 'the lift back down');
+  yield* go(c, 35, { noHop: true });
+};
+const waterWaits = function* (c) { yield* wait(c, 10); };
+
+// Water walks down the run behind the open gate (Fire's and Earth's keys) to reach the wind on foot.
+const earthHoldsTheScale = function* (c) {
+  yield* earthDownToF(c);
+  yield* go(c, 35, { noHop: true });
+  c.flag('earth-on-scale');
+  yield* waitFlag(c, 'fire-off');
+  c.flag('stone-home');                              // (not true: nobody ports it in this attempt)
+};
+const fireCrossesThenHolds = function* (c) {
+  yield* go(c, 12, { noHop: true });
+  yield* hopTo(c, 13, 1, 8);
+  c.flag('fire-aboard');
+  yield* until(c, () => stoneInF(c) && Math.abs(c.me.vx) < 0.1, 0, 1500, 'the ride to the far bank');
+  yield* go(c, 38, { noHop: false });
+  c.flag('fire-off');
+  yield* until(c, () => c.has('water-below'), IN_INTERACT, 3000, 'water down the run');
+};
+const waterWalksTheRun = function* (c) {
+  yield* go(c, 7, { noHop: true });
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 9 * TILE - 1, 0, 60, 'water in her cell');
+  yield* waitFlag(c, 'fire-aboard');
+  yield* until(c, () => stoneClear(c), IN_INTERACT, 1500, 'the stone out of the gate');
+  yield* wait(c, 5);
+  yield* hopTo(c, 7, 1, 14);
+  yield* waitFlag(c, 'fire-off');
+  yield* until(c, () => gateOpen(c), 0, 600, 'the gate on fire and earth');
+  yield* go(c, 15.4, { noHop: true });               // down the run behind the gate
+  c.flag('water-below');
+  yield* until(c, () => c.tx >= 19, IN_RIGHT | IN_JUMP, 120, 'water over the sludge');
+  yield* go(c, 26, { noHop: false, max: 600 });
+  yield* until(c, () => c.bottom < 8 * TILE, 0, 900, 'water lifted into the loft');
   yield* go(c, 21, { noHop: true });
 };
 
@@ -95,7 +171,14 @@ export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth'],
     scripts: { fire, water, earth },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Fire drops down the lift shaft instead of riding the stone', maxTicks: 3000,
+        scripts: { fire: fireDownTheShaft, water: waterWaits, earth: waterWaits } },
+      { name: 'Fire rides the lift down from the corridor while Earth sends it up', maxTicks: 4000,
+        scripts: { fire: fireRidesTheLiftDown, water: waterWaits, earth: earthSendsTheLiftUp } },
+      { name: 'Water walks down the run behind the open gate and makes for the wind on foot', maxTicks: 4000,
+        scripts: { fire: fireCrossesThenHolds, water: waterWalksTheRun, earth: earthHoldsTheScale } },
+    ],
   }],
   roles: {
     'fire,water,earth': {
