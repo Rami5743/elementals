@@ -1,6 +1,6 @@
 // Slingshot: solution and shortcut scripts.
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait } from '../../kit.mjs';
-import { climbOnto } from '../_lib.mjs';
+import { climbOnto, rideAlong } from '../_lib.mjs';
 
 const HALL = 19 * TILE;      // hall floor (feet)
 const LIP = 9 * TILE;        // gallery floor (feet)
@@ -125,12 +125,95 @@ const earth = function* (c) {
   yield* go(c, 24);
 };
 
+
+// --- shortcuts that must fail -----------------------------------------------------------------
+// 1. A stack without Air. Air holds the hall key; Fire, Water and Earth do the double throw at its
+//    measured best timing (16 and 32 ticks): Earth tops out at 9.63 tiles, short of the 10-tile lip.
+const N1 = ['fire', 'water', 'earth'];
+const noAir = {
+  air: function* (c) { yield* go(c, 7); },
+  fire: function* (c) { yield* until(c, () => hatchOpen(c), 0, 900, 'the hatch'); yield* go(c, SPOT); yield* doubleThrow(c, N1, 16, 32); },
+  water: function* (c) {
+    yield* until(c, () => mid(c, 'fire') > 16.3 * TILE && P(c, 'fire').grounded === 1 && P(c, 'fire').vx === 0, 0, 900, 'Fire on the spot');
+    yield* go(c, 15); yield* climbOnto(c, 'fire'); yield* doubleThrow(c, N1, 16, 32);
+  },
+  earth: function* (c) {
+    yield* until(c, () => onHead(c, 'water', 'fire'), 0, 900, 'Water on Fire');
+    yield* go(c, 14.6); yield* climbOnto(c, 'water'); yield* doubleThrow(c, N1, 16, 32, 22);
+  },
+};
+
+// 2. Air first (she is the one who flies, after all): Earth holds the hall key, Fire and Water throw
+//    Air, Air runs the gale, Fire and Water ride it, and Earth walks into the gale after them.
+const S0 = ['fire', 'water', 'air'];
+const airFirst = {
+  earth: function* (c) {
+    yield* go(c, 7);
+    yield* until(c, () => c.has('fwUp'), 0, 4000, 'Fire and Water up');
+    yield* go(c, 30);
+    yield* until(c, () => c.bottom <= 8 * TILE, 0, 900, 'Earth rising in the gale');
+  },
+  fire: function* (c) {
+    yield* until(c, () => hatchOpen(c), 0, 900, 'the hatch'); yield* go(c, SPOT); yield* doubleThrow(c, S0, 16, 32);
+    yield* until(c, () => c.has('wUp'), 0, 3000, 'Water up');
+    yield* go(c, 30);
+    yield* until(c, () => c.bottom <= 4 * TILE, 0, 600, 'rising in the gale');
+    yield* until(c, () => c.tx >= 33, IN_RIGHT, 300, 'off the gale'); yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
+    yield* go(c, 34); c.flag('fwUp');
+  },
+  water: function* (c) {
+    yield* until(c, () => mid(c, 'fire') > 16.3 * TILE && P(c, 'fire').grounded === 1 && P(c, 'fire').vx === 0, 0, 900, 'Fire on the spot');
+    yield* go(c, 18); yield* climbOnto(c, 'fire'); yield* doubleThrow(c, S0, 16, 32);
+    yield* until(c, () => c.ent('gale').s.on === 1, 0, 3000, 'the gale');
+    yield* go(c, 30);
+    yield* until(c, () => c.bottom <= 4 * TILE, 0, 600, 'rising in the gale');
+    yield* until(c, () => c.tx >= 35, IN_RIGHT, 300, 'off the gale'); yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
+    c.flag('wUp');
+    yield* go(c, 36);
+  },
+  air: function* (c) {
+    yield* until(c, () => onHead(c, 'water', 'fire'), 0, 900, 'Water on Fire');
+    yield* go(c, 18); yield* climbOnto(c, 'water'); yield* doubleThrow(c, S0, 16, 32, 27);
+    yield* until(c, () => onGallery(c, 'earth'), 0, 5000, 'Earth');
+  },
+};
+
+// 3. Earth rides up the gale on Water's head: Air goes first as above, and Earth climbs onto Water
+//    in the hall and is carried towards the gale. The crawl into its foot is one tile high.
+const piggyback = {
+  ...airFirst,
+  water: function* (c) {
+    yield* until(c, () => mid(c, 'fire') > 16.3 * TILE && P(c, 'fire').grounded === 1 && P(c, 'fire').vx === 0, 0, 900, 'Fire on the spot');
+    yield* go(c, 18); yield* climbOnto(c, 'fire'); yield* doubleThrow(c, S0, 16, 32);
+    yield* until(c, () => c.ent('gale').s.on === 1, 0, 3000, 'the gale');
+    yield* go(c, 25);
+    yield* until(c, () => onHead(c, 'earth', 'water'), 0, 900, 'Earth on Water');
+    yield* go(c, 30);
+    yield* until(c, () => c.bottom <= 4 * TILE, 0, 600, 'rising in the gale');
+  },
+  fire: function* (c) {
+    yield* until(c, () => hatchOpen(c), 0, 900, 'the hatch'); yield* go(c, SPOT); yield* doubleThrow(c, S0, 16, 32);
+    yield* go(c, 12);
+  },
+  earth: function* (c) {
+    yield* go(c, 7);
+    yield* until(c, () => c.ent('gale').s.on === 1 && P(c, 'water').grounded === 1 && Math.abs(mid(c, 'water') - 25.5 * TILE) < 4, 0, 4000, 'Water at the crawl');
+    yield* go(c, 23.5);
+    yield* climbOnto(c, 'water');
+    yield* rideAlong(c, 'water', () => c.bottom <= 8 * TILE, 900);
+  },
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'A stack without Air throws Earth (Air holds the hall key)', scripts: noAir },
+      { name: 'Air first; Earth walks into the gale after the others', scripts: airFirst },
+      { name: 'Earth rides up the gale on Water\'s head', scripts: piggyback },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {
