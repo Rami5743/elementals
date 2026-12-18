@@ -245,9 +245,10 @@ numbers between the brief being read and the level being built.
 One agent invocation builds **one** level and then returns. As soon as it returns you merge and
 spawn the next one for that chain, so the chain never idles for more than a minute.
 
-Spawn with the `Agent` tool: `subagent_type: "claude"`, **`run_in_background: true`**,
-`isolation: "worktree"` (each agent gets its own checkout, so three can build at once), and a
-prompt built from this template:
+Spawn with the `Agent` tool: `subagent_type: "claude"`, **`model: "opus"`** (the owner's rule:
+levels are built on Opus, never on a cheaper model, and never left to whatever default a session
+happens to carry), **`run_in_background: true`**, `isolation: "worktree"` (each agent gets its
+own checkout, so three can build at once), and a prompt built from this template:
 
 > You are building one new Elementals level in this repo, for **{N} players**, with the motor
 > challenge **{on|off}**.
