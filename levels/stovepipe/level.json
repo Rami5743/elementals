@@ -1,0 +1,137 @@
+{
+  "id": "stovepipe",
+  "name": "Stovepipe",
+  "order": 438,
+  "description": "Only Fire's head melts a cap. The crate can't cross the hole that leaves.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "The ice at the top of the flue only melts against Fire. The wind won't lift him, but it lifts Air, and whatever stands on her head.",
+    "Once the ice is gone, the crate can't cross the hole. It can go down it, though. And the wind carries Air with one load, never two.",
+    "Push the crate down, then Fire drops after it and stands on the plate so Air can come down. She crawls under the wooden floor and jumps up into the crate. Whoever holds the plate is carried up last."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#########........#######################",
+    "#########........#######################",
+    "#########........#######################",
+    "#########........##...........##########",
+    "############.##==##...........##########",
+    "############.##...............##########",
+    "############.#######S###################",
+    "############.###########################",
+    "#............###########################",
+    "#............###########################",
+    "#............###########################",
+    "#............###########################",
+    "#====#=======###########################",
+    "#............###########################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      3,
+      18
+    ],
+    "air": [
+      9,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "lid",
+      "type": "ice",
+      "x": 12,
+      "y": 11
+    },
+    {
+      "id": "flue",
+      "type": "fan",
+      "x": 12,
+      "y": 9,
+      "w": 1,
+      "h": 10,
+      "strength": 1.54,
+      "invert": true
+    },
+    {
+      "id": "calm",
+      "type": "plate",
+      "x": 5,
+      "y": 18,
+      "targets": [
+        "flue"
+      ]
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 11,
+      "y": 10
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "x": 16,
+      "y": 10,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 20,
+      "y": 10,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "sign_calm",
+      "type": "sign",
+      "x": 1,
+      "y": 16,
+      "text": "Stand here and the flue goes still."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 4,
+      "y": 15
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 29,
+      "y": 10
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 24,
+      "y": 11
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 27,
+      "y": 11
+    }
+  ]
+}

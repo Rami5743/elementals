@@ -12771,6 +12771,41 @@
   ]
  },
  {
+  "id": "stovepipe",
+  "name": "Stovepipe",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-cap-opens-only-under-fire-on-air-and-the-calm-keeper-rides-last",
+  "ideas": [
+   "crown-melts-the-cap",
+   "calm-keeper-rides-last",
+   "crate-worn-as-a-hat",
+   "wind-off-enables-descent",
+   "twist-backwards"
+  ],
+  "order": 438,
+  "line": "a thermal capped with ice that only opens under a tower with Fire on top, and a lift that carries one load at a time, so whoever stills the wind for Air's descents is carried up last.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:ice",
+   "ent:plate",
+   "opt:fan:hang-time",
+   "opt:invert:fan",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "straddle",
   "name": "Straddle",
   "source": "mine",
