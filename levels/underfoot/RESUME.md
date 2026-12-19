@@ -16,12 +16,13 @@ exit, pan well with a stair). HL and HM -> the loft L (exits for Fire and Water;
 Drops with a 1-deep pit at the foot (4 tiles: no head-jump climbs back) for recovery.
 
 ## What passes
-check: no problems, but solved in 8.2 s (far under the 20 s floor). Mechanics proven: Earth climbs
-Water's head out of the water hole, Water climbs Fire's out of the lava hole, the cage lifts Fire
-with Earth on the pan.
+check: no problems, 20.5 s, both phases. Downstairs Earth climbs Water (water hole), Water climbs
+Fire (lava hole), Fire rides cage 1 (Earth on pan 1 in the west loft). Upstairs (loft floor row 13)
+Water climbs Earth (mud hole, to T-west), Earth climbs Fire (lava hole, to T-east), Fire rides
+cage 2 (Earth on pan 2). Cage tops are gratings: a pulley rises through `=` (measured).
 
 ## What fails
-Too short: needs a second phase of puzzle (not walking). No gems, no shortcuts, no NOTES yet.
+No gems, no shortcuts, no NOTES/meta/recovery yet. Par still 3600.
 
 ## Next
-Add a phase: design so the same rule (ladders stay below) bites twice.
+gem-spots, shortcut scripts, novelty, NOTES, recovery.mjs.
