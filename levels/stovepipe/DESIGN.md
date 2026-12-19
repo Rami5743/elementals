@@ -1,4 +1,4 @@
-# Flue — design (written before any JSON)
+# Stovepipe — design (written before any JSON)
 
 Group: Fire + Air. Motor: OFF.
 
