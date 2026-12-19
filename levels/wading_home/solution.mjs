@@ -140,6 +140,8 @@ const earth = function* (c) {
   yield* go(c, POOL - 2);
   yield* go(c, POOL);
   yield* bound(c, POOL + 3);
+  yield* go(c, BC - 3); // gem high in Water's home
+  yield* hopTo(c, BC - 3);
   yield* bToC(c, MUD);
   yield* until(c, () => c.me.grounded === 1 && c.bottom === SHELF * TILE, 0, 120, 'the mud shelf');
   yield* dropThrough(c);
@@ -153,8 +155,8 @@ const earth = function* (c) {
   c.flag('e-at-mud');
   yield* until(c, () => c.has('w-in-c'), 0, 900, 'Water to go up');
   // 4. the last one down: onto Air, who stands on the ice
-  yield* go(c, MID + 2, { noHop: true });
   yield* until(c, () => c.has('a-ready'), 0, 4000, 'Air to come down onto the ice');
+  yield* go(c, MID + 2, { noHop: true });
   yield* mount(c, 'air');
   c.flag('e-on-a');
   yield* ride(c, 'air', () => c.has('a-at-ice'), 2000, 'Air to stand under the pool shelf');
@@ -181,6 +183,7 @@ const air = function* (c) {
   yield* cToB(c, POOL);
   yield* until(c, () => c.me.grounded === 1 && c.bottom === SHELF * TILE, 0, 120, 'the pool shelf');
   yield* dropThrough(c);
+  yield* go(c, MUD - 2); // gem on the near bank of the mud
   yield* go(c, MID);
   c.flag('a-ready');
   yield* until(c, () => onHeadOf(c, 'earth'), 0, 900, 'Earth to climb on');
@@ -200,6 +203,8 @@ const fire = function* (c) {
   yield* go(c, LAVA, { noHop: true });
   c.flag('f-at-lava');
   yield* until(c, () => c.has('e-in-a'), 0, 600, 'Earth to go up');
+  yield* go(c, 1); // gem on the far bank of the lava
+  yield* hopTo(c, 1);
   yield* go(c, 6, { noHop: true });
   yield* until(c, () => c.has('w-ready-f'), 0, 3000, 'Water to come back');
   yield* mount(c, 'water');
@@ -239,7 +244,9 @@ const water = function* (c) {
   yield* bound(c, PAD);
   yield* until(c, () => frozen(c), 0, 60, 'the pool to freeze');
   c.flag('w-in-c');
-  yield* cToB(c, X.water);
+  yield* cToB(c, POOL + 2);
+  yield* hopTo(c, POOL - 1); // gem over her own shelf, then out of the dip
+  yield* bound(c, X.water);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
