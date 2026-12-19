@@ -78,94 +78,202 @@ export function* airRideUp(c) {
   yield* go(c, 14);
 }
 
-const fire = function* (c) {
-  yield* fireRideUp(c);
-  // 2. push the crate down the flue
-  yield* until(c, () => c.ent('crate').s.y > 12 * TILE, IN_RIGHT, 300, 'the crate to drop');
-  yield* until(c, () => c.ent('crate').s.y >= 18 * TILE, 0, 300, 'the crate at the foot');
-  // 3. follow it down and still the wind
-  yield* go(c, 12, { noHop: true, tol: 2 });
-  yield* until(c, () => c.bottom > 15 * TILE, 0, 300, 'fall down the flue');
-  yield* until(c, () => c.me.grounded === 1, 0, 400, 'land at the foot');
-  yield* go(c, 4, { noHop: true });
-  yield* jump(c, 0); // the gem over the plate
-  yield* go(c, 5, { noHop: true });
-  c.flag('calm1');
-  // 4. let the wind back once Air is under the crate
-  yield* waitFlag(c, 'inCrawl');
-  yield* go(c, 7, { noHop: true });
-  // 5. still it again to let Air back down
-  yield* waitFlag(c, 'airWantsDown');
-  yield* go(c, 5, { noHop: true });
-  c.flag('calm2');
-  // 6. Air comes down empty; climb on and ride up last
-  yield* waitFlag(c, 'airOut');
-  yield* go(c, 8, { noHop: true });
-  yield* climbOnto(c, 'air');
-  c.flag('mounted2');
-  yield* ride(c, () => c.player('air').x + 10 > 12.3 * TILE, 300, 'carried to the flue');
-  yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'second ride');
-  yield* until(c, () => c.me.grounded === 1 && c.tx > 13.5, IN_RIGHT, 300, 'step off east');
-  yield* waitFlag(c, 'airInTunnel');
-  yield* go(c, 15, { noHop: true });
-  yield* down(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
-  yield* go(c, 19, { noHop: true });
-  yield* jump(c, 1, { steerUntil: 21.5 });
-  yield* go(c, 24, { noHop: true });
-};
+// The intended solution, with optional mistakes (m) that recovery.mjs plays and recovers from:
+//   airAloneFirst  Air tries the flue alone first and hangs under the cap until Fire stills it.
+//   fireStaysUp    Fire pushes the crate down but stays upstairs; Air can't get down the flue.
+//   fireFirst      after the first descent Air carries Fire up again instead of fetching the crate.
+//   threeHigh      Fire climbs on the crate on Air's head; the stack can't rise; they split up.
+//   nearLedge      Air leaves the crate on the near ledge, not on the key, and pushes it across.
+export function make(m = {}) {
+  const fire = function* (c) {
+    if (m.airAloneFirst) {
+      yield* waitFlag(c, 'pinned');
+      yield* go(c, 5, { noHop: true }); // still the wind so Air drops back down
+      yield* waitFlag(c, 'airBack');
+      yield* go(c, 7, { noHop: true });
+    }
+    yield* fireRideUp(c);
+    // 2. push the crate down the flue
+    yield* until(c, () => c.ent('crate').s.y > 12 * TILE, IN_RIGHT, 300, 'the crate to drop');
+    yield* until(c, () => c.ent('crate').s.y >= 18 * TILE, 0, 300, 'the crate at the foot');
+    if (m.fireStaysUp) yield* waitFlag(c, 'airTried'); // Air is blown back up: so he goes down
+    // 3. follow it down and still the wind
+    yield* go(c, 12, { noHop: true, tol: 2 });
+    yield* until(c, () => c.bottom > 15 * TILE, 0, 300, 'fall down the flue');
+    yield* until(c, () => c.me.grounded === 1, 0, 400, 'land at the foot');
+    yield* go(c, 4, { noHop: true });
+    yield* jump(c, 0); // the gem over the plate
+    yield* go(c, 5, { noHop: true });
+    c.flag('calm1');
+    if (m.fireFirst) {
+      // wrong load first: ride up again, then come straight back down
+      yield* waitFlag(c, 'airOutEmpty');
+      yield* go(c, 8, { noHop: true });
+      yield* climbOnto(c, 'air');
+      c.flag('mounted3');
+      yield* ride(c, () => c.player('air').x + 10 > 12.3 * TILE, 300, 'carried to the flue');
+      yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'the wasted ride');
+      yield* until(c, () => c.me.grounded === 1 && c.tx < 11.5, IN_LEFT, 300, 'step off west');
+      yield* go(c, 10);
+      yield* go(c, 12, { noHop: true, tol: 2 });
+      yield* until(c, () => c.me.grounded === 1 && c.bottom > 17 * TILE, 0, 600, 'back down');
+      yield* go(c, 5, { noHop: true });
+      c.flag('calm1b');
+    }
+    if (m.threeHigh) {
+      yield* waitFlag(c, 'airOutWithCrate');
+      yield* go(c, 8, { noHop: true });
+      yield* mount(c);
+      c.flag('stacked');
+      yield* waitFlag(c, 'stackDown');
+      yield* jump(c, -1, { steerUntil: 8.5 }); // off the crate
+      yield* go(c, 7, { noHop: true });
+    } else {
+      // 4. let the wind back once Air is under the crate
+      yield* waitFlag(c, 'inCrawl');
+      yield* go(c, 7, { noHop: true });
+    }
+    // 5. still it again to let Air back down
+    yield* waitFlag(c, 'airWantsDown');
+    yield* go(c, 5, { noHop: true });
+    c.flag('calm2');
+    // 6. Air comes down empty; climb on and ride up last
+    yield* waitFlag(c, 'airOut');
+    yield* go(c, 8, { noHop: true });
+    yield* climbOnto(c, 'air');
+    c.flag('mounted2');
+    yield* ride(c, () => c.player('air').x + 10 > 12.3 * TILE, 300, 'carried to the flue');
+    yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'second ride');
+    yield* until(c, () => c.me.grounded === 1 && c.tx > 13.5, IN_RIGHT, 300, 'step off east');
+    yield* waitFlag(c, 'airInTunnel');
+    yield* go(c, 15, { noHop: true });
+    yield* down(c);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
+    yield* go(c, 19, { noHop: true });
+    yield* jump(c, 1, { steerUntil: 21.5 });
+    yield* go(c, 24, { noHop: true });
+  };
 
-const air = function* (c) {
-  yield* airRideUp(c);
-  // 2. down the still flue
-  yield* waitFlag(c, 'calm1');
-  yield* go(c, 12, { noHop: true, tol: 2 });
-  yield* until(c, () => c.bottom > 15 * TILE, 0, 300, 'drop into the flue');
-  yield* until(c, () => c.me.grounded === 1, 0, 300, 'land on the crate');
-  // 3. under the floor, up under the crate, and up the flue with it
-  yield* go(c, 11, { noHop: true });
-  yield* down(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom > 20 * TILE, 0, 100, 'into the crawl');
-  yield* go(c, 12, { noHop: true });
-  c.flag('inCrawl');
-  yield* until(c, () => c.ent('flue').s.on === 1, 0, 300, 'the wind back');
-  yield* wait(c, 12, IN_JUMP);
-  yield* centre(c, 12, () => c.bottom < UPPER - 4, 600, 'flight with the crate');
-  yield* until(c, () => c.me.grounded === 1 && c.tx > 13.5, IN_RIGHT, 300, 'step off east with the crate');
-  // 4. leave the crate on the key ledge and climb back out of the pocket
-  yield* go(c, 16, { noHop: true });
-  yield* down(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
-  yield* go(c, 15, { noHop: true });
-  yield* jump(c, 0);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom <= UPPER, 0, 100, 'back on the floor');
-  c.flag('airWantsDown');
-  // 5. down again, and home under the floor
-  yield* waitFlag(c, 'calm2');
-  yield* until(c, () => c.ent('flue').s.on === 0, 0, 300, 'still');
-  yield* go(c, 12, { noHop: true, tol: 2 });
-  yield* until(c, () => c.bottom > 15 * TILE, 0, 300, 'drop into the flue again');
-  yield* until(c, () => c.me.grounded === 1, 0, 300, 'land at the foot');
-  // 6. step out of the column, carry Fire up last
-  yield* go(c, 10, { noHop: true });
-  c.flag('airOut');
-  yield* waitFlag(c, 'mounted2');
-  yield* until(c, () => fireAboard(c), 0, 300, 'Fire aboard');
-  yield* until(c, () => c.tx >= 12.3, IN_RIGHT, 120, 'into the flue');
-  yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'second ride');
-  yield* until(c, () => c.me.grounded === 1 && c.tx > 15.2, IN_RIGHT, 300, 'step off east');
-  // 7. through the pocket and the gate
-  yield* go(c, 15, { noHop: true });
-  yield* down(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
-  yield* until(c, () => c.ent('gate').s.open >= 3 * TILE - 2, 0, 300, 'the gate');
-  yield* go(c, 19, { noHop: true });
-  yield* jump(c, 1, { steerUntil: 21.5 });
-  c.flag('airInTunnel');
-  yield* go(c, 29, { noHop: true });
-  yield* jump(c, 0); // the gem in the corner
-  yield* go(c, 27, { noHop: true });
-};
+  const air = function* (c) {
+    if (m.airAloneFirst) {
+      yield* go(c, 12, { noHop: true, tol: 2 });
+      yield* centre(c, 12, () => c.bottom < 13 * TILE, 300, 'up under the cap');
+      yield* wait(c, 60);
+      c.flag('pinned');
+      yield* until(c, () => c.ent('flue').s.on === 0, 0, 600, 'Fire to still the wind');
+      yield* until(c, () => c.me.grounded === 1 && c.bottom > 18 * TILE, 0, 600, 'back down');
+      yield* go(c, 10, { noHop: true });
+      c.flag('airBack');
+    }
+    yield* airRideUp(c);
+    if (m.fireStaysUp) {
+      // she tries the flue with the wind still on and is carried straight back up
+      yield* until(c, () => c.ent('crate').s.y >= 18 * TILE, 0, 600, 'the crate at the foot');
+      yield* go(c, 12, { noHop: true, tol: 2 });
+      yield* centre(c, 12, () => c.bottom < UPPER - 8, 600, 'blown back up');
+      yield* until(c, () => c.me.grounded === 1 && c.tx > 13.5, IN_RIGHT, 300, 'step off east');
+      yield* go(c, 14);
+      c.flag('airTried');
+    }
+    // 2. down the still flue
+    yield* waitFlag(c, 'calm1');
+    yield* go(c, 12, { noHop: true, tol: 2 });
+    yield* until(c, () => c.bottom > 15 * TILE, 0, 300, 'drop into the flue');
+    yield* until(c, () => c.me.grounded === 1, 0, 300, 'land on the crate');
+    if (m.fireFirst) {
+      yield* go(c, 10, { noHop: true });
+      c.flag('airOutEmpty');
+      yield* waitFlag(c, 'mounted3');
+      yield* until(c, () => fireAboard(c), 0, 300, 'Fire aboard');
+      yield* until(c, () => c.tx >= 12.3, IN_RIGHT, 120, 'into the flue');
+      yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'the wasted ride');
+      yield* until(c, () => c.me.grounded === 1 && c.tx > 13.5, IN_RIGHT, 300, 'step off east');
+      yield* go(c, 14);
+      yield* waitFlag(c, 'calm1b');
+      yield* go(c, 12, { noHop: true, tol: 2 });
+      yield* until(c, () => c.me.grounded === 1 && c.bottom > 17 * TILE, 0, 600, 'down again');
+    }
+    // 3. under the floor, up under the crate, and up the flue with it
+    yield* go(c, 11, { noHop: true });
+    yield* down(c);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom > 20 * TILE, 0, 100, 'into the crawl');
+    yield* go(c, 12, { noHop: true });
+    if (m.threeHigh) {
+      yield* wait(c, 12, IN_JUMP); // the wind is still off: she lands on the foot wearing the crate
+      yield* until(c, () => c.me.grounded === 1, 0, 200, 'stand at the foot with the crate');
+      yield* go(c, 10, { noHop: true });
+      c.flag('airOutWithCrate');
+      yield* waitFlag(c, 'stacked');
+      yield* until(c, () => c.tx >= 12.3, IN_RIGHT, 120, 'stack into the flue');
+      // the stack only hovers: give it two seconds, then step out west and come down
+      for (let t = 0; t < 120; t++) yield c.cx > 12.5 * TILE + 1.5 ? IN_LEFT : c.cx < 12.5 * TILE - 1.5 ? IN_RIGHT : 0;
+      if (c.bottom < UPPER) throw new Error('the three-high stack rose after all');
+      yield* until(c, () => c.me.grounded === 1 && c.tx < 11.2, IN_LEFT, 300, 'out of the column');
+      yield* go(c, 10, { noHop: true });
+      c.flag('stackDown');
+      yield* until(c, () => c.player('fire').grounded === 1 && c.player('fire').y + 30 > 18 * TILE, 0, 300, 'Fire off');
+      yield* until(c, () => c.tx >= 12.3, IN_RIGHT, 120, 'into the flue with the crate alone');
+    } else {
+      c.flag('inCrawl');
+      yield* until(c, () => c.ent('flue').s.on === 1, 0, 300, 'the wind back');
+      yield* wait(c, 12, IN_JUMP);
+    }
+    yield* centre(c, 12, () => c.bottom < UPPER - 4, 600, 'flight with the crate');
+    yield* until(c, () => c.me.grounded === 1 && c.tx > 13.5, IN_RIGHT, 300, 'step off east with the crate');
+    // 4. leave the crate on the key ledge and climb back out of the pocket
+    if (m.nearLedge) {
+      yield* go(c, 15, { noHop: true });
+      yield* down(c);
+      yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
+      yield* go(c, 16, { noHop: true });
+      yield* jump(c, 0);
+      yield* until(c, () => c.me.grounded === 1 && c.bottom <= UPPER, 0, 100, 'back on the floor');
+      yield* jump(c, -1, { steerUntil: 14.3 }); // over the crate
+      yield* until(c, () => c.ent('crate').s.x >= 16 * TILE, IN_RIGHT, 200, 'push the crate onto the key');
+      yield* go(c, 14, { noHop: true });
+    } else {
+      yield* go(c, 16, { noHop: true });
+      yield* down(c);
+      yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
+      yield* go(c, 15, { noHop: true });
+      yield* jump(c, 0);
+      yield* until(c, () => c.me.grounded === 1 && c.bottom <= UPPER, 0, 100, 'back on the floor');
+    }
+    if (c.ent('crate').s.x < 16 * TILE) {
+      // left straddling the ledges: nudge it home against the wall
+      yield* until(c, () => c.ent('crate').s.x >= 16 * TILE, IN_RIGHT, 200, 'push the crate onto the key');
+      yield* go(c, 14, { noHop: true });
+    }
+    c.flag('airWantsDown');
+    // 5. down again
+    yield* waitFlag(c, 'calm2');
+    yield* until(c, () => c.ent('flue').s.on === 0, 0, 300, 'still');
+    yield* go(c, 12, { noHop: true, tol: 2 });
+    yield* until(c, () => c.bottom > 15 * TILE, 0, 300, 'drop into the flue again');
+    yield* until(c, () => c.me.grounded === 1, 0, 300, 'land at the foot');
+    // 6. step out of the column, carry Fire up last
+    yield* go(c, 10, { noHop: true });
+    c.flag('airOut');
+    yield* waitFlag(c, 'mounted2');
+    yield* until(c, () => fireAboard(c), 0, 300, 'Fire aboard');
+    yield* until(c, () => c.tx >= 12.3, IN_RIGHT, 120, 'into the flue');
+    yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'second ride');
+    yield* until(c, () => c.me.grounded === 1 && c.tx > 15.2, IN_RIGHT, 300, 'step off east');
+    // 7. through the pocket and the gate
+    yield* go(c, 15, { noHop: true });
+    yield* down(c);
+    yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
+    yield* until(c, () => c.ent('gate').s.open >= 3 * TILE - 2, 0, 300, 'the gate');
+    yield* go(c, 19, { noHop: true });
+    yield* jump(c, 1, { steerUntil: 21.5 });
+    c.flag('airInTunnel');
+    yield* go(c, 29, { noHop: true });
+    yield* jump(c, 0); // the gem in the corner
+    yield* go(c, 27, { noHop: true });
+  };
+  return { fire, air };
+}
+const { fire, air } = make();
 
 // ---- Shortcuts that must fail ----
 
