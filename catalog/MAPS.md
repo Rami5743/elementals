@@ -19280,3 +19280,51 @@ Entities:
   *  gem_earth    gem        at (18,1)  earth
   "  sign         sign       at (10,17)  "The lift rises while the button is held or the lever is on."
 ```
+
+## Wading Home (`wading_home`) — 4p, core `a-home-shelf-lifts-everyone-but-its-owner`
+
+```
+Wading Home (wading_home) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  #.........D..........*..D..........#####
+13  #......X..D...*...X.....D........XX#####
+14  #....p.X..D.......X.....D....f.T.XX#####
+15  #...######S###...########...############
+16  #...#.....####...#......#...############
+17  ##=##.....#####=##......##=#############
+18  #*..........................############
+19  #....@@.@@..............*...############
+20  ##L############W##########M#############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (5,19)  water (8,19)  earth (9,19)  air (6,19)
+Entities:
+  D  gate_ab      door       at (10,12)  1x3  <- kite
+  D  gate_bc      door       at (24,12)  1x3  <- key_bc  latch
+  p  key_bc       plate      at (5,14)  -> gate_bc  weight heavy
+  T  kite         turbine    at (31,14)  -> gate_ab
+  f  pad          freezepad  at (29,14)  -> pool
+  W  pool         pool       at (15,20)  <- pad  duration 1800
+  *  gem_6        gem        at (1,18)  fire
+  *  gem_7        gem        at (14,13)  water
+  *  gem_8        gem        at (21,12)  earth
+  *  gem_9        gem        at (24,19)  air
+  X  exit_10      exit       at (7,13)  fire
+  X  exit_11      exit       at (18,13)  water
+  X  exit_12      exit       at (33,13)  air
+  X  exit_13      exit       at (34,13)  earth
+```

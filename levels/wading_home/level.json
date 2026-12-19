@@ -2,7 +2,7 @@
   "id": "wading_home",
   "name": "Wading Home",
   "order": 440,
-  "description": "Anyone can be lifted into your home but you.",
+  "description": "Every home stands over its owner's own liquid. You can lift anyone into yours, except yourself.",
   "supports": [
     [
       "fire",
@@ -12,7 +12,11 @@
     ]
   ],
   "parTicks": 4200,
-  "hints": [],
+  "hints": [
+    "Whoever stands in their own liquid can lift a partner up through the shelf above it. Nobody else can stand there, so nobody is ever lifted into their own home.",
+    "The heavy plate in Fire's home is the only thing that opens the way into Earth's home. Air's turbine in Earth's home holds the door between Fire's home and Water's, and Water's freeze pad is up there too.",
+    "Earth goes up into Fire's home first. Whoever is last down climbs Air on the frozen pool: only Air can jump back out of the ice, so she has to come down for them."
+  ],
   "tiles": [
     "########################################",
     "########################################",

@@ -14301,6 +14301,43 @@
   ]
  },
  {
+  "id": "wading_home",
+  "name": "Wading Home",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-home-shelf-lifts-everyone-but-its-owner",
+  "ideas": [
+   "last-ladder-must-be-the-flier",
+   "wader-is-the-ladder",
+   "twist-undo"
+  ],
+  "order": 440,
+  "line": "every home stands on a shelf over its owner's own liquid, so whoever stands in that liquid can lift anyone into it except themself; and on the frozen pool, where anyone can be the ladder, only Air can jump back out, so the last one up is always lifted by Air, who has to come back down out of her own home to do it.",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:mud",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "weighbridge",
   "name": "Carried Across",
   "source": "mine",
