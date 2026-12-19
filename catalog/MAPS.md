@@ -19280,3 +19280,49 @@ Entities:
   *  gem_earth    gem        at (18,1)  earth
   "  sign         sign       at (10,17)  "The lift rises while the button is held or the lever is on."
 ```
+
+## Underfoot (`underfoot`) — 3p, core `every-climb-leaves-its-ladder-below-and-the-cage-takes-the-last`
+
+```
+Underfoot (underfoot) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ###################.........##.........#
+ 8  ###################......X..##...X.....#
+ 9  ###################......X..##.*.X.....#
+10  #........*........####=########=###=#uX#
+11  #..................!....#.!......#..#.X#
+12  #..................!......!.........#.##
+13  ###u.#=####=####=####=M#M###=##L#L=u#.##
+14  ###..#.*.....##.......###......###.#####
+15  ###.##...@.....@...@...........###.#####
+16  ###.##M####W#WW#.#==#LLLL#=#u#####.#####
+17  ##################..######.#######.#####
+18  ###################................#####
+19  ####################...............#####
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (9,15)  water (15,15)  fire (19,15)
+Entities:
+  u  rope         pulley     at (3,13)  range 3  second platform at (28,16)  platforms weigh 0 and 0.5
+  u  rope2        pulley     at (37,10)  range 3  second platform at (35,13)  platforms weigh 0 and 0.5
+  *  gem_earth    gem        at (7,14)  earth
+  *  gem_water    gem        at (9,10)  water
+  *  gem_fire     gem        at (31,9)  fire
+  "  sign_ladder  sign       at (15,14)  "The ladder stays below."
+  "  sign_pan     sign       at (6,10)  "Only Earth outweighs a cage."
+  !  cp_west      checkpoint at (19,11)
+  !  cp_east      checkpoint at (26,11)
+  X  exit_earth   exit       at (38,10)  earth
+  X  exit_water   exit       at (25,8)  water
+  X  exit_fire    exit       at (33,8)  fire
+```

@@ -16,14 +16,13 @@ exit, pan well with a stair). HL and HM -> the loft L (exits for Fire and Water;
 Drops with a 1-deep pit at the foot (4 tiles: no head-jump climbs back) for recovery.
 
 ## What passes
-check: no problems, 21.9 s, 3/3 gems, par 2700 (2x), three shortcut scripts fail for the right
-reason (ferry over the upstairs lava, Earth-first upstairs, climbing back up the loft's drop).
-recovery.mjs 4/4. novelty PASS (invented: every-ladder-stays-below). Cage stops are gratings
-top and bottom; dry sills beside three of the four hole columns catch a scraped-off rider.
+Everything: check no problems (21.9 s, 3/3 gems, par 2700 = 2x), three shortcut scripts fail for
+the right reason, recovery.mjs 4/4, novelty PASS (invented: every-ladder-stays-below), audit --fast
+ok, NOTES.md complete (incl. the length line: a third storey would only repeat one of the two
+possible orders), review checklist done, build + catalog run.
 
 ## What fails
-Nothing in check. Under 30 s: the further phase tried (a third storey) only repeats one of the two
-possible orders, so NOTES says so.
+Nothing.
 
 ## Next
-NOTES.md, review checklist, build + catalog, final commit.
+Done unless review feedback.

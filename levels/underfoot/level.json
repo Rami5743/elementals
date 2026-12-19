@@ -109,6 +109,20 @@
    "element": "fire"
   },
   {
+   "id": "sign_ladder",
+   "type": "sign",
+   "x": 15,
+   "y": 14,
+   "text": "The ladder stays below."
+  },
+  {
+   "id": "sign_pan",
+   "type": "sign",
+   "x": 6,
+   "y": 10,
+   "text": "Only Earth outweighs a cage."
+  },
+  {
    "id": "cp_west",
    "type": "checkpoint",
    "x": 19,

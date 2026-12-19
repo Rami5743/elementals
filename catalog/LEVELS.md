@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 344 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 345 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (117)
@@ -637,7 +637,7 @@ Totals: 79 campaign levels, 344 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (117)
+## 3 players — this repo (118)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1104,6 +1104,10 @@ Totals: 79 campaign levels, 344 in this repo, of which 11 now ship in the campai
   - idea: a lift with a heavy plate under each of its stops, so whatever heavy rides in the car is a key at whichever end it stands. At the bottom it opens the cell of the player who runs the lift; at the top it opens the way home. The one stone that can be that key starts upstairs, and has to be sent *down* the open shaft, away from the gate it is for, before it can come back up as anything.
   - ideas: car-load-is-a-key-at-both-ends, machine-strands-operator, twist-backwards
   - features: ent:boulder ent:button ent:door ent:elevator ent:lever ent:plate opt:button:hold opt:heavy-plate opt:invert:elevator opt:rolling-boulder tile:lava tile:slope tile:water
+- **Underfoot** `underfoot` (3p: fire+water+earth) core=`every-climb-leaves-its-ladder-below-and-the-cage-takes-the-last` challenge=mind par=2700
+  - idea: every way up is a hole over somebody's pool, so whoever is the ladder stays below, and the one machine that takes the last one up decides the whole climbing order — which comes out the other way round one storey higher.
+  - ideas: every-ladder-stays-below, wader-is-the-ladder, twist-order
+  - features: ent:pulley opt:seesaw-range tile:lava tile:mud tile:one-way tile:water
 
 ## 3 players — campaign (30)
 

@@ -13956,6 +13956,36 @@
   ]
  },
  {
+  "id": "underfoot",
+  "name": "Underfoot",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "every-climb-leaves-its-ladder-below-and-the-cage-takes-the-last",
+  "ideas": [
+   "every-ladder-stays-below",
+   "wader-is-the-ladder",
+   "twist-order"
+  ],
+  "order": 439,
+  "line": "every way up is a hole over somebody's pool, so whoever is the ladder stays below, and the one machine that takes the last one up decides the whole climbing order — which comes out the other way round one storey higher.",
+  "tokens": [
+   "ent:pulley",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "undermine",
   "name": "Undermine",
   "source": "mine",
