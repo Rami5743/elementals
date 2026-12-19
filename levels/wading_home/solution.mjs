@@ -9,7 +9,7 @@
 // Then Water is the last one down, with nobody in a liquid to lift her: she freezes her pool, and
 // Air comes back down out of her own home onto the ice to be the ladder, because Air is the only
 // one who can jump three tiles back up out of the ice afterwards.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, until } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, leap, until } from '../../kit.mjs';
 
 const HALF = { fire: 11, water: 11, earth: 13, air: 10 };
 const pcx = (p) => p.x + HALF[p.element];
@@ -60,16 +60,33 @@ function* shelfJump(c) {
 }
 
 /** Walk to tile x, hopping whenever grounded (gets out of a dip, over a partner). */
-function* bound(c, x, hold = 14, max = 900) {
+function* bound(c, x, hold = 30, max = 900) {
   const goal = x * TILE + TILE / 2;
   let h = 0;
+  let released = true;
   for (let t = 0; t < max; t++) {
     const d = goal - c.cx;
     if (Math.abs(d) < 6 && c.me.grounded === 1) return;
-    if (c.me.grounded === 1 && Math.abs(d) > 6) h = h > 0 ? h : hold;
-    yield (d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0) | (h-- > 0 ? IN_JUMP : 0);
+    if (c.me.grounded === 1 && released && h <= 0) { h = hold; released = false; }
+    let bits = d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0;
+    if (h > 0) { bits |= IN_JUMP; h--; } else released = true;
+    yield bits;
   }
   throw new Error(`${c.me.element} could not bound to ${x} (at ${c.tx.toFixed(1)})`);
+}
+
+/** A full jump towards tile x, steering until over it, then down. */
+function* hopTo(c, x) {
+  const goal = x * TILE + TILE / 2;
+  for (let t = 0; t < 30; t++) yield 0; // release whatever was held
+  for (let t = 0; t < 200; t++) {
+    const d = goal - c.cx;
+    let bits = d > 4 ? IN_RIGHT : d < -4 ? IN_LEFT : 0;
+    if (t < 30) bits |= IN_JUMP;
+    yield bits;
+    if (t > 5 && c.me.grounded === 1) return;
+  }
+  throw new Error(`${c.me.element} did not land after hopping to ${x}`);
 }
 
 /** Drop down through the one-way tile I stand on. */
@@ -85,98 +102,144 @@ function* dropThrough(c) {
 const frozen = (c) => c.ent('pool').s.on === 1;
 const abOpen = (c) => c.ent('gate_ab').s.open >= 90;
 const bcOpen = (c) => c.ent('gate_bc').s.open >= 90;
+const LAVA = 2, POOL = 15, MUD = 26, AB = 10, BC = 24, KEY = 5, PAD = 29, KITE = 31;
+const X = { fire: 7, water: 18, air: 33, earth: 34 };
+const MID = 20; // the middle hall, where the stacks are built for the mud and the ice
+const onHeadOf = (c, el) => {
+  const p = c.player(el);
+  return p.grounded === 1 && Math.abs(p.y + (p.element === 'air' ? 28 : 30) - c.me.y) < 3 && Math.abs(pcx(p) - c.cx) < 20;
+};
+
+/** From Water's home (B) across Earth's dip to tile x in Earth's home (C). */
+function* bToC(c, x) {
+  yield* go(c, BC - 1);
+  yield* go(c, MUD);
+  yield* bound(c, x);
+}
+/** From Earth's home (C) back over his dip into Water's home. */
+function* cToB(c, x) {
+  yield* go(c, MUD);
+  yield* bound(c, BC - 1);
+  yield* go(c, x);
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  // 1. Fire lifts Earth into Fire's home: the heavy key there latches the way from Water's home to Earth's
+  yield* mount(c, 'fire');
+  c.flag('e-on-f');
+  yield* ride(c, 'fire', () => c.has('f-at-lava'), 4000, 'Fire to wade into the lava');
+  yield* shelfJump(c);
+  c.flag('e-in-a');
+  yield* bound(c, KEY);
+  yield* until(c, () => bcOpen(c), 0, 300, 'the door B-C to latch');
+  // 2. through Water's home to his own (Air holds the door A-B), and straight back down into his mud
+  yield* until(c, () => abOpen(c), 0, 3000, 'the door A-B');
+  yield* go(c, AB - 1);
+  yield* hopTo(c, AB + 1); // over the sludge
+  yield* go(c, POOL - 2);
+  yield* go(c, POOL);
+  yield* bound(c, POOL + 3);
+  yield* bToC(c, MUD);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === SHELF * TILE, 0, 120, 'the mud shelf');
+  yield* dropThrough(c);
+  c.flag('e-in-mud');
+  // 3. Earth lifts Water into his home, where her freeze pad is
+  yield* go(c, MID + 1, { noHop: true });
+  yield* until(c, () => c.has('w-mid'), 0, 4000, 'Water to come over');
+  c.flag('e-ready-w');
+  yield* until(c, () => onHeadOf(c, 'water'), 0, 600, 'Water to climb on');
+  yield* go(c, MUD, { noHop: true });
+  c.flag('e-at-mud');
+  yield* until(c, () => c.has('w-in-c'), 0, 900, 'Water to go up');
+  // 4. the last one down: onto Air, who stands on the ice
+  yield* go(c, MID + 2, { noHop: true });
+  yield* until(c, () => c.has('a-ready'), 0, 4000, 'Air to come down onto the ice');
+  yield* mount(c, 'air');
+  c.flag('e-on-a');
+  yield* ride(c, 'air', () => c.has('a-at-ice'), 2000, 'Air to stand under the pool shelf');
+  yield* shelfJump(c);
+  c.flag('e-in-b');
+  yield* bound(c, POOL + 3);
+  yield* bToC(c, X.earth);
+};
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  // 1. onto Fire's head; Fire wades into the lava under his own home; up into it
-  yield* mount(c, 'fire');
-  c.flag('a-up');
-  yield* ride(c, 'fire', () => c.has('f-at-lava'), 4000, 'Fire to wade into the lava');
+  // 1. Water lifts Air into her home; once Earth has latched the door B-C, on to the turbine
+  yield* mount(c, 'water');
+  c.flag('a-on-w');
+  yield* ride(c, 'water', () => c.has('w-at-pool'), 4000, 'Water to wade in');
   yield* shelfJump(c);
-  c.flag('a-in-a');
-  // 2. out of the dip to the turbine, and keep it spinning: it holds the way B -> C open
-  yield* bound(c, 4);
-  yield* until(c, () => c.has('f-home') && frozen(c), 0, 6000, 'Fire home and the pool frozen');
-  // 3. out of Fire's home into Water's (Earth holds that door), down through the pool shelf onto the ice
-  yield* until(c, () => abOpen(c), 0, 600, 'the door A-B');
-  yield* go(c, 12, { noHop: true });
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === SHELF * TILE, 0, 120, 'landing on the pool shelf');
-  c.flag('a-past-ab');
+  c.flag('a-in-b');
+  yield* bound(c, POOL + 3);
+  yield* until(c, () => bcOpen(c), 0, 3000, 'the door B-C');
+  yield* bToC(c, KITE);
+  // 2. keep the turbine turning (it holds the door A-B) until Fire is home and the pool is ice
+  yield* until(c, () => c.has('f-home') && frozen(c), 0, 8000, 'Fire home and the pool frozen');
+  // 3. out of her own home, down through the pool shelf onto the ice, out to the middle hall
+  yield* cToB(c, POOL);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === SHELF * TILE, 0, 120, 'the pool shelf');
   yield* dropThrough(c);
-  // 4. out to the middle hall so Water can climb on; back onto the ice under the shelf
-  yield* go(c, 16);
+  yield* go(c, MID);
   c.flag('a-ready');
-  yield* until(c, () => onHeadOf(c, 'water'), 0, 900, 'Water to climb on');
-  yield* go(c, 12, { noHop: true });
+  yield* until(c, () => onHeadOf(c, 'earth'), 0, 900, 'Earth to climb on');
+  yield* go(c, POOL, { noHop: true });
   c.flag('a-at-ice');
-  yield* until(c, () => c.has('w-in-b'), 0, 900, 'Water to go up');
-  // 5. and up out of the ice alone: nobody else jumps that high
+  yield* until(c, () => c.has('e-in-b'), 0, 900, 'Earth to go up');
+  // 4. and up out of the ice alone: nobody else jumps that high
   yield* shelfJump(c);
-  yield* bound(c, 18);
-};
-const onHeadOf = (c, el) => {
-  const p = c.player(el);
-  return p.grounded === 1 && Math.abs(p.y + 30 - c.me.y) < 3 && Math.abs(pcx(p) - c.cx) < 20;
+  yield* bound(c, POOL + 3);
+  yield* until(c, () => c.player('earth').x > (BC + 2) * TILE, 0, 900, 'Earth ahead');
+  yield* bToC(c, X.air);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* until(c, () => c.has('a-up'), 0, 600, 'Air to climb on');
-  yield* go(c, 2, { noHop: true });
+  yield* until(c, () => c.has('e-on-f'), 0, 600, 'Earth to climb on');
+  yield* go(c, LAVA, { noHop: true });
   c.flag('f-at-lava');
-  yield* until(c, () => c.has('a-in-a'), 0, 600, 'Air to go up');
-  // back to the start; climb onto Water once she has lifted Earth
+  yield* until(c, () => c.has('e-in-a'), 0, 600, 'Earth to go up');
   yield* go(c, 6, { noHop: true });
   yield* until(c, () => c.has('w-ready-f'), 0, 3000, 'Water to come back');
   yield* mount(c, 'water');
-  c.flag('f-up');
+  c.flag('f-on-w');
   yield* ride(c, 'water', () => c.has('w-at-pool2'), 4000, 'Water to wade in');
   yield* shelfJump(c);
   c.flag('f-in-b');
-  // through the door Earth holds, into his own home
-  yield* until(c, () => abOpen(c), 0, 3000, 'the door A-B');
-  yield* bound(c, 10);
-  yield* go(c, 6);
+  // through the door Air holds, over the sludge, into his own home
+  yield* until(c, () => abOpen(c) && c.player('earth').x > (BC + 1) * TILE, 0, 3000, 'the door A-B, and Earth through');
+  yield* bound(c, POOL - 2);
+  yield* go(c, AB + 1);
+  yield* hopTo(c, AB - 1); // over the sludge
+  yield* go(c, X.fire);
   c.flag('f-home');
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* until(c, () => c.has('e-up'), 0, 600, 'Earth to climb on');
-  yield* go(c, 12, { noHop: true });
+  yield* until(c, () => c.has('a-on-w'), 0, 600, 'Air to climb on');
+  yield* go(c, POOL, { noHop: true });
   c.flag('w-at-pool');
-  yield* until(c, () => c.has('e-in-b'), 0, 600, 'Earth to go up');
+  yield* until(c, () => c.has('a-in-b'), 0, 600, 'Air to go up');
   yield* go(c, 8, { noHop: true });
   c.flag('w-ready-f');
-  yield* until(c, () => c.has('f-up'), 0, 3000, 'Fire to climb on');
-  yield* go(c, 12, { noHop: true });
+  yield* until(c, () => c.has('f-on-w'), 0, 3000, 'Fire to climb on');
+  yield* go(c, POOL, { noHop: true });
   c.flag('w-at-pool2');
   yield* until(c, () => c.has('f-in-b'), 0, 600, 'Fire to go up');
-  // the last one down: freeze the pool and climb onto Air
-  yield* go(c, 18);
+  // over to the mud, onto Earth, up into his home and onto the freeze pad
+  yield* go(c, MID - 1);
+  c.flag('w-mid');
+  yield* until(c, () => c.has('e-ready-w'), 0, 4000, 'Earth to come out of the mud');
+  yield* mount(c, 'earth');
+  c.flag('w-on-e');
+  yield* ride(c, 'earth', () => c.has('e-at-mud'), 2000, 'Earth to wade into the mud');
+  yield* shelfJump(c);
+  yield* bound(c, PAD);
   yield* until(c, () => frozen(c), 0, 60, 'the pool to freeze');
-  yield* until(c, () => c.has('a-ready'), 0, 3000, 'Air to come down');
-  yield* mount(c, 'air');
-  yield* ride(c, 'air', () => c.has('a-at-ice'), 2000, 'Air to stand under the shelf');
-  yield* shelfJump(c);
-  c.flag('w-in-b');
-  yield* bound(c, 15);
-};
-
-/** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
-  yield* mount(c, 'water');
-  c.flag('e-up');
-  yield* ride(c, 'water', () => c.has('w-at-pool'), 4000, 'Water to wade in');
-  yield* shelfJump(c);
-  c.flag('e-in-b');
-  yield* until(c, () => bcOpen(c), 0, 3000, 'the door B-C');
-  yield* bound(c, 15);
-  yield* go(c, 20);
-  yield* bound(c, 24);
-  yield* go(c, 26);
-  yield* until(c, () => c.has('a-past-ab') && c.has('f-home'), 0, 6000, 'Fire and Air through the door A-B');
-  yield* go(c, 29);
+  c.flag('w-in-c');
+  yield* cToB(c, X.water);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
