@@ -1,0 +1,159 @@
+{
+ "id": "underfoot",
+ "name": "Underfoot",
+ "order": 439,
+ "description": "Every climb leaves somebody standing in the pool below.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 2700,
+ "hints": [
+  "Only a pool's owner can stand under its hole, so whoever is the ladder stays behind.",
+  "The cages past the lava are the only ways up that need nobody underneath, and only Earth on a pan pulls one up.",
+  "Downstairs Earth climbs Water first and Fire lifts Water. Upstairs it is the other way round: Water climbs Earth first."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "###################.........##.........#",
+  "###################.........##.........#",
+  "###################.........##.........#",
+  "#.................####=########=###=#..#",
+  "#.......................#........#..#..#",
+  "#...................................#.##",
+  "###..#=####=####=####=M#M###=##L#L==#.##",
+  "###..#.......##.......###......###.#####",
+  "###.##.........................###.#####",
+  "###.##M####W#WW#.#==#LLLL#=#=#####.#####",
+  "##################..######.#######.#####",
+  "###################................#####",
+  "####################...............#####",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "earth": [
+   9,
+   15
+  ],
+  "water": [
+   15,
+   15
+  ],
+  "fire": [
+   19,
+   15
+  ]
+ },
+ "entities": [
+  {
+   "id": "rope",
+   "type": "pulley",
+   "x": 3,
+   "y": 13,
+   "w": 1,
+   "to": [
+    28,
+    16
+   ],
+   "range": 3,
+   "weights": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "rope2",
+   "type": "pulley",
+   "x": 37,
+   "y": 10,
+   "w": 1,
+   "to": [
+    35,
+    13
+   ],
+   "range": 3,
+   "weights": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "gem_earth",
+   "type": "gem",
+   "x": 7,
+   "y": 14,
+   "element": "earth"
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "x": 9,
+   "y": 10,
+   "element": "water"
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "x": 31,
+   "y": 9,
+   "element": "fire"
+  },
+  {
+   "id": "sign_ladder",
+   "type": "sign",
+   "x": 15,
+   "y": 14,
+   "text": "The ladder stays below."
+  },
+  {
+   "id": "sign_pan",
+   "type": "sign",
+   "x": 6,
+   "y": 10,
+   "text": "Only Earth outweighs a cage."
+  },
+  {
+   "id": "cp_west",
+   "type": "checkpoint",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "id": "cp_east",
+   "type": "checkpoint",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "id": "exit_earth",
+   "type": "exit",
+   "x": 38,
+   "y": 10,
+   "element": "earth"
+  },
+  {
+   "id": "exit_water",
+   "type": "exit",
+   "x": 25,
+   "y": 8,
+   "element": "water"
+  },
+  {
+   "id": "exit_fire",
+   "type": "exit",
+   "x": 33,
+   "y": 8,
+   "element": "fire"
+  }
+ ]
+}
