@@ -1,0 +1,163 @@
+{
+  "id": "wading_home",
+  "name": "Wading Home",
+  "order": 440,
+  "description": "Every home stands over its owner's own liquid. You can lift anyone into yours, except yourself.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Whoever stands in their own liquid can lift a partner up through the shelf above it. Nobody else can stand there, so nobody is ever lifted into their own home.",
+    "The heavy plate in Fire's home is the only thing that opens the way into Earth's home. Air's turbine in Earth's home holds the door between Fire's home and Water's, and Water's freeze pad is up there too.",
+    "Earth goes up into Fire's home first. Whoever is last down climbs Air on the frozen pool: only Air can jump back out of the ice, so she has to come down for them."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#..................................#####",
+    "#..................................#####",
+    "#..................................#####",
+    "#...######S###...########...############",
+    "#...#.....####...#......#...############",
+    "##=##.....#####=##......##=#############",
+    "#...........................############",
+    "#...........................############",
+    "##L############W##########M#############",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      5,
+      19
+    ],
+    "water": [
+      8,
+      19
+    ],
+    "earth": [
+      9,
+      19
+    ],
+    "air": [
+      6,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "gate_ab",
+      "type": "door",
+      "x": 10,
+      "y": 12,
+      "h": 3
+    },
+    {
+      "id": "gate_bc",
+      "type": "door",
+      "x": 24,
+      "y": 12,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "id": "key_bc",
+      "type": "plate",
+      "x": 5,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "gate_bc"
+      ]
+    },
+    {
+      "id": "kite",
+      "type": "turbine",
+      "x": 31,
+      "y": 14,
+      "targets": [
+        "gate_ab"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 29,
+      "y": 14,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 15,
+      "y": 20,
+      "w": 1,
+      "duration": 1800
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 1,
+      "y": 18
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 14,
+      "y": 13
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 21,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 24,
+      "y": 19
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 7,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 18,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 33,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 34,
+      "y": 13
+    }
+  ]
+}
