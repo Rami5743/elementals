@@ -1072,3 +1072,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'each-pier-bridges-the-other-well': { kind: 'spine', note: "Two wells side by side, one of each player's own liquid, each under a lid flush with the floor, and each lid shut by the plate at the bottom of the OTHER well: whoever goes down into their own well bridges their partner's well and never their own, so every crossing needs the partner standing in the well you are not crossing, and a swap of banks can never be done by taking turns (after the first crossing both are on the same bank, and the second crosser needs help from the bank they have just left). The only thing that holds both lids is something lying on the one spot that touches both plates, the sludge seam between the liquids where no body can stand: a crate floated there by its well's owner." },
 });
+
+// Coined while building Wading Home (2026-12-19).
+Object.assign(IDEAS, {
+  'last-ladder-must-be-the-flier': { kind: 'spine', note: "Every home stands on a shelf three tiles over its owner's own liquid, so whoever stands in that liquid can lift anybody into it except themself, and nobody is ever lifted into their own home: everyone gets home through somebody else's, and somebody is always left below with no owner to stand under them. A frozen pool is the one place where anyone can be the ladder, but the ladder is left standing on the ice, and only Air jumps three tiles back out of it (measured: 120 px against Fire's and Water's 86 and Earth's 76). So the last one up is always lifted by Air, who has to come back down out of her own home to do it, and whoever freezes the pool can never be that last one when the pad is upstairs." },
+});
