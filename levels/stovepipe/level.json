@@ -9,8 +9,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 3300,
+  "hints": [
+    "The ice at the top of the flue only melts against Fire. The wind won't lift him, but it lifts Air, and whatever stands on her head.",
+    "Once the ice is gone, the crate can't cross the hole. It can go down it, though. And the wind carries Air with one load, never two.",
+    "Push the crate down, then Fire drops after it and stands on the plate so Air can come down. She crawls under the wooden floor and jumps up into the crate. Whoever holds the plate is carried up last."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -93,6 +97,13 @@
       "y": 10,
       "w": 1,
       "h": 3
+    },
+    {
+      "id": "sign_calm",
+      "type": "sign",
+      "x": 1,
+      "y": 16,
+      "text": "Stand here and the flue goes still."
     },
     {
       "id": "gem_fire",
