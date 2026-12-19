@@ -2,15 +2,15 @@
 
 ## Design
 Fire + Air. Fire riding Air up a thermal melts its ice cap with his head; the hole left is what the
-crate can't cross, so it goes down the flue, Fire follows to still the wind, and the stack
-Air–crate–Fire rides both flues so Fire's head meets the second cap, and the crate ends on the loft key.
+crate can't cross, so it goes down the flue, Fire follows to hold the calm plate, and Air carries the
+crate up across to the key ledge, then comes back down for the exits under the floor.
 
 ## Passes
-level.json validates (map v2: wooden lower floor over a crawl, calm plate downstairs, loft + key).
-Probed on v1: the tower melts the lid; the pocket pickup under `=` works; the crate falls down the flue.
+check: solved in 19.1 s, co-op checks pass. Measured: 1.54 lifts Air+Fire and Air+crate but NOT
+Air+crate+Fire (hovers); at 1.6+ Fire can't fall down the flue. The second flue/loft was dropped.
 
 ## Fails
-Solution for v2 not written yet.
+Too short (19.1 s < 20). No NOTES, gems, shortcuts or recovery yet.
 
 ## Next
-Write solution.mjs for v2 (ride 1, push, Fire down to calm, Air down + pickup, stack, flue 2, deposit).
+Add a real phase (see DESIGN.md), gems via tools/gem-spots.mjs, shortcuts, recovery.mjs, NOTES.
