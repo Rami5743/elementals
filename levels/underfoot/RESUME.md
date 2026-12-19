@@ -16,10 +16,12 @@ exit, pan well with a stair). HL and HM -> the loft L (exits for Fire and Water;
 Drops with a 1-deep pit at the foot (4 tiles: no head-jump climbs back) for recovery.
 
 ## What passes
-level.json validates (map as planned).
+check: no problems, but solved in 8.2 s (far under the 20 s floor). Mechanics proven: Earth climbs
+Water's head out of the water hole, Water climbs Fire's out of the lava hole, the cage lifts Fire
+with Earth on the pan.
 
 ## What fails
-No solution yet.
+Too short: needs a second phase of puzzle (not walking). No gems, no shortcuts, no NOTES yet.
 
 ## Next
-Write solution.mjs: Earth on Water (HW), Water on Fire (HL), Fire in the cage.
+Add a phase: design so the same rule (ladders stay below) bites twice.
