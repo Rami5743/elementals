@@ -41,8 +41,8 @@ export function* beLadder(c, x) {
   yield* center(c, x);
 }
 
-/** @type {import('../../kit.mjs').Script} */
-export const earth = function* (c) {
+/** Earth downstairs: up Water's head, then the first pan under Fire's cage; ends in the west loft. */
+export function* earthDownstairs(c) {
   // 1. his gem while Water comes; then up her head out of her pool
   yield* go(c, 7);
   yield* jump(c, 0);
@@ -59,9 +59,15 @@ export const earth = function* (c) {
   yield* jump(c, -1, { steerUntil: 3 });
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing on the pan');
   yield* until(c, () => c.has('fireOff'), 0, FOREVER, 'Fire off the first cage');
-  // 3. out of the well and along the loft to his mud (hopping over Water where it is high enough)
+  // 3. out of the well
   yield* jump(c, 1, { steerUntil: 4 });
   yield* jump(c, 1, { steerUntil: 5 });
+}
+
+/** @type {import('../../kit.mjs').Script} */
+export const earth = function* (c) {
+  yield* earthDownstairs(c);
+  // along the loft to his mud (hopping over Water where it is high enough)
   yield* go(c, 22);
   yield* center(c, 22);
   c.flag('earthInMud');
@@ -83,8 +89,8 @@ export const earth = function* (c) {
   yield* until(c, () => false, 0, FOREVER, 'home');
 };
 
-/** @type {import('../../kit.mjs').Script} */
-export const water = function* (c) {
+/** Water downstairs: Earth's ladder, then up Fire's head into the west loft. */
+export function* waterDownstairs(c) {
   // 1. through her crawl and pool, out onto Earth's bank; carry him under the hole
   yield* go(c, 10);
   c.flag('waterOnBank');
@@ -106,6 +112,11 @@ export const water = function* (c) {
   yield* go(c, 9);
   yield* jump(c, 0);
   yield* go(c, 13);
+}
+
+/** @type {import('../../kit.mjs').Script} */
+export const water = function* (c) {
+  yield* waterDownstairs(c);
   // 4. upstairs she goes first, on Earth's head out of his mud
   yield* until(c, () => c.has('earthInMud'), 0, FOREVER, 'Earth in his mud');
   yield* go(c, 21, { noHop: true });
@@ -116,8 +127,8 @@ export const water = function* (c) {
   yield* until(c, () => false, 0, FOREVER, 'home');
 };
 
-/** @type {import('../../kit.mjs').Script} */
-export const fire = function* (c) {
+/** Fire downstairs: Water's ladder, then the first cage; ends in the east loft beside the lava. */
+export function* fireDownstairs(c) {
   // 1. Water's ladder out of his lava
   yield* go(c, 20);
   c.flag('fireOnBank');
@@ -132,6 +143,11 @@ export const fire = function* (c) {
   yield* until(c, () => cageUp(c, 'rope', 13), 0, FOREVER, 'the first cage at the top');
   yield* go(c, 30);
   c.flag('fireOff');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+export const fire = function* (c) {
+  yield* fireDownstairs(c);
   // 3. Earth's ladder out of the upstairs lava
   c.flag('fireOnBank2');
   yield* until(c, () => c.has('earthAboard2'), 0, FOREVER, 'Earth on his head');
@@ -150,13 +166,111 @@ export const fire = function* (c) {
   yield* until(c, () => false, 0, FOREVER, 'home');
 };
 
+// ---- shortcuts that must fail ---------------------------------------------------------------
+
+/** Upstairs, Fire carries Earth on his head through the lava to the second cage instead of being
+ *  his ladder: the crawl's roof scrapes Earth off onto the dry sill, and the bay stays Fire's. */
+const ferry = {
+  fire: function* (c) {
+    yield* fireDownstairs(c);
+    yield* until(c, () => c.has('earthAboard2'), 0, FOREVER, 'Earth on his head');
+    yield* go(c, 35, { noHop: true });
+    yield* until(c, () => false, 0, FOREVER, 'waiting in the bay');
+  },
+  earth: function* (c) {
+    yield* earthDownstairs(c);
+    yield* go(c, 22);
+    yield* center(c, 22);
+    c.flag('earthInMud');
+    yield* until(c, () => c.has('waterUp2'), 0, FOREVER, 'Water up into the top room');
+    yield* go(c, 29);
+    yield* climbOn(c, 1, 30);
+    c.flag('earthAboard2');
+    // stay aboard and be carried: he has to end up in the bay beside the second cage
+    yield* until(c, () => c.tx >= 34.5, 0, 900, 'being carried into the second bay');
+  },
+  water: function* (c) {
+    yield* waterDownstairs(c);
+    yield* until(c, () => c.has('earthInMud'), 0, FOREVER, 'Earth in his mud');
+    yield* go(c, 21, { noHop: true });
+    yield* climbOn(c, 1, 22);
+    yield* upThrough(c, 22, 10);
+    c.flag('waterUp2');
+    yield* go(c, 25);
+    yield* until(c, () => false, 0, FOREVER, 'home');
+  },
+};
+
+/** Upstairs, Earth climbs Fire first, the order that worked downstairs: then nobody is left in the
+ *  mud for Water to climb, and her room is the one only the mud hole reaches. */
+const earthFirstAgain = {
+  fire: function* (c) {
+    yield* fireDownstairs(c);
+    yield* until(c, () => c.has('earthAboard2'), 0, FOREVER, 'Earth on his head');
+    yield* beLadder(c, 31);
+    c.flag('fireUnderHole2');
+    yield* until(c, () => c.has('earthUp2'), 0, FOREVER, 'Earth up');
+    yield* go(c, 35);
+    c.flag('fireOnCage2');
+    yield* until(c, () => cageUp(c, 'rope2', 10), 0, FOREVER, 'the second cage at the top');
+    yield* go(c, 33);
+    yield* until(c, () => false, 0, FOREVER, 'home');
+  },
+  earth: function* (c) {
+    yield* earthDownstairs(c);
+    yield* go(c, 29); // straight through his mud, without stopping for Water
+    yield* climbOn(c, 1, 30);
+    c.flag('earthAboard2');
+    yield* until(c, () => c.has('fireUnderHole2'), 0, FOREVER, 'Fire under the hole');
+    yield* upThrough(c, 31, 10);
+    c.flag('earthUp2');
+    yield* go(c, 36);
+    yield* until(c, () => c.has('fireOnCage2'), 0, FOREVER, 'Fire on the second cage');
+    yield* go(c, 37);
+    yield* until(c, () => false, 0, FOREVER, 'home');
+  },
+  water: function* (c) {
+    yield* waterDownstairs(c);
+    // she can only stand at the mud's edge: with nobody in it, there is no head under the hole
+    yield* go(c, 21, { noHop: true });
+    yield* until(c, () => c.bottom <= ROW(10), 0, 900, 'a ladder in the mud to climb into her room');
+  },
+};
+
+/** Fire and Water stack in the pit under the loft's drop and climb back up it: the pit is one tile
+ *  deep, so the drop is four tiles and a jump off a head falls short. */
+const climbTheDrop = {
+  fire: function* (c) {
+    yield* go(c, 16, { noHop: true });
+    yield* center(c, 16);
+    c.flag('fireInPit');
+    yield* until(c, () => false, 0, FOREVER, 'standing in the pit');
+  },
+  water: function* (c) {
+    yield* until(c, () => c.has('fireInPit'), 0, FOREVER, 'Fire in the pit');
+    yield* go(c, 15);
+    yield* jump(c, 1, { steerUntil: 16, hold: 4 });
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing on Fire');
+    yield* center(c, 16);
+    yield* jump(c, 0);
+    yield* until(c, () => c.bottom <= ROW(13) && c.me.grounded === 1, 0, 200, 'landing in the loft');
+  },
+  earth: function* (c) {
+    yield* until(c, () => false, 0, FOREVER, 'waiting');
+  },
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire carries Earth over the upstairs lava to the second cage', scripts: ferry, maxTicks: 3000 },
+        { name: 'upstairs, Earth climbs Fire first, as downstairs', scripts: earthFirstAgain, maxTicks: 3000 },
+        { name: 'Fire and Water climb back up the loft\'s drop from the pit', scripts: climbTheDrop, maxTicks: 1200 },
+      ],
     },
   ],
   roles: {
