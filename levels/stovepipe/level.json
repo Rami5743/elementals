@@ -95,6 +95,20 @@
       "h": 3
     },
     {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 4,
+      "y": 15
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 29,
+      "y": 10
+    },
+    {
       "id": "exit_fire",
       "type": "exit",
       "element": "fire",

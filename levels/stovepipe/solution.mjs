@@ -8,6 +8,12 @@ function* down(c) {
   yield* until(c, () => c.me.grounded === 1, 0, 240, 'landing after the drop');
 }
 
+// True while Fire stands squarely on Air's head.
+const fireAboard = (c) => {
+  const f = c.player('fire'), a = c.player('air');
+  return f.grounded === 1 && Math.abs(f.y + 30 - a.y) <= 2 && Math.abs(f.x + 11 - (a.x + 10)) < 12;
+};
+
 const UPPER = 11 * TILE; // feet on the upper hall floor
 const LOFT = 5 * TILE; // feet on the loft floor
 
@@ -37,6 +43,7 @@ const fire = function* (c) {
   yield* waitFlag(c, 'airReady');
   yield* climbOnto(c, 'air');
   c.flag('mounted');
+  yield* ride(c, () => c.player('air').x + 10 > 12.3 * TILE, 300, 'carried to the flue');
   yield* centre(c, 12, () => c.ent('lid').s.gone, 900, 'the cap to melt');
   yield* until(c, () => c.bottom < UPPER - 8, 0, 300, 'rise above the upper floor');
   yield* until(c, () => c.me.grounded === 1 && c.tx < 11.5, IN_LEFT, 300, 'step off west');
@@ -49,6 +56,8 @@ const fire = function* (c) {
   yield* go(c, 12, { noHop: true, tol: 2 });
   yield* until(c, () => c.bottom > 15 * TILE, 0, 300, 'fall down the flue');
   yield* until(c, () => c.me.grounded === 1, 0, 400, 'land at the foot');
+  yield* go(c, 4, { noHop: true });
+  yield* jump(c, 0); // the gem over the plate
   yield* go(c, 5, { noHop: true });
   c.flag('calm1');
   // 4. let the wind back once Air is under the crate
@@ -60,9 +69,10 @@ const fire = function* (c) {
   c.flag('calm2');
   // 6. Air comes down empty; climb on and ride up last
   yield* waitFlag(c, 'airOut');
-  yield* go(c, 10, { noHop: true });
+  yield* go(c, 8, { noHop: true });
   yield* climbOnto(c, 'air');
   c.flag('mounted2');
+  yield* ride(c, () => c.player('air').x + 10 > 12.3 * TILE, 300, 'carried to the flue');
   yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'second ride');
   yield* until(c, () => c.me.grounded === 1 && c.tx > 13.5, IN_RIGHT, 300, 'step off east');
   yield* waitFlag(c, 'airInTunnel');
@@ -76,9 +86,10 @@ const fire = function* (c) {
 
 const air = function* (c) {
   // 1. carry Fire up the flue
-  yield* go(c, 11);
+  yield* go(c, 10);
   c.flag('airReady');
   yield* waitFlag(c, 'mounted');
+  yield* until(c, () => fireAboard(c), 0, 300, 'Fire aboard');
   yield* until(c, () => c.tx >= 12.3, IN_RIGHT, 120, 'into the flue');
   yield* centre(c, 12, () => c.bottom < UPPER - 8 && c.ent('lid').s.gone, 900, 'rise');
   yield* waitFlag(c, 'fireUp');
@@ -114,9 +125,10 @@ const air = function* (c) {
   yield* until(c, () => c.bottom > 15 * TILE, 0, 300, 'drop into the flue again');
   yield* until(c, () => c.me.grounded === 1, 0, 300, 'land at the foot');
   // 6. step out of the column, carry Fire up last
-  yield* go(c, 11, { noHop: true });
+  yield* go(c, 10, { noHop: true });
   c.flag('airOut');
   yield* waitFlag(c, 'mounted2');
+  yield* until(c, () => fireAboard(c), 0, 300, 'Fire aboard');
   yield* until(c, () => c.tx >= 12.3, IN_RIGHT, 120, 'into the flue');
   yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'second ride');
   yield* until(c, () => c.me.grounded === 1 && c.tx > 15.2, IN_RIGHT, 300, 'step off east');
@@ -128,6 +140,8 @@ const air = function* (c) {
   yield* go(c, 19, { noHop: true });
   yield* jump(c, 1, { steerUntil: 21.5 });
   c.flag('airInTunnel');
+  yield* go(c, 29, { noHop: true });
+  yield* jump(c, 0); // the gem in the corner
   yield* go(c, 27, { noHop: true });
 };
 
