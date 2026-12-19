@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 344 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 345 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (117)
+## 2 players — this repo (118)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -495,6 +495,10 @@ Totals: 79 campaign levels, 344 in this repo, of which 11 now ship in the campai
   - idea: two wells whose lids are wired crosswise: the plate at the bottom of your own well shuts your partner's lid, never yours, so taking turns can never swap two players' banks, and the only thing that holds both lids is a crate floated onto the strip of sludge between the two plates.
   - ideas: each-pier-bridges-the-other-well, seam-is-two-keys, quorum, float-moves-only-for-its-wader, twist-stranding
   - features: ent:box ent:door ent:plate opt:invert:door opt:required:2 opt:wide-door tile:lava tile:one-way tile:slope tile:sludge tile:water
+- **Stovepipe** `stovepipe` (2p: fire+air) core=`the-cap-opens-only-under-fire-on-air-and-the-calm-keeper-rides-last` challenge=mind par=3300
+  - idea: a thermal capped with ice that only opens under a tower with Fire on top, and a lift that carries one load at a time, so whoever stills the wind for Air's descents is carried up last.
+  - ideas: crown-melts-the-cap, calm-keeper-rides-last, crate-worn-as-a-hat, wind-off-enables-descent, twist-backwards
+  - features: ent:box ent:door ent:fan ent:ice ent:plate opt:fan:hang-time opt:invert:fan tile:one-way tile:sludge
 
 ## 2 players — campaign (34)
 
