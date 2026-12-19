@@ -123,8 +123,8 @@ function* cToB(c, x) {
   yield* go(c, x);
 }
 
-/** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+/** Earth's part; `ladder` is whoever stands on the ice for him at the end (Air, in the solution). */
+const makeEarth = (ladder) => function* (c) {
   // 1. Fire lifts Earth into Fire's home: the heavy key there latches the way from Water's home to Earth's
   yield* mount(c, 'fire');
   c.flag('e-on-f');
@@ -157,14 +157,17 @@ const earth = function* (c) {
   // 4. the last one down: onto Air, who stands on the ice
   yield* until(c, () => c.has('a-ready'), 0, 4000, 'Air to come down onto the ice');
   yield* go(c, MID + 2, { noHop: true });
-  yield* mount(c, 'air');
+  yield* mount(c, ladder);
   c.flag('e-on-a');
-  yield* ride(c, 'air', () => c.has('a-at-ice'), 2000, 'Air to stand under the pool shelf');
+  yield* ride(c, ladder, () => c.has('a-at-ice'), 2000, 'the ladder to stand under the pool shelf');
   yield* shelfJump(c);
   c.flag('e-in-b');
   yield* bound(c, POOL + 3);
   yield* bToC(c, X.earth);
 };
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = makeEarth('air');
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
@@ -253,27 +256,28 @@ const water = function* (c) {
 // Shortcuts that must fail
 // ---------------------------------------------------------------------------------------------
 
-// 1. Fire goes up last, on Air on the ice, so that Earth never has to come back down. Water rides
-//    Fire into his home instead, walks round to the freeze pad and home. It fails because Air
-//    cannot be in two places: the door A-B is open only while she turns the turbine, and she is
-//    the ladder on the ice.
-function* earthStaysHome(c) {
-  yield* mount(c, 'fire');
-  c.flag('e-on-f');
-  yield* ride(c, 'fire', () => c.has('f-at-lava'), 4000, 'Fire to wade into the lava');
-  yield* shelfJump(c);
-  c.flag('e-in-a');
-  yield* bound(c, KEY);
-  yield* until(c, () => abOpen(c), 0, 3000, 'the door A-B');
-  yield* go(c, AB - 1);
-  yield* hopTo(c, AB + 1);
-  yield* go(c, POOL - 2);
-  yield* go(c, POOL);
-  yield* bound(c, POOL + 3);
-  yield* bToC(c, X.earth);
-  c.flag('e-home');
+// 1. Fire, not Air, is the ladder on the ice: Air keeps her turbine and never comes back down.
+//    Earth gets up on Fire's head, and Fire is left on the ice: only Air jumps three tiles out of it.
+function* fireLaddersOnTheIce(c) {
+  yield* until(c, () => c.has('e-on-f'), 0, 600, 'Earth to climb on');
+  yield* go(c, LAVA, { noHop: true });
+  c.flag('f-at-lava');
+  yield* until(c, () => c.has('e-in-a'), 0, 600, 'Earth to go up');
+  yield* go(c, 6, { noHop: true });
+  yield* until(c, () => frozen(c) && c.has('w-in-c'), 0, 6000, 'the pool to freeze');
+  yield* go(c, MID);
+  c.flag('a-ready');
+  yield* until(c, () => onHeadOf(c, 'earth'), 0, 900, 'Earth to climb on');
+  yield* go(c, POOL, { noHop: true });
+  c.flag('a-at-ice');
+  yield* until(c, () => c.has('e-in-b'), 0, 900, 'Earth to go up');
+  for (let i = 0; i < 8 && c.bottom > SHELF * TILE; i++) {
+    for (let t = 0; t < 60; t++) yield t < 30 ? IN_JUMP : 0;
+  }
+  if (c.bottom > SHELF * TILE) throw new Error('fire could not jump out of the ice: he is stranded below');
+  yield* bound(c, POOL - 2);
 }
-function* airTurnsThenLadders(c) {
+function* airKeepsTheTurbine(c) {
   yield* mount(c, 'water');
   c.flag('a-on-w');
   yield* ride(c, 'water', () => c.has('w-at-pool'), 4000, 'Water to wade in');
@@ -282,66 +286,23 @@ function* airTurnsThenLadders(c) {
   yield* bound(c, POOL + 3);
   yield* until(c, () => bcOpen(c), 0, 3000, 'the door B-C');
   yield* bToC(c, KITE);
-  yield* until(c, () => c.has('w-home') && frozen(c), 0, 8000, 'Water home and the pool frozen');
-  yield* cToB(c, POOL);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === SHELF * TILE, 0, 120, 'the pool shelf');
-  yield* dropThrough(c);
-  yield* go(c, MID);
-  c.flag('a-ready');
-  yield* until(c, () => onHeadOf(c, 'fire'), 0, 900, 'Fire to climb on');
-  yield* go(c, POOL, { noHop: true });
-  c.flag('a-at-ice');
-  yield* until(c, () => c.has('f-in-b'), 0, 900, 'Fire to go up');
-  yield* shelfJump(c);
-  yield* bound(c, POOL + 3);
-  yield* bToC(c, X.air);
 }
-function* waterRidesFire(c) {
+function* waterLiftsOnlyAir(c) {
   yield* until(c, () => c.has('a-on-w'), 0, 600, 'Air to climb on');
   yield* go(c, POOL, { noHop: true });
   c.flag('w-at-pool');
   yield* until(c, () => c.has('a-in-b'), 0, 600, 'Air to go up');
-  yield* until(c, () => c.has('f-back'), 0, 3000, 'Fire to come back from the lava');
-  yield* go(c, 8, { noHop: true });
-  yield* mount(c, 'fire');
-  c.flag('w-on-f');
-  yield* ride(c, 'fire', () => c.has('f-at-lava2'), 4000, 'Fire to wade in again');
+  yield* go(c, MID - 1);
+  c.flag('w-mid');
+  yield* until(c, () => c.has('e-ready-w'), 0, 4000, 'Earth to come out of the mud');
+  yield* mount(c, 'earth');
+  c.flag('w-on-e');
+  yield* ride(c, 'earth', () => c.has('e-at-mud'), 2000, 'Earth to wade into the mud');
   yield* shelfJump(c);
-  c.flag('w-in-a');
-  yield* until(c, () => abOpen(c) && c.has('e-home'), 0, 4000, 'the door A-B');
-  yield* bound(c, AB - 1);
-  yield* hopTo(c, AB + 1);
-  yield* go(c, POOL - 2);
-  yield* go(c, POOL);
-  yield* bound(c, POOL + 3);
-  yield* bToC(c, PAD);
+  yield* bound(c, PAD);
   yield* until(c, () => frozen(c), 0, 60, 'the pool to freeze');
+  c.flag('w-in-c');
   yield* cToB(c, X.water);
-  c.flag('w-home');
-}
-function* fireGoesLast(c) {
-  yield* until(c, () => c.has('e-on-f'), 0, 600, 'Earth to climb on');
-  yield* go(c, LAVA, { noHop: true });
-  c.flag('f-at-lava');
-  yield* until(c, () => c.has('e-in-a'), 0, 600, 'Earth to go up');
-  yield* go(c, 6, { noHop: true });
-  c.flag('f-back');
-  yield* until(c, () => c.has('w-on-f'), 0, 3000, 'Water to climb on');
-  yield* go(c, LAVA, { noHop: true });
-  c.flag('f-at-lava2');
-  yield* until(c, () => c.has('w-in-a'), 0, 600, 'Water to go up');
-  yield* until(c, () => frozen(c), 0, 6000, 'the pool to freeze');
-  yield* go(c, MID - 2);
-  yield* until(c, () => c.has('a-ready'), 0, 3000, 'Air on the ice');
-  yield* mount(c, 'air');
-  yield* ride(c, 'air', () => c.has('a-at-ice'), 2000, 'Air under the shelf');
-  yield* shelfJump(c);
-  c.flag('f-in-b');
-  yield* bound(c, POOL - 2);
-  yield* go(c, AB + 1);
-  yield* until(c, () => abOpen(c), 0, 1200, 'the door A-B (Air has left the turbine to be the ladder)');
-  yield* hopTo(c, AB - 1);
-  yield* go(c, X.fire);
 }
 
 // 2. Fire is lifted into his own home by Water standing on the bank beside the lava instead of in it.
@@ -374,8 +335,8 @@ export const solutions = {
       scripts: { fire, water, earth, air },
       shortcuts: [
         {
-          name: 'Fire goes up last, on Air on the ice, and Earth never comes back down',
-          scripts: { fire: fireGoesLast, water: waterRidesFire, earth: earthStaysHome, air: airTurnsThenLadders },
+          name: 'Fire, not Air, is the ladder on the ice for Earth',
+          scripts: { fire: fireLaddersOnTheIce, water: waterLiftsOnlyAir, earth: makeEarth('fire'), air: airKeepsTheTurbine },
         },
         {
           name: 'Water lifts Fire into his own home from the bank beside the lava',
