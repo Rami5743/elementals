@@ -89,6 +89,15 @@ function* hopTo(c, x) {
   throw new Error(`${c.me.element} did not land after hopping to ${x}`);
 }
 
+/** Drop down through the one-way shelf onto the partner waiting directly below. */
+function* dropOnto(c, el) {
+  for (let t = 0; t < 200; t++) {
+    if (t > 4 && onHead(c, el)) return;
+    yield (t < 6 ? IN_DOWN : 0) | toward(c.cx, pcx(c.player(el)), 2);
+  }
+  throw new Error(`${c.me.element} did not land on ${el}`);
+}
+
 /** Drop down through the one-way tile I stand on. */
 function* dropThrough(c) {
   const y0 = c.bottom;
@@ -354,4 +363,11 @@ export const solutions = {
       air: 'Turns the turbine in Fire\'s home, then comes back down onto the ice to lift Water, and jumps out alone.',
     },
   },
+};
+
+// The parts, for recovery.mjs (the kit reads only `solutions`).
+export const parts = {
+  mount, ride, shelfJump, bound, hopTo, dropOnto, dropThrough, bToC, cToB, onHeadOf,
+  frozen, abOpen, bcOpen, makeEarth, fire, water, air, waterLiftsOnlyAir, airKeepsTheTurbine,
+  K: { LAVA, POOL, MUD, AB, BC, KEY, PAD, KITE, X, MID, SHELF },
 };
