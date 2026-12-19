@@ -16,10 +16,10 @@ exit, pan well with a stair). HL and HM -> the loft L (exits for Fire and Water;
 Drops with a 1-deep pit at the foot (4 tiles: no head-jump climbs back) for recovery.
 
 ## What passes
-Design only.
+level.json validates (map as planned).
 
 ## What fails
-No JSON yet.
+No solution yet.
 
 ## Next
-Write the generator, the level.json, validate with `node kit.mjs show underfoot`.
+Write solution.mjs: Earth on Water (HW), Water on Fire (HL), Fire in the cage.
