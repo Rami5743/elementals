@@ -16,13 +16,13 @@ exit, pan well with a stair). HL and HM -> the loft L (exits for Fire and Water;
 Drops with a 1-deep pit at the foot (4 tiles: no head-jump climbs back) for recovery.
 
 ## What passes
-check: no problems, 20.5 s, both phases. Downstairs Earth climbs Water (water hole), Water climbs
+check: no problems, 21.9 s, 3/3 gems, par 2700 (2x). novelty PASS (invented: every-ladder-stays-below). Downstairs Earth climbs Water (water hole), Water climbs
 Fire (lava hole), Fire rides cage 1 (Earth on pan 1 in the west loft). Upstairs (loft floor row 13)
 Water climbs Earth (mud hole, to T-west), Earth climbs Fire (lava hole, to T-east), Fire rides
 cage 2 (Earth on pan 2). Cage tops are gratings: a pulley rises through `=` (measured).
 
 ## What fails
-No gems, no shortcuts, no NOTES/meta/recovery yet. Par still 3600.
+No shortcut scripts, NOTES or recovery.mjs yet.
 
 ## Next
 gem-spots, shortcut scripts, novelty, NOTES, recovery.mjs.

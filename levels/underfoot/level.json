@@ -10,7 +10,7 @@
    "earth"
   ]
  ],
- "parTicks": 3600,
+ "parTicks": 2700,
  "hints": [
   "Only a pool's owner can stand under its hole, so whoever is the ladder stays behind.",
   "The cages past the lava are the only ways up that need nobody underneath, and only Earth on a pan pulls one up.",
@@ -86,6 +86,27 @@
     0,
     0.5
    ]
+  },
+  {
+   "id": "gem_earth",
+   "type": "gem",
+   "x": 7,
+   "y": 14,
+   "element": "earth"
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "x": 9,
+   "y": 10,
+   "element": "water"
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "x": 31,
+   "y": 9,
+   "element": "fire"
   },
   {
    "id": "exit_earth",

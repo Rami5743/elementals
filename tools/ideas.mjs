@@ -1072,3 +1072,8 @@ Object.assign(IDEAS, {
 Object.assign(IDEAS, {
   'each-pier-bridges-the-other-well': { kind: 'spine', note: "Two wells side by side, one of each player's own liquid, each under a lid flush with the floor, and each lid shut by the plate at the bottom of the OTHER well: whoever goes down into their own well bridges their partner's well and never their own, so every crossing needs the partner standing in the well you are not crossing, and a swap of banks can never be done by taking turns (after the first crossing both are on the same bank, and the second crosser needs help from the bank they have just left). The only thing that holds both lids is something lying on the one spot that touches both plates, the sludge seam between the liquids where no body can stand: a crate floated there by its well's owner." },
 });
+
+// Coined while building Underfoot (2026-12-19).
+Object.assign(IDEAS, {
+  'every-ladder-stays-below': { kind: 'spine', note: "Every way up is a one-tile hole over a pool, a body's height too high to jump, and only the pool's owner can stand under it, so every climb is a guest jumping off the owner's head and the owner always stays below: by ladders alone a party can never all get up, and exactly one is left at the bottom of every storey. What takes that last one up is a cage that only Fire can walk to (it stands past his lava) and only Earth's weight on its pan, up in the room above, can pull, so Earth must be up before Fire and Fire must be last, and that fixes who climbs whom. On a storey whose pools are different, the same rule gives the opposite order: downstairs Earth climbs Water's head first, upstairs Water has to climb Earth's." },
+});

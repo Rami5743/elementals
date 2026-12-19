@@ -43,7 +43,10 @@ export function* beLadder(c, x) {
 
 /** @type {import('../../kit.mjs').Script} */
 export const earth = function* (c) {
-  // 1. downstairs: up Water's head out of her pool
+  // 1. his gem while Water comes; then up her head out of her pool
+  yield* go(c, 7);
+  yield* jump(c, 0);
+  yield* go(c, 9);
   yield* until(c, () => c.has('waterOnBank'), 0, FOREVER, 'Water on the bank');
   yield* climbOn(c, 1, 10);
   c.flag('earthAboard');
@@ -99,7 +102,9 @@ export const water = function* (c) {
   yield* until(c, () => c.has('fireUnderHole'), 0, FOREVER, 'Fire under the hole');
   yield* upThrough(c, 21, 13);
   c.flag('waterUp');
-  // 3. out of Earth's way, where the loft is high enough for him to hop over her
+  // 3. her gem, then out of Earth's way, where the loft is high enough for him to hop over her
+  yield* go(c, 9);
+  yield* jump(c, 0);
   yield* go(c, 13);
   // 4. upstairs she goes first, on Earth's head out of his mud
   yield* until(c, () => c.has('earthInMud'), 0, FOREVER, 'Earth in his mud');
@@ -138,6 +143,8 @@ export const fire = function* (c) {
   yield* until(c, () => c.me.grounded === 1, 0, 60, 'standing on the second cage');
   c.flag('fireOnCage2');
   yield* until(c, () => cageUp(c, 'rope2', 10), 0, FOREVER, 'the second cage at the top');
+  yield* go(c, 31); // his gem, over the hole Earth came up
+  yield* jump(c, 0);
   yield* go(c, 33);
   c.flag('fireOff2');
   yield* until(c, () => false, 0, FOREVER, 'home');
