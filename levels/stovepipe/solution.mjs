@@ -1,5 +1,13 @@
 import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, until, wait, waitFlag, climbOnto, drop } from '../../kit.mjs';
 
+// Drop through the wooden ledge underfoot: hold Down until we are below it.
+function* down(c) {
+  const from = c.bottom;
+  yield 0;
+  for (let t = 0; t < 60 && c.bottom <= from + 4; t++) yield IN_DOWN;
+  yield* until(c, () => c.me.grounded === 1, 0, 240, 'landing after the drop');
+}
+
 const UPPER = 11 * TILE; // feet on the upper hall floor
 const LOFT = 5 * TILE; // feet on the loft floor
 
@@ -50,13 +58,20 @@ const fire = function* (c) {
   yield* waitFlag(c, 'airWantsDown');
   yield* go(c, 5, { noHop: true });
   c.flag('calm2');
-  yield* waitFlag(c, 'airLanded');
-  // 6. under the floor, through the gate behind Air
-  yield* go(c, 6, { noHop: true });
-  yield* drop(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom > 20 * TILE, 0, 100, 'into the crawl');
-  yield* until(c, () => c.player('air').x > 16 * TILE, 0, 600, 'Air ahead');
-  yield* go(c, 17, { noHop: true });
+  // 6. Air comes down empty; climb on and ride up last
+  yield* waitFlag(c, 'airOut');
+  yield* go(c, 10, { noHop: true });
+  yield* climbOnto(c, 'air');
+  c.flag('mounted2');
+  yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'second ride');
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 13.5, IN_RIGHT, 300, 'step off east');
+  yield* waitFlag(c, 'airInTunnel');
+  yield* go(c, 15, { noHop: true });
+  yield* down(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
+  yield* go(c, 19, { noHop: true });
+  yield* jump(c, 1, { steerUntil: 21.5 });
+  yield* go(c, 24, { noHop: true });
 };
 
 const air = function* (c) {
@@ -76,7 +91,7 @@ const air = function* (c) {
   yield* until(c, () => c.me.grounded === 1, 0, 300, 'land on the crate');
   // 3. under the floor, up under the crate, and up the flue with it
   yield* go(c, 11, { noHop: true });
-  yield* drop(c);
+  yield* down(c);
   yield* until(c, () => c.me.grounded === 1 && c.bottom > 20 * TILE, 0, 100, 'into the crawl');
   yield* go(c, 12, { noHop: true });
   c.flag('inCrawl');
@@ -86,7 +101,7 @@ const air = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && c.tx > 13.5, IN_RIGHT, 300, 'step off east with the crate');
   // 4. leave the crate on the key ledge and climb back out of the pocket
   yield* go(c, 16, { noHop: true });
-  yield* drop(c);
+  yield* down(c);
   yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
   yield* go(c, 15, { noHop: true });
   yield* jump(c, 0);
@@ -98,11 +113,22 @@ const air = function* (c) {
   yield* go(c, 12, { noHop: true, tol: 2 });
   yield* until(c, () => c.bottom > 15 * TILE, 0, 300, 'drop into the flue again');
   yield* until(c, () => c.me.grounded === 1, 0, 300, 'land at the foot');
-  c.flag('airLanded');
-  yield* drop(c);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom > 20 * TILE, 0, 100, 'into the crawl');
-  yield* until(c, () => c.ent('gate').s.open >= TILE - 2, 0, 300, 'the gate');
-  yield* go(c, 21, { noHop: true });
+  // 6. step out of the column, carry Fire up last
+  yield* go(c, 11, { noHop: true });
+  c.flag('airOut');
+  yield* waitFlag(c, 'mounted2');
+  yield* until(c, () => c.tx >= 12.3, IN_RIGHT, 120, 'into the flue');
+  yield* centre(c, 12, () => c.bottom < UPPER - 8, 900, 'second ride');
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 15.2, IN_RIGHT, 300, 'step off east');
+  // 7. through the pocket and the gate
+  yield* go(c, 15, { noHop: true });
+  yield* down(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom > 12 * TILE, 0, 100, 'into the pocket');
+  yield* until(c, () => c.ent('gate').s.open >= 3 * TILE - 2, 0, 300, 'the gate');
+  yield* go(c, 19, { noHop: true });
+  yield* jump(c, 1, { steerUntil: 21.5 });
+  c.flag('airInTunnel');
+  yield* go(c, 27, { noHop: true });
 };
 
 export const solutions = {
