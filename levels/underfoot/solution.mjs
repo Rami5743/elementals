@@ -64,9 +64,8 @@ export function* earthDownstairs(c) {
   yield* jump(c, 1, { steerUntil: 5 });
 }
 
-/** @type {import('../../kit.mjs').Script} */
-export const earth = function* (c) {
-  yield* earthDownstairs(c);
+/** Earth upstairs, from the west loft: Water's ladder out of his mud, then up Fire's head. */
+export function* earthUpstairs(c) {
   // along the loft to his mud (hopping over Water where it is high enough)
   yield* go(c, 22);
   yield* center(c, 22);
@@ -87,6 +86,12 @@ export const earth = function* (c) {
   yield* until(c, () => c.has('fireOff2'), 0, FOREVER, 'Fire off the second cage');
   yield* jump(c, 1, { steerUntil: 38 });
   yield* until(c, () => false, 0, FOREVER, 'home');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+export const earth = function* (c) {
+  yield* earthDownstairs(c);
+  yield* earthUpstairs(c);
 };
 
 /** Water downstairs: Earth's ladder, then up Fire's head into the west loft. */
@@ -114,9 +119,8 @@ export function* waterDownstairs(c) {
   yield* go(c, 13);
 }
 
-/** @type {import('../../kit.mjs').Script} */
-export const water = function* (c) {
-  yield* waterDownstairs(c);
+/** Water upstairs: first, on Earth's head out of his mud. */
+export function* waterUpstairs(c) {
   // 4. upstairs she goes first, on Earth's head out of his mud
   yield* until(c, () => c.has('earthInMud'), 0, FOREVER, 'Earth in his mud');
   yield* go(c, 21, { noHop: true });
@@ -125,6 +129,12 @@ export const water = function* (c) {
   c.flag('waterUp2');
   yield* go(c, 25);
   yield* until(c, () => false, 0, FOREVER, 'home');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+export const water = function* (c) {
+  yield* waterDownstairs(c);
+  yield* waterUpstairs(c);
 };
 
 /** Fire downstairs: Water's ladder, then the first cage; ends in the east loft beside the lava. */
@@ -145,9 +155,8 @@ export function* fireDownstairs(c) {
   c.flag('fireOff');
 }
 
-/** @type {import('../../kit.mjs').Script} */
-export const fire = function* (c) {
-  yield* fireDownstairs(c);
+/** Fire upstairs: Earth's ladder out of the lava, then the second cage. */
+export function* fireUpstairs(c) {
   // 3. Earth's ladder out of the upstairs lava
   c.flag('fireOnBank2');
   yield* until(c, () => c.has('earthAboard2'), 0, FOREVER, 'Earth on his head');
@@ -164,6 +173,12 @@ export const fire = function* (c) {
   yield* go(c, 33);
   c.flag('fireOff2');
   yield* until(c, () => false, 0, FOREVER, 'home');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+export const fire = function* (c) {
+  yield* fireDownstairs(c);
+  yield* fireUpstairs(c);
 };
 
 // ---- shortcuts that must fail ---------------------------------------------------------------
