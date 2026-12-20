@@ -19474,3 +19474,54 @@ Entities:
   X  exit_fire    exit       at (38,10)  fire
   X  exit_air     exit       at (37,10)  air
 ```
+
+## Left Afloat (`left_afloat`) — 2p, core `fire-rows-water-out-to-the-pad-and-leaves-her-there`
+
+```
+Left Afloat (left_afloat) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  #.D......###########........############
+ 9  #.D......###########........############
+10  #.D......###########........############
+11  #XD......###########........############
+12  #XD..l@@f........ffD......t.############
+13  ###==###E..........D..#==###############
+14  #......#LLLLLLLLLLLLLL#==###############
+15  #..==..########..........###############
+16  #*.....................==######......D.#
+17  #######WWWWWWLL......*...######......D.#
+18  ###############........==######......DX#
+19  ###############................t.....DX#
+20  #########################WWWWWW#########
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (6,12)  fire (7,12)
+Entities:
+  x  raft         box        at (8,12)
+  E  slipway      elevator   at (8,13)  <- lever  mode powered  path (8,13)-(8,14)
+  l  lever        lever      at (5,12)  -> slipway
+  f  pad_a        freezepad  at (8,12)  -> pool_a
+  f  pad_b        freezepad  at (17,12)  2x1  -> pool_b
+  W  pool_b       pool       at (7,17)  6x1  <- pad_b  duration 300
+  W  pool_a       pool       at (25,20)  6x1  <- pad_a  duration 300
+  D  lock         door       at (19,12)  1x2  <- lamp
+  t  lamp         torch      at (26,12)  -> lock
+  t  torch        torch      at (31,19)  -> gate_w, gate_f
+  D  gate_w       door       at (2,8)  1x5  <- torch
+  D  gate_f       door       at (37,16)  1x4  <- torch
+  *  gem_w        gem        at (1,16)  water
+  *  gem_f        gem        at (21,17)  fire
+  X  exit_14      exit       at (1,11)  water
+  X  exit_15      exit       at (38,18)  fire
+  "  sign_16      sign       at (3,9)  "It sinks into the lava."
+```

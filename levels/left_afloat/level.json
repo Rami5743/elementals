@@ -138,7 +138,7 @@
     {
       "id": "torch",
       "type": "torch",
-      "x": 34,
+      "x": 31,
       "y": 19,
       "targets": [
         "gate_w",
@@ -172,8 +172,8 @@
       "id": "gem_f",
       "type": "gem",
       "element": "fire",
-      "x": 32,
-      "y": 16
+      "x": 21,
+      "y": 17
     },
     {
       "type": "exit",

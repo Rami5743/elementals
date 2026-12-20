@@ -98,8 +98,9 @@ export function* fireDown(c) {
   yield* centre(c, 3);
   yield* descend(c, 17);
 }
-/** Over pool B (ice while Water stands on pad B), the crawl, the drop into room B, up the hatch. */
+/** Over pool B (ice while Water stands on pad B), the crawl, the drop into room B (his gem), up the hatch. */
 export function* fireToIsland(c) {
+  if (c.state.gems.fire < 1) { yield* walk(c, 21); yield* hop(c, 0, 18, 0); }
   yield* walk(c, 23);
   yield* climb(c, 13, 23);
 }
@@ -127,12 +128,10 @@ export function* fireToPoolA(c) {
   yield* centre(c, 23);
   yield* descend(c, 20);
 }
-/** Over pool A (ice while Water stands on pad A) to the torch room: his gem, the torch, home. */
+/** Over pool A (ice while Water stands on pad A) to the torch room: the torch, then home. */
 export function* fireTorchAndHome(c) {
-  yield* walk(c, 32);
+  yield* walk(c, 31);
   c.flag('fire_back');
-  if (c.state.gems.fire < 1) yield* hop(c, 0, 18, 0);
-  yield* walk(c, 34);
   yield* until(c, () => c.ent('gate_f').s.open >= 100, 0, 300, 'his door');
   yield* walk(c, 38);
 }

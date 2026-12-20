@@ -8721,6 +8721,42 @@
   ]
  },
  {
+  "id": "left_afloat",
+  "name": "Left Afloat",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "mind",
+  "core": "fire-rows-water-out-to-the-pad-and-leaves-her-there",
+  "ideas": [
+   "raft-moors-the-freezer",
+   "near-pad-freezes-the-far-pool",
+   "twist-stranding"
+  ],
+  "order": 444,
+  "line": "a crate floating in Fire's lava is a raft that only Fire can push, and only away from himself, and Water standing on it stays wherever he leaves it, so he can moor her under a freeze pad hung over the lava and walk off across the ice she makes. (Idea keys `raft-moors-the-freezer` and `near-pad-freezes-the-far-pool`, both new.)",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:pool",
+   "ent:torch",
+   "opt:elevator:powered",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "leg_up",
   "name": "Leg Up",
   "source": "mine",
