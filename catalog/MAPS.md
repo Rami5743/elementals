@@ -19672,3 +19672,53 @@ Entities:
   X  exit_17      exit       at (6,4)  water
   X  exit_18      exit       at (4,4)  fire
 ```
+
+## Overleap (`overleap`) — 4p, core `the-deck-slips-under-the-wall-and-its-riders-fly-over-to-meet-it`
+
+```
+Overleap (overleap) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #########^^..........######........*...#
+ 2  #########^^..........######...t.......*#
+ 3  #########^^##........######.....XXXX.###
+ 4  #########^^##........######.....XXXX..p#
+ 5  #########^^##........######.##########W#
+ 6  ##.......^^##........######.############
+ 7  ##*......^^##........######.############
+ 8  ##.......^^##...............############
+ 9  #p@p@..@@^^##...............############
+10  #W###==##^^E................############
+11  #####..##^^##..............#############
+12  #####==##^^##..............#############
+13  #####..##^^##..............#############
+14  #####==##^^##..............#############
+15  #####..##^^##..............#############
+16  #####==##^^##..............#############
+17  #####..##^^##..............#############
+18  #####==..^^................#############
+19  #####....^^.....*..........#############
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (2,9)  earth (4,9)  fire (7,9)  air (8,9)
+Entities:
+  E  shuttle      elevator   at (11,10)  <- near_heavy, near_water, far_torch, far_water (needs 2)  speed 2  path (11,10)-(27,10)-(27,5)
+  p  near_heavy   plate      at (3,9)  -> shuttle  weight heavy
+  p  near_water   plate      at (1,9)  -> shuttle
+  t  far_torch    torch      at (30,2)  -> shuttle
+  p  far_water    plate      at (38,4)  -> shuttle
+  ^  breeze       fan        at (9,1)  2x19  strength 0.9
+  "  sign_6       sign       at (2,6)  "Any two keys run the shuttle."
+  "  sign_7       sign       at (14,4)  "Only its deck fits the slit."
+  *  gem_fire     gem        at (35,1)  fire
+  *  gem_water    gem        at (38,2)  water
+  *  gem_earth    gem        at (2,7)  earth
+  *  gem_air      gem        at (16,19)  air
+  X  exit_12      exit       at (32,3)  air
+  X  exit_13      exit       at (33,3)  earth
+  X  exit_14      exit       at (35,3)  water
+  X  exit_15      exit       at (34,3)  fire
+```

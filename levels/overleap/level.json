@@ -1,0 +1,197 @@
+{
+  "id": "overleap",
+  "name": "Overleap",
+  "order": 446,
+  "description": "The shuttle fits through the slit. You do not.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Watch what the wall does to anyone standing on the shuttle. Then look at what is above the wall.",
+    "Only the breeze climbs the wall, and only Air rides it, with one partner on her head. Come down onto the shuttle as it slides out of the slit: it runs while any two keys are held, and goes home when they are not.",
+    "Fire crosses first and lights the torch. Water holds her notch at home, then crosses second. Earth holds the heavy plate twice and crosses last, hopping on Air's head to climb the breeze."
+  ],
+  "tiles": [
+    "########################################",
+    "#########............######............#",
+    "#########............######............#",
+    "#########..##........######..........###",
+    "#########..##........######............#",
+    "#########..##........######.##########W#",
+    "##.........##........######.############",
+    "##.........##........######.############",
+    "##.........##...............############",
+    "#..........##...............############",
+    "#W###==##...................############",
+    "#####..##..##..............#############",
+    "#####==##..##..............#############",
+    "#####..##..##..............#############",
+    "#####==##..##..............#############",
+    "#####..##..##..............#############",
+    "#####==##..##..............#############",
+    "#####..##..##..............#############",
+    "#####==....................#############",
+    "#####......................#############",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      2,
+      9
+    ],
+    "earth": [
+      4,
+      9
+    ],
+    "fire": [
+      7,
+      9
+    ],
+    "air": [
+      8,
+      9
+    ]
+  },
+  "entities": [
+    {
+      "id": "shuttle",
+      "type": "elevator",
+      "x": 11,
+      "y": 10,
+      "w": 1,
+      "path": [
+        [
+          11,
+          10
+        ],
+        [
+          27,
+          10
+        ],
+        [
+          27,
+          5
+        ]
+      ],
+      "speed": 2,
+      "required": 2
+    },
+    {
+      "id": "near_heavy",
+      "type": "plate",
+      "x": 3,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "shuttle"
+      ]
+    },
+    {
+      "id": "near_water",
+      "type": "plate",
+      "x": 1,
+      "y": 9,
+      "targets": [
+        "shuttle"
+      ]
+    },
+    {
+      "id": "far_torch",
+      "type": "torch",
+      "x": 30,
+      "y": 2,
+      "targets": [
+        "shuttle"
+      ]
+    },
+    {
+      "id": "far_water",
+      "type": "plate",
+      "x": 38,
+      "y": 4,
+      "targets": [
+        "shuttle"
+      ]
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 9,
+      "y": 1,
+      "w": 2,
+      "h": 19,
+      "strength": 0.9
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 6,
+      "text": "Any two keys run the shuttle."
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 4,
+      "text": "Only its deck fits the slit."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 35,
+      "y": 1
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 38,
+      "y": 2
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 2,
+      "y": 7
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 16,
+      "y": 19
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 33,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 35,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 34,
+      "y": 3
+    }
+  ]
+}
