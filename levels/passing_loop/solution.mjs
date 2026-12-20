@@ -17,6 +17,8 @@ const upstairs = (p) => feet(p) <= 6 * T + 1;                          // in the
 const EAST_OF_GATE = 14.6;
 const east = (p) => cx(p) > EAST_OF_GATE;
 const onHeadOf = (c, top, under) => P(c, top).grounded === 1 && Math.abs(feet(P(c, top)) - P(c, under).y) < 3 && Math.abs(cx(P(c, top)) - cx(P(c, under))) < 0.7;
+// Fire is out of the pool (on the bank or beyond) after the crate came down
+const fireOut = (c) => crateDown(c) && !upstairs(P(c, 'fire')) && cx(P(c, 'fire')) > 7.9 && feet(P(c, 'fire')) <= 15 * T + 1;
 const fireLanded = (c) => cx(P(c, 'fire')) < 7.9 && feet(P(c, 'fire')) > 14 * T && P(c, 'fire').grounded === 1;
 
 /** Hop in `dir` up onto a step whose top is at or above `top` px; steer only once clear of its lip. */
@@ -89,6 +91,15 @@ const air = [
       yield* until(c, () => c.me.grounded === 1 && c.bottom >= 15 * T - 1, 0, 400, 'to land');
     },
   },
+  {
+    say: 'Taking my gem',
+    done: (c) => gone(c, 'gem_air'),
+    *run(c) {
+      yield* go(c, 22, { noHop: true });
+      yield* until(c, () => gone(c, 'gem_air'), IN_JUMP, 40, 'the gem');
+      yield* until(c, () => c.me.grounded === 1, 0, 120, 'to land');
+    },
+  },
   goHome(23),
 ];
 
@@ -114,6 +125,15 @@ const fire = [
     *run(c) {
       yield* until(c, () => c.bottom <= 3 * T + 4, 0, 900, 'the top of the breeze');
       yield* until(c, () => inLoft(c.me) && cx(c.me) < 15.8, IN_LEFT, 200, 'into the loft');
+    },
+  },
+  {
+    say: 'Taking my gem on the landing',
+    done: (c) => gone(c, 'gem_fire') || crateDown(c) || gone(c, 'ice'),
+    *run(c) {
+      yield* go(c, 12, { noHop: true });
+      yield* until(c, () => gone(c, 'gem_fire'), IN_JUMP, 30, 'the gem');
+      yield* until(c, () => c.me.grounded === 1, 0, 60, 'to land');
     },
   },
   {
@@ -180,8 +200,18 @@ const water = [
     },
   },
   {
+    say: 'Taking my gem while I wait',
+    done: (c) => gone(c, 'gem_water') || (crateDown(c) && fireLanded(c)) || fireOut(c),
+    *run(c) {
+      yield* go(c, 4, { noHop: true });
+      yield* until(c, () => gone(c, 'gem_water'), IN_JUMP, 30, 'the gem');
+      yield* until(c, () => c.me.grounded === 1, 0, 90, 'to land');
+      yield* go(c, 2, { noHop: true });
+    },
+  },
+  {
     say: 'Waiting for the crate, and Fire after it',
-    done: (c) => crateDown(c) && fireLanded(c),
+    done: (c) => (crateDown(c) && fireLanded(c)) || fireOut(c),
     *run(c) {
       yield* until(c, () => crateDown(c) && fireLanded(c), 0, FOREVER, 'the crate and Fire');
     },
