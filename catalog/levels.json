@@ -12838,6 +12838,44 @@
   ]
  },
  {
+  "id": "storeys",
+  "name": "Storeys",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-low-door-is-for-whoever-carries-the-other-two",
+  "ideas": [
+   "low-door-takes-whoever-carries-two",
+   "roof-reads-the-load-height",
+   "wide-door",
+   "twist-order",
+   "twist-undo"
+  ],
+  "order": 445,
+  "line": "a lift that sets a stack of players down one storey per body, and a low door that is only for whoever carries the other two.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:firewall",
+   "ent:lever",
+   "ent:plate",
+   "ent:torch",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "stovepipe",
   "name": "Stovepipe",
   "source": "mine",
