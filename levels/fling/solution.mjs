@@ -4,7 +4,7 @@ import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait } from '../.
 
 const BASE = 11; // where the thrower stands, two tiles east of the ferry's west stop (8-9)
 const WEST = 8 * TILE; // the ferry's x at its west stop
-const EAST = 27 * TILE; // and at its east stop
+const EAST = 28 * TILE; // and at its east stop
 
 const ferry = (c) => c.ent('ferry').s;
 const atWest = (c) => ferry(c).x === WEST;
@@ -40,11 +40,11 @@ function* mount(c, who, x) {
 }
 
 /** The rider's half of a throw: jump `delay` ticks after the base leaves the ground, steer onto the ferry. */
-function* ride(c, who, delay = 12) {
+function* ride(c, who, delay = 12, land = 9) {
   const base = () => c.player(who);
   yield* until(c, () => base().grounded !== 1, 0, 3000, `${who} to jump`);
   for (let t = 0; t < delay; t++) yield 0;
-  const target = WEST + TILE; // centre of the ferry at the west stop
+  const target = land * TILE + TILE / 2; // a tile of the ferry at the west stop
   for (let t = 0; t < 200; t++) {
     const d = target - c.cx;
     const steer = c.me.y + 30 < 11 * TILE - 4 ? (d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0) : 0;
@@ -68,9 +68,10 @@ function* alight(c) {
 }
 
 const fire = function* (c) {
-  yield* bound(c, 1); // over the step into the lava notch
+  yield* until(c, () => c.has('earth-aboard'), 0, 1200, 'Earth aboard the ferry');
+  yield* bound(c, 1); // over the step into the lava notch: the ferry leaves
   c.flag('notch');
-  yield* until(c, () => c.has('post'), 0, 4000, 'Earth on the post');
+  yield* until(c, () => c.has('post'), 0, 4000, 'the stone on the post');
   yield* bound(c, 3);
   yield* go(c, BASE + 1); // hops over Water
   yield* mount(c, 'water', BASE);
@@ -97,17 +98,22 @@ const water = function* (c) {
   yield* go(c, 36);
 };
 
+const stoneDown = (c) => c.ent('post').s.on === 1;
+
 const earth = function* (c) {
   yield* go(c, BASE + 1);
   c.flag('earth-east');
   yield* until(c, () => c.has('water-ready'), 0, 600, 'Water at the throw');
   yield* mount(c, 'water', BASE);
   c.flag('earth-aboard-water');
-  yield* ride(c, 'water');
-  yield* until(c, () => c.has('notch'), 0, 600, 'Fire on the notch');
-  yield* alight(c);
-  yield* go(c, 31);
+  yield* ride(c, 'water'); // beside the stone, which stands on the ferry's west tile
+  c.flag('earth-aboard');
+  yield* until(c, () => atEast(c), 0, 2000, 'the east stop');
+  // shove the stone off the west end of the ferry: it drops onto the post
+  yield* until(c, () => c.tx <= 28.42, IN_LEFT, 200, 'the stone pushed off');
+  yield* until(c, () => stoneDown(c), 0, 200, 'the stone on the post');
   c.flag('post');
+  yield* until(c, () => c.tx > 30.2 && c.me.grounded === 1 && c.bottom === 19 * TILE, IN_RIGHT, 300, 'the east hall');
   yield* until(c, () => c.has('fire-over'), 0, 4000, 'Fire over');
   yield* go(c, 37);
 };
