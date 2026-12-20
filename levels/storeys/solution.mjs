@@ -59,8 +59,8 @@ function* pullAndRide(c) {
   yield* liftStill(c, 'the lift to park under the stack');
 }
 
-/** @type {import('../../kit.mjs').Script} */
-const water = function* (c) {
+/** Water, first trip: up alone, douse, lever, back down (with her gem). */
+function* waterA(c) {
   // 1. Up alone: pull the lever from the platform and ride to the top.
   yield* go(c, 20, { noHop: true, tol: 1.5 });
   yield* pullAndRide(c);
@@ -76,6 +76,10 @@ const water = function* (c) {
   yield* jump(c, 0);
   yield* go(c, 15, { noHop: true });
   c.flag('water-down');
+}
+
+/** Water, from the hall: on top of both stacks, then across the bridge. */
+function* waterB(c) {
   // 4. On top of Earth, who is on Fire: Fire is set down at the low door (his torch).
   yield* until(c, () => c.has('earth-on-fire'), 0, 1500, 'Earth on Fire');
   yield* climbOnto(c, 'earth');
@@ -90,16 +94,26 @@ const water = function* (c) {
   yield* until(c, () => c.ent('bridge').s.open === 0 && c.player('fire').x < 9 * TILE, 0, 1500, 'the bridge and Fire ahead');
   yield* go(c, 6, { noHop: true });
   c.flag('water-home');
-};
+}
 
 /** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
+const water = function* (c) {
+  yield* waterA(c);
+  yield* waterB(c);
+};
+
+/** Fire, first: call the lift back down after Water's ride up. */
+function* fireA(c) {
   // 1. Wait for Water to be up, then call the lift back down and step aside.
   yield* until(c, () => c.has('water-up'), 0, 1200, 'Water up');
   yield* go(c, 20, { noHop: true, tol: 1.5 });
   yield* interact(c);
   yield* go(c, 17, { noHop: true });
   yield* until(c, () => lift(c).y === LIFT_FOOT, 0, 600, 'the lift at the foot');
+}
+
+/** Fire, from the hall with the lift at the foot: bottom of the first stack, top of the second. */
+function* fireB(c) {
   // 2. Onto the platform: I am the bottom of the first stack.
   yield* until(c, () => c.has('water-down') && c.ent('gate').s.open >= 4 * TILE, 0, 1500, 'Water down and the gate open');
   yield* go(c, 20, { noHop: true, tol: 1.5 });
@@ -130,13 +144,23 @@ const fire = function* (c) {
   yield* until(c, () => c.ent('bridge').s.open === 0, 0, 1500, 'the bridge');
   yield* go(c, 4, { noHop: true });
   c.flag('fire-home');
-};
+}
 
 /** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+const fire = function* (c) {
+  yield* fireA(c);
+  yield* fireB(c);
+};
+
+/** Earth, first: the gem in his corner while the gate is shut. */
+function* earthA(c) {
   // 0. While the gate is shut: the gem over the far end of my corner of the hall.
   yield* go(c, 28, { noHop: true });
   yield* jump(c, 0);
+}
+
+/** Earth, from the east of the hall: middle of the first stack, bottom of the second, plate, home. */
+function* earthB(c) {
   // 1. Through the hall gate and up onto Fire's head on the platform.
   yield* until(c, () => c.ent('gate').s.open >= 4 * TILE && c.has('fire-on'), 0, 2500, 'the gate and Fire on the lift');
   yield* climbOnto(c, 'fire', 1);
@@ -153,6 +177,12 @@ const earth = function* (c) {
   // 5. Both across: up my stairs (the torch opened them) to my door.
   yield* until(c, () => c.has('water-home') && c.has('fire-home'), 0, 3000, 'both across');
   yield* earthHome(c);
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* earthA(c);
+  yield* earthB(c);
 };
 
 // ---- Shortcuts that must fail ---------------------------------------------------------------
@@ -403,6 +433,9 @@ const jumpThePit = {
     yield* earthHome(c);
   },
 };
+
+/** The pieces, for recovery.mjs. */
+export const parts = { LIFT_FOOT, lift, liftStill, centre, outWest, dropThrough, earthHome, pullAndRide, waterA, waterB, fireA, fireB, earthA, earthB };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
