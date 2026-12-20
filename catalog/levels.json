@@ -3724,6 +3724,40 @@
   ]
  },
  {
+  "id": "carry_me_home",
+  "name": "Carry Me Home",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "ferry-calls-at-his-own-home",
+  "ideas": [
+   "ferry-calls-at-his-own-home",
+   "carriers-in-a-circle",
+   "hatches-cross-the-liquids",
+   "twist-undo"
+  ],
+  "order": 448,
+  "line": "each player's home stands in the other's liquid, so each can only be carried home by the other, and the key to the first one's way lies at the last one's home: the ferry has to be carried home first, light his lamp, and be fetched straight back out (idea `ferry-calls-at-his-own-home`, coined for this level).",
+  "tokens": [
+   "ent:door",
+   "ent:firewall",
+   "ent:freezepad",
+   "ent:pool",
+   "ent:torch",
+   "opt:pool-timed",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:water"
+  ]
+ },
+ {
   "id": "caryatid",
   "name": "Caryatid",
   "source": "mine",

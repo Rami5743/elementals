@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 353 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 354 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (120)
+## 2 players — this repo (121)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -507,6 +507,10 @@ Totals: 79 campaign levels, 353 in this repo, of which 11 now ship in the campai
   - idea: a crate floating in Fire's lava is a raft that only Fire can push, and only away from himself, and Water standing on it stays wherever he leaves it, so he can moor her under a freeze pad hung over the lava and walk off across the ice she makes. (Idea keys `raft-moors-the-freezer` and `near-pad-freezes-the-far-pool`, both new.)
   - ideas: raft-moors-the-freezer, near-pad-freezes-the-far-pool, twist-stranding
   - features: ent:box ent:door ent:elevator ent:freezepad ent:lever ent:pool ent:torch opt:elevator:powered opt:pool-timed tile:lava tile:one-way tile:water
+- **Carry Me Home** `carry_me_home` (2p: fire+water) core=`ferry-calls-at-his-own-home` challenge=mind par=3000
+  - idea: each player's home stands in the other's liquid, so each can only be carried home by the other, and the key to the first one's way lies at the last one's home: the ferry has to be carried home first, light his lamp, and be fetched straight back out (idea `ferry-calls-at-his-own-home`, coined for this level).
+  - ideas: ferry-calls-at-his-own-home, carriers-in-a-circle, hatches-cross-the-liquids, twist-undo
+  - features: ent:door ent:firewall ent:freezepad ent:pool ent:torch opt:pool-timed opt:wide-door tile:lava tile:water
 
 ## 2 players — campaign (34)
 

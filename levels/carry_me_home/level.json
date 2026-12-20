@@ -1,0 +1,157 @@
+{
+  "id": "carry_me_home",
+  "name": "Carry Me Home",
+  "order": 448,
+  "description": "You can only get home on each other's heads, and the last one home has nobody left to carry.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Look at where each of your doors stands: in the middle of the other one's liquid.",
+    "Whoever stands in their own liquid can carry the other on their head. And Water's door is also her freeze pad.",
+    "Water goes down first. Below, she takes Fire to his island to light his lamp and brings him straight back; then he carries her home, and her pad freezes his way home."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#######..............###################",
+    "#######..............###################",
+    "#######..............###################",
+    "#######..............###################",
+    "##..........................############",
+    "##..WWW##############LLLLL..############",
+    "##..######################..############",
+    "##..#####...####..............###.###.##",
+    "##....................................##",
+    "##....................................##",
+    "####WWWWW###WWWW##############LLLLLLL###",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      18,
+      13
+    ],
+    "water": [
+      16,
+      13
+    ]
+  },
+  "entities": [
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 24,
+      "y": 13,
+      "targets": [
+        "trapdoor"
+      ]
+    },
+    {
+      "id": "trapdoor",
+      "type": "door",
+      "x": 2,
+      "y": 14,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "flames",
+      "type": "firewall",
+      "x": 26,
+      "y": 15,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 37,
+      "y": 18,
+      "targets": [
+        "pondA",
+        "pondB"
+      ]
+    },
+    {
+      "id": "pondA",
+      "type": "pool",
+      "x": 4,
+      "y": 19,
+      "w": 5,
+      "duration": 900
+    },
+    {
+      "id": "pondB",
+      "type": "pool",
+      "x": 12,
+      "y": 19,
+      "w": 4,
+      "duration": 900
+    },
+    {
+      "id": "lamp",
+      "type": "torch",
+      "x": 9,
+      "y": 18,
+      "targets": [
+        "lavagate"
+      ]
+    },
+    {
+      "id": "lavagate",
+      "type": "door",
+      "x": 29,
+      "y": 16,
+      "h": 3
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 10,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 33,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 9,
+      "text": "A liquid is a floor to its owner,"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 10,
+      "text": "and to whoever rides on the owner's head."
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 17
+    }
+  ]
+}
