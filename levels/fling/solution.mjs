@@ -14,10 +14,11 @@ const atEast = (c) => ferry(c).x === EAST;
 function* bound(c, x, hold = 14, max = 900) {
   const goal = x * TILE + TILE / 2;
   let h = 0;
+  yield 0; // jump is edge-triggered: let go of it first
   for (let t = 0; t < max; t++) {
     const d = goal - c.cx;
     if (Math.abs(d) < 6 && c.me.grounded === 1) return;
-    if (c.me.grounded === 1) h = hold;
+    if (c.me.grounded === 1 && h <= 0) h = hold;
     yield (d > 0 ? IN_RIGHT : IN_LEFT) | (h-- > 0 ? IN_JUMP : 0);
   }
   throw new Error(`${c.me.element} could not bound to ${x} (at ${c.tx.toFixed(1)})`);
@@ -64,7 +65,7 @@ function* fling(c, who) {
 /** Off the ferry at the east stop, down into the hall. */
 function* alight(c) {
   yield* until(c, () => atEast(c), 0, 2000, 'the east stop');
-  yield* until(c, () => c.tx > 32.2 && c.me.grounded === 1 && c.bottom === 19 * TILE, IN_RIGHT, 300, 'the east hall');
+  yield* until(c, () => c.tx > 32.2 && c.me.grounded === 1 && c.bottom === 15 * TILE, IN_RIGHT, 300, 'the east hall');
 }
 
 const fire = function* (c) {
@@ -94,8 +95,9 @@ const water = function* (c) {
   yield* until(c, () => c.has('fire-on-ferry'), 0, 300, 'Fire aboard');
   yield* go(c, 12);
   yield* wait(c, 4, IN_DOWN); // through the grating into the crawl
-  yield* until(c, () => c.bottom === 18 * TILE, 0, 120, 'the crawl');
-  yield* until(c, () => c.tx > 27.3 && c.me.grounded === 1 && c.bottom === 19 * TILE, IN_RIGHT, 600, 'out of the crawl');
+  yield* until(c, () => c.bottom === 17 * TILE, 0, 120, 'the crawl');
+  yield* go(c, 27, { noHop: true });
+  yield* until(c, () => c.bottom === 15 * TILE && c.me.grounded === 1, IN_JUMP, 60, 'up through the east grating');
   yield* bound(c, 33); // over the stone's berth
   yield* go(c, 36);
 };
@@ -115,7 +117,7 @@ const earth = function* (c) {
   yield* until(c, () => c.tx <= 30.42, IN_LEFT, 200, 'the stone pushed off');
   yield* until(c, () => stoneDown(c), 0, 200, 'the stone on the post');
   c.flag('post');
-  yield* until(c, () => c.tx > 32.2 && c.me.grounded === 1 && c.bottom === 19 * TILE, IN_RIGHT, 300, 'the east hall');
+  yield* until(c, () => c.tx > 32.2 && c.me.grounded === 1 && c.bottom === 15 * TILE, IN_RIGHT, 300, 'the east hall');
   yield* until(c, () => c.has('fire-over'), 0, 4000, 'Fire over');
   yield* go(c, 38);
 };
