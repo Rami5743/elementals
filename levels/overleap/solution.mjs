@@ -10,8 +10,9 @@
 // Trip 3: torch + Water from the far bank, Air carries Earth, who hops on her head to climb.
 // Air goes home between trips on the shuttle: it scrapes her off at the wall into the pit, and the
 // breeze, which blows down there too, lifts her back up to the hall.
-// Coordinates are tiles. Floors: hall row 10, wall top (the perch) row 4, deck row 10, far bank row 5.
+// Coordinates are tiles. Floors: hall row 10, wall top (the perch) row 3, deck row 10, far bank row 5.
 import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, PHYSIQUE, TILE, go, holdAt, jump, until, wait, waitFlag } from '../../kit.mjs';
+import { climbAboard } from '../_lib.mjs';
 
 export const T = TILE;
 export const shuttle = (c) => c.ent('shuttle').s;
@@ -48,11 +49,11 @@ export function* ride(c, done, { hopping = () => false, max = 4000 } = {}) {
 /** Air: from the hall into the breeze, up to the roof, over the wall top, and sit on it. */
 export function* upAndOver(c, rider) {
   yield* until(c, () => c.tx >= 9.6, IN_RIGHT, 120, 'into the breeze');
-  const top = rider ? 3.0 : 2.1;
+  const top = rider ? 2.0 : 1.1;
   yield* until(c, () => c.me.y <= top * T + 2, 0, 1200, 'the top of the breeze');
   yield* until(c, () => c.tx >= 11.9, IN_RIGHT, 240, 'over the wall');
   yield* until(c, () => c.me.grounded === 1, 0, 240, 'down on the wall top');
-  if (!onFloor(c, 4)) throw new Error('air is not on the wall top');
+  if (!onFloor(c, 3)) throw new Error('air is not on the wall top');
 }
 
 /** Air: wait on the wall top for the shuttle, then come down the chamber onto it: glide to steer,
@@ -182,18 +183,104 @@ const earth = function* (c) {
   yield* go(c, 6.6, { tol: 3 });
   yield* mountAir(c);
   c.flag('earthOnAir');
-  const inBreeze = () => c.player('air').x / T > 8.6 && c.player('air').y > 3.1 * T && c.player('air').grounded === 0;
+  const inBreeze = () => c.player('air').x / T > 8.6 && c.player('air').y > 2.1 * T && c.player('air').grounded === 0;
   yield* ride(c, () => atDock(c) && c.player('air').grounded === 1, { hopping: inBreeze });
   yield* offAtDock(c);
   c.flag('earthOff');
   yield* go(c, 33, { tol: 3 });
   c.flag('allAcross');
 };
+// --- shortcuts that must fail -----------------------------------------------------------------
+// 1. A tower of the three walkers at the edge of the breeze, jumping in turn (the best timing a search
+//    of 2,000 found: Earth, then Water 7 ticks later, then Fire at 10, Fire steering right): the hall's
+//    roof stops the lower two, the breeze column has no floor to stand a tower on, and Fire's feet get
+//    to row 4.25 at best, a tile and a quarter short of the wall top (row 3).
+let towerAt = 0;
+const towerEarth = function* (c) {
+  yield* waitFlag(c, 'towerClear');
+  yield* go(c, 8, { tol: 3 });
+  c.flag('towerBase');
+  yield* until(c, () => c.has('towerTop'), 0, 900, 'the tower');
+  towerAt = c.state.tick + 10;
+  yield* until(c, () => c.state.tick >= towerAt, 0, 60, 'the count');
+  for (let t = 0; t < 30; t++) yield IN_JUMP;
+  yield* wait(c, 300);
+};
+const towerWater = function* (c) {
+  yield* waitFlag(c, 'towerBase');
+  yield* go(c, 7, { tol: 3 });
+  yield* climbAboard(c, 'earth');
+  c.flag('towerMid');
+  yield* until(c, () => towerAt > 0 && c.state.tick >= towerAt + 7, 0, 900, 'the count');
+  for (let t = 0; t < 30; t++) yield IN_JUMP;
+  yield* wait(c, 300);
+};
+const towerFire = function* (c) {
+  yield* go(c, 6, { tol: 3 });
+  yield* waitFlag(c, 'towerMid');
+  yield* go(c, 7, { tol: 3 });
+  yield* climbAboard(c, 'water');
+  c.flag('towerTop');
+  yield* until(c, () => towerAt > 0 && c.state.tick >= towerAt + 10, 0, 900, 'the count');
+  for (let t = 0; t < 30; t++) yield IN_JUMP | IN_RIGHT;
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 300, 'landing');
+  if (!onFloor(c, 3)) throw new Error(`fire did not reach the wall top (feet at row ${(c.bottom / T).toFixed(2)})`);
+  yield* wait(c, 600);
+};
+const towerAir = function* (c) {
+  yield* go(c, 2, { tol: 3 });
+  c.flag('towerClear');
+  yield* wait(c, 900);
+};
+
+// 2. Air carries two at once, Water on her head and Fire on Water's: the stack is too heavy for the
+//    breeze (it sinks through the hole to the tunnel), and too tall for the passage over the wall.
+const pairAir = function* (c) {
+  c.flag('pairReady');
+  yield* waitFlag(c, 'pairFire');
+  yield* upAndOver(c, true);
+  yield* dropOntoShuttle(c);
+};
+const pairWater = function* (c) {
+  yield* waitFlag(c, 'pairReady');
+  yield* go(c, 7, { tol: 3 });
+  yield* mountAir(c);
+  c.flag('pairWater');
+  yield* ride(c, () => false, { max: 1500 });
+};
+const pairFire = function* (c) {
+  yield* waitFlag(c, 'pairWater');
+  yield* go(c, 6, { tol: 3 });
+  yield* climbAboard(c, 'water');
+  c.flag('pairFire');
+  yield* wait(c, 1500);
+};
+const pairEarth = function* (c) {
+  yield* go(c, 3, { tol: 3 });
+  yield* wait(c, 1500);
+};
+
+// 3. Air, alone, glides from the wall top for the far bank without the shuttle: the chamber's
+//    roof drops to two tiles at x 21, and nothing past it is in gliding reach of the far bank.
+const glideAir = function* (c) {
+  yield* upAndOver(c, false);
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 60, 'off the wall top');
+  yield* until(c, () => c.me.grounded === 1, IN_JUMP | IN_RIGHT, 900, 'landing');
+  if (!onFloor(c, 5)) throw new Error(`air came down at x ${c.tx.toFixed(1)}, row ${(c.bottom / T).toFixed(2)}, not on the far bank`);
+  yield* wait(c, 600);
+};
+const idle = function* (c) { yield* wait(c, 900); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
+    shortcuts: [
+      { name: 'three walkers tower up to the wall top without Air', scripts: { fire: towerFire, water: towerWater, earth: towerEarth, air: towerAir }, maxTicks: 2400 },
+      { name: 'Air carries Water and Fire at once', scripts: { fire: pairFire, water: pairWater, earth: pairEarth, air: pairAir }, maxTicks: 2400 },
+      { name: 'Air glides from the wall top to the far bank', scripts: { fire: idle, water: idle, earth: idle, air: glideAir }, maxTicks: 2400 },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {

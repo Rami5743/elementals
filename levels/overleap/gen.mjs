@@ -7,13 +7,13 @@ const open = (x0, x1, y0, y1, c = '.') => { for (let y = y0; y <= y1; y++) for (
 // start hall: floor row 10, rows 6..9, roof row 5
 open(1, 8, 6, 9);
 g[10][1] = 'W'; g[8][1] = '#'; g[7][1] = '#'; g[6][1] = '#';      // Water's near notch, a one-tile alcove
-// the breeze: x 9..10 from the roof (row 2) down through a hole in the floor to the return tunnel
-open(9, 10, 2, 19);
-// passage over the wall (x 11..12, rows 2..3); the wall is rows 4..9; the slit is row 10
-open(11, 12, 2, 3);
+// the breeze: x 9..10 from the roof (row 1) down through a hole in the floor to the return tunnel
+open(9, 10, 1, 19);
+// passage over the wall (x 11..12, rows 1..2); the wall is rows 3..9; the slit is row 10
+open(11, 12, 1, 2);
 open(11, 12, 10, 10);
 // the chamber beyond the wall, then a low tunnel (rows 8..9) to the lift shaft at x 27
-open(13, 20, 2, 9);
+open(13, 20, 1, 9);
 open(21, 26, 8, 9);
 open(13, 27, 10, 10);                                              // the shuttle's row
 open(27, 27, 5, 9);                                                // its shaft up to the far bank
@@ -35,7 +35,7 @@ const entities = [
   { id: 'near_water', type: 'plate', x: 1, y: 9, targets: ['shuttle'] },
   { id: 'far_torch', type: 'torch', x: 30, y: 2, targets: ['shuttle'] },
   { id: 'far_water', type: 'plate', x: 38, y: 4, targets: ['shuttle'] },
-  { id: 'breeze', type: 'fan', x: 9, y: 2, w: 2, h: 18, strength: 0.9 },
+  { id: "breeze", type: "fan", x: 9, y: 1, w: 2, h: 19, strength: 0.9 },
   { type: 'exit', element: 'air', x: 32, y: 3 },
   { type: 'exit', element: 'earth', x: 33, y: 3 },
   { type: 'exit', element: 'water', x: 35, y: 3 },

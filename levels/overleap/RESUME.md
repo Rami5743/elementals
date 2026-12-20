@@ -8,7 +8,7 @@ A shuttle runs from the start hall through a slit at the foot of a wall that onl
 Measured: 3-player tower reach 9.63 tiles (10.94 with Air at the bottom, 14.2 for four); 2-player boost under the old layout reached row 5.69 only. Earth hopping on Air climbs the 0.9 breeze with any period 12..24 ticks.
 
 ## What fails
-Nothing in check. To do: re-measure landing window on v2, shortcut scripts, gems, NOTES, meta, hints, par, recovery.mjs, novelty, build+catalog.
+Nothing in check. Wall top raised to row 3 (hall towers reach 4.25 at best). Landing window 190 ticks (leave 130 before to 60 after the shuttle starts). Three shortcut scripts fail for the right reasons. To do: gems, NOTES, meta, hints, par, recovery.mjs, novelty, build+catalog.
 
 ## Next
 Window probe on v2, then shortcuts.
