@@ -9,7 +9,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3300,
   "hints": [],
   "tiles": [
     "########################################",
@@ -70,7 +70,7 @@
       "type": "turbine",
       "x": 34,
       "y": 11,
-      "duration": 900,
+      "duration": 960,
       "targets": [
         "gate",
         "h21",

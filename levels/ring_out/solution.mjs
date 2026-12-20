@@ -60,9 +60,9 @@ function* stepUp(c, hold = 30) {
  */
 export function make(m = {}) {
   /** Where Air has to be before Fire lets go, attempt by attempt. */
-  const releaseAt = (a) => (a === 0 && m.holdLong ? 29 : a === 0 && m.letGoEarly ? 10.5 : GATE_X + 2.2);
+  const releaseAt = (a, r) => (r === 0 && a === 0 && m.holdLong ? 29 : r === 0 && a === 0 && m.letGoEarly ? 10.5 : GATE_X + 2.2);
   /** Clock ticks left at which the pair set off, attempt by attempt (-1: wait until it is out). */
-  const launchAt = (b) => (b === 0 && m.launchEarly ? 9999 : b === 0 && m.launchLate ? -1 : 100);
+  const launchAt = (b, r) => (r === 0 && b === 0 && m.launchEarly ? 9999 : r === 0 && b === 0 && m.launchLate ? -1 : 100);
 
   /** @type {import('../../kit.mjs').Script} */
   const fire = function* (c) {
@@ -71,7 +71,7 @@ export function make(m = {}) {
       // Flight 1 (again after a late launch): hold the key while Air launches, let go while she flies.
       for (let a = 0; ; a++) {
         yield* go(c, 5);
-        yield* until(c, () => airTx(c) > releaseAt(a) || (a > 0 || m.letGoEarly) && c.has(`stopped${round}.${a}`), 0, 3000, 'Air to clear the gate');
+        yield* until(c, () => airTx(c) > releaseAt(a, round) || (a > 0 || m.letGoEarly) && c.has(`stopped${round}.${a}`), 0, 3000, 'Air to clear the gate');
         yield* go(c, 7); // off to the right, so the way to the ladder never crosses the key again
         yield* until(c, () => airOnLanding(c) || c.has(`retry${round}.${a}`), 0, 3000, 'Air to land');
         if (airOnLanding(c)) break;
@@ -156,7 +156,7 @@ export function make(m = {}) {
         c.flag(`airHome${round}.${b}`);
         if (c.has(`rewind${round}`)) break;
         yield* waitFlag(c, `aboard${round}.${b}`);
-        const at = launchAt(b);
+        const at = launchAt(b, round);
         yield* until(c, () => (at < 0 ? !keyOn(c) && c.ent('gate').s.open === 0 : clockLeft(c) <= at), 0, 3000, 'the clock to run down');
         yield* launch(c, 12.6);
         if (onLanding(c)) { over = true; break; }
