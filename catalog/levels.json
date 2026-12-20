@@ -11093,6 +11093,39 @@
   ]
  },
  {
+  "id": "ring_out",
+  "name": "Ring Out",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-passenger-crosses-when-the-clock-the-flier-wound-runs-out-under-them",
+  "ideas": [
+   "flight-spans-the-changeover",
+   "clock-runs-out-under-the-glider",
+   "turbine-self-timer",
+   "glide-passenger",
+   "twist-stranding"
+  ],
+  "order": 441,
+  "line": "a crossing where the keyholder has to come along. One key opens the launch gate and takes the landing away, so the only way over is to be in the air while it changes. The first time, Fire stands on the key and lets go while Air glides. The second time Fire has to cross himself, so nobody is left behind to let go. Air winds a turbine clock on the far bank to be the key instead, comes home the long way, and launches with Fire on her head so that the clock runs out under them in mid-glide.",
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "ent:turbine",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "rockfall",
   "name": "Rockfall",
   "source": "mine",
