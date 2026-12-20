@@ -11,7 +11,7 @@
    "air"
   ]
  ],
- "parTicks": 5700,
+ "parTicks": 6000,
  "hints": [
   "In the wind, the crate sinks Fire and Water and still lets Air fly.",
   "Only Earth falls through the wind, and only a calm from his plate lets the others down.",
@@ -102,6 +102,34 @@
    "y": 15,
    "w": 1,
    "h": 3
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 37,
+   "y": 15
+  },
+  {
+   "id": "gem_earth",
+   "type": "gem",
+   "element": "earth",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "id": "gem_air",
+   "type": "gem",
+   "element": "air",
+   "x": 4,
+   "y": 14
   },
   {
    "id": "exit_fire",
