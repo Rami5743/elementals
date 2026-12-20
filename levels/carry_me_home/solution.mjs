@@ -31,11 +31,18 @@ export const water = function* (c) {
   yield* jump(c, 0);
   yield* until(c, () => c.ent('flames').s.gone === 1, 0, 60, 'the flames to go out');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
-  yield* go(c, 22);
+  yield* go(c, 17);
   c.flag('waterAside');
-  // 3. Onto Fire's head; he wades the lava to her shore.
+  // 3. Fire's island: she ferries him home to light the lamp that opens the lava gate, and back.
+  yield* until(c, () => onHead(c, 'fire', 'water'), 0, 900, 'Fire on her head again');
+  yield* go(c, 10);
+  c.flag('atIsland');
+  yield* until(c, () => c.ent('lamp').s.on === 1 && onHead(c, 'fire', 'water'), 0, 600, 'the lamp, and Fire back aboard');
+  yield* go(c, 17);
+  c.flag('backFromIsland');
+  // 4. Onto Fire's head; he wades the lava to her shore.
   yield* waitFlag(c, 'fireReady');
-  yield* go(c, 28);
+  yield* go(c, 18);
   yield* climbAboard(c, 'fire');
   c.flag('waterOn');
   yield* rideAlong(c, 'fire', () => at(c, 'fire', 36), 900);
@@ -57,7 +64,14 @@ export const fire = function* (c) {
   yield* waitFlag(c, 'waterAside');
   yield* go(c, 26.5);
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * TILE, 0, 300, 'landing below');
-  yield* go(c, 29);
+  yield* go(c, 18);
+  yield* climbAboard(c, 'water');
+  yield* rideAlong(c, 'water', () => c.has('atIsland'), 900);
+  yield* go(c, 9);                                   // steps off onto his island: the lamp
+  yield* until(c, () => c.ent('lamp').s.on === 1, 0, 120, 'the lamp');
+  yield* climbAboard(c, 'water');
+  yield* rideAlong(c, 'water', () => c.has('backFromIsland'), 900);
+  yield* go(c, 19.5);
   c.flag('fireReady');
   yield* waitFlag(c, 'waterOn');
   yield* go(c, 36);

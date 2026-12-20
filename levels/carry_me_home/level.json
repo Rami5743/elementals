@@ -98,6 +98,22 @@
       "duration": 900
     },
     {
+      "id": "lamp",
+      "type": "torch",
+      "x": 9,
+      "y": 18,
+      "targets": [
+        "lavagate"
+      ]
+    },
+    {
+      "id": "lavagate",
+      "type": "door",
+      "x": 29,
+      "y": 16,
+      "h": 3
+    },
+    {
       "type": "exit",
       "element": "fire",
       "x": 10,
