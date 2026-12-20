@@ -1,6 +1,6 @@
 // Carry Me Home: Fire + Water.
-// Upstairs, Water wades her pond with Fire on her head so he can light the torch that opens her
-// trapdoor; she drops first and puts the flames under Fire's lava tunnel out from below. Downstairs,
+// Upstairs, Fire walks his lava tunnel to the flames he stands on, lighting the lamp that opens
+// Water's trapdoor on the way; she drops first and puts his flames out from below. Downstairs,
 // Fire wades the lava with Water on his head to her shore, where her door stands on her freeze pad,
 // and the pond she leaves frozen behind her is Fire's only way to his island.
 import { go, jump, until, wait, waitFlag, TILE } from '../../kit.mjs';
@@ -14,15 +14,8 @@ const onHead = (c, rider, carrier) => {
 
 /** @type {import('../../kit.mjs').Script} */
 export const water = function* (c) {
-  // 1. Ferry Fire to his torch over the pond, and back.
-  yield* go(c, 14);
-  c.flag('waterReady');
-  yield* until(c, () => onHead(c, 'fire', 'water'), 0, 600, 'Fire on her head');
-  yield* go(c, 9);
-  yield* until(c, () => c.ent('torch').s.on === 1, 0, 300, 'the torch');
-  yield* go(c, 14);
-  c.flag('backAtShore');
-  yield* waitFlag(c, 'fireOff');
+  // 1. Her trapdoor opens only once Fire has lit the lamp deep in his lava tunnel.
+  yield* until(c, () => c.ent('torch').s.on === 1, 0, 900, 'the lamp in the lava tunnel');
   // 2. Down through her trapdoor, across the lower pond, and the flames from below.
   yield* go(c, 3);
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * TILE, 0, 300, 'landing below');
@@ -53,12 +46,6 @@ export const water = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 export const fire = function* (c) {
-  yield* waitFlag(c, 'waterReady');
-  yield* go(c, 15);
-  yield* climbAboard(c, 'water');
-  yield* rideAlong(c, 'water', () => c.has('backAtShore'), 900);
-  yield* go(c, 17);
-  c.flag('fireOff');
   // His lava tunnel, to the flames he stands on.
   yield* go(c, 25);
   c.flag('fireAtFlames');
