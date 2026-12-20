@@ -13,6 +13,7 @@ const crateDown = (c) => crate(c).y > 10 * T;                          // came d
 const gateOpen = (c) => c.ent('gate').s.open >= 90;
 const inPool = (p) => cx(p) < 7.9 && feet(p) > 15 * T + 2;             // standing in the pool (or on its island)
 const inLoft = (p) => feet(p) <= 4 * T + 1;
+const upstairs = (p) => feet(p) <= 6 * T + 1;                          // in the loft or the crate's slot
 const EAST_OF_GATE = 14.6;
 const east = (p) => cx(p) > EAST_OF_GATE;
 const onHeadOf = (c, top, under) => P(c, top).grounded === 1 && Math.abs(feet(P(c, top)) - P(c, under).y) < 3 && Math.abs(cx(P(c, top)) - cx(P(c, under))) < 0.7;
@@ -95,12 +96,12 @@ const air = [
 const fire = [
   {
     say: 'Through the gate while Water sits in her seat',
-    done: (c) => east(c.me) || inLoft(c.me) || crateDown(c),
+    done: (c) => east(c.me) || upstairs(c.me) || crateDown(c),
     *run(c) { yield* overTheSill(c, 'air'); },
   },
   {
     say: 'Climbing onto Air beside the breeze',
-    done: (c) => crateDown(c) || gone(c, 'ice') || inLoft(c.me) || onHeadOf(c, 'fire', 'air'),
+    done: (c) => crateDown(c) || gone(c, 'ice') || upstairs(c.me) || onHeadOf(c, 'fire', 'air'),
     *run(c) {
       yield* until(c, () => P(c, 'air').grounded === 1 && Math.abs(cx(P(c, 'air')) - 18.5) < 0.3, 0, FOREVER, 'Air beside the breeze');
       yield* go(c, 19);
@@ -109,7 +110,7 @@ const fire = [
   },
   {
     say: 'Riding Air up the breeze',
-    done: (c) => crateDown(c) || gone(c, 'ice') || inLoft(c.me),
+    done: (c) => crateDown(c) || gone(c, 'ice') || upstairs(c.me),
     *run(c) {
       yield* until(c, () => c.bottom <= 3 * T + 4, 0, 900, 'the top of the breeze');
       yield* until(c, () => inLoft(c.me) && cx(c.me) < 15.8, IN_LEFT, 200, 'into the loft');
