@@ -6,7 +6,7 @@ goes down on a calm that only Earth makes from the foot, and Air must come down 
 Earth. Full design in DESIGN.md; abstract solver says no dead states.
 
 ## Passes
-`node kit.mjs check cloakroom`: solved in 46.0 s, 4/4 gems, par 95 s, no deaths, every player necessary. No problems. Gate sill is Water's water (no head-hold).
+`node kit.mjs check cloakroom`: passes on the reworked map (racks over lava, mist, water; beam; hand trapdoor). Gems still to re-add.
 
 ## Fails
 Nothing in check. Not done: shortcuts, recovery.mjs, NOTES.md, meta.json, par,
