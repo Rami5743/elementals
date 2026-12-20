@@ -10,7 +10,11 @@
     ]
   ],
   "parTicks": 3300,
-  "hints": [],
+  "hints": [
+    "Watch what the plate does to the landing across the chasm, not only to the gate.",
+    "Air has to be in the air while the key changes: Fire lets go of the plate while she glides.",
+    "To bring Fire over, Air winds the far turbine, comes home through the pit, and launches with Fire aboard just before its ring runs out."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -151,6 +155,20 @@
       "type": "door",
       "x": 30,
       "y": 15
+    },
+    {
+      "id": "sign1",
+      "type": "sign",
+      "x": 15,
+      "y": 4,
+      "text": "Plate or turbine on: gate open, landing gone."
+    },
+    {
+      "id": "sign2",
+      "type": "sign",
+      "x": 15,
+      "y": 5,
+      "text": "Both off: gate shut, landing back."
     },
     {
       "id": "gem_fire",

@@ -19419,3 +19419,58 @@ Entities:
   X  exit_12      exit       at (33,13)  air
   X  exit_13      exit       at (34,13)  earth
 ```
+
+## Ring Out (`ring_out`) — 2p, core `the-passenger-crosses-when-the-clock-the-flier-wound-runs-out-under-them`
+
+```
+Ring Out (ring_out) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ###############................#########
+ 4  ###############................#########
+ 5  ###############................#########
+ 6  ###############................#########
+ 7  ###############................#########
+ 8  #.............D........................#
+ 9  #.............D........................#
+10  #........!....D....................!.XX#
+11  #..@.p..@!....D...................T!.XX#
+12  #####L#####==#L................##=######
+13  ###########..##................##.######
+14  ###########==##................##.######
+15  ###########..##SSSSSSDDDDDDDDDD##.######
+16  ###########==##................##*######
+17  ###########..##................##.######
+18  ###########==.....................######
+19  ###########.....*.................######
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (3,11)  air (8,11)
+Entities:
+  p  key          plate      at (5,11)  -> gate, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30
+  T  clock        turbine    at (34,11)  -> gate, h21, h22, h23, h24, h25, h26, h27, h28, h29, h30  duration 960
+  D  gate         door       at (14,8)  1x4  <- key, clock
+  D  h21          door       at (21,15)  <- key, clock
+  D  h22          door       at (22,15)  <- key, clock
+  D  h23          door       at (23,15)  <- key, clock
+  D  h24          door       at (24,15)  <- key, clock
+  D  h25          door       at (25,15)  <- key, clock
+  D  h26          door       at (26,15)  <- key, clock
+  D  h27          door       at (27,15)  <- key, clock
+  D  h28          door       at (28,15)  <- key, clock
+  D  h29          door       at (29,15)  <- key, clock
+  D  h30          door       at (30,15)  <- key, clock
+  "  sign1        sign       at (15,4)  "Plate or turbine on: gate open, landing gone."
+  "  sign2        sign       at (15,5)  "Both off: gate shut, landing back."
+  *  gem_fire     gem        at (16,19)  fire
+  *  gem_air      gem        at (33,16)  air
+  !  cp_near      checkpoint at (9,10)
+  !  cp_far       checkpoint at (35,10)
+  X  exit_fire    exit       at (38,10)  fire
+  X  exit_air     exit       at (37,10)  air
+```

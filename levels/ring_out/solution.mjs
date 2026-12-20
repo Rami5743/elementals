@@ -57,12 +57,13 @@ function* stepUp(c, hold = 30) {
  * m.letGoEarly — flight 1: Fire lets go before Air reaches the gate (it shuts in her face).
  * m.launchEarly — flight 2: the pair launch as soon as Fire is aboard (the clock outlasts the glide).
  * m.launchLate  — flight 2: the pair wait until the clock has run out (the gate is shut).
+ * m.releaseAt, m.launchAt — measuring aids: where Air is when Fire lets go, clock ticks left at launch.
  */
 export function make(m = {}) {
   /** Where Air has to be before Fire lets go, attempt by attempt. */
-  const releaseAt = (a, r) => (r === 0 && a === 0 && m.holdLong ? 29 : r === 0 && a === 0 && m.letGoEarly ? 10.5 : GATE_X + 2.2);
+  const releaseAt = (a, r) => (r === 0 && a === 0 && m.releaseAt ? m.releaseAt : r === 0 && a === 0 && m.holdLong ? 29 : r === 0 && a === 0 && m.letGoEarly ? 10.5 : GATE_X + 2.2);
   /** Clock ticks left at which the pair set off, attempt by attempt (-1: wait until it is out). */
-  const launchAt = (b, r) => (r === 0 && b === 0 && m.launchEarly ? 9999 : r === 0 && b === 0 && m.launchLate ? -1 : 100);
+  const launchAt = (b, r) => (r === 0 && b === 0 && m.launchAt !== undefined ? m.launchAt : r === 0 && b === 0 && m.launchEarly ? 9999 : r === 0 && b === 0 && m.launchLate ? -1 : 100);
 
   /** @type {import('../../kit.mjs').Script} */
   const fire = function* (c) {

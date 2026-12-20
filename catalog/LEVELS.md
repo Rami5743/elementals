@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 347 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 348 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (118)
+## 2 players — this repo (119)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -499,6 +499,10 @@ Totals: 79 campaign levels, 347 in this repo, of which 11 now ship in the campai
   - idea: a thermal capped with ice that only opens under a tower with Fire on top, and a lift that carries one load at a time, so whoever stills the wind for Air's descents is carried up last.
   - ideas: crown-melts-the-cap, calm-keeper-rides-last, crate-worn-as-a-hat, wind-off-enables-descent, twist-backwards
   - features: ent:box ent:door ent:fan ent:ice ent:plate opt:fan:hang-time opt:invert:fan tile:one-way tile:sludge
+- **Ring Out** `ring_out` (2p: fire+air) core=`the-passenger-crosses-when-the-clock-the-flier-wound-runs-out-under-them` challenge=motor par=3300
+  - idea: a crossing where the keyholder has to come along. One key opens the launch gate and takes the landing away, so the only way over is to be in the air while it changes. The first time, Fire stands on the key and lets go while Air glides. The second time Fire has to cross himself, so nobody is left behind to let go. Air winds a turbine clock on the far bank to be the key instead, comes home the long way, and launches with Fire on her head so that the clock runs out under them in mid-glide.
+  - ideas: flight-spans-the-changeover, clock-runs-out-under-the-glider, turbine-self-timer, glide-passenger, twist-stranding
+  - features: ent:door ent:plate ent:turbine opt:turbine-timed tile:lava tile:one-way tile:sludge
 
 ## 2 players — campaign (34)
 

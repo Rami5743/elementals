@@ -7,13 +7,12 @@ mid-flight; then Air winds a turbine clock on the far bank, comes home through t
 launches with Fire on her head so the clock runs out under them in mid-glide.
 
 ## What passes
-`check`: solved in 24.3 s, 2/2 gems, no problems; five shortcut scripts fail for the right reasons
-(prop the gate at the lava sill, Fire waits in the sill, Fire leaps as the clock ends, boost out
-of the pit, glide with the key held). Windows: flight 1 release ~127 ticks, flight 2 launch ~110.
+Everything: `check` no problems (25.3 s, 2/2 gems, par 55 s, five shortcut scripts fail for the
+right reasons), recovery.mjs (four mistakes recovered, no deaths), novelty PASS (invented:
+clock-runs-out-under-the-glider), audit --fast ok. Windows: let-go 132 ticks, launch 112 ticks.
 
 ## What fails
-Nothing in check. Still to do: clock length (DUR 900 now), par, recovery.mjs, NOTES.md, meta.json,
-ideas.mjs key, novelty, build + catalog.
+Nothing.
 
 ## Next
-Tune DUR, write recovery.mjs (make() in solution.mjs takes mistakes), then NOTES/meta/novelty.
+Done. Only build.mjs + catalog.mjs regeneration and the final push, if not already in the log.
