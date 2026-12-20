@@ -93,13 +93,13 @@ export function* climbGratings(c) {
 }
 
 /** A rider: get off at the far dock onto the far bank. */
-function* offAtDock(c) {
+export function* offAtDock(c) {
   yield* until(c, () => atDock(c) && c.me.grounded === 1, 0, FOREVER, 'the far dock');
   yield* until(c, () => c.tx >= 28.3, IN_RIGHT, 120, 'off onto the far bank');
 }
 
 // ---------------------------------------------------------------------------------------------
-const air = function* (c) {
+export const air = function* (c) {
   // trip 1: Fire (Air starts at the edge of the breeze, Fire beside her)
   c.flag('airReady1');
   yield* waitFlag(c, 'fireOnAir');
@@ -131,7 +131,7 @@ const air = function* (c) {
   yield* go(c, 32, { tol: 3 });
 };
 
-const fire = function* (c) {
+export const fire = function* (c) {
   yield* waitFlag(c, 'airReady1');
   yield* mountAir(c);
   c.flag('fireOnAir');
@@ -149,7 +149,7 @@ const fire = function* (c) {
 
 const onFloorOf = (c, who, row) => Math.abs(c.player(who).y + PHYSIQUE[who].h - row * T) < 3;
 
-const water = function* (c) {
+export const water = function* (c) {
   // trip 1: hold the near notch
   yield* waitFlag(c, 'perch1');
   yield* go(c, 1, { tol: 3 });
@@ -177,7 +177,7 @@ const water = function* (c) {
   yield* go(c, 35, { tol: 3, noHop: true });
 };
 
-const earth = function* (c) {
+export const earth = function* (c) {
   // trips 1 and 2: hold the heavy plate
   yield* waitFlag(c, 'perch1');
   yield* go(c, 3, { tol: 3 });
