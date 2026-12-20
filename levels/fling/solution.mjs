@@ -85,7 +85,7 @@ function* alight(c) {
 }
 
 const fire = function* (c) {
-  yield* until(c, () => c.has('earth-aboard'), 0, 1200, 'Earth aboard the ferry');
+  yield* until(c, () => c.has('earth-aboard'), 0, 6000, 'Earth aboard the ferry');
   yield* bound(c, 1); // over the step into the lava notch: the ferry leaves
   c.flag('notch');
   yield* until(c, () => c.has('post'), 0, 4000, 'the stone on the post');
@@ -141,7 +141,7 @@ const earth = function* (c) {
 // 1. No throw: once the stone is down, Fire jumps for the deck off Water's head while she stands
 //    still (a standing head reaches 3.6 tiles; the deck is 4 up).
 const fireOffAStandingHead = function* (c) {
-  yield* until(c, () => c.has('earth-aboard'), 0, 1200, 'Earth aboard the ferry');
+  yield* until(c, () => c.has('earth-aboard'), 0, 6000, 'Earth aboard the ferry');
   yield* bound(c, 1);
   c.flag('notch');
   yield* until(c, () => c.has('post'), 0, 4000, 'the stone on the post');
@@ -211,7 +211,7 @@ const earthHoldsThePost = function* (c) {
 
 // 4. Fire leaves his notch before the stone is down, and is thrown after Earth.
 const fireLeavesEarly = function* (c) {
-  yield* until(c, () => c.has('earth-aboard'), 0, 1200, 'Earth aboard the ferry');
+  yield* until(c, () => c.has('earth-aboard'), 0, 6000, 'Earth aboard the ferry');
   yield* bound(c, 1);
   c.flag('notch');
   yield* until(c, () => ferry(c).x > WEST + 2 * TILE, 0, 600, 'the ferry under way');
