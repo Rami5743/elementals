@@ -51,7 +51,7 @@ const earth = function* (c) {
   c.flag('calm1');
   // 4. once Air wears the crate, step off: the wind is back
   yield* until(c, () => c.has('airHat'), 0, FOREVER, 'Air in the crate');
-  yield* go(c, 33.4);
+  yield* go(c, 33.6);
   // 7. once the crate is on Water's rack, calm again for Water and Air
   yield* until(c, () => keyed(c), 0, FOREVER, 'the crate on Water\'s rack');
   yield* go(c, 32);
@@ -63,6 +63,8 @@ const earth = function* (c) {
   yield* until(c, () => upstairs(c.me) && c.me.grounded === 1 && c.player('air').y > c.me.y, 0, FOREVER, 'carried up');
   yield* until(c, () => c.has('stackLanded'), 0, FOREVER, 'landed');
   yield* jump(c, -1, { hold: 12, steerUntil: 24 });
+  yield* go(c, 17, { tol: 3 });
+  yield* jump(c, 0);
   yield* go(c, 15);
 };
 
@@ -84,6 +86,8 @@ const fire = function* (c) {
   // 5. up the wind bareheaded once Air is up
   yield* until(c, () => c.has('airUp') && !calm(c), 0, FOREVER, 'Air up');
   yield* rideUp(c, 21);
+  yield* go(c, 10, { tol: 3 });
+  yield* jump(c, 0);
   yield* go(c, 11);
 };
 
@@ -93,6 +97,8 @@ const air = function* (c) {
   yield* go(c, 22);
   yield* until(c, () => c.has('crateOnND'), 0, FOREVER, 'the crate on the plain rack');
   yield* pickUp(c, 18);
+  yield* go(c, 19, { tol: 3 });
+  yield* jump(c, 0);
   yield* go(c, 21.5);
   yield* until(c, () => c.me.grounded === 1 && c.me.y > 18 * T, IN_RIGHT, 120, 'down off the rack');
   c.flag('airHat');
@@ -133,6 +139,8 @@ const water = function* (c) {
   yield* until(c, () => c.has('calm2') && calm(c), 0, FOREVER, 'the second calm');
   yield* fallDown(c);
   c.flag('waterDown');
+  yield* go(c, 38, { tol: 3 });
+  yield* jump(c, 0);
   yield* go(c, 37);
   c.flag('waterHome');
 };
