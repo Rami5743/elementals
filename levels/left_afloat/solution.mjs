@@ -4,7 +4,7 @@
 // Fire rows her past A to B first, crosses pool B, climbs the hatch onto the island at the far end
 // of the canal, and pushes her back west to A from there; then he crosses pool A to the torch that
 // opens the doors home, comes back the same way, and pushes her home.
-import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, until, wait } from '../../kit.mjs';
+import { IN_DOWN, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, until, wait } from '../../kit.mjs';
 
 const T = TILE;
 const raft = (c) => c.ent('raft').s;
@@ -50,6 +50,14 @@ function* centre(c, x) {
     yield Math.abs(d) < 3 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
   }
 }
+/** On the island: press the button, step down into the lava east of the lock and wade west to it. */
+function* openLock(c) {
+  yield* walk(c, 25);
+  yield* wait(c, 2, 0); yield* wait(c, 4, IN_INTERACT); yield* wait(c, 2, 0);
+  yield* until(c, () => c.ent('lock').s.open >= 60, 0, 120, 'the lock');
+  yield* walk(c, 21, 600, false);
+  yield* walk(c, 19.6, 600, false);
+}
 /** Drop down through one-way ledges until our feet are on row `row`. */
 function* descend(c, row) {
   for (let t = 0; t < 400 && feetRow(c) < row - 0.05; t++) yield c.me.grounded === 1 && t % 6 < 3 ? IN_DOWN : 0;
@@ -86,25 +94,25 @@ const fire = function* (c) {
   // across pool B (ice while Water stands on pad B) to room B; the gem on the way
   yield* walk(c, 14);
   yield* hop(c, 0, 18, 0);
-  yield* walk(c, 24);
-  yield* climb(c, 13, 24);
-  // off the island into the lava, east of the raft, and push her back to pad A
-  yield* walk(c, 22, 600, false);
+  yield* walk(c, 23);
+  yield* climb(c, 13, 23);
+  // press the button on the island, back into the lava through the lock, push her back to pad A
+  yield* openLock(c);
   c.flag('push_west');
   yield* until(c, () => c.has('leaning_west'), 0, 600, 'Water at the front');
   yield* until(c, () => raft(c).x <= PAD_A * T + 1, IN_LEFT, 900, 'raft at pad A');
   yield* wait(c, 10, 0);
-  // back down the hatch, across pool A to the torch
-  yield* walk(c, 22, 900, false);
+  // back through the lock (still open), up onto the island, down the hatch, across pool A to the torch
+  yield* walk(c, 21, 900, false);
   yield* hop(c, 1, 16, 30);
-  yield* walk(c, 24);
+  yield* walk(c, 23);
   yield* descend(c, 19);
   yield* walk(c, 37);
   yield* until(c, () => c.ent('gate').s.open >= 100, 0, 300, 'the gate');
-  // back over pool A, up the hatch, and push her home
-  yield* walk(c, 24);
-  yield* climb(c, 13, 24);
-  yield* walk(c, 22, 600, false);
+  // back over pool A, up the hatch, through the lock again, and push her home
+  yield* walk(c, 23);
+  yield* climb(c, 13, 23);
+  yield* openLock(c);
   yield* until(c, () => raft(c).x <= 8 * T + 1, IN_LEFT, 900, 'raft home');
   c.flag('raft_home');
   yield* until(c, () => c.has('water_off'), 0, 600, 'Water ashore');
