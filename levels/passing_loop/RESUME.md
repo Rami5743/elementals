@@ -1,13 +1,13 @@
 # Passing Loop: resume notes
 
 ## Design
-Fire + Water + Air. Water's seat (a plate at the far end of her own pool) is the only thing that opens the sludge-sill gate east, so she can only leave it by floating the one crate onto it, and the crate is in a sealed loft that Air reaches only by carrying Fire up a breeze to melt its ice. Next version: the breeze and loft move east of the gate, so Water must first sit herself to let Fire and Air through, and the crate has to come back west to her pool.
+Fire + Water + Air. Water's seat (a plate in her own pool) is the only key to the gate, so she leaves only by posting a stand-in: the crate in a loft over the far side, reached by Air carrying Fire up the breeze, down a one-tile slot under an ice plug that only Fire melts, and down a chute onto a sludge tile beside her seat. Fire has to follow it and lands on it in her pool, so she carries him out on her head.
 
 ## What passes
-`node kit.mjs check passing_loop`: no problems, solved in 17.5 s (v6: breeze and loft east of the gate, Water sits first, then floats the crate in).
+`node kit.mjs check passing_loop`: no problems, 21.6 s, 3/3 gems, two shortcuts fail for the right reasons. `node levels/passing_loop/recovery.mjs`: four mistakes, all won with no deaths. `node tools/novelty.mjs passing_loop`: PASS (invented). NOTES.md and meta.json written.
 
 ## What fails
-Too short (17.5 s, floor 20, aim 30). No gems, shortcuts or recovery.mjs yet. Earlier drafts dropped: seesaw tie (= campaign Ballast); freezepad points (Water shuffling on the pad keeps both pools frozen at any grace above ~10 ticks, and a short grace kills a crossing partner).
+Nothing in the checks. Under 30 s (21.6 s): NOTES.md says which further phase was tried (Water rowing the crate) and why it went.
 
 ## Next
-Add a real phase (see NOTES), then gems via tools/gem-spots.mjs, shortcuts, recovery.mjs.
+`node tools/build.mjs` and `node tools/catalog.mjs`, commit and push.
