@@ -1,7 +1,7 @@
 // Passing Loop: each player's steps (docs/SOLUTIONS.md, "Computer partners"). Every step reads
 // the game to know whether it is done, so the same steps play the recorded solution and the
 // computer partners, and pick up again after a mistake.
-import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, gone, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, companionScript, go, goHome, gone, until, wait } from '../../kit.mjs';
 
 const T = TILE;
 const P = (c, el) => c.player(el);
@@ -14,7 +14,7 @@ const gateOpen = (c) => c.ent('gate').s.open >= 90;
 const inPool = (p) => cx(p) < 7.9 && feet(p) > 15 * T + 2;             // standing in the pool (or on its island)
 const inLoft = (p) => feet(p) <= 4 * T + 1;
 const upstairs = (p) => feet(p) <= 6 * T + 1;                          // in the loft or the crate's slot
-const EAST_OF_GATE = 14.6;
+const EAST_OF_GATE = 14.35;
 const east = (p) => cx(p) > EAST_OF_GATE;
 const onHeadOf = (c, top, under) => P(c, top).grounded === 1 && Math.abs(feet(P(c, top)) - P(c, under).y) < 3 && Math.abs(cx(P(c, top)) - cx(P(c, under))) < 0.7;
 // Fire is out of the pool (on the bank or beyond) after the crate came down
@@ -33,7 +33,21 @@ function* hopUp(c, dir, top, stopAt = null, max = 400) {
 }
 
 /** Through the gate, one at a time: up its step, over the tile of sludge, down into the east room. */
+/** Anyone who fell into the hole under the gate walks back west under the hall and jumps up through the ledge. */
+const inPit = (p) => feet(p) > 15 * T + 1 && cx(p) > 9.5 && cx(p) < 14.2;
+function* outOfPit(c) {
+  if (!inPit(c.me)) return;
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'to land in the pit');
+  yield* go(c, 10, { noHop: true });
+  for (let i = 0; i < 200; i++) {
+    if (c.me.grounded === 1 && c.bottom <= 15 * T + 1) return;
+    yield i % 40 < 16 ? IN_JUMP : 0;
+  }
+  throw new Error(`${c.me.element} could not climb out of the pit`);
+}
+
 function* overTheSill(c, after = null) {
+  yield* outOfPit(c);
   // one at a time: `after` (if any, and if still west of the gate) goes first
   const ahead = () => after && c.playing(after) && !east(P(c, after));
   yield* go(c, ahead() ? 9 : 10);
@@ -69,15 +83,22 @@ const air = [
   },
   {
     say: 'Waiting beside the breeze for Fire to climb on',
-    done: (c) => crateDown(c) || gone(c, 'ice') || onHeadOf(c, 'fire', 'air') || inLoft(P(c, 'fire')),
+    undoable: true,
+    done: (c) => crateDown(c) || gone(c, 'ice') || onHeadOf(c, 'fire', 'air') || upstairs(P(c, 'fire')),
     *run(c) {
+      if (c.bottom < 9 * T) {
+        // up here without Fire: back down the drop first
+        yield* until(c, () => c.bottom > 5 * T, IN_RIGHT, 400, 'into the drop');
+        yield* until(c, () => c.me.grounded === 1, 0, 400, 'to land');
+      }
       yield* go(c, 18);
       yield* until(c, () => onHeadOf(c, 'fire', 'air'), 0, FOREVER, 'Fire on my head');
     },
   },
   {
     say: 'Carrying Fire up the breeze to the loft',
-    done: (c) => crateDown(c) || gone(c, 'ice') || inLoft(P(c, 'fire')),
+    undoable: true,
+    done: (c) => crateDown(c) || gone(c, 'ice') || upstairs(P(c, 'fire')) || !onHeadOf(c, 'fire', 'air') && !upstairs(c.me),
     *run(c) {
       yield* until(c, () => cx(c.me) < 17.2, IN_LEFT, 200, 'into the breeze');
       yield* until(c, () => inLoft(P(c, 'fire')), 0, 600, 'Fire in the loft');
@@ -244,13 +265,56 @@ const water = [
   goHome(24),
 ];
 
+// ---------------------------------------------------------------- shortcuts that must fail
+
+const T_ = TILE;
+/** Water sits until Fire and Air are through, then (optionally once `ready`) leaves and tries the gate. */
+const waterSitsThenTries = (ready) => function* (c) {
+  yield* companionScript(water.slice(0, 1))(c);
+  yield* go(c, 2, { noHop: true });
+  yield* until(c, () => east(P(c, 'fire')) && east(P(c, 'air')), 0, 3000, 'Fire and Air through');
+  yield* until(c, () => ready(c), 0, 3000, 'the holder');
+  yield* go(c, 7, { noHop: true });
+  yield* hopUp(c, 1, 15 * T_);
+  yield* go(c, 11, { noHop: true });
+  yield* hopUp(c, 1, 14 * T_, 11.8);
+  yield* go(c, 12, { noHop: true });
+  for (let k = 0; k < 20 && !east(c.me); k++) {      // keep trying to hop the sill under the propped gate
+    for (let i = 0; i < 60; i++) yield IN_RIGHT | (i < 5 ? IN_JUMP : 0);
+  }
+  yield* wait(c, 600);
+};
+/** Fire goes through first, then turns round and props the gate on his head from the east lip of the sill. */
+const fireProps = function* (c) {
+  yield* overTheSill(c, 'air');
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'to land');
+  // creep back west until 4 px of him overhang the sludge, under the gate's column
+  for (let i = 0; i < 200 && c.me.x > 14 * T_ - 4 + 0.5; i++) yield i % 3 === 0 ? IN_LEFT : 0;
+  c.flag('propping');
+  yield* wait(c, 4000);
+};
+const airThrough = function* (c) { yield* overTheSill(c); yield* go(c, 20); yield* wait(c, 4000); };
+/** Air goes up alone and stands on the ice plug: it never melts under her. */
+const airAlone = function* (c) {
+  yield* overTheSill(c);
+  yield* go(c, 18);
+  yield* until(c, () => cx(c.me) < 17.2, IN_LEFT, 200, 'into the breeze');
+  yield* until(c, () => c.bottom <= 3 * T_ + 2, 0, 400, 'the top');
+  yield* until(c, () => cx(c.me) < 10.6, IN_LEFT, 300, 'onto the plug');
+  yield* wait(c, 3000);
+};
+const idle = function* (c) { yield* wait(c, 4000); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'air'],
       companions: { fire, water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire props the gate on his head while Water leaves her seat and follows', scripts: { water: waterSitsThenTries((c) => c.has('propping')), fire: fireProps, air: airThrough }, maxTicks: 3000 },
+        { name: 'Air goes up for the crate alone, without Fire', scripts: { water: waterSitsThenTries(() => false), fire: idle, air: airAlone }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {
