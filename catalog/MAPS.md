@@ -19568,3 +19568,56 @@ Entities:
   X  exit_earth   exit       at (15,7)  earth
   X  exit_water   exit       at (38,16)  water
 ```
+
+## Storeys (`storeys`) — 3p, core `the-low-door-is-for-whoever-carries-the-other-two`
+
+```
+Storeys (storeys) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ###############################X########
+ 4  ###.X.X.........F...p########..X########
+ 5  ###.X.X.......l.F....D......D..#########
+ 6  #########DDDD#####=#pDtp....D..#########
+ 7  #########....#####.#.####=##############
+ 8  #########....#####.#.####.##############
+ 9  #########....#####.#.####.##############
+10  #########....#####.#.####.##############
+11  #########....#####.#.####.##############
+12  #########....#####.#.####.##############
+13  #########....#####.#.####.##############
+14  ##....................D.........########
+15  ##...........*........D*....*...########
+16  ##....................D.........########
+17  ##............@.@...l.D...@.....########
+18  ####################E###################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (14,17)  water (16,17)  earth (26,17)
+Entities:
+  E  lift         elevator   at (20,18)  <- call  mode powered  speed 3  path (20,18)-(20,4)
+  l  call         lever      at (20,17)  -> lift
+  p  roof         plate      at (20,4)  -> low
+  p  keel         plate      at (20,6)  -> low
+  D  low          door       at (21,5)  1x2  <- roof, keel (needs 2)
+  p  hatchkey     plate      at (23,6)  -> bridge  weight heavy
+  D  bridge       door       at (9,6)  4x1  <- hatchkey  invert
+  F  fw           firewall   at (16,4)  1x2
+  l  gatelever    lever      at (14,5)  -> gate
+  D  gate         door       at (22,14)  1x4  <- gatelever
+  t  torch        torch      at (22,6)  -> stairs
+  D  stairs       door       at (28,5)  1x2  <- torch
+  *  gem_fire     gem        at (23,15)  fire
+  *  gem_water    gem        at (13,15)  water
+  *  gem_earth    gem        at (28,15)  earth
+  "  sign_15      sign       at (2,14)  "The lift stops when the top head meets the roof."
+  X  exit_16      exit       at (31,3)  earth
+  X  exit_17      exit       at (6,4)  water
+  X  exit_18      exit       at (4,4)  fire
+```

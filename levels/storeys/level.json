@@ -1,0 +1,204 @@
+{
+ "id": "storeys",
+ "name": "Storeys",
+ "order": 445,
+ "description": "The lift stops where the top head meets the roof. The low door is for whoever carries the other two.",
+ "supports": [
+  [ "fire", "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 3600,
+ "hints": [
+  "Watch where the lift stops: it climbs until the top head touches the roof. Where does whoever is underneath end up?",
+  "The door on the right of the shaft opens only for whoever is carrying the other two. The torch for Earth's stairs and Earth's plate are both behind it.",
+  "Water opens the hall gate and comes back down. Then Fire rides at the bottom with Earth and Water on him; then Earth carries Water and Fire."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "###############################.########",
+  "###..................########...########",
+  "###............................#########",
+  "#########....#####=#...........#########",
+  "#########....#####.#.####=##############",
+  "#########....#####.#.####.##############",
+  "#########....#####.#.####.##############",
+  "#########....#####.#.####.##############",
+  "#########....#####.#.####.##############",
+  "#########....#####.#.####.##############",
+  "#########....#####.#.####.##############",
+  "##..............................########",
+  "##..............................########",
+  "##..............................########",
+  "##..............................########",
+  "####################=###################",
+  "########################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [ 14, 17
+  ],
+  "water": [ 16, 17
+  ],
+  "earth": [ 26, 17
+  ]
+ },
+ "entities": [
+  {
+   "id": "lift",
+   "type": "elevator",
+   "x": 20,
+   "y": 18,
+   "w": 1,
+   "path": [
+    [ 20, 18
+    ],
+    [ 20, 4
+    ]
+   ],
+   "mode": "powered",
+   "speed": 3
+  },
+  {
+   "id": "call",
+   "type": "lever",
+   "x": 20,
+   "y": 17,
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "roof",
+   "type": "plate",
+   "x": 20,
+   "y": 4,
+   "targets": [
+    "low"
+   ]
+  },
+  {
+   "id": "keel",
+   "type": "plate",
+   "x": 20,
+   "y": 6,
+   "targets": [
+    "low"
+   ]
+  },
+  {
+   "id": "low",
+   "type": "door",
+   "x": 21,
+   "y": 5,
+   "h": 2,
+   "required": 2
+  },
+  {
+   "id": "hatchkey",
+   "type": "plate",
+   "x": 23,
+   "y": 6,
+   "weight": "heavy",
+   "targets": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "bridge",
+   "type": "door",
+   "x": 9,
+   "y": 6,
+   "w": 4,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "fw",
+   "type": "firewall",
+   "x": 16,
+   "y": 4,
+   "h": 2
+  },
+  {
+   "id": "gatelever",
+   "type": "lever",
+   "x": 14,
+   "y": 5,
+   "targets": [
+    "gate"
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 22,
+   "y": 14,
+   "h": 4
+  },
+  {
+   "id": "torch",
+   "type": "torch",
+   "x": 22,
+   "y": 6,
+   "targets": [
+    "stairs"
+   ]
+  },
+  {
+   "id": "stairs",
+   "type": "door",
+   "x": 28,
+   "y": 5,
+   "h": 2
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "id": "gem_earth",
+   "type": "gem",
+   "element": "earth",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 14,
+   "text": "The lift stops when the top head meets the roof."
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 31,
+   "y": 3
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 4,
+   "y": 4
+  }
+ ]
+}

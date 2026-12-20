@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 350 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 351 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (119)
@@ -645,7 +645,7 @@ Totals: 79 campaign levels, 350 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (119)
+## 3 players — this repo (120)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1120,6 +1120,10 @@ Totals: 79 campaign levels, 350 in this repo, of which 11 now ship in the campai
   - idea: a ferry with one seat, and the seat is taken by the key. The ferry over the sludge is one tile wide and starts with a stone in it. The stone looks like the thing in everybody's way, but it is the far bank's key: once it lies in its berth over there it keeps the ferry running, and until then the ferry runs only while Fire stands in his lava notch. So the first passenger has to be the only one who can unload the stone, riding on top of it, and Fire is the last to ride.
   - ideas: the-key-rides-in-the-only-seat, object-as-permanent-switch, machine-strands-operator, head-stack
   - features: ent:boulder ent:elevator ent:plate opt:elevator:loop opt:heavy-plate tile:lava tile:one-way tile:sludge tile:water
+- **Storeys** `storeys` (3p: fire+water+earth) core=`the-low-door-is-for-whoever-carries-the-other-two` challenge=mind par=3600
+  - idea: a lift that sets a stack of players down one storey per body, and a low door that is only for whoever carries the other two.
+  - ideas: low-door-takes-whoever-carries-two, roof-reads-the-load-height, wide-door, twist-order, twist-undo
+  - features: ent:door ent:elevator ent:firewall ent:lever ent:plate ent:torch opt:elevator:powered opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:one-way
 
 ## 3 players — campaign (30)
 
