@@ -2,7 +2,7 @@
 // thrown aboard by a partner who stays behind. See NOTES.md.
 import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait } from '../../kit.mjs';
 
-const BASE = 10; // where the thrower stands, one tile east of the ferry's west stop (8-9)
+const BASE = 11; // where the thrower stands, two tiles east of the ferry's west stop (8-9)
 const WEST = 8 * TILE; // the ferry's x at its west stop
 const EAST = 27 * TILE; // and at its east stop
 
@@ -72,7 +72,7 @@ const fire = function* (c) {
   c.flag('notch');
   yield* until(c, () => c.has('post'), 0, 4000, 'Earth on the post');
   yield* bound(c, 3);
-  yield* until(c, () => c.has('water-ready'), 0, 600, 'Water at the throw');
+  yield* go(c, BASE + 1); // hops over Water
   yield* mount(c, 'water', BASE);
   c.flag('fire-aboard-water');
   yield* ride(c, 'water');
@@ -83,6 +83,7 @@ const fire = function* (c) {
 };
 
 const water = function* (c) {
+  yield* until(c, () => c.has('earth-east'), 0, 600, 'Earth past the throw');
   yield* go(c, BASE);
   c.flag('water-ready');
   yield* until(c, () => c.has('earth-aboard-water'), 0, 900, 'Earth on my head');
@@ -97,6 +98,8 @@ const water = function* (c) {
 };
 
 const earth = function* (c) {
+  yield* go(c, BASE + 1);
+  c.flag('earth-east');
   yield* until(c, () => c.has('water-ready'), 0, 600, 'Water at the throw');
   yield* mount(c, 'water', BASE);
   c.flag('earth-aboard-water');
