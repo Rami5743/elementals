@@ -1,4 +1,4 @@
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, wait, until, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, climbOnto, go, wait, until, waitFlag } from '../../kit.mjs';
 
 // Tile helpers. The near bank's floor is row 12, the landing (a row of hatches) row 15, the far
 // plateau row 12, the pit floor row 20. The launch gate is column 14.
@@ -42,10 +42,7 @@ const fire = function* (c) {
   yield* go(c, 3);
   // 3. Wait for Air to come home through the pit, and climb onto her head.
   yield* waitFlag(c, 'airHome');
-  yield* go(c, 7.4);
-  for (let t = 0; t < 14; t++) yield IN_JUMP | (t > 3 ? IN_RIGHT : 0);
-  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 120, 'land on Air');
-  yield* until(c, () => Math.abs(c.cx - (airP(c).x + 10)) < 4, c.cx < airP(c).x + 10 ? IN_RIGHT : IN_LEFT, 60, 'centre on Air');
+  yield* climbOnto(c, 'air');
   c.flag('fireAboard');
   // 4. Ride: stand still on her head through the flight.
   yield* waitFlag(c, 'atWall');

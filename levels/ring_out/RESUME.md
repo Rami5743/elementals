@@ -7,11 +7,12 @@ mid-flight; then Air winds a turbine clock on the far bank, comes home through t
 launches with Fire on her head so the clock runs out under them in mid-glide.
 
 ## What passes
-level.json validates (generator: scratchpad ring_out/gen.mjs, DUR=900). Air's first flight,
-the clock and the walk home through the pit run in the script.
+`check`: solved in 23.5 s, no problems (no gems yet, no shortcuts yet). Generator DUR=900,
+script launches flight 2 when the clock shows 150 ticks left.
 
 ## What fails
-`fire timed out waiting for centre on Air at tick 874 (at 9.16)` — boarding Air's head.
+Nothing yet; windows not measured, no gems, no shortcut scripts, under 30 s.
 
 ## Next
-Fix Fire's climb onto Air's head, then tune LAUNCH_AT so the clock expires mid-glide.
+Sweep the two windows, add shortcut scripts (head under gate, boost from the pit, early launch),
+gems, recovery.mjs, and look for a real extra phase toward 30 s.
