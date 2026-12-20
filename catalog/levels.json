@@ -10140,6 +10140,40 @@
   ]
  },
  {
+  "id": "passing_loop",
+  "name": "Passing Loop",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-stand-in-is-posted-down-a-chute-and-its-courier-rides-it-into-the-keyholders-pool",
+  "ideas": [
+   "courier-rides-the-key-into-the-pool",
+   "stand-in-carried-back-to-the-doorman",
+   "fan-passenger",
+   "twist-stranding"
+  ],
+  "order": 447,
+  "line": "a key that has to be posted, and arrives with its courier standing on it. The only key to the gate is a seat in Water's own pool, so Water can never go through the gate she opens. The one stand-in for her, a crate, can only reach her pool down a chute from a loft on the far side, and whoever pushes it down has no way out but to follow it. So the key arrives with Fire standing on it in the middle of a pool he can't survive, and Water has to carry him out on her head before either of them can use the gate that is now open for good.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:ice",
+   "ent:plate",
+   "opt:fan:lifts-air",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "passing_permit",
   "name": "Passing Permit",
   "source": "mine",

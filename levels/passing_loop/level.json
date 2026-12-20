@@ -1,0 +1,144 @@
+{
+  "id": "passing_loop",
+  "name": "Passing Loop",
+  "order": 447,
+  "description": "Water's seat opens the gate, so somebody else has to sit in it before she can go through.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 2700,
+  "hints": [
+    "The gate is open only while something sits in Water's seat at the far end of her pool. She cannot sit there and walk through it as well.",
+    "The crate in the loft over the east room could take her place. Only Air rides the breeze, but she can carry Fire up on her head, and the plug in the loft floor is ice.",
+    "Fire pushes the crate along the slot and down the chute onto the sludge beside the seat, and has to follow it. Water carries him out of her pool on her head; the gate stays open for good."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "##########..........####################",
+    "##########..........####################",
+    "##########.#####..#.####################",
+    "#..........#####..#.####################",
+    "#.##############..#.####################",
+    "#.##############..#.####################",
+    "#.##############..#.####################",
+    "#.##############..#.####################",
+    "#.######....###...........##############",
+    "#.........................##############",
+    "#.........................##############",
+    "#.........................##############",
+    "#...........#.#...........##############",
+    "#.......##=##.##########################",
+    "#SWWWWWW##....##########################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      9,
+      14
+    ],
+    "water": [
+      8,
+      14
+    ],
+    "air": [
+      10,
+      14
+    ]
+  },
+  "entities": [
+    {
+      "id": "seat",
+      "type": "plate",
+      "x": 2,
+      "y": 15,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "crateSeat",
+      "type": "plate",
+      "x": 1,
+      "y": 15,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 13,
+      "y": 11,
+      "h": 3
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 16,
+      "y": 2,
+      "w": 2,
+      "h": 13,
+      "strength": 0.9
+    },
+    {
+      "id": "ice",
+      "type": "ice",
+      "x": 10,
+      "y": 4
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 9,
+      "y": 5
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 12,
+      "y": 2
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 4,
+      "y": 12
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 22,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 22,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 23,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 24,
+      "y": 13
+    }
+  ]
+}
