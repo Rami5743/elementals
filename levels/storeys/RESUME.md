@@ -7,7 +7,7 @@ A one-wide lift climbs until its top rider's head meets the roof, so a stack of 
 Design written in full (DESIGN.md). Probes: stack parks top-head-at-roof, 30 px per body; Earth walks out from under a 3-stack into a mouth only the bottom fits; riders drop and climb on.
 
 ## What fails
-No level.json yet (scaffold only).
+level.json validates; solution.mjs is still the scaffold (check: "no scripts for this group").
 
 ## Next
-Write the generator (scratchpad storeys/gen.mjs) and the first level.json.
+Write solution.mjs: Water up alone (douse, lever), back down the grating; 3-stack E/F/W; Earth out at the low door; hatchkey; torch; Earth up the stairs.
