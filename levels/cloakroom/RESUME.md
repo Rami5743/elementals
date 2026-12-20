@@ -6,11 +6,13 @@ goes down on a calm that only Earth makes from the foot, and Air must come down 
 Earth. Full design in DESIGN.md; abstract solver says no dead states.
 
 ## Passes
-Design only.
+`node kit.mjs check cloakroom`: solved in 43.7 s, no deaths, every player necessary. No problems.
 
 ## Fails
-level.json is still the kit's starter level.
+Nothing in check yet. Not done: gems (0 so far), shortcuts, recovery.mjs, NOTES.md, meta.json, par,
+the ? note on the gate.
 
 ## Next
-Write the generator (scratchpad cloakroom/gen.mjs): two halls, one 1-wide gale (2.0) inverted to a
-heavy plate at its foot, owner racks over lava/water pockets, plain racks, gate to Water's door.
+Gems (tools/gem-spots.mjs), shortcut scripts (Water wears the crate down; someone stands on Water's
+rack; Fire carries the crate up; Air+Earth early), recovery.mjs, NOTES, meta, novelty, build+catalog.
+Generator lives in the scratchpad (cloakroom/gen.mjs); level.json is its output.
