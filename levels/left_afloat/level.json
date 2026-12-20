@@ -1,0 +1,197 @@
+{
+  "id": "left_afloat",
+  "name": "Left Afloat",
+  "order": 444,
+  "description": "Only Fire can push the raft, and only away from himself.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "Water can ride the crate while it floats in the lava, and she stays wherever Fire leaves it. Stand toward the way it is going, or you are in his way.",
+    "Each freeze pad freezes a pool on the road below. The pad at the slipway freezes the far pool, so Fire needs the far pad first.",
+    "Row Water out to the far pad, cross its ice, come up through the hatch on the island, and push her back to the slipway from the other side. She stays there until Fire is over the second ice."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#........###########........############",
+    "#........###########........############",
+    "#........###########........############",
+    "#........###########........############",
+    "#...........................############",
+    "###==###..............#==###############",
+    "#......#LLLLLLLLLLLLLL#==###############",
+    "#..==..########..........###############",
+    "#......................==######........#",
+    "#######WWWWWWLL..........######........#",
+    "###############........==######........#",
+    "###############........................#",
+    "#########################WWWWWW#########",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      6,
+      12
+    ],
+    "fire": [
+      7,
+      12
+    ]
+  },
+  "entities": [
+    {
+      "id": "raft",
+      "type": "box",
+      "x": 8,
+      "y": 12
+    },
+    {
+      "id": "slipway",
+      "type": "elevator",
+      "x": 8,
+      "y": 13,
+      "w": 1,
+      "path": [
+        [
+          8,
+          13
+        ],
+        [
+          8,
+          14
+        ]
+      ],
+      "mode": "powered"
+    },
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 5,
+      "y": 12,
+      "targets": [
+        "slipway"
+      ]
+    },
+    {
+      "id": "pad_a",
+      "type": "freezepad",
+      "x": 8,
+      "y": 12,
+      "targets": [
+        "pool_a"
+      ]
+    },
+    {
+      "id": "pad_b",
+      "type": "freezepad",
+      "x": 17,
+      "y": 12,
+      "w": 2,
+      "targets": [
+        "pool_b"
+      ]
+    },
+    {
+      "id": "pool_b",
+      "type": "pool",
+      "x": 7,
+      "y": 17,
+      "w": 6,
+      "duration": 300
+    },
+    {
+      "id": "pool_a",
+      "type": "pool",
+      "x": 25,
+      "y": 20,
+      "w": 6,
+      "duration": 300
+    },
+    {
+      "id": "lock",
+      "type": "door",
+      "x": 19,
+      "y": 12,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "lamp",
+      "type": "torch",
+      "x": 26,
+      "y": 12,
+      "targets": [
+        "lock"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 31,
+      "y": 19,
+      "targets": [
+        "gate_w",
+        "gate_f"
+      ]
+    },
+    {
+      "id": "gate_w",
+      "type": "door",
+      "x": 2,
+      "y": 8,
+      "w": 1,
+      "h": 5
+    },
+    {
+      "id": "gate_f",
+      "type": "door",
+      "x": 37,
+      "y": 16,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "id": "gem_w",
+      "type": "gem",
+      "element": "water",
+      "x": 1,
+      "y": 16
+    },
+    {
+      "id": "gem_f",
+      "type": "gem",
+      "element": "fire",
+      "x": 21,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 38,
+      "y": 18
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 9,
+      "text": "It sinks into the lava."
+    }
+  ]
+}

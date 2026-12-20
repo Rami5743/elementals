@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 351 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 352 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (119)
+## 2 players — this repo (120)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -503,6 +503,10 @@ Totals: 79 campaign levels, 351 in this repo, of which 11 now ship in the campai
   - idea: a crossing where the keyholder has to come along. One key opens the launch gate and takes the landing away, so the only way over is to be in the air while it changes. The first time, Fire stands on the key and lets go while Air glides. The second time Fire has to cross himself, so nobody is left behind to let go. Air winds a turbine clock on the far bank to be the key instead, comes home the long way, and launches with Fire on her head so that the clock runs out under them in mid-glide.
   - ideas: flight-spans-the-changeover, clock-runs-out-under-the-glider, turbine-self-timer, glide-passenger, twist-stranding
   - features: ent:door ent:plate ent:turbine opt:turbine-timed tile:lava tile:one-way tile:sludge
+- **Left Afloat** `left_afloat` (2p: fire+water) core=`fire-rows-water-out-to-the-pad-and-leaves-her-there` challenge=mind par=3600
+  - idea: a crate floating in Fire's lava is a raft that only Fire can push, and only away from himself, and Water standing on it stays wherever he leaves it, so he can moor her under a freeze pad hung over the lava and walk off across the ice she makes. (Idea keys `raft-moors-the-freezer` and `near-pad-freezes-the-far-pool`, both new.)
+  - ideas: raft-moors-the-freezer, near-pad-freezes-the-far-pool, twist-stranding
+  - features: ent:box ent:door ent:elevator ent:freezepad ent:lever ent:pool ent:torch opt:elevator:powered opt:pool-timed tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 
