@@ -1,4 +1,4 @@
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, climbOnto, go, wait, until, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, climbOnto, drop, go, wait, until, waitFlag } from '../../kit.mjs';
 
 // Tile helpers. The near bank's floor is row 12, the landing (a row of hatches) row 15, the far
 // plateau row 12, the pit floor row 20. The launch gate is column 14.
@@ -20,6 +20,14 @@ function* launch(c, at) {
   }
 }
 
+/** Drop down the ladder shaft (x 11-12) to the pit floor. */
+function* dropToPit(c) {
+  for (let i = 0; i < 6 && c.bottom < 20 * TILE - 1; i++) {
+    yield* drop(c);
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'land on the next ledge');
+  }
+}
+
 /** Climb the one-way ladder in the shaft at x 11-12 from the pit to the near bank. */
 function* climbLadder(c) {
   yield* go(c, 11.5, { noHop: true });
@@ -37,9 +45,17 @@ function* climbLadder(c) {
 const fire = function* (c) {
   // 1. Hold the key (the plate over the lava pocket) while Air launches.
   yield* go(c, 5);
-  yield* until(c, () => airTx(c) > GATE_X + 2.2, 0, 2000, 'Air to clear the gate');
+  yield* until(c, () => airTx(c) > Number(process.env.REL || (GATE_X + 2.2)), 0, 2000, 'Air to clear the gate');
   // 2. Let go while she is in the air: the gate shuts, the landing closes under her.
   yield* go(c, 3);
+  // (While Air is away: down the ladder into the pit for the gem, and back up.)
+  yield* go(c, 11.5);
+  yield* dropToPit(c);
+  yield* go(c, 16);
+  yield* go(c, 12, { noHop: true });
+  yield* climbLadder(c);
+  yield* go(c, 6);
+  c.flag('fireBack');
   // 3. Wait for Air to come home through the pit, and climb onto her head.
   yield* waitFlag(c, 'airHome');
   yield* climbOnto(c, 'air');
@@ -65,9 +81,11 @@ const air = function* (c) {
   yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'land on the plateau');
   yield* go(c, 34);
   // 3. Home through the open hatches and the pit, up the ladder.
-  yield* until(c, () => c.tx < 30.5, IN_LEFT, 200, 'walk off the plateau');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE - 1, IN_LEFT, 300, 'fall into the pit');
-  yield* go(c, 13);
+  yield* go(c, 33);
+  yield* drop(c); // through the ledge, down the shaft past the gem
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE - 1, 0, 300, 'fall into the pit');
+  yield* go(c, 15);
+  yield* waitFlag(c, 'fireBack');
   yield* climbLadder(c);
   yield* go(c, 8);
   c.flag('airHome');
