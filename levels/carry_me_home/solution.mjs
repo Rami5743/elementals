@@ -11,7 +11,7 @@ const FLOOR = 19 * TILE;
 export const at = (c, who, x) => Math.abs(c.player(who).x + 11 - (x * TILE + TILE / 2)) < 6;
 export const onHead = (c, rider, carrier) => {
   const r = c.player(rider), k = c.player(carrier);
-  return r.y + 30 === k.y && Math.abs(r.x - k.x) < 20;
+  return r.grounded === 1 && r.y + 30 === k.y && Math.abs(r.x - k.x) < 20;
 };
 export function* landBelow(c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, 0, 300, 'landing below');
@@ -36,7 +36,7 @@ export function* waterDouses(c) {             // across the lower pond, the flam
 }
 export function* waterFerriesFire(c, flag = 'backFromIsland') {   // to his island and back
   yield* until(c, () => onHead(c, 'fire', 'water'), 0, 3000, 'Fire on her head');
-  yield* go(c, 10);
+  yield* go(c, 11);
   c.flag('atIsland');
   yield* until(c, () => c.ent('lamp').s.on === 1 && onHead(c, 'fire', 'water'), 0, 3000, 'the lamp, and Fire back aboard');
   yield* go(c, 17);
@@ -115,7 +115,7 @@ const waterJumpsTheLava = function* (c) {
   yield* waterDown(c);
   yield* waterDouses(c);
   yield* until(c, () => onHead(c, 'fire', 'water'), 0, 3000, 'Fire on her head');
-  yield* go(c, 10);
+  yield* go(c, 11);
   c.flag('atIsland');
   yield* until(c, () => c.ent('lamp').s.on === 1 && c.player('fire').grounded === 1 && !onHead(c, 'fire', 'water'), 0, 600, 'the lamp');
   yield* go(c, 17);
