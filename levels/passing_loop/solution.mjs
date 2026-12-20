@@ -9,40 +9,53 @@ const cx = (p) => (p.x + (p.element === 'air' ? 10 : 11)) / T;      // centre co
 const feet = (p) => p.y + (p.element === 'air' ? 28 : 30);           // feet, px
 const crate = (c) => c.ent('crate').s;
 const crateX = (c) => crate(c).x / T;                                  // left edge, tiles
-const crateDown = (c) => crate(c).y > 10 * T;                          // fell down the chute into the pool
-const seated = (c) => c.ent('seat').s.on === 1;
+const crateDown = (c) => crate(c).y > 10 * T;                          // came down the chute
 const gateOpen = (c) => c.ent('gate').s.open >= 90;
-const inPool = (p) => cx(p) < 6.9 && feet(p) > 15 * T;           // in the pool or its crawl
+const inPool = (p) => cx(p) < 7.9 && feet(p) > 15 * T + 2;             // standing in the pool (or on its island)
 const inLoft = (p) => feet(p) <= 4 * T + 1;
+const EAST_OF_GATE = 14.6;
+const east = (p) => cx(p) > EAST_OF_GATE;
+const onHeadOf = (c, top, under) => P(c, top).grounded === 1 && Math.abs(feet(P(c, top)) - P(c, under).y) < 3 && Math.abs(cx(P(c, top)) - cx(P(c, under))) < 0.7;
+const fireLanded = (c) => cx(P(c, 'fire')) < 7.9 && feet(P(c, 'fire')) > 14 * T && P(c, 'fire').grounded === 1;
 
 /** Hop in `dir` up onto a step whose top is at or above `top` px; steer only once clear of its lip. */
-function* hopUp(c, dir, top, max = 400) {
+function* hopUp(c, dir, top, stopAt = null, max = 400) {
   for (let i = 0; i < max; i++) {
     if (c.me.grounded === 1 && c.bottom <= top) return;
     const clear = c.bottom < top - 2;
-    yield (clear ? (dir > 0 ? IN_RIGHT : IN_LEFT) : 0) | (i % 40 < 14 ? IN_JUMP : 0);
+    const far = stopAt !== null && (dir > 0 ? cx(c.me) >= stopAt : cx(c.me) <= stopAt);
+    yield (clear && !far ? (dir > 0 ? IN_RIGHT : IN_LEFT) : 0) | (i % 40 < 14 ? IN_JUMP : 0);
   }
   throw new Error(`${c.me.element} could not hop up to y<=${top} (at ${c.bottom}, x=${c.tx.toFixed(1)})`);
 }
 
-/** Hop east over the tile of sludge under the gate, once it is open. */
-function* overTheSill(c) {
-  // one at a time through the doorway: wait while anybody else is in it
-  const busy = () => c.state.players.some((p) => p !== c.me && cx(p) > 10.2 && cx(p) < EAST_OF_GATE + 0.6);
-  yield* go(c, c.me.element === 'fire' ? 10 : 9);
-  yield* until(c, () => gateOpen(c) && !busy(), 0, FOREVER, 'the gate to open');
-  if (c.me.element !== 'fire') yield* go(c, 10, { noHop: true });
+/** Through the gate, one at a time: up its step, over the tile of sludge, down into the east room. */
+function* overTheSill(c, after = null) {
+  // one at a time: `after` (if any, and if still west of the gate) goes first
+  const ahead = () => after && c.playing(after) && !east(P(c, after));
+  yield* go(c, ahead() ? 9 : 10);
+  yield* until(c, () => gateOpen(c) && !ahead(), 0, FOREVER, 'the gate to open, and my turn');
   yield* go(c, 11, { noHop: true });
+  yield* hopUp(c, 1, 14 * T, 11.8);                 // up the step, onto x12
+  yield* go(c, 12, { noHop: true });
   for (let i = 0; i < 300; i++) {
     if (c.me.grounded === 1 && cx(c.me) > EAST_OF_GATE) return;
-    yield IN_RIGHT | (i < 8 ? IN_JUMP : 0);
+    yield IN_RIGHT | (i < 5 ? IN_JUMP : 0);
   }
   throw new Error(`${c.me.element} could not hop the sill (at ${c.tx.toFixed(1)})`);
 }
-const EAST_OF_GATE = 13.4;
-const east = (p) => cx(p) > EAST_OF_GATE;
-const besideBreeze = 18.5;            // where Air waits for Fire, just east of the breeze
-const fireOnAir = (c) => P(c, 'fire').grounded === 1 && feet(P(c, 'fire')) <= P(c, 'air').y + 2 && Math.abs(cx(P(c, 'fire')) - cx(P(c, 'air'))) < 0.7;
+
+/** Climb onto `under`, who is standing still beside us. */
+function* climbOn(c, under) {
+  for (let i = 0; i < 160; i++) {
+    const a = P(c, under);
+    if (onHeadOf(c, c.me.element, under)) return;
+    const above = feet(c.me) < a.y - 2;
+    const d = cx(a) - cx(c.me);
+    yield ((i % 60) < 14 ? IN_JUMP : 0) | (above && Math.abs(d) > 0.05 ? (d < 0 ? IN_LEFT : IN_RIGHT) : 0);
+  }
+  throw new Error(`${c.me.element} could not climb onto ${under}`);
+}
 
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
@@ -53,52 +66,45 @@ const air = [
   },
   {
     say: 'Waiting beside the breeze for Fire to climb on',
-    done: (c) => crateDown(c) || gone(c, 'ice') || fireOnAir(c) || inLoft(P(c, 'fire')),
+    done: (c) => crateDown(c) || gone(c, 'ice') || onHeadOf(c, 'fire', 'air') || inLoft(P(c, 'fire')),
     *run(c) {
       yield* go(c, 18);
-      yield* until(c, () => fireOnAir(c), 0, FOREVER, 'Fire on my head');
+      yield* until(c, () => onHeadOf(c, 'fire', 'air'), 0, FOREVER, 'Fire on my head');
     },
   },
   {
     say: 'Carrying Fire up the breeze to the loft',
     done: (c) => crateDown(c) || gone(c, 'ice') || inLoft(P(c, 'fire')),
     *run(c) {
-      yield* until(c, () => cx(c.me) < 16.3, IN_LEFT, 200, 'into the breeze');
+      yield* until(c, () => cx(c.me) < 17.2, IN_LEFT, 200, 'into the breeze');
       yield* until(c, () => inLoft(P(c, 'fire')), 0, 600, 'Fire in the loft');
     },
   },
   {
     say: 'Out of the breeze, and down the drop',
-    done: (c) => c.me.grounded === 1 && c.bottom >= 16 * T - 1 && east(c.me),
+    done: (c) => c.me.grounded === 1 && c.bottom >= 15 * T - 1 && east(c.me),
     *run(c) {
-      if (c.bottom < 10 * T) yield* until(c, () => c.bottom > 5 * T, IN_RIGHT, 400, 'into the drop');
-      yield* until(c, () => c.me.grounded === 1 && c.bottom >= 16 * T - 1, 0, 400, 'to land');
+      if (c.bottom < 9 * T) yield* until(c, () => c.bottom > 5 * T, IN_RIGHT, 400, 'into the drop');
+      yield* until(c, () => c.me.grounded === 1 && c.bottom >= 15 * T - 1, 0, 400, 'to land');
     },
   },
-  goHome(22),
+  goHome(23),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
   {
     say: 'Through the gate while Water sits in her seat',
-    done: (c) => east(c.me),
-    *run(c) { yield* overTheSill(c); },
+    done: (c) => east(c.me) || inLoft(c.me) || crateDown(c),
+    *run(c) { yield* overTheSill(c, 'air'); },
   },
   {
     say: 'Climbing onto Air beside the breeze',
-    done: (c) => crateDown(c) || gone(c, 'ice') || inLoft(c.me) || fireOnAir(c),
+    done: (c) => crateDown(c) || gone(c, 'ice') || inLoft(c.me) || onHeadOf(c, 'fire', 'air'),
     *run(c) {
-      yield* until(c, () => P(c, 'air').grounded === 1 && Math.abs(cx(P(c, 'air')) - besideBreeze) < 0.3, 0, FOREVER, 'Air beside the breeze');
-      yield* go(c, 17);
-      for (let i = 0; i < 120; i++) {
-        const a = P(c, 'air');
-        if (c.me.grounded === 1 && feet(c.me) <= a.y + 2) return;
-        const above = feet(c.me) < a.y - 2;
-        const d = cx(a) - cx(c.me);
-        yield (i < 14 ? IN_JUMP : 0) | (above && Math.abs(d) > 0.05 ? (d < 0 ? IN_LEFT : IN_RIGHT) : 0);
-      }
-      throw new Error('fire could not climb onto Air');
+      yield* until(c, () => P(c, 'air').grounded === 1 && Math.abs(cx(P(c, 'air')) - 18.5) < 0.3, 0, FOREVER, 'Air beside the breeze');
+      yield* go(c, 19);
+      yield* climbOn(c, 'air');
     },
   },
   {
@@ -106,35 +112,53 @@ const fire = [
     done: (c) => crateDown(c) || gone(c, 'ice') || inLoft(c.me),
     *run(c) {
       yield* until(c, () => c.bottom <= 3 * T + 4, 0, 900, 'the top of the breeze');
-      yield* until(c, () => inLoft(c.me) && cx(c.me) < 14.8, IN_LEFT, 200, 'into the loft');
+      yield* until(c, () => inLoft(c.me) && cx(c.me) < 15.8, IN_LEFT, 200, 'into the loft');
     },
   },
   {
-    say: 'Melting the ice in front of the crate',
+    say: 'Standing on the ice plug until it melts under me',
     done: (c) => crateDown(c) || gone(c, 'ice'),
     *run(c) {
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
+      yield* go(c, 10, { noHop: true });
+      yield* until(c, () => gone(c, 'ice'), 0, 600, 'the ice to melt');
     },
   },
   {
     say: 'Pushing the crate along the slot and down the chute',
     done: (c) => crateDown(c),
     *run(c) {
-      // push it west along the slot; stop short of the chute ourselves
-      yield* until(c, () => crate(c).y > 4 * T || cx(c.me) < 4.3, IN_LEFT, 900, 'the crate over the chute');
+      yield* until(c, () => c.me.grounded === 1 && c.bottom >= 6 * T - 1, 0, 120, 'to drop into the slot');
+      // west along the slot to the chute; stop short of it ourselves
+      yield* until(c, () => crate(c).y > 6 * T || cx(c.me) < 2.3, IN_LEFT, 1200, 'the crate over the chute');
       yield* until(c, () => crateDown(c), 0, 200, 'the crate to land');
     },
   },
   {
-    say: 'Back down through the breeze',
-    done: (c) => c.me.grounded === 1 && c.bottom >= 16 * T - 1 && east(c.me),
+    say: 'Down the chute after it, onto the crate',
+    done: (c) => fireLanded(c) || (feet(c.me) <= 15 * T + 1 && cx(c.me) > 7.9 && c.me.grounded === 1),
     *run(c) {
-      // walk east over the top of the shaft: the breeze cannot hold Fire up
-      yield* until(c, () => c.bottom > 5 * T, IN_RIGHT, 600, 'into the shaft');
-      yield* until(c, () => c.me.grounded === 1 && c.bottom >= 16 * T - 1, 0, 400, 'to land');
+      yield* until(c, () => c.bottom > 6 * T + 4, IN_LEFT, 300, 'into the chute');
+      yield* until(c, () => c.me.grounded === 1 && c.bottom > 14 * T, 0, 300, 'to land');
     },
   },
-  goHome(21),
+  {
+    say: 'Riding Water out of her pool',
+    done: (c) => !inPool(c.me) && cx(c.me) > 7.9 && c.me.grounded === 1 && !onHeadOf(c, 'fire', 'water'),
+    *run(c) {
+      if (!onHeadOf(c, 'fire', 'water')) {
+        yield* until(c, () => P(c, 'water').grounded === 1 && Math.abs(cx(P(c, 'water')) - 2.5) < 0.3, 0, FOREVER, 'Water on her seat beside me');
+        yield* climbOn(c, 'water');
+      }
+      yield* until(c, () => P(c, 'water').grounded === 1 && cx(P(c, 'water')) > 8.2 && feet(P(c, 'water')) <= 15 * T + 1, 0, FOREVER, 'the bank');
+      yield* until(c, () => c.me.grounded === 1 && feet(c.me) >= 15 * T - 1 && !onHeadOf(c, 'fire', 'water'), IN_RIGHT | IN_JUMP, 120, 'off Water onto the bank');
+    },
+  },
+  {
+    say: 'Through the gate once the crate is in the seat',
+    done: (c) => east(c.me),
+    *run(c) { yield* overTheSill(c); },
+  },
+  goHome(22),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -143,58 +167,50 @@ const water = [
     say: 'Into my pool',
     done: (c) => inPool(c.me) || crateDown(c),
     *run(c) {
-      // through the crawl: a tile high, so nothing rides through on anybody's head
-      yield* until(c, () => inPool(c.me) && cx(c.me) < 5.6 && c.me.grounded === 1, IN_LEFT, 600, 'into the pool');
+      yield* until(c, () => inPool(c.me) && c.me.grounded === 1, IN_LEFT, 600, 'into the pool');
     },
   },
   {
     say: 'Sitting in my seat so the gate opens for Fire and Air',
     done: (c) => (east(P(c, 'fire')) && east(P(c, 'air'))) || crateDown(c),
     *run(c) {
-      yield* go(c, 1, { noHop: true });
+      yield* go(c, 2, { noHop: true });
       yield* until(c, () => east(P(c, 'fire')) && east(P(c, 'air')), 0, FOREVER, 'Fire and Air through the gate');
     },
   },
   {
-    say: 'Waiting for the crate to come down the chute',
-    done: (c) => crateDown(c),
+    say: 'Waiting for the crate, and Fire after it',
+    done: (c) => crateDown(c) && fireLanded(c),
     *run(c) {
-      yield* until(c, () => crateDown(c), 0, FOREVER, 'the crate');
+      yield* until(c, () => crateDown(c) && fireLanded(c), 0, FOREVER, 'the crate and Fire');
     },
   },
   {
-    say: 'Behind the crate',
-    done: (c) => (inPool(c.me) && cx(c.me) > crateX(c) + 0.9) || (seated(c) && crateX(c) < 1.6),
+    say: 'Carrying Fire to the bank on my head',
+    done: (c) => !inPool(P(c, 'fire')) && cx(P(c, 'fire')) > 7.9,
     *run(c) {
-      if (!inPool(c.me)) {
-        yield* until(c, () => inPool(c.me) && cx(c.me) > crateX(c) + 0.9 && c.me.grounded === 1, IN_LEFT, 600, 'into the pool');
-        return;
+      if (!onHeadOf(c, 'fire', 'water')) {
+        yield* go(c, 2, { noHop: true });
+        yield* until(c, () => onHeadOf(c, 'fire', 'water'), 0, FOREVER, 'Fire on my head');
       }
-      // hop east over it
-      for (let i = 0; i < 300; i++) {
-        if (c.me.grounded === 1 && cx(c.me) > crateX(c) + 1.4) return;
-        yield IN_RIGHT | (i % 50 < 16 ? IN_JUMP : 0);
-      }
-      throw new Error('water could not get behind the crate');
-    },
-  },
-  {
-    say: 'Floating the crate onto my seat',
-    done: (c) => seated(c) && crateX(c) < 1.6,
-    *run(c) {
-      yield* until(c, () => crateX(c) < 1.4 || cx(c.me) < 2.2, IN_LEFT, 900, 'the crate onto the seat');
-      yield* until(c, () => seated(c), 0, 120, 'the seat');
+      yield* go(c, 7, { noHop: true });
+      yield* hopUp(c, 1, 15 * T);                   // up onto the bank with Fire aboard
+      yield* go(c, 8.6, { noHop: true });
+      yield* until(c, () => !onHeadOf(c, 'fire', 'water') && P(c, 'fire').grounded === 1, 0, 300, 'Fire to step off');
     },
   },
   {
     say: 'Out of the pool and through the gate',
     done: (c) => east(c.me),
     *run(c) {
-      if (cx(c.me) < 7.5) yield* until(c, () => cx(c.me) > 7.6 && c.me.grounded === 1, IN_RIGHT, 300, 'into the hall');
-      yield* overTheSill(c);
+      if (inPool(c.me)) {
+        yield* go(c, 7, { noHop: true });
+        yield* hopUp(c, 1, 15 * T);
+      }
+      yield* overTheSill(c, 'fire');
     },
   },
-  goHome(23),
+  goHome(24),
 ];
 
 /** @type {import('../../kit.mjs').Solutions} */
