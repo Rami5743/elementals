@@ -119,20 +119,22 @@ export function* pushWest(c, x) {
   yield* until(c, () => raft(c).x <= x * T + 3, IN_LEFT, 900, `raft at ${x}`);
   yield* wait(c, 10, 0);
 }
-/** Back to the island, down the hatch, over pool A to the torch (and his gem), back, and home. */
-export function* fireTorchAndHome(c) {
+/** Back to the island and down the hatch to the edge of pool A. */
+export function* fireToPoolA(c) {
   yield* walk(c, 21, 900, false);
   yield* hop(c, 1, 16, 30);
   yield* walk(c, 23);
   yield* centre(c, 23);
   yield* descend(c, 20);
-  yield* walk(c, 37);
-  yield* until(c, () => c.ent('gate_f').s.open >= 100, 0, 300, 'the doors');
-  if (c.state.gems.fire < 1) { yield* walk(c, 38); yield* hop(c, 0, 18, 0); }
-  yield* walk(c, 23);
+}
+/** Over pool A (ice while Water stands on pad A) to the torch room: his gem, the torch, home. */
+export function* fireTorchAndHome(c) {
+  yield* walk(c, 32);
   c.flag('fire_back');
-  yield* climb(c, 13, 23);
-  yield* walk(c, 28);
+  if (c.state.gems.fire < 1) yield* hop(c, 0, 18, 0);
+  yield* walk(c, 34);
+  yield* until(c, () => c.ent('gate_f').s.open >= 100, 0, 300, 'his door');
+  yield* walk(c, 38);
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -143,6 +145,7 @@ const fire = function* (c) {
   yield* fireToIsland(c);       // over pool B's ice, and no way back
   yield* lightLamp(c);
   yield* pushWest(c, PAD_A);    // back to the slipway, from the other side
+  yield* fireToPoolA(c);
   yield* fireTorchAndHome(c);   // over pool A's ice
 };
 
@@ -168,7 +171,7 @@ export function* waterBoard(c) {
   c.flag('water_aboard');
 }
 /** Ride: step to the west end of the raft whenever Fire comes round to push it west; go ashore
- *  once he is back over pool A. */
+ *  once he is over pool A. */
 export function* waterRide(c) {
   for (let n = 1; ; n++) {
     yield* until(c, () => c.has(`push_west_${n}`) || c.has('fire_back'), 0, 9000, 'Fire');

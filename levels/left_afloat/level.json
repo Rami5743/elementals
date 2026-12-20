@@ -9,11 +9,11 @@
       "water"
     ]
   ],
-  "parTicks": 4500,
+  "parTicks": 3600,
   "hints": [
     "Water can ride the crate while it floats in the lava, and she stays wherever Fire leaves it. Stand toward the way it is going, or you are in his way.",
     "Each freeze pad freezes a pool on the road below. The pad at the slipway freezes the far pool, so Fire needs the far pad first.",
-    "Row Water out to the far pad, cross its ice, come up through the hatch on the island, and push her back to the slipway from the other side."
+    "Row Water out to the far pad, cross its ice, come up through the hatch on the island, and push her back to the slipway from the other side. She stays there until Fire is over the second ice."
   ],
   "tiles": [
     "########################################",
@@ -24,11 +24,11 @@
     "########################################",
     "########################################",
     "########################################",
-    "#........###########.........###########",
-    "#........###########.........###########",
-    "#........###########.........###########",
-    "#........###########.........###########",
-    "#............................###########",
+    "#........###########........############",
+    "#........###########........############",
+    "#........###########........############",
+    "#........###########........############",
+    "#...........................############",
     "###==###..............#==###############",
     "#......#LLLLLLLLLLLLLL#==###############",
     "#..==..########..........###############",
@@ -138,7 +138,7 @@
     {
       "id": "torch",
       "type": "torch",
-      "x": 37,
+      "x": 34,
       "y": 19,
       "targets": [
         "gate_w",
@@ -156,10 +156,10 @@
     {
       "id": "gate_f",
       "type": "door",
-      "x": 27,
-      "y": 8,
+      "x": 37,
+      "y": 16,
       "w": 1,
-      "h": 5
+      "h": 4
     },
     {
       "id": "gem_w",
@@ -172,7 +172,7 @@
       "id": "gem_f",
       "type": "gem",
       "element": "fire",
-      "x": 38,
+      "x": 32,
       "y": 16
     },
     {
@@ -184,8 +184,8 @@
     {
       "type": "exit",
       "element": "fire",
-      "x": 28,
-      "y": 11
+      "x": 38,
+      "y": 18
     },
     {
       "type": "sign",
