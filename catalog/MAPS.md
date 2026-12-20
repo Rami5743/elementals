@@ -19672,3 +19672,51 @@ Entities:
   X  exit_17      exit       at (6,4)  water
   X  exit_18      exit       at (4,4)  fire
 ```
+
+## Carry Me Home (`carry_me_home`) — 2p, core `ferry-calls-at-his-own-home`
+
+```
+Carry Me Home (carry_me_home) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  #######..............###################
+10  #######..............###################
+11  #######..............###################
+12  #######..............###################
+13  ##..............@.@.....t...############
+14  ##DDWWW##############LLLLL..############
+15  ##..######################FF############
+16  ##..#####...####*............D###*###.##
+17  ##........X..................D.......X##
+18  ##.......tX..................D.......X##
+19  ####WWWWW###WWWW##############LLLLLLL###
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (18,13)  water (16,13)
+Entities:
+  t  torch        torch      at (24,13)  -> trapdoor
+  D  trapdoor     door       at (2,14)  2x1  <- torch
+  F  flames       firewall   at (26,15)  2x1
+  f  pad          freezepad  at (37,18)  -> pondA, pondB
+  W  pondA        pool       at (4,19)  5x1  <- pad  duration 900
+  W  pondB        pool       at (12,19)  4x1  <- pad  duration 900
+  t  lamp         torch      at (9,18)  -> lavagate
+  D  lavagate     door       at (29,16)  1x3  <- lamp
+  X  exit_8       exit       at (10,17)  fire
+  *  gem_9        gem        at (33,16)  fire
+  *  gem_10       gem        at (16,16)  water
+  "  sign_11      sign       at (8,9)  "A liquid is a floor to its owner,"
+  "  sign_12      sign       at (8,10)  "and to whoever rides on the owner's head."
+  X  exit_13      exit       at (37,17)  water
+```
