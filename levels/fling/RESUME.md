@@ -1,13 +1,13 @@
 # Resume: Fling (3p, motor on, order 442)
 
 ## Design
-Fire, Water, Earth. A loop ferry four tiles over a sludge chasm can only be boarded by a throw, and it starts with a stone aboard that only Earth can push off, onto a post in a water berth at the far end that only the stone can hold; the ferry runs while Fire stands in his lava notch or while the stone holds the post, so Water throws Earth first, Earth unloads the stone, Fire is freed and thrown, Water takes her flooded crawl.
+Fire, Water, Earth. A one-tile ferry starts with a stone in its only seat: the bare deck is a head-stand up but the stone's top is a throw up, so Water throws Earth onto the stone, Fire stands in his lava notch to run the ferry, Earth shoves the stone off from a ledge at the far stop into a water berth whose heavy plate only a floating stone can press, and the berthed stone keeps the ferry running so Fire can leave his notch and ride; Water crawls under the sludge last.
 
 ## What passes
-`node kit.mjs check fling`: no problems, 20.7 s, 3/3 gems, par 45 s; four shortcuts fail for the intended reasons. `node levels/fling/recovery.mjs`: four mistakes + plain, all win.
+`node kit.mjs check fling`: no problems, 24.9 s, 3/3 gems, par 50 s; four shortcuts fail for the intended reasons. `node levels/fling/recovery.mjs`: four mistakes + plain, all win. `node tools/novelty.mjs fling`: PASS (invented, the-key-rides-in-the-only-seat). audit --fast: ok.
 
 ## What fails
-Nothing in check. Solve time 20.7 s is short of the 30 s aim. Still to do: NOTES.md, meta.json, ideas.mjs key, novelty, review checklist, build, catalog.
+Nothing. Solve time 24.9 s is under the 30 s aim: NOTES.md needs the length line.
 
 ## Next
-Try a further real phase for length; else write the length line. Then NOTES.md, meta.json, ideas key, novelty.
+NOTES.md (full), review checklist, then tools/build.mjs and tools/catalog.mjs, commit, push.

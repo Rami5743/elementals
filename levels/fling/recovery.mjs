@@ -25,11 +25,11 @@ const waitFlag = (name, what) => function* (c) { yield* until(c, () => c.has(nam
 
 /** Water through her crawl, west to east or east to west, ending on the bank at tile `to`. */
 function* crawl(c, east, to) {
-  yield* P.bound(c, east ? 13 : 27);
-  yield* go(c, east ? 13 : 27, { noHop: true });
+  yield* P.bound(c, east ? 13 : 25);
+  yield* go(c, east ? 13 : 25, { noHop: true });
   yield* wait(c, 4, IN_DOWN);
   yield* until(c, () => c.bottom === 17 * TILE, 0, 120, 'the crawl');
-  yield* go(c, east ? 27 : 13, { noHop: true });
+  yield* go(c, east ? 25 : 13, { noHop: true });
   yield* until(c, () => c.bottom === 15 * TILE && c.me.grounded === 1, IN_JUMP, 60, 'up through the grating');
   yield* P.bound(c, to);
 }
@@ -45,7 +45,7 @@ function* earthMissesFirst(c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 15 * TILE, IN_RIGHT, 200, 'back on the bank');
   if (c.bottom === STONE_TOP) throw new Error('the late throw should have missed');
   c.flag('m-missed');
-  yield* go(c, BASE - 1, { noHop: true });
+  yield* go(c, BASE - 1); // hops back over Water
   yield* until(c, () => c.has('m-ready-again'), 0, 600, 'Water to stand again');
   yield* P.mount(c, 'water', BASE);
   c.flag('earth-aboard-water-2');
@@ -67,7 +67,7 @@ function* waterThrowsTwiceForEarth(c) {
 }
 function* restOfEarth(c) {
   yield* P.toLedge(c);
-  yield* until(c, () => c.ent('stone').s.y > 10 * TILE + 8 || c.tx <= 30.4, IN_LEFT, 200, 'the stone pushed off');
+  yield* until(c, () => c.ent('stone').s.y > 11 * TILE + 8 || c.tx <= 30.4, IN_LEFT, 200, 'the stone pushed off');
   yield* until(c, () => P.stoneDown(c), 0, 200, 'the stone on the post');
   c.flag('post');
   yield* until(c, () => c.tx >= 31.4 && c.me.grounded === 1, IN_RIGHT, 120, 'back on the ledge');
@@ -76,14 +76,12 @@ function* restOfEarth(c) {
   yield* go(c, 38);
 }
 function* restOfWater(c) {
-  yield* until(c, () => c.has('fire-aboard-water'), 0, 4000, 'Fire on my head');
-  yield* P.fling(c, 'fire');
-  yield* until(c, () => c.has('fire-on-ferry'), 0, 300, 'Fire aboard');
+  yield* until(c, () => c.has('fire-on-ferry'), 0, 6000, 'Fire aboard');
   yield* go(c, 13);
   yield* wait(c, 4, IN_DOWN);
   yield* until(c, () => c.bottom === 17 * TILE, 0, 120, 'the crawl');
   yield* go(c, 11.5, { noHop: true });
-  yield* go(c, 27, { noHop: true });
+  yield* go(c, 25, { noHop: true });
   yield* until(c, () => c.bottom === 15 * TILE && c.me.grounded === 1, IN_JUMP, 60, 'up through the east grating');
   yield* P.bound(c, 33);
   yield* go(c, 36);
@@ -104,7 +102,7 @@ function* fireLeavesAndReturns(c) {
   yield* P.bound(c, 3);
   yield* P.mount(c, 'water', BASE);
   c.flag('fire-aboard-water');
-  yield* P.ride(c, 'water');
+  yield* P.hopAboard(c, 'water');
   c.flag('fire-on-ferry');
   yield* P.alight(c);
   c.flag('fire-over');
@@ -188,7 +186,11 @@ for (const [name, scripts] of Object.entries(cases)) {
     console.log(`  ok   ${name} (${(d.state.tick / 60).toFixed(1)} s)`);
   } catch (e) {
     failed++;
-    console.log(`  FAIL ${name}: ${e.message}`);
+    const T = 32;
+    const where = d.state.players.map((p) => `${p.element}(${(p.x / T).toFixed(1)},${(p.y / T).toFixed(1)}${p.dead ? ' dead' : ''})`).join(' ');
+    const st = d.state.ents[level.entities.findIndex((e) => e.id === 'stone')];
+    const fe = d.state.ents[level.entities.findIndex((e) => e.id === 'ferry')];
+    console.log(`  FAIL ${name}: ${e.message}\n       t${d.state.tick} ${where} stone(${(st.x / T).toFixed(1)},${(st.y / T).toFixed(1)}) ferry(${(fe.x / T).toFixed(1)},${(fe.y / T).toFixed(1)})`);
   }
 }
 process.exit(failed ? 1 : 0);

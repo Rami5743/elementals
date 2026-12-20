@@ -2,7 +2,7 @@
   "id": "fling",
   "name": "Fling",
   "order": 442,
-  "description": "The ferry flies a head too high to board. Somebody has to throw you.",
+  "description": "The ferry flies a head too high to board, and its only seat is taken by a stone.",
   "supports": [
     [
       "fire",
@@ -10,27 +10,31 @@
       "earth"
     ]
   ],
-  "parTicks": 2700,
-  "hints": [],
+  "parTicks": 3000,
+  "hints": [
+    "A partner's head gets you onto the bare deck, but not onto the stone. For that, jump off a partner who is jumping, a moment after they leave the ground.",
+    "The ferry only runs while a plate is held, and Fire can only hold his from the lava. The plate in the far berth sits over water: only the floating stone can hold it.",
+    "Throw Earth onto the stone first. Fire stands in his notch until Earth has shoved the stone into the berth from the far ledge; then Water throws Fire, and crawls over last."
+  ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
-    "########################################",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
-    "#......................................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
     "#..............................##......#",
     "#......................................#",
-    "#......................................#",
-    "#.#.........................#.#........#",
-    "#L###########=#SSSSSSSSSSS#=#W##########",
-    "###########.................############",
-    "###############WWWWWWWWWWW##############",
+    "#.#...........................#........#",
+    "#L###########=#SSSSSSSSS#=#WWW##########",
+    "###########...............##############",
+    "###############WWWWWWWWW################",
     "########################################",
     "########################################",
     "########################################",
@@ -55,17 +59,25 @@
       "id": "ferry",
       "type": "elevator",
       "x": 9,
-      "y": 11,
+      "y": 12,
       "w": 1,
       "mode": "loop",
       "path": [
         [
           9,
-          11
+          12
+        ],
+        [
+          9,
+          8
         ],
         [
           30,
-          11
+          8
+        ],
+        [
+          30,
+          12
         ]
       ],
       "speed": 3,
@@ -75,7 +87,7 @@
       "id": "stone",
       "type": "boulder",
       "x": 9,
-      "y": 10
+      "y": 11
     },
     {
       "id": "notch",
@@ -89,8 +101,9 @@
     {
       "id": "post",
       "type": "plate",
-      "x": 29,
+      "x": 27,
       "y": 14,
+      "w": 3,
       "weight": "heavy",
       "targets": [
         "ferry"
@@ -106,13 +119,13 @@
       "type": "gem",
       "element": "earth",
       "x": 32,
-      "y": 9
+      "y": 10
     },
     {
       "type": "gem",
       "element": "fire",
       "x": 33,
-      "y": 8
+      "y": 9
     },
     {
       "type": "exit",
