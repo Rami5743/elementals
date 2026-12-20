@@ -7,7 +7,7 @@ Fire + Water, motor off. Each of you can reach your key and your home only on th
 kit check: 25.1 s, 2/2 gems, no deaths, co-op tests pass. Novelty PASS (invented). Upstairs pond ride removed (it scraped Fire into the water at the tunnel mouth, and duplicated Shoulder Keys).
 
 ## What fails
-NOTES.md missing (warning). No shortcuts, no recovery.mjs yet.
+NOTES.md missing (warning). Four shortcut scripts fail correctly. No recovery.mjs yet.
 
 ## Next
 Shortcut scripts, NOTES.md, hints, sign, par 3300, recovery.mjs, review checklist, build + catalog.

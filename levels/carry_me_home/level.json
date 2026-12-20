@@ -9,8 +9,12 @@
       "water"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 3300,
+  "hints": [
+    "Look at where each of your doors stands: in the middle of the other one's liquid.",
+    "Whoever stands in their own liquid can carry the other on their head. And Water's door is also her freeze pad.",
+    "Water goes down first. Below, she takes Fire to his island to light his lamp and brings him straight back; then he carries her home, and her pad freezes his way home."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -130,6 +134,18 @@
       "element": "water",
       "x": 16,
       "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 9,
+      "text": "A liquid is a floor to its owner,"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 10,
+      "text": "and to whoever rides on the owner's head."
     },
     {
       "type": "exit",
