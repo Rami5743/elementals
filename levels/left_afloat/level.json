@@ -1,0 +1,137 @@
+{
+  "id": "left_afloat",
+  "name": "Left Afloat",
+  "order": 444,
+  "description": "Only Fire can push the raft, and only away from himself.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "Water can stand on the crate while it floats in the lava, and stay there when Fire walks away.",
+    "Each freeze pad over the canal freezes a pool on the road below, but not the one under it.",
+    "Row Water past the first pad to the second, cross the ice, and come back up through the hatch to push her back from the other side."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#..........##########.....##############",
+    "#..........##########.....##############",
+    "#..........##########.....##############",
+    "#.........................##############",
+    "####=###...............#=###############",
+    "####.###LLLLLLLLLLLLLLL#.###############",
+    "####=###################=###############",
+    "#......######.......##....######.......#",
+    "#...=..######.......##..=.######.......#",
+    "#......................................#",
+    "#######WWWWWW#######LL####WWWWWW########",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      5,
+      12
+    ],
+    "fire": [
+      6,
+      12
+    ]
+  },
+  "entities": [
+    {
+      "id": "raft",
+      "type": "box",
+      "x": 9,
+      "y": 13
+    },
+    {
+      "id": "pad_a",
+      "type": "freezepad",
+      "x": 13,
+      "y": 12,
+      "targets": [
+        "pool_a"
+      ]
+    },
+    {
+      "id": "pad_b",
+      "type": "freezepad",
+      "x": 18,
+      "y": 12,
+      "targets": [
+        "pool_b"
+      ]
+    },
+    {
+      "id": "pool_b",
+      "type": "pool",
+      "x": 7,
+      "y": 19,
+      "w": 6,
+      "duration": 30
+    },
+    {
+      "id": "pool_a",
+      "type": "pool",
+      "x": 26,
+      "y": 19,
+      "w": 6,
+      "duration": 30
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 37,
+      "y": 18,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 3,
+      "y": 9,
+      "w": 1,
+      "h": 4
+    },
+    {
+      "id": "gem_w",
+      "type": "gem",
+      "element": "water",
+      "x": 2,
+      "y": 17
+    },
+    {
+      "id": "gem_f",
+      "type": "gem",
+      "element": "fire",
+      "x": 14,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 2,
+      "y": 11
+    }
+  ]
+}
