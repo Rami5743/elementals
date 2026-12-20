@@ -13,9 +13,9 @@
  ],
  "parTicks": 6000,
  "hints": [
-  "In the wind, the crate sinks Fire and Water and still lets Air fly.",
-  "Only Earth falls through the wind, and only a calm from his plate lets the others down.",
-  "Water's door needs the crate on her rack, so she cannot wear it down."
+  "Water's door is downstairs, but it opens only while the crate lies on her rack upstairs. How does she get down without it?",
+  "Worn, the crate sinks Fire and Water through the wind and still lets Air fly. Without it, only a calm from Earth on the plate at the foot lets anyone light come down.",
+  "Earth jumps down first and calms the wind. The crate goes from Fire to Air under the beam, up on Air, and onto Water's rack; then a second calm for Water, and Air comes down again for Earth."
  ],
  "tiles": [
   "########################################",
@@ -130,6 +130,20 @@
    "element": "air",
    "x": 4,
    "y": 14
+  },
+  {
+   "id": "sign_hat",
+   "type": "sign",
+   "x": 9,
+   "y": 3,
+   "text": "In the crate, Fire and Water sink in the wind. Air still flies."
+  },
+  {
+   "id": "sign_calm",
+   "type": "sign",
+   "x": 12,
+   "y": 13,
+   "text": "Something heavy on the plate at the foot stills the wind."
   },
   {
    "id": "exit_fire",

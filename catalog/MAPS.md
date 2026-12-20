@@ -19419,3 +19419,52 @@ Entities:
   X  exit_12      exit       at (33,13)  air
   X  exit_13      exit       at (34,13)  earth
 ```
+
+## Cloakroom (`cloakroom`) — 4p, core `the-key-is-the-keyholders-only-way-down-so-she-needs-a-calm-that-strands-its-maker`
+
+```
+Cloakroom (cloakroom) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########......................^^########
+ 3  ########......................^^########
+ 4  ########......................^^########
+ 5  ##........*...................^^########
+ 6  ##p..............*............^^########
+ 7  ##=WWWW#...X.X.X..............^^########
+ 8  ##.........X.X.X.@@@.@........^^########
+ 9  ##W#####################===###^^########
+10  ########################...###^^########
+11  ##############################^^########
+12  ###...........................^^....####
+13  ###...........................^^....####
+14  ###.*.........................^^....####
+15  #####==##.....................^^....D*.#
+16  ###.....#.....................^^....D.X#
+17  ###x..........................^^.p..D.X#
+18  ###==#==############################W###
+19  ###..#..################################
+20  ###LL#VV################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (17,8)  air (18,8)  fire (19,8)  earth (21,8)
+Entities:
+  ^  gale         fan        at (30,2)  2x16  <- calm  strength 2  invert
+  p  calm         plate      at (33,17)  -> gale  weight heavy
+  x  crate        box        at (3,17)
+  p  key          plate      at (2,6)  -> gate
+  D  gate         door       at (36,15)  1x3  <- key
+  *  gem_fire     gem        at (10,5)  fire
+  *  gem_water    gem        at (37,15)  water
+  *  gem_earth    gem        at (17,6)  earth
+  *  gem_air      gem        at (4,14)  air
+  "  sign_hat     sign       at (9,3)  "In the crate, Fire and Water sink in the wind. Air still flies."
+  "  sign_calm    sign       at (12,13)  "Something heavy on the plate at the foot stills the wind."
+  X  exit_fire    exit       at (11,7)  fire
+  X  exit_air     exit       at (13,7)  air
+  X  exit_earth   exit       at (15,7)  earth
+  X  exit_water   exit       at (38,16)  water
+```

@@ -4377,6 +4377,42 @@
   ]
  },
  {
+  "id": "cloakroom",
+  "name": "Cloakroom",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-key-is-the-keyholders-only-way-down-so-she-needs-a-calm-that-strands-its-maker",
+  "ideas": [
+   "key-is-the-keyholders-only-way-down",
+   "beam-hands-the-hat-on",
+   "hat-grounds-the-wearer",
+   "machine-strands-operator"
+  ],
+  "order": 443,
+  "line": "a key that is also its keeper's only way down. Water's door, downstairs, opens only while the crate lies on her rack upstairs, and worn, the same crate is the one thing that takes her down the wind. She has to hang it up and come down on a calm, which only Earth can make, standing at the foot of the wind, where the calm strands him.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:fan",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "clock_handover",
   "name": "Clock Handover",
   "source": "mine",
