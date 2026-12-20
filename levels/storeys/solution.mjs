@@ -4,7 +4,7 @@
 // the roof, and waits there while that load stays. So a stack of players is set down one storey per
 // body. The low door into Earth's room opens only while somebody's head is at the roof and Earth is
 // two bodies below it: Earth gets off there only carrying both partners.
-import { IN_DOWN, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, climbOnto, go, interact, until, wait } from '../../kit.mjs';
+import { IN_DOWN, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, climbOnto, go, interact, jump, until, wait } from '../../kit.mjs';
 
 const LIFT_FOOT = 18 * TILE; // the platform's y at the bottom stop
 const lift = (c) => c.ent('lift').s;
@@ -72,7 +72,9 @@ const water = function* (c) {
   yield* interact(c);
   // 3. Back down: the low door is only for whoever carries the other two.
   yield* dropThrough(c, 18);
-  yield* go(c, 15); // hop over Fire, out of the way
+  yield* go(c, 13); // hop over Fire, out of the way, and up for the gem
+  yield* jump(c, 0);
+  yield* go(c, 15, { noHop: true });
   c.flag('water-down');
   // 4. On top of Earth, who is on Fire: Fire is set down at the low door (his torch).
   yield* until(c, () => c.has('earth-on-fire'), 0, 1500, 'Earth on Fire');
@@ -110,6 +112,8 @@ const fire = function* (c) {
   c.flag('fire-off');
   // 4. Down the grating, back to the lever, call the lift (Earth and Water are still on it).
   yield* dropThrough(c, 25);
+  yield* go(c, 23, { noHop: true }); // the gem over the gateway
+  yield* jump(c, 0);
   yield* go(c, 20, { tol: 1.5 });
   yield* interact(c);
   yield* go(c, 18, { noHop: true });
@@ -130,6 +134,9 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
+  // 0. While the gate is shut: the gem over the far end of my corner of the hall.
+  yield* go(c, 28, { noHop: true });
+  yield* jump(c, 0);
   // 1. Through the hall gate and up onto Fire's head on the platform.
   yield* until(c, () => c.ent('gate').s.open >= 4 * TILE && c.has('fire-on'), 0, 2500, 'the gate and Fire on the lift');
   yield* climbOnto(c, 'fire', 1);

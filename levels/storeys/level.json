@@ -9,7 +9,11 @@
   ]
  ],
  "parTicks": 3600,
- "hints": [],
+ "hints": [
+  "Watch where the lift stops: it climbs until the top head touches the roof. Where does whoever is underneath end up?",
+  "The door on the right of the shaft opens only for whoever is carrying the other two. The torch for Earth's stairs and Earth's plate are both behind it.",
+  "Water opens the hall gate and comes back down. Then Fire rides at the bottom with Earth and Water on him; then Earth carries Water and Fire."
+ ],
  "tiles": [
   "########################################",
   "########################################",
@@ -150,6 +154,33 @@
    "x": 28,
    "y": 5,
    "h": 2
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "id": "gem_earth",
+   "type": "gem",
+   "element": "earth",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 14,
+   "text": "The lift stops when the top head meets the roof."
   },
   {
    "type": "exit",
