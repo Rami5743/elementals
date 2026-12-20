@@ -9903,6 +9903,42 @@
   ]
  },
  {
+  "id": "overleap",
+  "name": "Overleap",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 6000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-deck-slips-under-the-wall-and-its-riders-fly-over-to-meet-it",
+  "ideas": [
+   "deck-slips-under-riders-go-over",
+   "two-keys-two-travellers",
+   "partner-builds-your-landing",
+   "glide-passenger",
+   "rider-hops-to-climb-and-sits-to-sink",
+   "twist-order"
+  ],
+  "order": 446,
+  "line": "a lift and its riders that must part at a wall and meet again beyond it. The shuttle slides through a slit at the wall's foot that only its deck fits, and the wall scrapes off anyone riding it; so every crossing is a jump off before the wall, a flight over the top, and a landing back on the same shuttle as it comes out of the slit over a pit.",
+  "tokens": [
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "pantograph",
   "name": "Pantograph",
   "source": "mine",

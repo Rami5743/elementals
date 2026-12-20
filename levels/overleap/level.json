@@ -12,7 +12,11 @@
     ]
   ],
   "parTicks": 6000,
-  "hints": [],
+  "hints": [
+    "Watch what the wall does to anyone standing on the shuttle. Then look at what is above the wall.",
+    "Only the breeze climbs the wall, and only Air rides it, with one partner on her head. Come down onto the shuttle as it slides out of the slit: it runs while any two keys are held, and goes home when they are not.",
+    "Fire crosses first and lights the torch. Water holds her notch at home, then crosses second. Earth holds the heavy plate twice and crosses last, hopping on Air's head to climb the breeze."
+  ],
   "tiles": [
     "########################################",
     "#########............######............#",
@@ -124,6 +128,18 @@
       "w": 2,
       "h": 19,
       "strength": 0.9
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 6,
+      "text": "Any two keys run the shuttle."
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 4,
+      "text": "Only its deck fits the slit."
     },
     {
       "id": "gem_fire",
