@@ -7,7 +7,7 @@ Fire, Water, Earth. A one-tile ferry starts with a stone in its only seat: the b
 `node kit.mjs check fling`: no problems, 24.9 s, 3/3 gems, par 50 s; four shortcuts fail for the intended reasons. `node levels/fling/recovery.mjs`: four mistakes + plain, all win. `node tools/novelty.mjs fling`: PASS (invented, the-key-rides-in-the-only-seat). audit --fast: ok.
 
 ## What fails
-Nothing. Solve time 24.9 s is under the 30 s aim: NOTES.md needs the length line.
+Nothing. Solve time 24.9 s is under the 30 s aim; NOTES.md has the length line (phases tried and why not real puzzle). NOTES.md and the review checklist are written; tools/build.mjs and tools/catalog.mjs have run.
 
 ## Next
-NOTES.md (full), review checklist, then tools/build.mjs and tools/catalog.mjs, commit, push.
+Done. Only if asked: kit.mjs solo (optional, never a goal).

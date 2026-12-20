@@ -110,6 +110,12 @@
       ]
     },
     {
+      "type": "sign",
+      "x": 11,
+      "y": 5,
+      "text": "The ferry runs while either plate is held."
+    },
+    {
       "type": "gem",
       "element": "water",
       "x": 11,
