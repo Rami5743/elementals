@@ -1,0 +1,155 @@
+{
+  "id": "fling",
+  "name": "Fling",
+  "order": 442,
+  "description": "The ferry flies a head too high to board, and its only seat is taken by a stone.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "A partner's head gets you onto the bare deck, but not onto the stone. For that, jump off a partner who is jumping, a moment after they leave the ground.",
+    "The ferry only runs while a plate is held, and Fire can only hold his from the lava. The plate in the far berth sits over water: only the floating stone can hold it.",
+    "Throw Earth onto the stone first. Fire stands in his notch until Earth has shoved the stone into the berth from the far ledge; then Water throws Fire, and crawls over last."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#.......#..............................#",
+    "#..............................##......#",
+    "#......................................#",
+    "#.#...........................#........#",
+    "#L###########=#SSSSSSSSS#=#WWW##########",
+    "###########...............##############",
+    "###############WWWWWWWWW################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      3,
+      14
+    ],
+    "earth": [
+      6,
+      14
+    ],
+    "water": [
+      9,
+      14
+    ]
+  },
+  "entities": [
+    {
+      "id": "ferry",
+      "type": "elevator",
+      "x": 9,
+      "y": 12,
+      "w": 1,
+      "mode": "loop",
+      "path": [
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          30,
+          8
+        ],
+        [
+          30,
+          12
+        ]
+      ],
+      "speed": 3,
+      "pause": 120
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 9,
+      "y": 11
+    },
+    {
+      "id": "notch",
+      "type": "plate",
+      "x": 1,
+      "y": 14,
+      "targets": [
+        "ferry"
+      ]
+    },
+    {
+      "id": "post",
+      "type": "plate",
+      "x": 27,
+      "y": 14,
+      "w": 3,
+      "weight": "heavy",
+      "targets": [
+        "ferry"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 5,
+      "text": "The ferry runs while either plate is held."
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 11,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 32,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 33,
+      "y": 9
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 36,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
+      "y": 13
+    }
+  ]
+}

@@ -6587,6 +6587,40 @@
   ]
  },
  {
+  "id": "fling",
+  "name": "Fling",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "thrown-aboard-onto-the-cargo-to-unload-it",
+  "ideas": [
+   "the-key-rides-in-the-only-seat",
+   "object-as-permanent-switch",
+   "machine-strands-operator",
+   "head-stack"
+  ],
+  "order": 442,
+  "line": "a ferry with one seat, and the seat is taken by the key. The ferry over the sludge is one tile wide and starts with a stone in it. The stone looks like the thing in everybody's way, but it is the far bank's key: once it lies in its berth over there it keeps the ferry running, and until then the ferry runs only while Fire stands in his lava notch. So the first passenger has to be the only one who can unload the stone, riding on top of it, and Fire is the last to ride.",
+  "tokens": [
+   "ent:boulder",
+   "ent:elevator",
+   "ent:plate",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "floorboards",
   "name": "Floorboards",
   "source": "mine",
