@@ -26,6 +26,8 @@ export const water = function* (c) {
   // 2. Down through her trapdoor, across the lower pond, and the flames from below.
   yield* go(c, 3);
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * TILE, 0, 300, 'landing below');
+  yield* go(c, 16);
+  yield* jump(c, 0);                                 // her gem, under the bank's roof
   yield* go(c, 27);
   yield* waitFlag(c, 'fireAtFlames');
   yield* jump(c, 0);
@@ -77,6 +79,8 @@ export const fire = function* (c) {
   yield* go(c, 36);
   yield* until(c, () => c.player('water').inDoor === 1, 0, 300, 'Water home');
   yield* until(c, () => c.ent('pondB').s.on === 1, 0, 300, 'the pond to freeze');
+  yield* go(c, 33);
+  yield* jump(c, 0);                                 // his gem, in the notch over the lava
   yield* go(c, 10);
 };
 
