@@ -19,7 +19,7 @@ export function* fallDown(c) {
 }
 
 /** From the lower hall, walk into the wind, rise to the top and step out onto the upper floor. */
-export function* rideUp(c, land = 27) {
+export function* rideUp(c, land = 27, top = 3.4) {
   if (c.tx > 31) {
     yield* go(c, 32.5, { tol: 4 });
     yield* until(c, () => c.tx <= 31.3, IN_LEFT, 120, 'into the wind');
@@ -27,7 +27,7 @@ export function* rideUp(c, land = 27) {
     yield* go(c, 29, { tol: 4 });
     yield* until(c, () => c.tx >= 29.8, IN_RIGHT, 120, 'into the wind');
   }
-  yield* holdAt(c, 31, () => c.me.y < 3.4 * T, 900, 'the top of the wind');
+  yield* holdAt(c, 31, () => c.me.y < top * T, 900, 'the top of the wind');
   yield* until(c, () => c.tx < 29.3, IN_LEFT, 120, 'out of the wind');
   yield* until(c, () => c.me.grounded === 1, IN_LEFT, 240, 'landing upstairs');
   yield* go(c, land);
@@ -41,7 +41,9 @@ export function* intoCloakroom(c, x) {
 
 /** Air in the cloakroom: jump straight up through the grating in the roof and land on it. */
 export function* upThroughHole(c) {
-  yield* go(c, 6, { tol: 3 });
+  // the roof grating is tiles 5..6; the crate is wider than Air, so centre it under the grating
+  yield* go(c, 5.4, { tol: 2 });
+  yield* wait(c, 4);
   yield* jump(c, 0, { hold: 30 });
   if (c.bottom > 15 * T + 1) throw new Error(`${c.me.element} did not get up onto the roof grating`);
 }
@@ -65,20 +67,39 @@ export function* underAndUp(c, standX, crateX) {
   if (crate(c).y > c.me.y) throw new Error(`${c.me.element} did not get the crate`);
 }
 
-const earth = function* (c) {
-  // 1. down the wind (he falls) onto the calm plate
+/** Wait for a calm, step into the shaft and fall to the foot; if the wind comes back on the way down,
+ *  ride it out at the top and try again. */
+export function* dropInCalm(c, ready = () => true) {
+  for (let tries = 0; tries < 6; tries++) {
+    yield* until(c, () => calm(c) && ready(), 0, FOREVER, 'a calm');
+    yield* go(c, 28.5, { tol: 4 });
+    yield* until(c, () => c.tx >= 30.9, IN_RIGHT, 120, 'into the shaft');
+    yield* until(c, () => onFloor(c, 18) || (!calm(c) && c.me.y < 4 * T), 0, 900, 'the foot, or the wind back');
+    if (onFloor(c, 18)) return;
+    yield* until(c, () => c.tx < 29.3, IN_LEFT, 120, 'out of the wind');
+    yield* until(c, () => c.me.grounded === 1, IN_LEFT, 240, 'landing upstairs');
+  }
+  throw new Error(`${c.me.element} could not get down`);
+}
+
+// ---- The solution, in phases ------------------------------------------------------------------
+/** Earth: down the wind (he falls) onto the calm plate. */
+export function* earthCalm1(c) {
   yield* fallDown(c);
   yield* go(c, 33);
   c.flag('calm1');
-  // 4. once Air is at the foot in the crate, step off: the wind is back
+}
+/** Earth: once Air is at the foot in the crate, step off the plate: the wind is back. */
+export function* earthLetsAirUp(c) {
   yield* until(c, () => c.has('airReadyUp'), 0, FOREVER, 'Air in the crate');
   yield* go(c, 34.6, { tol: 3 });
-  // 7. once the crate is on Water's rack, calm again for Water and Air
+}
+/** Earth: once the crate is on Water's rack, calm again; then onto Air's head and up, and home. */
+export function* earthCalm2AndRide(c) {
   yield* until(c, () => keyed(c), 0, FOREVER, "the crate on Water's rack");
   yield* go(c, 33);
   c.flag('calm2');
   yield* until(c, () => c.has('airReady') && c.has('waterHome'), 0, FOREVER, 'Water home and Air down');
-  // 8. onto Air's head and up
   yield* climbOnto(c, 'air', -1);
   c.flag('earthAboard');
   yield* until(c, () => c.has('stackLanded'), 0, FOREVER, 'carried up');
@@ -86,55 +107,68 @@ const earth = function* (c) {
   yield* go(c, 17, { tol: 3 });
   yield* jump(c, 0);
   yield* go(c, 15);
+}
+export const earth = function* (c) {
+  yield* earthCalm1(c);
+  yield* earthLetsAirUp(c);
+  yield* earthCalm2AndRide(c);
 };
 
-const fire = function* (c) {
-  yield* until(c, () => c.has('calm1') && calm(c), 0, FOREVER, 'the first calm');
-  yield* fallDown(c);
+/** Fire: down in the first calm, into the lava under his rack, up into the crate, and out under the
+ *  beam, which scrapes the crate off onto Air's rack. */
+export function* fireHandsOver(c) {
+  yield* dropInCalm(c, () => c.has('calm1'));
   c.flag('fireDown');
-  // 3. into the cloakroom, down into the lava under his rack and up into the crate
   yield* intoCloakroom(c, 4);
   yield* underAndUp(c, 4, 3);
-  // east under the beam: it scrapes the crate off onto Air's rack
   yield* until(c, () => c.tx > 9.6, IN_RIGHT, 300, 'out under the beam');
   if (Math.abs(crate(c).x / T - 7) > 0.2) throw new Error("the crate did not land on Air's rack: x=" + (crate(c).x / T).toFixed(2));
   yield* go(c, 12);
   c.flag('crateOnAirsRack');
-  // 5. up the wind bareheaded once Air is up
+}
+/** Fire: up the wind bareheaded once Air is up, and home (his gem on the way). */
+export function* fireHome(c) {
   yield* until(c, () => c.has('airUp') && !calm(c), 0, FOREVER, 'Air up');
   yield* rideUp(c, 21);
   yield* go(c, 10, { tol: 3 });
   yield* jump(c, 0);
   yield* go(c, 11);
+}
+export const fire = function* (c) {
+  yield* fireHandsOver(c);
+  yield* fireHome(c);
 };
 
-const air = function* (c) {
-  yield* until(c, () => c.has('fireDown') && calm(c), 0, FOREVER, 'Fire down');
-  yield* fallDown(c);
+/** Air: down in the calm, over the loft and down into the cloakroom, the crate off her rack, out
+ *  through the roof grating, and to the foot of the wind. */
+export function* airFetches(c, flagReady = 'airReadyUp') {
+  yield* dropInCalm(c, () => c.has('fireDown') || c.has('crateOnAirsRack'));
   yield* go(c, 14);
-  yield* until(c, () => c.has('crateOnAirsRack'), 0, FOREVER, 'the crate on her rack');
+  yield* until(c, () => c.has('crateOnAirsRack') && Math.abs(crate(c).x / T - 7) < 0.3, 0, FOREVER, 'the crate on her rack');
   yield* viaLoft(c);
   yield* underAndUp(c, 6, 7);
-  // up through the hole in the roof into the loft, and out over the hall
   yield* upThroughHole(c);
   yield* go(c, 4, { tol: 4 });
   yield* go(c, 9.6);
   yield* until(c, () => onFloor(c, 18), IN_RIGHT, 300, 'down into the hall');
   yield* go(c, 28.5);
-  c.flag('airReadyUp');
-  yield* until(c, () => !calm(c), 0, 600, 'the wind');
+  c.flag(flagReady);
+}
+/** Air: up the wind in the crate, and leave it on the trapdoor rack upstairs. */
+export function* airTakesItUp(c, flagDone = 'crateOnHandRack') {
+  yield* until(c, () => !calm(c), 0, FOREVER, 'the wind');
   yield* rideUp(c, 27);
   c.flag('airUp');
-  // leave the crate on the trapdoor rack upstairs: stand on it, drop through, climb back out
   yield* go(c, 25, { tol: 3 });
   yield* drop(c);
   yield* go(c, 26, { tol: 3 });
   yield* jump(c, 0, { hold: 20 });
   yield* go(c, 27.5);
-  c.flag('crateOnHandRack');
-  // 7. down again in the second calm, to fetch Earth
-  yield* until(c, () => c.has('calm2') && calm(c) && c.has('waterDown'), 0, FOREVER, 'the second calm');
-  yield* fallDown(c);
+  c.flag(flagDone);
+}
+/** Air: down again in the second calm, and up with Earth on her head. */
+export function* airLiftsEarth(c) {
+  yield* dropInCalm(c, () => c.has('calm2') && c.has('waterDown'));
   yield* go(c, 34.6);
   c.flag('airReady');
   yield* until(c, () => c.has('earthAboard'), 0, FOREVER, 'Earth aboard');
@@ -142,13 +176,18 @@ const air = function* (c) {
   c.flag('stackLanded');
   yield* until(c, () => c.player('earth').x < 25 * T, 0, 600, 'Earth off');
   yield* go(c, 13);
+}
+export const air = function* (c) {
+  yield* airFetches(c);
+  yield* airTakesItUp(c);
+  yield* airLiftsEarth(c);
 };
 
-const water = function* (c) {
-  yield* go(c, 20);
-  yield* until(c, () => c.has('crateOnHandRack'), 0, FOREVER, 'the crate upstairs');
-  yield* underAndUp(c, 24, 25);
-  // west to her channel, up onto the ledge, over her water to the rack, and down through it
+/** Water: the crate off the trapdoor rack, over her channel, onto her rack. */
+export function* waterRacks(c, flagReady = 'crateOnHandRack', standX = 24) {
+  if (standX < 25) yield* go(c, 20);
+  yield* until(c, () => c.has(flagReady), 0, FOREVER, 'the crate upstairs');
+  yield* underAndUp(c, standX, 25);
   yield* go(c, 8.5, { tol: 3 });
   yield* jump(c, -1, { hold: 24, steerUntil: 7 });
   yield* go(c, 2, { tol: 3 });
@@ -156,16 +195,20 @@ const water = function* (c) {
   yield* until(c, () => keyed(c), 0, 300, 'the gate');
   yield* go(c, 9);
   yield* go(c, 28.5);
-  // 7. down on the second calm
-  yield* until(c, () => c.has('calm2') && calm(c), 0, FOREVER, 'the second calm');
-  yield* fallDown(c);
+}
+/** Water: down on the second calm, and home through her gate (her gem on the way). */
+export function* waterHome(c) {
+  yield* dropInCalm(c, () => c.has('calm2'));
   c.flag('waterDown');
   yield* go(c, 37, { tol: 3 });
   yield* jump(c, 0);
   yield* go(c, 38);
   c.flag('waterHome');
+}
+export const water = function* (c) {
+  yield* waterRacks(c);
+  yield* waterHome(c);
 };
-
 
 // ---- Shortcuts that must fail ---------------------------------------------------------------
 const crateOnHead = (c) => Math.abs(crate(c).x + 14 - c.cx) < 12 && crate(c).y < c.me.y;

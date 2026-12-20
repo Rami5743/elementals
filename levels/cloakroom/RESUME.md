@@ -11,9 +11,8 @@ Air's rack. Generator: levels/cloakroom/gen.mjs.
 necessary, five shortcut scripts fail for the intended reasons. No problems.
 
 ## Fails
-Nothing in check. Not done yet: recovery.mjs, NOTES.md, meta.json (core, ideas), new idea key in
+recovery.mjs passes (three mistakes). Not done yet: NOTES.md, meta.json (core, ideas), new idea key in
 tools/ideas.mjs, novelty, review checklist, build.mjs + catalog.mjs.
 
 ## Next
-recovery.mjs with three mistakes (Earth off the plate early; Air lifts Earth early on the crate;
-Water wears the crate down), then NOTES/meta/ideas, novelty, build, catalog, commit, push.
+NOTES/meta/ideas, novelty, review checklist, build, catalog, commit, push.
