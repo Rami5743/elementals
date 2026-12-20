@@ -7,7 +7,7 @@ A one-wide lift climbs until its top rider's head meets the roof, so a stack is 
 `node kit.mjs check storeys`: no problems, 29.3 s, 3/3 gems, par 60 s. Five shortcuts fail for the intended reasons (follow-through both ways, two high, Earth alone, pit jump).
 
 ## What fails
-Nothing. Not done yet: NOTES.md, meta.json, novelty, build/catalog. recovery.mjs passes (plain + 4 mistakes).
+Nothing. recovery.mjs passes (plain + 4 mistakes); novelty PASS (invented); NOTES.md written. Not done yet: audit, build.mjs, catalog.mjs.
 
 ## Next
-NOTES.md (with review checklist), meta.json, novelty (+ coin idea key), build.mjs, catalog.mjs.
+node tools/audit.mjs --fast; node tools/build.mjs; node tools/catalog.mjs; commit and push.
