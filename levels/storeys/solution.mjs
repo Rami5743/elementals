@@ -41,59 +41,52 @@ function* dropThrough(c, x) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 18 * TILE, 0, 400, 'the hall floor');
 }
 
-/** Earth climbs from his room to the loft: the stair door, the ledge, the passage, the hole. */
+/** Earth climbs from his room to his door on the ledge at the top of the stairs. */
 function* earthHome(c) {
   yield* go(c, 29.5, { noHop: true });
-  // onto the ledge at x=31 (top at row 5)
   for (let t = 0; t < 60; t++) {
     yield IN_RIGHT | (t < 16 ? IN_JUMP : 0);
     if (t > 4 && c.me.grounded === 1) break;
   }
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 5 * TILE, IN_RIGHT, 120, 'the ledge');
   yield* go(c, 31, { noHop: true });
-  // straight up through the gap and left onto the passage floor (row 3)
-  for (let t = 0; t < 80; t++) {
-    yield (t < 16 ? IN_JUMP : 0) | (t > 10 ? IN_LEFT : 0);
-    if (t > 12 && c.me.grounded === 1) break;
-  }
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 3 * TILE, IN_LEFT, 120, 'the passage');
-  // west along the passage, into the hole over the loft, onto the block, into the door
-  yield* until(c, () => c.tx < 2.6, IN_LEFT, 600, 'the hole over the loft');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 5 * TILE, IN_LEFT, 200, 'the block');
-  yield* go(c, 3, { noHop: true });
+}
+
+/** Stand on the platform at the foot and pull the lever, then wait for the lift to park. */
+function* pullAndRide(c) {
+  yield* interact(c);
+  yield* until(c, () => lift(c).y < 400, 0, 300, 'the lift to rise');
+  yield* liftStill(c, 'the lift to park under the stack');
 }
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   // 1. Up alone: pull the lever from the platform and ride to the top.
   yield* go(c, 20, { noHop: true, tol: 1.5 });
-  yield* interact(c);
-  yield* until(c, () => lift(c).y < 300, 0, 300, 'the lift to rise');
-  yield* liftStill(c, 'the lift to park');
+  yield* pullAndRide(c);
   yield* outWest(c);
   c.flag('water-up');
   // 2. Douse the firewall and pull the lever behind it: the hall gate opens for Earth.
   yield* until(c, () => c.ent('fw').s.gone === 1, IN_LEFT, 300, 'the firewall');
   yield* go(c, 14, { noHop: true });
   yield* interact(c);
-  // 3. Back down: Earth needs both of us on his head.
+  // 3. Back down: the low door is only for whoever carries the other two.
   yield* dropThrough(c, 18);
-  yield* go(c, 15); // hop over Fire, out of the way of his climb
+  yield* go(c, 15); // hop over Fire, out of the way
   c.flag('water-down');
-  // 4. Climb onto Fire, who is on Earth.
-  yield* until(c, () => c.has('fire-stacked'), 0, 1200, 'Fire on Earth');
-  yield* climbOnto(c, 'fire');
+  // 4. On top of Earth, who is on Fire: Fire is set down at the low door (his torch).
+  yield* until(c, () => c.has('earth-on-fire'), 0, 1500, 'Earth on Fire');
+  yield* climbOnto(c, 'earth');
   yield* centre(c);
-  c.flag('water-stacked');
-  // 5. Ride. Earth gets off first at the low door; then the lift sets me down on top.
-  yield* until(c, () => c.has('earth-off'), 0, 1200, 'Earth off at the low door');
+  c.flag('water-on-earth');
+  // 5. Stay on Earth's head while the lift goes back down; Fire climbs onto me; Earth is set down.
+  yield* until(c, () => c.has('earth-off'), 0, 3000, 'Earth off at the low door');
   yield* liftStill(c, 'the lift to park again');
   yield* outWest(c);
   c.flag('water-out');
-  // 6. Wait at the hatch-bridge for Earth to stand on his plate, cross into the loft.
-  yield* go(c, 13.5, { noHop: true });
-  yield* until(c, () => c.ent('bridge').s.open === 0, 0, 1200, 'the bridge');
-  yield* go(c, 5, { noHop: true });
+  // 6. Wait behind Fire for Earth to stand on his plate, cross into the loft.
+  yield* until(c, () => c.ent('bridge').s.open === 0 && c.player('fire').x < 9 * TILE, 0, 1500, 'the bridge and Fire ahead');
+  yield* go(c, 6, { noHop: true });
   c.flag('water-home');
 };
 
@@ -105,38 +98,53 @@ const fire = function* (c) {
   yield* interact(c);
   yield* go(c, 17, { noHop: true });
   yield* until(c, () => lift(c).y === LIFT_FOOT, 0, 600, 'the lift at the foot');
-  // 2. Climb onto Earth when he is on the platform.
-  yield* until(c, () => c.has('earth-on') && c.has('water-down'), 0, 1500, 'Earth on the platform');
-  yield* climbOnto(c, 'earth');
+  // 2. Onto the platform: I am the bottom of the first stack.
+  yield* until(c, () => c.has('water-down') && c.ent('gate').s.open >= 4 * TILE, 0, 1500, 'Water down and the gate open');
+  yield* go(c, 20, { noHop: true, tol: 1.5 });
+  c.flag('fire-on');
+  yield* until(c, () => c.has('water-on-earth'), 0, 1500, 'both of them on my head');
+  yield* pullAndRide(c);
+  // 3. Out at the low door: the torch lights as I pass it, and Earth's stairs open.
+  yield* until(c, () => c.tx >= 22.4, IN_RIGHT, 200, 'the low door');
+  yield* until(c, () => c.ent('torch').s.on === 1, IN_RIGHT, 60, 'the torch');
+  c.flag('fire-off');
+  // 4. Down the grating, back to the lever, call the lift (Earth and Water are still on it).
+  yield* dropThrough(c, 25);
+  yield* go(c, 20, { tol: 1.5 });
+  yield* interact(c);
+  yield* go(c, 18, { noHop: true });
+  yield* until(c, () => lift(c).y === LIFT_FOOT, 0, 600, 'the lift at the foot again');
+  // 5. Climb on top of Water, who is on Earth.
+  yield* climbOnto(c, 'water');
   yield* centre(c);
-  c.flag('fire-stacked');
-  // 3. Ride; after Earth and Water are off, the lift brings me to the top.
-  yield* until(c, () => c.has('water-out'), 0, 1500, 'Water off on top');
-  yield* liftStill(c, 'the lift to park with me');
-  yield* outWest(c);
-  // 4. Cross the bridge behind Water and light the torch on the way to my door.
-  yield* until(c, () => c.ent('bridge').s.open === 0 && c.player('water').x < 13 * TILE, 0, 1500, 'the bridge and Water ahead');
-  yield* go(c, 7, { noHop: true });
+  c.flag('fire-on-top');
+  // 6. Ride; Earth gets off at the low door, then Water and I walk out on top.
+  yield* until(c, () => c.has('water-out'), 0, 3000, 'Water off on top');
+  yield* until(c, () => c.tx <= 18.9 && c.me.grounded === 1 && c.bottom === 6 * TILE, IN_LEFT, 300, 'the top tunnel');
+  // 7. Wait at the edge for the bridge, across first, to my door at the far end.
+  yield* go(c, 13.5, { noHop: true });
+  yield* until(c, () => c.ent('bridge').s.open === 0, 0, 1500, 'the bridge');
+  yield* go(c, 4, { noHop: true });
   c.flag('fire-home');
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  // 1. Through the hall gate onto the platform once the lift is back at the foot.
-  yield* until(c, () => c.ent('gate').s.open >= 4 * TILE && lift(c).y === LIFT_FOOT && c.player('fire').x < 18 * TILE, 0, 2000, 'the gate and the lift');
-  yield* go(c, 20, { noHop: true, tol: 1.5 });
-  c.flag('earth-on');
-  // 2. Fire and Water climb on; pull the lever.
-  yield* until(c, () => c.has('water-stacked'), 0, 1500, 'both of them on my head');
-  yield* interact(c);
-  yield* until(c, () => lift(c).y < 400, 0, 300, 'the lift to rise');
-  yield* liftStill(c, 'the lift to park under the stack');
-  // 3. Out at the low door, onto the heavy plate: the bridge comes out for the others.
+  // 1. Through the hall gate and up onto Fire's head on the platform.
+  yield* until(c, () => c.ent('gate').s.open >= 4 * TILE && c.has('fire-on'), 0, 2500, 'the gate and Fire on the lift');
+  yield* climbOnto(c, 'fire', 1);
+  yield* centre(c);
+  c.flag('earth-on-fire');
+  // 2. Fire is set down at the low door; I drop onto the platform with Water on my head, and wait.
+  yield* until(c, () => c.has('fire-on-top'), 0, 3000, 'Fire on top of Water');
+  // 3. Now I am the one carrying two: pull the lever and ride.
+  yield* pullAndRide(c);
   yield* until(c, () => c.tx >= 22.3, IN_RIGHT, 200, 'the low door');
   c.flag('earth-off');
+  // 4. On the heavy plate: the bridge comes out for the others.
   yield* go(c, 23, { noHop: true });
-  // 4. Wait for both of them across and the torch lit, then up the stairs to the loft.
-  yield* until(c, () => c.has('water-home') && c.has('fire-home') && c.ent('stairs').s.open >= 2 * TILE, 0, 3000, 'both across and the stair door open');
+  // 5. Both across: up my stairs (the torch opened them) to my door.
+  yield* until(c, () => c.has('water-home') && c.has('fire-home'), 0, 3000, 'both across');
   yield* earthHome(c);
 };
 
@@ -150,9 +158,9 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth': {
-      fire: 'Calls the lift back, rides in the middle of the stack, lights the torch that opens Earth\'s stairs.',
-      water: 'Rides up alone to douse the firewall and open the hall gate, comes back down to ride on top of the stack.',
-      earth: 'Carries both partners up the lift to the low door, stands on the plate that brings out the bridge, climbs home last.',
+      fire: 'Carries Earth and Water up first, to the low door and the torch that opens Earth\'s stairs; then calls the lift back and rides on top.',
+      water: 'Rides up alone to douse the firewall and open the hall gate, comes back down, rides on top of both stacks.',
+      earth: 'Rides in the middle of the first stack, carries both partners in the second, holds the plate that brings out the bridge, climbs home last.',
     },
   },
 };
