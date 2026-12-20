@@ -37,15 +37,35 @@ function* hop(c, dir, hold = 16, steer = 40) {
   throw new Error(`${c.me.element} never landed (at ${c.tx.toFixed(2)})`);
 }
 /** Climb straight up through one-way ledges until our feet are on row `row`. */
-function* climb(c, row) {
-  for (let i = 0; i < 8 && feetRow(c) > row + 0.05; i++) yield* hop(c, 0, 18, 0);
+function* climb(c, row, x) {
+  for (let i = 0; i < 8 && feetRow(c) > row + 0.05; i++) { yield* centre(c, x); yield* hop(c, 0, 18, 0); }
   if (feetRow(c) > row + 0.05) throw new Error(`${c.me.element} could not climb to row ${row}`);
+}
+/** Stand still on the line between tiles x and x+1 (the middle of a two-wide shaft). */
+function* centre(c, x) {
+  const goal = (x + 1) * T;
+  for (let t = 0; t < 120; t++) {
+    const d = goal - c.cx;
+    if (Math.abs(d) < 3 && Math.abs(c.me.vx) < 0.1 && c.me.grounded === 1) return;
+    yield Math.abs(d) < 3 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
 }
 /** Drop down through one-way ledges until our feet are on row `row`. */
 function* descend(c, row) {
   for (let t = 0; t < 400 && feetRow(c) < row - 0.05; t++) yield c.me.grounded === 1 && t % 6 < 3 ? IN_DOWN : 0;
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
   if (feetRow(c) < row - 0.05) throw new Error(`${c.me.element} could not get down to row ${row}`);
+}
+
+/** Stand toward the front of the raft (dir +1 east, -1 west): a rider over its back edge is in
+ *  the way of the head of whoever pushes it. */
+function* midRaft(c, dir = 1) {
+  for (let t = 0; t < 200; t++) {
+    const d = raft(c).x + 14 + 3 * dir - c.cx;
+    if (Math.abs(d) < 2) { yield* wait(c, 4, 0); return; }
+    yield d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+  throw new Error('water could not centre on the raft');
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -67,9 +87,11 @@ const fire = function* (c) {
   yield* walk(c, 14);
   yield* hop(c, 0, 18, 0);
   yield* walk(c, 24);
-  yield* climb(c, 13);
+  yield* climb(c, 13, 24);
   // off the island into the lava, east of the raft, and push her back to pad A
   yield* walk(c, 22, 600, false);
+  c.flag('push_west');
+  yield* until(c, () => c.has('leaning_west'), 0, 600, 'Water at the front');
   yield* until(c, () => raft(c).x <= PAD_A * T + 1, IN_LEFT, 900, 'raft at pad A');
   yield* wait(c, 10, 0);
   // back down the hatch, across pool A to the torch
@@ -81,7 +103,7 @@ const fire = function* (c) {
   yield* until(c, () => c.ent('gate').s.open >= 100, 0, 300, 'the gate');
   // back over pool A, up the hatch, and push her home
   yield* walk(c, 24);
-  yield* climb(c, 13);
+  yield* climb(c, 13, 24);
   yield* walk(c, 22, 600, false);
   yield* until(c, () => raft(c).x <= 8 * T + 1, IN_LEFT, 900, 'raft home');
   c.flag('raft_home');
@@ -98,13 +120,17 @@ const water = function* (c) {
   yield* descend(c, 19);
   yield* walk(c, 2);
   yield* walk(c, 4);
-  yield* climb(c, 13);
+  yield* climb(c, 13, 4);
   // over Fire's head onto the raft
   yield* until(c, () => c.has('fire_in_lava'), 0, 1200, 'Fire in the lava');
   yield* walk(c, 7);
   yield* walk(c, 9, 300, false);
+  yield* midRaft(c);
   c.flag('water_aboard');
-  // ride: stand still
+  // ride: stand still, stepping to the front of the raft whenever Fire comes round to push it west
+  yield* until(c, () => c.has('push_west'), 0, 6000, 'Fire east of the raft');
+  yield* midRaft(c, -1);
+  c.flag('leaning_west');
   yield* until(c, () => c.has('raft_home'), 0, 6000, 'home');
   yield* hop(c, -1, 8, 20);
   c.flag('water_off');
