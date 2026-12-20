@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 7200,
+  "parTicks": 6000,
   "hints": [],
   "tiles": [
     "########################################",
@@ -124,6 +124,34 @@
       "w": 2,
       "h": 19,
       "strength": 0.9
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 35,
+      "y": 1
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 38,
+      "y": 2
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 2,
+      "y": 7
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 16,
+      "y": 19
     },
     {
       "type": "exit",

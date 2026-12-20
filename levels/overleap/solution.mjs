@@ -74,11 +74,12 @@ export function* dropOntoShuttle(c, when = 12.5) {
 /** Air: ride the shuttle home; the wall scrapes her off into the pit; the breeze lifts her to the hall. */
 export function* homeThroughPit(c) {
   yield* until(c, () => onFloor(c, 20), 0, FOREVER, 'scraped off into the pit');
+  if (c.ent('gem_air').s.gone !== 1) yield* go(c, 16, { tol: 4 });  // gem (16,19), east in the pit
   yield* go(c, 10, { tol: 4 });
   yield* holdAt(c, 9.6, () => c.me.y < 7 * T, 900, 'up the breeze to the hall');
-  yield* until(c, () => c.tx <= 8.4, IN_LEFT, 120, 'into the hall');
-  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 240, 'down in the hall');
-  yield* go(c, 7.5, { tol: 3 });
+  yield* until(c, () => c.tx <= 8.3, IN_LEFT, 120, 'into the hall');
+  yield* until(c, () => c.me.grounded === 1, 0, 240, 'down in the hall');
+  if (!onFloor(c, 10)) throw new Error('air did not come down on the hall floor');
 }
 
 /** Up the grating shaft (x 5..6) from the tunnel to the hall. */
@@ -141,6 +142,8 @@ const fire = function* (c) {
   yield* jump(c, 0, { hold: 20 });
   if (c.ent('far_torch').s.on !== 1) throw new Error('fire did not light the torch');
   c.flag('torchLit');
+  yield* go(c, 35, { tol: 3 });
+  yield* jump(c, 0, { hold: 30 });                          // gem (35,1)
   yield* go(c, 34, { tol: 3 });
 };
 
@@ -151,7 +154,7 @@ const water = function* (c) {
   yield* waitFlag(c, 'perch1');
   yield* go(c, 1, { tol: 3 });
   yield* waitFlag(c, 'torchLit');
-  yield* go(c, 6.6, { tol: 3 });       // off the notch, over Earth on his plate; Earth and the torch still hold
+  yield* go(c, 5.5, { tol: 3 });       // off the notch, over Earth on his plate; Earth and the torch still hold
   c.flag('waterBy');
   // trip 2: ride
   yield* waitFlag(c, 'airHome2');
@@ -160,6 +163,12 @@ const water = function* (c) {
   yield* ride(c, () => atDock(c) && c.player('air').grounded === 1);
   yield* offAtDock(c);
   c.flag('waterOff');
+  yield* go(c, 36, { tol: 3 });
+  yield* jump(c, 1, { hold: 30, steerUntil: 37.6 });         // up onto the alcove's roof: gem (38,2)
+  if (!onFloor(c, 3)) throw new Error('water missed the alcove roof');
+  yield* go(c, 38, { tol: 3 });
+  yield* go(c, 37, { tol: 3 });
+  yield* until(c, () => onFloor(c, 5), IN_LEFT, 120, 'down off the roof');
   yield* go(c, 36.4, { tol: 3 });
   // trip 3: hold the far notch once Air and Earth are on the wall top
   yield* waitFlag(c, 'perch3');
@@ -178,9 +187,11 @@ const earth = function* (c) {
   yield* go(c, 3, { tol: 3 });
   yield* until(c, () => c.has('waterOff') && c.player('water').x > 29 * T, 0, FOREVER, 'Water off the shuttle');
   yield* go(c, 4, { tol: 3 });
+  yield* go(c, 2, { tol: 3 });
+  yield* jump(c, 0, { hold: 30 });                          // gem (2,7)
   // trip 3: ride, hopping in the breeze
   yield* waitFlag(c, 'airHome3');
-  yield* go(c, 6.6, { tol: 3 });
+  yield* go(c, 5.8, { tol: 3 });
   yield* mountAir(c);
   c.flag('earthOnAir');
   const inBreeze = () => c.player('air').x / T > 8.6 && c.player('air').y > 2.1 * T && c.player('air').grounded === 0;
