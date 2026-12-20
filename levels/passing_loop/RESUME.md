@@ -10,4 +10,4 @@ Fire + Water + Air. Water's seat (a plate in her own pool) is the only key to th
 Nothing in the checks. Under 30 s (21.6 s): NOTES.md says which further phase was tried (Water rowing the crate) and why it went.
 
 ## Next
-`node tools/build.mjs` and `node tools/catalog.mjs`, commit and push.
+Done: build and catalog run, committed and pushed.
