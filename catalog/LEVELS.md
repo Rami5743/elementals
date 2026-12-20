@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 349 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 350 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (119)
@@ -1245,7 +1245,7 @@ Totals: 79 campaign levels, 349 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (111)
+## 4 players — this repo (112)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1684,6 +1684,10 @@ Totals: 79 campaign levels, 349 in this repo, of which 11 now ship in the campai
   - idea: every home stands on a shelf over its owner's own liquid, so whoever stands in that liquid can lift anyone into it except themself; and on the frozen pool, where anyone can be the ladder, only Air can jump back out, so the last one up is always lifted by Air, who has to come back down out of her own home to do it.
   - ideas: last-ladder-must-be-the-flier, wader-is-the-ladder, twist-undo
   - features: ent:door ent:freezepad ent:plate ent:pool ent:turbine opt:heavy-plate opt:latch opt:pool-timed tile:lava tile:mud tile:one-way tile:sludge tile:water
+- **Cloakroom** `cloakroom` (4p: fire+water+earth+air) core=`the-key-is-the-keyholders-only-way-down-so-she-needs-a-calm-that-strands-its-maker` challenge=mind par=6000
+  - idea: a key that is also its keeper's only way down. Water's door, downstairs, opens only while the crate lies on her rack upstairs, and worn, the same crate is the one thing that takes her down the wind. She has to hang it up and come down on a calm, which only Earth can make, standing at the foot of the wind, where the calm strands him.
+  - ideas: key-is-the-keyholders-only-way-down, beam-hands-the-hat-on, hat-grounds-the-wearer, machine-strands-operator
+  - features: ent:box ent:door ent:fan ent:plate opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan tile:lava tile:mist tile:one-way tile:water
 
 ## 4 players — campaign (23)
 
