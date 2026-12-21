@@ -9,18 +9,18 @@ const gateOpen = (c) => c.ent('gate').s.open >= 120;
 const frozen = (c) => c.ent('pool').s.on === 1;
 
 /** Ride the one-wide lift from the hall to the loft. */
-function* rideUp(c) {
+function* rideUp(c, to = 6) {
   yield* go(c, 5);
   yield* until(c, () => liftAt(c, 19), 0, F, 'the lift at the bottom');
   yield* until(c, () => Math.abs(c.cx - (3 * TILE + 16)) < 4, IN_LEFT, 120, 'onto the lift');
   yield* until(c, () => c.bottom <= 6 * TILE + 1 && c.me.grounded === 1, 0, F, 'the lift at the top');
-  yield* go(c, 6);
+  yield* go(c, to);
 }
 
-/** Hop over the sludge under the gate, from x 20 to x 22. */
+/** Hop over the sludge under the gate, from x 22 to x 24. */
 function* overSludge(c) {
-  yield* go(c, 20);
-  yield* jump(c, 1, { hold: 12, steerUntil: 22 });
+  yield* go(c, 22);
+  yield* jump(c, 1, { hold: 12, steerUntil: 24 });
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -71,33 +71,31 @@ const fire = function* (c) {
   yield* until(c, () => c.has('earthHigh') && gateOpen(c) && frozen(c), 0, F, 'the gate');
   yield* go(c, 17);
   yield* overSludge(c);
-  yield* go(c, 29);
+  yield* go(c, 30);
   c.flag('fireHome');
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* until(c, () => keyLowOn(c) && c.has('airRode'), 0, F, 'the lift to run');
-  yield* rideUp(c);
-  yield* go(c, 16);
+  yield* until(c, () => keyLowOn(c), 0, F, 'the lift to run');
+  yield* rideUp(c, 16);
   c.flag('waterPad');
   yield* until(c, () => c.has('earthHigh') && gateOpen(c), 0, F, 'the gate');
-  yield* until(c, () => c.has('fireHome') || c.player('fire').x > 19 * TILE, 0, F, 'fire across');
+  yield* until(c, () => c.has('fireHome') || c.player('fire').x > 24 * TILE, 0, F, 'fire across');
   yield* overSludge(c);
-  yield* go(c, 31);
+  yield* go(c, 32);
   c.flag('waterHome');
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* until(c, () => keyLowOn(c), 0, F, 'the lift to run');
-  yield* rideUp(c);
-  c.flag('airRode');
+  yield* until(c, () => keyLowOn(c) && c.me.y < 0 + 1e9 && c.player('water').y < 10 * TILE, 0, F, 'water up');
+  yield* rideUp(c, 9);
   yield* until(c, () => frozen(c), 0, F, 'the pool to freeze');
   yield* overSludge(c);
-  yield* go(c, 26);
+  yield* go(c, 28);
   yield* until(c, () => stoneDown(c), 0, F, 'the stone to go down');
-  yield* go(c, 33);
+  yield* go(c, 34);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
