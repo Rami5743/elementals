@@ -3,13 +3,13 @@
 // Fire launches the stone from his pit once Earth stands on his post upstairs.
 import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, interact, jump, until, wait, waitFlag } from '../../kit.mjs';
 
-const sx = (c) => c.ent('stone').s.x / TILE; // stone's left edge, tiles
-const liftTop = (c) => c.ent('lift').s.y <= 8 * TILE + 1;
-const sealed = (c) => liftTop(c) && c.ent('stone').s.y < 8 * TILE;
-const xOpen = (c) => c.ent('x_gate').s.open >= 90;
+export const sx = (c) => c.ent('stone').s.x / TILE; // stone's left edge, tiles
+export const liftTop = (c) => c.ent('lift').s.y <= 8 * TILE + 1;
+export const sealed = (c) => liftTop(c) && c.ent('stone').s.y < 8 * TILE;
+export const xOpen = (c) => c.ent('x_gate').s.open >= 90;
 
 // Ride the gale from the hall to the loft and step off on the loft floor at tile `x`.
-function* galeUp(c, x) {
+export function* galeUp(c, x) {
   yield* go(c, 23, { noHop: true });
   yield* until(c, () => c.me.y < 5.2 * TILE, 0, 600, 'the gale to lift me');
   yield* until(c, () => c.me.grounded === 1 && c.me.y < 8 * TILE, IN_RIGHT, 300, 'the loft floor');
@@ -17,12 +17,12 @@ function* galeUp(c, x) {
 }
 
 // Drop through the grating at tile `x` into my own pit.
-function* intoPit(c, x) {
+export function* intoPit(c, x) {
   yield* go(c, x, { noHop: true });
   yield* until(c, () => c.me.y > 8.5 * TILE && c.me.grounded === 1, IN_DOWN, 120, 'the pit');
 }
 
-function* outOfPit(c, dir = IN_RIGHT) {
+export function* outOfPit(c, dir = IN_RIGHT) {
   // a full jump up through the grating, then a step to the side so as to land on the loft floor
   for (let t = 0; t < 90; t++) {
     const above = c.bottom < 8 * TILE - 2;
@@ -64,27 +64,44 @@ const fire = function* (c) {
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
+// Earth's three phases, also used by recovery.mjs.
+export function* earthCross(c) {
   yield* waitFlag(c, 'kOff');
-  yield* until(c, () => c.ent('s_gate').s.open >= 90, 0, 200, 'gate S');
+  yield* until(c, () => c.ent('s_gate').s.open >= 90, 0, 400, 'gate S');
   yield* go(c, 18.6, { noHop: true }); // through the gate, across the lift, up slope B to door C
   yield* jump(c, -1, { steerUntil: 15.5 }); // over door C onto slope A
   c.flag('earthPast');
-  yield* go(c, 10.5, { noHop: true }); // up onto the shelf, just right of the stone
-  yield* jump(c, -1, { steerUntil: 7 }); // over the stone
-  yield* go(c, 4.2, { noHop: true }); // the gem on the slope at the end of the shelf
+}
+export function* earthCock(c, gem = true) {
+  // up onto the shelf, right up to the stone, and over it
+  yield* until(c, () => c.tx <= sx(c) + 1.7, IN_LEFT, 600, 'the stone on the shelf');
+  yield* wait(c, 4);
+  yield* jump(c, -1, { steerUntil: sx(c) - 1.2 });
+  yield* go(c, gem ? 4.2 : sx(c) - 1.5, { noHop: true }); // the gem on the slope at the end of the shelf
+  yield* earthPushAndBack(c);
+}
+export function* earthPushAndBack(c) {
   // push the stone off the shelf: it rolls down slope A and rests against door C
-  yield* until(c, () => sx(c) > 14.4, IN_RIGHT, 600, 'the stone to the slope');
+  yield* until(c, () => sx(c) > 14.4, IN_RIGHT, 900, 'the stone to the slope');
   yield* until(c, () => c.ent('stone').s.x >= 16 * TILE - 2 && Math.abs(c.ent('stone').s.vx || 0) < 0.05, 0, 300, 'the stone against door C');
   yield* go(c, 15.2, { noHop: true });
   yield* jump(c, 1, { steerUntil: 19.2 }); // over the stone and door C, down slope B
   yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing on slope B');
+}
+export function* earthUp(c) {
   yield* go(c, 20, { noHop: true }); // fully aboard, or the lift stalls under the shaft's lip
   yield* until(c, () => liftTop(c), 0, 600, 'the lift to the top');
   yield* go(c, 33, { noHop: true }); // the post that lets Fire launch the stone
   c.flag('earthOnPost');
   yield* until(c, () => xOpen(c), 0, 1500, 'the exit gate');
   yield* go(c, 38);
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* earthCross(c);
+  yield* earthCock(c);
+  yield* earthUp(c);
 };
 
 // ---- Shortcuts that must fail ----
