@@ -1,4 +1,4 @@
-import { IN_DOWN, TILE, go, until, waitFlag, interact } from '../../kit.mjs';
+import { IN_DOWN, IN_JUMP, IN_RIGHT, TILE, go, until, wait, waitFlag, interact } from '../../kit.mjs';
 import { climbAboard, hop } from '../_lib.mjs';
 
 const MID = 11 * TILE;   // feet of whoever stands on gale A's cap (the middle floor)
@@ -128,9 +128,78 @@ const air = function* (c) {
 
 export const scripts = { fire, water, earth, air };
 
+// ---- shortcuts that must fail ----
+const idle = function* (c) { yield 0; };
+
+/** Air runs and jumps along the water tunnel to reach the first wind by herself. */
+const airJumpsTheTunnel = function* (c) {
+  yield* go(c, 4);
+  yield* until(c, () => c.ent('clockA').s.on === 1, 0, 600, 'the clock');
+  for (let t = 0; t < 200; t++) yield IN_RIGHT | (t > 18 && t < 40 ? IN_JUMP : 0);
+  yield* until(c, () => c.bottom <= MID, IN_RIGHT, 300, 'air in the first wind');
+};
+const waterPressesForAir = function* (c) {
+  yield* go(c, 10);
+  yield* interact(c);
+  yield* go(c, 9);
+};
+
+/** Air rides up but never touches her turbine: Fire's run alone. */
+const airSkipsTurbine = function* (c) {
+  yield* go(c, 6);
+  yield* waitFlag(c, 'water_loading_air');
+  yield* climbAboard(c, 'water');
+  c.flag('air_on_water');
+  yield* until(c, () => onCap(c, 'water', MID), 0, 800, 'water on the cap');
+  yield* go(c, 17);
+  c.flag('air_off_water');
+  c.flag('air_at_turbine');
+};
+
+/** Fire stands on the scale instead of Earth, and Earth goes straight home. */
+const fireOnTheScale = function* (c) {
+  yield* waitFlag(c, 'earth_waiting');
+  yield* waitFlag(c, 'air_at_turbine');
+  yield* go(c, 19);
+  yield* interact(c);
+  yield* go(c, 25);
+  yield* until(c, () => c.bottom <= MID, 0, 400, 'fire to ride his flue');
+  yield* go(c, 22.6);
+  c.flag('fire_waiting');
+  yield* waitFlag(c, 'earth_on_fire');
+  yield* go(c, 26.5);
+  yield* go(c, 28.5);
+  yield* until(c, () => c.bottom <= TOP && c.me.grounded === 1, 0, 400, 'fire to ride gale B');
+  yield* waitFlag(c, 'earth_off_fire');
+  yield* go(c, 31);
+  yield* wait(c, 2400);
+};
+const earthStraightHome = function* (c) {
+  yield* waitFlag(c, 'water_loading_earth');
+  yield* climbAboard(c, 'water');
+  c.flag('earth_on_water');
+  yield* until(c, () => onCap(c, 'water', MID), 0, 800, 'water on the cap');
+  yield* go(c, 21.2);
+  c.flag('earth_off_water');
+  c.flag('earth_waiting');
+  yield* waitFlag(c, 'fire_waiting');
+  yield* climbAboard(c, 'fire');
+  c.flag('earth_on_fire');
+  yield* until(c, () => onCap(c, 'fire', TOP), 0, 900, 'fire on the top cap');
+  yield* go(c, 27.5);
+  c.flag('earth_off_fire');
+  yield* go(c, 24);
+};
+
+const shortcuts = [
+  { name: 'Air jumps along the water tunnel into the first wind by herself', scripts: { air: airJumpsTheTunnel, water: waterPressesForAir, fire: idle, earth: idle } },
+  { name: "Fire's run with nobody at Air's turbine", scripts: { fire, water, earth, air: airSkipsTurbine } },
+  { name: 'Fire stands on the scale instead of Earth', scripts: { fire: fireOnTheScale, water, earth: earthStraightHome, air } },
+];
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
-  sets: [{ elements: ['fire', 'water', 'earth', 'air'], scripts }],
+  sets: [{ elements: ['fire', 'water', 'earth', 'air'], scripts, shortcuts }],
   roles: { 'fire,water,earth,air': {
     water: 'The only one who can wade to the first wind and start its clock: she carries Air up, comes back down, and carries Earth.',
     fire: 'Rides his own flue up on Water\'s clock, then carries Earth up the second wind, the only one who can stand at its foot.',
