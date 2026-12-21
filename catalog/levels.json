@@ -12758,6 +12758,41 @@
   ]
  },
  {
+  "id": "standing_water",
+  "name": "Standing Water",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-bridge-keepers-stand-in-is-borrowed-from-her-own-door",
+  "ideas": [
+   "stand-in-borrowed-from-the-keepers-door",
+   "stand-in-carried-back-to-the-doorman",
+   "float-moves-only-for-its-wader",
+   "twist-backwards"
+  ],
+  "order": 452,
+  "line": "the crate that relieves the keeper is borrowed from the keeper's own front door, so the move that frees her locks her out of home, and her partner has to sit in for it at the end.",
+  "tokens": [
+   "ent:belt",
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "opt:belt:walkable",
+   "opt:elevator:powered",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "steelyard",
   "name": "Steelyard",
   "source": "mine",

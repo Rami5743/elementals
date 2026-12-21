@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 357 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 358 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (122)
+## 2 players — this repo (123)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -515,6 +515,10 @@ Totals: 79 campaign levels, 357 in this repo, of which 11 now ship in the campai
   - idea: a ferry whose brake is also its key. It runs only while nobody aboard is standing (a hop ferry), and the gates along its line open only while somebody stands on it over that gate's stretch of track. So whoever opens a gate this way has just parked the only ride to it: the gate is open exactly while the ferry cannot take anyone there. Only Air can leave a parked deck for somewhere it doesn't touch (her jump-glide), so Fire, who can't fly, is the one who parks.
   - ideas: parker-opens-what-the-ferry-cannot-reach, ferry-runs-only-while-you-hop, twist-undo
   - features: ent:box ent:door ent:elevator ent:fan ent:plate ent:turbine opt:elevator:loop opt:fan:lifts-air opt:invert:elevator tile:one-way
+- **Standing Water** `standing_water` (2p: fire+water) core=`the-bridge-keepers-stand-in-is-borrowed-from-her-own-door` challenge=mind par=3000
+  - idea: the crate that relieves the keeper is borrowed from the keeper's own front door, so the move that frees her locks her out of home, and her partner has to sit in for it at the end.
+  - ideas: stand-in-borrowed-from-the-keepers-door, stand-in-carried-back-to-the-doorman, float-moves-only-for-its-wader, twist-backwards
+  - features: ent:belt ent:box ent:door ent:elevator ent:plate opt:belt:walkable opt:elevator:powered tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

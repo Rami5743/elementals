@@ -19923,3 +19923,49 @@ Entities:
   "  sign_21      sign       at (2,12)  "The pad opens one end of the lake"
   "  sign_22      sign       at (2,13)  "and shuts the other."
 ```
+
+## Standing Water (`standing_water`) — 2p, core `the-bridge-keepers-stand-in-is-borrowed-from-her-own-door`
+
+```
+Standing Water (standing_water) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ###################.D.................##
+10  ###################XD.................##
+11  ##...*......#######XD..........*......##
+12  ##............##########..X...........##
+13  ##..@.@..........D........X.x.........##
+14  ###.###=....################LL<<<<<<<###
+15  ###..#......############################
+16  ###..#.#....############################
+17  ###pppp#EEEE############################
+18  ###WWWW#################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,13)  water (4,13)
+Entities:
+  p  well         plate      at (3,17)  4x1  -> bridge, gate
+  E  bridge       elevator   at (8,17)  4x1  <- well  mode powered  path (8,17)-(8,14)
+  D  gate         door       at (17,13)  <- well
+  p  seat         plate      at (28,13)  -> home
+  D  home         door       at (20,9)  1x3  <- seat
+  x  crate        box        at (28,13)
+  X  exit_6       exit       at (19,10)  water
+  X  exit_7       exit       at (26,12)  fire
+  >  return       belt       at (30,14)  7x1  speed -2
+  "  sign         sign       at (2,12)  "The bridge stands while something is in the water."
+  *  gem_fire     gem        at (31,11)  fire
+  *  gem_water    gem        at (5,11)  water
+```
