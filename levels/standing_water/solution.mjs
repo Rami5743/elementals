@@ -120,7 +120,7 @@ const fireRidesTheCrateDown = function* (c) {
   yield* fireFetches(c);
   yield* until(c, () => crate(c).x <= 10 * TILE + 8, IN_LEFT, 1500, 'the crate to reach the bridge');
   yield* jump(c, -1, { steerUntil: 7.5 }); // over the crate, onto the start bank
-  yield* go(c, 8.3, { noHop: true }); // back onto the bridge, on the crate's near side... and wait
+  yield* go(c, 9, { noHop: true }); // back onto the bridge, on the crate's near side, and ride it down
   c.flag('crate-aboard');
   yield* until(c, () => liftAt(c, 17), 0, 900, 'the bridge to come down');
   yield* until(c, () => c.tx >= 9, IN_RIGHT, 120, 'Fire to get round to the far side');
