@@ -1,0 +1,155 @@
+{
+  "id": "change_of_carrier",
+  "name": "Change of Carrier",
+  "order": 457,
+  "description": "Earth never flies, and each wind will only take one carrier. Hand him over halfway up.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Look at what each wind stands in: water at the bottom, lava in the middle. Only that element can walk in and be lifted.",
+    "Earth never rises in a wind by himself, but he rides up on a carrier's head. Water takes him up the first wind, Fire the second.",
+    "Fire goes up first, on Water's clock. Then Water loads Earth before she presses, and runs. At the top, Earth calls the lift by standing on the scale and sends it up by stepping off, so Water and Air must be back down on the ground floor."
+  ],
+  "tiles": [
+    "########################################",
+    "##..............................########",
+    "##..............................########",
+    "##..............................########",
+    "###.#########################=##########",
+    "###.#########################.##########",
+    "###.#########################.##########",
+    "###.#########################.##########",
+    "###.#########...........#####.##########",
+    "###.#########.................##########",
+    "###.#########.................##########",
+    "###.##########=#########LLLLLL##########",
+    "###.##########.#########################",
+    "###.##########.#########################",
+    "###.##########.#########################",
+    "#.......######.####............#########",
+    "#.......######.####............#########",
+    "#..............................#########",
+    "#.............=LLLL#####################",
+    "###.####WWWWWWW#########################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      2,
+      18
+    ],
+    "earth": [
+      5,
+      18
+    ],
+    "water": [
+      6,
+      18
+    ],
+    "fire": [
+      24,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "galeA",
+      "type": "fan",
+      "x": 14,
+      "y": 10,
+      "w": 1,
+      "h": 9,
+      "strength": 2.7
+    },
+    {
+      "id": "clockA",
+      "type": "button",
+      "mode": "timed",
+      "duration": 300,
+      "x": 10,
+      "y": 18,
+      "targets": [
+        "galeA"
+      ]
+    },
+    {
+      "id": "galeB",
+      "type": "fan",
+      "x": 29,
+      "y": 3,
+      "w": 1,
+      "h": 8,
+      "strength": 2.7
+    },
+    {
+      "id": "spin",
+      "type": "turbine",
+      "x": 1,
+      "y": 18,
+      "duration": 120,
+      "targets": [
+        "galeB"
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 15,
+      "y": 3,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 3,
+      "y": 4,
+      "w": 1,
+      "path": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          19
+        ]
+      ],
+      "speed": 2.5
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 6,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 8,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 10,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 12,
+      "y": 2
+    }
+  ]
+}
