@@ -7124,6 +7124,42 @@
   ]
  },
  {
+  "id": "fuse_box",
+  "name": "Fuse Box",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-freezer-cannot-let-herself-in-so-the-runners-fetch-her-against-the-thaw",
+  "ideas": [
+   "freezer-cannot-let-herself-in",
+   "thaw-runs-like-a-fuse",
+   "invert-door",
+   "twist-order"
+  ],
+  "order": 450,
+  "line": "a fuse lake made into an airlock. Water's pad opens the lake's near door and shuts the far one, and the ice goes out like a fuse the moment she steps off it. So Water, whose pad is outside the far door, can never let herself in. Somebody has to hold a second key from inside the lake, and the last crossing is run backwards, into the thaw (`freezer-cannot-let-herself-in`, coined here; `thaw-runs-like-a-fuse` is new at three players).",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:plate",
+   "ent:pool",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:wide-door",
+   "tile:mist",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "gale_diver",
   "name": "Gale Diver",
   "source": "mine",

@@ -19816,3 +19816,60 @@ Entities:
   "  sign_12      sign       at (8,10)  "and to whoever rides on the owner's head."
   X  exit_13      exit       at (37,17)  water
 ```
+
+## Fuse Box (`fuse_box`) — 3p, core `the-freezer-cannot-let-herself-in-so-the-runners-fetch-her-against-the-thaw`
+
+```
+Fuse Box (fuse_box) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  #.........#########################....#
+12  #.........#########################....#
+13  #.........#########################....#
+14  #..*...*..#########################.*..#
+15  #.........#########################....#
+16  #.X.X.X.!.#########################....#
+17  #.X.X.@.@.DD...................I.DD.@.p#
+18  ############WWWWWWWWWWWWWWWW###=WWWWWWW#
+19  ###############################p########
+20  ###############################V########
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (36,17)  air (6,17)  fire (8,17)
+Entities:
+  W  ice0         pool       at (12,18)  2x1  <- pad  duration 370
+  W  ice1         pool       at (14,18)  2x1  <- pad  duration 400
+  W  ice2         pool       at (16,18)  2x1  <- pad  duration 430
+  W  ice3         pool       at (18,18)  2x1  <- pad  duration 460
+  W  ice4         pool       at (20,18)  2x1  <- pad  duration 490
+  W  ice5         pool       at (22,18)  2x1  <- pad  duration 520
+  W  ice6         pool       at (24,18)  2x1  <- pad  duration 550
+  W  ice7         pool       at (26,18)  2x1  <- pad  duration 580
+  f  pad          freezepad  at (38,17)  -> ice0, ice1, ice2, ice3, ice4, ice5, ice6, ice7
+  p  seat         plate      at (38,17)  -> near_mouth, far_mouth
+  D  near_mouth   door       at (10,17)  2x1  <- seat  invert
+  D  far_mouth    door       at (33,17)  2x1  <- seat, perch
+  I  plug         ice        at (31,17)
+  p  perch        plate      at (31,19)  -> far_mouth
+  X  exit_14      exit       at (2,16)  air
+  X  exit_15      exit       at (4,16)  fire
+  X  exit_16      exit       at (6,16)  water
+  *  gem_fire     gem        at (3,14)  fire
+  *  gem_air      gem        at (7,14)  air
+  *  gem_water    gem        at (36,14)  water
+  !  cp           checkpoint at (8,16)
+  "  sign_21      sign       at (2,12)  "The pad opens one end of the lake"
+  "  sign_22      sign       at (2,13)  "and shuts the other."
+```

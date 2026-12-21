@@ -1,0 +1,238 @@
+{
+  "id": "fuse_box",
+  "name": "Fuse Box",
+  "order": 450,
+  "description": "Water's pad opens one end of the lake and shuts the other.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 2700,
+  "hints": [
+    "Watch both doors of the lake while Water stands on her pad, and again when she steps off. Then look for the other thing wired to the far door.",
+    "Water can never let herself in: only the plate in Air's mist pit, behind the ice, holds the far door while nobody is on the pad. And nobody passes anybody in the tunnel.",
+    "Fire goes in alone, melts the ice and walks back out. Then Air goes down into her pit. When Water steps off the last time, Air holds the door until Water is in, then runs home ahead of the thaw."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.........#########################....#",
+    "#.........#########################....#",
+    "#.........#########################....#",
+    "#.........#########################....#",
+    "#.........#########################....#",
+    "#.........#########################....#",
+    "#......................................#",
+    "############WWWWWWWWWWWWWWWW###=WWWWWWW#",
+    "###############################.########",
+    "###############################V########",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      36,
+      17
+    ],
+    "air": [
+      6,
+      17
+    ],
+    "fire": [
+      8,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "ice0",
+      "type": "pool",
+      "x": 12,
+      "y": 18,
+      "w": 2,
+      "duration": 370
+    },
+    {
+      "id": "ice1",
+      "type": "pool",
+      "x": 14,
+      "y": 18,
+      "w": 2,
+      "duration": 400
+    },
+    {
+      "id": "ice2",
+      "type": "pool",
+      "x": 16,
+      "y": 18,
+      "w": 2,
+      "duration": 430
+    },
+    {
+      "id": "ice3",
+      "type": "pool",
+      "x": 18,
+      "y": 18,
+      "w": 2,
+      "duration": 460
+    },
+    {
+      "id": "ice4",
+      "type": "pool",
+      "x": 20,
+      "y": 18,
+      "w": 2,
+      "duration": 490
+    },
+    {
+      "id": "ice5",
+      "type": "pool",
+      "x": 22,
+      "y": 18,
+      "w": 2,
+      "duration": 520
+    },
+    {
+      "id": "ice6",
+      "type": "pool",
+      "x": 24,
+      "y": 18,
+      "w": 2,
+      "duration": 550
+    },
+    {
+      "id": "ice7",
+      "type": "pool",
+      "x": 26,
+      "y": 18,
+      "w": 2,
+      "duration": 580
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 38,
+      "y": 17,
+      "targets": [
+        "ice0",
+        "ice1",
+        "ice2",
+        "ice3",
+        "ice4",
+        "ice5",
+        "ice6",
+        "ice7"
+      ]
+    },
+    {
+      "id": "seat",
+      "type": "plate",
+      "x": 38,
+      "y": 17,
+      "targets": [
+        "near_mouth",
+        "far_mouth"
+      ]
+    },
+    {
+      "id": "near_mouth",
+      "type": "door",
+      "x": 10,
+      "y": 17,
+      "w": 2,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "far_mouth",
+      "type": "door",
+      "x": 33,
+      "y": 17,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "plug",
+      "type": "ice",
+      "x": 31,
+      "y": 17
+    },
+    {
+      "id": "perch",
+      "type": "plate",
+      "x": 31,
+      "y": 19,
+      "targets": [
+        "far_mouth"
+      ]
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 2,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 4,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 6,
+      "y": 16
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 3,
+      "y": 14
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 7,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 36,
+      "y": 14
+    },
+    {
+      "id": "cp",
+      "type": "checkpoint",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 12,
+      "text": "The pad opens one end of the lake"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 13,
+      "text": "and shuts the other."
+    }
+  ]
+}
