@@ -1,12 +1,11 @@
 // Standing Water: the bridge is a lift that stands at the level of the banks only while something
-// stands in the water at its foot (a pocket under the middle bank), and the plate over that water
-// also opens the gate into the far hall. Only Water can stand in water, so she holds up a bridge
-// she can never cross; the only thing that can relieve her is the crate floating in Fire's lava,
-// which is also what props her own home door open. Fire fetches it from behind the gate she is
-// holding and brings it onto the bridge, but the pocket can only be reached from the bridge's
-// lowest stop, so the bridge has to come down first: Water lets go, and Fire rides the crate down,
-// pushes it into the water and rides back up on the bridge it now holds. At the end Fire sits in
-// the lava where the crate used to float, and that opens her home.
+// stands in the water of the channel under the start bank, and the plate over that water also
+// opens the gate into the far hall. Only Water can stand in water, so she holds up a bridge she can
+// never cross. Her only relief is the crate floating in Fire's lava at the far end, which is also
+// what props her own home door open. Fire fetches it from behind the gate she is holding and has to
+// carry it all the way back over the bridge to the start, where it drops into her water beside
+// her: the bridge never moves. At the end Fire sits in the lava where the crate used to float, and
+// that opens her home.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, FOREVER, go, until, waitFlag, jump, runJump, drop } from '../../kit.mjs';
 
 export const ent = (c, id) => c.ent(id).s;
@@ -15,33 +14,25 @@ export const gateOpen = (c) => ent(c, 'gate').open >= TILE;
 export const crate = (c) => ent(c, 'crate');
 export const wellOn = (c) => ent(c, 'well').on === 1;
 
-/** Water: off the bank into the shaft (the bridge is down), and on into the pocket of water. */
+/** Water: stop over the drop at the left end of the start bank and fall into her channel. */
 export function* waterDropsIn(c) {
-  yield* go(c, 10, { noHop: true });
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 17 * TILE, 0, 120, 'Water to land on the lowered bridge');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * TILE, IN_RIGHT, 120, 'Water to drop into the pocket');
-  yield* go(c, 13, { noHop: true });
+  yield* go(c, 3, { noHop: true, tol: 2 }); // stop over it (walking on, she would cross it)
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 18 * TILE, 0, 200, 'Water to drop into the water');
+  yield* go(c, 6, { noHop: true }); // under the low roof, out of the drop's way
   c.flag('pier');
 }
 
-/** Water: let go of the bridge by stepping into the nook beside the pocket, off the plate. */
-export function* waterStepsOff(c) {
-  yield* go(c, 14, { noHop: true, tol: 4 });
-  if (wellOn(c)) throw new Error('Water is still on the plate');
-}
-
-/** Water: once the crate holds the bridge up, through the grating and across, to the loft by her home. */
-export function* waterGoesHome(c) {
-  yield* until(c, () => wellOn(c) && liftAt(c, 14), 0, 2000, 'the crate to hold the bridge up');
-  yield* go(c, 13, { noHop: true });
-  yield* jump(c, -1, { steerUntil: 10.5 }); // over the floating crate onto the shaft floor
-  if (c.bottom !== 18 * TILE) throw new Error(`Water did not reach the shaft floor (feet ${c.bottom / TILE})`);
-  yield* go(c, 8.3, { noHop: true });
-  yield* jump(c, -1, { steerUntil: 7.5 }); // onto the ledge
+/** Water: out of the channel onto the ledge and up through the grating onto the start bank. */
+export function* waterClimbsOut(c) {
+  yield* jump(c, 1, { steerUntil: 7.4 }); // onto the ledge
   if (c.bottom !== 16 * TILE) throw new Error(`Water missed the ledge (feet ${c.bottom / TILE})`);
   yield* go(c, 7, { noHop: true, tol: 3 });
   yield* jump(c, 0); // up through the grating
   if (c.bottom !== 14 * TILE) throw new Error(`Water did not come up through the grating (feet ${c.bottom / TILE})`);
+}
+
+/** Water: the gem over the bank, then across the bridge and through the gate, to the loft by her home. */
+export function* waterGoesHome(c) {
   yield* go(c, 5, { noHop: true, tol: 4 });
   yield* jump(c, 0); // the gem over the start bank
   yield* until(c, () => c.player('fire').x > 24 * TILE, 0, 2000, 'Fire to be through the tunnel');
@@ -57,23 +48,21 @@ export function* fireFetches(c) {
   yield* until(c, () => liftAt(c, 14) && gateOpen(c), 0, 1200, 'Water to hold the bridge up');
   yield* go(c, 27, { noHop: true });
   yield* jump(c, 1, { steerUntil: 29.6 }); // over the floating crate
-  // push it out of the lava, back through the gate and onto the bridge
-  yield* until(c, () => crate(c).x <= 10 * TILE + 8, IN_LEFT, 1500, 'the crate to reach the bridge');
-  yield* jump(c, -1, { steerUntil: 8.6 }); // over the crate, to its far side
-  if (c.bottom !== 14 * TILE || c.tx > 9.2) throw new Error(`Fire did not get round the crate (at ${c.tx.toFixed(2)})`);
-  c.flag('crate-aboard');
 }
 
-/** Fire: ride the bridge down with the crate, push it into the pocket, ride back up. */
-export function* fireDeliversCrate(c) {
-  yield* until(c, () => liftAt(c, 17), 0, 1500, 'the bridge to come down');
-  yield* until(c, () => crate(c).y > 18 * TILE || c.me.x + 22 >= 12 * TILE - 1, IN_RIGHT, 300, 'the crate to fall into the pocket');
-  yield* until(c, () => liftAt(c, 14) && gateOpen(c), 0, 900, 'the crate to hold the bridge up');
+/** Fire: push the crate all the way back, through the gate and over the bridge, into the drop at the start. */
+export function* fireBringsItHome(c) {
+  yield* until(c, () => crate(c).y > 15 * TILE || c.me.x <= 4 * TILE + 1, IN_LEFT, 2500, 'the crate to drop into the channel');
+  yield* until(c, () => crate(c).y >= 17 * TILE && c.ent('crate').s.vy === 0 || crate(c).y >= 17.5 * TILE, 0, 120, 'the crate to land in the water');
+  c.flag('crate-in');
+  yield* go(c, 9, { noHop: true }); // out of Water's way, onto the bridge
+  yield* until(c, () => c.player('water').y + 30 === 14 * TILE, 0, 900, 'Water to come up');
+  yield* go(c, 28.5, { noHop: true });
 }
 
 /** Fire: to the seat in the lava, wait for Water, then home. */
 export function* fireSitsThenHome(c) {
-  yield* go(c, 28, { noHop: true, tol: 3 });
+  yield* go(c, 28, { noHop: true, tol: 3 }); // the seat, where the crate used to float
   yield* until(c, () => c.player('water').inDoor === 1, 0, 2000, 'Water to get home');
   yield* jump(c, 1, { steerUntil: 31.3 }); // from the seat, up to the gem over the belt
   yield* go(c, 26, { noHop: true });
@@ -81,37 +70,26 @@ export function* fireSitsThenHome(c) {
 
 const water = function* (c) {
   yield* waterDropsIn(c);
-  yield* waitFlag(c, 'crate-aboard');
-  yield* waterStepsOff(c);
+  yield* waitFlag(c, 'crate-in');
+  yield* waterClimbsOut(c);
   yield* waterGoesHome(c);
 };
 
 const fire = function* (c) {
   yield* fireFetches(c);
-  yield* fireDeliversCrate(c);
+  yield* fireBringsItHome(c);
   yield* fireSitsThenHome(c);
 };
 
 // ---- Shortcuts that must fail ------------------------------------------------------------------
 
-/** Water: from the water in the pocket up onto the lowered bridge (steer left from the start). */
-export function* pocketToBridge(c) {
-  for (let t = 0; t < 30; t++) yield IN_JUMP | IN_LEFT;
-  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 60, 'Water to land');
-  if (c.bottom !== 17 * TILE) throw new Error(`Water missed the bridge (feet ${(c.bottom / TILE).toFixed(2)})`);
-}
-
-/** Water, once she has let go: from the pocket onto the lowered bridge, and try to get up to the middle bank. */
-function* waterClimbsForTheBank(c) {
-  yield* until(c, () => liftAt(c, 17), 0, 900, 'the bridge to come down');
-  yield* go(c, 13, { noHop: true });
-  yield* pocketToBridge(c);
-  yield* go(c, 10.5, { noHop: true });
-  yield* jump(c, 1, { steerUntil: 13 }); // for the middle bank, three tiles up
+/** Water, out of her channel: try to walk over to the middle bank and on into the far hall. */
+function* waterWalksOver(c) {
+  yield* waterClimbsOut(c);
   yield* go(c, 26, { noHop: true });
 }
 
-/** 1. Fire holds the gate up on his head, so Water can skip the crate. */
+/** 1. Fire holds the gate up on his head, so Water can come over without the crate. */
 const fireHoldsGate = function* (c) {
   yield* until(c, () => liftAt(c, 14) && gateOpen(c), 0, 1200, 'Water to hold the bridge up');
   yield* go(c, 17, { noHop: true, tol: 2 });
@@ -119,11 +97,10 @@ const fireHoldsGate = function* (c) {
   yield* until(c, () => c.player('water').x > 18 * TILE, 0, FOREVER, 'Water to come through');
   yield* go(c, 26, { noHop: true });
 };
-const waterLetsGoUnderHeldGate = function* (c) {
+const waterLeavesUnderHeldGate = function* (c) {
   yield* waterDropsIn(c);
   yield* waitFlag(c, 'fire-under-gate');
-  yield* waterStepsOff(c);
-  yield* waterClimbsForTheBank(c);
+  yield* waterWalksOver(c);
 };
 
 /** 2. Water jumps the open shaft from the start bank. */
@@ -132,33 +109,50 @@ const waterJumpsShaft = function* (c) {
   yield* go(c, 26, { noHop: true });
 };
 const fireWaits = function* (c) {
-  yield* go(c, 4, { noHop: true });
   yield* until(c, () => false, 0, FOREVER, 'nothing');
 };
 
-/** 3. Fire props the falling bridge on his head and Water jumps from it to the middle bank. */
+/** 3. The crate rides the lowered bridge down and is pushed into the water from the bottom of the shaft. */
+const fireRidesTheCrateDown = function* (c) {
+  yield* fireFetches(c);
+  yield* until(c, () => crate(c).x <= 10 * TILE + 8, IN_LEFT, 1500, 'the crate to reach the bridge');
+  yield* jump(c, -1, { steerUntil: 7.5 }); // over the crate, onto the start bank
+  yield* go(c, 8.3, { noHop: true }); // back onto the bridge, on the crate's near side... and wait
+  c.flag('crate-aboard');
+  yield* until(c, () => liftAt(c, 17), 0, 900, 'the bridge to come down');
+  yield* until(c, () => c.tx >= 9, IN_RIGHT, 120, 'Fire to get round to the far side');
+  yield* until(c, () => crate(c).x <= 8 * TILE || false, IN_LEFT, 300, 'the crate to go into the water from the shaft');
+  yield* until(c, () => ent(c, 'well').on === 1, IN_LEFT, 600, 'the crate to reach the water');
+};
+const waterLetsTheBridgeDown = function* (c) {
+  yield* waterDropsIn(c);
+  yield* waitFlag(c, 'crate-aboard');
+  yield* waterClimbsOut(c);
+  yield* until(c, () => ent(c, 'well').on === 1 && liftAt(c, 14), 0, 1500, 'the crate to hold the bridge');
+  yield* go(c, 26, { noHop: true });
+};
+
+/** 4. Fire props the sinking bridge on his head, and Water jumps from it to the middle bank. */
 const fireProps = function* (c) {
   yield* until(c, () => liftAt(c, 14), 0, 600, 'the bridge to rise');
   yield* go(c, 7, { noHop: true, tol: 3 });
   yield* drop(c); // through the grating onto the ledge
-  yield* go(c, 9, { noHop: true }); // off the ledge onto the shaft floor, under the bridge
+  yield* go(c, 9.5, { noHop: true }); // off the ledge onto the shaft floor, under the bridge
   c.flag('prop');
   yield* until(c, () => false, 0, FOREVER, 'nothing');
 };
 const waterJumpsFromProppedBridge = function* (c) {
   yield* waterDropsIn(c);
   yield* waitFlag(c, 'prop');
-  // out of the pocket onto the shaft floor, over Fire, onto the ledge, while the bridge sinks onto Fire
-  yield* jump(c, -1, { steerUntil: 11 });
-  yield* jump(c, -1, { steerUntil: 7.6 });
-  yield* jump(c, -1, { steerUntil: 7.4 });
-  if (c.bottom !== 16 * TILE) throw new Error(`Water did not reach the ledge (feet ${(c.bottom / TILE).toFixed(2)})`);
-  yield* until(c, () => ent(c, 'bridge').y > 16 * TILE && ent(c, 'bridge').vy === 0 || ent(c, 'bridge').y > 16.4 * TILE, 0, 600, 'the bridge to settle on Fire');
-  yield* go(c, 10, { noHop: true }); // onto the propped bridge
+  yield* jump(c, 1, { steerUntil: 7.4 }); // onto the ledge; the bridge sinks onto Fire
+  yield* until(c, () => ent(c, 'bridge').y > 16.3 * TILE, 0, 600, 'the bridge to settle on Fire');
+  yield* wait30(c);
+  yield* go(c, 10.5, { noHop: true }); // onto the propped bridge
   yield* jump(c, 1, { steerUntil: 13 }); // for the middle bank
   if (c.bottom !== 14 * TILE) throw new Error(`Water could not jump from the propped bridge to the bank (feet ${(c.bottom / TILE).toFixed(2)})`);
   yield* go(c, 26, { noHop: true });
 };
+function* wait30(c) { for (let t = 0; t < 30; t++) yield 0; }
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
@@ -167,8 +161,9 @@ export const solutions = {
       elements: ['fire', 'water'],
       scripts: { fire, water },
       shortcuts: [
-        { name: 'Fire holds the gate up on his head while Water lets go of the bridge', scripts: { fire: fireHoldsGate, water: waterLetsGoUnderHeldGate } },
+        { name: 'Fire holds the gate up on his head while Water climbs out and walks over', scripts: { fire: fireHoldsGate, water: waterLeavesUnderHeldGate } },
         { name: 'Water jumps the open shaft from the start bank', scripts: { fire: fireWaits, water: waterJumpsShaft } },
+        { name: 'The crate rides the lowered bridge down and goes into the water from the shaft', scripts: { fire: fireRidesTheCrateDown, water: waterLetsTheBridgeDown } },
         { name: 'Fire props the sinking bridge on his head, Water jumps from it to the middle bank', scripts: { fire: fireProps, water: waterJumpsFromProppedBridge } },
       ],
     },
