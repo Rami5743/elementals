@@ -1,7 +1,7 @@
 // Fuse Box: the solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps
 // record the replay `node kit.mjs check fuse_box` tests, play as computer partners, and are reused
 // by recovery.mjs after each scripted mistake.
-import { FOREVER, IN_RIGHT, TILE, go, gone, goHome, jump, until } from '../../kit.mjs';
+import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, until, wait } from '../../kit.mjs';
 
 const W = { fire: 22, water: 22, air: 20, earth: 26 };
 /** centre of a player, in the tile numbers go() takes (go(c, 12) stops at 12.0) */
@@ -13,6 +13,8 @@ const lakeFrozen = (c) => { for (let k = 0; k <= LAST; k++) if (!on(c, `ice${k}`
 const east = (x) => x > 34.6;
 const west = (x) => x < 9.6;
 const grounded = (c, el) => c.player(el).grounded === 1;
+/** Air is down in the turbine pit */
+const inPit = (c) => c.player('air').y > 18.4 * TILE;
 /** Water has come into the lake: the last phase is under way or over */
 const waterIn = (c) => at(c, 'water') < 34.4;
 /** the run home has begun: Water has let go while the turbine runs (or she is already inside) */
@@ -33,31 +35,24 @@ export const fire = [
   },
   {
     say: 'Running the lake ahead of the thaw',
-    done: (c) => at(c, 'fire') > 29.5 || gone(c, 'plug'),
+    done: (c) => at(c, 'fire') > 29.6 || gone(c, 'plug'),
     *run(c) {
       yield* go(c, 30, { noHop: true });
     },
   },
   {
-    say: 'Melting the plug under the turbine',
+    say: 'Melting the plug over the turbine pit',
     done: (c) => gone(c, 'plug'),
     *run(c) {
       yield* until(c, () => gone(c, 'plug'), IN_RIGHT, 600, 'the plug to melt');
     },
   },
   {
-    say: 'Taking my gem in the turbine cell',
-    done: (c) => gone(c, 'gem_fire'),
-    *run(c) {
-      yield* go(c, 32, { noHop: true });
-    },
-  },
-  {
     say: 'Walking back while the ice is held, to let Air in',
     done: (c) => west(at(c, 'fire')),
     *run(c) {
-      // I am in front of the turbine with Air nowhere behind me: only Air can work it, and nobody
-      // passes anybody in here, so I go back out
+      // the turbine is in a pit of mist under the ledge in front of me, and past it is water: I can
+      // only stand on the ledge, over Air's pit, so I go back out and let her in
       yield* until(c, () => on(c, 'seat') && lakeFrozen(c), 0, FOREVER, 'Water to freeze the lake again');
       yield* go(c, 12, { noHop: true });
       yield* until(c, () => open(c, 'near_mouth'), 0, FOREVER, 'Water to let go');
@@ -88,22 +83,25 @@ export const air = [
     },
   },
   {
-    say: 'Running the lake to the turbine',
-    done: (c) => at(c, 'air') > 31.6 || waterIn(c),
+    say: 'Running the lake to the turbine pit',
+    done: (c) => inPit(c) || waterIn(c),
     *run(c) {
-      yield* go(c, 32, { noHop: true });
+      yield* go(c, 31, { noHop: true });
+      // down through the ledge into my mist, onto the turbine
+      yield* until(c, () => inPit(c) && c.me.grounded === 1, IN_DOWN, 120, 'down into the pit');
     },
   },
   {
     say: 'Under the turbine until Water lets go',
-    done: (c) => homeRun(c) && at(c, 'air') < 31.4,
+    done: (c) => homeRun(c) && !inPit(c),
     *run(c) {
-      yield* go(c, 32, { noHop: true });
       yield* until(c, () => on(c, 'seat') && lakeFrozen(c), 0, FOREVER, 'Water to freeze the lake again');
+      // standing on the turbine spins it; it runs on for a while after I leave and holds the far
+      // door open for Water behind me
       yield* until(c, () => !on(c, 'seat'), 0, FOREVER, 'Water to let go');
-      // spin the turbine (it hangs in the notch overhead): it holds the far door for Water behind me
-      yield* jump(c, 0, { hold: 12 });
-      yield* go(c, 30, { noHop: true });
+      // up through the ledge, and run
+      yield* until(c, () => !inPit(c) && c.me.grounded === 1, IN_JUMP, 60, 'out of the pit');
+      yield* go(c, 29, { noHop: true });
     },
   },
   {
@@ -144,9 +142,9 @@ export const water = [
     say: 'Freezing it for the run home, and diving in behind Air',
     done: (c) => at(c, 'water') < 34.4,
     *run(c) {
-      yield* until(c, () => at(c, 'air') > 31.6, 0, FOREVER, 'Air under the turbine');
+      yield* until(c, () => inPit(c), 0, FOREVER, 'Air in the turbine pit');
       yield* go(c, 38);
-      yield* until(c, () => lakeFrozen(c) && grounded(c, 'air') && at(c, 'air') > 31.6, 0, FOREVER, 'the ice');
+      yield* until(c, () => lakeFrozen(c) && grounded(c, 'air') && inPit(c), 0, FOREVER, 'the ice');
       // let go: the near door opens and the thaw starts at the far end; Air spins the turbine and
       // runs, and the turbine holds the far door open for me
       yield* go(c, 34, { noHop: true });
