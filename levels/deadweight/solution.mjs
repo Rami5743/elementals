@@ -87,13 +87,84 @@ const earth = function* (c) {
   yield* go(c, 38);
 };
 
+// ---- Shortcuts that must fail ----
+
+// 1. Earth rides the gale on Fire's head. At strength 2.0 the gale carries Fire and Water but cannot
+//    carry Earth on anybody's head (that takes 2.6), so Fire flies off and Earth stays in the hall.
+/** @type {import('../../kit.mjs').Script} */
+const fireCarriesEarth = function* (c) {
+  yield* until(c, () => c.player('water').y < 9 * TILE, 0, 600, 'Water up the gale');
+  yield* go(c, 25, { noHop: true });
+  c.flag('fireReady');
+  yield* until(c, () => Math.abs(c.player('earth').x - c.me.x) < 14 && c.player('earth').y < c.me.y - 20, 0, 600, 'Earth on my head');
+  yield* wait(c, 20);
+  yield* go(c, 23, { noHop: true });
+  yield* wait(c, 300);
+  yield* go(c, 30); // whatever happened, try for the exit
+  yield* go(c, 36);
+};
+/** @type {import('../../kit.mjs').Script} */
+const earthOnFire = function* (c) {
+  yield* waitFlag(c, 'fireReady');
+  yield* go(c, 26, { noHop: true });
+  // jump from beside Fire and steer onto his head
+  for (let t = 0; t < 60; t++) {
+    const d = c.player('fire').x + 11 - c.cx;
+    yield (t < 20 ? IN_JUMP : 0) | (c.me.y < c.player('fire').y - 20 ? (d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0) : 0);
+  }
+  for (let t = 0; t < 400; t++) yield (t % 20 < 12 ? IN_JUMP : 0); // hop up and down in the gale
+  yield* go(c, 33);
+  yield* go(c, 38);
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterWaits = function* (c) {
+  yield* galeUp(c, 30); // out of the way, upstairs
+};
+
+// 2. Earth holds the top of the lift himself instead of sending the stone up: he stands at the top
+//    of the shaft (where the stone would hold the plate) while the others wait at the exit gate.
+//    The gate needs that plate AND Earth's post at once, and Earth cannot stand on both.
+/** @type {import('../../kit.mjs').Script} */
+const earthHoldsTheTop = function* (c) {
+  yield* waitFlag(c, 'kOff');
+  yield* until(c, () => c.ent('s_gate').s.open >= 90, 0, 200, 'gate S');
+  yield* go(c, 20, { noHop: true });
+  yield* until(c, () => liftTop(c), 0, 600, 'the lift to the top');
+  yield* wait(c, 600); // standing on the top plate
+  yield* go(c, 33, { noHop: true });
+  yield* wait(c, 300);
+  yield* go(c, 38);
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterOpensForEarth = function* (c) {
+  yield* galeUp(c, 24);
+  yield* intoPit(c, 26);
+  yield* interact(c);
+  c.flag('kOff');
+  yield* wait(c, 400);
+  yield* outOfPit(c);
+  yield* go(c, 34);
+  yield* wait(c, 900);
+  yield* go(c, 37);
+};
+/** @type {import('../../kit.mjs').Script} */
+const fireWaitsAtTheGate = function* (c) {
+  yield* wait(c, 40);
+  yield* galeUp(c, 32);
+  yield* wait(c, 1200);
+  yield* go(c, 36);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire carries Earth up the gale on his head', scripts: { fire: fireCarriesEarth, water: waterWaits, earth: earthOnFire }, maxTicks: 2400 },
+        { name: 'Earth holds the top of the lift himself instead of the stone', scripts: { fire: fireWaitsAtTheGate, water: waterOpensForEarth, earth: earthHoldsTheTop }, maxTicks: 3600 },
+      ],
     },
   ],
   roles: {
