@@ -193,6 +193,27 @@
       "y": 16
     },
     {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 32,
+      "y": 17
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 7,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 9,
+      "y": 14
+    },
+    {
       "id": "cp",
       "type": "checkpoint",
       "x": 8,
