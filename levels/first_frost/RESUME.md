@@ -1,13 +1,13 @@
 # First Frost — resume
 
 ## Design
-Water + Air, motor off. Water can only get up to the freeze-pad shelf by riding Air up a breeze and stepping off at the top (Air, hovering, can never step up onto it), so the ice that lets Air over the lake is made where only Air could have put Water; Water must hold it while Air crosses to spin the turbine that opens Water's way home over the mist, and the ice must then outlast Water's own ferry home on Air's head before Air's last crossing.
+Water + Air, motor off. Water reaches the freeze-pad shelf only by riding Air up a breeze (Air, hovering, can never step up onto it), and freezes the lake Air can't cross; Air crosses to the turbine that opens Water's gate home over the mist, comes back, ferries Water home, and crosses the lake last on the ice left over.
 
 ## What passes
-Design written (DESIGN.md). Folder scaffolded by `kit.mjs new` (starter level, not yet replaced).
+`node kit.mjs check first_frost`: no problems, solved in 19.3 s (plain scripts with flags). Generator: scratchpad `first_frost/gen.mjs` (copy kept in this folder as gen.mjs).
 
 ## What fails
-Nothing built yet.
+Too short (19.3 s, aim 30): needs another real phase. No shortcuts, gems, recovery.mjs, NOTES yet.
 
 ## Next
-Write the generator in the scratchpad (`first_frost/gen.mjs`), probe the breeze top: Water on hovering Air steps onto a shelf one tile above Air's feet; Air cannot.
+Add a phase where the ice has two claims (e.g. Air's return needs the long road), place gems, write shortcuts and recovery.mjs.
