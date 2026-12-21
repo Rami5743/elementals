@@ -140,7 +140,8 @@ export const water = [
       yield* go(c, 38);
       yield* until(c, () => lakeFrozen(c) && at(c, 'fire') > 8.6 && grounded(c, 'fire'), 0, FOREVER, 'the ice, and Fire at the door');
       yield* go(c, 36);
-      yield* until(c, () => at(c, 'fire') > 11.8, 0, FOREVER, 'Fire into the lake');
+      // if the ice runs out before he goes in, freeze it again (the step starts over)
+      yield* until(c, () => at(c, 'fire') > 11.8 || !on(c, 'ice0'), 0, FOREVER, 'Fire into the lake');
     },
   },
   {
@@ -151,7 +152,7 @@ export const water = [
       yield* go(c, 38);
       yield* until(c, () => lakeFrozen(c) && at(c, 'fire') < 12.6 && grounded(c, 'fire'), 0, FOREVER, 'Fire back at the near door');
       yield* go(c, 36);
-      yield* until(c, () => at(c, 'air') > 11.8, 0, FOREVER, 'Air into the lake');
+      yield* until(c, () => at(c, 'air') > 11.8 || !on(c, 'ice0'), 0, FOREVER, 'Air into the lake');
     },
   },
   {
@@ -163,7 +164,9 @@ export const water = [
       yield* until(c, () => lakeFrozen(c) && grounded(c, 'air') && inPit(c), 0, FOREVER, 'the ice');
       // let go: the near door opens and the thaw starts at the far end; Air spins the turbine and
       // runs, and the turbine holds the far door open for me
-      yield* go(c, 34, { noHop: true });
+      // if the far door has shut before I get there (Air left the turbine too early), the step
+      // starts over: back to the pad
+      yield* until(c, () => at(c, 'water') < 34.4 || (at(c, 'water') < 35.4 && !open(c, 'far_mouth') && !on(c, 'fan')), IN_LEFT, 600, 'into the far door');
     },
   },
   goHome(6),
