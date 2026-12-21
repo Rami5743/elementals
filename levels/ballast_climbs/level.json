@@ -128,7 +128,28 @@
     {
       "type": "exit",
       "element": "earth",
-      "x": 33,
+      "x": 20,
+      "y": 4
+    },
+    {
+      "type": "gem",
+      "id": "gem_fire",
+      "element": "fire",
+      "x": 31,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "id": "gem_water",
+      "element": "water",
+      "x": 11,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "id": "gem_earth",
+      "element": "earth",
+      "x": 23,
       "y": 4
     },
     {

@@ -7,7 +7,7 @@
 // the second of them steps off (or the crate would sink straight back), they climb again and ride
 // the west cage down beside the crate: 3 against 2, and Earth goes up.
 import {
-  FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, jump, until, waitFor,
+  FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, gone, jump, until, waitFor,
 } from '../../kit.mjs';
 
 const T = TILE;
@@ -30,6 +30,8 @@ export const crateInCage = (c) => crate(c).x >= 14 * T - 1 && crateCx(c) <= 17 *
 const frozen = (c) => c.ent('strip').s.on === 1;
 /** The second ride must only start once Earth alone is the east cage's load: 2 against 2. */
 const onlyEarthOnEast = (c) => onEast(c, P(c, 'earth')) && !onEast(c, P(c, 'fire')) && !onEast(c, P(c, 'water'));
+/** Earth is upstairs and wholly off his cage: now the crate alone holds it up there. */
+const earthClearUpstairs = (c) => { const e = P(c, 'earth'); return eastUp(c) && feet(e) <= 6 * T + 2 && (e.x + 26 <= 26 * T || e.x >= 29 * T); };
 const onGallery = (c) => c.me.grounded === 1 && c.bottom <= 3 * T + 1;
 
 /** A hopping walk: gets up the one-tile steps (dock, dais, an empty cage pit). */
@@ -93,7 +95,9 @@ const fire = [
     say: 'Riding the east cage down: the crate goes up',
     done: (c) => eastDown(c),
     *run(c) {
-      yield* dropAt(c, 28, () => crateInCage(c) && eastUp(c));
+      yield* dropAt(c, 31); // into the upper hall beside the cage, over Fire's gem
+      yield* until(c, () => crateInCage(c) && eastUp(c), 0, FOREVER, 'the crate in the other cage');
+      yield* go(c, 28, { noHop: true });
       yield* until(c, () => eastDown(c), 0, FOREVER, 'Water to join me: 2 against the crate');
     },
   },
@@ -113,7 +117,7 @@ const fire = [
       yield* until(c, () => eastUp(c), 0, FOREVER, 'Water: 3 against 2');
     },
   },
-  waitFor('Waiting for Earth to step off up there', (c) => eastUp(c) && !onEast(c, P(c, 'earth'))),
+  waitFor('Waiting for Earth to step off up there', (c) => earthClearUpstairs(c)),
   goHome(20),
 ];
 
@@ -150,11 +154,13 @@ const water = [
     say: 'Riding the crate down: three against Earth',
     done: (c) => eastUp(c) && c.bottom >= 15 * T,
     *run(c) {
-      yield* dropAt(c, 15, () => onlyEarthOnEast(c));
+      yield* dropAt(c, 11); // into the upper hall west of the cage, over Water's gem
+      yield* until(c, () => onlyEarthOnEast(c), 0, FOREVER, 'Earth alone in the east cage');
+      yield* bound(c, 15);
       yield* until(c, () => eastUp(c), 0, 600, 'the cages to swap');
     },
   },
-  waitFor('Waiting for Earth to step off up there', (c) => eastUp(c) && !onEast(c, P(c, 'earth'))),
+  waitFor('Waiting for Earth to step off up there', (c) => earthClearUpstairs(c)),
   goHome(18),
 ];
 
@@ -194,7 +200,12 @@ const earth = [
     done: (c) => eastUp(c) && onEast(c, c.me),
     *run(c) { yield* until(c, () => eastUp(c), 0, FOREVER, 'three against me'); },
   },
-  goHome(33),
+  {
+    say: 'Taking my gem',
+    done: (c) => gone(c, 'gem_earth'),
+    *run(c) { yield* go(c, 23); yield* jump(c, 0); },
+  },
+  goHome(20),
 ];
 
 /** @type {import('../../kit.mjs').Solutions} */
