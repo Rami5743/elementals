@@ -31,6 +31,7 @@ function* hopOnto(c, x, from) {
     const d = goal - c.cx;
     yield (t < 16 ? IN_JUMP : 0) | (Math.abs(d) > 3 ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0);
   }
+  yield* go(c, Math.floor(x), { noHop: true, tol: 2 }); // centre on the column below
 }
 
 /** Walk off a head or the stone to the floor at tile x. */
@@ -65,7 +66,7 @@ const air = function* (c) {
   yield* until(c, () => lit(c, 'torch_mid'), 0, 6000, 'the middle torch');
   yield* bound(c, 19);
   yield* clearToFloor(c, -1);
-  yield* go(c, 10);
+  yield* go(c, 12);
   yield* waitFlag(c, 'e_at_8');
   yield* hopOnto(c, 8, 9.6);
   c.flag('a_on_e');
@@ -89,10 +90,10 @@ const fire = function* (c) {
   c.flag('f_down');
   yield* waitFlag(c, 'pedestal_mid');
   yield* go(c, 27);
-  yield* hopOnto(c, 30.47, 28.7);
+  yield* hopOnto(c, 30, 28.7);
   for (let i = 0; i < 6 && !lit(c, 'torch_mid'); i++) { yield* jump(c, 0); yield* wait(c, 4); }
   if (!lit(c, 'torch_mid')) throw new Error('fire did not light the middle torch');
-  yield* down(c, 27);
+  yield* down(c, 33);
   yield* waitFlag(c, 'a_on_e');
   yield* go(c, 11);
   yield* hopOnto(c, 8, 9.7);
@@ -113,7 +114,7 @@ const earth = function* (c) {
   // the stone lies to his right: push it under the middle torch
   yield* until(c, () => c.me.x + 26 >= 30 * TILE + 1, IN_RIGHT, 900, 'the stone under the middle torch');
   yield* go(c, 28.6, { noHop: true });
-  yield* hopOnto(c, 30.47, 28.6);
+  yield* hopOnto(c, 30, 28.6);
   c.flag('pedestal_mid');
   yield* until(c, () => lit(c, 'torch_mid'), 0, 900, 'the middle torch');
   yield* wait(c, 30);

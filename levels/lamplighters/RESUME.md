@@ -6,10 +6,10 @@ Three storeys stacked; each floor hatch is held open by either of two element po
 (First idea, a 4-player kissing gate, was dropped: it soft-locks whenever Earth crosses without Air.)
 
 ## What passes
-level.json validates; solution runs through both hatch drops and the stone push.
+`node kit.mjs check lamplighters`: solved in 39.5 s, no problems (only warning: NOTES.md missing).
 
 ## What fails
-`fire did not light the middle torch` (pedestal at x=30: Fire on Earth on the stone).
+Nothing in check. Still to do: gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json, hints, novelty, build/catalog.
 
 ## Next
-Trace the pedestal at x=30 (--trace 10 near the end), fix hopOnto/torch alignment.
+Shortcuts (natural roster; Fire from one head; stone into Water's seat), then gem-spots, recovery.mjs, notes.
