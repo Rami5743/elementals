@@ -1,7 +1,7 @@
 # Deadweight: resume notes
 
-## Design (draft)
-A one-seat lift seals itself with whatever heavy thing rides it to the top (a heavy plate hung at its own top stop), and the stone that must end up there needs Earth to push it at both ends of the ride. Fire and Water reach the loft by a gale that never lifts Earth or the stone; the open question is how the stone is loaded with Earth already upstairs (draft: a rolling stone held on a slope by Fire standing in a lava notch, released onto the lift), and how a wrong order is recovered without a restart.
+## Design
+One lever either opens the lift's gate or powers the lift, so Earth must board a dead lift and be switched on from upstairs, and the shut gate is the buffer that parks the rolling stone on the platform. The lift keeps whatever heavy thing it carries up, so the stone (which only Earth can push) must be launched last, from upstairs, after Earth has gone ahead. Full design: DESIGN.md.
 
 ## What passes
 Nothing yet: folder scaffolded by `kit.mjs new`.
@@ -10,4 +10,4 @@ Nothing yet: folder scaffolded by `kit.mjs new`.
 No level.json of our own yet.
 
 ## Next
-Settle the recovery for "stone sent up first", write the generator, validate.
+Write the generator in the scratchpad, validate level.json, probe: stone held by door on slope, stone stops against shut gate on the lift, Earth falls through the 2.0 gale.
