@@ -1,94 +1,216 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Ballast Climbs: the solution as each player's steps (see docs/SOLUTIONS.md).
+//
+// On the rope Fire and Water weigh 1 each, Earth 2, the crate 1. The east cage starts upstairs, the
+// west cage (the crate's) downstairs. Fire floats the crate out of the lava dock, Water freezes the
+// strip it has to cross, and the crate drops into the west cage. Fire and Water climb their gales
+// and ride the east cage down: 2 against 1, so the crate goes UP. Earth boards the east cage before
+// the second of them steps off (or the crate would sink straight back), they climb again and ride
+// the west cage down beside the crate: 3 against 2, and Earth goes up.
+import {
+  FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, goHome, jump, until, waitFor,
+} from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const T = TILE;
+export const FULL = 13 * T; // the rope's whole run, in px
+const d = (c) => c.ent('rope').s.d; // 0: east cage up, west cage down; FULL: the other way round
+export const eastDown = (c) => d(c) >= FULL;
+export const eastUp = (c) => d(c) <= 0;
+const P = (c, el) => c.player(el);
+const feet = (p) => p.y + 30;
+const wide = (p) => (p.element === 'earth' ? 26 : 22);
+const inside = (p, x0) => p.x >= x0 * T && p.x + wide(p) <= (x0 + 3) * T;
+/** On the east cage (x 26..28, top at row 6 + d). */
+export const onEast = (c, p) => p.grounded === 1 && Math.abs(feet(p) - (6 * T + d(c))) <= 2 && inside(p, 26);
+/** On the west cage (x 14..16, top at row 20 - d). */
+export const onWest = (c, p) => p.grounded === 1 && Math.abs(feet(p) - (20 * T - d(c))) <= 2 && inside(p, 14);
+const crate = (c) => c.ent('crate').s;
+export const crateCx = (c) => crate(c).x + 14;
+/** The crate is in the west cage (it can only get there by dropping off the end of the dock). */
+export const crateInCage = (c) => crate(c).x >= 14 * T - 1 && crateCx(c) <= 17 * T;
+const frozen = (c) => c.ent('strip').s.on === 1;
+/** The second ride must only start once Earth alone is the east cage's load: 2 against 2. */
+const onlyEarthOnEast = (c) => onEast(c, P(c, 'earth')) && !onEast(c, P(c, 'fire')) && !onEast(c, P(c, 'water'));
+const onGallery = (c) => c.me.grounded === 1 && c.bottom <= 3 * T + 1;
+
+/** A hopping walk: gets up the one-tile steps (dock, dais, an empty cage pit). */
+export function* bound(c, x, max = 1200) {
+  const goal = x * T + T / 2;
+  let h = 0;
+  for (let t = 0; t < max; t++) {
+    const dx = goal - c.cx;
+    if (Math.abs(dx) < 6 && c.me.grounded === 1) return;
+    if (c.me.grounded === 1 && Math.abs(c.me.vx) < 0.5 && t > 2) h = 12;
+    yield (dx > 0 ? IN_RIGHT : IN_LEFT) | (h-- > 0 ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element} could not bound to ${x} (at ${c.tx.toFixed(1)})`);
+}
+
+/** Into the gale (Water along her water crawl, Fire up on the ledge and along his lava crawl),
+ * up to the top, and out west onto the gallery. */
+export function* climb(c, el) {
+  yield* bound(c, 30);
+  if (el === 'fire') yield* jump(c, 1, { steerUntil: 31.6 }); // up onto the ledge: under it is Water's crawl
+  yield* until(c, () => c.bottom <= 3 * T - 2, IN_RIGHT, 1200, 'the gale to lift me to the top');
+  yield* until(c, () => onGallery(c) && c.tx <= 35.6, IN_LEFT, 300, 'a step out onto the gallery');
+}
+
+/** Along the gallery and down through the ledge onto whatever is under tile x. */
+export function* dropAt(c, x, ready = () => true) {
+  yield* go(c, x, { noHop: true });
+  yield* until(c, ready, 0, FOREVER, 'my moment to drop');
+  yield* until(c, () => c.bottom > 3 * T + 8, IN_DOWN, 60, 'to drop through the ledge');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'to land');
+}
 
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
   {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
+    say: 'Floating the crate to the end of the lava',
+    done: (c) => crateInCage(c) || crateCx(c) >= 11 * T,
     *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
+      yield* bound(c, 6);
+      yield* jump(c, 1, { hold: 10, steerUntil: 7.4 }); // a hop up onto the lava, behind the crate
+      // lava is Fire's floor: walk the crate along it, as far as the lava goes
+      yield* until(c, () => c.me.x + 22 >= 11 * T, IN_RIGHT, 600, 'the crate at the end of the lava');
+    },
+  },
+  waitFor('Waiting for Water to freeze the strip', (c) => frozen(c) || crateInCage(c)),
+  waitFor('Waiting for Earth to open the gate', (c) => c.ent('gate').s.open >= 3 * T - 2 || crateInCage(c)),
+  {
+    say: 'Pushing the crate off the end, into the cage',
+    done: (c) => crateInCage(c),
+    *run(c) {
+      yield* until(c, () => crateInCage(c) || c.me.x + 22 >= 14 * T, IN_RIGHT, 600, 'the end of the lip');
+      yield* until(c, () => crateInCage(c), 0, 120, 'the crate to drop into the cage');
     },
   },
   {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
+    say: 'Climbing up, only to ride down as weight',
+    done: (c) => onGallery(c) || !eastUp(c),
+    *run(c) { yield* climb(c, 'fire'); },
+  },
+  {
+    say: 'Riding the east cage down: the crate goes up',
+    done: (c) => eastDown(c),
     *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
+      yield* dropAt(c, 28, () => crateInCage(c) && eastUp(c));
+      yield* until(c, () => eastDown(c), 0, FOREVER, 'Water to join me: 2 against the crate');
     },
   },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
+  {
+    say: 'Making room for Earth, and climbing again',
+    done: (c) => onGallery(c) || !eastDown(c),
+    *run(c) {
+      yield* climb(c, 'fire'); // off the east end of the cage, so Earth can board at the west end
+    },
+  },
+  {
+    say: 'Riding the crate down: three against Earth',
+    done: (c) => eastUp(c) && c.bottom >= 15 * T,
+    *run(c) {
+      // only once Earth is aboard and Water is off, or the cage would leave without him
+      yield* dropAt(c, 16, () => onlyEarthOnEast(c));
+      yield* until(c, () => eastUp(c), 0, FOREVER, 'Water: 3 against 2');
+    },
+  },
+  waitFor('Waiting for Earth to step off up there', (c) => eastUp(c) && !onEast(c, P(c, 'earth'))),
+  goHome(20),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
   {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
+    say: 'Freezing the strip',
+    done: (c) => frozen(c),
     *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
+      yield* go(c, 21);
+      yield* until(c, () => frozen(c), 0, 60, 'the strip to freeze');
     },
   },
   {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
+    say: 'Climbing up, only to ride down as weight',
+    done: (c) => onGallery(c) || !eastUp(c),
+    *run(c) { yield* climb(c, 'water'); },
   },
   {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
+    say: 'Riding the east cage down: the crate goes up',
+    done: (c) => eastDown(c),
     *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
+      yield* dropAt(c, 27, () => crateInCage(c) && eastUp(c));
+      yield* until(c, () => eastDown(c), 0, 600, 'the cage to sink');
     },
+  },
+  waitFor('Holding the cage down until Earth is aboard', (c) => onEast(c, P(c, 'earth'))),
+  {
+    say: 'Climbing again',
+    done: (c) => onGallery(c) || !eastDown(c),
+    *run(c) { yield* climb(c, 'water'); },
   },
   {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
+    say: 'Riding the crate down: three against Earth',
+    done: (c) => eastUp(c) && c.bottom >= 15 * T,
     *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
+      yield* dropAt(c, 15, () => onlyEarthOnEast(c));
+      yield* until(c, () => eastUp(c), 0, 600, 'the cages to swap');
     },
   },
+  waitFor('Waiting for Earth to step off up there', (c) => eastUp(c) && !onEast(c, P(c, 'earth'))),
+  goHome(18),
 ];
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
-};
+/** @type {import('../../kit.mjs').Companion} */
+const earth = [
+  {
+    say: 'Holding the dock gate from the pit the cage lands in',
+    done: (c) => crateInCage(c),
+    *run(c) {
+      yield* go(c, 27, { noHop: true });
+      yield* until(c, () => crateInCage(c), 0, FOREVER, 'Fire to push the crate through');
+    },
+  },
+  {
+    say: 'Out of the pit, before the cage comes down on me',
+    done: (c) => !(c.bottom > 19 * T && c.tx > 25.5 && c.tx < 29.5),
+    *run(c) { yield* bound(c, 25); },
+  },
+  {
+    say: 'Waiting for the cage to come down',
+    done: (c) => eastDown(c),
+    *run(c) {
+      yield* until(c, () => eastDown(c), 0, FOREVER, 'Fire and Water to bring the cage down');
+    },
+  },
+  {
+    say: 'Boarding before the second of them steps off',
+    done: (c) => onEast(c, c.me),
+    *run(c) {
+      const inTheWay = (p) => feet(p) > 15 * T && p.x > 24.5 * T && p.x < 27 * T;
+      yield* until(c, () => !inTheWay(P(c, 'fire')) && !inTheWay(P(c, 'water')), 0, FOREVER, 'room at the west end of the cage');
+      yield* go(c, 26.3, { noHop: true, tol: 3 });
+    },
+  },
+  {
+    say: 'Riding up',
+    done: (c) => eastUp(c) && onEast(c, c.me),
+    *run(c) { yield* until(c, () => eastUp(c), 0, FOREVER, 'three against me'); },
+  },
+  goHome(33),
+];
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth'],
+      companions: { fire, water, earth },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth': {
+      fire: 'Floats the crate out of the lava, then climbs and rides down as weight, twice.',
+      water: 'Freezes the strip the crate must cross, then climbs and rides down as weight, twice.',
+      earth: 'The passenger: his 2 ties the pair, so he only goes up against Fire, Water and the crate.',
     },
   },
 };
