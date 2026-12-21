@@ -1,13 +1,15 @@
 # Hop Scotch: resume notes
 
 ## Design
-Fire + Air, motor on. A loop ferry over a survivable trench runs only while nobody aboard is standing on it (inverted plate band at rider height), so two separate riders must be in the air at the same moment; the insight is that Fire standing on Air's head rises and falls with her, so the stack is one hopper and Air's hop alone drives the ferry (a second phase with Fire's lava is still to be designed).
+Fire + Air, motor on. A hop ferry (loop lift wired inverted to a plate band at rider height, so it runs only while nobody aboard stands) has one stretch of that band, X, also wired to the far gate: standing at X parks the ferry and opens the gate at once, so the open gate is never reachable by ferry, only by Air's glide off the parked deck, and Fire (who cannot glide) must be the one who parks. The level opens with a crate already parked at X (gate open, ferry out of Fire's reach): Air glides out to it and has to push the stand-in off, shutting the gate, then fetch Fire on the ferry; Fire parks at X, Air glides through and holds the gate from the far side with a turbine, Fire hops the rest of the way.
+
+Planned layout: near bank high (4 tiles above the deck) with a one-tile slot at its lip (Air passes, a stack cannot); trench under the lane with a survivable floor and a climb shaft back to the near bank; ferry path [[15,14],[8,14],[20,14]] so it starts at X; gate G2 at x24, far bank x25+, turbine T and exits there.
 
 ## What passes
-Nothing yet: scaffold only (`kit.mjs new`).
+Nothing yet: scaffold only.
 
 ## What fails
 Not built yet.
 
 ## Next
-Probe: loop elevator wired inverted to a hung plate band; airtime of Air with Fire on her head; landing back on a moving deck. Then design phase two and write level.json via a generator.
+Measure Air's glide distance from a 4-tile drop (no jump), then write the generator in the scratchpad (hop_scotch/gen.mjs) and the first level.json.
