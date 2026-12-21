@@ -1,0 +1,204 @@
+{
+  "id": "hop_scotch",
+  "name": "Hop Scotch",
+  "order": 449,
+  "description": "The ferry only moves while nobody stands on it, and its gates only open while somebody does.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 2700,
+  "hints": [
+    "Look at what the crate on the ferry is doing for the far gate, and at what it is doing to the ferry.",
+    "The ferry only moves while nobody on it is standing. Standing on it over a door's stretch of the track opens that door: the room's at the near end, the far gate's in the middle.",
+    "Air pushes the crate off and fetches Fire. Fire stands still over the middle stretch, Air glides off through the gate and holds it from the turbine, and Fire hops the rest of the way."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#############################..........#",
+    "#############################..........#",
+    "#############################..........#",
+    "#################################...##=#",
+    "#################################...##.#",
+    "#.....#..########################...##.#",
+    "#.....#..########################...##.#",
+    "#......................................#",
+    "#######=##.............................#",
+    "###......#.............................#",
+    "###...===#.............................#",
+    "###===...#.............................#",
+    "###......#...............###############",
+    "###...===#...............###############",
+    "###......#...............###############",
+    "###===...#...............###############",
+    "###......#...............###############",
+    "###...===................###############",
+    "###......................###############",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      2,
+      9
+    ],
+    "air": [
+      4,
+      9
+    ]
+  },
+  "entities": [
+    {
+      "id": "ferry",
+      "type": "elevator",
+      "x": 17,
+      "y": 14,
+      "w": 3,
+      "path": [
+        [
+          17,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          22,
+          14
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "mode": "loop",
+      "speed": 1.5,
+      "pause": 60,
+      "invert": true
+    },
+    {
+      "id": "keyY",
+      "type": "plate",
+      "x": 10,
+      "y": 13,
+      "w": 5,
+      "targets": [
+        "ferry",
+        "door"
+      ]
+    },
+    {
+      "id": "band",
+      "type": "plate",
+      "x": 15,
+      "y": 13,
+      "w": 2,
+      "targets": [
+        "ferry"
+      ]
+    },
+    {
+      "id": "keyX",
+      "type": "plate",
+      "x": 17,
+      "y": 13,
+      "w": 5,
+      "targets": [
+        "ferry",
+        "gate"
+      ]
+    },
+    {
+      "id": "bandB",
+      "type": "plate",
+      "x": 22,
+      "y": 13,
+      "w": 3,
+      "targets": [
+        "ferry"
+      ]
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 19,
+      "y": 13
+    },
+    {
+      "id": "hold",
+      "type": "plate",
+      "x": 1,
+      "y": 9,
+      "targets": [
+        "door"
+      ]
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 6,
+      "y": 9,
+      "h": 1
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 26,
+      "y": 9,
+      "h": 5
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 31,
+      "y": 13,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 10,
+      "text": "The ferry only moves while nobody stands on it."
+    },
+    {
+      "id": "gemAir",
+      "type": "gem",
+      "element": "air",
+      "x": 18,
+      "y": 9
+    },
+    {
+      "id": "gemFire",
+      "type": "gem",
+      "element": "fire",
+      "x": 28,
+      "y": 11
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 33,
+      "y": 4,
+      "w": 3,
+      "h": 10,
+      "strength": 0.9
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 30,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 37,
+      "y": 3
+    }
+  ]
+}

@@ -8058,6 +8058,40 @@
   ]
  },
  {
+  "id": "hop_scotch",
+  "name": "Hop Scotch",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "motor",
+  "core": "standing-still-opens-the-gate-the-ferry-cannot-reach",
+  "ideas": [
+   "parker-opens-what-the-ferry-cannot-reach",
+   "ferry-runs-only-while-you-hop",
+   "twist-undo"
+  ],
+  "order": 449,
+  "line": "a ferry whose brake is also its key. It runs only while nobody aboard is standing (a hop ferry), and the gates along its line open only while somebody stands on it over that gate's stretch of track. So whoever opens a gate this way has just parked the only ride to it: the gate is open exactly while the ferry cannot take anyone there. Only Air can leave a parked deck for somewhere it doesn't touch (her jump-glide), so Fire, who can't fly, is the one who parks.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:fan:lifts-air",
+   "opt:invert:elevator",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "hop_to_it",
   "name": "Hop to It",
   "source": "mine",
