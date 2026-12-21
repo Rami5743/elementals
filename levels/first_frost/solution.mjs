@@ -52,7 +52,10 @@ export function* waterUp(c, flag = 'aboard') {
   c.flag(flag);
   yield* ride(c, 'air', () => c.bottom < 5.2 * TILE, 600, 'the top of the breeze');
   yield* wait(c, 20);
-  for (let i = 0; i < 40; i++) yield IN_RIGHT | (i < 12 ? IN_JUMP : 0);
+  for (let i = 0; i < 40; i++) {
+    if (i > 6 && c.me.grounded === 1 && c.bottom <= 4 * TILE + 1) break;
+    yield IN_RIGHT | (i < 12 ? IN_JUMP : 0);
+  }
   yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 120, 'landing on the shelf');
   if (Math.abs(c.bottom - 4 * TILE) > 1) throw new Error('water is not on the frost shelf');
 }
