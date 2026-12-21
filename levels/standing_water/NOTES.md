@@ -2,7 +2,7 @@
 
 **Introduces:** the crate that relieves the keeper is borrowed from the keeper's own front door, so the move that frees her locks her out of home, and her partner has to sit in for it at the end.
 
-Fire + Water, motor off (nothing is timed: every gate and the bridge are held by bodies or the crate, and no jump is wider than one tile). Solution 24.0 s, par 50 s.
+Fire + Water, motor off (nothing is timed: every gate and the bridge are held by bodies or the crate, and no jump is wider than one tile). Solution 24.6 s, par 50 s.
 
 ## The intended solution
 
@@ -54,7 +54,7 @@ Other checks: the start bank's drop is one tile wide, so walking players pass ov
 
 ## Length
 
-24 s. The further phase I designed for was a seal: wire the gate to the plate inverted, so that the crate landing in the water shuts the far hall. Then Fire would have to go back into the hall before the crate arrives, and Water would have to deliver her own relief. I dropped it because the crate can never leave the water once it is in, so a delivery made in the wrong order would shut Fire out of the seat for good, and that is a soft-lock. Putting Fire's door back at the start instead only adds a walk over the held bridge, which is padding.
+24.6 s. The further phase I designed for was a seal: wire the gate to the plate inverted, so that the crate landing in the water shuts the far hall. Then Fire would have to go back into the hall before the crate arrives, and Water would have to deliver her own relief. I dropped it because the crate can never leave the water once it is in, so a delivery made in the wrong order would shut Fire out of the seat for good, and that is a soft-lock. Putting Fire's door back at the start instead only adds a walk over the held bridge, which is padding.
 
 ## Hard requirements (difficulty.md)
 

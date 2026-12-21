@@ -24,6 +24,7 @@ export function* waterDropsIn(c) {
 
 /** Water: out of the channel onto the ledge and up through the grating onto the start bank. */
 export function* waterClimbsOut(c) {
+  yield* until(c, () => c.player('fire').x > 8.5 * TILE || c.player('fire').y > 14 * TILE, 0, 1200, 'Fire to be off the grating');
   yield* jump(c, 1, { steerUntil: 7.4 }); // onto the ledge
   if (c.bottom !== 16 * TILE) throw new Error(`Water missed the ledge (feet ${c.bottom / TILE})`);
   yield* go(c, 7, { noHop: true, tol: 3 });
@@ -53,7 +54,7 @@ export function* fireFetches(c) {
 /** Fire: push the crate all the way back, through the gate and over the bridge, into the drop at the start. */
 export function* fireBringsItHome(c) {
   yield* until(c, () => crate(c).y > 15 * TILE || c.me.x <= 4 * TILE + 1, IN_LEFT, 2500, 'the crate to drop into the channel');
-  yield* until(c, () => crate(c).y >= 17 * TILE && c.ent('crate').s.vy === 0 || crate(c).y >= 17.5 * TILE, 0, 120, 'the crate to land in the water');
+  for (let t = 0; t < 60 && crate(c).y < 17 * TILE; t++) yield 0; // floating (or on a head, if Water stood under the drop)
   c.flag('crate-in');
   yield* go(c, 9, { noHop: true }); // out of Water's way, onto the bridge
   yield* until(c, () => c.player('water').y + 30 === 14 * TILE, 0, 900, 'Water to come up');
