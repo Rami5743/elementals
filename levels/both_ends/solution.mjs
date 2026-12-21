@@ -60,7 +60,9 @@ const earth = function* (c) {
   c.flag('earthAboard2');
   yield* until(c, () => c.has('ferried2'), 0, F, 'the ferry home');
   yield* jump(c, -1, { steerUntil: 8 });
-  yield* rideUp(c, 4, 9, 'pair2');
+  yield* rideUp(c, 4, 6, 'pair2');
+  yield* jump(c, 0); // the gem over the landing
+  yield* go(c, 9);
   yield* until(c, () => frozen(c), 0, F, 'the pool to freeze');
   yield* go(c, 18);
   c.flag('earthHigh');
@@ -77,6 +79,7 @@ const fire = function* (c) {
   c.flag('ferried');
   yield* until(c, () => c.has('earthOn'), 0, F, 'earth on the key');
   yield* go(c, 16);
+  yield* jump(c, 0); // the gem over the pocket
   yield* until(c, () => stoneDown(c), 0, F, 'the stone down');
   yield* go(c, 17);
   c.flag('fireBack');
@@ -95,10 +98,14 @@ const fire = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* until(c, () => keyLowOn(c), 0, F, 'the lift to run');
-  yield* rideUp(c, 4, 16, 'pair1');
+  yield* rideUp(c, 4, 10, 'pair1');
+  yield* jump(c, 0); // the gem over the landing
+  yield* go(c, 16);
   c.flag('waterPad');
-  yield* until(c, () => c.has('earthHigh') && gateOpen(c), 0, F, 'the gate');
-  yield* until(c, () => c.has('fireHome') || c.player('fire').x > 24 * TILE, 0, F, 'fire across');
+  // stay on the pad until Earth is upstairs, then step aside: the pool keeps 10 s
+  yield* until(c, () => c.player('earth').y < 7 * TILE && c.player('earth').x > 9 * TILE, 0, F, 'earth upstairs');
+  yield* go(c, 20);
+  yield* until(c, () => gateOpen(c), 0, F, 'the gate');
   yield* overSludge(c);
   yield* go(c, 32);
   c.flag('waterHome');
@@ -110,6 +117,8 @@ const air = function* (c) {
   yield* rideUp(c, 3, 9, 'pair1');
   yield* until(c, () => frozen(c), 0, F, 'the pool to freeze');
   yield* overSludge(c);
+  yield* go(c, 27);
+  yield* jump(c, 0); // the gem by the turbine
   yield* go(c, 28);
   yield* until(c, () => stoneDown(c), 0, F, 'the stone to go down');
   yield* go(c, 34);
