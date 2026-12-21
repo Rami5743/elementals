@@ -1,13 +1,13 @@
 # RESUME: change_of_carrier (4p, motor ON, order 457)
 
 ## Design (two sentences)
-Earth never rises on his own: the only ways up are two 2.7 gales, footed in water (A, ground to middle) and lava (B, middle to top) and reached only by wading that liquid, so Water carries him up A on her own timed clock (pressed in her tunnel, then a run to the foot) and hands him to Fire for B, which Air keeps turning from the ground. Fire goes up A first alone through a one-tall lava crawl; at the top Earth calls the lift down to the GROUND floor by standing on the scale and sends it up by stepping off, so Water and Air must go back down to come up.
+Earth never rises in a wind on his own: gale A (ground to middle) is footed in water and run by Water's own timed button in her tunnel, gale B (middle to top) is footed in lava and kept turning by Air's turbine on the ground, so Water carries Earth up A on her clock and hands him to Fire for B. Fire goes up A first alone through a one-tall crawl; Air, stuck below keeping B turning, is fetched by Water on a second timed ride, and Earth at the top calls the middle-to-top lift by standing on the scale and sends it up by stepping off.
 
 ## What passes
-level.json validates (check: valid, spawns safe).
+check: no problems, solved 23.4 s, every player necessary. Generator: scratchpad change_of_carrier/gen.mjs (also reproducible from level.json).
 
 ## What fails
-no solution.mjs yet.
+Nothing in check; NOTES.md missing; no gems; no shortcuts scripts; under 30 s; recovery.mjs not written; novelty not run.
 
 ## Next
-Write solution.mjs (scripts per player, flags), then measure clockA slack; probes done: 2.7 lifts Water/Fire+Earth, cap '=' inside fan rect works, failed ride falls safely.
+Tune clockA (measure slack, aim 90-150 ticks), gems via tools/gem-spots.mjs, shortcuts, NOTES.md, recovery.mjs, ideas.mjs key, build + catalog.
