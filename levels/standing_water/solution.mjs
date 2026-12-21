@@ -64,7 +64,7 @@ export function* fireFetches(c) {
 /** Fire: once Water is off the water and the lid has gone, push the crate into the pit. */
 export function* fireDropsCrate(c) {
   yield* until(c, () => lidOpen(c), 0, 1500, 'the lid to open');
-  yield* until(c, () => crate(c).y > 15 * TILE || c.tx < 12.45, IN_LEFT, 300, 'the crate to fall');
+  yield* until(c, () => crate(c).y > 15 * TILE || c.me.x <= 12 * TILE + 1, IN_LEFT, 300, 'the crate to fall');
   yield* until(c, () => lidShut(c) && ent(c, 'gate').open >= TILE, 0, 900, 'Water to float the crate on the plate');
 }
 
