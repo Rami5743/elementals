@@ -4,10 +4,10 @@
 Fire + Water + Air. The lake is an airlock (freeze pad opens the near door, shuts the far one; let go, the ice burns out like a fuse), so Water can only cross behind Air, who holds the turbine key to the far door from inside, after Fire melts the ice in front of it; then everyone but Water comes back on the opposite pad sequence. Full design in DESIGN.md.
 
 ## What passes
-First solution runs: `check` solves it in 10.4 s, co-op tests pass (water now starts east with the only pad).
+`node kit.mjs check fuse_box`: no problems, 18.6 s, all partner tests pass. Three runs: Fire alone (melts the plug, walks back), Air to the turbine notch, then Air's sprint home into the thaw while Water dives in behind her on the turbine's run-down.
 
 ## What fails
-Too short (10.4 s), and the computer-partner hand-back test strands them; also a soft-lock: Fire left in the east hall when Water and Air go home.
+Under 20 s (18.6). No gems, hints, shortcuts, recovery.mjs, NOTES.md or meta.json yet.
 
 ## Next
-Rework: the east bank is Water's water (nobody else stands there); the turbine sits in a notch at the end of the tunnel, so Fire must go in alone to melt the plug, come back, and swap with Air at the near mouth. Three runs, aim 30 s+.
+Measure the windows (entry, swap, final sprint, dive). Lengthen only through puzzle (consider a longer race with D0 retuned); gems via tools/gem-spots.mjs.
