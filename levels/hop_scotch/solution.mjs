@@ -3,17 +3,17 @@
 // opens the far gate). So whoever opens a gate this way has parked the ferry and cannot ride to it.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, waitFlag, climbOnto } from '../../kit.mjs';
 
-const NEAR = 10 * TILE; // ferry x at the near end (deck over Y, x 10..12)
-const FAR = 22 * TILE; // ferry x at the far end (deck x 22..24, beside the far dock)
+export const NEAR = 10 * TILE; // ferry x at the near end (deck over Y, x 10..12)
+export const FAR = 22 * TILE; // ferry x at the far end (deck x 22..24, beside the far dock)
 
-const ferry = (c) => c.ent('ferry').s;
-const open = (c, id, px) => c.ent(id).s.open >= px;
+export const ferry = (c) => c.ent('ferry').s;
+export const open = (c, id, px) => c.ent(id).s.open >= px;
 
 /**
  * Hop on the ferry, steering every jump back over the deck (its centre plus `offset` px),
  * until `done()` is true when landing; then stand on the deck (which halts it).
  */
-function* hopRide(c, done, offset = 0, what = 'the ride') {
+export function* hopRide(c, done, offset = 0, what = 'the ride') {
   let released = true;
   for (let t = 0; t < 4000; t++) {
     const f = ferry(c);
@@ -35,7 +35,7 @@ function* hopRide(c, done, offset = 0, what = 'the ride') {
 }
 
 /** While airborne, steer to land centred on tile x (holding Jump: Air glides). */
-function* steerDown(c, x, glide, max = 600) {
+export function* steerDown(c, x, glide, max = 600) {
   const goal = x * TILE + TILE / 2;
   for (let t = 0; t < max; t++) {
     if (c.me.grounded === 1 && t > 2) return;
@@ -46,7 +46,7 @@ function* steerDown(c, x, glide, max = 600) {
 }
 
 /** Jump (full height) and steer to land centred on tile x; Air glides on the way down. */
-function* jumpTo(c, x, glide = false, max = 400) {
+export function* jumpTo(c, x, glide = false, max = 400) {
   const goal = x * TILE + TILE / 2;
   for (let t = 0; t < max; t++) {
     if (c.me.grounded === 1 && t > 3) return;
@@ -59,7 +59,7 @@ function* jumpTo(c, x, glide = false, max = 400) {
 // ---- Air's phases ----------------------------------------------------------------------------
 
 /** Out of the room (Fire holds the plate), off the lip, the gem, the crate off, the ferry to Y. */
-function* airOpening(c) {
+export function* airOpening(c) {
   // 1. Fire holds the room's plate; out through the door and the slot, and off the lip.
   yield* until(c, () => open(c, 'door', 30), 0, 300, 'Fire to open the door');
   yield* go(c, 9, { noHop: true });
@@ -83,7 +83,7 @@ function* airOpening(c) {
 }
 
 /** Through the open far gate (it must already be open) to the turbine, and hold it. */
-function* airThroughToTurbine(c) {
+export function* airThroughToTurbine(c) {
   yield* until(c, () => open(c, 'gate', 5 * TILE), 0, 300, 'the gate to open');
   yield* jumpTo(c, 29, true);
   yield* go(c, 31, { noHop: true, tol: 4 });
@@ -91,7 +91,7 @@ function* airThroughToTurbine(c) {
 }
 
 /** The breeze lifts only Air: she carries Fire up to the loft on her head. */
-function* airFinale(c) {
+export function* airFinale(c) {
   yield* waitFlag(c, 'fire-through');
   yield* go(c, 32, { noHop: true });
   c.flag('air-at-shaft');
@@ -116,7 +116,7 @@ const air = function* (c) {
 // ---- Fire's phases ---------------------------------------------------------------------------
 
 /** Hold the room door for Air, then out once she parks at Y, and down onto the ferry. */
-function* fireBoards(c) {
+export function* fireBoards(c) {
   yield* go(c, 1, { noHop: true });
   yield* waitFlag(c, 'air-out');
   yield* until(c, () => c.has('ferry-at-Y') && open(c, 'door', 30), 0, 2000, 'Air to park the ferry at Y');
@@ -131,13 +131,13 @@ function* fireBoards(c) {
 }
 
 /** Ride east and stand on X: the ferry stops and the far gate opens, for Air, not for him. */
-function* fireParks(c) {
+export function* fireParks(c) {
   yield* hopRide(c, () => ferry(c).x >= 16.5 * TILE && ferry(c).x <= 19.5 * TILE, -16, 'to X');
   c.flag('fire-parked');
 }
 
 /** Hop on to the far end, stand, and jump the last gap through the gate; then up to the loft. */
-function* fireCrosses(c) {
+export function* fireCrosses(c) {
   yield* hopRide(c, () => ferry(c).x >= FAR - TILE, -16, 'to the far end');
   yield* go(c, (ferry(c).x + 2.5 * TILE) / TILE - 0.5, { noHop: true, tol: 4 });
   yield* jumpTo(c, 27.5);
