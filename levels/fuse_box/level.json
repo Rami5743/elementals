@@ -10,8 +10,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 2700,
+  "hints": [
+    "Watch both doors of the lake while Water stands on her pad, and again when she steps off. Then look for the other thing wired to the far door.",
+    "Water can never let herself in: only Air's turbine, in the mist pit behind the ice, opens the far door while nobody is on the pad. And nobody passes anybody in the tunnel.",
+    "Fire goes in alone, melts the ice and walks back out. Then Air goes to her pit. When Water steps off the last time, Air runs home ahead of the thaw and Water follows her in."
+  ],
   "tiles": [
     "########################################",
     "########################################",

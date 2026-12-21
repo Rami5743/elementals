@@ -1,13 +1,13 @@
 # Fuse Box: resume notes
 
 ## Design
-Fire + Water + Air. The lake is an airlock (freeze pad opens the near door, shuts the far one; let go, the ice burns out like a fuse), so Water can only cross behind Air, who holds the turbine key to the far door from inside, after Fire melts the ice in front of it; then everyone but Water comes back on the opposite pad sequence. Full design in DESIGN.md.
+Fire + Water + Air, motor on. The lake is an airlock on Water's pad (near door open only while she lets go, which starts a fuse-like thaw; far door only while she holds it), so Water can never let herself in: Fire melts the plug over Air's mist pit and must go back out, Air takes the pit's turbine (the far door's second key), and the last crossing is Air's sprint home into the thaw while Water follows on the turbine's run-down.
 
 ## What passes
-`node kit.mjs check fuse_box`: no problems, 20.2 s, 2/2 gems (Fire's gem not placed yet), all partner tests pass. The turbine now sits in a pit of Air's mist under a wooden ledge, under the ice plug, with water beyond: after melting the plug Fire can only stand over Air's pit, so he has to go back out (two shortcut holes closed this way: Fire hopping in a notch so Air slips under, and Fire parking in the far doorway).
+`node kit.mjs check fuse_box`: no problems, 20.3 s, par 45 s, 3/3 gems, three shortcut scripts fail for the blocked reason. `node levels/fuse_box/recovery.mjs`: five mistakes, all won with no deaths. `node tools/novelty.mjs fuse_box`: PASS (invented). NOTES.md and meta.json written (DESIGN.md folded into NOTES.md).
 
 ## What fails
-Nothing in check. Still to do: Fire's gem, shortcut scripts, recovery.mjs, NOTES.md, meta.json, hints, par.
+Nothing in the checks. Under 30 s (20.3): NOTES.md names the further phases tried and why they went.
 
 ## Next
-Re-measure the sprint/dive margins; Fire's gem via gem-spots; shortcut scripts (together-run, Air first, Water slipping out the far door).
+Run tools/build.mjs and tools/catalog.mjs (and audit), commit, push.
