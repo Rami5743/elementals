@@ -9,8 +9,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 2700,
+  "hints": [
+    "Look at what the crate on the ferry is doing for the far gate, and at what it is doing to the ferry.",
+    "The ferry only moves while nobody on it is standing. Standing on it over a door's stretch of the track opens that door: the room's at the near end, the far gate's in the middle.",
+    "Air pushes the crate off and fetches Fire. Fire stands still over the middle stretch, Air glides off through the gate and holds it from the turbine, and Fire hops the rest of the way."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -154,6 +158,12 @@
       "targets": [
         "gate"
       ]
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 10,
+      "text": "The ferry only moves while nobody stands on it."
     },
     {
       "id": "gemAir",

@@ -19816,3 +19816,53 @@ Entities:
   "  sign_12      sign       at (8,10)  "and to whoever rides on the owner's head."
   X  exit_13      exit       at (37,17)  water
 ```
+
+## Hop Scotch (`hop_scotch`) — 2p, core `standing-still-opens-the-gate-the-ferry-cannot-reach`
+
+```
+Hop Scotch (hop_scotch) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #############################..........#
+ 3  #############################.X......X.#
+ 4  #############################.X..^^^.X.#
+ 5  #################################^^^##=#
+ 6  #################################^^^##.#
+ 7  #.....#..########################^^^##.#
+ 8  #.....#..########################^^^##.#
+ 9  #p@.@.D...........*.......D......^^^...#
+10  #######=##................D......^^^...#
+11  ###......#................D.*....^^^...#
+12  ###...===#................D......^^^...#
+13  ###===...#pppppppppxppppp.D....T.^^^...#
+14  ###......#.......EEE.....###############
+15  ###...===#...............###############
+16  ###......#...............###############
+17  ###===...#...............###############
+18  ###......#...............###############
+19  ###...===................###############
+20  ###......................###############
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,9)  air (4,9)
+Entities:
+  E  ferry        elevator   at (17,14)  3x1  <- keyY, band, keyX, bandB  mode loop  speed 1.5  pause 60  invert  path (17,14)-(10,14)-(22,14)-(17,14)
+  p  keyY         plate      at (10,13)  5x1  -> ferry, door
+  p  band         plate      at (15,13)  2x1  -> ferry
+  p  keyX         plate      at (17,13)  5x1  -> ferry, gate
+  p  bandB        plate      at (22,13)  3x1  -> ferry
+  x  crate        box        at (19,13)
+  p  hold         plate      at (1,9)  -> door
+  D  door         door       at (6,9)  <- keyY, hold
+  D  gate         door       at (26,9)  1x5  <- keyX, turbine
+  T  turbine      turbine    at (31,13)  -> gate
+  "  sign_10      sign       at (11,10)  "The ferry only moves while nobody stands on it."
+  *  gemAir       gem        at (18,9)  air
+  *  gemFire      gem        at (28,11)  fire
+  ^  breeze       fan        at (33,4)  3x10  strength 0.9
+  X  exit_14      exit       at (30,3)  fire
+  X  exit_15      exit       at (37,3)  air
+```

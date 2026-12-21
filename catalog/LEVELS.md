@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 355 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 356 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (121)
+## 2 players — this repo (122)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -511,6 +511,10 @@ Totals: 79 campaign levels, 355 in this repo, of which 11 now ship in the campai
   - idea: each player's home stands in the other's liquid, so each can only be carried home by the other, and the key to the first one's way lies at the last one's home: the ferry has to be carried home first, light his lamp, and be fetched straight back out (idea `ferry-calls-at-his-own-home`, coined for this level).
   - ideas: ferry-calls-at-his-own-home, carriers-in-a-circle, hatches-cross-the-liquids, twist-undo
   - features: ent:door ent:firewall ent:freezepad ent:pool ent:torch opt:pool-timed opt:wide-door tile:lava tile:water
+- **Hop Scotch** `hop_scotch` (2p: fire+air) core=`standing-still-opens-the-gate-the-ferry-cannot-reach` challenge=motor par=2700
+  - idea: a ferry whose brake is also its key. It runs only while nobody aboard is standing (a hop ferry), and the gates along its line open only while somebody stands on it over that gate's stretch of track. So whoever opens a gate this way has just parked the only ride to it: the gate is open exactly while the ferry cannot take anyone there. Only Air can leave a parked deck for somewhere it doesn't touch (her jump-glide), so Fire, who can't fly, is the one who parks.
+  - ideas: parker-opens-what-the-ferry-cannot-reach, ferry-runs-only-while-you-hop, twist-undo
+  - features: ent:box ent:door ent:elevator ent:fan ent:plate ent:turbine opt:elevator:loop opt:fan:lifts-air opt:invert:elevator tile:one-way
 
 ## 2 players — campaign (34)
 
