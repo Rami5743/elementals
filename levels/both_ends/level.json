@@ -12,7 +12,11 @@
     ]
   ],
   "parTicks": 4200,
-  "hints": [],
+  "hints": [
+    "Look at what holds the gate open, and at what the lift is waiting for.",
+    "Only the stone and Earth are heavy. Each machine needs one of them, and the stone can only be in one place.",
+    "Earth holds the lift while Water and Air ride up; Fire waits below. Then Air sends the stone down, Fire carries Earth back, and Earth holds the gate."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -172,7 +176,18 @@
       "x": 12,
       "y": 6,
       "w": 3,
-      "duration": 600
+      "duration": 1800
+    },
+    {
+      "type": "checkpoint",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 2,
+      "text": "One stone: it holds this gate, or the lift."
     },
     {
       "type": "gem",

@@ -242,3 +242,6 @@ export const solutions = {
     },
   },
 };
+
+/** Pieces for recovery.mjs. */
+export const parts = { F, rideUp, overSludge, liftAt, keyLowOn, stoneDown, gateOpen, frozen, scripts: { fire, water, earth, air } };
