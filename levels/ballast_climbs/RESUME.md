@@ -1,14 +1,14 @@
 # Resume: Ballast Climbs (ballast_climbs), 3 players (Fire, Water, Earth), motor OFF, order 453
 
 ## Design
-Fire and Water each have a private one-way climb (their own liquid, then a gale Earth is too heavy for), Earth only the rope cage; on the rope Fire + Water weigh exactly Earth (2 = 2, a tie, nothing moves), so they need a third pound, the crate, and the crate starts DOWNSTAIRS, so their first descent has to be spent hauling the makeweight up before their second can haul Earth up.
-Fire alone can float the crate out of its lava dock; Water alone can freeze the strip it has to cross to reach the cage; Earth is the passenger whose weight is the whole problem.
+On the rope Fire + Water weigh exactly Earth (a tie), so lifting Earth needs the crate too, and the crate starts downstairs: the pair's first ride down must haul the crate UP before their second can haul Earth up.
+Fire alone floats the crate out of its lava dock, Water alone freezes the strip it must cross into the bottom cage; Fire and Water climb by private gale shafts behind one-tile crawls of their own liquid (Earth can never enter one: probed, a hopping Earth on Fire's head rides an enclosed 2.0 gale to the top).
 
 ## What passes
-Nothing built yet: design only.
+level.json validates (v2 layout: gale shafts at x=2 and x=37, gallery of one-way ledges on row 3).
 
 ## What fails
-n/a
+No solution yet.
 
 ## Next
-Generator in scratchpad/ballast_climbs/gen.mjs; probe a 2.0 gale (Fire with Earth on head must NOT rise; crate never rides it); build level.json.
+Write solution.mjs (companions), run check; generator is in the session scratchpad (gen.mjs), layout described in DESIGN.md.
