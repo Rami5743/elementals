@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 361 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 362 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (123)
+## 2 players — this repo (124)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -519,6 +519,10 @@ Totals: 79 campaign levels, 361 in this repo, of which 11 now ship in the campai
   - idea: the crate that relieves the keeper is borrowed from the keeper's own front door, so the move that frees her locks her out of home, and her partner has to sit in for it at the end.
   - ideas: stand-in-borrowed-from-the-keepers-door, stand-in-carried-back-to-the-doorman, float-moves-only-for-its-wader, twist-backwards
   - features: ent:belt ent:box ent:door ent:elevator ent:plate opt:belt:walkable opt:elevator:powered tile:lava tile:one-way tile:water
+- **First Frost** `first_frost` (2p: water+air) core=`only-the-rider-gets-off-at-the-top-and-up-there-she-can-hold-the-ice-or-the-key` challenge=mind par=3300
+  - idea: the breeze lifts only Air, but at its top only her rider can step off, so Water climbs higher than the flier; and the shelf she reaches holds two of her jobs, the frost pad for Air's road and the key to the turbine room at the end of it, with one pair of feet for both. (Idea key `one-visitor-two-switches`, new; `thermal-stop-serves-only-the-top`, first use at two players.)
+  - ideas: thermal-stop-serves-only-the-top, one-visitor-two-switches, freeze-bridge, twist-stranding
+  - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:fan:lifts-air opt:latch opt:pool-timed tile:mist tile:water
 
 ## 2 players — campaign (34)
 

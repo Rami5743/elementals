@@ -1,13 +1,13 @@
 # First Frost — resume
 
 ## Design
-Water + Air, motor off. Water reaches the frost shelf only riding Air up a breeze (hovering Air can't step up onto it); up there she unlocks the turbine room and holds the pad that freezes the sump, while Air crosses to spin the turbine that opens Water's gate home over the mist and comes back to ferry her; Water's own door is a second frost pad, so Air can only cross last, once Water is home.
+Water + Air, motor off. Water reaches the frost shelf only as Air's rider up the breeze, and up there holds either the frost pad (Air's road over the sump) or the key (the turbine room at its end), never both; Air crosses, spins the turbine that opens both homes, comes back the long way, ferries Water home (her door is a second frost pad) and crosses last.
 
 ## What passes
-`check`: no problems, solved in 25.8 s, co-op tests and shortcuts pass.
+Everything: `check` no problems (26.9 s, par 55 s, 2/2 gems, co-op tests, 5 shortcuts fail for the right reason); recovery.mjs 4/4; novelty PASS (invented: one-visitor-two-switches); audit --fast ok; build.mjs and catalog.mjs run.
 
 ## What fails
-25.8 s, 2/2 gems, par 3300, 5 shortcut scripts all fail for the right reason. Still no recovery.mjs, NOTES, meta.
+Nothing. Under 30 s: NOTES.md has the length section naming the phases tried.
 
 ## Next
-Write recovery.mjs (Water off the pad early; Water off the shelf before the turbine; Air home first; Water strayed into the east hall), NOTES with the length line, meta, novelty, build, catalog.
+Done.

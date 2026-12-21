@@ -20127,3 +20127,52 @@ Entities:
   X  exit_19      exit       at (32,4)  water
   X  exit_20      exit       at (34,4)  air
 ```
+
+## First Frost (`first_frost`) — 2p, core `only-the-rider-gets-off-at-the-top-and-up-there-she-can-hold-the-ice-or-the-key`
+
+```
+First Frost (first_frost) for water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ############*###########################
+ 2  ##########.....#########################
+ 3  ##########.p..f#########################
+ 4  ########...#######*#####################
+ 5  ########.#^#######.#####################
+ 6  ########.#^#............^..#############
+ 7  ########.#^#............^..#############
+ 8  ########.#^#.###########^#D#############
+ 9  ########.#^#.###########^#X#############
+10  ########.#^#.###########^#X#############
+11  ########.#^#.###########^###############
+12  ########..^..###########^###############
+13  #XD.......^..###########^###############
+14  #XD......@^.@..........#^###############
+15  ####VVVV#########W####..^.....D........#
+16  ######################..^.....D........#
+17  ######################........D........#
+18  ######################........D........#
+19  ######################........D.p...T..#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (12,14)  air (9,14)
+Entities:
+  ^  breeze       fan        at (10,5)  1x10  strength 0.9
+  ^  draught      fan        at (24,6)  1x11  strength 0.9
+  p  key          plate      at (11,3)  -> nook
+  f  pad          freezepad  at (14,3)  -> sump
+  f  homepad      freezepad  at (1,14)  -> sump
+  W  sump         pool       at (17,15)  <- pad, homepad  duration 300
+  D  nook         door       at (30,15)  1x5  <- key, inside
+  p  inside       plate      at (32,19)  -> nook
+  T  turbine      turbine    at (36,19)  -> gate, hatch
+  D  gate         door       at (2,13)  1x2  <- turbine  latch
+  D  hatch        door       at (26,8)  <- turbine  latch
+  *  gem_11       gem        at (12,1)  water
+  *  gem_12       gem        at (18,4)  air
+  X  exit_13      exit       at (1,13)  water
+  X  exit_14      exit       at (26,9)  air
+```
