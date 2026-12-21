@@ -1,0 +1,209 @@
+{
+  "id": "lamplighters",
+  "name": "Lamplighters",
+  "order": 451,
+  "description": "Two hatches to hold open, two torches two bodies high, and one stone.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Before anyone holds a hatch, look at the torches at the bottom: what would Fire have to stand on to reach one?",
+    "A torch needs two bodies under Fire, and both hatches need somebody holding them. Only Earth can move the stone.",
+    "Fire and Earth go to the bottom. So Water holds the top hatch from her seat and Air holds the middle one from the turbine down there."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#...................................#..#",
+    "#................#...#..............#..#",
+    "#W################...################..#",
+    "###.................................#..#",
+    "###.................................#..#",
+    "###.................................#..#",
+    "###.......#......#...#..............#..#",
+    "##################...################..#",
+    "#...................................#..#",
+    "#...................................#..#",
+    "#...................................#..#",
+    "#...................................#..#",
+    "#...................................#..#",
+    "#......................................#",
+    "#......................................#",
+    "#######........................######..#",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      24,
+      5
+    ],
+    "water": [
+      25,
+      5
+    ],
+    "earth": [
+      26,
+      5
+    ],
+    "air": [
+      27,
+      5
+    ]
+  },
+  "entities": [
+    {
+      "id": "hatch_top",
+      "type": "door",
+      "x": 18,
+      "y": 6,
+      "w": 3,
+      "h": 1
+    },
+    {
+      "id": "hatch_mid",
+      "type": "door",
+      "x": 18,
+      "y": 11,
+      "w": 3,
+      "h": 1
+    },
+    {
+      "id": "seat",
+      "type": "plate",
+      "x": 1,
+      "y": 5,
+      "targets": [
+        "hatch_top"
+      ]
+    },
+    {
+      "id": "top_scale",
+      "type": "plate",
+      "x": 31,
+      "y": 5,
+      "weight": "heavy",
+      "targets": [
+        "hatch_top"
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 10,
+      "y": 9,
+      "weight": "heavy",
+      "targets": [
+        "hatch_mid"
+      ]
+    },
+    {
+      "id": "vane_mid",
+      "type": "turbine",
+      "x": 30,
+      "y": 10,
+      "targets": [
+        "hatch_mid"
+      ]
+    },
+    {
+      "id": "torch_top",
+      "type": "torch",
+      "x": 7,
+      "y": 14,
+      "targets": [
+        "hatch_top"
+      ]
+    },
+    {
+      "id": "torch_mid",
+      "type": "torch",
+      "x": 30,
+      "y": 14,
+      "targets": [
+        "hatch_mid"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 19,
+      "y": 5
+    },
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 37,
+      "y": 3,
+      "w": 2,
+      "h": 17,
+      "strength": 2
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "x": 13,
+      "y": 16,
+      "element": "fire"
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "x": 2,
+      "y": 3,
+      "element": "water"
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "x": 26,
+      "y": 7,
+      "element": "air"
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "x": 5,
+      "y": 16,
+      "element": "earth"
+    },
+    {
+      "type": "exit",
+      "x": 22,
+      "y": 18,
+      "element": "fire"
+    },
+    {
+      "type": "exit",
+      "x": 23,
+      "y": 18,
+      "element": "water"
+    },
+    {
+      "type": "exit",
+      "x": 24,
+      "y": 18,
+      "element": "earth"
+    },
+    {
+      "type": "exit",
+      "x": 25,
+      "y": 18,
+      "element": "air"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 2,
+      "text": "The torches below hang two bodies high."
+    }
+  ]
+}
