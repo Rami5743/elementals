@@ -4,10 +4,10 @@
 Water + Air, motor off. Water reaches the frost shelf only riding Air up a breeze (hovering Air can't step up onto it); up there she unlocks the turbine room and holds the pad that freezes the sump, while Air crosses to spin the turbine that opens Water's gate home over the mist and comes back to ferry her; Water's own door is a second frost pad, so Air can only cross last, once Water is home.
 
 ## What passes
-`check`: no problems, solved in 24.9 s, co-op tests pass.
+`check`: no problems, solved in 25.8 s, co-op tests and shortcuts pass.
 
 ## What fails
-24.9 s now (one-way crawl, long road, pad/key choice on the shelf). Under 30: gems will add a little; length line may be needed. No gems, shortcuts, recovery.mjs, NOTES, meta yet.
+25.8 s, 2/2 gems, par 3300, 5 shortcut scripts all fail for the right reason. Still no recovery.mjs, NOTES, meta.
 
 ## Next
-Add a real phase (long road Q-R is in the map only as recovery); gems via tools/gem-spots.mjs; shortcuts; recovery.mjs; NOTES; meta; novelty; build+catalog.
+Write recovery.mjs (Water off the pad early; Water off the shelf before the turbine; Air home first; Water strayed into the east hall), NOTES with the length line, meta, novelty, build, catalog.

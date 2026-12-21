@@ -18,12 +18,13 @@ open(4, 9, 9); col(8, 4, 11);
 // --- the long road: draught Q (x=24) out of the east hall's roof, roof road R (rows 6-7), drop at x=12
 col(24, 6, 14); open(6, 12, 26); open(7, 12, 26); col(12, 8, 11);
 open(8, 26, 26); open(9, 26, 26); open(10, 26, 26); // Air's bay under the hatch
+open(1, 12, 12); open(4, 18, 18); open(5, 18, 18); // gem notches
 if (t.length !== 22) throw new Error('rows');
 const level = {
   id: 'first_frost', name: 'First Frost', order: 455,
   description: 'The breeze lifts only Air, but only her rider can step off at the top.',
   supports: [['water', 'air']],
-  parTicks: 3600,
+  parTicks: 3300,
   hints: [
     'Look at the shelf beside the top of the breeze. Who could ever stand on it?',
     'Air hovers too low to step onto the shelf. Whoever rides on her head is a body higher.',
@@ -43,6 +44,8 @@ const level = {
     { id: 'turbine', type: 'turbine', x: 36, y: 19, targets: ['gate', 'hatch'] },
     { id: 'gate', type: 'door', x: 2, y: 13, h: 2, latch: true },
     { id: 'hatch', type: 'door', x: 26, y: 8, latch: true },
+    { type: 'gem', element: 'water', x: 12, y: 1 },
+    { type: 'gem', element: 'air', x: 18, y: 4 },
     { type: 'exit', element: 'water', x: 1, y: 13 },
     { type: 'exit', element: 'air', x: 26, y: 9 },
   ],
