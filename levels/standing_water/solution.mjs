@@ -105,10 +105,12 @@ const waterLeavesUnderHeldGate = function* (c) {
 
 /** 2. Water jumps the open shaft from the start bank. */
 const waterJumpsShaft = function* (c) {
+  yield* until(c, () => c.player('fire').x < 3 * TILE, 0, 600, 'Fire to stand back');
   yield* runJump(c, 4, 7, 13);
   yield* go(c, 26, { noHop: true });
 };
 const fireWaits = function* (c) {
+  yield* go(c, 2.3, { tol: 4 }); // over Water and the drop, out of her run-up
   yield* until(c, () => false, 0, FOREVER, 'nothing');
 };
 

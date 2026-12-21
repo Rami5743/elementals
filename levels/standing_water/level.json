@@ -10,6 +10,11 @@
     ]
   ],
   "parTicks": 3000,
+  "hints": [
+    "Watch the bridge while Water stands in the water under the start. What else holds that plate?",
+    "Only Water can stand in her water, but a crate floats on it, and the crate in the far lava moves only for Fire.",
+    "Water holds the bridge and the gate while Fire brings the crate all the way back and drops it in beside her. Then Fire sits where the crate was."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -124,6 +129,13 @@
       "y": 14,
       "w": 7,
       "speed": -2
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 2,
+      "y": 12,
+      "text": "The bridge stands while something is in the water."
     },
     {
       "id": "gem_fire",
