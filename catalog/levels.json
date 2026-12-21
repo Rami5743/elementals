@@ -6659,6 +6659,42 @@
   ]
  },
  {
+  "id": "first_frost",
+  "name": "First Frost",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "only-the-rider-gets-off-at-the-top-and-up-there-she-can-hold-the-ice-or-the-key",
+  "ideas": [
+   "thermal-stop-serves-only-the-top",
+   "one-visitor-two-switches",
+   "freeze-bridge",
+   "twist-stranding"
+  ],
+  "order": 455,
+  "line": "the breeze lifts only Air, but at its top only her rider can step off, so Water climbs higher than the flier; and the shelf she reaches holds two of her jobs, the frost pad for Air's road and the key to the turbine room at the end of it, with one pair of feet for both. (Idea key `one-visitor-two-switches`, new; `thermal-stop-serves-only-the-top`, first use at two players.)",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:latch",
+   "opt:pool-timed",
+   "tile:mist",
+   "tile:water"
+  ]
+ },
+ {
   "id": "flight_inspector",
   "name": "Flight Inspector",
   "source": "mine",

@@ -1,0 +1,170 @@
+{
+  "id": "first_frost",
+  "name": "First Frost",
+  "order": 455,
+  "description": "The breeze lifts only Air, but only her rider can step off at the top.",
+  "supports": [
+    [
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "Look at the shelf beside the top of the breeze. Who could ever stand on it?",
+    "Air hovers too low to step onto the shelf. Whoever rides on her head is a body higher.",
+    "The pad and the key are both on the shelf, and Water can only stand on one. Water's own door is a frost pad too."
+  ],
+  "tiles": [
+    "########################################",
+    "############.###########################",
+    "##########.....#########################",
+    "##########.....#########################",
+    "########...#######.#####################",
+    "########.#.#######.#####################",
+    "########.#.#...............#############",
+    "########.#.#...............#############",
+    "########.#.#.###########.#.#############",
+    "########.#.#.###########.#.#############",
+    "########.#.#.###########.#.#############",
+    "########.#.#.###########.###############",
+    "########.....###########.###############",
+    "#............###########.###############",
+    "#......................#.###############",
+    "####VVVV#########W####.................#",
+    "######################.................#",
+    "######################.................#",
+    "######################.................#",
+    "######################.................#",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      12,
+      14
+    ],
+    "air": [
+      9,
+      14
+    ]
+  },
+  "entities": [
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 10,
+      "y": 5,
+      "h": 10,
+      "strength": 0.9
+    },
+    {
+      "id": "draught",
+      "type": "fan",
+      "x": 24,
+      "y": 6,
+      "h": 11,
+      "strength": 0.9
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "x": 11,
+      "y": 3,
+      "targets": [
+        "nook"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 14,
+      "y": 3,
+      "targets": [
+        "sump"
+      ]
+    },
+    {
+      "id": "homepad",
+      "type": "freezepad",
+      "x": 1,
+      "y": 14,
+      "targets": [
+        "sump"
+      ]
+    },
+    {
+      "id": "sump",
+      "type": "pool",
+      "x": 17,
+      "y": 15,
+      "w": 1,
+      "duration": 300
+    },
+    {
+      "id": "nook",
+      "type": "door",
+      "x": 30,
+      "y": 15,
+      "h": 5
+    },
+    {
+      "id": "inside",
+      "type": "plate",
+      "x": 32,
+      "y": 19,
+      "targets": [
+        "nook"
+      ]
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 36,
+      "y": 19,
+      "targets": [
+        "gate",
+        "hatch"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 2,
+      "y": 13,
+      "h": 2,
+      "latch": true
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 26,
+      "y": 8,
+      "latch": true
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 12,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 18,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 1,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 26,
+      "y": 9
+    }
+  ]
+}
