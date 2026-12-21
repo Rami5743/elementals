@@ -19923,3 +19923,53 @@ Entities:
   "  sign_21      sign       at (2,12)  "The pad opens one end of the lake"
   "  sign_22      sign       at (2,13)  "and shuts the other."
 ```
+
+## Weight Upstairs (`weight_upstairs`) — 3p, core `makeweight-must-ride-up-before-it-can-ride-down`
+
+```
+Weight Upstairs (weight_upstairs) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###..................................^##
+ 2  ###..................................^##
+ 3  ###==================================^##
+ 4  ####................X..*............#^##
+ 5  ####.......*........X..........*....#^##
+ 6  ##############...#########uuu########^##
+ 7  ##############...#########...########^##
+ 8  ##############...#########...########^##
+ 9  ##############...#########...########^##
+10  ##############...#########...########^##
+11  ##############...#########...########^##
+12  ##############...#########...########^##
+13  ##############...#########...########^##
+14  ##############...#########...########^##
+15  ##############...#########...########^##
+16  ######.......D...................####^##
+17  ######.......D.......................^##
+18  ######...x...D....X.X..!@......##LLL#^##
+19  ######@LLLLWW#ppp.X.Xf@!##...#.......^##
+20  ##############uuu################WWWW###
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,19)  water (22,19)  earth (24,18)
+Entities:
+  u  rope         pulley     at (26,6)  3x1  range 13  second platform at (14,20)
+  ^  gale         fan        at (37,1)  1x19  strength 2
+  x  crate        box        at (9,18)
+  W  strip        pool       at (11,19)  2x1  <- pad  duration 100000
+  f  pad          freezepad  at (21,19)  -> strip
+  D  gate         door       at (13,16)  1x3  <- seat
+  p  seat         plate      at (14,19)  3x1  -> gate  weight heavy
+  X  exit_7       exit       at (20,18)  fire
+  X  exit_8       exit       at (18,18)  water
+  X  exit_9       exit       at (20,4)  earth
+  *  gem_fire     gem        at (31,5)  fire
+  *  gem_water    gem        at (11,5)  water
+  *  gem_earth    gem        at (23,4)  earth
+  !  checkpoint_13 checkpoint at (23,18)
+  "  sign_14      sign       at (17,16)  "On the rope: Fire 1, Water 1, Earth 2, crate 1."
+  "  sign_15      sign       at (5,4)  "Equal sides never move."
+```

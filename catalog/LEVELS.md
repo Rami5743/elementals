@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 357 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 358 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (122)
@@ -657,7 +657,7 @@ Totals: 79 campaign levels, 357 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (122)
+## 3 players — this repo (123)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1144,6 +1144,10 @@ Totals: 79 campaign levels, 357 in this repo, of which 11 now ship in the campai
   - idea: a fuse lake made into an airlock. Water's pad opens the lake's near door and shuts the far one, and the ice goes out like a fuse the moment she steps off it. So Water, whose pad is outside the far door, can never let herself in. Somebody has to hold a second key from inside the lake, and the last crossing is run backwards, into the thaw (`freezer-cannot-let-herself-in`, coined here; `thaw-runs-like-a-fuse` is new at three players).
   - ideas: freezer-cannot-let-herself-in, thaw-runs-like-a-fuse, invert-door, twist-order
   - features: ent:door ent:freezepad ent:ice ent:plate ent:pool opt:invert:door opt:pool-timed opt:wide-door tile:mist tile:one-way tile:water
+- **Weight Upstairs** `weight_upstairs` (3p: fire+water+earth) core=`makeweight-must-ride-up-before-it-can-ride-down` challenge=mind par=4200
+  - idea: a makeweight that starts on the wrong floor. On the rope Fire and Water together weigh exactly what Earth weighs, so only the crate as well lifts him, and the crate is downstairs with him. The rope is the only thing that can take it up, so the pair's first ride down is spent sending the makeweight *up*, away from the one who needs it, and only their second ride brings it back down beside them as the weight that lifts Earth.
+  - ideas: makeweight-rides-up-first, seat-in-the-cage-opens-its-loading-gate, climb-up-to-ride-down, twist-backwards
+  - features: ent:box ent:door ent:fan ent:freezepad ent:plate ent:pool ent:pulley opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:seesaw-range tile:lava tile:one-way tile:water
 
 ## 3 players — campaign (30)
 

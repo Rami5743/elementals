@@ -14825,6 +14825,45 @@
   ]
  },
  {
+  "id": "weight_upstairs",
+  "name": "Weight Upstairs",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "makeweight-must-ride-up-before-it-can-ride-down",
+  "ideas": [
+   "makeweight-rides-up-first",
+   "seat-in-the-cage-opens-its-loading-gate",
+   "climb-up-to-ride-down",
+   "twist-backwards"
+  ],
+  "order": 453,
+  "line": "a makeweight that starts on the wrong floor. On the rope Fire and Water together weigh exactly what Earth weighs, so only the crate as well lifts him, and the crate is downstairs with him. The rope is the only thing that can take it up, so the pair's first ride down is spent sending the makeweight *up*, away from the one who needs it, and only their second ride brings it back down beside them as the weight that lifts Earth.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:seesaw-range",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "well_buckets",
   "name": "Well Buckets",
   "source": "mine",
