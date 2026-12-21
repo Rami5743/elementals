@@ -253,3 +253,6 @@ export const solutions = {
     },
   },
 };
+
+/** Pieces shared with recovery.mjs. */
+export const parts = { bound, hopOnto, down, clearToFloor, stone, open, lit, stoneOn, TOP, MID, BOT };
