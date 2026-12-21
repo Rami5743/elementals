@@ -34,6 +34,8 @@ const water = function* (c) {
   yield* go(c, 7);
   c.flag('water_loading');
   yield* waitFlag(c, 'earth_on_water');
+  yield* until(c, () => c.player('air').x < 1.6 * TILE, 0, 300, 'air at her turbine');
+  c.flag('relay_start');
   yield* waterRide(c);
   yield* waitFlag(c, 'earth_off_water');
   // 3. Air keeps the second wind turning down below, so Water goes back for her.
@@ -57,11 +59,11 @@ const water = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 16.5);
+  yield* go(c, 23.5);
   c.flag('fire_at_lip');
-  yield* until(c, () => c.ent('galeA').s.on === 1, 0, 600, 'gale A');
-  yield* go(c, 15);
-  yield* until(c, () => c.bottom <= MID && c.me.grounded === 1, 0, 400, 'fire to ride gale A');
+  yield* until(c, () => c.ent('flue').s.on === 1, 0, 600, 'his flue');
+  yield* go(c, 25);
+  yield* until(c, () => c.bottom <= MID, 0, 400, 'fire to ride his flue');
   yield* go(c, 19);
   c.flag('fire_waiting');
   yield* waitFlag(c, 'earth_on_fire');
@@ -96,7 +98,7 @@ const earth = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* waitFlag(c, 'fire_at_foot_B');
+  yield* waitFlag(c, 'earth_on_water');
   yield* go(c, 1);
   yield* until(c, () => onCap(c, 'fire', TOP), IN_LEFT, 900, 'fire and earth up gale B');
   yield* go(c, 4.5);
