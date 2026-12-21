@@ -86,10 +86,11 @@
       ]
     },
     {
-      "id": "vane_top",
-      "type": "turbine",
+      "id": "top_scale",
+      "type": "plate",
       "x": 31,
       "y": 5,
+      "weight": "heavy",
       "targets": [
         "hatch_top"
       ]

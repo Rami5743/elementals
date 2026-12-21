@@ -19816,3 +19816,56 @@ Entities:
   "  sign_12      sign       at (8,10)  "and to whoever rides on the owner's head."
   X  exit_13      exit       at (37,17)  water
 ```
+
+## Lamplighters (`lamplighters`) — 4p, core `the-pair-the-bottom-needs-decides-who-holds-each-hatch-above`
+
+```
+Lamplighters (lamplighters) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #......................................#
+ 3  #.*..................................^^#
+ 4  #...................................#^^#
+ 5  #p...............#.O.#..@@@@...p....#^^#
+ 6  #W################DDD################^^#
+ 7  ###.......................*.........#^^#
+ 8  ###.................................#^^#
+ 9  ###.......p.........................#^^#
+10  ###.......#......#...#........T.....#^^#
+11  ##################DDD################^^#
+12  #...................................#^^#
+13  #...................................#^^#
+14  #......t......................t.....#^^#
+15  #...................................#^^#
+16  #....*.......*......................#^^#
+17  #....................................^^#
+18  #.....................XXXX...........^^#
+19  #######...............XXXX.....######^^#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (24,5)  water (25,5)  earth (26,5)  air (27,5)
+Entities:
+  D  hatch_top    door       at (18,6)  3x1  <- seat, top_scale, torch_top
+  D  hatch_mid    door       at (18,11)  3x1  <- scale, vane_mid, torch_mid
+  p  seat         plate      at (1,5)  -> hatch_top
+  p  top_scale    plate      at (31,5)  -> hatch_top  weight heavy
+  p  scale        plate      at (10,9)  -> hatch_mid  weight heavy
+  T  vane_mid     turbine    at (30,10)  -> hatch_mid
+  t  torch_top    torch      at (7,14)  -> hatch_top
+  t  torch_mid    torch      at (30,14)  -> hatch_mid
+  O  stone        boulder    at (19,5)
+  ^  gale         fan        at (37,3)  2x17  strength 2
+  *  gem_fire     gem        at (13,16)  fire
+  *  gem_water    gem        at (2,3)  water
+  *  gem_air      gem        at (26,7)  air
+  *  gem_earth    gem        at (5,16)  earth
+  X  exit_14      exit       at (22,18)  fire
+  X  exit_15      exit       at (23,18)  water
+  X  exit_16      exit       at (24,18)  earth
+  X  exit_17      exit       at (25,18)  air
+  "  sign_18      sign       at (3,2)  "The torches below hang two bodies high."
+```

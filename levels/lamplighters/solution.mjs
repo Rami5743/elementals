@@ -150,21 +150,21 @@ function* dropAll(c, aside) {
   yield* clearToFloor(c, aside < 19 ? -1 : 1);
 }
 
-// 1. The roster the posts suggest: Air keeps the top turbine, Earth the middle scale. Fire and
-//    Water reach the bottom, and nobody there can move the stone.
+// 1. The roster the plates suggest: Earth holds the top hatch from the heavy plate up there, Air the
+//    middle one. Fire and Water reach the bottom, and nobody there can move the stone.
 const natural = {
-  air: function* (c) { yield* go(c, 31); yield* wait(c, 6000); },
-  earth: function* (c) {
+  earth: function* (c) { yield* go(c, 31); c.flag('n_e'); yield* wait(c, 6000); },
+  air: function* (c) {
+    yield* waitFlag(c, 'n_e');
     yield* until(c, () => open(c, 'hatch_top') && stoneOn(c, MID), 0, 6000, 'the top hatch');
-    yield* wait(c, 60);
-    yield* bound(c, 20);
-    yield* bound(c, 13);
-    yield* bound(c, 10); // up the step onto the scale
+    yield* bound(c, 19.6);
+    yield* bound(c, 30);
     yield* wait(c, 6000);
   },
   water: function* (c) {
+    yield* waitFlag(c, 'n_e');
     yield* dropAll(c, 24);
-    yield* go(c, 30);
+    yield* go(c, 28);
     c.flag('n_w30');
     yield* wait(c, 6000);
   },
@@ -172,9 +172,9 @@ const natural = {
     yield* wait(c, 90);
     yield* dropAll(c, 23);
     yield* waitFlag(c, 'n_w30');
-    yield* hopOnto(c, 30, 28.6);
+    yield* hopOnto(c, 28, c.tx > 28 ? 29.6 : 26.6);
     yield* jumpAtTorch(c, 30);
-    yield* down(c, 27);
+    yield* down(c, 25);
     yield* go(c, 19);
     yield* until(c, () => c.bottom < BOT, IN_JUMP, 60, 'onto the stone'); // try the stone too
     yield* jumpAtTorch(c, 19, 10);
@@ -231,6 +231,39 @@ const stoneSeat = {
   fire: function* (c) { yield* go(c, 32); yield* waitFlag(c, 'ss'); yield* dropAll(c, 23); },
 };
 
+// 4. Water holds the top hatch, but Earth takes the middle scale: Fire and Air reach the bottom,
+//    and again nobody there can move the stone. Fire tries from Air's head and from the stone.
+const earthScale = {
+  water: function* (c) { yield* bound(c, 2); yield* go(c, 1); yield* wait(c, 6000); },
+  earth: function* (c) {
+    yield* until(c, () => open(c, 'hatch_top') && stoneOn(c, MID), 0, 6000, 'the top hatch');
+    yield* bound(c, 20);
+    yield* bound(c, 13);
+    yield* go(c, 12);
+    yield* jump(c, -1, { steerUntil: 10 });
+    yield* go(c, 10, { noHop: true });
+    yield* wait(c, 6000);
+  },
+  air: function* (c) {
+    yield* wait(c, 120);
+    yield* dropAll(c, 24);
+    yield* go(c, 28);
+    c.flag('es_a');
+    yield* wait(c, 6000);
+  },
+  fire: function* (c) {
+    yield* wait(c, 200);
+    yield* dropAll(c, 23);
+    yield* waitFlag(c, 'es_a');
+    yield* hopOnto(c, 28, c.tx > 28 ? 29.6 : 26.6);
+    yield* jumpAtTorch(c, 28, 30);
+    yield* down(c, 25);
+    yield* go(c, 19);
+    yield* until(c, () => c.bottom < BOT, IN_JUMP, 60, 'onto the stone');
+    yield* jumpAtTorch(c, 19, 10);
+  },
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -238,7 +271,8 @@ export const solutions = {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
       shortcuts: [
-        { name: 'The roster the posts suggest: Air keeps the top turbine, Earth the middle scale', scripts: natural },
+        { name: 'The roster the plates suggest: Earth holds the top hatch, Air the middle one', scripts: natural },
+        { name: 'Earth holds the middle scale while Water holds the top', scripts: earthScale },
         { name: 'Fire tries a torch from Earth\'s head without the stone', scripts: oneHead },
         { name: 'Earth pushes the stone into Water\'s seat to hold the top hatch', scripts: stoneSeat },
       ],

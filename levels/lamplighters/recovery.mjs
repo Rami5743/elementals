@@ -5,10 +5,11 @@
 // shaft carries Fire, Water and Air from the bottom back up to the top storey (never Earth, and
 // never down), so whoever is on the wrong storey can always be re-dealt. Exits non-zero on failure.
 //
-// 1. The roster the posts suggest: Air keeps the top turbine, Earth the middle scale. Fire and
-//    Water reach the bottom with the stone and nobody can move it. Water rides the gale back up and
-//    takes her seat; Air leaves the top turbine (the seat holds the hatch), drops to the middle and
-//    takes its turbine; Earth leaves the scale and drops. From there it plays as intended.
+// 1. The roster the plates suggest: Earth holds the top hatch from the heavy plate up there, Air the
+//    middle one. Fire and Water reach the bottom with the stone and nobody can move it. Water rides
+//    the gale back up; Earth steps off his plate so the top hatch closes and she can walk over it to
+//    her seat; then Earth drops all the way (Air still holds the middle hatch). From there it plays
+//    as intended.
 // 2. Water seats correctly, but Earth takes the middle scale and Air drops to the bottom with Fire.
 //    Air rides the gale up, drops through the top hatch (Water still holds it) to the middle turbine,
 //    and Earth leaves the scale and drops.
@@ -30,6 +31,11 @@ function* rideGale(c) {
 function* toGale(c) {
   yield* bound(c, 33);
   yield* rideGale(c);
+}
+/** From the floor right of a hatch's bump: one jump left into the open hatch, and land below. */
+function* jumpIn(c) {
+  yield* go(c, 22.5);
+  yield* jump(c, -1, { steerUntil: 19.5 });
 }
 /** Down a held hatch from the storey above, out of the stone's column. */
 function* dropTo(c, aside) {
@@ -106,19 +112,24 @@ function* earthOnScale(c) {
 }
 
 const cases = {
-  'the roster the posts suggest (Air on top, Earth on the scale)': {
-    air: function* (c) {
-      yield* go(c, 31); // the top turbine
+  'the roster the plates suggest (Earth on the top plate, Air in the middle)': {
+    earth: function* (c) {
+      yield* go(c, 31); // the heavy plate in the top storey
+      c.flag('e_top');
       yield* waitFlag(c, 'w_top');
-      yield* go(c, 28); // let the top hatch close so Water can walk over it to her seat
+      yield* go(c, 28); // off the plate: the top hatch closes so Water can walk over it to her seat
       yield* waitFlag(c, 'w_seat');
-      c.flag('a_ready');
-      yield* until(c, () => c.has('e_off') && c.ent('hatch_mid').s.open === 0, 0, 600, 'the middle hatch to close');
-      yield* dropTo(c, 26);
+      yield* until(c, () => open(c, 'hatch_top'), 0, 300, 'the top hatch (Water holds it)');
+      yield* bound(c, 19.6); // down both hatches: Air holds the middle one
+      yield* earthEnding(c);
+    },
+    air: function* (c) {
+      yield* waitFlag(c, 'lights_down');
+      yield* jumpIn(c);
       yield* airEnding(c);
     },
-    earth: earthOnScale,
     water: function* (c) {
+      yield* waitFlag(c, 'e_top');
       yield* until(c, () => open(c, 'hatch_top') && stoneOn(c, MID), 0, 900, 'the top hatch');
       yield* dropTo(c, 24);
       c.flag('lights_down');
@@ -139,7 +150,7 @@ const cases = {
       yield* waitFlag(c, 'lights_down');
       yield* wait(c, 40);
       yield* dropTo(c, 23);
-      yield* until(c, () => open(c, 'hatch_mid') && stoneOn(c, BOT) && c.has('e_scale'), 0, 900, 'the middle hatch');
+      yield* until(c, () => open(c, 'hatch_mid') && stoneOn(c, BOT), 0, 900, 'the middle hatch');
       yield* wait(c, 90);
       yield* bound(c, 20);
       yield* clearToFloor(c, -1);
