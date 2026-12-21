@@ -45,22 +45,16 @@ export function* waterHome(c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  // 1. Fire's ride: Water starts the clock in her tunnel, Fire steps into his flue.
-  yield* go(c, 10);
-  yield* waitFlag(c, 'fire_at_lip');
-  yield* interact(c);
-  yield* until(c, () => c.player('fire').y + 30 <= MID, 0, 600, 'fire to reach the middle floor');
-  // 2. Air first: she has to be at her turbine on the middle floor before Earth's relay.
+  // 1. Air: she has to be at her turbine on the middle floor before Fire's run.
   yield* go(c, 7);
   c.flag('water_loading_air');
   yield* waitFlag(c, 'air_on_water');
   yield* waterRide(c);
   yield* waitFlag(c, 'air_off_water');
   yield* waterBackDown(c);
-  // 3. Earth: one clock for both winds, so the handover to Fire has to be quick.
+  // 2. Earth, who waits at the mouth of the lava tunnel for Fire.
   c.flag('water_loading_earth');
   yield* waitFlag(c, 'earth_on_water');
-  yield* waitFlag(c, 'air_at_turbine');
   yield* waterRide(c);
   yield* waitFlag(c, 'earth_off_water');
   // 4. The lift runs between the middle and the top, and only Earth can call it.
@@ -71,12 +65,14 @@ const water = function* (c) {
 const fire = function* (c) {
   yield* go(c, 29);                     // the fire gem, in the corner of his room
   yield* hop(c);
-  yield* go(c, 23.5);
-  c.flag('fire_at_lip');
-  yield* until(c, () => c.ent('flue').s.on === 1, 0, 600, 'his flue');
+  // His run, on his own clock: the button, his flue, Earth at the tunnel mouth, the far wind.
+  yield* waitFlag(c, 'earth_waiting');
+  yield* waitFlag(c, 'air_at_turbine');
+  yield* go(c, 19);
+  yield* interact(c);
   yield* go(c, 25);
   yield* until(c, () => c.bottom <= MID, 0, 400, 'fire to ride his flue');
-  yield* go(c, 19);
+  yield* go(c, 22.6);
   c.flag('fire_waiting');
   yield* waitFlag(c, 'earth_on_fire');
   yield* go(c, 26.5);
@@ -94,8 +90,9 @@ const earth = function* (c) {
   yield* climbAboard(c, 'water');
   c.flag('earth_on_water');
   yield* until(c, () => onCap(c, 'water', MID), 0, 800, 'water on the cap');
-  yield* go(c, 17);
+  yield* go(c, 21.2);
   c.flag('earth_off_water');
+  c.flag('earth_waiting');
   yield* waitFlag(c, 'fire_waiting');
   yield* climbAboard(c, 'fire');
   c.flag('earth_on_fire');

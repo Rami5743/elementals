@@ -73,11 +73,21 @@
       "id": "clockA",
       "type": "button",
       "mode": "timed",
-      "duration": 540,
+      "duration": 360,
       "x": 10,
       "y": 18,
       "targets": [
-        "galeA",
+        "galeA"
+      ]
+    },
+    {
+      "id": "clockB",
+      "type": "button",
+      "mode": "timed",
+      "duration": 470,
+      "x": 19,
+      "y": 15,
+      "targets": [
         "flue",
         "galeB"
       ]
