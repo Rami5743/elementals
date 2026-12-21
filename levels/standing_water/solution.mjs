@@ -7,7 +7,7 @@
 // lowest stop, so the bridge has to come down first: Water lets go, and Fire rides the crate down,
 // pushes it into the water and rides back up on the bridge it now holds. At the end Fire sits in
 // the lava where the crate used to float, and that opens her home.
-import { IN_LEFT, IN_RIGHT, TILE, go, until, waitFlag, jump } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, FOREVER, go, until, waitFlag, jump, runJump, drop } from '../../kit.mjs';
 
 export const ent = (c, id) => c.ent(id).s;
 export const liftAt = (c, row) => Math.abs(ent(c, 'bridge').y - row * TILE) < 1;
@@ -89,13 +89,85 @@ const fire = function* (c) {
   yield* fireSitsThenHome(c);
 };
 
+// ---- Shortcuts that must fail ------------------------------------------------------------------
+
+/** Water: from the water in the pocket up onto the lowered bridge (steer left from the start). */
+export function* pocketToBridge(c) {
+  for (let t = 0; t < 30; t++) yield IN_JUMP | IN_LEFT;
+  yield* until(c, () => c.me.grounded === 1, IN_LEFT, 60, 'Water to land');
+  if (c.bottom !== 17 * TILE) throw new Error(`Water missed the bridge (feet ${(c.bottom / TILE).toFixed(2)})`);
+}
+
+/** Water, once she has let go: from the pocket onto the lowered bridge, and try to get up to the middle bank. */
+function* waterClimbsForTheBank(c) {
+  yield* until(c, () => liftAt(c, 17), 0, 900, 'the bridge to come down');
+  yield* go(c, 13, { noHop: true });
+  yield* pocketToBridge(c);
+  yield* go(c, 10.5, { noHop: true });
+  yield* jump(c, 1, { steerUntil: 13 }); // for the middle bank, three tiles up
+  yield* go(c, 26, { noHop: true });
+}
+
+/** 1. Fire holds the gate up on his head, so Water can skip the crate. */
+const fireHoldsGate = function* (c) {
+  yield* until(c, () => liftAt(c, 14) && gateOpen(c), 0, 1200, 'Water to hold the bridge up');
+  yield* go(c, 17, { noHop: true, tol: 2 });
+  c.flag('fire-under-gate');
+  yield* until(c, () => c.player('water').x > 18 * TILE, 0, FOREVER, 'Water to come through');
+  yield* go(c, 26, { noHop: true });
+};
+const waterLetsGoUnderHeldGate = function* (c) {
+  yield* waterDropsIn(c);
+  yield* waitFlag(c, 'fire-under-gate');
+  yield* waterStepsOff(c);
+  yield* waterClimbsForTheBank(c);
+};
+
+/** 2. Water jumps the open shaft from the start bank. */
+const waterJumpsShaft = function* (c) {
+  yield* runJump(c, 4, 7, 13);
+  yield* go(c, 26, { noHop: true });
+};
+const fireWaits = function* (c) {
+  yield* go(c, 4, { noHop: true });
+  yield* until(c, () => false, 0, FOREVER, 'nothing');
+};
+
+/** 3. Fire props the falling bridge on his head and Water jumps from it to the middle bank. */
+const fireProps = function* (c) {
+  yield* until(c, () => liftAt(c, 14), 0, 600, 'the bridge to rise');
+  yield* go(c, 7, { noHop: true, tol: 3 });
+  yield* drop(c); // through the grating onto the ledge
+  yield* go(c, 9, { noHop: true }); // off the ledge onto the shaft floor, under the bridge
+  c.flag('prop');
+  yield* until(c, () => false, 0, FOREVER, 'nothing');
+};
+const waterJumpsFromProppedBridge = function* (c) {
+  yield* waterDropsIn(c);
+  yield* waitFlag(c, 'prop');
+  // out of the pocket onto the shaft floor, over Fire, onto the ledge, while the bridge sinks onto Fire
+  yield* jump(c, -1, { steerUntil: 11 });
+  yield* jump(c, -1, { steerUntil: 7.6 });
+  yield* jump(c, -1, { steerUntil: 7.4 });
+  if (c.bottom !== 16 * TILE) throw new Error(`Water did not reach the ledge (feet ${(c.bottom / TILE).toFixed(2)})`);
+  yield* until(c, () => ent(c, 'bridge').y > 16 * TILE && ent(c, 'bridge').vy === 0 || ent(c, 'bridge').y > 16.4 * TILE, 0, 600, 'the bridge to settle on Fire');
+  yield* go(c, 10, { noHop: true }); // onto the propped bridge
+  yield* jump(c, 1, { steerUntil: 13 }); // for the middle bank
+  if (c.bottom !== 14 * TILE) throw new Error(`Water could not jump from the propped bridge to the bank (feet ${(c.bottom / TILE).toFixed(2)})`);
+  yield* go(c, 26, { noHop: true });
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water'],
       scripts: { fire, water },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire holds the gate up on his head while Water lets go of the bridge', scripts: { fire: fireHoldsGate, water: waterLetsGoUnderHeldGate } },
+        { name: 'Water jumps the open shaft from the start bank', scripts: { fire: fireWaits, water: waterJumpsShaft } },
+        { name: 'Fire props the sinking bridge on his head, Water jumps from it to the middle bank', scripts: { fire: fireProps, water: waterJumpsFromProppedBridge } },
+      ],
     },
   ],
 };
