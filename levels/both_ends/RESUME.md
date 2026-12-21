@@ -10,16 +10,15 @@ the pool between the lift and the gate key.
 
 ## What passes
 
-`check`: no problems; 34.6 s, 4/4 gems, par 4200; three shortcuts fail for the right reasons
-(Earth over the lava: dies; tower up the lift shaft: capped by the parked lift, see
-tower-probe.mjs; Fire holding the gate: dies in the sludge). Generator:
-`<scratchpad>/both_ends/gen.mjs`.
+Everything. `check`: no problems; 34.6 s, 4/4 gems, par 4200; three shortcuts fail for the right
+reasons. recovery.mjs: three wrong plans recover and win. novelty: PASS (invented,
+`earth-covers-the-end-the-stone-left`). audit: ok. build + catalog run.
 
 ## What fails
 
-Nothing in check. Missing: recovery.mjs, NOTES.md, meta.json, hints/sign, ideas key, novelty,
-build + catalog.
+Nothing.
 
 ## Next
 
-recovery.mjs (Fire rides up early; Earth steps off the key mid-ride), then notes and publish.
+Finished. If reopened: the generator was `<scratchpad>/both_ends/gen.mjs` (lost with the
+scratchpad); level.json is the source now.

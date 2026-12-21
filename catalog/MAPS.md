@@ -19976,3 +19976,58 @@ Entities:
   X  exit_17      exit       at (25,18)  air
   "  sign_18      sign       at (3,2)  "The torches below hang two bodies high."
 ```
+
+## Both Ends (`both_ends`) — 4p, core `earth-covers-whichever-end-of-the-lift-the-stone-has-left`
+
+```
+Both Ends (both_ends) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #.........*#####.......D...*........####
+ 3  #.....*....#####.......D............####
+ 4  #......!...........X...D......X.X.X.####
+ 5  #......!........f.pX...D....T.X.X.X.#O##
+ 6  ###EE#######WWW########S#############E##
+ 7  ###..################################.##
+ 8  ###..################################.##
+ 9  ###..################################.##
+10  ###..################################.##
+11  ###..################################.##
+12  ###..################################.##
+13  ###..################################.##
+14  ###..################################.##
+15  #..........#####*....################.##
+16  #..........#####.....################.##
+17  #....................################.##
+18  #....@@@.@........p..################p##
+19  ############LLL######################.##
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (5,18)  fire (7,18)  water (6,18)  earth (9,18)
+Entities:
+  E  lift         elevator   at (3,6)  2x1  <- keyLow, stoneLow  mode loop  speed 3  pause 60  path (3,6)-(3,18)
+  p  keyLow       plate      at (18,18)  -> lift  weight heavy
+  p  stoneLow     plate      at (37,18)  -> lift  weight heavy
+  p  keyHigh      plate      at (18,5)  -> gate  weight heavy
+  p  stoneHigh    plate      at (37,5)  -> gate  weight heavy
+  D  gate         door       at (23,2)  1x4  <- keyHigh, stoneHigh
+  O  stone        boulder    at (37,5)
+  E  freight      elevator   at (37,6)  <- turbine  mode powered  latch  path (37,6)-(37,19)
+  T  turbine      turbine    at (28,5)  -> freight
+  f  pad          freezepad  at (16,5)  -> pool
+  W  pool         pool       at (12,6)  3x1  <- pad  duration 1800
+  !  checkpoint_11 checkpoint at (7,4)
+  "  sign_12      sign       at (24,2)  "One stone: it holds this gate, or the lift."
+  *  gem_13       gem        at (16,15)  fire
+  *  gem_14       gem        at (10,2)  water
+  *  gem_15       gem        at (6,3)  earth
+  *  gem_16       gem        at (27,2)  air
+  X  exit_17      exit       at (19,4)  earth
+  X  exit_18      exit       at (30,4)  fire
+  X  exit_19      exit       at (32,4)  water
+  X  exit_20      exit       at (34,4)  air
+```
