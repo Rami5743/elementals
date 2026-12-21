@@ -6,10 +6,10 @@ Three storeys stacked; each floor hatch is held open by either of two element po
 (First idea, a 4-player kissing gate, was dropped: it soft-locks whenever Earth crosses without Air.)
 
 ## What passes
-Nothing yet: design only.
+level.json validates; solution runs through both hatch drops and the stone push.
 
 ## What fails
-n/a
+`fire did not light the middle torch` (pedestal at x=30: Fire on Earth on the stone).
 
 ## Next
-Generator in scratchpad/lamplighters/gen.mjs; probe hatches (wide doors in floors), stone falling through, torch height (Fire on Earth on stone reaches, Fire on one head does not), gale outlet one-way.
+Trace the pedestal at x=30 (--trace 10 near the end), fix hopOnto/torch alignment.
