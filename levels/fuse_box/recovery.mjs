@@ -1,4 +1,4 @@
-// Recovery proofs: each likely mistake is made, then the ordinary steps (solution.mjs's companions)
+// Recovery proofs (Fuse Box): each likely mistake is made, then the ordinary steps (solution.mjs's companions)
 // take over, and the level must still be won with nobody dying and no restart.
 // Run: node levels/fuse_box/recovery.mjs   (TR=1 for a trace)
 import fs from 'node:fs';

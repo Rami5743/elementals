@@ -208,23 +208,23 @@ const freezeAndRelease = function* (c, ready) {
   yield* until(c, () => lakeFrozen(c) && ready(), 0, 3000, 'ready');
   yield* go(c, 36);
 };
-/** Water: freeze, let them in; freeze again once the lamp is lit, then let go and try to dive in */
+/** Water: freeze, let them in; freeze again once the plug is melted, then let go and try to dive in */
 const waterPlain = (lead) => function* (c) {
   yield* freezeAndRelease(c, () => at(c, lead) > 8.6);
-  yield* until(c, () => lit(c), 0, 3000, 'the lamp');
+  yield* until(c, () => lit(c), 0, 3000, 'the melt');
   yield* wait(c, 60);
   yield* go(c, 38);
   yield* wait(c, 400);
   yield* go(c, 34, { noHop: true, max: 400 });
   yield* goHome(6).run(c);
 };
-// 1. Fire and Air go in together, Fire in front: once the door is open Fire can only stand on the ledge
-//    over Air's pit (water beyond), and Air, behind him, cannot reach the pit or the turbine.
+// 1. Fire and Air go in together, Fire in front: once the plug is gone Fire can only stand on the ledge
+//    over Air's pit (water beyond), and Air, behind him, cannot reach the pit or its plate.
 const fireInFront = function* (c) {
   yield* go(c, 9);
   yield* until(c, () => open(c, 'near_mouth') && on(c, 'ice0'), 0, 3000, 'open');
   yield* go(c, 30, { noHop: true });
-  yield* until(c, () => lit(c), IN_RIGHT, 300, 'lamp');
+  yield* until(c, () => lit(c), IN_RIGHT, 300, 'melt');
   // stand on the ledge over the pit, then back off a step, again and again, to make room
   for (let i = 0; i < 6; i++) {
     for (let t = 0; t < 90; t++) yield at(c, 'fire') < 30.9 ? IN_RIGHT : 0;
@@ -238,7 +238,7 @@ const airBehind = function* (c) {
   yield* go(c, 29, { noHop: true, max: 400 });
   for (let i = 0; i < 1500; i++) yield IN_RIGHT | (i % 30 < 15 ? IN_DOWN : 0);
 };
-// 2. Air leads (she is the fastest): she meets the shut door, whose lamp only Fire lights.
+// 2. Air leads (she is the fastest): she meets the ice plug, which only Fire melts.
 const airInFront = function* (c) {
   yield* go(c, 9);
   yield* until(c, () => open(c, 'near_mouth') && on(c, 'ice0'), 0, 3000, 'open');
@@ -249,13 +249,13 @@ const fireBehind = function* (c) {
   yield* until(c, () => at(c, 'air') > 10.2, 0, 3000, 'Air in');
   for (let i = 0; i < 1500; i++) yield IN_RIGHT;
 };
-// 3. Air never goes in: once Fire has lit the lamp and come back out, Water holds her pad and
+// 3. Air never goes in: once Fire has melted the plug and come back out, Water holds her pad and
 //    then runs for the far door, hoping to be through before it shuts.
 const fireTripOnly = function* (c) {
   yield* go(c, 9);
   yield* until(c, () => open(c, 'near_mouth') && on(c, 'ice0'), 0, 3000, 'open');
   yield* go(c, 30, { noHop: true });
-  yield* until(c, () => lit(c), IN_RIGHT, 300, 'lamp');
+  yield* until(c, () => lit(c), IN_RIGHT, 300, 'melt');
   yield* until(c, () => on(c, 'seat') && lakeFrozen(c), 0, 3000, 'refreeze');
   yield* go(c, 12, { noHop: true });
   yield* until(c, () => open(c, 'near_mouth'), 0, 3000, 'let out');
@@ -263,7 +263,7 @@ const fireTripOnly = function* (c) {
 };
 const waterSlips = function* (c) {
   yield* freezeAndRelease(c, () => at(c, 'fire') > 8.6);
-  yield* until(c, () => lit(c), 0, 3000, 'the lamp');
+  yield* until(c, () => lit(c), 0, 3000, 'the melt');
   yield* go(c, 38);
   yield* until(c, () => at(c, 'fire') < 12.6, 0, 3000, 'Fire back');
   yield* go(c, 36);
@@ -293,9 +293,9 @@ export const solutions = {
   ],
   roles: {
     'fire,water,air': {
-      fire: 'Runs in alone to light the lamp that opens the turbine pit, and walks back out to let Air in.',
+      fire: 'Runs in alone to melt the ice over Air\'s pit, and walks back out to let Air in.',
       water: 'Freezes the lake from the far bank and lets go three times: to let Fire in, to let Air in, and to come home.',
-      air: 'Runs in to the turbine, the only other key to the far door, and spins it as Water lets go, then races the thaw home.',
+      air: 'Drops into her pit of mist, the only other key to the far door, holds it until Water is in, then races the thaw home.',
     },
   },
 };
