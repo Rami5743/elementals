@@ -8,32 +8,34 @@ const W = { fire: 22, water: 22, air: 20, earth: 26 };
 export const at = (c, el) => (c.player(el).x + W[el] / 2) / TILE - 0.5;
 const on = (c, id) => c.ent(id).s.on === 1;
 const open = (c, id) => c.ent(id).s.open >= 60; // the mouths are 64 px wide
-const LAST = 6; // ice0 .. ice6, west to east
+const LAST = 7; // ice0 .. ice7, west to east
 const lakeFrozen = (c) => { for (let k = 0; k <= LAST; k++) if (!on(c, `ice${k}`)) return false; return true; };
-const east = (x) => x > 33.6;
-const west = (x) => x < 10.6;
+const east = (x) => x > 34.6;
+const west = (x) => x < 9.6;
 const grounded = (c, el) => c.player(el).grounded === 1;
+/** Water has come into the lake: the last phase is under way or over */
+const waterIn = (c) => at(c, 'water') < 34.4;
 /** the run home has begun: Water has let go while the turbine runs (or she is already inside) */
-const homeRun = (c) => gone(c, 'plug') && !on(c, 'seat') && (on(c, 'fan') || at(c, 'water') < 33.4);
+const homeRun = (c) => gone(c, 'plug') && !on(c, 'seat') && (on(c, 'fan') || at(c, 'water') < 34.4);
 
 // ---------------------------------------------------------------- Fire: the one who meets the ice
 /** @type {import('../../kit.mjs').Companion} */
 export const fire = [
   {
     say: 'Waiting at the lake',
-    done: (c) => !west(at(c, 'fire')),
+    done: (c) => !west(at(c, 'fire')) || gone(c, 'plug'),
     *run(c) {
-      yield* go(c, 10);
+      yield* go(c, 9);
       // the lake is frozen and the near door has opened: Water has let go of her pad
       yield* until(c, () => open(c, 'near_mouth') && on(c, 'ice0'), 0, FOREVER, 'Water to freeze the lake and let go');
-      yield* go(c, 11.5, { noHop: true });
+      yield* go(c, 10.5, { noHop: true });
     },
   },
   {
     say: 'Running the lake ahead of the thaw',
-    done: (c) => at(c, 'fire') > 28.5 || gone(c, 'plug'),
+    done: (c) => at(c, 'fire') > 29.5 || gone(c, 'plug'),
     *run(c) {
-      yield* go(c, 29, { noHop: true });
+      yield* go(c, 30, { noHop: true });
     },
   },
   {
@@ -50,9 +52,9 @@ export const fire = [
       // I am in front of the turbine with Air nowhere behind me: only Air can work it, and nobody
       // passes anybody in here, so I go back out
       yield* until(c, () => on(c, 'seat') && lakeFrozen(c), 0, FOREVER, 'Water to freeze the lake again');
-      yield* go(c, 13, { noHop: true });
+      yield* go(c, 12, { noHop: true });
       yield* until(c, () => open(c, 'near_mouth'), 0, FOREVER, 'Water to let go');
-      yield* go(c, 9, { noHop: true });
+      yield* go(c, 8, { noHop: true });
     },
   },
   goHome(4),
@@ -63,37 +65,37 @@ export const fire = [
 export const air = [
   {
     say: 'Waiting for Fire to melt the plug and come back',
-    done: (c) => at(c, 'air') > 12.8,
+    done: (c) => at(c, 'air') > 11.8 || waterIn(c),
     *run(c) {
-      yield* go(c, 7);
-      yield* until(c, () => gone(c, 'plug') && at(c, 'fire') < 6.5 && open(c, 'near_mouth') && on(c, 'ice0'), 0, FOREVER, 'Fire out of the lake');
-      yield* go(c, 13, { noHop: true });
+      yield* go(c, 6);
+      yield* until(c, () => gone(c, 'plug') && at(c, 'fire') < 5.5 && open(c, 'near_mouth') && on(c, 'ice0'), 0, FOREVER, 'Fire out of the lake');
+      yield* go(c, 12, { noHop: true });
     },
   },
   {
     say: 'Running the lake to the turbine',
-    done: (c) => at(c, 'air') > 30.6,
+    done: (c) => at(c, 'air') > 31.6 || waterIn(c),
     *run(c) {
-      yield* go(c, 31, { noHop: true });
+      yield* go(c, 32, { noHop: true });
     },
   },
   {
     say: 'Under the turbine until Water lets go',
-    done: (c) => homeRun(c) && at(c, 'air') < 30.4,
+    done: (c) => homeRun(c) && at(c, 'air') < 31.4,
     *run(c) {
-      yield* go(c, 31, { noHop: true });
+      yield* go(c, 32, { noHop: true });
       yield* until(c, () => on(c, 'seat') && lakeFrozen(c), 0, FOREVER, 'Water to freeze the lake again');
       yield* until(c, () => !on(c, 'seat'), 0, FOREVER, 'Water to let go');
       // spin the turbine (it hangs in the notch overhead): it holds the far door for Water behind me
       yield* jump(c, 0, { hold: 12 });
-      yield* go(c, 29, { noHop: true });
+      yield* go(c, 30, { noHop: true });
     },
   },
   {
     say: 'Running home into the thaw',
     done: (c) => west(at(c, 'air')),
     *run(c) {
-      yield* go(c, 8, { noHop: true });
+      yield* go(c, 7, { noHop: true });
     },
   },
   goHome(2),
@@ -104,35 +106,35 @@ export const air = [
 export const water = [
   {
     say: 'Freezing the lake, and letting go to let Fire in',
-    done: (c) => at(c, 'fire') > 12.8 || gone(c, 'plug'),
+    done: (c) => at(c, 'fire') > 11.8 || gone(c, 'plug'),
     *run(c) {
       yield* go(c, 38);
-      yield* until(c, () => lakeFrozen(c) && at(c, 'fire') > 9.6 && grounded(c, 'fire'), 0, FOREVER, 'the ice, and Fire at the door');
+      yield* until(c, () => lakeFrozen(c) && at(c, 'fire') > 8.6 && grounded(c, 'fire'), 0, FOREVER, 'the ice, and Fire at the door');
       yield* go(c, 36);
-      yield* until(c, () => at(c, 'fire') > 12.8, 0, FOREVER, 'Fire into the lake');
+      yield* until(c, () => at(c, 'fire') > 11.8, 0, FOREVER, 'Fire into the lake');
     },
   },
   {
     say: 'Freezing it again so Fire can walk back, and letting go to let Air in',
-    done: (c) => gone(c, 'plug') && (at(c, 'air') > 12.8 || at(c, 'water') < 33.4),
+    done: (c) => gone(c, 'plug') && (at(c, 'air') > 11.8 || at(c, 'water') < 34.4),
     *run(c) {
       yield* until(c, () => gone(c, 'plug'), 0, FOREVER, 'Fire to melt the plug');
       yield* go(c, 38);
-      yield* until(c, () => lakeFrozen(c) && at(c, 'fire') < 13.6 && grounded(c, 'fire'), 0, FOREVER, 'Fire back at the near door');
+      yield* until(c, () => lakeFrozen(c) && at(c, 'fire') < 12.6 && grounded(c, 'fire'), 0, FOREVER, 'Fire back at the near door');
       yield* go(c, 36);
-      yield* until(c, () => at(c, 'air') > 12.8, 0, FOREVER, 'Air into the lake');
+      yield* until(c, () => at(c, 'air') > 11.8, 0, FOREVER, 'Air into the lake');
     },
   },
   {
     say: 'Freezing it for the run home, and diving in behind Air',
-    done: (c) => at(c, 'water') < 33.4,
+    done: (c) => at(c, 'water') < 34.4,
     *run(c) {
-      yield* until(c, () => at(c, 'air') > 30.6, 0, FOREVER, 'Air under the turbine');
+      yield* until(c, () => at(c, 'air') > 31.6, 0, FOREVER, 'Air under the turbine');
       yield* go(c, 38);
-      yield* until(c, () => lakeFrozen(c) && grounded(c, 'air') && at(c, 'air') > 30.6, 0, FOREVER, 'the ice');
+      yield* until(c, () => lakeFrozen(c) && grounded(c, 'air') && at(c, 'air') > 31.6, 0, FOREVER, 'the ice');
       // let go: the near door opens and the thaw starts at the far end; Air spins the turbine and
       // runs, and the turbine holds the far door open for me
-      yield* go(c, 33, { noHop: true });
+      yield* go(c, 34, { noHop: true });
     },
   },
   goHome(6),
