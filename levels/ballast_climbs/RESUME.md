@@ -2,13 +2,13 @@
 
 ## Design
 On the rope Fire + Water weigh exactly Earth (a tie), so lifting Earth needs the crate too, and the crate starts downstairs: the pair's first ride down must haul the crate UP before their second can haul Earth up.
-Fire floats the crate out of its lava dock, Water freezes the strip it crosses, Earth holds the dock gate from a heavy plate in the very pit his cage lands in; Fire and Water climb one gale shaft at the east end through stacked one-tile crawls of their own liquid (Earth can never enter: a hopping Earth on Fire's head would ride an enclosed 2.0 gale to the top, probed).
+Fire floats the crate out of its lava dock, Water freezes the strip it crosses, Earth opens the dock gate by sitting in the crate's own cage at its bottom stop (so the crate only ever drops while that cage is there); Fire and Water climb one gale shaft at the east end through stacked one-tile crawls of their own liquid.
 
 ## What passes
-`node kit.mjs check ballast_climbs`: No problems, solved in 33.1 s, 3/3 gems, all partner tests pass.
+`node kit.mjs check ballast_climbs`: No problems, 34.6 s, 3/3 gems, both shortcut scripts fail for the right reason. `node levels/ballast_climbs/recovery.mjs`: all 4 mistakes recover and win.
 
 ## What fails
-Nothing in check. Not yet done: shortcut scripts, recovery.mjs, NOTES.md, meta.json, novelty, build/catalog.
+Nothing. Not yet done: NOTES.md, meta.json, ideas.mjs key, novelty, review checklist, build/catalog.
 
 ## Next
-gem-spots.mjs for one gem each; shortcuts (pair rides down for Earth = tie; Earth boost in shaft; crate left out); recovery.mjs; NOTES/meta; ideas.mjs key `makeweight-rides-up-first`.
+ideas.mjs `makeweight-rides-up-first`; meta.json (order 453, mind); NOTES.md; novelty; tools/build.mjs + tools/catalog.mjs; commit, push.

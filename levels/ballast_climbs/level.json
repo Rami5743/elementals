@@ -104,8 +104,8 @@
     },
     {
       "type": "plate",
-      "id": "landing",
-      "x": 26,
+      "id": "seat",
+      "x": 14,
       "y": 19,
       "w": 3,
       "weight": "heavy",
