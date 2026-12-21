@@ -1,13 +1,13 @@
 # First Frost — resume
 
 ## Design
-Water + Air, motor off. Water reaches the freeze-pad shelf only by riding Air up a breeze (Air, hovering, can never step up onto it), and freezes the lake Air can't cross; Air crosses to the turbine that opens Water's gate home over the mist, comes back, ferries Water home, and crosses the lake last on the ice left over.
+Water + Air, motor off. Water reaches the frost shelf only riding Air up a breeze (hovering Air can't step up onto it); up there she unlocks the turbine room and holds the pad that freezes the sump, while Air crosses to spin the turbine that opens Water's gate home over the mist and comes back to ferry her; Water's own door is a second frost pad, so Air can only cross last, once Water is home.
 
 ## What passes
-`node kit.mjs check first_frost`: no problems, solved in 19.3 s (plain scripts with flags). Generator: scratchpad `first_frost/gen.mjs` (copy kept in this folder as gen.mjs).
+`check`: no problems, solved in 22.6 s, both co-op tests pass. Generator: levels/first_frost/gen.mjs (writes level.json).
 
 ## What fails
-Too short (19.3 s, aim 30): needs another real phase. No shortcuts, gems, recovery.mjs, NOTES yet.
+Still under 30 s. No gems, shortcuts, recovery.mjs, NOTES, meta yet.
 
 ## Next
-Add a phase where the ice has two claims (e.g. Air's return needs the long road), place gems, write shortcuts and recovery.mjs.
+Add a real phase (long road Q-R is in the map only as recovery); gems via tools/gem-spots.mjs; shortcuts; recovery.mjs; NOTES; meta; novelty; build+catalog.
