@@ -80,18 +80,18 @@
       "type": "plate",
       "x": 10,
       "y": 13,
-      "w": 3,
+      "w": 5,
       "targets": [
         "ferry",
         "door"
       ]
     },
     {
-      "id": "bandA",
+      "id": "band",
       "type": "plate",
-      "x": 13,
+      "x": 15,
       "y": 13,
-      "w": 4,
+      "w": 2,
       "targets": [
         "ferry"
       ]
@@ -101,7 +101,7 @@
       "type": "plate",
       "x": 17,
       "y": 13,
-      "w": 3,
+      "w": 5,
       "targets": [
         "ferry",
         "gate"
@@ -110,9 +110,9 @@
     {
       "id": "bandB",
       "type": "plate",
-      "x": 20,
+      "x": 22,
       "y": 13,
-      "w": 5,
+      "w": 3,
       "targets": [
         "ferry"
       ]
@@ -159,8 +159,8 @@
       "id": "gemAir",
       "type": "gem",
       "element": "air",
-      "x": 25,
-      "y": 13
+      "x": 18,
+      "y": 9
     },
     {
       "id": "gemFire",
