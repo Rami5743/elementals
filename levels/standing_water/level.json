@@ -1,0 +1,155 @@
+{
+  "id": "standing_water",
+  "name": "Standing Water",
+  "order": 452,
+  "description": "The bridge stands up only while something stands in the water under the start.",
+  "supports": [
+    [
+      "fire",
+      "water"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Watch the bridge while Water stands in the water under the start. What else holds that plate?",
+    "Only Water can stand in her water, but a crate floats on it, and the crate in the far lava moves only for Fire.",
+    "Water holds the bridge and the gate while Fire brings the crate all the way back and drops it in beside her. Then Fire sits where the crate was."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "###################...................##",
+    "###################...................##",
+    "##..........#######...................##",
+    "##............##########..............##",
+    "##....................................##",
+    "###.###=....################LL.......###",
+    "###..#......############################",
+    "###..#.#....############################",
+    "###....#....############################",
+    "###WWWW#################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      13
+    ],
+    "water": [
+      4,
+      13
+    ]
+  },
+  "entities": [
+    {
+      "id": "well",
+      "type": "plate",
+      "x": 3,
+      "y": 17,
+      "w": 4,
+      "targets": [
+        "bridge",
+        "gate"
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "elevator",
+      "x": 8,
+      "y": 17,
+      "w": 4,
+      "path": [
+        [
+          8,
+          17
+        ],
+        [
+          8,
+          14
+        ]
+      ],
+      "mode": "powered"
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 17,
+      "y": 13,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "seat",
+      "type": "plate",
+      "x": 28,
+      "y": 13,
+      "targets": [
+        "home"
+      ]
+    },
+    {
+      "id": "home",
+      "type": "door",
+      "x": 20,
+      "y": 9,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 28,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 19,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 26,
+      "y": 12
+    },
+    {
+      "id": "return",
+      "type": "belt",
+      "x": 30,
+      "y": 14,
+      "w": 7,
+      "speed": -2
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 2,
+      "y": 12,
+      "text": "The bridge stands while something is in the water."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 31,
+      "y": 11
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 5,
+      "y": 11
+    }
+  ]
+}
