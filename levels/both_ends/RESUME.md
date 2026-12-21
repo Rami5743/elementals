@@ -10,7 +10,7 @@ the pool between the lift and the gate key.
 
 ## What passes
 
-`check`: no problems; solved in 59.4 s, no deaths, every player necessary. No gems, no shortcut
+`check`: no problems; solved in 41.3 s (two-wide lift, riders paired), no deaths, every player
 scripts, no hints yet. Generator: `<scratchpad>/both_ends/gen.mjs`.
 
 ## What fails

@@ -3,17 +3,36 @@ import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, wait, waitFlag } fro
 
 const F = 4000;
 const liftAt = (c, row) => Math.abs(c.ent('lift').s.y - row * TILE) < 2;
+
 const keyLowOn = (c) => c.ent('keyLow').s.on === 1;
 const stoneDown = (c) => c.ent('stoneLow').s.on === 1;
 const gateOpen = (c) => c.ent('gate').s.open >= 120;
 const frozen = (c) => c.ent('pool').s.on === 1;
 
-/** Ride the one-wide lift from the hall to the loft. */
-function* rideUp(c, to = 6) {
-  yield* go(c, 5);
-  yield* until(c, () => liftAt(c, 19), 0, F, 'the lift at the bottom');
-  yield* until(c, () => Math.abs(c.cx - (3 * TILE + 16)) < 4, IN_LEFT, 120, 'onto the lift');
-  yield* until(c, () => c.bottom <= 6 * TILE + 1 && c.me.grounded === 1, 0, F, 'the lift at the top');
+/**
+ * Ride the two-wide lift from the hall to the loft, standing on `slot` (3 = far side, 4 = near
+ * side). The far rider boards first and calls `tag`; the near rider waits for it.
+ */
+function* rideUp(c, slot, to, tag) {
+  yield* go(c, slot === 3 ? 5 : 6);
+  if (slot === 4) yield* waitFlag(c, tag + 'Ready');
+  else c.flag(tag + 'Ready');
+  for (;;) {
+    yield* until(c, () => liftAt(c, 18), 0, F, 'the lift at the bottom');
+    if (slot === 4) yield* until(c, () => c.has(tag + 'Aboard') || !liftAt(c, 18), 0, 120, 'the far rider aboard');
+    if (!liftAt(c, 18)) continue;
+    yield* jump(c, -1, { hold: 10, steerUntil: slot });
+    yield* until(c, () => c.me.grounded === 1, 0, 60, 'landing');
+    if (c.bottom <= 18 * TILE + 1) break; // aboard
+    yield* go(c, slot === 3 ? 5 : 6); // missed it: back off and wait for the next one
+  }
+  yield* go(c, slot, { noHop: true });
+  if (slot === 3) c.flag(tag + 'Aboard');
+  yield* until(c, () => c.bottom <= 6 * TILE + 1 && c.me.grounded === 1 && liftAt(c, 6), 0, F, 'the lift at the top');
+  if (slot === 3) {
+    const partner = c.state.players.find((p) => p !== c.me && Math.abs(p.y + p.h - c.bottom) < 3 && Math.abs(p.x / TILE - 4) < 0.8);
+    if (partner) yield* until(c, () => partner.x > 6 * TILE, 0, 200, 'the near rider off');
+  }
   yield* go(c, to);
 }
 
@@ -41,8 +60,7 @@ const earth = function* (c) {
   c.flag('earthAboard2');
   yield* until(c, () => c.has('ferried2'), 0, F, 'the ferry home');
   yield* jump(c, -1, { steerUntil: 8 });
-  yield* rideUp(c);
-  c.flag('earthUp');
+  yield* rideUp(c, 4, 9, 'pair2');
   yield* until(c, () => frozen(c), 0, F, 'the pool to freeze');
   yield* go(c, 18);
   c.flag('earthHigh');
@@ -66,8 +84,7 @@ const fire = function* (c) {
   yield* go(c, 9);
   c.flag('ferried2');
   yield* wait(c, 30);
-  yield* until(c, () => c.has('earthUp'), 0, F, 'earth up');
-  yield* rideUp(c);
+  yield* rideUp(c, 3, 6, 'pair2');
   yield* until(c, () => c.has('earthHigh') && gateOpen(c) && frozen(c), 0, F, 'the gate');
   yield* go(c, 17);
   yield* overSludge(c);
@@ -78,7 +95,7 @@ const fire = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* until(c, () => keyLowOn(c), 0, F, 'the lift to run');
-  yield* rideUp(c, 16);
+  yield* rideUp(c, 4, 16, 'pair1');
   c.flag('waterPad');
   yield* until(c, () => c.has('earthHigh') && gateOpen(c), 0, F, 'the gate');
   yield* until(c, () => c.has('fireHome') || c.player('fire').x > 24 * TILE, 0, F, 'fire across');
@@ -89,8 +106,8 @@ const water = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* until(c, () => keyLowOn(c) && c.me.y < 0 + 1e9 && c.player('water').y < 10 * TILE, 0, F, 'water up');
-  yield* rideUp(c, 9);
+  yield* until(c, () => keyLowOn(c), 0, F, 'the lift to run');
+  yield* rideUp(c, 3, 9, 'pair1');
   yield* until(c, () => frozen(c), 0, F, 'the pool to freeze');
   yield* overSludge(c);
   yield* go(c, 28);
