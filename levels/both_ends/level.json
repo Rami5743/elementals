@@ -1,0 +1,241 @@
+{
+  "id": "both_ends",
+  "name": "Both Ends",
+  "order": 454,
+  "description": "One stone, two heavy keys: the lift at the bottom and the door at the top.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Look at what holds the gate open, and at what the lift is waiting for.",
+    "Only the stone and Earth are heavy. Each machine needs one of them, and the stone can only be in one place.",
+    "Earth holds the lift while Water and Air ride up; Fire waits below. Then Air sends the stone down, Fire carries Earth back, and Earth holds the gate."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "#..........#####....................####",
+    "#..........#####....................####",
+    "#...................................####",
+    "#...................................#.##",
+    "###..#######WWW########S#############.##",
+    "###..################################.##",
+    "###..################################.##",
+    "###..################################.##",
+    "###..################################.##",
+    "###..################################.##",
+    "###..################################.##",
+    "###..################################.##",
+    "###..################################.##",
+    "#..........#####.....################.##",
+    "#..........#####.....################.##",
+    "#....................################.##",
+    "#....................################.##",
+    "############LLL######################.##",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      5,
+      18
+    ],
+    "fire": [
+      7,
+      18
+    ],
+    "water": [
+      6,
+      18
+    ],
+    "earth": [
+      9,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 3,
+      "y": 6,
+      "w": 2,
+      "path": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          18
+        ]
+      ],
+      "mode": "loop",
+      "speed": 3,
+      "pause": 60
+    },
+    {
+      "id": "keyLow",
+      "type": "plate",
+      "x": 18,
+      "y": 18,
+      "targets": [
+        "lift"
+      ],
+      "weight": "heavy"
+    },
+    {
+      "id": "stoneLow",
+      "type": "plate",
+      "x": 37,
+      "y": 18,
+      "targets": [
+        "lift"
+      ],
+      "weight": "heavy"
+    },
+    {
+      "id": "keyHigh",
+      "type": "plate",
+      "x": 18,
+      "y": 5,
+      "targets": [
+        "gate"
+      ],
+      "weight": "heavy"
+    },
+    {
+      "id": "stoneHigh",
+      "type": "plate",
+      "x": 37,
+      "y": 5,
+      "targets": [
+        "gate"
+      ],
+      "weight": "heavy"
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 23,
+      "y": 2,
+      "h": 4
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 37,
+      "y": 5
+    },
+    {
+      "id": "freight",
+      "type": "elevator",
+      "x": 37,
+      "y": 6,
+      "w": 1,
+      "path": [
+        [
+          37,
+          6
+        ],
+        [
+          37,
+          19
+        ]
+      ],
+      "mode": "powered",
+      "latch": true
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 28,
+      "y": 5,
+      "targets": [
+        "freight"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 16,
+      "y": 5,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 12,
+      "y": 6,
+      "w": 3,
+      "duration": 1800
+    },
+    {
+      "type": "checkpoint",
+      "x": 7,
+      "y": 4
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 2,
+      "text": "One stone: it holds this gate, or the lift."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 16,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 10,
+      "y": 2
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 6,
+      "y": 3
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 27,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 19,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 30,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 32,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 34,
+      "y": 4
+    }
+  ]
+}

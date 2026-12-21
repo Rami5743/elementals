@@ -3397,6 +3397,45 @@
   ]
  },
  {
+  "id": "both_ends",
+  "name": "Both Ends",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-covers-whichever-end-of-the-lift-the-stone-has-left",
+  "ideas": [
+   "earth-covers-the-end-the-stone-left",
+   "object-as-permanent-switch",
+   "machine-strands-operator"
+  ],
+  "order": 454,
+  "line": "one stone and Earth, the only two heavy things, shared between two machines at opposite ends of a lift. The lift runs only while something heavy holds its key at the foot; the gate to the homes upstairs is open only while something heavy holds its key at the head. The stone starts at the head, so Earth covers the foot; then the stone is sent to the foot, the gate it was holding shuts, and Earth rides up to cover the head in its place (`earth-covers-the-end-the-stone-left`, coined here; novelty: PASS, invented).",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "brake_council",
   "name": "Brake Council",
   "source": "mine",
