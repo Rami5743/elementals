@@ -1,13 +1,13 @@
 # Standing Water: resume notes
 
 ## Design
-Fire + Water, motor off. A lid (wide door flush over a pit) is a bridge only while something stands on the pit's water, and the same plate opens the gate beyond it, so the only pier is Water, who can never use the bridge she builds; the one stand-in is a crate floating in a lava canal past the gate, which only Fire can wade out to, and Fire must bring it back and drop it in the pit beside Water so she can climb out and cross.
+Fire + Water, motor off. The bridge is a lift that stands at bank level only while something stands in a pocket of water at its foot (under the middle bank), and the same plate opens the gate into the far hall, so Water holds up a bridge she can never cross; the only relief is the crate floating in Fire's lava (which is also propping Water's home door open), and it can reach the pocket only by riding the bridge down, so Water has to let go (step into the off-plate nook) before Fire can deliver it.
 
 ## What passes
-`check`: no problems, solved in 22.3 s, no deaths, both co-op idle checks pass. One ? note (gate can be held open) still to answer.
+`check`: no problems, 23.0 s, no deaths, co-op idle checks pass. Earlier lid-over-a-pit versions were dropped: a deck plate let anyone self-bridge the lid from its hinge side, and without it a crate could be cornered in a rock pit or Fire dropped into water.
 
 ## What fails
-Nothing in check. Missing: gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json, and the level is under 30 s.
+Nothing in check. Missing: gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json; under 30 s.
 
 ## Next
-Think through the gate ? note and the plausible cheats, add gems with tools/gem-spots.mjs, then decide on a further phase for length.
+Answer the gate ? note with a shortcut script, write shortcuts (Fire as relief, jump the shaft, ride beside), place gems with tools/gem-spots.mjs, then a further phase for length.
