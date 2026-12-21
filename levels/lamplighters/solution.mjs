@@ -126,13 +126,113 @@ const earth = function* (c) {
   yield* go(c, 24);
 };
 
+// ---------------------------------------------------------------- shortcuts that must fail
+/** Stand under a torch on whatever is there and jump, over and over. */
+function* jumpAtTorch(c, x, times = 25) {
+  for (let i = 0; i < times; i++) { yield* jump(c, 0); yield* wait(c, 6); }
+}
+/** Drop from the top storey to the bottom, stepping out of the stone's way in between. */
+function* dropAll(c, aside) {
+  yield* until(c, () => open(c, 'hatch_top') && stoneOn(c, MID), 0, 6000, 'the top hatch');
+  yield* bound(c, 20);
+  yield* bound(c, aside);
+  yield* until(c, () => open(c, 'hatch_mid') && stoneOn(c, BOT), 0, 6000, 'the middle hatch');
+  yield* bound(c, aside < 19 ? 18 : 20);
+  yield* clearToFloor(c, aside < 19 ? -1 : 1);
+}
+
+// 1. The roster the posts suggest: Air keeps the top turbine, Earth the middle scale. Fire and
+//    Water reach the bottom, and nobody there can move the stone.
+const natural = {
+  air: function* (c) { yield* go(c, 31); yield* wait(c, 6000); },
+  earth: function* (c) {
+    yield* until(c, () => open(c, 'hatch_top') && stoneOn(c, MID), 0, 6000, 'the top hatch');
+    yield* wait(c, 60);
+    yield* bound(c, 20);
+    yield* bound(c, 13);
+    yield* bound(c, 10); // up the step onto the scale
+    yield* wait(c, 6000);
+  },
+  water: function* (c) {
+    yield* dropAll(c, 24);
+    yield* go(c, 30);
+    c.flag('n_w30');
+    yield* wait(c, 6000);
+  },
+  fire: function* (c) {
+    yield* wait(c, 90);
+    yield* dropAll(c, 23);
+    yield* waitFlag(c, 'n_w30');
+    yield* hopOnto(c, 30, 28.6);
+    yield* jumpAtTorch(c, 30);
+    yield* down(c, 27);
+    yield* go(c, 19);
+    yield* until(c, () => c.bottom < BOT, IN_JUMP, 60, 'onto the stone'); // try the stone too
+    yield* jumpAtTorch(c, 19, 10);
+  },
+};
+
+// 2. The right roster, but Earth leaves the stone where it fell: Fire tries the torch from his head.
+const oneHead = {
+  water: water,
+  air: air,
+  fire: function* (c) {
+    yield* waitFlag(c, 'a_mid');
+    yield* wait(c, 30);
+    yield* bound(c, 20);
+    yield* bound(c, 24);
+    c.flag('f_mid');
+    yield* until(c, () => stoneOn(c, BOT), 0, 1200, 'the stone on the bottom floor');
+    yield* bound(c, 18);
+    yield* clearToFloor(c, -1);
+    yield* go(c, 13);
+    c.flag('f_down');
+    yield* waitFlag(c, 'oh_e');
+    yield* hopOnto(c, 8, 9.7);
+    yield* jumpAtTorch(c, 8, 40);
+  },
+  earth: function* (c) {
+    yield* waitFlag(c, 'f_mid');
+    yield* bound(c, 19);
+    yield* bound(c, 15);
+    yield* waitFlag(c, 'f_down');
+    yield* bound(c, 18);
+    yield* clearToFloor(c, -1);
+    yield* go(c, 8);
+    c.flag('oh_e');
+    yield* wait(c, 6000);
+  },
+};
+
+// 3. Earth pushes the stone off the top hatch into Water's seat, so it holds the hatch for her
+//    and everybody can come down. The bump beside the hatch stops it.
+const stoneSeat = {
+  earth: function* (c) {
+    yield* waitFlag(c, 'ss_clear');
+    yield* bound(c, 21); // up onto the bump beside the hatch
+    // walk off its left edge into the gap between the bump and the stone
+    yield* until(c, () => c.me.grounded === 1 && c.bottom === TOP && c.me.x < 21 * TILE, IN_LEFT, 120, 'the gap right of the stone');
+    yield* until(c, () => c.tx <= 2.6 || c.state.tick > 700, IN_LEFT, 800, 'the seat');
+    if (stone(c).x > 2 * TILE) throw new Error(`the stone is boxed in between the bumps at x=${(stone(c).x / TILE).toFixed(1)}, far from the seat`);
+    c.flag('ss');
+    yield* dropAll(c, 15);
+  },
+  water: function* (c) { yield* go(c, 33); c.flag('ss_clear'); yield* waitFlag(c, 'ss'); yield* dropAll(c, 24); },
+  air: function* (c) { yield* go(c, 29.4); yield* waitFlag(c, 'ss'); yield* dropAll(c, 25); },
+  fire: function* (c) { yield* go(c, 32); yield* waitFlag(c, 'ss'); yield* dropAll(c, 23); },
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'The roster the posts suggest: Air keeps the top turbine, Earth the middle scale', scripts: natural },
+        { name: 'Fire tries a torch from Earth\'s head without the stone', scripts: oneHead },
+        { name: 'Earth pushes the stone into Water\'s seat to hold the top hatch', scripts: stoneSeat },
+      ],
     },
   ],
   roles: {
