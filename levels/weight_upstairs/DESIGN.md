@@ -1,4 +1,4 @@
-# Ballast Climbs: design (before any JSON)
+# Weight Upstairs: design (before any JSON)
 
 Group: Fire + Water + Earth. Motor OFF.
 

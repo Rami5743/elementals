@@ -1,6 +1,6 @@
 {
-  "id": "ballast_climbs",
-  "name": "Ballast Climbs",
+  "id": "weight_upstairs",
+  "name": "Weight Upstairs",
   "order": 453,
   "description": "Fire and Water weigh exactly what Earth weighs. The crate would tip it, but the crate is downstairs.",
   "supports": [
@@ -11,6 +11,11 @@
     ]
   ],
   "parTicks": 4200,
+  "hints": [
+    "The gate on the dock opens only while something heavy sits in the west cage, down at the bottom.",
+    "On the rope Fire and Water together weigh just what Earth does, and equal sides never move. The crate would tip it, but the crate is down here too.",
+    "Send the crate up first: ride the east cage down while the crate sits alone in the west one. Earth boards before the second of you steps off; then climb again and ride the crate back down."
+  ],
   "spawns": {
     "fire": [
       6,
@@ -151,6 +156,11 @@
       "element": "earth",
       "x": 23,
       "y": 4
+    },
+    {
+      "type": "checkpoint",
+      "x": 23,
+      "y": 18
     },
     {
       "type": "sign",

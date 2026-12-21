@@ -1,4 +1,4 @@
-// Recovery proofs for Ballast Climbs: `node levels/ballast_climbs/recovery.mjs` from the repo root.
+// Recovery proofs for Weight Upstairs: `node levels/weight_upstairs/recovery.mjs` from the repo root.
 // Each plays a plausible mistake, then hands every player back to the level's own companion steps,
 // and must still win. Exits non-zero if any fails.
 //

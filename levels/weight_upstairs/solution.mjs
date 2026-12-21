@@ -1,4 +1,4 @@
-// Ballast Climbs: the solution as each player's steps (see docs/SOLUTIONS.md).
+// Weight Upstairs: the solution as each player's steps (see docs/SOLUTIONS.md).
 //
 // On the rope Fire and Water weigh 1 each, Earth 2, the crate 1. The east cage starts upstairs, the
 // west cage (the crate's) downstairs. Fire floats the crate out of the lava dock, Water freezes the
