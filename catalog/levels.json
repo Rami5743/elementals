@@ -4165,6 +4165,45 @@
   ]
  },
  {
+  "id": "change_of_carrier",
+  "name": "Change of Carrier",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "passenger-changes-carriers-between-winds",
+  "ideas": [
+   "wind-foot-picks-the-carrier",
+   "fan-passenger",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 457,
+  "line": "a wind that only its own carrier can stand at the foot of, so Earth (who never flies) has to be handed from Water's head to Fire's halfway up, and the second carrier's clock is a floor below him, so every try at the far wind is a run.",
+  "tokens": [
+   "ent:button",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "change_of_hats",
   "name": "Change of Hats",
   "source": "mine",

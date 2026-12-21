@@ -2,7 +2,7 @@
   "id": "change_of_carrier",
   "name": "Change of Carrier",
   "order": 457,
-  "description": "Earth never flies, and each wind will only take one carrier. Hand him over halfway up.",
+  "description": "Earth never flies, and each wind takes only the one who can stand at its foot. He changes carriers halfway up.",
   "supports": [
     [
       "fire",
@@ -11,11 +11,11 @@
       "air"
     ]
   ],
-  "parTicks": 4200,
+  "parTicks": 3900,
   "hints": [
-    "Look at what each wind stands in: water at the bottom, lava in the middle. Only that element can walk in and be lifted.",
-    "Earth never rises in a wind by himself, but he rides up on a carrier's head. Water takes him up the first wind, Fire the second.",
-    "Fire goes up first, on Water's clock. Then Water loads Earth before she presses, and runs. At the top, Earth calls the lift by standing on the scale and sends it up by stepping off, so Water and Air must be back down on the ground floor."
+    "Look at what each wind stands in: water at the bottom, lava in the middle. Only that element can wade in, and Earth only rises on somebody's head.",
+    "The second wind needs Fire's button down in his room and Air's turbine on the middle floor, both at once. Water has to carry Air and Earth up first, one at a time.",
+    "Earth waits at the mouth of the lava tunnel. Fire presses, rides his flue, picks Earth up and runs for the far wind before his clock runs out. At the top, Earth stands on the scale to call the lift and steps off to send it up."
   ],
   "tiles": [
     "########################################",
@@ -148,6 +148,12 @@
         ]
       ],
       "speed": 1.5
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 15,
+      "text": "Earth can't fly. Carry him."
     },
     {
       "type": "gem",
