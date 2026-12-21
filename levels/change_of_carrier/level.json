@@ -104,9 +104,9 @@
     {
       "id": "spin",
       "type": "turbine",
-      "x": 1,
-      "y": 18,
-      "duration": 120,
+      "x": 12,
+      "y": 10,
+      "duration": 60,
       "targets": [
         "galeB"
       ]
@@ -138,6 +138,30 @@
         ]
       ],
       "speed": 1.5
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 29,
+      "y": 14
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 12,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 27,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 7,
+      "y": 15
     },
     {
       "type": "exit",
