@@ -13,8 +13,8 @@
   "parTicks": 2700,
   "hints": [
     "Watch both doors of the lake while Water stands on her pad, and again when she steps off. Then look for the other thing wired to the far door.",
-    "Water can never let herself in: only Air's turbine, in the mist pit behind the ice, opens the far door while nobody is on the pad. And nobody passes anybody in the tunnel.",
-    "Fire goes in alone, melts the ice and walks back out. Then Air goes to her pit. When Water steps off the last time, Air runs home ahead of the thaw and Water follows her in."
+    "Water can never let herself in: only the plate in Air's mist pit, behind the ice, holds the far door while nobody is on the pad. And nobody passes anybody in the tunnel.",
+    "Fire goes in alone, melts the ice and walks back out. Then Air goes down into her pit. When Water steps off the last time, Air holds the door until Water is in, then runs home ahead of the thaw."
   ],
   "tiles": [
     "########################################",
@@ -61,7 +61,7 @@
       "x": 12,
       "y": 18,
       "w": 2,
-      "duration": 300
+      "duration": 370
     },
     {
       "id": "ice1",
@@ -69,7 +69,7 @@
       "x": 14,
       "y": 18,
       "w": 2,
-      "duration": 330
+      "duration": 400
     },
     {
       "id": "ice2",
@@ -77,7 +77,7 @@
       "x": 16,
       "y": 18,
       "w": 2,
-      "duration": 360
+      "duration": 430
     },
     {
       "id": "ice3",
@@ -85,7 +85,7 @@
       "x": 18,
       "y": 18,
       "w": 2,
-      "duration": 390
+      "duration": 460
     },
     {
       "id": "ice4",
@@ -93,7 +93,7 @@
       "x": 20,
       "y": 18,
       "w": 2,
-      "duration": 420
+      "duration": 490
     },
     {
       "id": "ice5",
@@ -101,7 +101,7 @@
       "x": 22,
       "y": 18,
       "w": 2,
-      "duration": 450
+      "duration": 520
     },
     {
       "id": "ice6",
@@ -109,7 +109,7 @@
       "x": 24,
       "y": 18,
       "w": 2,
-      "duration": 480
+      "duration": 550
     },
     {
       "id": "ice7",
@@ -117,7 +117,7 @@
       "x": 26,
       "y": 18,
       "w": 2,
-      "duration": 510
+      "duration": 580
     },
     {
       "id": "pad",
@@ -169,11 +169,10 @@
       "y": 17
     },
     {
-      "id": "fan",
-      "type": "turbine",
+      "id": "perch",
+      "type": "plate",
       "x": 31,
       "y": 19,
-      "duration": 150,
       "targets": [
         "far_mouth"
       ]

@@ -2,7 +2,7 @@
 // take over, and the level must still be won with nobody dying and no restart.
 // Run: node levels/fuse_box/recovery.mjs   (TR=1 for a trace)
 import fs from 'node:fs';
-import { Director, FOREVER, IN_LEFT, IN_RIGHT, TILE, companionScript, go, gone, until, wait } from '../../kit.mjs';
+import { Director, FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, companionScript, go, gone, until, wait } from '../../kit.mjs';
 import { solutions, at } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
@@ -10,6 +10,7 @@ const C = solutions.sets[0].companions;
 const els = ['fire', 'water', 'air'];
 const then = (el) => companionScript(C[el]);
 const on = (c, id) => c.ent(id).s.on === 1;
+const lit = (c) => gone(c, 'plug');
 const open = (c, id) => c.ent(id).s.open >= 60;
 const frozen = (c) => { for (let k = 0; k <= 7; k++) if (!on(c, `ice${k}`)) return false; return true; };
 const inPit = (c) => c.player('air').y > 18.4 * TILE;
@@ -50,7 +51,7 @@ const mistakes = {
       yield* go(c, 9);
       yield* until(c, () => open(c, 'near_mouth') && on(c, 'ice0'), 0, 3000, 'open');
       yield* go(c, 30, { noHop: true });
-      yield* until(c, () => gone(c, 'plug'), IN_RIGHT, 300, 'melt');
+      yield* until(c, () => lit(c), IN_RIGHT, 300, 'melt');
       yield* walkBackOut(c, 13, 9);
       yield* then('fire')(c);
     },
@@ -65,7 +66,7 @@ const mistakes = {
       yield* go(c, 38);
       yield* until(c, () => frozen(c) && at(c, 'fire') > 8.6 && at(c, 'air') > 6.6, 0, 3000, 'ready');
       yield* go(c, 36);
-      yield* until(c, () => gone(c, 'plug'), 0, 3000, 'the melt');
+      yield* until(c, () => lit(c), 0, 3000, 'the melt');
       yield* wait(c, 90);
       yield* waterRetreat(c);
       yield* then('water')(c);
@@ -113,51 +114,37 @@ const mistakes = {
       yield* then('water')(c);
     },
   },
-  // Water dives too late: the turbine has run down and the far door shuts in front of her, with Fire
-  // and Air already home. Air goes back in to the pit for her (Water freezes and lets go to let her
-  // in), and they make the run again.
-  'Water dives in after the turbine has run down': {
-    water: function* (c) {
-      let held = false;
-      yield* companionUntil(c, 'water', (c) => {
-        if (on(c, 'seat') && inPit(c)) held = true;
-        return held && !on(c, 'seat');
-      }, function* (c) {
-        yield* wait(c, 220, 0);                    // she dawdles on the bank
-        yield* then('water')(c);
-      });
-    },
-    // Air has run home; seeing Water still on the far bank, she goes back for her (fresh steps)
-    air: function* (c) {
-      yield* companionUntil(c, 'air', (c) => c.me.inDoor === 1 && at(c, 'water') > 34.6, function* (c) {
-        yield* wait(c, 30);
-        yield* then('air')(c);
-      });
-    },
-  },
-  // Air is late out of the pit and sees the ice going: she stays in her pit (the refuge is dry, and
-  // standing in the pit keeps the turbine and so the far door going). Water, who has dived in,
-  // walks back out past her to her pad and freezes the lake again, and Air makes the run.
-  'Air is too late to run, and stays in her pit': {
+  // Air jumps out of her pit as soon as Water lets go, before Water is through the far door: the
+  // door shuts in Water's face and Air runs home. Air goes back for her: Water freezes and lets go
+  // to let Air in, Air drops into the pit, and this time she waits for Water.
+  'Air leaves her pit before Water is in': {
     air: function* (c) {
       let held = false;
       yield* companionUntil(c, 'air', (c) => {
         if (on(c, 'seat') && inPit(c)) held = true;
         return held && !on(c, 'seat');
       }, function* (c) {
-        yield* until(c, () => at(c, 'water') > 37.6 && on(c, 'seat') && frozen(c), 0, 3000, 'Water back on her pad');
+        yield* until(c, () => !inPit(c) && c.me.grounded === 1, IN_JUMP, 60, 'out of the pit');
+        yield* go(c, 7, { noHop: true });
+        yield* go(c, 2);
+        yield* until(c, () => !on(c, 'ice0'), 0, 1000, 'the ice to go');
         yield* then('air')(c);
       });
     },
-    water: function* (c) {
+  },
+  // Air stays in her pit too long after Water is in, and the ice goes out. Nobody is hurt: the pit
+  // and the refuge are dry and Water stands in her own water. Water walks back out through the door
+  // Air's plate still holds, freezes the lake again, comes back in, and Air runs.
+  'Air waits too long in her pit': {
+    air: function* (c) {
       let held = false;
-      yield* companionUntil(c, 'water', (c) => {
+      yield* companionUntil(c, 'air', (c) => {
         if (on(c, 'seat') && inPit(c)) held = true;
-        return held && at(c, 'water') < 34.4;
+        return held && at(c, 'water') < 32.6;
       }, function* (c) {
-        yield* until(c, () => !on(c, 'ice0'), 0, 1000, 'the ice to go out');
-        yield* go(c, 38);                          // back out through the door her turbine holds
-        yield* then('water')(c);
+        // she stays put; Water sees the ice won't last her run and goes back to freeze it again
+        yield* until(c, () => on(c, 'seat') || !on(c, 'ice0'), 0, 1000, 'Water back on her pad');
+        yield* then('air')(c);
       });
     },
   },
