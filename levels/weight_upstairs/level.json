@@ -1,0 +1,178 @@
+{
+  "id": "weight_upstairs",
+  "name": "Weight Upstairs",
+  "order": 453,
+  "description": "Fire and Water weigh exactly what Earth weighs. The crate would tip it, but the crate is downstairs.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "The gate on the dock opens only while something heavy sits in the west cage, down at the bottom.",
+    "On the rope Fire and Water together weigh just what Earth does, and equal sides never move. The crate would tip it, but the crate is down here too.",
+    "Send the crate up first: ride the east cage down while the crate sits alone in the west one. Earth boards before the second of you steps off; then climb again and ride the crate back down."
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      19
+    ],
+    "water": [
+      22,
+      19
+    ],
+    "earth": [
+      24,
+      18
+    ]
+  },
+  "tiles": [
+    "########################################",
+    "###...................................##",
+    "###...................................##",
+    "###==================================.##",
+    "####................................#.##",
+    "####................................#.##",
+    "##############...#########...########.##",
+    "##############...#########...########.##",
+    "##############...#########...########.##",
+    "##############...#########...########.##",
+    "##############...#########...########.##",
+    "##############...#########...########.##",
+    "##############...#########...########.##",
+    "##############...#########...########.##",
+    "##############...#########...########.##",
+    "##############...#########...########.##",
+    "######...........................####.##",
+    "######................................##",
+    "######.........................##LLL#.##",
+    "######.LLLLWW#..........##...#........##",
+    "##############...################WWWW###",
+    "########################################"
+  ],
+  "entities": [
+    {
+      "type": "pulley",
+      "id": "rope",
+      "x": 26,
+      "y": 6,
+      "w": 3,
+      "to": [
+        14,
+        20
+      ],
+      "range": 13
+    },
+    {
+      "type": "fan",
+      "id": "gale",
+      "x": 37,
+      "y": 1,
+      "w": 1,
+      "h": 19,
+      "strength": 2
+    },
+    {
+      "type": "box",
+      "id": "crate",
+      "x": 9,
+      "y": 18
+    },
+    {
+      "type": "pool",
+      "id": "strip",
+      "x": 11,
+      "y": 19,
+      "w": 2,
+      "duration": 100000
+    },
+    {
+      "type": "freezepad",
+      "id": "pad",
+      "x": 21,
+      "y": 19,
+      "targets": [
+        "strip"
+      ]
+    },
+    {
+      "type": "door",
+      "id": "gate",
+      "x": 13,
+      "y": 16,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "plate",
+      "id": "seat",
+      "x": 14,
+      "y": 19,
+      "w": 3,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 20,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 18,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 20,
+      "y": 4
+    },
+    {
+      "type": "gem",
+      "id": "gem_fire",
+      "element": "fire",
+      "x": 31,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "id": "gem_water",
+      "element": "water",
+      "x": 11,
+      "y": 5
+    },
+    {
+      "type": "gem",
+      "id": "gem_earth",
+      "element": "earth",
+      "x": 23,
+      "y": 4
+    },
+    {
+      "type": "checkpoint",
+      "x": 23,
+      "y": 18
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 16,
+      "text": "On the rope: Fire 1, Water 1, Earth 2, crate 1."
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 4,
+      "text": "Equal sides never move."
+    }
+  ]
+}
