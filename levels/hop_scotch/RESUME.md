@@ -1,15 +1,13 @@
 # Hop Scotch: resume notes
 
 ## Design
-Fire + Air, motor on. A hop ferry (loop lift wired inverted to a plate band at rider height, so it runs only while nobody aboard stands) has one stretch of that band, X, also wired to the far gate: standing at X parks the ferry and opens the gate at once, so the open gate is never reachable by ferry, only by Air's glide off the parked deck, and Fire (who cannot glide) must be the one who parks. The level opens with a crate already parked at X (gate open, ferry out of Fire's reach): Air glides out to it and has to push the stand-in off, shutting the gate, then fetch Fire on the ferry; Fire parks at X, Air glides through and holds the gate from the far side with a turbine, Fire hops the rest of the way.
-
-Planned layout: near bank high (4 tiles above the deck) with a one-tile slot at its lip (Air passes, a stack cannot); trench under the lane with a survivable floor and a climb shaft back to the near bank; ferry path [[15,14],[8,14],[20,14]] so it starts at X; gate G2 at x24, far bank x25+, turbine T and exits there.
+Fire + Air, motor on. A hop ferry (runs only while nobody aboard stands) has two stretches of its brake band wired to gates: Y at the near end opens the room door, X in mid-lane opens the far gate, so whoever opens a gate this way has parked the ferry and cannot ride to it; the level opens with a crate parked at X (gate open, ferry out of reach), Air glides out and must push the stand-in off, parks at Y to let Fire out, Fire parks at X so Air can glide through, Air holds the gate from the far turbine, and at the end a breeze lifts Air with Fire on her head to the exit loft.
 
 ## What passes
-`check`: no problems, solved in 16.1 s. Ferry path is now [15,8,20,15] (it rests at X between laps). Fire disembarks by standing near the far end and jumping the last gap through the held gate.
+`check`: no problems, solved in 21.8 s (near-room door + Y beat, loft finale added). One ? note on the room door, a false alarm by measurement (door rests at Air's 28 px; Fire is 30 and cannot follow).
 
 ## What fails
-Too short (16.1 s < 20 s floor). No gems, no shortcut scripts, no recovery.mjs, no NOTES/meta yet.
+Nothing in `check`. Still to do: gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json, hints, par, novelty.
 
 ## Next
-Add a real second phase (candidates: Fire-specific job; teaching beat), gems via tools/gem-spots.mjs, shortcut scripts (Air parks and glides herself; stack glide; doorstop at the gate), recovery.mjs.
+gem-spots, shortcuts (Air parks and glides herself; stack glide off X; head-held room door; nobody on the turbine), recovery.mjs, notes/meta.
