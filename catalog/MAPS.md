@@ -20176,3 +20176,54 @@ Entities:
   X  exit_13      exit       at (1,13)  water
   X  exit_14      exit       at (26,9)  air
 ```
+
+## Change of Carrier (`change_of_carrier`) — 4p, core `passenger-changes-carriers-between-winds`
+
+```
+Change of Carrier (change_of_carrier) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##..........*..............*....########
+ 2  ##....X.X.....X.........X.......########
+ 3  ##....X.X.....X.........X...^^.p########
+ 4  ##########EE################^^##########
+ 5  ##########..################^^##########
+ 6  ##########..################^^##########
+ 7  ##########..################^^##########
+ 8  #########...............####^^##########
+ 9  #########...................^^##########
+10  #########...T.^^.........^..^^##########
+11  ##########..##^^########L^LLLL##########
+12  ##############^^#########^##############
+13  ##############^^###......^.....#########
+14  ##############^^###......^...*.#########
+15  #......*######^^###b.@...^.....#########
+16  #.......######^^#########L##############
+17  #.............^^########################
+18  #.@..@@...b...^^########################
+19  ########WWWWWWWW########################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (2,18)  earth (5,18)  water (6,18)  fire (21,15)
+Entities:
+  ^  galeA        fan        at (14,10)  2x9  <- clockA  strength 2.7
+  b  clockA       button     at (10,18)  -> galeA  mode timed  duration 360
+  b  clockB       button     at (19,15)  -> flue, galeB  mode timed  duration 470
+  ^  flue         fan        at (25,10)  1x6  <- clockB  strength 2.7
+  ^  galeB        fan        at (28,3)  2x8  <- clockB, spin (needs 2)  strength 2.7
+  T  spin         turbine    at (12,10)  -> galeB  duration 60
+  p  scale        plate      at (31,3)  -> lift  weight heavy
+  E  lift         elevator   at (10,4)  2x1  <- scale  speed 1.5  path (10,4)-(10,11)
+  "  sign_8       sign       at (1,15)  "Earth can't fly. Carry him."
+  *  gem_9        gem        at (29,14)  fire
+  *  gem_10       gem        at (12,1)  water
+  *  gem_11       gem        at (27,1)  earth
+  *  gem_12       gem        at (7,15)  air
+  X  exit_13      exit       at (6,2)  air
+  X  exit_14      exit       at (8,2)  water
+  X  exit_15      exit       at (14,2)  fire
+  X  exit_16      exit       at (24,2)  earth
+```

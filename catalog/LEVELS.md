@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 362 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 363 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (124)
@@ -1281,7 +1281,7 @@ Totals: 79 campaign levels, 362 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (115)
+## 4 players — this repo (116)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1736,6 +1736,10 @@ Totals: 79 campaign levels, 362 in this repo, of which 11 now ship in the campai
   - idea: one stone and Earth, the only two heavy things, shared between two machines at opposite ends of a lift. The lift runs only while something heavy holds its key at the foot; the gate to the homes upstairs is open only while something heavy holds its key at the head. The stone starts at the head, so Earth covers the foot; then the stone is sent to the foot, the gate it was holding shuts, and Earth rides up to cover the head in its place (`earth-covers-the-end-the-stone-left`, coined here; novelty: PASS, invented).
   - ideas: earth-covers-the-end-the-stone-left, object-as-permanent-switch, machine-strands-operator
   - features: ent:boulder ent:door ent:elevator ent:freezepad ent:plate ent:pool ent:turbine opt:elevator:loop opt:elevator:powered opt:heavy-plate opt:latch opt:pool-timed tile:lava tile:sludge tile:water
+- **Change of Carrier** `change_of_carrier` (4p: fire+water+earth+air) core=`passenger-changes-carriers-between-winds` challenge=motor par=3900
+  - idea: a wind that only its own carrier can stand at the foot of, so Earth (who never flies) has to be handed from Water's head to Fire's halfway up, and the second carrier's clock is a floor below him, so every try at the far wind is a run.
+  - ideas: wind-foot-picks-the-carrier, fan-passenger, timed-window, twist-order
+  - features: ent:button ent:elevator ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-all opt:heavy-plate opt:required:2 opt:turbine-timed tile:lava tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

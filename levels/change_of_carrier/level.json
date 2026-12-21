@@ -1,0 +1,207 @@
+{
+  "id": "change_of_carrier",
+  "name": "Change of Carrier",
+  "order": 457,
+  "description": "Earth never flies, and each wind takes only the one who can stand at its foot. He changes carriers halfway up.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Look at what each wind stands in: water at the bottom, lava in the middle. Only that element can wade in, and Earth only rises on somebody's head.",
+    "The second wind needs Fire's button down in his room and Air's turbine on the middle floor, both at once. Water has to carry Air and Earth up first, one at a time.",
+    "Earth waits at the mouth of the lava tunnel. Fire presses, rides his flue, picks Earth up and runs for the far wind before his clock runs out. At the top, Earth stands on the scale to call the lift and steps off to send it up."
+  ],
+  "tiles": [
+    "########################################",
+    "##..............................########",
+    "##..............................########",
+    "##..............................########",
+    "##########..################==##########",
+    "##########..################..##########",
+    "##########..################..##########",
+    "##########..################..##########",
+    "#########...............####..##########",
+    "#########.....................##########",
+    "#########.....................##########",
+    "##########..##==########L=LLLL##########",
+    "##############..#########.##############",
+    "##############..###............#########",
+    "##############..###............#########",
+    "#.......######..###............#########",
+    "#.......######..#########L##############",
+    "#...............########################",
+    "#...............########################",
+    "########WWWWWWWW########################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      2,
+      18
+    ],
+    "earth": [
+      5,
+      18
+    ],
+    "water": [
+      6,
+      18
+    ],
+    "fire": [
+      21,
+      15
+    ]
+  },
+  "entities": [
+    {
+      "id": "galeA",
+      "type": "fan",
+      "x": 14,
+      "y": 10,
+      "w": 2,
+      "h": 9,
+      "strength": 2.7
+    },
+    {
+      "id": "clockA",
+      "type": "button",
+      "mode": "timed",
+      "duration": 360,
+      "x": 10,
+      "y": 18,
+      "targets": [
+        "galeA"
+      ]
+    },
+    {
+      "id": "clockB",
+      "type": "button",
+      "mode": "timed",
+      "duration": 470,
+      "x": 19,
+      "y": 15,
+      "targets": [
+        "flue",
+        "galeB"
+      ]
+    },
+    {
+      "id": "flue",
+      "type": "fan",
+      "x": 25,
+      "y": 10,
+      "w": 1,
+      "h": 6,
+      "strength": 2.7
+    },
+    {
+      "id": "galeB",
+      "type": "fan",
+      "x": 28,
+      "y": 3,
+      "w": 2,
+      "h": 8,
+      "strength": 2.7,
+      "required": 2
+    },
+    {
+      "id": "spin",
+      "type": "turbine",
+      "x": 12,
+      "y": 10,
+      "duration": 60,
+      "targets": [
+        "galeB"
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 31,
+      "y": 3,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 10,
+      "y": 4,
+      "w": 2,
+      "path": [
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "speed": 1.5
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 15,
+      "text": "Earth can't fly. Carry him."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 29,
+      "y": 14
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 12,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 27,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 7,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 6,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 8,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 14,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 24,
+      "y": 2
+    }
+  ]
+}
