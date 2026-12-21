@@ -1,94 +1,113 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Hop Scotch: the ferry runs only while nobody aboard is standing, and the gate opens only while
+// somebody stands on the ferry at X. The open gate is therefore never reachable by ferry: Air glides
+// to it off the parked deck, and Fire (who cannot glide) is the one who parks.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const NEAR = 8 * TILE; // ferry x at the near end of its run
+const X = 15 * TILE; // ferry x when its deck covers the key stretch (x 15..17)
+const FAR = 20 * TILE; // ferry x at the far dock
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+const ferry = (c) => c.ent('ferry').s;
+const gateOpen = (c) => c.ent('gate').s.open >= 5 * TILE;
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/**
+ * Hop on the ferry, steering every jump back over the deck (its centre plus `offset` px),
+ * until `done()` is true; then come down and stand on the deck.
+ */
+function* hopRide(c, done, offset = 0, what = 'the ride') {
+  let released = true;
+  for (let t = 0; t < 4000; t++) {
+    const f = ferry(c);
+    const target = f.x + 1.5 * TILE + offset;
+    const stop = done();
+    if (c.me.grounded === 1) {
+      if (stop) return;
+      if (released) { released = false; yield IN_JUMP; continue; }
+      released = true;
+      yield 0;
+      continue;
+    }
+    const d = target - c.cx;
+    let bits = 0;
+    if (d > 3) bits = IN_RIGHT; else if (d < -3) bits = IN_LEFT;
+    yield bits | (stop ? 0 : IN_JUMP);
+  }
+  throw new Error(`${c.me.element} hopRide never finished: ${what} (ferry at ${(ferry(c).x / TILE).toFixed(2)})`);
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+/** Air: glide from wherever she is airborne, steering to land centred on tile x. */
+function* glideTo(c, x, max = 600) {
+  const goal = x * TILE + TILE / 2;
+  for (let t = 0; t < max; t++) {
+    if (c.me.grounded === 1 && t > 2) return;
+    const d = goal - c.cx;
+    yield IN_JUMP | (d > 4 ? IN_RIGHT : d < -4 ? IN_LEFT : 0);
+  }
+  throw new Error(`${c.me.element} glide to ${x} never landed (at ${c.tx.toFixed(2)})`);
+}
+
+const air = function* (c) {
+  // 1. Out through the slot and off the lip: a glide onto the parked ferry, beside the crate.
+  yield* go(c, 7, { noHop: true });
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 60, 'Air to leave the lip');
+  yield 0;
+  yield* glideTo(c, 15.5);
+  // 2. Push the stand-in off the deck: the gate shuts, the ferry is free.
+  for (let t = 0; c.ent('crate').s.y <= 14.5 * TILE; t++) {
+    if (t > 300) throw new Error('the crate never fell');
+    yield c.tx < 17.75 ? IN_RIGHT : 0;
+  }
+  yield* go(c, 16.5, { noHop: true });
+  c.flag('crate-gone');
+  // 3. Hop the ferry back to the near end and stand there to hold it for Fire.
+  yield* hopRide(c, () => ferry(c).x <= NEAR + TILE, 16, 'to the near end');
+  c.flag('ferry-home');
+  yield* waitFlag(c, 'fire-aboard');
+  // 4. Both hop east; Fire stops at X.
+  yield* hopRide(c, () => c.has('fire-parked'), 16, 'to X with Fire');
+  yield* until(c, () => gateOpen(c), 0, 300, 'the gate to open');
+  // 5. Jump-glide off the parked deck through the open gate, onto the turbine.
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT | IN_JUMP, 30, 'Air to jump');
+  yield* glideTo(c, 27);
+  yield* go(c, 27, { noHop: true, tol: 4 });
+  c.flag('air-on-turbine');
+  yield* waitFlag(c, 'fire-through');
+  yield* go(c, 37, { noHop: true });
 };
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+
+const fire = function* (c) {
+  yield* go(c, 6, { noHop: true });
+  yield* waitFlag(c, 'ferry-home');
+  // drop off the lip onto the held ferry's near half
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 60, 'Fire to leave the lip');
+  for (let t = 0; !(c.me.grounded === 1 && c.bottom <= 14 * TILE); t++) {
+    if (t > 120 || c.bottom > 14 * TILE + 4) throw new Error('Fire missed the ferry');
+    const d = ferry(c).x + 1.5 * TILE - 16 - c.cx;
+    yield d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0;
+  }
+  c.flag('fire-aboard');
+  yield* hopRide(c, () => ferry(c).x >= X - 4 && ferry(c).x <= X + 8, -16, 'to X');
+  c.flag('fire-parked');
+  yield* waitFlag(c, 'air-on-turbine');
+  // the gate is Air's now: hop on to the far dock and walk through
+  yield* hopRide(c, () => ferry(c).x >= FAR, -16, 'to the far dock');
+  yield* go(c, 26, { noHop: true });
+  c.flag('fire-through');
+  yield* go(c, 35, { noHop: true });
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'air'],
+      scripts: { fire, air },
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,air': {
+      fire: 'Parks the ferry at X by standing still, which opens the gate he cannot reach, then hops across once Air holds it.',
+      air: 'Glides out to push the crate off, fetches Fire, then glides off the parked ferry through the gate and holds it from the turbine.',
     },
   },
 };
