@@ -1,13 +1,13 @@
 # Deadweight: resume notes
 
 ## Design
-One lever either opens the lift's gate or powers the lift, so Earth must board a dead lift and be switched on from upstairs, and the shut gate is the buffer that parks the rolling stone on the platform. The lift keeps whatever heavy thing it carries up, so the stone (which only Earth can push) must be launched last, from upstairs, after Earth has gone ahead. Full design: DESIGN.md.
+Only Earth can push the stone and the one-seat lift keeps whatever heavy thing reaches the top, so Earth cocks the stone in the chute, rides up first, and the stone is launched after him by a door needing Fire's lava plate, Earth's post upstairs and Water's lever on. The lever also works gate S, the only way past the lift to the stone and the buffer that parks the stone on the lift.
 
 ## What passes
-`check`: solved in 23.8 s, no deaths, every player needed. Gale split into two fans around a grating over its hole in the loft floor; chute ceiling raised to row 10 so the hops over the stone and door C are easy.
+Everything: `kit.mjs check` no problems (26.5 s, par 55 s, 3/3 gems, both shortcuts fail), recovery.mjs 5/5, novelty PASS (invented), audit ok, build + catalog run.
 
 ## What fails
-Nothing in check yet, but: no gems, no shortcut scripts, no recovery.mjs, no NOTES/meta; 23.8 s is under 30 (needs a further phase or the length line); par still 3600.
+Nothing. Known warning: mouth door "open 0.7 s" (not a window; explained in NOTES).
 
 ## Next
-Decide on a second phase, place gems (tools/gem-spots.mjs), write shortcuts (stone first is locked; Earth riding the stone; head under chute door C; Earth in the gale on Fire's head), recovery.mjs.
+Done. Generator lived in the scratchpad (deadweight/gen.mjs); edit level.json directly if it is gone.

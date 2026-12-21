@@ -20127,3 +20127,67 @@ Entities:
   X  exit_19      exit       at (32,4)  water
   X  exit_20      exit       at (34,4)  air
 ```
+
+## Deadweight (`deadweight`) — 3p, core `the-stone-is-cocked-by-earth-and-launched-after-him`
+
+```
+Deadweight (deadweight) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ######################.^...............#
+ 5  ######################.^...........D...#
+ 6  ####################.#*^........*..DXXX#
+ 7  ####################pD.^.........p.DXXX#
+ 8  ####################p##=##=#=###########
+ 9  ###....#############p##^##l#p###########
+10  ###....#############p##^##W#L###########
+11  ###................#p##^################
+12  ###\*..............#p##^################
+13  ###.\...O..........#p##^################
+14  ##############\....#p##^################
+15  ###############\....p##^################
+16  ################\D..pD.^...............#
+17  ##################\.pD.^...............#
+18  ###################\pD.^..@.@..@.......#
+19  ####################E###################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (26,18)  fire (28,18)  earth (31,18)
+Entities:
+  p  p7           plate      at (20,7)  -> lift, x_gate, mouth  weight heavy
+  p  p8           plate      at (20,8)  -> lift  weight heavy
+  p  p9           plate      at (20,9)  -> lift  weight heavy
+  p  p10          plate      at (20,10)  -> lift  weight heavy
+  p  p11          plate      at (20,11)  -> lift  weight heavy
+  p  p12          plate      at (20,12)  -> lift  weight heavy
+  p  p13          plate      at (20,13)  -> lift  weight heavy
+  p  p14          plate      at (20,14)  -> lift  weight heavy
+  p  p15          plate      at (20,15)  -> lift  weight heavy
+  p  p16          plate      at (20,16)  -> lift  weight heavy
+  p  p17          plate      at (20,17)  -> lift  weight heavy
+  p  p18          plate      at (20,18)  -> lift  weight heavy
+  p  notch        plate      at (20,19)  -> lift
+  E  lift         elevator   at (20,19)  <- p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, notch  mode powered  speed 3  path (20,19)-(20,8)
+  l  k            lever      at (26,9)  -> s_gate, c_door  on
+  D  mouth        door       at (21,7)  <- p7
+  D  s_gate       door       at (21,16)  1x3  <- k  invert
+  p  f_plate      plate      at (28,9)  -> c_door
+  p  he           plate      at (33,7)  -> c_door, x_gate  weight heavy
+  D  c_door       door       at (17,16)  <- k, f_plate, he (needs 3)
+  D  x_gate       door       at (35,5)  1x3  <- p7, he (needs 2)  latch
+  ^  gale         fan        at (23,9)  1x10  strength 2
+  ^  gale_top     fan        at (23,4)  1x4  strength 2
+  O  stone        boulder    at (8,13)
+  *  gem_earth    gem        at (4,12)  earth
+  *  gem_fire     gem        at (32,6)  fire
+  *  gem_water    gem        at (22,6)  water
+  X  exit_27      exit       at (36,6)  fire
+  X  exit_28      exit       at (37,6)  water
+  X  exit_29      exit       at (38,6)  earth
+```

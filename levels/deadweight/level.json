@@ -2,7 +2,7 @@
  "id": "deadweight",
  "name": "Deadweight",
  "order": 456,
- "description": "The stone only Earth can push has to ride the lift last, after Earth.",
+ "description": "Only Earth can push the stone, and the lift keeps whatever heavy thing reaches the top: so the stone has to go up after him, without him.",
  "supports": [
   [
    "fire",
@@ -11,7 +11,11 @@
   ]
  ],
  "parTicks": 3300,
- "hints": [],
+ "hints": [
+  "The lift carries only heavy things, and keeps what reaches the top: once the stone is up there, nothing can bring it down again.",
+  "Water's lever opens the gate beside the lift, or shuts it so it stops a rolling stone on the platform, never both. The little door in the chute opens only with Fire in his lava, Earth on his plate upstairs and the lever on.",
+  "Lever off; Earth goes past the lift, pushes the stone down the chute against the little door and rides up first; lever on; Earth stands on his plate and Fire in his lava."
+ ],
  "tiles": [
   "########################################",
   "########################################",
