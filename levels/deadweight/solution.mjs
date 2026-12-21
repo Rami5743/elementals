@@ -34,7 +34,9 @@ function* outOfPit(c, dir = IN_RIGHT) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* galeUp(c, 25);
+  yield* galeUp(c, 24);
+  yield* go(c, 22, { noHop: true });
+  yield* jump(c, 0); // her gem, over the lift's mouth
   yield* intoPit(c, 26);
   yield* interact(c); // K off: gate S opens
   c.flag('kOff');
@@ -50,7 +52,9 @@ const water = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   yield* wait(c, 40); // let Water into the gale first
-  yield* galeUp(c, 28);
+  yield* galeUp(c, 30);
+  yield* go(c, 32, { noHop: true });
+  yield* jump(c, 0); // his gem
   yield* intoPit(c, 28); // stand on the plate in the lava: the chute door opens once Earth and the lever join in
   yield* until(c, () => sealed(c), 0, 1200, 'the stone to ride up');
   c.flag('sealed');
@@ -68,7 +72,7 @@ const earth = function* (c) {
   c.flag('earthPast');
   yield* go(c, 10.5, { noHop: true }); // up onto the shelf, just right of the stone
   yield* jump(c, -1, { steerUntil: 7 }); // over the stone
-  yield* go(c, 6.5, { noHop: true });
+  yield* go(c, 4.2, { noHop: true }); // the gem on the slope at the end of the shelf
   // push the stone off the shelf: it rolls down slope A and rests against door C
   yield* until(c, () => sx(c) > 14.4, IN_RIGHT, 600, 'the stone to the slope');
   yield* until(c, () => c.ent('stone').s.x >= 16 * TILE - 2 && Math.abs(c.ent('stone').s.vx || 0) < 0.05, 0, 300, 'the stone against door C');
