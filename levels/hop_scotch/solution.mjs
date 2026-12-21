@@ -64,7 +64,9 @@ const air = function* (c) {
   c.flag('air-out');
   yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 60, 'Air to leave the lip');
   yield 0;
-  yield* steerDown(c, 17.5, true);
+  // (the gem: ride the long glide right over the ferry to the far dock, then jump-glide back)
+  yield* steerDown(c, 25, true);
+  yield* jumpTo(c, 17.5, true);
   // 2. Push the stand-in off the deck: the far gate shuts and the ferry is free.
   for (let t = 0; c.ent('crate').s.y <= 14.5 * TILE; t++) {
     if (t > 300) throw new Error('the crate never fell');
@@ -79,8 +81,8 @@ const air = function* (c) {
   yield* hopRide(c, () => c.has('fire-parked'), 16, 'to X with Fire');
   yield* until(c, () => open(c, 'gate', 5 * TILE), 0, 300, 'the gate to open');
   // 5. Jump-glide off the parked deck through the open gate, onto the turbine.
-  yield* jumpTo(c, 28, true);
-  yield* go(c, 29, { noHop: true, tol: 4 });
+  yield* jumpTo(c, 29, true);
+  yield* go(c, 31, { noHop: true, tol: 4 });
   c.flag('air-on-turbine');
   yield* waitFlag(c, 'fire-through');
   // 6. The breeze lifts only Air: she carries Fire up to the loft on her head.
@@ -118,6 +120,7 @@ const fire = function* (c) {
   yield* go(c, (ferry(c).x + 2.5 * TILE) / TILE - 0.5, { noHop: true, tol: 4 });
   yield* jumpTo(c, 27.5);
   c.flag('fire-through');
+  yield* jumpTo(c, 28); // the gem over the landing
   yield* waitFlag(c, 'air-at-shaft');
   yield* climbOnto(c, 'air', -1);
   c.flag('fire-on-head');
