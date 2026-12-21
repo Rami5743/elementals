@@ -2,7 +2,7 @@
   "id": "lamplighters",
   "name": "Lamplighters",
   "order": 451,
-  "description": "Two hatches, four posts, two torches two bodies high, and a stone.",
+  "description": "Two hatches to hold open, two torches two bodies high, and one stone.",
   "supports": [
     [
       "fire",
@@ -11,8 +11,12 @@
       "air"
     ]
   ],
-  "parTicks": 4800,
-  "hints": [],
+  "parTicks": 5400,
+  "hints": [
+    "Before anyone holds a hatch, look at the torches at the bottom: what would Fire have to stand on to reach one?",
+    "A torch needs two bodies under Fire, and both hatches need somebody holding them. Only Earth can move the stone.",
+    "Fire and Earth go to the bottom. So Water holds the top hatch from her seat and Air holds the middle one from the turbine down there."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -31,9 +35,9 @@
     "#...................................#..#",
     "#...................................#..#",
     "#...................................#..#",
-    "#...................................#..#",
     "#......................................#",
     "#......................................#",
+    "#######........................######..#",
     "########################################",
     "########################################"
   ],
@@ -112,7 +116,7 @@
     {
       "id": "torch_top",
       "type": "torch",
-      "x": 8,
+      "x": 7,
       "y": 14,
       "targets": [
         "hatch_top"
@@ -141,6 +145,34 @@
       "w": 2,
       "h": 17,
       "strength": 2
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "x": 13,
+      "y": 16,
+      "element": "fire"
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "x": 2,
+      "y": 3,
+      "element": "water"
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "x": 26,
+      "y": 7,
+      "element": "air"
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "x": 5,
+      "y": 16,
+      "element": "earth"
     },
     {
       "type": "exit",

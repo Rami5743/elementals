@@ -6,10 +6,10 @@ Three storeys stacked; each floor hatch is held open by either of two element po
 (First idea, a 4-player kissing gate, was dropped: it soft-locks whenever Earth crosses without Air.)
 
 ## What passes
-`node kit.mjs check lamplighters`: solved in 39.5 s, no problems (only warning: NOTES.md missing).
+check: solved in 45.0 s, 4/4 gems, par 90 s, three shortcut scripts fail for the right reasons.
 
 ## What fails
-Nothing in check. Still to do: gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json, hints, novelty, build/catalog.
+Nothing in check. Still to do: recovery.mjs, NOTES.md, meta.json + ideas.mjs key, novelty, build, catalog, audit.
 
 ## Next
-Shortcuts (natural roster; Fire from one head; stone into Water's seat), then gem-spots, recovery.mjs, notes.
+recovery.mjs (natural roster -> riders take the gale back up and re-deal the posts), then notes.

@@ -48,7 +48,9 @@ function* clearToFloor(c, dir) {
 
 // --- Water: holds the top hatch from her seat in the water, comes down when its torch is lit.
 const water = function* (c) {
-  yield* bound(c, 1);
+  yield* bound(c, 2);
+  yield* jump(c, 0); // gem over the way to the seat
+  yield* go(c, 1);
   c.flag('seated');
   yield* until(c, () => lit(c, 'torch_top'), 0, 6000, 'the top torch');
   yield* bound(c, 19); // down the top hatch (lit open) and the middle one (lit open)
@@ -61,6 +63,8 @@ const air = function* (c) {
   yield* until(c, () => open(c, 'hatch_top') && stoneOn(c, MID), 0, 600, 'the stone on the middle hatch');
   yield* bound(c, 20);
   c.flag('a_mid');
+  yield* bound(c, 26);
+  yield* jump(c, 0); // gem under the middle storey's roof: only Air's jump reaches it
   yield* bound(c, 30);
   c.flag('a_vane');
   yield* until(c, () => lit(c, 'torch_mid'), 0, 6000, 'the middle torch');
@@ -68,7 +72,7 @@ const air = function* (c) {
   yield* clearToFloor(c, -1);
   yield* go(c, 12);
   yield* waitFlag(c, 'e_at_8');
-  yield* hopOnto(c, 8, 9.6);
+  yield* hopOnto(c, 7, 8.6);
   c.flag('a_on_e');
   yield* until(c, () => lit(c, 'torch_top'), 0, 1200, 'the top torch');
   yield* wait(c, 20);
@@ -87,16 +91,18 @@ const fire = function* (c) {
   yield* bound(c, 18);
   yield* clearToFloor(c, -1);
   yield* go(c, 13);
+  yield* jump(c, 0); // gem
   c.flag('f_down');
   yield* waitFlag(c, 'pedestal_mid');
   yield* go(c, 27);
   yield* hopOnto(c, 30, 28.7);
   for (let i = 0; i < 6 && !lit(c, 'torch_mid'); i++) { yield* jump(c, 0); yield* wait(c, 4); }
   if (!lit(c, 'torch_mid')) throw new Error('fire did not light the middle torch');
-  yield* down(c, 33);
+  // step down to the right, onto the raised end of the floor, out of everyone's way
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * TILE && c.tx >= 31.6, IN_RIGHT, 120, 'the raised east end');
   yield* waitFlag(c, 'a_on_e');
   yield* go(c, 11);
-  yield* hopOnto(c, 8, 9.7);
+  yield* hopOnto(c, 7, 8.7);
   for (let i = 0; i < 6 && !lit(c, 'torch_top'); i++) { yield* jump(c, 0); yield* wait(c, 4); }
   if (!lit(c, 'torch_top')) throw new Error('fire did not light the top torch');
   yield* down(c, 11);
@@ -119,10 +125,13 @@ const earth = function* (c) {
   yield* until(c, () => lit(c, 'torch_mid'), 0, 900, 'the middle torch');
   yield* wait(c, 30);
   yield* down(c, 27);
-  yield* go(c, 8);
+  yield* go(c, 7);
   c.flag('e_at_8');
   yield* until(c, () => lit(c, 'torch_top'), 0, 1500, 'the top torch');
   yield* wait(c, 60);
+  yield* jump(c, -1, { steerUntil: 5 }); // up onto the raised west end...
+  yield* go(c, 5, { noHop: true });
+  yield* jump(c, 0); // ...and the gem above it
   yield* go(c, 24);
 };
 
@@ -188,7 +197,7 @@ const oneHead = {
     yield* go(c, 13);
     c.flag('f_down');
     yield* waitFlag(c, 'oh_e');
-    yield* hopOnto(c, 8, 9.7);
+    yield* hopOnto(c, 7, 8.7);
     yield* jumpAtTorch(c, 8, 40);
   },
   earth: function* (c) {
@@ -198,7 +207,7 @@ const oneHead = {
     yield* waitFlag(c, 'f_down');
     yield* bound(c, 18);
     yield* clearToFloor(c, -1);
-    yield* go(c, 8);
+    yield* go(c, 7);
     c.flag('oh_e');
     yield* wait(c, 6000);
   },
