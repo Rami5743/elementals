@@ -59,6 +59,14 @@ export const fire = [
       yield* go(c, 8, { noHop: true });
     },
   },
+  {
+    say: 'Taking my gem',
+    done: (c) => gone(c, 'gem_fire'),
+    *run(c) {
+      yield* go(c, 3);
+      yield* jump(c, 0);
+    },
+  },
   goHome(4),
 ];
 
@@ -118,6 +126,14 @@ export const air = [
 /** @type {import('../../kit.mjs').Companion} */
 export const water = [
   {
+    say: 'Taking my gem',
+    done: (c) => gone(c, 'gem_water'),
+    *run(c) {
+      yield* go(c, 36);
+      yield* jump(c, 0);
+    },
+  },
+  {
     say: 'Freezing the lake, and letting go to let Fire in',
     done: (c) => at(c, 'fire') > 11.8 || gone(c, 'plug'),
     *run(c) {
@@ -148,14 +164,6 @@ export const water = [
       // let go: the near door opens and the thaw starts at the far end; Air spins the turbine and
       // runs, and the turbine holds the far door open for me
       yield* go(c, 34, { noHop: true });
-    },
-  },
-  {
-    say: 'Taking my gem',
-    done: (c) => gone(c, 'gem_water'),
-    *run(c) {
-      yield* go(c, 9);
-      yield* jump(c, 0);
     },
   },
   goHome(6),
