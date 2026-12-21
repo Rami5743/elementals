@@ -1,7 +1,7 @@
 # Fuse Box: resume notes
 
 ## Design
-Draft direction (3 players, motor on): Water's one freeze pad drives lakes whose pools thaw one after another like a fuse, and the pad opens one mouth while it shuts another, so the held freeze and the burning fuse are two different crossings for two different players. Not final; the full design goes in DESIGN.md before any JSON.
+Fire + Water + Air. The lake is an airlock (freeze pad opens the near door, shuts the far one; let go, the ice burns out like a fuse), so Water can only cross behind Air, who holds the turbine key to the far door from inside, after Fire melts the ice in front of it; then everyone but Water comes back on the opposite pad sequence. Full design in DESIGN.md.
 
 ## What passes
 Nothing yet: `kit.mjs new` scaffold only.
@@ -10,4 +10,4 @@ Nothing yet: `kit.mjs new` scaffold only.
 Not built.
 
 ## Next
-Finish the paper design (roles, forced order, twist, wrong plans), then the generator script.
+Write the generator (scratchpad fuse_box/gen.mjs) and the first level.json.
