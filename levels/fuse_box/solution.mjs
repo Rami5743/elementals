@@ -169,13 +169,93 @@ export const water = [
   goHome(6),
 ];
 
+// ---------------------------------------------------------------- shortcuts that must fail
+const freezeAndRelease = function* (c, ready) {
+  yield* go(c, 38);
+  yield* until(c, () => lakeFrozen(c) && ready(), 0, 3000, 'ready');
+  yield* go(c, 36);
+};
+/** Water: freeze, let them in; freeze again once the plug is gone, then let go and try to dive in */
+const waterPlain = (lead) => function* (c) {
+  yield* freezeAndRelease(c, () => at(c, lead) > 8.6);
+  yield* until(c, () => gone(c, 'plug'), 0, 3000, 'the plug');
+  yield* wait(c, 60);
+  yield* go(c, 38);
+  yield* wait(c, 400);
+  yield* go(c, 34, { noHop: true, max: 400 });
+  yield* goHome(6).run(c);
+};
+// 1. Fire and Air go in together, Fire in front: after the melt Fire can only stand on the ledge
+//    over Air's pit (water beyond), and Air, behind him, cannot reach the pit or the turbine.
+const fireInFront = function* (c) {
+  yield* go(c, 9);
+  yield* until(c, () => open(c, 'near_mouth') && on(c, 'ice0'), 0, 3000, 'open');
+  yield* go(c, 30, { noHop: true });
+  yield* until(c, () => gone(c, 'plug'), IN_RIGHT, 300, 'melt');
+  // stand on the ledge over the pit, then back off a step, again and again, to make room
+  for (let i = 0; i < 6; i++) {
+    for (let t = 0; t < 90; t++) yield at(c, 'fire') < 30.9 ? IN_RIGHT : 0;
+    for (let t = 0; t < 90; t++) yield at(c, 'fire') > 30.1 ? IN_LEFT : 0;
+  }
+  yield* wait(c, 600);
+};
+const airBehind = function* (c) {
+  yield* go(c, 7);
+  yield* until(c, () => at(c, 'fire') > 10.2, 0, 3000, 'Fire in');
+  yield* go(c, 29, { noHop: true, max: 400 });
+  for (let i = 0; i < 1500; i++) yield IN_RIGHT | (i % 30 < 15 ? IN_DOWN : 0);
+};
+// 2. Air leads (she is the fastest): she meets the plug, which only Fire melts.
+const airInFront = function* (c) {
+  yield* go(c, 9);
+  yield* until(c, () => open(c, 'near_mouth') && on(c, 'ice0'), 0, 3000, 'open');
+  for (let i = 0; i < 1500; i++) yield IN_RIGHT | (i % 30 < 15 ? IN_DOWN : 0);
+};
+const fireBehind = function* (c) {
+  yield* go(c, 7);
+  yield* until(c, () => at(c, 'air') > 10.2, 0, 3000, 'Air in');
+  for (let i = 0; i < 1500; i++) yield IN_RIGHT;
+};
+// 3. Air never goes in: once Fire has melted the plug and come back out, Water holds her pad and
+//    then runs for the far door, hoping to be through before it shuts.
+const fireTripOnly = function* (c) {
+  yield* go(c, 9);
+  yield* until(c, () => open(c, 'near_mouth') && on(c, 'ice0'), 0, 3000, 'open');
+  yield* go(c, 30, { noHop: true });
+  yield* until(c, () => gone(c, 'plug'), IN_RIGHT, 300, 'melt');
+  yield* until(c, () => on(c, 'seat') && lakeFrozen(c), 0, 3000, 'refreeze');
+  yield* go(c, 12, { noHop: true });
+  yield* until(c, () => open(c, 'near_mouth'), 0, 3000, 'let out');
+  yield* go(c, 4);
+};
+const waterSlips = function* (c) {
+  yield* freezeAndRelease(c, () => at(c, 'fire') > 8.6);
+  yield* until(c, () => gone(c, 'plug'), 0, 3000, 'the plug');
+  yield* go(c, 38);
+  yield* until(c, () => at(c, 'fire') < 12.6, 0, 3000, 'Fire back');
+  yield* go(c, 36);
+  yield* until(c, () => at(c, 'fire') < 9.6, 0, 3000, 'Fire out');
+  yield* go(c, 38);
+  yield* wait(c, 60);
+  for (let i = 0; i < 400; i++) yield IN_LEFT;   // off the pad and straight for the door
+  yield* goHome(6).run(c);
+};
+const airStaysHome = function* (c) {
+  yield* go(c, 2);
+  yield* wait(c, 3000);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'air'],
       companions: { fire, water, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire and Air go in together, Fire in front', scripts: { fire: fireInFront, water: waterPlain('fire'), air: airBehind }, maxTicks: 3000 },
+        { name: 'Air goes in first, Fire behind her', scripts: { fire: fireBehind, water: waterPlain('air'), air: airInFront }, maxTicks: 3000 },
+        { name: 'Air never goes in: Water runs for the far door as she lets go', scripts: { fire: fireTripOnly, water: waterSlips, air: airStaysHome }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {
