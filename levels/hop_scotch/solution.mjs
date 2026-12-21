@@ -46,6 +46,17 @@ function* glideTo(c, x, max = 600) {
   throw new Error(`${c.me.element} glide to ${x} never landed (at ${c.tx.toFixed(2)})`);
 }
 
+/** Jump (full height) and steer to land centred on tile x. */
+function* jumpTo(c, x, max = 200) {
+  const goal = x * TILE + TILE / 2;
+  for (let t = 0; t < max; t++) {
+    if (c.me.grounded === 1 && t > 3) return;
+    const d = goal - c.cx;
+    yield (t < 14 ? IN_JUMP : 0) | (d > 4 ? IN_RIGHT : d < -4 ? IN_LEFT : 0);
+  }
+  throw new Error(`${c.me.element} jump to ${x} never landed (at ${c.tx.toFixed(2)})`);
+}
+
 const air = function* (c) {
   // 1. Out through the slot and off the lip: a glide onto the parked ferry, beside the crate.
   yield* go(c, 7, { noHop: true });
@@ -86,12 +97,13 @@ const fire = function* (c) {
     yield d > 3 ? IN_RIGHT : d < -3 ? IN_LEFT : 0;
   }
   c.flag('fire-aboard');
-  yield* hopRide(c, () => ferry(c).x >= X - 4 && ferry(c).x <= X + 8, -16, 'to X');
+  yield* hopRide(c, () => ferry(c).x >= X - 1.2 * TILE && ferry(c).x <= X + 1.4 * TILE, -16, 'to X');
   c.flag('fire-parked');
   yield* waitFlag(c, 'air-on-turbine');
   // the gate is Air's now: hop on to the far dock and walk through
-  yield* hopRide(c, () => ferry(c).x >= FAR, -16, 'to the far dock');
-  yield* go(c, 26, { noHop: true });
+  yield* hopRide(c, () => ferry(c).x >= FAR - TILE, 16, 'to the far dock');
+  // stand to hold the ferry near the far end, then jump the last gap through the held gate
+  yield* jumpTo(c, 26);
   c.flag('fire-through');
   yield* go(c, 35, { noHop: true });
 };

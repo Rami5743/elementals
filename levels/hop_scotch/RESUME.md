@@ -6,10 +6,10 @@ Fire + Air, motor on. A hop ferry (loop lift wired inverted to a plate band at r
 Planned layout: near bank high (4 tiles above the deck) with a one-tile slot at its lip (Air passes, a stack cannot); trench under the lane with a survivable floor and a climb shaft back to the near bank; ferry path [[15,14],[8,14],[20,14]] so it starts at X; gate G2 at x24, far bank x25+, turbine T and exits there.
 
 ## What passes
-level.json validates; solution.mjs runs and `check` reports no problems (34.7 s, but the scripted riders miss X once and do an extra lap).
+`check`: no problems, solved in 16.1 s. Ferry path is now [15,8,20,15] (it rests at X between laps). Fire disembarks by standing near the far end and jumping the last gap through the held gate.
 
 ## What fails
-Nothing in `check` yet. Known design issues: ferry path [15,8,20] makes X an end on every other lap (confusing); no gems; no shortcut scripts; no NOTES/meta.
+Too short (16.1 s < 20 s floor). No gems, no shortcut scripts, no recovery.mjs, no NOTES/meta yet.
 
 ## Next
-Find whether an elevator can start mid-path (types/), else rethink the path; tighten the scripts; add gems, shortcuts, recovery.mjs, NOTES.md, meta.json.
+Add a real second phase (candidates: Fire-specific job; teaching beat), gems via tools/gem-spots.mjs, shortcut scripts (Air parks and glides herself; stack glide; doorstop at the gate), recovery.mjs.
