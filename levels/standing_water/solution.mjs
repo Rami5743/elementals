@@ -42,6 +42,8 @@ export function* waterGoesHome(c) {
   yield* go(c, 7, { noHop: true, tol: 3 });
   yield* jump(c, 0); // up through the grating
   if (c.bottom !== 14 * TILE) throw new Error(`Water did not come up through the grating (feet ${c.bottom / TILE})`);
+  yield* go(c, 5, { noHop: true, tol: 4 });
+  yield* jump(c, 0); // the gem over the start bank
   yield* until(c, () => c.player('fire').x > 24 * TILE, 0, 2000, 'Fire to be through the tunnel');
   yield* go(c, 25, { noHop: true });
   yield* jump(c, -1, { steerUntil: 22.5 });
@@ -73,6 +75,7 @@ export function* fireDeliversCrate(c) {
 export function* fireSitsThenHome(c) {
   yield* go(c, 28, { noHop: true, tol: 3 });
   yield* until(c, () => c.player('water').inDoor === 1, 0, 2000, 'Water to get home');
+  yield* jump(c, 1, { steerUntil: 31.3 }); // from the seat, up to the gem over the belt
   yield* go(c, 26, { noHop: true });
 }
 
