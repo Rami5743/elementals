@@ -1,0 +1,336 @@
+{
+ "id": "deadweight",
+ "name": "Deadweight",
+ "order": 456,
+ "description": "Only Earth can push the stone, and the lift keeps whatever heavy thing reaches the top: so the stone has to go up after him, without him.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 3300,
+ "hints": [
+  "The lift carries only heavy things, and keeps what reaches the top: once the stone is up there, nothing can bring it down again.",
+  "Water's lever opens the gate beside the lift, or shuts it so it stops a rolling stone on the platform, never both. The little door in the chute opens only with Fire in his lava, Earth on his plate upstairs and the lever on.",
+  "Lever off; Earth goes past the lift, pushes the stone down the chute against the little door and rides up first; lever on; Earth stands on his plate and Fire in his lava."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "######################.................#",
+  "######################.................#",
+  "####################.#.................#",
+  "####################...................#",
+  "####################.##=##=#=###########",
+  "###....#############.##.##.#.###########",
+  "###....#############.##.##W#L###########",
+  "###................#.##.################",
+  "###\\...............#.##.################",
+  "###.\\..............#.##.################",
+  "##############\\....#.##.################",
+  "###############\\.....##.################",
+  "################\\......................#",
+  "##################\\....................#",
+  "###################\\...................#",
+  "####################.###################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   26,
+   18
+  ],
+  "fire": [
+   28,
+   18
+  ],
+  "earth": [
+   31,
+   18
+  ]
+ },
+ "entities": [
+  {
+   "id": "p7",
+   "type": "plate",
+   "x": 20,
+   "y": 7,
+   "weight": "heavy",
+   "targets": [
+    "lift",
+    "x_gate",
+    "mouth"
+   ]
+  },
+  {
+   "id": "p8",
+   "type": "plate",
+   "x": 20,
+   "y": 8,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p9",
+   "type": "plate",
+   "x": 20,
+   "y": 9,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p10",
+   "type": "plate",
+   "x": 20,
+   "y": 10,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p11",
+   "type": "plate",
+   "x": 20,
+   "y": 11,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p12",
+   "type": "plate",
+   "x": 20,
+   "y": 12,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p13",
+   "type": "plate",
+   "x": 20,
+   "y": 13,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p14",
+   "type": "plate",
+   "x": 20,
+   "y": 14,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p15",
+   "type": "plate",
+   "x": 20,
+   "y": 15,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p16",
+   "type": "plate",
+   "x": 20,
+   "y": 16,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p17",
+   "type": "plate",
+   "x": 20,
+   "y": 17,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "p18",
+   "type": "plate",
+   "x": 20,
+   "y": 18,
+   "weight": "heavy",
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "notch",
+   "type": "plate",
+   "x": 20,
+   "y": 19,
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "lift",
+   "type": "elevator",
+   "x": 20,
+   "y": 19,
+   "w": 1,
+   "path": [
+    [
+     20,
+     19
+    ],
+    [
+     20,
+     8
+    ]
+   ],
+   "mode": "powered",
+   "speed": 3
+  },
+  {
+   "id": "k",
+   "type": "lever",
+   "x": 26,
+   "y": 9,
+   "on": true,
+   "targets": [
+    "s_gate",
+    "c_door"
+   ]
+  },
+  {
+   "id": "mouth",
+   "type": "door",
+   "x": 21,
+   "y": 7,
+   "h": 1
+  },
+  {
+   "id": "s_gate",
+   "type": "door",
+   "x": 21,
+   "y": 16,
+   "h": 3,
+   "invert": true
+  },
+  {
+   "id": "f_plate",
+   "type": "plate",
+   "x": 28,
+   "y": 9,
+   "targets": [
+    "c_door"
+   ]
+  },
+  {
+   "id": "he",
+   "type": "plate",
+   "x": 33,
+   "y": 7,
+   "weight": "heavy",
+   "targets": [
+    "c_door",
+    "x_gate"
+   ]
+  },
+  {
+   "id": "c_door",
+   "type": "door",
+   "x": 17,
+   "y": 16,
+   "h": 1,
+   "required": 3
+  },
+  {
+   "id": "x_gate",
+   "type": "door",
+   "x": 35,
+   "y": 5,
+   "h": 3,
+   "required": 2,
+   "latch": true
+  },
+  {
+   "id": "gale",
+   "type": "fan",
+   "x": 23,
+   "y": 9,
+   "w": 1,
+   "h": 10,
+   "strength": 2
+  },
+  {
+   "id": "gale_top",
+   "type": "fan",
+   "x": 23,
+   "y": 4,
+   "w": 1,
+   "h": 4,
+   "strength": 2
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 8,
+   "y": 13,
+   "rolls": true
+  },
+  {
+   "id": "gem_earth",
+   "type": "gem",
+   "element": "earth",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 32,
+   "y": 6
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 36,
+   "y": 6
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 37,
+   "y": 6
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 38,
+   "y": 6
+  }
+ ]
+}

@@ -5302,6 +5302,49 @@
   ]
  },
  {
+  "id": "deadweight",
+  "name": "Deadweight",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-stone-is-cocked-by-earth-and-launched-after-him",
+  "ideas": [
+   "cocked-before-its-mover-leaves",
+   "cargo-seals-its-own-lift",
+   "gale-is-one-way-by-weight",
+   "twist-order"
+  ],
+  "order": 456,
+  "line": "a stone that has to be *cocked* by the only player who can push it and then *launched after him*, because the one-seat lift keeps whatever heavy thing it carries to the top (idea key `cocked-before-its-mover-leaves`, coined here).",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:lever",
+   "ent:plate",
+   "opt:elevator:powered",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:latch",
+   "opt:required:2",
+   "opt:required:3",
+   "opt:rolling-boulder",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "deposit_custodian",
   "name": "Deposit Custodian",
   "source": "mine",
