@@ -2,15 +2,14 @@
 
 ## Design
 One rolling stone is the counterweight at both ends of a pulley: released from hill A it sinks pan A
-and lifts Fire on pan B; Earth must then haul it (over the pool Water freezes) up a ramp to hill B
-and stand on the emptied pan A, so Fire's release sends the stone onto pan B and lifts Earth home.
+and lifts Fire on pan B; Earth then hauls it (over the pool Water freezes) up a ramp to hill B and
+stands on the emptied pan A, so Fire's release sends the stone onto pan B and lifts Earth home.
 
 ## What passes
-level.json validates (generator: scratchpad hillside_hoist/gen.mjs, layout copied in DESIGN.md).
+Full solution runs: solved in 18.3 s, no deaths (generator in scratchpad hillside_hoist/gen.mjs).
 
 ## What fails
-No solution.mjs yet.
+`co-op: the others finish without earth (it waited at its exit from the start)`; also under 20 s.
 
 ## Next
-Write solution.mjs (Fire rides B, Water pulls the hill lever then slips through the sluice while
-the stone is down and freezes the pool, Earth pushes the stone to door B and stands on pan A).
+Make the ride-1 release a heavy plate (Earth only); add a real further phase and gems; NOTES, shortcuts, recovery.
