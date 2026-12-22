@@ -15,10 +15,14 @@ its tip and a body pinned at a wall stops it, but no puzzle came of it), lifts r
 through each other).
 
 ## What passes
-level.json validates (generator: scratchpad send_and_fetch/gen.mjs; the map is three storeys).
+`check`: solved in 43.6 s, no deaths, all four needed. Map: start hall (mist bay + scale, door with a
+sludge sill), behind the door a ladder of gratings with the torch's pool off the first one; middle hall
+(mud bay + pad, grating into the one-tile lake corridor that leads to the 2.7 gale; turbine lift's foot
+in a one-tile nook); top hall (lava bay + turbine, exits). Generator: scratchpad send_and_fetch/gen.mjs.
 
 ## What fails
-Nothing built yet.
+Nothing in check. Not yet done: gems, shortcuts, NOTES, meta, recovery.mjs, novelty, par 2x.
 
 ## Next
-solution.mjs (companion-style, after shoulder_round), then check.
+Gems (tools/gem-spots.mjs), shortcut scripts (boost up the lift shaft, stacks into the corridor, Air
+gliding to the keys, head-hold of the door), NOTES/meta/recovery.
