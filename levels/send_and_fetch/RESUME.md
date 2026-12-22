@@ -15,10 +15,10 @@ its tip and a body pinned at a wall stops it, but no puzzle came of it), lifts r
 through each other).
 
 ## What passes
-Design only.
+level.json validates (generator: scratchpad send_and_fetch/gen.mjs; the map is three storeys).
 
 ## What fails
 Nothing built yet.
 
 ## Next
-Generator script in the scratchpad, level.json, then solution.mjs.
+solution.mjs (companion-style, after shoulder_round), then check.
