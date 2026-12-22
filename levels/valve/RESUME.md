@@ -7,7 +7,7 @@ Water + Air, motor off. A breeze drop shaft whose foot is a one-tile well of Wat
 check: no problems, 26.0 s, par 55 s, 2/2 gems, 3 shortcuts fail for the right reasons. recovery.mjs: 5/5. novelty: PASS (invented). audit --fast: ok. NOTES.md, meta.json (order 462), idea key in tools/ideas.mjs.
 
 ## What fails
-Nothing known. tools/build.mjs and tools/catalog.mjs still to run and commit.
+Nothing. build.mjs and catalog.mjs run and committed.
 
 ## Next
-Run node tools/build.mjs and node tools/catalog.mjs, commit everything, push.
+Finished. Optional later: `node kit.mjs solo valve` (never a design goal).
