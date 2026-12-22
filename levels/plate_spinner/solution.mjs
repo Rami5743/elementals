@@ -1,25 +1,27 @@
 // Plate Spinner: Air keeps two turbine clocks spinning so the slow lift carries Fire and Water up;
-// up top Water freezes the pool, Fire lights the torch, and the torch starts the breeze that brings
-// Air up after them.
+// up top Water wades the pool and freezes it from the far bank, Fire crosses and lights the torch,
+// and the torch starts the breeze that brings Air up after them. Water holds the ice for Air too.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until } from '../../kit.mjs';
 
 const LIFT_TOP = 5 * TILE;
 const liftUp = (c) => c.ent('lift').s.y <= LIFT_TOP;
-const ridersOff = (c) => c.player('fire').x > 23 * TILE && c.player('water').x < 19 * TILE;
+const ridersOff = (c) => c.player('fire').x > 22.6 * TILE && c.ent('pad').s.on === 1;
+const allHome = (c) => c.state.players.every((p) => p.inDoor);
 
-/** Run to the turbine at tile x (touching it winds it). */
-function* wind(c, x) {
-  yield* go(c, x, { tol: 6 });
-}
-
-/** Air: spin both turbines in turn until `done`. */
+/** Air: spin both turbines in turn (touching one winds it) until `done`. */
 function* juggle(c, done) {
   let side = 0;
   for (let n = 0; n < 40 && !done(c); n++) {
-    yield* wind(c, side ? 4 : 16);
+    yield* go(c, side ? 4 : 16, { tol: 6 });
     side ^= 1;
   }
   if (!done(c)) throw new Error('juggle never finished');
+}
+
+/** A full jump to the right that steers until landing past tile x. */
+function* hopTo(c, x) {
+  for (let t = 0; t < 12; t++) yield IN_RIGHT | IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1 && c.tx >= x - 0.5, IN_RIGHT, 300, `${c.me.element} to land past ${x}`);
 }
 
 /** Ride a fan straight up at tile x until the feet are above row `row`, then step to tile `to`. */
@@ -34,25 +36,26 @@ const aboard = (c, el) => {
   return p.x >= 20 * TILE && p.x + 22 <= 22 * TILE && p.grounded === 1;
 };
 
-function* fire(c) {
+function* water(c) {
   yield* go(c, 21);
+  yield* until(c, () => liftUp(c), 0, 3000, 'the lift to reach the top');
+  yield* go(c, 31); // wades her own pool to the freeze pad on the far bank
+  yield* until(c, () => c.player('air').x > 32 * TILE, 0, 3000, 'Air to cross the ice');
+  yield* go(c, 34);
+  yield* until(c, () => allHome(c), 0, 3000, 'everyone home');
+}
+
+function* fire(c) {
+  yield* until(c, () => aboard(c, 'water'), 0, 900, 'Water to board');
+  yield* go(c, 20.3, { tol: 4 });
   yield* until(c, () => liftUp(c), 0, 3000, 'the lift to reach the top');
   yield* go(c, 23);
   yield* until(c, () => c.ent('pool').s.on === 1, 0, 1200, 'the pool to freeze');
-  yield* go(c, 31);
+  yield* go(c, 30);
+  yield* hopTo(c, 32.5); // over Water on the pad
   yield* until(c, () => c.ent('torch').s.on === 1, IN_RIGHT, 120, 'the torch');
-  yield* go(c, 34);
-  yield* until(c, () => false || c.me.inDoor === 1 && c.state.players.every((p) => p.inDoor), 0, 3000, 'everyone home');
-}
-
-function* water(c) {
-  yield* until(c, () => aboard(c, 'fire'), 0, 900, 'Fire to board');
-  yield* go(c, 20.3, { tol: 4 });
-  yield* until(c, () => liftUp(c), 0, 3000, 'the lift to reach the top');
-  yield* go(c, 17);
-  yield* until(c, () => c.ent('torch').s.on === 1 && c.player('fire').x > 30 * TILE, 0, 1500, 'Fire to light the torch');
-  yield* go(c, 36);
-  yield* until(c, () => c.state.players.every((p) => p.inDoor), 0, 3000, 'everyone home');
+  yield* go(c, 38);
+  yield* until(c, () => allHome(c), 0, 3000, 'everyone home');
 }
 
 function* air(c) {
@@ -60,8 +63,12 @@ function* air(c) {
   yield* juggle(c, (c2) => liftUp(c2) && ridersOff(c2));
   yield* until(c, () => c.ent('breeze').s.on === 1, 0, 1500, 'the breeze');
   yield* rideUp(c, 2, 4, 3.6);
-  yield* go(c, 5);
-  yield* until(c, () => c.state.players.every((p) => p.inDoor), 0, 3000, 'everyone home');
+  yield* go(c, 18);
+  yield* hopTo(c, 23); // over the lift shaft, open again now the lift has sunk
+  yield* go(c, 30);
+  yield* hopTo(c, 32.5); // over Water on the pad
+  yield* go(c, 36);
+  yield* until(c, () => allHome(c), 0, 3000, 'everyone home');
 }
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -76,8 +83,8 @@ export const solutions = {
   roles: {
     'fire,water,air': {
       fire: 'Rides the lift up, crosses the frozen pool and lights the torch that starts the breeze for Air.',
-      water: 'Rides the lift up and holds the freeze pad so Fire can cross the pool.',
-      air: 'Stays at the bottom and keeps both turbines spinning, running between them, until the lift is up; then rides the breeze.',
+      water: 'Rides the lift up, wades her pool and holds the freeze pad on its far bank for Fire and then for Air.',
+      air: 'Stays at the bottom and keeps both turbines spinning, running between them, until the lift is up; then rides the breeze and crosses the ice.',
     },
   },
 };

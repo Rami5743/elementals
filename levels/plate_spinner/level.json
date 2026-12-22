@@ -98,7 +98,7 @@
     {
       "id": "pad",
       "type": "freezepad",
-      "x": 17,
+      "x": 31,
       "y": 4,
       "targets": [
         "pool"
@@ -115,7 +115,7 @@
     {
       "id": "torch",
       "type": "torch",
-      "x": 31,
+      "x": 33,
       "y": 4,
       "targets": [
         "breeze"
@@ -133,19 +133,19 @@
     {
       "type": "exit",
       "element": "air",
-      "x": 5,
+      "x": 36,
       "y": 3
     },
     {
       "type": "exit",
       "element": "fire",
-      "x": 34,
+      "x": 38,
       "y": 3
     },
     {
       "type": "exit",
       "element": "water",
-      "x": 36,
+      "x": 34,
       "y": 3
     }
   ]

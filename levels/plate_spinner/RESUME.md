@@ -10,7 +10,7 @@ races across before the first one runs down (the other order fails). Group: Fire
 motor ON. Fall into the pit = climb back out, nothing lost.
 
 ## What passes
-check passes (21.7 s, no gems yet): lift on two turbines (required 2), Air juggles, pool+pad, torch -> breeze.
+check passes (27.9 s, no gems yet): lift on two turbines (required 2), Air juggles; Water holds the far-bank pad for Fire and later Air; torch -> breeze.
 
 ## What fails
 Nothing in check. Too short (<30 s), no gems, no shortcuts, no meta.json/NOTES yet.
