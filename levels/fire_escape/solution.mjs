@@ -231,3 +231,9 @@ export const solutions = {
     },
   },
 };
+
+// Phases, shared with recovery.mjs.
+export {
+  upTheLedges, waterIntoThePit, waterHome, earthToTheBank, earthOnTheKey, fireToTheBank,
+  fireFetchesWater, fireHome, rideTheGale,
+};

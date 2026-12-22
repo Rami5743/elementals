@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 368 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 369 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (125)
@@ -669,7 +669,7 @@ Totals: 79 campaign levels, 368 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (126)
+## 3 players — this repo (127)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1172,6 +1172,10 @@ Totals: 79 campaign levels, 368 in this repo, of which 11 now ship in the campai
   - idea: one rolling stone as the counterweight at *both* ends of a rope. It reaches the rope only by rolling down a hill onto whichever pan is raised under that hill's chute. Dropped on pan A, it lifts Fire on pan B. Hauled round to the hill over pan B, its second fall lifts Earth on pan A, the pan he has just emptied.
   - ideas: one-stone-falls-on-both-pans, twist-backwards, twist-order
   - features: ent:boulder ent:door ent:freezepad ent:lever ent:plate ent:pool ent:pulley opt:heavy-plate opt:pool-timed opt:required:2 opt:rolling-boulder opt:seesaw-range tile:mud tile:slope tile:sludge tile:water
+- **Fire Escape** `fire_escape` (3p: fire+water+earth) core=`fire-rides-earth-through-the-trapdoor-and-back-through-the-gate-to-wade-the-freezer-out` challenge=mind par=3300
+  - idea: a trapdoor that opens only for Earth with a rider on his head (a heavy plate on it and a light plate hung a body higher, both required), so the heavy player can never go down without a passenger and the light one never without him.
+  - ideas: trapdoor-opens-only-under-a-loaded-earth, bridge-maker-stranded-below, gale-waits-for-the-pit-and-the-key, twist-backwards
+  - features: ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-all opt:heavy-plate opt:invert:fan opt:pool-timed opt:required:2 opt:wide-door tile:lava tile:one-way tile:water
 
 ## 3 players — campaign (30)
 

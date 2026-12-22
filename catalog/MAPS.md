@@ -20490,3 +20490,55 @@ Entities:
   X  exit_15      exit       at (38,14)  fire
   X  exit_16      exit       at (1,12)  water
 ```
+
+## Fire Escape (`fire_escape`) — 3p, core `fire-rides-earth-through-the-trapdoor-and-back-through-the-gate-to-wade-the-freezer-out`
+
+```
+Fire Escape (fire_escape) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #............##################......^##
+ 4  #............##################XX.X..^##
+ 5  #............##################XX.X..^##
+ 6  #............########################^##
+ 7  #............########################^##
+ 8  #............##########..*.........##^##
+ 9  #............##########..........pp##^##
+10  #................................pp##^##
+11  #.......=====#WWWWWWWW###########DD##^##
+12  #............###############.........^##
+13  #....====....###############.........^##
+14  #..@.@....@...........*#####.........^##
+15  #############WWWWWW....#####.......*.^##
+16  ###################..!.....D.........^##
+17  ###################pp!p....D....pppp.^##
+18  #######################LLLL#############
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (3,14)  earth (5,14)  water (10,14)
+Entities:
+  W  lake         pool       at (14,11)  8x1  <- pad  duration 600
+  f  pad          freezepad  at (19,17)  4x1  -> lake
+  p  pit          plate      at (19,17)  4x1  -> gale
+  D  trap         door       at (33,11)  2x1  <- feet, head (needs 2)
+  p  feet         plate      at (33,10)  2x1  -> trap  weight heavy
+  p  head         plate      at (33,9)  2x1  -> trap
+  p  key          plate      at (32,17)  4x1  -> gate, gale  weight heavy
+  ^  gale         fan        at (37,3)  1x15  <- pit, key  strength 2.7  invert
+  D  gate         door       at (27,16)  1x2  <- key
+  !  cp           checkpoint at (21,16)
+  "  sign_10      sign       at (28,12)  "The gale blows only while"
+  "  sign_11      sign       at (28,13)  "the key and the pit are empty."
+  *  gem_fire     gem        at (22,14)  fire
+  *  gem_water    gem        at (35,15)  water
+  *  gem_earth    gem        at (25,8)  earth
+  X  exit_15      exit       at (34,4)  water
+  X  exit_16      exit       at (32,4)  fire
+  X  exit_17      exit       at (31,4)  earth
+```

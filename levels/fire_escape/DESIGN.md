@@ -52,3 +52,9 @@ is backwards through the exit gate.
   for Fire alone); it needs the stack.
 - "Fire and Earth cross, then Water comes back over the lake": she cannot leave the pit.
 - "Earth goes home as soon as he lands": G shuts on the pair in the tunnel; he steps back onto R.
+
+## v3 (built)
+The exits moved up to a room reached only by a 2.7 gale from the lower hall, wired inverted to the
+key and to a plate covering the pit floor: it blows only once the gate is let go and nobody is
+left in the pit. Earth rises only on a light partner's head, so Fire, who rode Earth down, carries
+him up. The freeze pad covers the whole pit floor. See NOTES.md for the finished level.

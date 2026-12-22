@@ -2,15 +2,15 @@
 
 ## Design
 Water freezes the lake from a pit she cannot leave; Fire rides Earth through a trapdoor that opens
-only for Earth with a rider, Earth lands on the gate key, and Fire walks back through the exit gate
-and wades Water out on his head through the lava. Letting go of the key stills the gate and
-starts the gale home, which lifts Earth only on Fire's head.
+only for Earth with a rider, Earth lands on the gate key, Fire walks back through the exit gate and
+wades her out through his lava, and letting go of the key starts the gale that lifts Earth home on Fire's head.
 
 ## What passes
-check: No problems, solved in 24.8 s (gale-home phase added), no gems yet, all three essential.
+check: No problems (26.3 s, par 55 s, 3/3 gems, all three essential, 3 shortcuts fail for the right
+reason); recovery.mjs 4/4; novelty PASS (invented); audit --fast ok; build.mjs and catalog.mjs run.
 
 ## What fails
-Nothing fails. Still under 30 s; no gems, shortcuts, recovery.mjs or NOTES.md yet.
+Nothing known. Under 30 s: NOTES.md names the phases tried and why they were dropped.
 
 ## Next
-Gems (tools/gem-spots.mjs), shortcut scripts, recovery.mjs, NOTES.md, meta.json, par.
+Done.
