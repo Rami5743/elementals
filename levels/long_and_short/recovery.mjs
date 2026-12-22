@@ -10,14 +10,15 @@
 //    the long way (cave, chute, belt, ladder) and, if the stone came round with him, they throw again.
 // 3. Fire presses the clock for the second throw before Earth has loaded the stone: the mouth shuts
 //    in front of it, Earth pushes in vain, the clock runs out, Earth loads, Fire presses again.
-// 4. Fire walks the empty chute during the long throw and off the edge into the cave: he follows the
-//    stone down into the return corridor and climbs the ladder beside the lift, which is the
-//    players' way out of there (the lift only answers to a heavy load).
+// 4. Earth climbs down the ladder beside the lift during the long throw and stands on the return
+//    belt, on the plate that calls the lift, as the stone comes round: the lift comes down for him,
+//    the stone still gets aboard (or he is pushed into the pocket under the landing, which opens onto
+//    the ladder), and he climbs back up the ladder.
 import fs from 'node:fs';
-import { Director, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait } from '../../kit.mjs';
+import { Director, IN_INTERACT, IN_LEFT, IN_RIGHT, TILE, drop, go, until, wait } from '../../kit.mjs';
 import {
   stone, stoneUp, stoneLoaded, hatchOpen, homeOpen, liftUp,
-  load, home, toClock, press, race, brakeAndRelease, longWayUp, climbLadder,
+  load, home, toClock, press, race, brakeAndRelease, longWayUp, climbLadder, centre,
 } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
@@ -35,9 +36,9 @@ function* earthKeepsLoading(c) {
   yield* home(c, 38);
 }
 
-/** Fire, from the lip or the chute: back up the empty chute to the bay, then to the clock. */
+/** Fire, from the lip: home the long way (the chute is sealed from below), then to the clock. */
 function* fireBackToClock(c) {
-  yield* until(c, () => c.tx >= 30 && c.bottom === 6 * TILE, IN_RIGHT, 900, 'up the chute to the bay');
+  yield* longWayUp(c);
   yield* toClock(c);
 }
 
@@ -103,21 +104,20 @@ const traps = {
       yield* fireShortThrow(c);
     },
   },
-  'Fire wanders into the cave during the long throw': {
-    earth: earthKeepsLoading,
+  'Earth climbs down the ladder and stands on the return belt as the stone comes round': {
+    earth: function* (c) {
+      yield* until(c, () => c.ent('clock').s.on === 1, 0, 900, 'the long throw');
+      yield* centre(c, 32.5);
+      for (let i = 0; i < 7; i++) { yield* drop(c); yield* until(c, () => c.me.grounded, 0, 120, 'a ledge'); }
+      yield* until(c, () => c.bottom >= 19 * TILE && c.me.grounded, 0, 200, 'the foot of the ladder');
+      // into the corridor, against the belt, right in the stone's way and on the call plate
+      yield* until(c, () => stone(c).y < 10 * TILE || c.state.tick > 1500, IN_LEFT, 1500, 'the stone to come round');
+      yield* climbLadder(c);
+      yield* earthKeepsLoading(c);
+    },
     fire: function* (c) {
       yield* toClock(c);
       yield* press(c);
-      yield* until(c, () => c.ent('clock').s.on === 0, 0, 900, 'the clock to run out');
-      yield* go(c, 30);                              // down off the road, into the empty chute
-      yield* until(c, () => c.tx < 18, IN_LEFT, 900, 'down the chute');
-      // off the edge, through the cave, down the chute onto the return belt, behind the stone
-      yield* until(c, () => c.tx < 11.6 && c.bottom > 15 * TILE, IN_LEFT, 600, 'down into the cave');
-      yield* until(c, () => c.bottom >= 19 * TILE && c.me.grounded, IN_LEFT, 300, 'down the chute');
-      // the belt carries him to the lift; if the stone is waiting on the landing, hop onto it
-      yield* climbLadder(c);
-      yield* until(c, () => stoneLoaded(c), 0, 3000, 'Earth to load the stone again');
-      yield* toClock(c);
       yield* until(c, () => hatchOpen(c), 0, 1200, 'the hatch');
       yield* fireShortThrow(c);
     },

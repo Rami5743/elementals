@@ -6,13 +6,13 @@
 // of the cave; the return belt and the lift bring it back up to Earth. The second throw is the
 // short one: Fire stops the stone at the foot, then jumps up out of its way, and it trickles off
 // the lip onto the short ledge, whose plate opens the way home.
-import { IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, drop } from '../../kit.mjs';
+import { IN_DOWN, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, drop } from '../../kit.mjs';
 
 export const stone = (c) => c.ent('stone').s;
 export const hatchOpen = (c) => c.ent('hatch').s.open >= 32;
 export const liftUp = (c) => c.ent('lift').s.y <= 6 * TILE;
 export const stoneUp = (c) => stone(c).y < 6 * TILE - 20 && stone(c).x >= 30.5 * TILE && liftUp(c);
-export const stoneLoaded = (c) => stone(c).x < 30 * TILE - 4 && stone(c).y < 6 * TILE && stone(c).x > 21 * TILE;
+export const stoneLoaded = (c) => stone(c).x < 30 * TILE - 4 && stone(c).y < 6 * TILE && stone(c).x > 21 * TILE && stone(c).vx === 0;
 export const stoneAtFoot = (c) => stone(c).x < 18.5 * TILE && stone(c).vx === 0 && stone(c).y < 9 * TILE && stone(c).x > 17 * TILE;
 export const homeOpen = (c) => c.ent('home').s.open >= 60;
 
@@ -25,11 +25,25 @@ export function* load(c) {
   yield* go(c, 33);
 }
 
-/** Earth: while the stone goes the long way round, down the empty chute for the gem and back. */
+/** Stand centred on tile x (to drop through a one-tile ledge without catching its neighbours). */
+export function* centre(c, x) {
+  for (let t = 0; t < 400; t++) {
+    const d = x * TILE - c.cx;
+    if (Math.abs(d) < 3 && c.me.grounded && Math.abs(c.me.vx) < 0.5) return;
+    yield Math.abs(d) < 3 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+  throw new Error(`${c.me.element} could not centre on ${x} (at ${c.tx.toFixed(2)})`);
+}
+
+/** Earth: while the stone goes the long way round, down the ladder well for the gem and back up. */
 export function* earthGem(c) {
-  yield* until(c, () => c.ent('clock').s.on === 0 && stone(c).y > 12 * TILE, 0, 1200, 'the chute to empty');
-  yield* go(c, 19.3);
-  yield* go(c, 29.6);
+  yield* until(c, () => c.player('fire').y < 4 * TILE, 0, 600, 'Fire up on his road');
+  yield* centre(c, 32.5);
+  for (const row of [7, 9, 11]) {
+    yield* drop(c);
+    yield* until(c, () => c.me.grounded && c.bottom === row * TILE, 0, 120, `down onto the ledge at row ${row}`);
+  }
+  yield* climbLadder(c);
 }
 
 /** Earth: wait for the stone to come back up the lift. */
@@ -100,11 +114,15 @@ export function* climbLadder(c) {
 }
 
 /** Fire, on the ledge, the lip or in the cave: home the long way, the stone's way. */
-export function* longWayUp(c) {
+export function* longWayUp(c, opts = {}) {
   if (c.bottom === 8 * TILE) {
     yield* drop(c);
     yield* until(c, () => c.me.grounded && c.bottom === 10 * TILE, 0, 120, 'back on the lip');
   }
+  // off the lip's edge onto the short ledge (or the stone lying on it), then a leap out over the
+  // cave for the gem, and down to the chute
+  yield* until(c, () => c.me.grounded && c.bottom > 10 * TILE, IN_LEFT, 300, 'down onto the short ledge');
+  if (opts.gem && c.tx > 13) yield* jump(c, -1, { hold: 30, steerUntil: 11.5 });
   yield* until(c, () => c.tx < 11.6 && c.bottom > 15 * TILE, IN_LEFT, 600, 'down into the cave');
   yield* until(c, () => c.bottom >= 19 * TILE && c.me.grounded, IN_LEFT, 300, 'down the chute');
   yield* climbLadder(c);
@@ -129,7 +147,7 @@ export const fire = function* (c) {
   yield* press(c);                       // the short throw
   yield* race(c);
   yield* brakeAndRelease(c);
-  yield* longWayUp(c);                   // through the cave for the gem
+  yield* longWayUp(c, { gem: true });    // through the cave, with a leap for the gem
   yield* home(c, 36);
 };
 
@@ -190,9 +208,9 @@ const firePressesFirst = function* (c) {
   yield* home(c, 36);
 };
 
-// 4. Earth stands in for the stone: down the empty chute after the long throw and onto the short
-//    ledge himself, so the home hatch opens; Fire drops into home. Earth is not home, and the
-//    hatch shuts the moment he steps off the plate.
+// 4. Earth stands in for the stone: after the long throw he tries to walk down the feed and the
+//    chute to stand on the short ledge himself. The feed is sealed to walkers: the mouth is open
+//    only while the gate behind it is shut, and the gate only while the mouth is.
 const earthOnTheShortLedge = function* (c) {
   yield* until(c, () => c.ent('clock').s.on === 0 && stone(c).y > 12 * TILE, 0, 1200, 'the chute to empty');
   yield* until(c, () => c.ent('short').s.on === 1 && c.me.grounded, IN_LEFT, 600, 'onto the short ledge');
@@ -212,6 +230,37 @@ const fireDropsHomeEarly = function* (c) {
   yield* home(c, 36);
 };
 
+// 5. Earth lets the stone go himself: after the long throw Fire waits at the foot, and Earth pushes
+//    the stone along the idle feed and over the crest. The gate behind the mouth is shut whenever
+//    the clock is not running, so the stone goes no further than the mouth.
+const earthPushesItThrough = function* (c) {
+  yield* awaitStone(c);
+  yield* until(c, () => c.player('fire').bottom === 10 * TILE || c.player('fire').y > 9 * TILE, 0, 2000, 'Fire at the foot');
+  yield* until(c, () => c.me.grounded && c.me.x > stone(c).x + 30, IN_RIGHT, 300, 'behind the stone');
+  yield* until(c, () => stone(c).x < 22 * TILE, IN_LEFT, 1500, 'the stone pushed along the feed to the crest');
+  yield* wait(c, 3000);
+};
+const fireWaitsAtTheFoot = function* (c) {
+  yield* toClock(c);
+  yield* press(c);
+  yield* until(c, () => hatchOpen(c) && stoneUp(c), 0, 2000, 'the stone back up');
+  yield* race(c);
+  yield* brakeAndRelease(c);
+  yield* longWayUp(c);
+  yield* home(c, 36);
+};
+
+// 6. Fire tries to get from his road down into the feed through the lava over the gate (the gate's
+//    column is open above it, so check reports it as jumpable). A liquid is a floor to its owner:
+//    Fire stands on the lava and cannot sink through it, and from inside the one-tile feed nobody
+//    can jump at all.
+const fireIntoTheFeed = function* (c) {
+  yield* toClock(c);
+  yield* go(c, 28);
+  yield* until(c, () => c.bottom >= 6 * TILE, IN_DOWN, 600, 'down through the lava into the feed');
+};
+const earthIdles = function* (c) { yield* wait(c, 3000); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -223,6 +272,8 @@ export const solutions = {
         { name: 'Fire brakes the first throw (the hatch is shut until the stone has gone long)', scripts: { earth: earthWaits, fire: fireBrakesTheFirst }, maxTicks: 4000 },
         { name: 'Fire presses first and waits at the foot; Earth loads afterwards', scripts: { earth: earthLoadsLate, fire: firePressesFirst }, maxTicks: 6000 },
         { name: 'Earth stands on the short ledge instead of the stone', scripts: { earth: earthOnTheShortLedge, fire: fireDropsHomeEarly }, maxTicks: 6000 },
+        { name: 'Earth pushes the stone along the idle feed while Fire waits at the foot', scripts: { earth: earthPushesItThrough, fire: fireWaitsAtTheFoot }, maxTicks: 6000 },
+        { name: 'Fire sinks through the lava over the gate into the feed', scripts: { earth: earthIdles, fire: fireIntoTheFeed }, maxTicks: 2000 },
       ],
     },
   ],

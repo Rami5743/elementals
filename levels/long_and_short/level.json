@@ -9,7 +9,7 @@
       "fire"
     ]
   ],
-  "parTicks": 3900,
+  "parTicks": 3300,
   "tiles": [
     "########################################",
     "########################################",
@@ -61,7 +61,8 @@
       "duration": 420,
       "targets": [
         "feed",
-        "mouth"
+        "mouth",
+        "gate"
       ]
     },
     {
@@ -70,7 +71,7 @@
       "x": 22,
       "y": 6,
       "w": 8,
-      "speed": -1
+      "speed": -1.25
     },
     {
       "id": "mouth",
@@ -80,6 +81,14 @@
       "w": 1,
       "h": 1,
       "invert": true
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 28,
+      "y": 5,
+      "w": 1,
+      "h": 1
     },
     {
       "id": "edge",
@@ -168,15 +177,15 @@
       "id": "gem_earth",
       "type": "gem",
       "element": "earth",
-      "x": 19,
-      "y": 7
+      "x": 32,
+      "y": 10
     },
     {
       "id": "gem_fire",
       "type": "gem",
       "element": "fire",
-      "x": 11,
-      "y": 15
+      "x": 12,
+      "y": 10
     },
     {
       "id": "exit_fire",
