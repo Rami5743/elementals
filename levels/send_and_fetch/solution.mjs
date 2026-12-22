@@ -69,8 +69,8 @@ function* galeUp(c) {
   yield* until(c, () => c.me.grounded === 1 && onRow(c, c.me.element, 4), IN_LEFT, 600, 'landing in the top hall');
 }
 
-const earth = function* (c) {
-  // Start: onto Air's head; she carries him into the mist bay
+/** Start hall: Earth rides Air to the scale, then climbs to the middle floor (x27). */
+function* earthStart(c, x = 27) {
   yield* go(c, 32);
   yield* waitFlag(c, 'air_ready');
   yield* climbOnto(c, 'air');
@@ -79,14 +79,19 @@ const earth = function* (c) {
   yield* until(c, () => c.bottom === 19 * T, IN_LEFT, 120, 'stepping off Air');
   c.flag('earth_off_air');
   yield* waitFlag(c, 'fw_up');
-  yield* until(c, () => P(c, 'air').x < 9 * T, 0, F, 'Air through the door');
+  yield* until(c, () => P(c, 'air').x < 9 * T || c.has('air_stays'), 0, F, 'Air through the door');
   yield* hopSillWest(c);
-  yield* climbStairs(c, 27);
+  yield* climbStairs(c, x);
+}
+
+const earth = function* (c) {
+  yield* earthStart(c);
   // Middle: carry Water into the mud bay
   c.flag('earth_ready');
   yield* waitFlag(c, 'water_on_earth');
   yield* go(c, 32);
   yield* waitFlag(c, 'fa_up');
+  yield* go(c, 33);   // Earth's gem, at the dead end of his mud
   yield* go(c, 28);
   yield* waitFlag(c, 'water_off_earth');
   yield* go(c, 14);
@@ -97,16 +102,22 @@ const earth = function* (c) {
   yield* go(c, 22);
 };
 
-const air = function* (c) {
+/** Start hall: Air carries Earth to the scale, then climbs to the middle floor (x21). */
+function* airStart(c) {
   yield* go(c, 34);
   c.flag('air_ready');
   yield* waitFlag(c, 'earth_on_air');
   yield* go(c, 37);
   yield* until(c, () => lit(c), 0, F, 'the torch');
+  yield* go(c, 38);   // Air's gem, at the dead end of her mist
   yield* go(c, 33);
   yield* waitFlag(c, 'earth_off_air');
   yield* hopSillWest(c);
   yield* climbStairs(c, 21);
+}
+
+const air = function* (c) {
+  yield* airStart(c);
   yield* intoCorridor(c, 23);
   yield* galeUp(c);
   c.flag('fa_up');
@@ -121,7 +132,8 @@ const air = function* (c) {
   yield* go(c, 21);
 };
 
-const water = function* (c) {
+/** Start hall: Water carries Fire to the torch, then climbs to the middle floor (x29). */
+function* waterStart(c) {
   yield* until(c, () => doorOpen(c), 0, F, 'the door');
   yield* until(c, () => P(c, 'fire').x < 9 * T && grounded(c, 'fire'), 0, F, 'Fire through the door');
   yield* hopSillWest(c);
@@ -132,10 +144,15 @@ const water = function* (c) {
   yield* waitFlag(c, 'fire_on_water');
   yield* go(c, 2);
   yield* until(c, () => lit(c), 0, 120, 'the torch to light');
+  yield* go(c, 1);    // Water's gem, at the dead end of her pool
   yield* go(c, 5.4);
   yield* waitFlag(c, 'fire_off_water');
   yield* climbStairs(c, 29, 5.4);
   c.flag('fw_up');
+}
+
+const water = function* (c) {
+  yield* waterStart(c);
   yield* waitFlag(c, 'earth_ready');
   yield* climbOnto(c, 'earth');
   c.flag('water_on_earth');
@@ -148,7 +165,8 @@ const water = function* (c) {
   yield* go(c, 23);
 };
 
-const fire = function* (c) {
+/** Start hall: Fire rides Water to the torch, then climbs to the middle floor (x21). */
+function* fireStart(c) {
   yield* until(c, () => doorOpen(c), 0, F, 'the door');
   yield* hopSillWest(c);
   yield* go(c, 8);
@@ -163,6 +181,10 @@ const fire = function* (c) {
   c.flag('fire_off_water');
   yield* until(c, () => onRow(c, 'water', 11), 0, F, 'Water up the stair');
   yield* climbStairs(c, 21, 8);
+}
+
+const fire = function* (c) {
+  yield* fireStart(c);
   yield* intoCorridor(c, 26);
   yield* galeUp(c);
   // Top: carry Air into the lava bay to the turbine
@@ -172,9 +194,124 @@ const fire = function* (c) {
   yield* waitFlag(c, 'earth_on_foot');
   yield* go(c, 2);
   yield* waitFlag(c, 'earth_top');
+  yield* go(c, 1);    // Fire's gem, at the dead end of his lava
   yield* go(c, 7);
   yield* waitFlag(c, 'air_off_fire');
   yield* go(c, 20);
+};
+
+// ---- shortcuts that must fail ------------------------------------------------------------------
+
+const idle = function* (c) { yield* wait(c, 6000); };
+const reachTop = (c, what) => until(c, () => onRow(c, c.me.element, 4), IN_RIGHT, 2400, what);
+
+/** Fire and Air walk the lake with nobody on the pad. */
+const fireNoIce = function* (c) {
+  yield* fireStart(c);
+  yield* intoCorridor(c, 26);
+  yield* reachTop(c, 'fire reaching the top hall without the ice');
+};
+const airNoIce = function* (c) {
+  yield* airStart(c);
+  yield* intoCorridor(c, 23);
+  yield* reachTop(c, 'air reaching the top hall without the ice');
+};
+const earthStays = function* (c) { yield* earthStart(c); yield* idle(c); };
+const waterStays = function* (c) { yield* waterStart(c); yield* idle(c); };
+
+/** Water carries a rider down the grating and along her own lake into the gale. */
+function* waterFerries(c, rider) {
+  yield* waterStart(c);
+  yield* go(c, 23.5);
+  c.flag('ferry_ready');
+  yield* until(c, () => P(c, rider).y + H[rider] === P(c, 'water').y, 0, 2400, rider + ' on Water');
+  yield* wait(c, 30);
+  yield* go(c, 22);   // back onto the grating into the corridor, rider and all
+  yield* until(c, () => onRow(c, 'water', 13), IN_DOWN, 240, 'dropping into the corridor');
+  yield* reachTop(c, 'water carrying ' + rider + ' up the gale');
+}
+const waterFerriesFire = function* (c) { yield* waterFerries(c, 'fire'); };
+const waterFerriesEarth = function* (c) { yield* waterFerries(c, 'earth'); };
+const fireRidesWater = function* (c) {
+  yield* fireStart(c);
+  yield* waitFlag(c, 'ferry_ready');
+  yield* climbOnto(c, 'water');
+  yield* until(c, () => onRow(c, 'fire', 4), 0, 2400, 'fire riding Water up the gale');
+};
+const fireOutOfTheWay = function* (c) { yield* fireStart(c); yield* go(c, 18); yield* idle(c); };
+const earthRidesWater = function* (c) {
+  yield* earthStart(c, 21);
+  yield* waitFlag(c, 'ferry_ready');
+  yield* climbOnto(c, 'water');
+  yield* until(c, () => onRow(c, 'earth', 4), 0, 2400, 'earth riding Water up the gale');
+};
+const airStays = function* (c) { yield* airStart(c); yield* idle(c); };
+/** Air carries Earth to the scale as intended, then stays in the start hall. */
+const airStaysBelow = function* (c) {
+  yield* go(c, 34);
+  c.flag('air_ready');
+  yield* waitFlag(c, 'earth_on_air');
+  yield* go(c, 37);
+  yield* until(c, () => lit(c), 0, F, 'the torch');
+  yield* go(c, 33);
+  yield* waitFlag(c, 'earth_off_air');
+  yield* go(c, 37);
+  c.flag('air_stays');
+  yield* idle(c);
+};
+
+/** A tower at the turbine lift's foot, to boost Earth up its shaft. */
+const fireUnderEarth = function* (c) {
+  yield* fireStart(c);
+  yield* until(c, () => onRow(c, 'earth', 11), 0, F, 'Earth on the middle floor');
+  yield* go(c, 14);
+  c.flag('base_ready');
+  yield* idle(c);
+};
+const earthOnFire = function* (c) {
+  yield* earthStart(c, 12.4);
+  yield* waitFlag(c, 'base_ready');
+  yield* climbOnto(c, 'fire');
+  yield* until(c, () => onRow(c, 'earth', 4), IN_JUMP, 600, 'earth boosted up the lift shaft');
+};
+
+/** No torch: Water props the door with her head over the sludge sill for Air and Earth. */
+const waterProps = function* (c) {
+  yield* until(c, () => doorOpen(c), 0, F, 'the door');
+  yield* go(c, 11.6, { tol: 2 });
+  for (let t = 0; t < 120 && c.me.x >= 351; t++) { yield IN_LEFT; yield* wait(c, 6); }
+  c.flag('propped');
+  yield* idle(c);
+};
+const airLeavesTheScale = function* (c) {
+  yield* go(c, 34);
+  c.flag('air_ready');
+  yield* waitFlag(c, 'earth_on_air');
+  yield* go(c, 37);
+  yield* waitFlag(c, 'propped');
+  yield* wait(c, 60);
+  yield* go(c, 33);
+  c.flag('air_left');
+  yield* waitFlag(c, 'earth_stepped_off');
+  yield* go(c, 14);
+  yield* until(c, () => c.cx < 9 * T, IN_LEFT | IN_JUMP, 600, 'air past the propped door');
+};
+const earthThroughProp = function* (c) {
+  yield* go(c, 32);
+  yield* waitFlag(c, 'air_ready');
+  yield* climbOnto(c, 'air');
+  c.flag('earth_on_air');
+  yield* rideAlong(c, 'air', () => c.has('air_left') && P(c, 'air').x < 34 * T, F);
+  yield* until(c, () => c.bottom === 19 * T, IN_LEFT, 120, 'stepping off Air');
+  c.flag('earth_stepped_off');
+  yield* go(c, 15);
+  yield* until(c, () => c.cx < 9 * T, IN_LEFT | IN_JUMP, 900, 'earth past the propped door');
+};
+const fireGoesOn = function* (c) {
+  yield* until(c, () => doorOpen(c), 0, F, 'the door');
+  yield* hopSillWest(c);
+  yield* climbStairs(c, 24, 8);
+  yield* idle(c);
 };
 
 export const solutions = {
@@ -182,6 +319,13 @@ export const solutions = {
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
+      shortcuts: [
+        { name: 'Fire and Air walk the lake with nobody on the pad', scripts: { fire: fireNoIce, air: airNoIce, earth: earthStays, water: waterStays } },
+        { name: 'Water carries Fire along her lake into the gale', scripts: { fire: fireRidesWater, water: waterFerriesFire, earth: earthStays, air: airStaysBelow } },
+        { name: 'Water carries Earth along her lake into the gale', scripts: { earth: earthRidesWater, water: waterFerriesEarth, fire: fireOutOfTheWay, air: airStaysBelow } },
+        { name: 'Earth is boosted up the turbine lift\'s shaft from Fire\'s head', scripts: { fire: fireUnderEarth, earth: earthOnFire, water: waterStays, air: airStaysBelow } },
+        { name: 'No torch: Water props the door over the sludge sill for Air and Earth', scripts: { water: waterProps, air: airLeavesTheScale, earth: earthThroughProp, fire: fireGoesOn } },
+      ],
     },
   ],
   roles: {

@@ -11,8 +11,12 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
-  "hints": [],
+  "parTicks": 5400,
+  "hints": [
+    "Look at what hangs over each pool: only the pool's owner can stand under it, and only somebody on their head reaches it.",
+    "So every key has one pair: the pool's owner carries the key's owner. The scale over the mist wants Earth on Air's head.",
+    "Air and Earth hold the door for Water and Fire, whose torch opens it for good. Upstairs, Earth carries Water to the pad so Fire and Air can cross the ice, and their turbine is the lift that fetches Earth."
+  ],
   "tiles": [
     "########################################",
     "####..................................##",
@@ -143,6 +147,40 @@
       ],
       "mode": "powered",
       "speed": 1.5
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 38,
+      "y": 18
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 1,
+      "y": 16
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 33,
+      "y": 10
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 16,
+      "text": "The pool says who carries. The key says who rides."
     },
     {
       "type": "checkpoint",
