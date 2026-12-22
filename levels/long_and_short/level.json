@@ -3,6 +3,11 @@
   "name": "Long and Short",
   "order": 458,
   "description": "One stone, one chute, two throws: the first one long, the second one short.",
+  "hints": [
+    "The stone can land in two places: on the ledge just under the lip, or far out in the cave, where the chute takes it round and the lift brings it back.",
+    "A rolling stone stops against whoever stands in its way. Let go from a standstill at the foot of the chute, it only trickles over the lip.",
+    "Throw it long first: that opens the hatch above the foot. Then Earth loads it again, Fire presses the clock and runs along his road and down the hatch before the stone gets there, and jumps up out of its way once it has stopped."
+  ],
   "supports": [
     [
       "earth",
