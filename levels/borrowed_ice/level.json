@@ -1,0 +1,170 @@
+{
+  "id": "borrowed_ice",
+  "name": "Borrowed Ice",
+  "order": 465,
+  "description": "The stone moves only on ice, and the ice is made behind the door the stone holds open.",
+  "supports": [
+    [
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "The stone can only be pushed while the lake is ice. Watch what happens to the loft door when it leaves its plate.",
+    "The ice outlasts Water by a moment only: the push is longer than that, so she has to stay on her pad all the way.",
+    "Let Water get shut in. When the stone is on the far plate, Earth stands on a bank plate to let her out, and only then goes home."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "####.............................#######",
+    "####.............................#######",
+    "####.............................#######",
+    "####.............................#######",
+    "####.............................#######",
+    "####.............................#######",
+    "####...................................#",
+    "####...................................#",
+    "####...................................#",
+    "####............................########",
+    "#......................................#",
+    "#..............................#.......#",
+    "#.............................##.......#",
+    "##########..................############",
+    "##########WWWWWWWWWWWWWWWWWW############",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      5,
+      15
+    ],
+    "earth": [
+      7,
+      15
+    ]
+  },
+  "entities": [
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 10,
+      "y": 17,
+      "w": 18,
+      "duration": 150
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 38,
+      "y": 11,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 13,
+      "y": 16
+    },
+    {
+      "id": "mooring",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 13,
+      "y": 16,
+      "targets": [
+        "loftgate",
+        "earthgate"
+      ]
+    },
+    {
+      "id": "berth",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 25,
+      "y": 16,
+      "targets": [
+        "homegate"
+      ]
+    },
+    {
+      "id": "postL",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 8,
+      "y": 15,
+      "targets": [
+        "loftgate",
+        "earthgate"
+      ]
+    },
+    {
+      "id": "postR",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 28,
+      "y": 15,
+      "targets": [
+        "loftgate",
+        "earthgate"
+      ]
+    },
+    {
+      "id": "loftgate",
+      "type": "door",
+      "x": 34,
+      "y": 9,
+      "h": 3
+    },
+    {
+      "id": "earthgate",
+      "type": "door",
+      "x": 33,
+      "y": 13,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "homegate",
+      "type": "door",
+      "x": 3,
+      "y": 13,
+      "h": 3
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 1,
+      "y": 14
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 36,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 36,
+      "y": 10
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 38,
+      "y": 14
+    }
+  ]
+}
