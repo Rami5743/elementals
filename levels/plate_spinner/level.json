@@ -10,7 +10,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 4200,
   "hints": [
     "Watch the lift: it climbs only while both turbines are spinning, and sinks back when either stops.",
     "Only Air can spin a turbine, and the lift is far too slow to ride on one winding. Somebody has to stay behind.",
