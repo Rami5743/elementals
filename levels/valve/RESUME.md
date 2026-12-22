@@ -7,7 +7,7 @@ Water + Air, motor off. A breeze drop shaft whose foot is a one-tile well of wat
 check passes: 26.0 s, par 55 s, 2/2 gems, 3 shortcut scripts fail for the right reasons.
 
 ## What fails
-Under 30 s (NOTES must name the further phase tried). recovery.mjs not written yet.
+Under 30 s (NOTES must name the further phase tried). recovery.mjs: 5 cases, all win.
 
 ## Next
-Write recovery.mjs (5 cases), final NOTES.md, meta.json, novelty, build, catalog.
+Final NOTES.md, meta.json, novelty, build, catalog.
