@@ -135,6 +135,7 @@ together. `twist-undo`×52, `twist-order`×27, `machine-strands-operator`×24, `
 - `wind-foot-picks-the-carrier` — Earth never rises in a wind by himself, but a 2.7 gale lifts Fire or Water with him standing on their head (measured: about 8 tiles in 2 s, and a wind that dies mid-ride drops the pair back where they stood, rider still aboard). Put the foot of each wind in one element's own liquid, reached only by wading it through a two-tall tunnel, and the liquid picks the carrier: Water's wind takes him up the first storey, Fire's lava the second, so he has to change carriers on the landing between. Each wind runs on its carrier's own timed button, pressed where only that carrier can stand and away from the wind: Water presses in her tunnel and wades on, while Fire's button is a floor below, beside a flue of his own, so every try at the second wind is a run (button, flue, the passenger waiting at the tunnel mouth, the far wind) and a miss sends him back down his flue to press again. Nobody can wait the clock out: the second carrier can only restart it from the floor he has just left.
 - `cocked-before-its-mover-leaves` — The one stone that has to end at the top can be pushed only by Earth, and the one-seat lift it rides keeps whatever heavy thing it carries up (heavy plates in every cell of the shaft), so once the stone is up the lift never comes back: Earth has to go up first and the stone has to follow him without him. So Earth cocks it before he leaves (pushes it off the shelf so that it rolls down the chute and rests against a little door), and it is launched from upstairs, by a door that needs three keys at once: Fire standing on a plate in his lava pit, Earth standing on his post in the loft, and Water's lever thrown ON. That lever also works the gate between the hall and the lift, inverted, and the gate is the buffer that parks the rolling stone on the platform: shut, it stops the stone on the lift; open, it is the only way Earth gets from the hall past the lift to the stone. So Water has to throw the lever off to let Earth through to the stone and on again before it can be caught, and the gate Earth needed open is the gate that has to be shut to send the stone after him.
 - `juggler-keeps-two-clocks-spinning` — A slow powered lift is wired to two turbine clocks with required 2, and the clocks stand at the two ends of a hall, too far apart for anyone to hold both: Air alone can wind them, so she keeps the lift climbing by running back and forth like a plate spinner, and each clock goes untouched for two lengths of the hall (measured: 12 tiles between them, run-down 360 ticks, each rewound with 144-147 ticks to spare). A lapse is never a loss: a powered lift sinks back only while it is off and climbs on from there when the clock is wound again. The ride (597 ticks) is longer than one winding, so the juggler can never be a passenger: whoever sends the lift up stays at the bottom, and the riders have to make her a way up.
+- `lifter-is-the-only-unloader` — The one stone that has to end upstairs rises on a rope only while Earth rides the counterweight pan down (on a rope the light three weigh 2 1/2 against a loaded cage of 3 1/2, and Air's half only ties Earth and Fire), and only Earth can push it off at the top, so whenever it arrives he is on the wrong floor. Nothing waits for him but a brake: a one-tile door across the cage's top stop that is open only while Air's turbine runs, so the stone stalls under it, goes through when Air touches the turbine, and is left standing on it when the empty cage sinks away. The one way Earth gets back to it is on Fire's head up a gale that rises out of lava, which only Fire can stand in. Earth starts downstairs too, and nobody upstairs can ride the loaded rope down to him, so the level opens with Fire finding the other way down (the grating under the plate) to fly him up: the climb that the whole party just made is the one Earth has to make again after riding down.
 
 ## Pairings not yet seen at this count
 
@@ -143,6 +144,7 @@ target.
 - cocked-before-its-mover-leaves + invert-door
 - lid-roofs-its-pier + twist-undo
 - every-rider-alights-in-its-own-liquid + glide-dismount
+- head-stack + lifter-is-the-only-unloader
 - lock-per-element + pound-needs-headroom
 - deeper-catch-stops-the-cage-higher + lock-per-element
 - lock-per-element + stilt-stands-as-long-as-it-is-tall
@@ -151,7 +153,6 @@ target.
 - cap-plate-stills-its-own-draught + lock-per-element
 - invert-door + scale-under-the-landing
 - glide-dismount + hanger-is-the-stepping-stone
-- glide-dismount + key-flown-into-the-lock
 
 ## This repo's 2-player levels
 

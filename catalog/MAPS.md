@@ -20338,3 +20338,53 @@ Entities:
   X  exit_11      exit       at (38,3)  fire
   X  exit_12      exit       at (34,3)  water
 ```
+
+## Wrong Floor (`wrong_floor`) — 4p, core `earth-rides-the-counterweight-down-to-send-the-stone-up-and-is-flown-back-to-take-it-off`
+
+```
+Wrong Floor (wrong_floor) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #^..............*..T...D.....###########
+ 2  #^.....................D..*..###########
+ 3  #^#######...*..........D.....###########
+ 4  #^#..........#=###.X.X.D..X..###########
+ 5  #^#.....@.@..#..p#.X@X.D..X..###########
+ 6  #^###uuu#######D=######=################
+ 7  #^###...#######..######.################
+ 8  #^###...#######..######.################
+ 9  #^###...#######..######.################
+10  #^###...#######..######.################
+11  #^###...#######..######.################
+12  #^###...#######..######.################
+13  #^###...#######..######.################
+14  #^###...#######..######.################
+15  #^###...#######..######.################
+16  #^##...................................#
+17  #^##.................*.................#
+18  #^........X............................#
+19  #^........X.@..O#......................#
+20  #LLL#===#######u########################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (8,5)  fire (10,5)  air (20,5)  earth (12,19)
+Entities:
+  u  rope         pulley     at (5,6)  3x1  speed 3  range 14  second platform at (15,20)  platforms weigh 0 and 0.5
+  D  brake        door       at (15,6)  <- turbine
+  T  turbine      turbine    at (19,1)  -> brake  duration 120
+  ^  flue         fan        at (1,1)  1x19  strength 2.7
+  O  stone        boulder    at (15,19)
+  p  p            plate      at (16,5)  -> gate  weight heavy
+  D  gate         door       at (23,1)  1x5  <- p
+  *  gem_7        gem        at (12,3)  water
+  *  gem_8        gem        at (21,17)  fire
+  *  gem_9        gem        at (16,1)  earth
+  *  gem_10       gem        at (26,2)  air
+  "  sign_11      sign       at (9,2)  "The brake lets go while Air spins the turbine."
+  X  exit_12      exit       at (19,4)  fire
+  X  exit_13      exit       at (21,4)  air
+  X  exit_14      exit       at (26,4)  earth
+  X  exit_15      exit       at (10,18)  water
+```

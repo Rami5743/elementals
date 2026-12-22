@@ -1,0 +1,187 @@
+{
+ "id": "wrong_floor",
+ "name": "Wrong Floor",
+ "order": 460,
+ "description": "Only Earth can lift the stone, and only Earth can take it off.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 4500,
+ "hints": [
+  "Nobody upstairs can ride the loaded rope down to Earth. Look at what the plate in the little corridor is standing on.",
+  "The stone only rises while Earth weighs the other pan down, and he needs two more beside him: the cage weighs half a body of its own, and on a rope Air is only half a body too.",
+  "Air touches the turbine when the stone reaches the brake. Wait until the brake has shut under it before stepping off the pan, then Fire flies Earth back up to push it onto the plate."
+ ],
+ "tiles": [
+  "########################################",
+  "#............................###########",
+  "#............................###########",
+  "#.#######....................###########",
+  "#.#..........#=###...........###########",
+  "#.#..........#...#...........###########",
+  "#.###...#######.=######=################",
+  "#.###...#######..######.################",
+  "#.###...#######..######.################",
+  "#.###...#######..######.################",
+  "#.###...#######..######.################",
+  "#.###...#######..######.################",
+  "#.###...#######..######.################",
+  "#.###...#######..######.################",
+  "#.###...#######..######.################",
+  "#.###...#######..######.################",
+  "#.##...................................#",
+  "#.##...................................#",
+  "#......................................#",
+  "#...............#......................#",
+  "#LLL#===#######=########################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   8,
+   5
+  ],
+  "fire": [
+   10,
+   5
+  ],
+  "air": [
+   20,
+   5
+  ],
+  "earth": [
+   12,
+   19
+  ]
+ },
+ "entities": [
+  {
+   "id": "rope",
+   "type": "pulley",
+   "x": 5,
+   "y": 6,
+   "w": 3,
+   "to": [
+    15,
+    20,
+    1
+   ],
+   "range": 14,
+   "weights": [
+    0,
+    0.5
+   ],
+   "speed": 3
+  },
+  {
+   "id": "brake",
+   "type": "door",
+   "x": 15,
+   "y": 6,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "turbine",
+   "type": "turbine",
+   "x": 19,
+   "y": 1,
+   "duration": 120,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "flue",
+   "type": "fan",
+   "x": 1,
+   "y": 1,
+   "w": 1,
+   "h": 19,
+   "strength": 2.7
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "id": "p",
+   "type": "plate",
+   "x": 16,
+   "y": 5,
+   "weight": "heavy",
+   "targets": [
+    "gate"
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 23,
+   "y": 1,
+   "w": 1,
+   "h": 5
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "type": "sign",
+   "x": 9,
+   "y": 2,
+   "text": "The brake lets go while Air spins the turbine."
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 26,
+   "y": 4
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 10,
+   "y": 18
+  }
+ ]
+}
