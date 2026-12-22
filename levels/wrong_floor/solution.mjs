@@ -9,8 +9,8 @@ const UP_FLOOR = 6 * T;     // feet standing in the upper hall
 const SHELF = 3 * T;        // feet standing on the shelf over the pan
 const BLOCK_TOP = 4 * T;    // feet standing on the corridor block
 const LOW_FLOOR = 20 * T;   // feet standing in the lower hall
-const cageUp = (c) => c.ent('rope').s.y <= 6 * T;
-const brakeShut = (c) => c.ent('brakeL').s.open === 0 && c.ent('brakeR').s.open === 0;
+export const cageUp = (c) => c.ent('rope').s.y <= 6 * T;
+export const brakeShut = (c) => c.ent('brakeL').s.open === 0 && c.ent('brakeR').s.open === 0;
 const caught = (c) => cageUp(c) && brakeShut(c) && c.has('airLetGo');
 const stoneX = (c) => c.ent('stone').s.x;
 const P = (c, e) => c.player(e);
@@ -49,24 +49,15 @@ export function* downThroughThePlate(c) {
   yield* go(c, 12);
   yield* jump(c, 1, { steerUntil: 14 });
   yield* go(c, 14, { noHop: true });
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === UP_FLOOR, IN_DOWN, 200, 'the corridor');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= UP_FLOOR, IN_DOWN, 300, 'the corridor');
+  if (c.bottom >= 19 * T) return;       // the brake was open: straight down the cage shaft instead
   yield* go(c, 16, { noHop: true });
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * T, IN_DOWN, 300, 'the lower hall');
 }
 
-/** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
-  // He starts downstairs: Fire comes down for him and flies him up.
-  yield* rideFire(c, 'earthOnFire1');
-  // Earth, Fire and Water weigh the loaded cage up; Air opens the brake for it.
-  yield* until(c, () => c.has('fOn') && c.has('wOn'), 0, 600, 'fire and water on the pan');
-  yield* ride(c, 7, 'eOn');
-  // Off only once the brake has shut under the stone.
-  yield* until(c, () => caught(c), 0, 900, 'the brake under the stone');
-  yield* wait(c, 20);
-  // Back up on Fire.
-  yield* rideFire(c, 'earthOnFire2');
-  yield* wait(c, 5);
+/** Earth, upstairs with the stone caught on the brake: onto the block, down through its grating
+ *  behind the stone, push it onto the plate, back out through the grating and home. */
+export function* unloadAndHome(c) {
   // Up onto the corridor block, down through its grating behind the stone, push it onto the plate.
   yield* go(c, 12);
   yield* jump(c, 1, { steerUntil: 14 });
@@ -84,6 +75,22 @@ const earth = function* (c) {
   yield* go(c, 18);
   yield* until(c, () => c.ent('gate').s.open >= 150, 0, 600, 'the gate');
   yield* go(c, 26);
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  // He starts downstairs: Fire comes down for him and flies him up.
+  yield* rideFire(c, 'earthOnFire1');
+  // Earth, Fire and Water weigh the loaded cage up; Air opens the brake for it.
+  yield* until(c, () => c.has('fOn') && c.has('wOn'), 0, 600, 'fire and water on the pan');
+  yield* ride(c, 7, 'eOn');
+  // Off only once the brake has shut under the stone.
+  yield* until(c, () => caught(c), 0, 900, 'the brake under the stone');
+  yield* wait(c, 20);
+  // Back up on Fire.
+  yield* rideFire(c, 'earthOnFire2');
+  yield* wait(c, 5);
+  yield* unloadAndHome(c);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -129,6 +136,11 @@ const air = function* (c) {
   c.flag('airLetGo');
   yield* go(c, 21);
   yield* until(c, () => brakeShut(c), 0, 300, 'the brake shut');
+  // Her gem lies behind the gate: once the stone holds it open, a jump in Earth's porch.
+  yield* until(c, () => c.ent('gate').s.open >= 150, 0, 2400, 'the gate');
+  yield* go(c, 26);
+  yield* jump(c, 0);
+  yield* go(c, 21);
 };
 
 // ---- shortcuts that must fail ---------------------------------------------------------------

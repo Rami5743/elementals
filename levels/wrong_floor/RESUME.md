@@ -1,13 +1,13 @@
 # RESUME: wrong_floor
 
 ## Design
-Earth must ride the rope's counterweight pan down to lift the stone, but only Earth can push it off at the top, so a brake (two 1x1 doors on Air's turbine) catches it there while Fire flies Earth back up the lava flue. See DESIGN.md (older layout); generator in scratchpad wrong_floor/gen.mjs.
+Earth must ride the rope's counterweight pan down to lift the stone, but only Earth can push it off at the top, so a brake (two 1x1 doors on Air's turbine) catches it there while Fire flies Earth back up the lava flue. Earth also starts downstairs, so the opening is Fire finding the way down (the plate's grating) to fly him up.
 
 ## What passes
-`node kit.mjs check wrong_floor`: solved in 35.3 s, par 3900, five shortcut scripts that fail for the right reasons, with the first phase (Earth starts downstairs; Fire comes down through the plate grating to fly him up). Every player necessary.
+`node kit.mjs check wrong_floor`: no problems; 35.4 s, par 75 s, 4/4 gems, five shortcut scripts fail for the right reasons. `node levels/wrong_floor/recovery.mjs`: five mistakes, all recovered. Novelty: PASS (invented), key lifter-is-the-only-unloader. NOTES.md and meta.json written.
 
 ## What fails
-No NOTES.md, meta.json or recovery.mjs; Air has no gem since the turbine moved up to (19,1).
+Nothing known.
 
 ## Next
-Add a first phase (Earth starts downstairs; Fire has to come down through the plate's grating and fly him up), gems, shortcut scripts, NOTES, recovery.mjs.
+Review checklist pass; node tools/build.mjs and node tools/catalog.mjs; audit --fast; final commit.
