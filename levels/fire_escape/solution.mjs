@@ -1,94 +1,91 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Fire Escape: the intended solution, one script per player.
+import { IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const T = TILE;
+const frozen = (c) => c.ent('lake').s.on === 1;
+const gateOpen = (c) => c.ent('gate').s.open >= 60;
+const P = (c, el) => c.player(el);
+const ptx = (c, el) => (P(c, el).x + (el === 'earth' ? 13 : 11)) / T;
+const grounded = (c) => c.me.grounded === 1;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Up the two one-way ledges of the west hall to the corridor (row 11). */
+function* upTheLedges(c) {
+  yield* go(c, 6);
+  yield* jump(c, 0);
+  yield* until(c, () => grounded(c) && c.bottom === 13 * T, 0, 60, 'landing on the low ledge');
+  yield* go(c, 8);
+  yield* jump(c, 0);
+  yield* until(c, () => grounded(c) && c.bottom === 11 * T, 0, 60, 'landing on the high ledge');
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const water = function* (c) {
+  yield* go(c, 12);
+  yield* go(c, 19, { noHop: true });                 // along her crawl and down into the pit
+  yield* until(c, () => grounded(c) && c.bottom === 18 * T, 0, 120, 'the pit floor');
+  yield* until(c, () => frozen(c), 0, 30, 'the lake to freeze');
+  c.flag('frozen');
+  // She stays on the pad until Fire comes for her through the lava.
+  yield* until(c, () => c.has('fire_in_pit'), 0, 4000, 'Fire in the pit');
+  yield* climbOnto(c, 'fire');                        // onto his head
+  yield* until(c, () => grounded(c) && c.bottom === P(c, 'fire').y, 0, 60, 'standing on Fire');
+  c.flag('water_aboard');
+  yield* until(c, () => c.has('fire_home_side'), 0, 2000, 'Fire through the gate');
+  yield* jump(c, -1, { steerUntil: 29 });
+  yield* go(c, 29);
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const earth = function* (c) {
+  yield* upTheLedges(c);
+  yield* go(c, 12);
+  yield* until(c, () => c.has('frozen'), 0, 1200, 'the lake to freeze');
+  yield* go(c, 29, { noHop: true });                  // over the ice, along the bank
+  c.flag('earth_waiting');
+  yield* until(c, () => c.has('fire_aboard'), 0, 1200, 'Fire on his head');
+  yield* go(c, 33.5, { noHop: true });                // onto the trapdoor: down they go
+  yield* until(c, () => grounded(c) && c.bottom === 18 * T, 0, 200, 'the exit hall floor');
+  yield* until(c, () => c.has('pair_out'), 0, 3000, 'Fire and Water out of the tunnel');
+  yield* go(c, 37);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const fire = function* (c) {
+  yield* until(c, () => ptx(c, 'earth') > 7.5 || c.bottom === 13 * T, 0, 600, 'Earth off the floor');
+  yield* upTheLedges(c);
+  yield* go(c, 12);
+  yield* until(c, () => c.has('frozen') && ptx(c, 'earth') > 23, 0, 1500, 'Earth over the ice');
+  yield* go(c, 27, { noHop: true });
+  yield* until(c, () => c.has('earth_waiting'), 0, 1200, 'Earth waiting on the bank');
+  yield* climbOnto(c, 'earth');                       // onto Earth's head
+  yield* until(c, () => grounded(c) && c.bottom === P(c, 'earth').y, 0, 60, 'standing on Earth');
+  c.flag('fire_aboard');
+  yield* until(c, () => grounded(c) && c.bottom === 18 * T - 30, 0, 300, 'riding Earth down into the hall');
+  yield* jump(c, -1, { steerUntil: 31 });              // off his head
+  yield* until(c, () => gateOpen(c), 0, 200, 'the gate to open');
+  yield* go(c, 21, { noHop: true });                  // back west through the gate and the lava
+  c.flag('fire_in_pit');
+  yield* until(c, () => c.has('water_aboard'), 0, 600, 'Water on his head');
+  yield* go(c, 30, { noHop: true });
+  c.flag('fire_home_side');
+  yield* until(c, () => ptx(c, 'water') < 29.6 && P(c, 'water').grounded, 0, 200, 'Water off');
+  c.flag('pair_out');
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth'],
+      scripts: { fire, water, earth },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth': {
+      water: 'Walks her crawl down into the pit and freezes the lake from there, stranded.',
+      earth: 'Carries Fire through the trapdoor (it opens only for him with a rider) and holds the gate key.',
+      fire: 'Rides Earth down, walks back through the gate and wades Water out through his lava.',
     },
   },
 };
