@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 370 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 371 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (126)
+## 2 players — this repo (127)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -531,6 +531,10 @@ Totals: 79 campaign levels, 370 in this repo, of which 11 now ship in the campai
   - idea: a draught that stills only for whatever sits in the well at its foot, so the only way down it is onto somebody's head.
   - ideas: sitter-stills-the-wind-it-falls-through, wind-off-enables-descent, twist-backwards, twist-sacrifice
   - features: ent:box ent:fan ent:firewall ent:plate opt:fan:lifts-air opt:invert:fan tile:water
+- **Borrowed Ice** `borrowed_ice` (2p: water+earth) core=`freeing-the-stone-shuts-in-the-freezer-and-the-keeper-must-walk-back-over-her-ice` challenge=mind par=3300
+  - idea: a stone that only moves on ice, made by a freezer who works behind the very door the stone holds open, so freeing the stone shuts her in, and the pusher has to become her key.
+  - ideas: freeing-the-stone-shuts-in-the-freezer, thaw-moors-the-stone, twist-stranding, invert-door
+  - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed tile:water
 
 ## 2 players — campaign (34)
 

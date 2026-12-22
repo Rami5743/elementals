@@ -3323,6 +3323,40 @@
   ]
  },
  {
+  "id": "borrowed_ice",
+  "name": "Borrowed Ice",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+earth"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "freeing-the-stone-shuts-in-the-freezer-and-the-keeper-must-walk-back-over-her-ice",
+  "ideas": [
+   "freeing-the-stone-shuts-in-the-freezer",
+   "thaw-moors-the-stone",
+   "twist-stranding",
+   "invert-door"
+  ],
+  "order": 465,
+  "line": "a stone that only moves on ice, made by a freezer who works behind the very door the stone holds open, so freeing the stone shuts her in, and the pusher has to become her key.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "tile:water"
+  ]
+ },
+ {
   "id": "borrowed_wind",
   "name": "Borrowed Wind",
   "source": "mine",

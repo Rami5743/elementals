@@ -20589,3 +20589,51 @@ Entities:
   X  exit_19      exit       at (22,2)  earth
   X  exit_20      exit       at (23,2)  water
 ```
+
+## Borrowed Ice (`borrowed_ice`) — 2p, core `freeing-the-stone-shuts-in-the-freezer-and-the-keeper-must-walk-back-over-her-ice`
+
+```
+Borrowed Ice (borrowed_ice) for water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #####............................#######
+ 4  #####............................#######
+ 5  #####............................#######
+ 6  #####............................#######
+ 7  #####............................#######
+ 8  #####............................#######
+ 9  #...D.............................D....#
+10  #.X.D.............................D.*..#
+11  #.X.D..p..........................D...f#
+12  ########........................########
+13  #.....D.@.......................########
+14  #.X...D.#@.........*...........#########
+15  #.X...D.##....................##########
+16  ##########..p............p..############
+17  ##########WWWWWWWWWWWWWWWWWW############
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (9,14)  earth (8,13)
+Entities:
+  W  lake         pool       at (10,17)  18x1  <- pad  duration 240
+  f  pad          freezepad  at (38,11)  -> lake
+  O  stone        boulder    at (12,16)
+  p  mooring      plate      at (12,16)  -> loftgate, earthgate  weight heavy
+  p  berth        plate      at (25,16)  -> homegate  weight heavy
+  p  postW        plate      at (7,11)  -> loftgate, earthgate  weight heavy
+  D  loftgate     door       at (34,9)  1x3  <- mooring, postW
+  D  earthgate    door       at (4,9)  1x3  <- mooring, postW  invert
+  D  homegate     door       at (6,13)  1x3  <- berth
+  X  exit_water   exit       at (2,14)  water
+  X  exit_earth   exit       at (2,10)  earth
+  "  sign         sign       at (14,7)  "The stone moves only on the ice."
+  *  gem_water    gem        at (36,10)  water
+  *  gem_earth    gem        at (19,14)  earth
+```
