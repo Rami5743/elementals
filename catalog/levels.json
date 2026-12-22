@@ -15517,5 +15517,42 @@
    "opt:required:2",
    "tile:water"
   ]
+ },
+ {
+  "id": "wrong_floor",
+  "name": "Wrong Floor",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-rides-the-counterweight-down-to-send-the-stone-up-and-is-flown-back-to-take-it-off",
+  "ideas": [
+   "lifter-is-the-only-unloader",
+   "fan-passenger",
+   "machine-strands-operator",
+   "twist-backwards"
+  ],
+  "order": 460,
+  "line": "the lifter is the only unloader. The stone rises on the rope only while Earth rides the counterweight pan down, and only Earth can push it off at the top, so whenever it arrives he is on the wrong floor. A brake catches it up there, and Fire flies him back up to it.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:pulley",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:seesaw-range",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:one-way"
+  ]
  }
 ]

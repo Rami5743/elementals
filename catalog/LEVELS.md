@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 364 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 365 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (124)
@@ -1285,7 +1285,7 @@ Totals: 79 campaign levels, 364 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (116)
+## 4 players — this repo (117)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1744,6 +1744,10 @@ Totals: 79 campaign levels, 364 in this repo, of which 11 now ship in the campai
   - idea: a wind that only its own carrier can stand at the foot of, so Earth (who never flies) has to be handed from Water's head to Fire's halfway up, and the second carrier's clock is a floor below him, so every try at the far wind is a run.
   - ideas: wind-foot-picks-the-carrier, fan-passenger, timed-window, twist-order
   - features: ent:button ent:elevator ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-all opt:heavy-plate opt:required:2 opt:turbine-timed tile:lava tile:one-way tile:water
+- **Wrong Floor** `wrong_floor` (4p: fire+water+earth+air) core=`earth-rides-the-counterweight-down-to-send-the-stone-up-and-is-flown-back-to-take-it-off` challenge=mind par=4500
+  - idea: the lifter is the only unloader. The stone rises on the rope only while Earth rides the counterweight pan down, and only Earth can push it off at the top, so whenever it arrives he is on the wrong floor. A brake catches it up there, and Fire flies him back up to it.
+  - ideas: lifter-is-the-only-unloader, fan-passenger, machine-strands-operator, twist-backwards
+  - features: ent:boulder ent:door ent:fan ent:plate ent:pulley ent:turbine opt:fan:lifts-all opt:heavy-plate opt:seesaw-range opt:turbine-timed tile:lava tile:one-way
 
 ## 4 players — campaign (23)
 

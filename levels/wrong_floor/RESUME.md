@@ -10,4 +10,4 @@ Earth must ride the rope's counterweight pan down to lift the stone, but only Ea
 Nothing known.
 
 ## Next
-Review checklist pass; node tools/build.mjs and node tools/catalog.mjs; audit --fast; final commit.
+Done. Review checklist answered (cage cut to one tile, hint names the cage weight); build, catalog and audit --fast (ok) run.

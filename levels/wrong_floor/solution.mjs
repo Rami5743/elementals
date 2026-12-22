@@ -10,7 +10,7 @@ const SHELF = 3 * T;        // feet standing on the shelf over the pan
 const BLOCK_TOP = 4 * T;    // feet standing on the corridor block
 const LOW_FLOOR = 20 * T;   // feet standing in the lower hall
 export const cageUp = (c) => c.ent('rope').s.y <= 6 * T;
-export const brakeShut = (c) => c.ent('brakeL').s.open === 0 && c.ent('brakeR').s.open === 0;
+export const brakeShut = (c) => c.ent('brake').s.open === 0;
 const caught = (c) => cageUp(c) && brakeShut(c) && c.has('airLetGo');
 const stoneX = (c) => c.ent('stone').s.x;
 const P = (c, e) => c.player(e);
@@ -222,9 +222,11 @@ const waterFliesEarth = function* (c) {
   yield* rideAlong(c, 'water', () => P(c, 'water').grounded === 1 && P(c, 'water').y + 30 === UP_FLOOR, 1200);
 };
 
-/** 5. Earth rides the cage up beside the stone, against everyone else on the pan. */
+/** 5. Earth rides the cage up standing on the stone, against everyone else on the pan. */
 const cageEarth = function* (c) {
   yield* go(c, 14, { noHop: true });
+  yield* jump(c, 1, { hold: 14, steerUntil: 15 });
+  if (c.bottom > 19 * T + 10) throw new Error('earth is not on the stone');
   c.flag('eCage');
   yield* until(c, () => cageUp(c), 0, 1500, 'the cage up');
 };
@@ -252,7 +254,7 @@ export const solutions = {
           scripts: { earth: tieEarth, fire: tieFire, water: tieWater, air: tieAir } },
         { name: 'Water flies Earth up the flue instead of Fire',
           scripts: { earth: waterFliesEarth, fire: idle, water: waterFliesWater, air: idle } },
-        { name: 'Earth rides the cage up beside the stone',
+        { name: 'Earth rides the cage up standing on the stone',
           scripts: { earth: cageEarth, fire: cageFire, water: cageWater, air: cageAir } },
       ],
     },

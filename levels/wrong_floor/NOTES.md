@@ -13,14 +13,15 @@ second to pass), and every jump is a short hop. Solution 35.4 s, par 75 s.
 - **Upper hall** (floor row 6). Water and Fire start here, Air by her turbine. At the west end the
   rope's **pan** (three wide, x5-7) lies flush in the floor under a low **shelf**; the shelf is the
   landing of Fire's flue. In the middle a rock **block** (x13-17) holds a one-tile **corridor**:
-  a grating in the block's top (x14) lets you drop in, the corridor floor at x14-15 is the
-  **brake** (two one-tile doors over the cage shaft), and at its end **P**, Earth's heavy plate,
+  a grating in the block's top (x14) lets you drop in, the corridor floor at x15 is the
+  **brake** (a one-tile door over the cage shaft), and at its end **P**, Earth's heavy plate,
   stands on a grating over a drop to the lower hall. Fire's and Air's doors, the **turbine** (hung
   high at x19, so only a jumping Air touches it), then **G**, the gate to Earth's porch, on a
   grating over a manhole. Earth's door is behind G.
 - **Lower hall** (floor row 20). Earth starts here. The pan's bottom stop (gratings, x5-7), Water's
-  door, and the rope's **cage** (two wide, x14-15) with the **stone** on it. A one-tile bump right of
-  the cage means nobody can ever push the stone off it down here.
+  door, and the rope's **cage** (one tile wide, x15: room for the stone and nothing beside it) with
+  the **stone** on it. A one-tile bump right of the cage means nobody can ever push the stone off
+  it down here.
 - **The rope** (pulley, range 14): pan down = cage up. The cage weighs half a body of its own, so
   an empty rope always sends the cage down. On a rope Air pulls 1/2, Fire and Water 1, Earth 2, the
   stone 3: the loaded cage is 3 1/2.
@@ -106,12 +107,13 @@ All five are scripts in `solution.mjs` and `check` proves each one fails:
 - **Earth, Fire and Air**: 3 1/2 against 3 1/2, an exact tie, nothing moves.
 - **Water flies Earth up the flue**: the only way into the gale is through the lava (Water dies).
   The pocket is two lava tiles wide under a two-tile roof, so nobody can hop it.
-- **Earth rides the cage up beside the stone**: 5 1/2 against at most 2 1/2 on the pan.
+- **Earth rides the cage up standing on the stone** (the cage is one tile wide, so there is no
+  room beside it): 5 1/2 against at most 2 1/2 on the pan.
 - Not scripted, because the numbers are far off: climbing back up the pan's shaft by a boost (the
   shaft is 14 tiles; a three-player boost reaches about 11), and jumping the parapet into the flue
   from the hall (three tiles, against Earth's 2.4 and Fire's and Water's 2.7).
 - `check` raises no "can be held open" note: G is the only gate a body could stand under, and it
-  stands on its manhole. The brake doors are floor, not doorways.
+  stands on its manhole. The brake is a floor, not a doorway.
 
 ## Length
 
