@@ -10,10 +10,10 @@ races across before the first one runs down (the other order fails). Group: Fire
 motor ON. Fall into the pit = climb back out, nothing lost.
 
 ## What passes
-Nothing yet: scaffolded with `kit.mjs new`.
+check passes (21.7 s, no gems yet): lift on two turbines (required 2), Air juggles, pool+pad, torch -> breeze.
 
 ## What fails
-No level.json design yet.
+Nothing in check. Too short (<30 s), no gems, no shortcuts, no meta.json/NOTES yet.
 
 ## Next
-Write scratchpad gen.mjs for the map, then the solution.
+Add a real second phase (design for 30 s), gems via tools/gem-spots.mjs, shortcut scripts, recovery.mjs.

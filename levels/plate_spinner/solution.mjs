@@ -1,94 +1,83 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Plate Spinner: Air keeps two turbine clocks spinning so the slow lift carries Fire and Water up;
+// up top Water freezes the pool, Fire lights the torch, and the torch starts the breeze that brings
+// Air up after them.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const LIFT_TOP = 5 * TILE;
+const liftUp = (c) => c.ent('lift').s.y <= LIFT_TOP;
+const ridersOff = (c) => c.player('fire').x > 23 * TILE && c.player('water').x < 19 * TILE;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Run to the turbine at tile x (touching it winds it). */
+function* wind(c, x) {
+  yield* go(c, x, { tol: 6 });
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/** Air: spin both turbines in turn until `done`. */
+function* juggle(c, done) {
+  let side = 0;
+  for (let n = 0; n < 40 && !done(c); n++) {
+    yield* wind(c, side ? 4 : 16);
+    side ^= 1;
+  }
+  if (!done(c)) throw new Error('juggle never finished');
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+/** Ride a fan straight up at tile x until the feet are above row `row`, then step to tile `to`. */
+function* rideUp(c, x, row, to) {
+  yield* go(c, x, { tol: 3 });
+  yield* until(c, () => c.bottom <= row * TILE - 4, 0, 900, 'the breeze to lift Air');
+  yield* until(c, () => c.me.grounded === 1 && c.tx >= to - 0.3, to > c.tx ? IN_RIGHT : IN_LEFT, 600, 'Air to land on the top floor');
+}
+
+const aboard = (c, el) => {
+  const p = c.player(el);
+  return p.x >= 20 * TILE && p.x + 22 <= 22 * TILE && p.grounded === 1;
 };
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
-};
+
+function* fire(c) {
+  yield* go(c, 21);
+  yield* until(c, () => liftUp(c), 0, 3000, 'the lift to reach the top');
+  yield* go(c, 23);
+  yield* until(c, () => c.ent('pool').s.on === 1, 0, 1200, 'the pool to freeze');
+  yield* go(c, 31);
+  yield* until(c, () => c.ent('torch').s.on === 1, IN_RIGHT, 120, 'the torch');
+  yield* go(c, 34);
+  yield* until(c, () => false || c.me.inDoor === 1 && c.state.players.every((p) => p.inDoor), 0, 3000, 'everyone home');
+}
+
+function* water(c) {
+  yield* until(c, () => aboard(c, 'fire'), 0, 900, 'Fire to board');
+  yield* go(c, 20.3, { tol: 4 });
+  yield* until(c, () => liftUp(c), 0, 3000, 'the lift to reach the top');
+  yield* go(c, 17);
+  yield* until(c, () => c.ent('torch').s.on === 1 && c.player('fire').x > 30 * TILE, 0, 1500, 'Fire to light the torch');
+  yield* go(c, 36);
+  yield* until(c, () => c.state.players.every((p) => p.inDoor), 0, 3000, 'everyone home');
+}
+
+function* air(c) {
+  yield* until(c, () => aboard(c, 'fire') && aboard(c, 'water'), 0, 900, 'the riders');
+  yield* juggle(c, (c2) => liftUp(c2) && ridersOff(c2));
+  yield* until(c, () => c.ent('breeze').s.on === 1, 0, 1500, 'the breeze');
+  yield* rideUp(c, 2, 4, 3.6);
+  yield* go(c, 5);
+  yield* until(c, () => c.state.players.every((p) => p.inDoor), 0, 3000, 'everyone home');
+}
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'air'],
+      scripts: { fire, water, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,air': {
+      fire: 'Rides the lift up, crosses the frozen pool and lights the torch that starts the breeze for Air.',
+      water: 'Rides the lift up and holds the freeze pad so Fire can cross the pool.',
+      air: 'Stays at the bottom and keeps both turbines spinning, running between them, until the lift is up; then rides the breeze.',
     },
   },
 };
