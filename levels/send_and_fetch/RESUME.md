@@ -15,14 +15,13 @@ its tip and a body pinned at a wall stops it, but no puzzle came of it), lifts r
 through each other).
 
 ## What passes
-`check`: solved in 43.6 s, no deaths, all four needed. Map: start hall (mist bay + scale, door with a
-sludge sill), behind the door a ladder of gratings with the torch's pool off the first one; middle hall
-(mud bay + pad, grating into the one-tile lake corridor that leads to the 2.7 gale; turbine lift's foot
-in a one-tile nook); top hall (lava bay + turbine, exits). Generator: scratchpad send_and_fetch/gen.mjs.
+`check`: no problems — 44.4 s, par 90 s, 4/4 gems, all four needed, five shortcuts fail for the
+right reason. `recovery.mjs`: four cases win with nobody dead. `novelty.mjs`: PASS (invented),
+key `half-the-party-sends-the-other-up` added to tools/ideas.mjs. NOTES.md and meta.json written.
+Generator: scratchpad send_and_fetch/gen.mjs.
 
 ## What fails
-Nothing in check. Not yet done: gems, shortcuts, NOTES, meta, recovery.mjs, novelty, par 2x.
+Nothing known. Publishing step (tools/build.mjs, tools/catalog.mjs, tools/audit.mjs --fast) in progress.
 
 ## Next
-Gems (tools/gem-spots.mjs), shortcut scripts (boost up the lift shaft, stacks into the corridor, Air
-gliding to the keys, head-hold of the door), NOTES/meta/recovery.
+Commit the regenerated index.html / catalog files with the level, push.
