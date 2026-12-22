@@ -4,10 +4,10 @@
 Water + Air, motor off. A breeze drop shaft whose foot is a one-tile well of water with an inverted plate: whatever sits in the well stills the wind, so Air comes down only onto a sitter (Water first, then the crate dropped from the gallery for good) and Water goes up only on Air's head. Full design in NOTES.md.
 
 ## What passes
-level.json validates; solution runs to tick ~1700: sit, drop, ride up, douse all work.
+check passes: solved in 20.6 s, no problems (no gems yet, no shortcuts yet).
 
 ## What fails
-check: "air timed out waiting for the crate to fall into the well at tick 1740 (at 6.19)"
+Under 30 s; no gems; no shortcut scripts; no recovery.mjs yet.
 
 ## Next
-Trace Air in the gallery after the flames go (she ends at x=6 instead of behind the crate).
+Probe: crate dropped on Air hovering in the shaft (does she sink into the well?), crate dropped on sitting Water; then gems, shortcuts, recovery.

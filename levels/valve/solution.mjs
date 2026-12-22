@@ -34,6 +34,18 @@ export function* airDropsIn(c) {
   throw new Error('Air never came down the shaft');
 }
 
+/** Air in the gallery: across the shaft's mouth and over the crate, to stand behind it. */
+export function* airOverCrate(c) {
+  yield* jump(c, 1, { steerUntil: 22.5 });
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing by the crate');
+  const behind = () => c.cx > c.ent('crate').s.x + 28 + 4;
+  yield* until(c, () => c.cx > c.ent('crate').s.x - 14, IN_RIGHT, 120, 'up to the crate');
+  for (let t = 0; !(behind() && c.me.grounded === 1); t++) {
+    yield (t < 20 ? IN_JUMP : 0) | (behind() ? 0 : IN_RIGHT);
+    if (t > 240) throw new Error('Air never got over the crate');
+  }
+}
+
 const water = function* (c) {
   yield* waterSits(c);
   c.flag('sat');
@@ -67,7 +79,7 @@ const air = function* (c) {
   c.flag('upstairs');
   yield* waitFlag(c, 'doused');
   yield* until(c, () => c.player('water').x < 19 * TILE, 0, 600, 'Water back over the mouth');
-  yield* hopTo(c, 26); // over the mouth (the wind lifts her) and over the crate
+  yield* airOverCrate(c); // over the mouth (the wind lifts her) and over the crate
   yield* until(c, () => !windOn(c), IN_LEFT, 900, 'the crate to fall into the well');
   yield* airDropsIn(c); // down the dead shaft onto the crate
   yield* hopTo(c, 23);
