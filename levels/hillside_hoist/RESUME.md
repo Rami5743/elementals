@@ -9,7 +9,7 @@ to hill B, and stands on the emptied pan A, so Fire's release drops it on pan B 
 check: no problems; solved in 21.1 s, par 45 s, 3/3 gems, every player essential. Fire drops onto pan B (no stepping off), west end slopes back.
 
 ## What fails
-Nothing in check. Still to do: NOTES.md, meta.json, shortcuts, recovery.mjs, ideas.mjs key, novelty, build, catalog.
+Nothing: 3 shortcuts fail for the right reason, recovery.mjs 3/3. Still to do: NOTES, meta, ideas key, novelty, build, catalog.
 
 ## Next
-Shortcut scripts (boost up pan A's shaft, Earth over the unfrozen pool, rider on Water), recovery cases.
+Write NOTES.md and meta.json, coin the idea in tools/ideas.mjs, run novelty, build, catalog.

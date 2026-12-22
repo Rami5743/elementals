@@ -1,4 +1,5 @@
 import { IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, interact } from '../../kit.mjs';
+import { climbAboard } from '../_lib.mjs';
 
 const T = TILE;
 const stoneTx = (c) => (c.ent('stone').s.x + 15) / T;
@@ -56,9 +57,58 @@ const earth = function* (c) {
   yield* go(c, 9);
 };
 
+
+// ---- cheats that must not work -----------------------------------------------------------------
+// 1. Water ferries Earth over her unfrozen pool on her head, so nobody needs the sluice or the ice.
+//    The pan's seat between the hall and the pool is mud, which kills her, and the pool is roofed
+//    one tile high, which has no room for a rider anyway.
+const waterFerries = function* (c) {
+  yield* go(c, 12);
+  yield* until(c, () => c.player('earth').y + 30 <= c.me.y + 1 && c.player('earth').grounded === 1, 0, 600, 'Earth on her head');
+  yield* until(c, () => c.tx > 18, IN_RIGHT, 600, 'across the pool with Earth aboard');
+};
+const earthRidesWater = function* (c) {
+  yield* go(c, 10.5);
+  yield* until(c, () => c.player('water').grounded === 1 && Math.abs(c.player('water').x / T - 11.66) < 0.3, 0, 600, 'Water in place');
+  yield* climbAboard(c, 'water');
+  yield* until(c, () => c.tx > 18, 0, 900, 'carried over the pool');
+  yield* go(c, 17);                                            // the hill plate, without any ice
+};
+// 2. Earth jumps the pool without waiting for the ice: under its one-tile roof there is no jumping.
+const earthJumpsThePool = function* (c) {
+  yield* go(c, 13);
+  for (let t = 0; t < 600; t++) yield IN_RIGHT | (c.me.grounded && t % 20 < 10 ? IN_JUMP : 0);
+};
+const waterStaysOut = function* (c) { yield* wait(c, 600); };
+// 3. Instead of hauling the stone round to hill B for the second fall, Water boosts Earth up pan A's
+//    empty shaft into his room. The only column open overhead is the pan's own, and its seat is mud.
+const waterBoosts = function* (c) {
+  yield* go(c, 13);                                            // the carrier has to stand on the pan's seat
+  yield* until(c, () => c.player('earth').y + 30 <= c.me.y + 1 && c.player('earth').grounded === 1, 0, 600, 'Earth on her head');
+  yield* jump(c, 0);
+};
+const earthBoosted = function* (c) {
+  yield* go(c, 11.4);
+  yield* until(c, () => Math.abs(c.player('water').x / T - 12.66) < 0.3 && c.player('water').grounded === 1, 0, 600, 'Water on the seat');
+  yield* climbAboard(c, 'water');
+  yield* until(c, () => !c.player('water').grounded, 0, 300, 'Water to jump');
+  yield* wait(c, 14);
+  yield* jump(c, -1, { steerUntil: 11 });
+  yield* go(c, 9);
+};
+const fireWaits = function* (c) { yield* go(c, 26); yield* wait(c, 600); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
-  sets: [{ elements: ['fire', 'water', 'earth'], scripts: { fire, water, earth } }],
+  sets: [{
+    elements: ['fire', 'water', 'earth'],
+    scripts: { fire, water, earth },
+    shortcuts: [
+      { name: 'Water ferries Earth over the unfrozen pool', scripts: { fire, water: waterFerries, earth: earthRidesWater } },
+      { name: 'Earth jumps the pool without the ice', scripts: { fire, water: waterStaysOut, earth: earthJumpsThePool } },
+      { name: 'Water boosts Earth up pan A\'s shaft instead of the second fall', scripts: { fire: fireWaits, water: waterBoosts, earth: earthBoosted } },
+    ],
+  }],
   roles: {
     'fire,water,earth': {
       fire: 'Rides pan B up on the stone\'s first fall, then releases the stone for Earth from his room.',
