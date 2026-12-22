@@ -1,15 +1,16 @@
 # Resume: hillside_hoist (3p, Fire + Water + Earth, motor off, order 461)
 
 ## Design
-A pulley lifts riders to the gallery only when a rolling stone lands on its other pan; the stone
-gets there only by rolling down the hill when its brake steps aside, and only Earth can push it
-back up the hill to wind the rope again (stone 3 lifts any two units, never all three).
+One rolling stone is the counterweight at both ends of a pulley: released from hill A it sinks pan A
+and lifts Fire on pan B; Earth must then haul it (over the pool Water freezes) up a ramp to hill B
+and stand on the emptied pan A, so Fire's release sends the stone onto pan B and lifts Earth home.
 
 ## What passes
-Nothing built yet: design only (DESIGN.md).
+level.json validates (generator: scratchpad hillside_hoist/gen.mjs, layout copied in DESIGN.md).
 
 ## What fails
-n/a
+No solution.mjs yet.
 
 ## Next
-Solve the abstract weighing puzzle with a small search, then write the generator and level.json.
+Write solution.mjs (Fire rides B, Water pulls the hill lever then slips through the sluice while
+the stone is down and freezes the pool, Earth pushes the stone to door B and stands on pan A).
