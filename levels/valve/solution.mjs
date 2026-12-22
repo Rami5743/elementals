@@ -55,7 +55,8 @@ const water = function* (c) {
   yield* waitFlag(c, 'airReady');
   yield* climbOnto(c, 'air');
   c.flag('aboard');
-  yield* rideAlong(c, 'air', () => c.has('upstairs'), 1200);
+  yield* rideAlong(c, 'air', () => c.has('upstairs'), 1800);
+  yield* go(c, 18);
   yield* hopTo(c, 22); // over the shaft's mouth to the flames
   yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 120, 'the flames');
   c.flag('doused');
@@ -71,19 +72,20 @@ const air = function* (c) {
   yield* waitFlag(c, 'waterOut');
   c.flag('airReady');
   yield* waitFlag(c, 'aboard');
-  // carry Water into the wind and up the shaft
-  yield* until(c, () => c.tx >= WELL - 0.05, IN_RIGHT, 300, 'into the wind');
-  yield* until(c, () => c.bottom < GALLERY - 8, 0, 600, 'up the shaft');
-  yield* until(c, () => onFloor(c, GALLERY), IN_LEFT, 300, 'onto the gallery');
-  yield* go(c, 17);
+  // carry Water west to the plain up-wind and up it (Air's gem hangs in that shaft)
+  yield* until(c, () => c.tx <= 1.6, IN_LEFT, 900, 'into the up-wind');
+  yield* until(c, () => c.bottom < GALLERY - 8, 0, 600, 'up the up-wind');
+  yield* until(c, () => onFloor(c, GALLERY), IN_RIGHT, 300, 'onto the gallery');
+  yield* go(c, 4);
   c.flag('upstairs');
   yield* waitFlag(c, 'doused');
   yield* until(c, () => c.player('water').x < 19 * TILE, 0, 600, 'Water back over the mouth');
+  yield* go(c, 17);
   yield* airOverCrate(c); // over the mouth (the wind lifts her) and over the crate
   yield* until(c, () => !windOn(c), IN_LEFT, 900, 'the crate to fall into the well');
   yield* airDropsIn(c); // down the dead shaft onto the crate
   yield* hopTo(c, 23);
-  yield* go(c, 37);
+  yield* go(c, 36);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
