@@ -1,13 +1,13 @@
 # Borrowed Ice — resume notes
 
 ## Design
-Water + Earth, mind. The stone floating in Water's lake moves (Earth pushes it) only while the lake is ice, the ice exists only while Water stands on her pad in a loft whose gate the moored stone holds open, and the push to the berth (Water's home gate) outlasts the 150-tick thaw, so freeing the stone shuts Water in; Earth must then walk back over her ice to the far (west) post to let her out, because the near (east) post strands him on the wrong bank once the lake thaws.
+Water + Earth, mind. The stone floating in Water's lake moves (Earth pushes it) only on ice, the ice exists only while Water stands on her pad in a loft whose gate the moored stone holds open, and the 13-tile push outlasts the 240-tick thaw, so freeing the stone shuts Water in; Earth then walks back over her ice to the post on the west landing (which also shuts his own, inverted gate) to let her out.
 
 ## What passes
-`node kit.mjs check borrowed_ice`: no problems, solved in 25.0 s, 2/2 gems, all four computer-partner games finish. Generator: session scratchpad borrowed_ice/gen.mjs (layout is also fully in level.json).
+check: no problems (25.7 s, par 3300, 2/2 gems, all partner games); two shortcuts fail for the right reasons; recovery.mjs: 3/3 win; novelty PASS (invented); audit --fast ok; NOTES.md complete.
 
 ## What fails
-Nothing in check (25.6 s, par 3300); three shortcuts fail for the right reasons; novelty PASS (invented). Still to do: NOTES.md, recovery.mjs, review checklist, build + catalog.
+Nothing.
 
 ## Next
-Write recovery.mjs (mistakes: east post, Water leaves early, Earth goes home through his open gate), then NOTES.md.
+Done once build.mjs + catalog.mjs are committed and pushed.

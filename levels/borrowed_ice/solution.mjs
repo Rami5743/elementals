@@ -3,11 +3,11 @@
 // Water walks over her lake to the east bank, up the steps and into the loft, whose gate the
 // moored stone holds open, and stands on her freeze pad. On the ice Earth pushes the stone east,
 // off its mooring (the loft gate shuts behind Water, and Earth's own gate opens) and on along the
-// lake onto the berth, which holds Water's home gate. The push is longer than the ice lasts after
-// Water leaves her pad, so she stays on it, shut in, until Earth hops the stone, climbs onto the
-// east bank and stands on the post there: the loft gate opens and his own gate shuts. Water walks
-// out, the lake thaws behind her (the stone stays moored on the berth), and she wades home. Only
-// when she is out of the loft does Earth step off the post, and his gate opens.
+// lake onto the berth, which holds Water's home gate. The push takes longer than the ice outlasts
+// Water's pad, so she stays on it, shut in. Earth jumps for his gem on the way back west over her
+// ice, climbs the west steps and stands on the post on the landing: the loft gate opens and his
+// own gate shuts. Water walks out, the lake thaws behind her (the stone stays moored on the
+// berth), and she wades home. Once she is out of the loft Earth steps off the post and goes home.
 import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, PHYSIQUE, TILE, go, goHome, jump, leap, until, wait } from '../../kit.mjs';
 
 const frozen = (c) => c.ent('lake').s.on === 1;

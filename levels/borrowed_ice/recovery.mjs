@@ -2,11 +2,10 @@
 // Each plays a plausible mistake, then a way back, then the level's own steps, and must still win
 // with nobody dying. Exits non-zero if any fails.
 //
-// 1. The near post. After the push Earth climbs onto the east bank and lets Water out from the post
-//    there. She wades home; the lake thaws and Earth is stranded on the east bank, his home on the
-//    far side. Water comes back out of her room (the stone still holds her gate), goes back up into
-//    the loft while Earth keeps the east post down, and freezes the lake; Earth steps off (she is
-//    shut in again), walks back over her ice to the west post and lets her out from there.
+// 1. Lost after the push. Earth hops the berthed stone and climbs onto the east bank looking for
+//    a way to the loft; Water, shut in, steps off her pad to see what is wrong, and the lake thaws
+//    with Earth on the far bank from his home and from the post. Nothing is lost: Water is still in
+//    the loft beside her pad. She steps back on, the lake freezes, and Earth walks back over it.
 // 2. Water walks out too soon. She freezes the lake and walks straight back out while the stone
 //    still holds her gate open; Earth shoves the stone off its mooring, the gate shuts behind her,
 //    and the ice runs out under the push. Earth gets back onto the west steps before the thaw, the
@@ -16,7 +15,7 @@
 //    push he walks straight in and Water is shut in the loft. He walks out again (his gate stays
 //    open while nothing holds a post), stands on the west post, and the level goes on as usual.
 import fs from 'node:fs';
-import { Director, FOREVER, IN_RIGHT, PHYSIQUE, TILE, companionScript, go, jump, leap, until, wait } from '../../kit.mjs';
+import { Director, FOREVER, IN_LEFT, IN_RIGHT, PHYSIQUE, TILE, companionScript, go, jump, leap, until, wait } from '../../kit.mjs';
 import { solutions } from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
@@ -46,6 +45,7 @@ const on = (c, id) => c.ent(id).s.on === 1;
 const P = (c, el) => c.player(el);
 const tx = (c, el) => (P(c, el).x + PHYSIQUE[el].w / 2) / TILE;
 const bottom = (c, el) => P(c, el).y + PHYSIQUE[el].h;
+const berthed = (c) => c.ent('berth').s.on === 1;
 const inLoft = (c, el) => bottom(c, el) <= 12 * TILE + 1 && tx(c, el) > 34.5;
 const onPad = (c) => inLoft(c, 'water') && tx(c, 'water') > 37.5;
 
@@ -64,26 +64,25 @@ function* waterBackToPad(c) {
 }
 
 // ---- 1 -------------------------------------------------------------------------------------
-function* earthEastPost(c) {
-  yield* stepsUntil('earth', 'Jumping for my gem')(c);
+function* earthWandersEast(c) {
+  yield* stepsUntil('earth', 'Back over the ice')(c);
+  yield* until(c, () => frozen(c), 0, FOREVER);
   yield* jump(c, 1, { hold: 30, steerUntil: 27 }); // over the berthed stone
-  yield* go(c, 27, { tol: 3 });
-  yield* leap(c, 28); // the east post: the loft gate opens
-  yield* until(c, () => P(c, 'water').inDoor === 1, 0, 3000, 'water to go home');
-  yield* until(c, () => !frozen(c), 0, 600, 'the thaw');
-  // stranded: keep the post down until Water is back on her pad, then off it, and over her ice
-  yield* until(c, () => onPad(c) && frozen(c), 0, 3000, 'water back on her pad');
-  yield* go(c, 27, { tol: 3 }); // off the post (the gate shuts on her) and onto the ice
+  yield* go(c, 27, { tol: 3 }); yield* leap(c, 29); // onto the east bank: no way up for him here
+  c.flag('east');
+  yield* until(c, () => !frozen(c), 0, 900, 'the thaw');
+  yield* until(c, () => frozen(c), 0, 900, 'the ice again');
+  yield* go(c, 26, { tol: 3 });
+  yield* jump(c, -1, { hold: 30, steerUntil: 23 }); // back over the stone, west
 }
-function* waterGoesHomeEarly(c) {
-  yield* stepsUntil('water', 'Waiting for my gate')(c);
-  yield* until(c, () => c.ent('homegate').s.open >= 90, 0, 600, 'her gate');
-  yield* go(c, 2, { tol: 3 });
+function* waterStepsOffHerPad(c) {
+  yield* stepsUntil('water', 'On my pad')(c);
+  yield* go(c, 38, { tol: 3 });
+  yield* until(c, () => c.has('east'), 0, FOREVER);
+  yield* go(c, 36, { tol: 2 }); // off the pad, inside the shut loft
   yield* until(c, () => !frozen(c), 0, 600, 'the thaw');
   yield* wait(c, 60);
-  yield* go(c, 7, { tol: 3 }); // back out of her room: the stone still holds her gate
-  yield* waterBackToPad(c);
-  yield* until(c, () => on(c, 'postW'), 0, FOREVER); // shut in again until Earth is on the west post
+  yield* go(c, 38, { tol: 3 }); // back on: the lake freezes again
 }
 
 // ---- 2 -------------------------------------------------------------------------------------
@@ -120,7 +119,7 @@ function* earthHomeTooSoon(c) {
 }
 
 const cases = [
-  ['Earth lets Water out from the near (east) post and is stranded', { water: then(waterGoesHomeEarly, 'water'), earth: then(earthEastPost, 'earth') }],
+  ['Earth wanders onto the east bank and Water steps off her pad', { water: then(waterStepsOffHerPad, 'water'), earth: then(earthWandersEast, 'earth') }],
   ['Water walks out of the loft before the push; the stone is moored mid-lake', { water: then(waterWalksOutEarly, 'water'), earth: then(earthPushesOnBorrowedIce, 'earth') }],
   ['Earth goes home through his open gate with Water still shut in', { earth: then(earthHomeTooSoon, 'earth') }],
 ];
