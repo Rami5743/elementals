@@ -2,14 +2,15 @@
 
 ## Design
 One rolling stone is the counterweight at both ends of a pulley: released from hill A it sinks pan A
-and lifts Fire on pan B; Earth then shoves it off pan A, hauls it over the pool Water froze and up
-to hill B, and stands on the emptied pan A, so Fire's release drops it on pan B and lifts Earth home.
+and lifts Fire on pan B; Earth then shoves it off pan A (the wrong way first), hauls it over the pool
+Water froze up to hill B, and sits on the emptied pan A, so Fire's release drops it on pan B and lifts him.
 
 ## What passes
-check: no problems; solved in 21.1 s, par 45 s, 3/3 gems, every player essential. Fire drops onto pan B (no stepping off), west end slopes back.
+check: No problems (21.1 s, par 45 s, 3/3 gems, all three essential, 3 shortcuts fail for the right
+reason); recovery.mjs 3/3; novelty PASS (invented: one-stone-falls-on-both-pans); audit --fast ok.
 
 ## What fails
-Nothing: 3 shortcuts fail for the right reason, recovery.mjs 3/3. Still to do: NOTES, meta, ideas key, novelty, build, catalog.
+Nothing known.
 
 ## Next
-Write NOTES.md and meta.json, coin the idea in tools/ideas.mjs, run novelty, build, catalog.
+Run tools/build.mjs and tools/catalog.mjs, commit everything, push. Done after that.
