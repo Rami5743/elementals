@@ -9,7 +9,7 @@
    "air"
   ]
  ],
- "parTicks": 3600,
+ "parTicks": 3300,
  "hints": [
   "Air can only come down the shaft while the wind there is still. Look at what stills it.",
   "Only something sitting in the well at the foot stills the wind: Water can sit there, and so can the crate, for good.",
@@ -104,6 +104,13 @@
    "element": "air",
    "x": 1,
    "y": 11
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 9,
+   "y": 3
   },
   {
    "type": "exit",
