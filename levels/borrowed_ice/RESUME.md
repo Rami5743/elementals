@@ -1,13 +1,13 @@
 # Borrowed Ice — resume notes
 
-## Design (draft 1, before any JSON)
-Water + Earth, mind. A stone floats in Water's lake; it can be pushed (by Earth) only while the lake is ice, which needs Water on a freeze pad in a loft whose gate is held open by the stone moored on a heavy plate over the lake: so moving the stone to the exit gate's plate shuts Water in with the pad, and Earth must stand in for the stone on the ice (a key only while the ice lasts) to let her out.
+## Design
+Water + Earth, mind. The stone floating in Water's lake moves (Earth pushes it) only while the lake is ice, the ice exists only while Water stands on her pad in a loft whose gate the moored stone holds open, and the push to the berth (Water's home gate) outlasts the 150-tick thaw, so freeing the stone shuts Water in; Earth must then walk back over her ice to the far (west) post to let her out, because the near (east) post strands him on the wrong bank once the lake thaws.
 
 ## What passes
-level.json validates; solution (companions) wins in 21.8 s with both gems; co-op checks pass; partner tests pass except one.
+`node kit.mjs check borrowed_ice`: no problems, solved in 25.0 s, 2/2 gems, all four computer-partner games finish. Generator: session scratchpad borrowed_ice/gen.mjs (layout is also fully in level.json).
 
 ## What fails
-`computer partners: characters handed back and forth: not finished` (water ends at 27.3,16.1 on the lake). No NOTES.md yet. Under 30 s.
+Nothing in check. Still to do: shortcuts list is empty; `?` note on homegate to answer; NOTES.md, meta.json, recovery.mjs, ideas.mjs key, novelty, gem placement (gem-spots), par (2x solution), build + catalog.
 
 ## Next
-Fix the hand-over failure; add a further phase toward 30 s; write shortcuts, recovery.mjs, NOTES.md, meta.json.
+Write the shortcut scripts (borrowed ice; Earth holds the berth on ice; east post), then recovery.mjs.

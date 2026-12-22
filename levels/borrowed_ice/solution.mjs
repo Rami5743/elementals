@@ -21,8 +21,26 @@ const tx = (c, el) => (P(c, el).x + PHYSIQUE[el].w / 2) / TILE;
 const inLoft = (c, el) => bottom(c, el) <= 12 * TILE + 1 && tx(c, el) > 34.5;
 /** Out of the loft and past its gate, on the way down. */
 const outOfLoft = (c, el) => !inLoft(c, el) && (tx(c, el) < 33.6 || bottom(c, el) > 12 * TILE + 1);
-const onPost = (c) => c.ent('postR').s.on === 1 || c.ent('postL').s.on === 1;
+const onPost = (c) => c.ent('postE').s.on === 1 || c.ent('postW').s.on === 1;
 const onLake = (c, el) => bottom(c, el) >= 17 * TILE - 1 && tx(c, el) > 9.9 && tx(c, el) < 28.1;
+
+/** West of the lake: on the steps, the floor before Water's gate, the landing or the rooms. */
+const west = (c) => c.tx < 9.9;
+
+/** From anywhere on the west side down onto the lake (ice, or Water's own water). */
+function* westToLake(c) {
+  if (!west(c)) return;
+  if (c.bottom <= 12 * TILE + 1) yield* leap(c, 8); // off the landing onto step 2
+  if (c.bottom > 14 * TILE + 1) yield* leap(c, 8); // from the floor before Water's gate onto step 2
+  yield* go(c, 11, { tol: 3 }); // over step 1 and down onto the lake
+}
+
+/** From the lake up the west steps (to step 2). */
+function* lakeToWest(c) {
+  yield* go(c, 10, { tol: 3 });
+  yield* leap(c, 9);
+  yield* leap(c, 8);
+}
 
 /** @type {import('../../kit.mjs').Companion} */
 const water = [
@@ -30,7 +48,8 @@ const water = [
     say: 'Over the lake and up into the loft',
     done: (c) => inLoft(c, 'water') || berthed(c),
     *run(c) {
-      if (c.bottom >= 16 * TILE - 1 && c.tx < 28) {
+      yield* westToLake(c);
+      if (c.bottom >= 17 * TILE - 1) {
         yield* go(c, 27, { tol: 3 }); // over the water, which is her floor
         yield* leap(c, 28); // up onto the east bank
       }
@@ -51,7 +70,7 @@ const water = [
   },
   {
     say: 'On my pad: the lake is ice while I stand here',
-    done: (c) => berthed(c) && onPost(c),
+    done: (c) => berthed(c) && (onPost(c) || outOfLoft(c, 'water')),
     *run(c) {
       yield* go(c, 38, { tol: 3 });
       yield* until(c, () => berthed(c) && onPost(c), 0, FOREVER);
@@ -67,14 +86,15 @@ const water = [
   },
   {
     say: 'Down the steps and over the lake, home',
-    done: (c) => c.tx < 9.5 && c.bottom <= 16 * TILE + 1,
+    done: (c) => c.tx < 7.6 && c.bottom >= 16 * TILE - 1,
     *run(c) {
-      if (c.bottom <= 12 * TILE + 1) yield* leap(c, 31);
-      if (c.bottom <= 14 * TILE + 1) yield* leap(c, 30);
-      if (c.bottom <= 15 * TILE + 1) yield* leap(c, 27); // over Earth on his post, onto the water
-      yield* go(c, 10, { tol: 3 });
-      yield* leap(c, 9);
-      yield* go(c, 7, { tol: 3 });
+      if (c.tx > 28.5) {
+        if (c.bottom <= 12 * TILE + 1) yield* leap(c, 31);
+        if (c.bottom <= 14 * TILE + 1) yield* leap(c, 30);
+        if (c.bottom <= 15 * TILE + 1) yield* leap(c, 27); // over the post, onto the water
+      }
+      if (c.tx > 9.9) yield* lakeToWest(c);
+      yield* go(c, 7, { tol: 3 }); // down off step 2 to the floor before my gate
     },
   },
   {
@@ -82,7 +102,7 @@ const water = [
     done: (c) => c.ent('homegate').s.open >= 90,
     *run(c) { yield* until(c, () => c.ent('homegate').s.open >= 90, 0, FOREVER); },
   },
-  goHome(1),
+  goHome(2),
 ];
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -96,54 +116,45 @@ const earth = [
     say: 'Pushing the stone along the ice onto the berth',
     done: (c) => berthed(c) && stoneX(c) >= 24.9,
     *run(c) {
-      if (c.tx < 10) {
-        yield* go(c, 9, { tol: 4 });
-        yield* jump(c, 1, { hold: 6, steerUntil: 11 });
-      }
+      yield* westToLake(c);
       yield* until(c, () => stoneX(c) >= 24.95 || !frozen(c), IN_RIGHT, 900, 'the stone on the berth');
     },
   },
   {
-    say: 'Over the stone and onto the post on the east bank',
-    done: (c) => c.ent('postR').s.on === 1 || c.tx > 28.6,
+    say: 'Back over the ice to the post on the west landing',
+    done: (c) => c.ent('postW').s.on === 1 || (c.tx < 7.6 && c.bottom <= 12 * TILE + 1),
     *run(c) {
-      if (onLake(c, 'earth')) {
+      if (!west(c)) {
         yield* until(c, () => frozen(c), 0, FOREVER);
-        yield* jump(c, 1, { hold: 30, steerUntil: 27 });
-        yield* go(c, 27, { tol: 3 });
-        yield* leap(c, 28);
+        yield* lakeToWest(c);
       }
-      yield* go(c, 28, { tol: 3 });
+      if (c.bottom > 12 * TILE + 1) yield* leap(c, 7); // from step 2 up onto the landing
+      yield* go(c, 7, { tol: 3 });
     },
   },
   {
     say: 'Holding the post until Water is out of the loft',
     done: (c) => outOfLoft(c, 'water') && P(c, 'water').grounded === 1 && tx(c, 'water') < 31,
     *run(c) {
-      yield* go(c, 28, { tol: 3 });
+      yield* go(c, 7, { tol: 3 });
       yield* until(c, () => outOfLoft(c, 'water') && P(c, 'water').grounded === 1 && tx(c, 'water') < 31, 0, FOREVER);
     },
   },
   {
     say: 'Off the post: my gate opens',
-    done: (c) => c.tx > 32.5,
+    done: (c) => c.tx < 3.6,
     *run(c) {
-      yield* go(c, 29, { tol: 3 });
-      yield* leap(c, 30);
-      yield* leap(c, 31);
+      yield* go(c, 5, { tol: 3 });
       yield* until(c, () => c.ent('earthgate').s.open >= 90, 0, 300, 'my gate');
-      yield* go(c, 32, { tol: 3 });
+      yield* go(c, 3, { tol: 3 });
     },
   },
   {
     say: 'Taking my gem at the back of my room',
     done: (c) => c.ent('gem_earth').s.gone === 1,
-    *run(c) {
-      yield* go(c, 38, { tol: 3 });
-      yield* jump(c, 0, { hold: 12 });
-    },
+    *run(c) { yield* go(c, 1, { tol: 3 }); },
   },
-  goHome(36),
+  goHome(2),
 ];
 
 /** @type {import('../../kit.mjs').Solutions} */
