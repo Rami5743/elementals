@@ -19,9 +19,10 @@ function* juggle(c, done) {
 }
 
 /** A full jump to the right that steers until landing past tile x. */
-function* hopTo(c, x) {
-  for (let t = 0; t < 12; t++) yield IN_RIGHT | IN_JUMP;
-  yield* until(c, () => c.me.grounded === 1 && c.tx >= x - 0.5, IN_RIGHT, 300, `${c.me.element} to land past ${x}`);
+function* hopTo(c, x, dir = 1) {
+  const b = dir > 0 ? IN_RIGHT : IN_LEFT;
+  for (let t = 0; t < 12; t++) yield b | IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1 && (dir > 0 ? c.tx >= x - 0.5 : c.tx <= x + 0.5), b, 300, `${c.me.element} to land past ${x}`);
 }
 
 /** Ride a fan straight up at tile x until the feet are above row `row`, then step to tile `to`. */
@@ -36,7 +37,15 @@ const aboard = (c, el) => {
   return p.x >= 20 * TILE && p.x + 22 <= 22 * TILE && p.grounded === 1;
 };
 
+/** Jump straight up for a gem overhead. */
+function* hop(c) {
+  for (let t = 0; t < 14; t++) yield IN_JUMP;
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+}
+
 function* water(c) {
+  yield* go(c, 24);
+  yield* hop(c); // her gem, over the annex floor
   yield* go(c, 21);
   yield* until(c, () => liftUp(c), 0, 3000, 'the lift to reach the top');
   yield* go(c, 31); // wades her own pool to the freeze pad on the far bank
@@ -46,6 +55,8 @@ function* water(c) {
 }
 
 function* fire(c) {
+  yield* go(c, 9);
+  yield* hop(c); // his gem, over the start
   yield* until(c, () => aboard(c, 'water'), 0, 900, 'Water to board');
   yield* go(c, 20.3, { tol: 4 });
   yield* until(c, () => liftUp(c), 0, 3000, 'the lift to reach the top');
@@ -61,6 +72,12 @@ function* fire(c) {
 function* air(c) {
   yield* until(c, () => aboard(c, 'fire') && aboard(c, 'water'), 0, 900, 'the riders');
   yield* juggle(c, (c2) => liftUp(c2) && ridersOff(c2));
+  yield* go(c, 18);
+  yield* hopTo(c, 23); // over the lift's empty notch
+  yield* go(c, 25);
+  yield* hop(c); // her gem, high in the annex, while the others light the torch
+  yield* go(c, 23);
+  yield* hopTo(c, 18, -1);
   yield* until(c, () => c.ent('breeze').s.on === 1, 0, 1500, 'the breeze');
   yield* rideUp(c, 2, 4, 3.6);
   yield* go(c, 18);

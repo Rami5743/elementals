@@ -10,10 +10,10 @@ races across before the first one runs down (the other order fails). Group: Fire
 motor ON. Fall into the pit = climb back out, nothing lost.
 
 ## What passes
-check passes (27.9 s, no gems yet): lift on two turbines (required 2), Air juggles; Water holds the far-bank pad for Fire and later Air; torch -> breeze.
+check passes (33.8 s, 3/3 gems): lift on two turbines (required 2), Air juggles (2.2 s slack per rewind); Water holds the far-bank pad for Fire and later Air; torch -> breeze.
 
 ## What fails
-Nothing in check. Too short (<30 s), no gems, no shortcuts, no meta.json/NOTES yet.
+Nothing in check. Still missing: shortcuts, recovery.mjs, meta.json, NOTES.md, ideas.mjs key, par.
 
 ## Next
 Add a real second phase (design for 30 s), gems via tools/gem-spots.mjs, shortcut scripts, recovery.mjs.
