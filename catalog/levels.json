@@ -9558,6 +9558,49 @@
   ]
  },
  {
+  "id": "long_and_short",
+  "name": "Long and Short",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+fire"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-same-stone-thrown-long-to-open-the-brakes-road-then-held-short",
+  "ideas": [
+   "brake-sets-the-throw",
+   "first-run-through-second-stopped",
+   "outrun-the-cargo-to-the-drop",
+   "timed-window"
+  ],
+  "order": 458,
+  "line": "one rolling stone thrown down the same chute twice, long and then short; whether it flies long or drops short depends only on whether somebody stands at the chute's foot to stop it, and the long throw has to come first, because it opens the only road to the foot.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "opt:belt:blocks-earth",
+   "opt:belt:walkable",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:latch",
+   "opt:rolling-boulder",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "long_drop",
   "name": "Long Drop",
   "source": "mine",
