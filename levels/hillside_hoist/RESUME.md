@@ -6,10 +6,10 @@ and lifts Fire on pan B; Earth then hauls it (over the pool Water freezes) up a 
 stands on the emptied pan A, so Fire's release sends the stone onto pan B and lifts Earth home.
 
 ## What passes
-Full solution runs: solved in 18.3 s, no deaths (generator in scratchpad hillside_hoist/gen.mjs).
+check: no problems; solved in 18.4 s, every player essential (generator in scratchpad hillside_hoist/gen.mjs).
 
 ## What fails
-`co-op: the others finish without earth (it waited at its exit from the start)`; also under 20 s.
+Under the 20 s floor (18.4 s); no NOTES, gems, shortcuts or recovery yet.
 
 ## Next
 Make the ride-1 release a heavy plate (Earth only); add a real further phase and gems; NOTES, shortcuts, recovery.

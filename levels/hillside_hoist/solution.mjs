@@ -16,14 +16,11 @@ const fire = function* (c) {
   yield* go(c, 38);
 };
 
-/** Water: sends the stone down for Fire, slips through the sluice while it is down, freezes the pool. */
+/** Water: slips through the sluice while the stone is down on pan A, and freezes the pool for Earth. */
 const water = function* (c) {
-  yield* go(c, 7);
-  yield* until(c, () => c.ent('onB').s.on === 1, 0, 1200, 'Fire on pan B');
-  yield* interact(c);                                          // door A opens: the stone rolls onto pan A
   yield* until(c, () => onA(c) && c.ent('sluice').s.open >= 30, 0, 1200, 'the stone down on pan A');
-  yield* go(c, 5);
-  yield* until(c, () => c.tx < 4.6, IN_LEFT | IN_JUMP, 120, 'up into the sluice');
+  yield* go(c, 6);
+  yield* jump(c, -1, { hold: 14, steerUntil: 3.5 });          // up the lip, through the sluice, over the water
   yield* go(c, 2);                                             // the freeze pad
   yield* until(c, () => frozen(c), 0, 60, 'the pool to freeze');
   yield* wait(c, 10);
@@ -32,6 +29,9 @@ const water = function* (c) {
 
 /** Earth: hauls the stone from pan A over the ice and up to hill B, then stands on the emptied pan. */
 const earth = function* (c) {
+  yield* go(c, 8);                                             // the heavy plate on the hill: Earth's weight
+  yield* until(c, () => c.ent('onB').s.on === 1, 0, 1200, 'Fire on pan B');
+  yield* until(c, () => c.ent('stone').s.x < 17 * T, 0, 300, 'the stone through door A');
   yield* until(c, () => onA(c) && frozen(c), 0, 3000, 'the stone on pan A and the pool frozen');
   yield* go(c, 12);
   yield* until(c, () => stoneTx(c) >= 26.5, IN_RIGHT, 1800, 'the stone up the ramp and over the shelf');
@@ -50,8 +50,8 @@ export const solutions = {
   roles: {
     'fire,water,earth': {
       fire: 'Rides pan B up on the stone\'s first fall, then releases the stone for Earth from his room.',
-      water: 'Sends the stone down, slips through the sluice while it is down, freezes the pool.',
-      earth: 'Hauls the stone over the ice and up to hill B, then rides the pan it emptied.',
+      water: 'Slips through the sluice while the stone is down on pan A and freezes the pool for Earth.',
+      earth: 'Lets the stone go for Fire with his weight, hauls it over the ice to hill B, rides the pan it emptied.',
     },
   },
 };
