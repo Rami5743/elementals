@@ -2,7 +2,7 @@
   "id": "fire_escape",
   "name": "Fire Escape",
   "order": 464,
-  "description": "Water freezes the lake from a pit she cannot leave. Somebody has to go down for her.",
+  "description": "Water freezes the lake from a pit she can't leave. Somebody has to go down for her.",
   "supports": [
     [
       "fire",
@@ -10,8 +10,12 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 3300,
+  "hints": [
+    "Only Water can reach the freeze pad, and once she is down there she can't climb out. Who can reach her?",
+    "The trapdoor reads two plates: a heavy one at its floor and a light one a body higher. Earth alone is only one of them.",
+    "Fire rides Earth down the trapdoor and walks back through the gate and the lava for Water. Earth goes home on Fire's head."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -64,8 +68,19 @@
       "type": "freezepad",
       "x": 19,
       "y": 17,
+      "w": 4,
       "targets": [
         "lake"
+      ]
+    },
+    {
+      "id": "pit",
+      "type": "plate",
+      "x": 19,
+      "y": 17,
+      "w": 4,
+      "targets": [
+        "gale"
       ]
     },
     {
@@ -132,6 +147,39 @@
       "type": "checkpoint",
       "x": 21,
       "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 12,
+      "text": "The gale blows only while"
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 13,
+      "text": "the key and the pit are empty."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 22,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 35,
+      "y": 15
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 25,
+      "y": 8
     },
     {
       "type": "exit",
