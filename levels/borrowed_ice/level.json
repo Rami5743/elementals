@@ -9,7 +9,7 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3300,
   "hints": [
     "The stone can only be pushed while the lake is ice. Watch what happens to the loft door when it leaves its plate.",
     "The ice outlasts Water by a moment only: the push is longer than that, so she has to stay on her pad all the way.",
@@ -163,8 +163,8 @@
       "id": "gem_earth",
       "type": "gem",
       "element": "earth",
-      "x": 1,
-      "y": 11
+      "x": 19,
+      "y": 14
     }
   ]
 }

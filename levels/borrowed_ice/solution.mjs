@@ -121,6 +121,15 @@ const earth = [
     },
   },
   {
+    say: 'Jumping for my gem over the ice on the way back',
+    done: (c) => c.ent('gem_earth').s.gone === 1 || (west(c) && c.bottom <= 14 * TILE + 1),
+    *run(c) {
+      yield* until(c, () => frozen(c), 0, FOREVER);
+      yield* go(c, 19, { tol: 3 });
+      yield* jump(c, 0, { hold: 30 });
+    },
+  },
+  {
     say: 'Back over the ice to the post on the west landing',
     done: (c) => c.ent('postW').s.on === 1 || (c.tx < 7.6 && c.bottom <= 12 * TILE + 1),
     *run(c) {
@@ -148,11 +157,6 @@ const earth = [
       yield* until(c, () => c.ent('earthgate').s.open >= 90, 0, 300, 'my gate');
       yield* go(c, 3, { tol: 3 });
     },
-  },
-  {
-    say: 'Taking my gem at the back of my room',
-    done: (c) => c.ent('gem_earth').s.gone === 1,
-    *run(c) { yield* go(c, 1, { tol: 3 }); },
   },
   goHome(2),
 ];

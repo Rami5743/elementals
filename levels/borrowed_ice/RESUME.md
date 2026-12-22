@@ -7,7 +7,7 @@ Water + Earth, mind. The stone floating in Water's lake moves (Earth pushes it) 
 `node kit.mjs check borrowed_ice`: no problems, solved in 25.0 s, 2/2 gems, all four computer-partner games finish. Generator: session scratchpad borrowed_ice/gen.mjs (layout is also fully in level.json).
 
 ## What fails
-Nothing in check; three shortcuts fail for the right reasons. Still to do: `?` note on homegate to answer; NOTES.md, meta.json, recovery.mjs, ideas.mjs key, novelty, gem placement (gem-spots), par (2x solution), build + catalog.
+Nothing in check (25.6 s, par 3300); three shortcuts fail for the right reasons; novelty PASS (invented). Still to do: NOTES.md, recovery.mjs, review checklist, build + catalog.
 
 ## Next
-Gems via tools/gem-spots.mjs, meta.json + ideas key + novelty, NOTES.md, recovery.mjs.
+Write recovery.mjs (mistakes: east post, Water leaves early, Earth goes home through his open gate), then NOTES.md.
