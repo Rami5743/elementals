@@ -6,7 +6,7 @@ and lifts Fire on pan B; Earth then shoves it off pan A, hauls it over the pool 
 to hill B, and stands on the emptied pan A, so Fire's release drops it on pan B and lifts Earth home.
 
 ## What passes
-check: no problems; solved in 20.8 s, par 45 s, 3/3 gems, every player essential.
+check: no problems; solved in 21.1 s, par 45 s, 3/3 gems, every player essential. Fire drops onto pan B (no stepping off), west end slopes back.
 
 ## What fails
 Nothing in check. Still to do: NOTES.md, meta.json, shortcuts, recovery.mjs, ideas.mjs key, novelty, build, catalog.

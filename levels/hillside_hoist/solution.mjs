@@ -7,7 +7,8 @@ const frozen = (c) => c.ent('pool').s.on === 1;
 
 /** Fire: rides pan B up on the first fall of the stone, then releases it for Earth. */
 const fire = function* (c) {
-  yield* go(c, 32);                                            // onto pan B (it calls the stone)
+  yield* go(c, 31);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 20 * T, IN_RIGHT, 120, 'down the drop onto pan B');
   yield* until(c, () => c.me.grounded === 1 && c.bottom <= 13 * T, 0, 2400, 'pan B to reach the top');
   yield* jump(c, 1, { steerUntil: 35 });                       // over the stone's wall, down into his room
   yield* go(c, 34);                                            // the fire gem, in the corner under the wall
@@ -21,7 +22,7 @@ const fire = function* (c) {
 const water = function* (c) {
   yield* until(c, () => c.ent('sluice').s.open >= 60, 0, 1200, 'the sluice to open');
   yield* go(c, 6);
-  yield* jump(c, -1, { hold: 14, steerUntil: 3.5 });          // up the lip, through the sluice, over the water
+  yield* jump(c, -1, { steerUntil: 3.5 });                     // up into the sluice, over the water underfoot
   yield* go(c, 2);                                             // the freeze pad
   yield* until(c, () => frozen(c), 0, 60, 'the pool to freeze');
   yield* wait(c, 10);
