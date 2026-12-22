@@ -56,7 +56,7 @@
       "x": 10,
       "y": 17,
       "w": 18,
-      "duration": 150
+      "duration": 240
     },
     {
       "id": "pad",
@@ -70,14 +70,14 @@
     {
       "id": "stone",
       "type": "boulder",
-      "x": 13,
+      "x": 12,
       "y": 16
     },
     {
       "id": "mooring",
       "type": "plate",
       "weight": "heavy",
-      "x": 13,
+      "x": 12,
       "y": 16,
       "targets": [
         "loftgate",
@@ -100,17 +100,6 @@
       "weight": "heavy",
       "x": 7,
       "y": 11,
-      "targets": [
-        "loftgate",
-        "earthgate"
-      ]
-    },
-    {
-      "id": "postE",
-      "type": "plate",
-      "weight": "heavy",
-      "x": 28,
-      "y": 15,
       "targets": [
         "loftgate",
         "earthgate"
