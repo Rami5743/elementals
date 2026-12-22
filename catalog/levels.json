@@ -15025,6 +15025,38 @@
   ]
  },
  {
+  "id": "valve",
+  "name": "Valve",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "whatever-sits-in-the-well-stills-the-wind-so-the-crate-takes-waters-seat-from-above",
+  "ideas": [
+   "sitter-stills-the-wind-it-falls-through",
+   "wind-off-enables-descent",
+   "twist-backwards",
+   "twist-sacrifice"
+  ],
+  "order": 462,
+  "line": "a draught that stills only for whatever sits in the well at its foot, so the only way down it is onto somebody's head.",
+  "tokens": [
+   "ent:box",
+   "ent:fan",
+   "ent:firewall",
+   "ent:plate",
+   "opt:fan:lifts-air",
+   "opt:invert:fan",
+   "tile:water"
+  ]
+ },
+ {
   "id": "veto_dispatch",
   "name": "Veto Dispatch",
   "source": "mine",

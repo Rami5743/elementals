@@ -1,0 +1,128 @@
+{
+ "id": "valve",
+ "name": "Valve",
+ "order": 462,
+ "description": "The wind only ever stills for whoever sits at its foot.",
+ "supports": [
+  [
+   "water",
+   "air"
+  ]
+ ],
+ "parTicks": 3300,
+ "hints": [
+  "Air cannot come down while the shaft blows. Who can be at the bottom of it?",
+  "Water sitting in the well lets Air down, but then Water is downstairs, and her door is upstairs. Something else will have to sit there at the end.",
+  "Let Air down, ride her up the west wind, put out the flames, and send the crate down the shaft before Air goes down."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "#...........................############",
+  "#...........................############",
+  "#...........................############",
+  "#...........................############",
+  "#...........................############",
+  "#.##################.###################",
+  "#.##################.###################",
+  "#.##################.###################",
+  "#.##################.###################",
+  "#.##################.###################",
+  "#.##################.###################",
+  "#.##################.###################",
+  "#.....................................##",
+  "#.....................................##",
+  "#.....................................##",
+  "#......................................#",
+  "####################.###################",
+  "####################W###################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   8,
+   18
+  ],
+  "air": [
+   10,
+   7
+  ]
+ },
+ "entities": [
+  {
+   "id": "upwind",
+   "type": "fan",
+   "x": 1,
+   "y": 3,
+   "w": 1,
+   "h": 16,
+   "strength": 0.9
+  },
+  {
+   "id": "wind",
+   "type": "fan",
+   "x": 20,
+   "y": 3,
+   "w": 1,
+   "h": 17,
+   "strength": 0.9,
+   "invert": true
+  },
+  {
+   "id": "seat",
+   "type": "plate",
+   "x": 20,
+   "y": 19,
+   "targets": [
+    "wind"
+   ]
+  },
+  {
+   "id": "flames",
+   "type": "firewall",
+   "x": 23,
+   "y": 3,
+   "h": 5
+  },
+  {
+   "id": "crate",
+   "type": "box",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "id": "sign",
+   "type": "sign",
+   "x": 22,
+   "y": 15,
+   "text": "Whatever sits in the well stills the wind."
+  },
+  {
+   "id": "gem_air",
+   "type": "gem",
+   "element": "air",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 36,
+   "y": 17
+  }
+ ]
+}
