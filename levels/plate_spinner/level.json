@@ -1,0 +1,170 @@
+{
+  "id": "plate_spinner",
+  "name": "Plate Spinner",
+  "order": 459,
+  "description": "The lift climbs only while both turbines spin, and they are a long run apart.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Watch the lift: it climbs only while both turbines are spinning, and sinks back when either stops.",
+    "Only Air can spin a turbine, and the lift is far too slow to ride on one winding. Somebody has to stay behind.",
+    "Air keeps both turbines spinning while Fire and Water ride up. Up there, the torch is what brings Air up after them."
+  ],
+  "tiles": [
+    "########################################",
+    "#......................#######.........#",
+    "#......................#######.........#",
+    "#......................#######.........#",
+    "#......................................#",
+    "##.#################..##WWWWW###########",
+    "##.#################..##################",
+    "##.#################..##################",
+    "##.#################..##################",
+    "##.#################..##################",
+    "##.#################..##################",
+    "##.#################..##################",
+    "##.#################..##################",
+    "##.#################..##################",
+    "##.#################..##################",
+    "#.........................##############",
+    "#.........................##############",
+    "#.........................##############",
+    "#.........................##############",
+    "####################..##################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      8,
+      18
+    ],
+    "water": [
+      10,
+      18
+    ],
+    "air": [
+      12,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "tl",
+      "type": "turbine",
+      "x": 4,
+      "y": 18,
+      "duration": 360,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "tr",
+      "type": "turbine",
+      "x": 16,
+      "y": 18,
+      "duration": 360,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 20,
+      "y": 19,
+      "w": 2,
+      "path": [
+        [
+          20,
+          19
+        ],
+        [
+          20,
+          5
+        ]
+      ],
+      "mode": "powered",
+      "speed": 0.75,
+      "required": 2
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 31,
+      "y": 4,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 24,
+      "y": 5,
+      "w": 5,
+      "duration": 180
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 33,
+      "y": 4,
+      "targets": [
+        "breeze"
+      ]
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 2,
+      "y": 2,
+      "w": 1,
+      "h": 17,
+      "strength": 0.9
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 9,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 24,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 25,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 36,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 38,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 34,
+      "y": 3
+    }
+  ]
+}
