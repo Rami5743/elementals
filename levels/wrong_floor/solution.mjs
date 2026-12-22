@@ -67,6 +67,8 @@ const earth = function* (c) {
   yield* go(c, 14, { noHop: true });
   yield* jump(c, 0, { hold: 30 });
   yield* until(c, () => c.me.grounded === 1 && c.bottom === BLOCK_TOP, 0, 200, 'out of the corridor');
+  yield* go(c, 16, { noHop: true });   // his gem, over the plate
+  yield* jump(c, 0);
   yield* go(c, 18);
   yield* until(c, () => c.ent('gate').s.open >= 150, 0, 600, 'the gate');
   yield* go(c, 26);
@@ -82,6 +84,10 @@ const fire = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === UP_FLOOR, IN_DOWN, 200, 'the corridor');
   yield* go(c, 16, { noHop: true });
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * T, IN_DOWN, 300, 'the lower hall');
+  yield* go(c, 21);                     // his gem
+  yield* jump(c, 0);
+  yield* go(c, 18);                     // and back over the bump
+  yield* jump(c, -1, { steerUntil: 15 });
   yield* fireFlies(c, 'earthOnFire1');
   // Onto the pan with Water and Earth.
   yield* until(c, () => c.has('wOn'), 0, 600, 'water on the pan');
@@ -96,6 +102,10 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
+  // Her gem, a hop to the right while the others are busy.
+  yield* go(c, 12);
+  yield* jump(c, 0);
+  yield* go(c, 8);
   yield* until(c, () => c.has('earthOnFire1Off'), 0, 2400, 'earth upstairs');
   yield* ride(c, 5, 'wOn');
   yield* until(c, () => caught(c), 0, 900, 'the brake under the stone');
@@ -110,6 +120,7 @@ const air = function* (c) {
   yield* go(c, 21);
   c.flag('airLetGo');
   yield* until(c, () => brakeShut(c), 0, 300, 'the brake shut');
+  yield* jump(c, 0);                    // her gem
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
