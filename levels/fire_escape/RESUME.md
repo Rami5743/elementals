@@ -5,10 +5,10 @@ Water freezes the lake from a pit she cannot leave; Fire jumps in after her and 
 through his own lava, while Earth falls through a weighbridge onto the plate that opens the lava gate.
 
 ## What passes
-Design written (DESIGN.md). Level is still the kit's starter.
+Design v2 written (DESIGN.md); level.json validates (kit show).
 
 ## What fails
-Nothing built yet.
+No solution yet.
 
 ## Next
-Write the generator, build level.json, validate with `node kit.mjs show fire_escape`.
+Write solution.mjs and run check.
