@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 367 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 368 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (125)
@@ -669,7 +669,7 @@ Totals: 79 campaign levels, 367 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (125)
+## 3 players — this repo (126)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1168,6 +1168,10 @@ Totals: 79 campaign levels, 367 in this repo, of which 11 now ship in the campai
   - idea: a juggler: a slow lift that climbs only while two turbine clocks both run, set a hall's length apart, so Air keeps it going by running from one to the other and back, and can never ride it herself.
   - ideas: juggler-keeps-two-clocks-spinning, rides-powered-crosswise, freeze-bridge
   - features: ent:elevator ent:fan ent:freezepad ent:pool ent:torch ent:turbine opt:elevator:powered opt:fan:lifts-air opt:pool-timed opt:required:2 opt:turbine-timed tile:water
+- **Hillside Hoist** `hillside_hoist` (3p: fire+water+earth) core=`one-rolling-stone-sinks-each-end-of-the-rope-in-turn` challenge=mind par=2700
+  - idea: one rolling stone as the counterweight at *both* ends of a rope. It reaches the rope only by rolling down a hill onto whichever pan is raised under that hill's chute. Dropped on pan A, it lifts Fire on pan B. Hauled round to the hill over pan B, its second fall lifts Earth on pan A, the pan he has just emptied.
+  - ideas: one-stone-falls-on-both-pans, twist-backwards, twist-order
+  - features: ent:boulder ent:door ent:freezepad ent:lever ent:plate ent:pool ent:pulley opt:heavy-plate opt:pool-timed opt:required:2 opt:rolling-boulder opt:seesaw-range tile:mud tile:slope tile:sludge tile:water
 
 ## 3 players — campaign (30)
 

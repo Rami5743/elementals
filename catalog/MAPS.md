@@ -20439,3 +20439,54 @@ Entities:
   X  exit_14      exit       at (26,4)  earth
   X  exit_15      exit       at (10,18)  water
 ```
+
+## Hillside Hoist (`hillside_hoist`) — 3p, core `one-rolling-stone-sinks-each-end-of-the-rope-in-turn`
+
+```
+Hillside Hoist (hillside_hoist) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########...*.#####DO.###################
+ 6  ########.X...#....D/####################
+ 7  ########.X......./######..##############
+ 8  #############.../.#####...##############
+ 9  #############u########.....D######.....#
+10  #..##########.#######../##\D..##.......#
+11  #*.##########.######../#####\..#.......#
+12  #X..D..######.#####../#######\...#.....#
+13  #Xf.D.........###.../##########S.#.....#
+14  ###W#.........###../############.#....X#
+15  #####\.@...@.p...p/#####.........#*.l.X#
+16  #############MWWW#######..@......#######
+17  ################################.#######
+18  ################################.#######
+19  ################################p#######
+20  ################################u#######
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (26,16)  water (7,15)  earth (11,15)
+Entities:
+  u  rope         pulley     at (13,9)  range 7  second platform at (32,20)
+  O  stone        boulder    at (19,5)
+  D  doorA        door       at (18,5)  1x2  <- hillPlate, onB (needs 2)
+  D  doorB        door       at (27,9)  1x2  <- onA, fireLever (needs 2)
+  D  sluice       door       at (4,12)  1x2  <- onA
+  p  hillPlate    plate      at (17,15)  -> doorA  weight heavy
+  p  onB          plate      at (32,19)  -> doorA
+  p  onA          plate      at (13,15)  -> doorB, sluice  weight heavy
+  l  fireLever    lever      at (36,15)  -> doorB
+  W  pool         pool       at (14,16)  3x1  <- pad  duration 6000
+  f  pad          freezepad  at (2,13)  -> pool
+  *  gem_11       gem        at (34,15)  fire
+  *  gem_12       gem        at (1,11)  water
+  *  gem_13       gem        at (11,5)  earth
+  X  exit_14      exit       at (9,6)  earth
+  X  exit_15      exit       at (38,14)  fire
+  X  exit_16      exit       at (1,12)  water
+```

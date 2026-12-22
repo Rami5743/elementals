@@ -7996,6 +7996,46 @@
   ]
  },
  {
+  "id": "hillside_hoist",
+  "name": "Hillside Hoist",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "one-rolling-stone-sinks-each-end-of-the-rope-in-turn",
+  "ideas": [
+   "one-stone-falls-on-both-pans",
+   "twist-backwards",
+   "twist-order"
+  ],
+  "order": 461,
+  "line": "one rolling stone as the counterweight at *both* ends of a rope. It reaches the rope only by rolling down a hill onto whichever pan is raised under that hill's chute. Dropped on pan A, it lifts Fire on pan B. Hauled round to the hill over pan B, its second fall lifts Earth on pan A, the pan he has just emptied.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:rolling-boulder",
+   "opt:seesaw-range",
+   "tile:mud",
+   "tile:slope",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "hitchhikers",
   "name": "Hitchhikers",
   "source": "mine",

@@ -1,0 +1,193 @@
+{
+ "id": "hillside_hoist",
+ "name": "Hillside Hoist",
+ "order": 461,
+ "description": "One stone, one rope, and it has to work both ends.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 2700,
+ "hints": [
+  "Look at the mud under the raised pan: Earth can sit there before the stone ever does.",
+  "Whatever weighs that pan down also opens Water's sluice, and her pad freezes the pool Earth has to cross.",
+  "Earth sits, Water freezes, Earth sends the stone down for Fire, shoves it off the pan the wrong way, hauls it up to the second hill and sits on the empty pan. Then Fire lets it go."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########.....#####...###################",
+  "########.....#...../####################",
+  "########........./######..##############",
+  "#############.../.#####...##############",
+  "#############.########......######.....#",
+  "#..##########.#######../##\\...##.......#",
+  "#..##########.######../#####\\..#.......#",
+  "#......######.#####../#######\\...#.....#",
+  "#.............###.../##########S.#.....#",
+  "###W#.........###../############.#.....#",
+  "#####\\............/#####.........#.....#",
+  "#############MWWW#######.........#######",
+  "################################.#######",
+  "################################.#######",
+  "################################.#######",
+  "################################.#######",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   26,
+   16
+  ],
+  "water": [
+   7,
+   15
+  ],
+  "earth": [
+   11,
+   15
+  ]
+ },
+ "entities": [
+  {
+   "id": "rope",
+   "type": "pulley",
+   "x": 13,
+   "y": 9,
+   "w": 1,
+   "to": [
+    32,
+    20
+   ],
+   "range": 7
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 19,
+   "y": 5,
+   "rolls": true
+  },
+  {
+   "id": "doorA",
+   "type": "door",
+   "x": 18,
+   "y": 5,
+   "h": 2,
+   "required": 2
+  },
+  {
+   "id": "doorB",
+   "type": "door",
+   "x": 27,
+   "y": 9,
+   "h": 2,
+   "required": 2
+  },
+  {
+   "id": "sluice",
+   "type": "door",
+   "x": 4,
+   "y": 12,
+   "h": 2
+  },
+  {
+   "id": "hillPlate",
+   "type": "plate",
+   "x": 17,
+   "y": 15,
+   "weight": "heavy",
+   "targets": [
+    "doorA"
+   ]
+  },
+  {
+   "id": "onB",
+   "type": "plate",
+   "x": 32,
+   "y": 19,
+   "targets": [
+    "doorA"
+   ]
+  },
+  {
+   "id": "onA",
+   "type": "plate",
+   "x": 13,
+   "y": 15,
+   "weight": "heavy",
+   "targets": [
+    "doorB",
+    "sluice"
+   ]
+  },
+  {
+   "id": "fireLever",
+   "type": "lever",
+   "x": 36,
+   "y": 15,
+   "targets": [
+    "doorB"
+   ]
+  },
+  {
+   "id": "pool",
+   "type": "pool",
+   "x": 14,
+   "y": 16,
+   "w": 3,
+   "duration": 6000
+  },
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 2,
+   "y": 13,
+   "targets": [
+    "pool"
+   ]
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 34,
+   "y": 15
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 38,
+   "y": 14
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 1,
+   "y": 12
+  }
+ ]
+}
