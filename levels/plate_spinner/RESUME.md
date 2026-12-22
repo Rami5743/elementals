@@ -13,7 +13,7 @@ motor ON. Fall into the pit = climb back out, nothing lost.
 check passes (33.8 s, 3/3 gems): lift on two turbines (required 2), Air juggles (2.2 s slack per rewind); Water holds the far-bank pad for Fire and later Air; torch -> breeze.
 
 ## What fails
-Nothing in check. Still missing: shortcuts, recovery.mjs, meta.json, NOTES.md, ideas.mjs key, par.
+Nothing in check. Shortcuts (2) and recovery.mjs (4 traps) pass. Still missing: meta.json, NOTES.md, ideas.mjs key, par.
 
 ## Next
 Add a real second phase (design for 30 s), gems via tools/gem-spots.mjs, shortcut scripts, recovery.mjs.
