@@ -47,7 +47,7 @@
    5
   ],
   "air": [
-   19,
+   20,
    5
   ],
   "earth": [
@@ -93,9 +93,9 @@
   {
    "id": "turbine",
    "type": "turbine",
-   "x": 20,
-   "y": 5,
-   "duration": 90,
+   "x": 19,
+   "y": 1,
+   "duration": 120,
    "targets": [
     "brakeL",
     "brakeR"
@@ -151,12 +151,6 @@
    "element": "earth",
    "x": 16,
    "y": 1
-  },
-  {
-   "type": "gem",
-   "element": "air",
-   "x": 21,
-   "y": 2
   },
   {
    "type": "exit",

@@ -16,14 +16,14 @@ const stoneX = (c) => c.ent('stone').s.x;
 const P = (c, e) => c.player(e);
 
 /** Walk onto the pan and ride it to the bottom. */
-function* ride(c, x, flag) {
+export function* ride(c, x, flag) {
   yield* go(c, x, { noHop: true });
   c.flag(flag);
   yield* until(c, () => c.me.grounded === 1 && c.bottom === LOW_FLOOR, 0, 900, 'the pan at the bottom');
 }
 
 /** Fire: stand on the bank, wait for the rider, then walk into the flue and fly up. */
-function* fireFlies(c, flag) {
+export function* fireFlies(c, flag) {
   yield* go(c, 4);
   yield* until(c, () => c.has(flag), 0, 900, `${flag}`);
   yield* until(c, () => c.cx < 1.6 * T, IN_LEFT, 200, 'the flue');
@@ -33,13 +33,25 @@ function* fireFlies(c, flag) {
 }
 
 /** A rider: climb onto Fire on the bank and stay on him up the flue and into the upper hall. */
-function* rideFire(c, flag) {
+export function* rideFire(c, flag) {
   yield* go(c, 5);
   yield* until(c, () => Math.abs(P(c, 'fire').x / T - 4) < 0.4 && P(c, 'fire').grounded === 1, 0, 900, 'fire on the bank');
   yield* climbAboard(c, 'fire');
   c.flag(flag);
   yield* rideAlong(c, 'fire', () => P(c, 'fire').grounded === 1 && P(c, 'fire').y + 30 === UP_FLOOR, 1200);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === UP_FLOOR, IN_RIGHT, 120, 'off fire');
   c.flag(flag + 'Off');
+}
+
+/** Down from the upper hall without the rope: onto the corridor block, Down through its grating,
+ *  along the corridor and Down through the grating under the plate, into the lower hall. */
+export function* downThroughThePlate(c) {
+  yield* go(c, 12);
+  yield* jump(c, 1, { steerUntil: 14 });
+  yield* go(c, 14, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === UP_FLOOR, IN_DOWN, 200, 'the corridor');
+  yield* go(c, 16, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * T, IN_DOWN, 300, 'the lower hall');
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -78,12 +90,7 @@ const earth = function* (c) {
 const fire = function* (c) {
   // Down to Earth: not by the rope (one body against the loaded cage), but through the plate's
   // grating at the end of the corridor.
-  yield* go(c, 12);
-  yield* jump(c, 1, { steerUntil: 14 });
-  yield* go(c, 14, { noHop: true });
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === UP_FLOOR, IN_DOWN, 200, 'the corridor');
-  yield* go(c, 16, { noHop: true });
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * T, IN_DOWN, 300, 'the lower hall');
+  yield* downThroughThePlate(c);
   yield* go(c, 21);                     // his gem
   yield* jump(c, 0);
   yield* go(c, 18);                     // and back over the bump
@@ -116,20 +123,126 @@ const water = function* (c) {
 const air = function* (c) {
   // Wait for the stone to stall under the brake, then spin the turbine until it is through.
   yield* until(c, () => c.has('eOn') && c.ent('rope').s.y < 8 * T, 0, 2400, 'the stone under the brake');
-  yield* until(c, () => cageUp(c), IN_RIGHT, 600, 'the stone up');
-  yield* go(c, 21);
+  yield* go(c, 19);
+  yield* jump(c, 0);                    // touch the turbine: the brake lets go for two seconds
+  yield* until(c, () => cageUp(c), 0, 600, 'the stone up');
   c.flag('airLetGo');
+  yield* go(c, 21);
   yield* until(c, () => brakeShut(c), 0, 300, 'the brake shut');
-  yield* jump(c, 0);                    // her gem
+};
+
+// ---- shortcuts that must fail ---------------------------------------------------------------
+
+/** Fire fetches Earth exactly as in the solution (the opening every cheat below starts from). */
+function* fetchEarth(c) {
+  yield* downThroughThePlate(c);
+  yield* fireFlies(c, 'earthOnFire1');
+}
+const idle = function* (c) { yield* wait(c, 6000); };
+/** Air, from her spawn by the turbine, over the corridor block to the pan's side. */
+function* airToThePan(c, x) {
+  yield* go(c, 18, { noHop: true });
+  yield* jump(c, -1, { steerUntil: 12 });
+  yield* ride(c, x, 'aOn');
+}
+
+/** 1. Earth holds the plate himself while Fire holds the gate open with his head. */
+const holdEarth = function* (c) {
+  yield* rideFire(c, 'earthOnFire1');
+  yield* go(c, 12);
+  yield* jump(c, 1, { steerUntil: 14 });
+  yield* go(c, 14, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === UP_FLOOR, IN_DOWN, 200, 'the corridor');
+  yield* go(c, 16, { noHop: true });                       // on the plate: the gate opens
+  yield* until(c, () => c.has('fireUnderGate'), 0, 900, 'fire under the gate');
+  yield* go(c, 14, { noHop: true });                       // off it: the gate comes down on Fire
+  yield* jump(c, 0, { hold: 30 });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === BLOCK_TOP, 0, 200, 'out of the corridor');
+  yield* go(c, 26);                                        // and through behind him
+};
+const holdFire = function* (c) {
+  yield* fetchEarth(c);
+  yield* until(c, () => c.ent('gate').s.open >= 150, 0, 900, 'the gate open');
+  yield* go(c, 12);
+  yield* jump(c, 1, { steerUntil: 18 });
+  yield* go(c, 23);                                        // stand on the gate's grating
+  c.flag('fireUnderGate');
+  yield* wait(c, 900);
+  yield* go(c, 19);
+};
+const holdAir = function* (c) { yield* until(c, () => c.has('fireUnderGate'), 0, 2000, 'fire'); yield* go(c, 21); };
+const holdWater = function* (c) { yield* until(c, () => c.has('fireUnderGate'), 0, 2000, 'fire'); yield* downThroughThePlate(c); yield* go(c, 10); };
+
+/** 2. Leave Earth downstairs: Fire, Water and Air (2 1/2) try to lift the loaded cage (3 1/2). */
+const noEarthFire = function* (c) { yield* ride(c, 6, 'fOn'); };
+const noEarthWater = function* (c) { yield* ride(c, 5, 'wOn'); };
+const noEarthAir = function* (c) { yield* airToThePan(c, 7); };
+
+/** 3. Earth, Fire and Air on the pan (3 1/2): Air is half a body on a rope, so it is a tie. */
+const tieEarth = function* (c) {
+  yield* rideFire(c, 'earthOnFire1');
+  yield* until(c, () => c.has('fOn') && c.has('aOn'), 0, 900, 'fire and air on the pan');
+  yield* ride(c, 7, 'eOn');
+};
+const tieFire = function* (c) {
+  yield* fetchEarth(c);
+  yield* ride(c, 5, 'fOn');
+};
+const tieWater = function* (c) { yield* go(c, 3); yield* wait(c, 6000); };   // out of the way, past the pan
+const tieAir = function* (c) {
+  yield* until(c, () => c.has('fOn'), 0, 2400, 'fire on the pan');
+  yield* airToThePan(c, 6);
+};
+
+/** 4. Water flies Earth up instead of Fire: her only way into the flue is through the lava. */
+const waterFliesWater = function* (c) {
+  yield* downThroughThePlate(c);
+  yield* go(c, 4);
+  yield* until(c, () => c.has('earthOnWater'), 0, 900, 'earth aboard');
+  yield* until(c, () => c.cx < 1.6 * T, IN_LEFT, 300, 'the flue');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === UP_FLOOR, IN_RIGHT, 600, 'the upper hall');
+};
+const waterFliesEarth = function* (c) {
+  yield* go(c, 5);
+  yield* until(c, () => Math.abs(P(c, 'water').x / T - 4) < 0.4 && P(c, 'water').grounded === 1, 0, 900, 'water on the bank');
+  yield* climbAboard(c, 'water');
+  c.flag('earthOnWater');
+  yield* rideAlong(c, 'water', () => P(c, 'water').grounded === 1 && P(c, 'water').y + 30 === UP_FLOOR, 1200);
+};
+
+/** 5. Earth rides the cage up beside the stone, against everyone else on the pan. */
+const cageEarth = function* (c) {
+  yield* go(c, 14, { noHop: true });
+  c.flag('eCage');
+  yield* until(c, () => cageUp(c), 0, 1500, 'the cage up');
+};
+const cageFire = function* (c) { yield* until(c, () => c.has('eCage'), 0, 900, 'earth'); yield* ride(c, 6, 'fOn'); };
+const cageWater = function* (c) { yield* until(c, () => c.has('eCage'), 0, 900, 'earth'); yield* ride(c, 5, 'wOn'); };
+const cageAir = function* (c) {
+  yield* until(c, () => c.has('eCage'), 0, 900, 'earth');
+  yield* airToThePan(c, 7);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
+export { earth, fire, water, air };
+
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth stands on the plate and Fire holds the gate with his head',
+          scripts: { earth: holdEarth, fire: holdFire, water: holdWater, air: holdAir } },
+        { name: 'Fire, Water and Air lift the stone without Earth',
+          scripts: { earth: idle, fire: noEarthFire, water: noEarthWater, air: noEarthAir } },
+        { name: 'Earth, Fire and Air on the pan (Air is half a body)',
+          scripts: { earth: tieEarth, fire: tieFire, water: tieWater, air: tieAir } },
+        { name: 'Water flies Earth up the flue instead of Fire',
+          scripts: { earth: waterFliesEarth, fire: idle, water: waterFliesWater, air: idle } },
+        { name: 'Earth rides the cage up beside the stone',
+          scripts: { earth: cageEarth, fire: cageFire, water: cageWater, air: cageAir } },
+      ],
     },
   ],
   roles: {
