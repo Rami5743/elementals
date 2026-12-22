@@ -157,13 +157,95 @@ const earth = [
   goHome(2),
 ];
 
+// ---- Shortcuts that must fail ---------------------------------------------------------------
+
+/** Play this player's own steps up to (not including) the step whose `say` starts with `stop`. */
+function stepsUntil(steps, stop) {
+  return function* (c) {
+    const idx = steps.findIndex((s) => s.say.startsWith(stop));
+    if (idx < 0) throw new Error(`no step "${stop}"`);
+    for (let n = 0; n < 50; n++) {
+      const s = steps.slice(0, idx).find((st) => !st.done(c));
+      if (!s) return;
+      yield* s.run(c);
+      yield 0;
+    }
+  };
+}
+
+/** Water freezes the lake, then walks straight out again while the stone still holds her gate. */
+function* waterBorrowsTheIce(c) {
+  yield* stepsUntil(water, 'On my pad')(c);
+  yield* go(c, 38, { tol: 3 });
+  yield* until(c, () => frozen(c) && tx(c, 'earth') > 9.9, 0, FOREVER);
+  yield* go(c, 32, { tol: 3 }); // out through the open gate: the ice now has 150 ticks
+  yield* leap(c, 31); yield* leap(c, 30); yield* leap(c, 28);
+  yield* until(c, () => c.ent('homegate').s.open >= 90, 0, 5000, 'her gate');
+  yield* go(c, 27, { tol: 3 });
+  yield* go(c, 10, { tol: 3 }); yield* leap(c, 9); yield* leap(c, 8); yield* go(c, 2, { tol: 3 });
+}
+/** Earth pushes on the ice that is left, as far as it goes. */
+function* earthPushesOnBorrowedIce(c) {
+  yield* until(c, () => frozen(c), 0, FOREVER);
+  yield* westToLake(c);
+  yield* until(c, () => stoneX(c) >= 24.95, IN_RIGHT, 1200, 'the stone on the berth');
+  yield* lakeToWest(c); yield* leap(c, 7); yield* go(c, 3, { tol: 3 }); yield* go(c, 2, { tol: 3 });
+}
+
+/** Earth stands on the berth himself, on the ice, so that Water's gate opens without the stone. */
+function* earthKeysTheBerth(c) {
+  yield* until(c, () => frozen(c), 0, FOREVER);
+  yield* westToLake(c);
+  yield* until(c, () => stoneX(c) < 13.5 && c.tx > 13.9, IN_JUMP | IN_RIGHT, 200, 'over the stone');
+  yield* go(c, 25, { tol: 3 });
+  yield* until(c, () => c.player('water').inDoor === 1, 0, 3000, 'water home');
+}
+/** Water leaves her pad as soon as Earth is on the berth and runs home. */
+function* waterRunsHome(c) {
+  yield* stepsUntil(water, 'On my pad')(c);
+  yield* go(c, 38, { tol: 3 });
+  yield* until(c, () => berthed(c), 0, FOREVER);
+  yield* go(c, 32, { tol: 3 });
+  yield* leap(c, 31); yield* leap(c, 30); yield* leap(c, 27);
+  yield* lakeToWest(c); yield* go(c, 7, { tol: 3 });
+  yield* until(c, () => c.ent('homegate').s.open >= 90, 0, 3000, 'her gate');
+  yield* go(c, 2, { tol: 3 });
+}
+
+/** The near post: after the push Earth climbs onto the east bank and lets Water out from there. */
+function* earthUsesTheEastPost(c) {
+  yield* stepsUntil(earth, 'Back over the ice')(c);
+  yield* until(c, () => frozen(c), 0, FOREVER);
+  yield* jump(c, 1, { hold: 30, steerUntil: 27 }); // over the berthed stone
+  yield* go(c, 27, { tol: 3 });
+  yield* leap(c, 28); // onto the east post
+  yield* until(c, () => outOfLoft(c, 'water') && P(c, 'water').grounded === 1 && tx(c, 'water') < 27, 0, FOREVER);
+  yield* until(c, () => !frozen(c), 0, 600, 'the thaw');
+  yield* until(c, () => frozen(c), 0, 3000, 'ice to walk home over'); // Water is home: nobody makes it
+  yield* go(c, 10, { tol: 3 }); yield* leap(c, 9); yield* leap(c, 8); yield* leap(c, 7); yield* go(c, 2, { tol: 3 });
+}
+function* waterFollowsTheEastPost(c) {
+  yield* stepsUntil(water, 'On my pad')(c);
+  yield* go(c, 38, { tol: 3 });
+  yield* until(c, () => berthed(c) && c.ent('postE').s.on === 1 && c.ent('loftgate').s.open >= 90, 0, FOREVER);
+  yield* go(c, 32, { tol: 3 });
+  yield* leap(c, 31); yield* leap(c, 30); yield* leap(c, 26);
+  yield* lakeToWest(c); yield* go(c, 7, { tol: 3 });
+  yield* until(c, () => c.ent('homegate').s.open >= 90, 0, 3000, 'her gate');
+  yield* go(c, 2, { tol: 3 });
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['water', 'earth'],
       companions: { water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Water walks out of the loft before the push, which runs on the ice she leaves behind', scripts: { water: waterBorrowsTheIce, earth: earthPushesOnBorrowedIce } },
+        { name: 'Earth keys the berth himself on the ice while Water runs home', scripts: { water: waterRunsHome, earth: earthKeysTheBerth } },
+        { name: 'Earth lets Water out from the near, east post', scripts: { water: waterFollowsTheEastPost, earth: earthUsesTheEastPost } },
+      ],
     },
   ],
   roles: {
