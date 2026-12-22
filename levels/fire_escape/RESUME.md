@@ -3,13 +3,14 @@
 ## Design
 Water freezes the lake from a pit she cannot leave; Fire rides Earth through a trapdoor that opens
 only for Earth with a rider, Earth lands on the gate key, and Fire walks back through the exit gate
-and wades Water out on his head through the lava.
+and wades Water out on his head through the lava. Letting go of the key stills the gate and
+starts the gale home, which lifts Earth only on Fire's head.
 
 ## What passes
-check: No problems, solved in 15.2 s, no gems yet, all three essential. One ? note (gate held open).
+check: No problems, solved in 24.8 s (gale-home phase added), no gems yet, all three essential.
 
 ## What fails
-Too short: 15.2 s, under the 20 s floor. Needs a further phase of real puzzle.
+Nothing fails. Still under 30 s; no gems, shortcuts, recovery.mjs or NOTES.md yet.
 
 ## Next
-Design a second phase (see DESIGN.md), then gems, shortcuts, recovery.mjs, NOTES.md.
+Gems (tools/gem-spots.mjs), shortcut scripts, recovery.mjs, NOTES.md, meta.json, par.

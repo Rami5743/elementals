@@ -7,6 +7,7 @@ const gateOpen = (c) => c.ent('gate').s.open >= 60;
 const P = (c, el) => c.player(el);
 const ptx = (c, el) => (P(c, el).x + (el === 'earth' ? 13 : 11)) / T;
 const grounded = (c) => c.me.grounded === 1;
+const galeOn = (c) => c.ent('gale').s.on === 1;
 
 /** Up the two one-way ledges of the west hall to the corridor (row 11). */
 function* upTheLedges(c) {
@@ -32,7 +33,11 @@ const water = function* (c) {
   c.flag('water_aboard');
   yield* until(c, () => c.has('fire_home_side'), 0, 2000, 'Fire through the gate');
   yield* jump(c, -1, { steerUntil: 29 });
-  yield* go(c, 29);
+  yield* until(c, () => grounded(c), 0, 60, 'landing');
+  c.flag('water_off');
+  yield* until(c, () => galeOn(c), 0, 600, 'the gale');
+  yield* until(c, () => c.has('earth_home'), 0, 900, 'Fire and Earth up the gale');
+  yield* rideTheGale(c, 34);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -46,7 +51,14 @@ const earth = function* (c) {
   yield* go(c, 33.5, { noHop: true });                // onto the trapdoor: down they go
   yield* until(c, () => grounded(c) && c.bottom === 18 * T, 0, 200, 'the exit hall floor');
   yield* until(c, () => c.has('pair_out'), 0, 3000, 'Fire and Water out of the tunnel');
-  yield* go(c, 37);
+  yield* go(c, 31);                                    // off the key: the gate shuts, the gale blows
+  yield* climbOnto(c, 'fire', 1);
+  yield* until(c, () => grounded(c) && c.bottom === P(c, 'fire').y, 0, 60, 'standing on Fire');
+  c.flag('earth_aboard');
+  yield* until(c, () => c.bottom <= 5 * T - 30, IN_RIGHT, 600, 'up the gale on Fire');  // keep to the shaft's wall
+  yield* until(c, () => grounded(c) && c.bottom === 6 * T - 30 && ptx(c, 'fire') < 32.5, 0, 900, 'Fire to carry him up');
+  yield* go(c, 31);                                    // off Fire's head, into his door
+  c.flag('earth_home');
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -68,9 +80,19 @@ const fire = function* (c) {
   yield* until(c, () => c.has('water_aboard'), 0, 600, 'Water on his head');
   yield* go(c, 30, { noHop: true });
   c.flag('fire_home_side');
-  yield* until(c, () => ptx(c, 'water') < 29.6 && P(c, 'water').grounded, 0, 200, 'Water off');
+  yield* until(c, () => c.has('water_off'), 0, 200, 'Water off');
   c.flag('pair_out');
+  yield* until(c, () => c.has('earth_aboard'), 0, 600, 'Earth on his head');
+  yield* rideTheGale(c, 32);                           // with Earth on his head
 };
+
+/** Into the gale at x 37, up to the exits room, and out onto its floor at x. */
+function* rideTheGale(c, x) {
+  yield* until(c, () => c.tx >= 36.6, IN_RIGHT, 300, 'into the gale');
+  yield* until(c, () => c.bottom <= 5 * T, IN_RIGHT, 400, 'rising to the exits room');
+  yield* until(c, () => c.tx <= x + 0.4 && grounded(c), IN_LEFT, 300, 'onto the exits room floor');
+  yield* go(c, x);
+}
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
