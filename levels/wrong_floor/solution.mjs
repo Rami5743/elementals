@@ -44,6 +44,8 @@ function* rideFire(c, flag) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
+  // He starts downstairs: Fire comes down for him and flies him up.
+  yield* rideFire(c, 'earthOnFire1');
   // Earth, Fire and Water weigh the loaded cage up; Air opens the brake for it.
   yield* until(c, () => c.has('fOn') && c.has('wOn'), 0, 600, 'fire and water on the pan');
   yield* ride(c, 7, 'eOn');
@@ -51,7 +53,7 @@ const earth = function* (c) {
   yield* until(c, () => caught(c), 0, 900, 'the brake under the stone');
   yield* wait(c, 20);
   // Back up on Fire.
-  yield* rideFire(c, 'earthOnFire');
+  yield* rideFire(c, 'earthOnFire2');
   yield* wait(c, 5);
   // Up onto the corridor block, down through its grating behind the stone, push it onto the plate.
   yield* go(c, 12);
@@ -72,11 +74,21 @@ const earth = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
+  // Down to Earth: not by the rope (one body against the loaded cage), but through the plate's
+  // grating at the end of the corridor.
+  yield* go(c, 12);
+  yield* jump(c, 1, { steerUntil: 14 });
+  yield* go(c, 14, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === UP_FLOOR, IN_DOWN, 200, 'the corridor');
+  yield* go(c, 16, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * T, IN_DOWN, 300, 'the lower hall');
+  yield* fireFlies(c, 'earthOnFire1');
+  // Onto the pan with Water and Earth.
   yield* until(c, () => c.has('wOn'), 0, 600, 'water on the pan');
   yield* ride(c, 6, 'fOn');
   yield* until(c, () => caught(c), 0, 900, 'the brake under the stone');
-  yield* fireFlies(c, 'earthOnFire');
-  yield* until(c, () => c.has('eBlock'), 0, 600, 'earth on the block');
+  yield* fireFlies(c, 'earthOnFire2');
+  yield* until(c, () => c.has('eBlock'), 0, 900, 'earth on the block');
   yield* go(c, 12);
   yield* jump(c, 1, { steerUntil: 15 });
   yield* go(c, 19);
@@ -84,6 +96,7 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
+  yield* until(c, () => c.has('earthOnFire1Off'), 0, 2400, 'earth upstairs');
   yield* ride(c, 5, 'wOn');
   yield* until(c, () => caught(c), 0, 900, 'the brake under the stone');
   yield* go(c, 10);
@@ -91,11 +104,8 @@ const water = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  // Over the corridor block to the turbine's side.
-  yield* jump(c, 1, { steerUntil: 18 });
-  yield* go(c, 19);
   // Wait for the stone to stall under the brake, then spin the turbine until it is through.
-  yield* until(c, () => c.has('eOn') && c.ent('rope').s.y < 8 * T, 0, 900, 'the stone under the brake');
+  yield* until(c, () => c.has('eOn') && c.ent('rope').s.y < 8 * T, 0, 2400, 'the stone under the brake');
   yield* until(c, () => cageUp(c), IN_RIGHT, 600, 'the stone up');
   yield* go(c, 21);
   c.flag('airLetGo');
