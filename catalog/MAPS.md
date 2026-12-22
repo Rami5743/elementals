@@ -20534,3 +20534,58 @@ Entities:
   X  exit_8       exit       at (5,6)  water
   X  exit_9       exit       at (36,17)  air
 ```
+
+## Send and Fetch (`send_and_fetch`) — 4p, core `the-pair-working-a-key-sends-the-rest-up-and-is-fetched-by-them`
+
+```
+Send and Fetch (send_and_fetch) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ####................................^.##
+ 2  #.T.................XXXX..!.........^.##
+ 3  #*..................XXXX..!.........^.##
+ 4  #LLL##########=#####################=###
+ 5  ##############.#####################^###
+ 6  ##############.#####################^###
+ 7  ##############.#####################^###
+ 8  ####........##.##..............#####^###
+ 9  ####........##.##..!............f.##^###
+10  ####...............!.............*##^###
+11  ####======####=#######=########MMM##^###
+12  ####......####E######...............^###
+13  ####======#################WWWWWWWWWW###
+14  ####......##############################
+15  #.t.======##############################
+16  #*........D.........................####
+17  #WWW======D...!......................p.#
+18  ####......D...!.@.@.@.@...............*#
+19  ##########S#########################VVV#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (16,18)  water (18,18)  earth (20,18)  air (22,18)
+Entities:
+  p  scale        plate      at (37,17)  -> door  weight heavy
+  D  door         door       at (10,16)  1x3  <- scale, torch
+  t  torch        torch      at (2,15)  -> door
+  f  pad          freezepad  at (32,9)  -> lake
+  W  lake         pool       at (27,13)  10x1  <- pad  duration 120
+  ^  gale         fan        at (36,5)  1x8  strength 2.7
+  ^  gale_top     fan        at (36,1)  1x3  strength 2.7
+  T  turbine      turbine    at (2,2)  -> lift
+  E  lift         elevator   at (14,12)  <- turbine  mode powered  speed 1.5  path (14,12)-(14,3)
+  *  gem_air      gem        at (38,18)  air
+  *  gem_water    gem        at (1,16)  water
+  *  gem_earth    gem        at (33,10)  earth
+  *  gem_fire     gem        at (1,3)  fire
+  "  sign_13      sign       at (15,16)  "The pool says who carries. The key says who rides."
+  !  checkpoint_14 checkpoint at (14,17)
+  !  checkpoint_15 checkpoint at (19,9)
+  !  checkpoint_16 checkpoint at (26,2)
+  X  exit_17      exit       at (20,2)  fire
+  X  exit_18      exit       at (21,2)  air
+  X  exit_19      exit       at (22,2)  earth
+  X  exit_20      exit       at (23,2)  water
+```

@@ -1,0 +1,225 @@
+{
+  "id": "send_and_fetch",
+  "name": "Send and Fetch",
+  "order": 463,
+  "description": "Four keys, four pockets of liquid. Whoever works one sends the others on, and waits to be fetched.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Look at what hangs over each pool: only the pool's owner can stand under it, and only somebody on their head reaches it.",
+    "So every key has one pair: the pool's owner carries the key's owner. The scale over the mist wants Earth on Air's head.",
+    "Air and Earth hold the door for Water and Fire, whose torch opens it for good. Upstairs, Earth carries Water to the pad so Fire and Air can cross the ice, and their turbine is the lift that fetches Earth."
+  ],
+  "tiles": [
+    "########################################",
+    "####..................................##",
+    "#.....................................##",
+    "#.....................................##",
+    "#LLL##########=#####################=###",
+    "##############.#####################.###",
+    "##############.#####################.###",
+    "##############.#####################.###",
+    "####........##.##..............#####.###",
+    "####........##.##.................##.###",
+    "####..............................##.###",
+    "####======####=#######=########MMM##.###",
+    "####......####.######................###",
+    "####======#################WWWWWWWWWW###",
+    "####......##############################",
+    "#...======##############################",
+    "#...................................####",
+    "#WWW======.............................#",
+    "####...................................#",
+    "##########S#########################VVV#",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      16,
+      18
+    ],
+    "water": [
+      18,
+      18
+    ],
+    "earth": [
+      20,
+      18
+    ],
+    "air": [
+      22,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "scale",
+      "type": "plate",
+      "weight": "heavy",
+      "x": 37,
+      "y": 17,
+      "targets": [
+        "door"
+      ]
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 10,
+      "y": 16,
+      "h": 3
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 2,
+      "y": 15,
+      "targets": [
+        "door"
+      ]
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 32,
+      "y": 9,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 27,
+      "y": 13,
+      "w": 10,
+      "duration": 120
+    },
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 36,
+      "y": 5,
+      "w": 1,
+      "h": 8,
+      "strength": 2.7
+    },
+    {
+      "id": "gale_top",
+      "type": "fan",
+      "x": 36,
+      "y": 1,
+      "w": 1,
+      "h": 3,
+      "strength": 2.7
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 2,
+      "y": 2,
+      "targets": [
+        "lift"
+      ]
+    },
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 14,
+      "y": 12,
+      "path": [
+        [
+          14,
+          12
+        ],
+        [
+          14,
+          3
+        ]
+      ],
+      "mode": "powered",
+      "speed": 1.5
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 38,
+      "y": 18
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 1,
+      "y": 16
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 33,
+      "y": 10
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 16,
+      "text": "The pool says who carries. The key says who rides."
+    },
+    {
+      "type": "checkpoint",
+      "x": 14,
+      "y": 17
+    },
+    {
+      "type": "checkpoint",
+      "x": 19,
+      "y": 9
+    },
+    {
+      "type": "checkpoint",
+      "x": 26,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 20,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 21,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 22,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 23,
+      "y": 2
+    }
+  ]
+}
