@@ -14,7 +14,7 @@ of its way, and it trickles onto the short ledge that opens the home hatch).
 - Race slack 122 ticks (2.0 s), measured with a dawdle probe.
 
 ## Fails
-- nothing known. Remaining: audit, build, catalog, final commit.
+- nothing. audit ok, build + catalog run, committed.
 
 ## Next
-- `node tools/audit.mjs --fast`, `node tools/build.mjs`, `node tools/catalog.mjs`, commit, push.
+- done. Optional: `node kit.mjs solo long_and_short` (never a design goal).

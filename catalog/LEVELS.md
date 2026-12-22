@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 364 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 365 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (124)
+## 2 players — this repo (125)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -523,6 +523,10 @@ Totals: 79 campaign levels, 364 in this repo, of which 11 now ship in the campai
   - idea: the breeze lifts only Air, but at its top only her rider can step off, so Water climbs higher than the flier; and the shelf she reaches holds two of her jobs, the frost pad for Air's road and the key to the turbine room at the end of it, with one pair of feet for both. (Idea key `one-visitor-two-switches`, new; `thermal-stop-serves-only-the-top`, first use at two players.)
   - ideas: thermal-stop-serves-only-the-top, one-visitor-two-switches, freeze-bridge, twist-stranding
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:fan:lifts-air opt:latch opt:pool-timed tile:mist tile:water
+- **Long and Short** `long_and_short` (2p: earth+fire) core=`the-same-stone-thrown-long-to-open-the-brakes-road-then-held-short` challenge=motor par=3300
+  - idea: one rolling stone thrown down the same chute twice, long and then short; whether it flies long or drops short depends only on whether somebody stands at the chute's foot to stop it, and the long throw has to come first, because it opens the only road to the foot.
+  - ideas: brake-sets-the-throw, first-run-through-second-stopped, outrun-the-cargo-to-the-drop, timed-window
+  - features: ent:belt ent:boulder ent:button ent:door ent:elevator ent:plate opt:belt:blocks-earth opt:belt:walkable opt:button-timed opt:button:timed opt:heavy-plate opt:invert:door opt:latch opt:rolling-boulder opt:wide-door tile:lava tile:one-way tile:slope
 
 ## 2 players — campaign (34)
 

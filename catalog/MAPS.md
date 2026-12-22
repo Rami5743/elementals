@@ -20291,3 +20291,54 @@ Entities:
   X  exit_15      exit       at (14,2)  fire
   X  exit_16      exit       at (24,2)  earth
 ```
+
+## Long and Short (`long_and_short`) — 2p, core `the-same-stone-thrown-long-to-open-the-brakes-road-then-held-short`
+
+```
+Long and Short (long_and_short) for earth+fire
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #############################...########
+ 3  #################..........b...........#
+ 4  #################D#########LL#.........#
+ 5  #################.##........DD...@...@.#
+ 6  #################.#../<<<<<<<<#E=#DD####
+ 7  #################.../##########.=#.....#
+ 8  #################=./###########..#..X.X#
+ 9  ##########......../############.=#..X.X#
+10  ##########..*...<##############.*#######
+11  ##########....pp###############.=#######
+12  ##########....#################..#######
+13  ##########....#################.=#######
+14  ##########....#################..#######
+15  ##########.../#################.=#######
+16  ##########p./##################..#######
+17  ##########./###################.=#######
+18  ##########.pppppppppppppppppppp..#######
+19  ##########>>>>>>>>>>>>>>>>>>>>>==#######
+20  ###############################..#######
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (37,5)  fire (33,5)
+Entities:
+  O  stone        boulder    at (29,5)
+  b  clock        button     at (27,3)  -> feed, mouth, gate  mode timed  duration 420
+  >  feed         belt       at (22,6)  8x1  <- clock  speed -1.25
+  D  mouth        door       at (29,5)  <- clock  invert
+  D  gate         door       at (28,5)  <- clock
+  >  edge         belt       at (16,10)  speed -1
+  D  hatch        door       at (17,4)  <- far  latch
+  p  far          plate      at (10,16)  -> hatch  weight heavy
+  p  short        plate      at (14,11)  2x1  -> home  weight heavy
+  D  home         door       at (34,6)  2x1  <- short
+  >  back         belt       at (10,19)  21x1  speed 2.8
+  p  call         plate      at (11,18)  20x1  -> lift  weight heavy
+  E  lift         elevator   at (31,6)  <- call  speed 6  path (31,6)-(31,20)
+  *  gem_earth    gem        at (32,10)  earth
+  *  gem_fire     gem        at (12,10)  fire
+  X  exit_fire    exit       at (36,8)  fire
+  X  exit_earth   exit       at (38,8)  earth
+```
