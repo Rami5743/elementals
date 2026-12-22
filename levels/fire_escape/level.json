@@ -1,0 +1,203 @@
+{
+  "id": "fire_escape",
+  "name": "Fire Escape",
+  "order": 464,
+  "description": "Water freezes the lake from a pit she can't leave. Somebody has to go down for her.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "Only Water can reach the freeze pad, and once she is down there she can't climb out. Who can reach her?",
+    "The trapdoor reads two plates: a heavy one at its floor and a light one a body higher. Earth alone is only one of them.",
+    "Fire rides Earth down the trapdoor and walks back through the gate and the lava for Water. Earth goes home on Fire's head."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "#............##################.......##",
+    "#............##################.......##",
+    "#............##################.......##",
+    "#............########################.##",
+    "#............########################.##",
+    "#............##########............##.##",
+    "#............##########............##.##",
+    "#..................................##.##",
+    "#.......=====#WWWWWWWW###########..##.##",
+    "#............###############..........##",
+    "#....====....###############..........##",
+    "#......................#####..........##",
+    "#############WWWWWW....#####..........##",
+    "###################...................##",
+    "###################...................##",
+    "#######################LLLL#############",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      3,
+      14
+    ],
+    "earth": [
+      5,
+      14
+    ],
+    "water": [
+      10,
+      14
+    ]
+  },
+  "entities": [
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 14,
+      "y": 11,
+      "w": 8,
+      "duration": 600
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 19,
+      "y": 17,
+      "w": 4,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "pit",
+      "type": "plate",
+      "x": 19,
+      "y": 17,
+      "w": 4,
+      "targets": [
+        "gale"
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "door",
+      "x": 33,
+      "y": 11,
+      "w": 2,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "feet",
+      "type": "plate",
+      "x": 33,
+      "y": 10,
+      "w": 2,
+      "weight": "heavy",
+      "targets": [
+        "trap"
+      ]
+    },
+    {
+      "id": "head",
+      "type": "plate",
+      "x": 33,
+      "y": 9,
+      "w": 2,
+      "targets": [
+        "trap"
+      ]
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "x": 32,
+      "y": 17,
+      "w": 4,
+      "weight": "heavy",
+      "targets": [
+        "gate",
+        "gale"
+      ]
+    },
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 37,
+      "y": 3,
+      "w": 1,
+      "h": 15,
+      "strength": 2.7,
+      "invert": true
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 27,
+      "y": 16,
+      "h": 2
+    },
+    {
+      "id": "cp",
+      "type": "checkpoint",
+      "x": 21,
+      "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 12,
+      "text": "The gale blows only while"
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 13,
+      "text": "the key and the pit are empty."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 22,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 35,
+      "y": 15
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 25,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 34,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 32,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 31,
+      "y": 4
+    }
+  ]
+}

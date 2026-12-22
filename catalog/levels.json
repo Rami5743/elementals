@@ -6775,6 +6775,45 @@
   ]
  },
  {
+  "id": "fire_escape",
+  "name": "Fire Escape",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "fire-rides-earth-through-the-trapdoor-and-back-through-the-gate-to-wade-the-freezer-out",
+  "ideas": [
+   "trapdoor-opens-only-under-a-loaded-earth",
+   "bridge-maker-stranded-below",
+   "gale-waits-for-the-pit-and-the-key",
+   "twist-backwards"
+  ],
+  "order": 464,
+  "line": "a trapdoor that opens only for Earth with a rider on his head (a heavy plate on it and a light plate hung a body higher, both required), so the heavy player can never go down without a passenger and the light one never without him.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:invert:fan",
+   "opt:pool-timed",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "first_frost",
   "name": "First Frost",
   "source": "mine",
