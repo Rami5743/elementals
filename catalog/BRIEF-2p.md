@@ -134,6 +134,7 @@ together. `twist-undo`×52, `twist-order`×27, `machine-strands-operator`×24, `
 - `cocked-before-its-mover-leaves` — The one stone that has to end at the top can be pushed only by Earth, and the one-seat lift it rides keeps whatever heavy thing it carries up (heavy plates in every cell of the shaft), so once the stone is up the lift never comes back: Earth has to go up first and the stone has to follow him without him. So Earth cocks it before he leaves (pushes it off the shelf so that it rolls down the chute and rests against a little door), and it is launched from upstairs, by a door that needs three keys at once: Fire standing on a plate in his lava pit, Earth standing on his post in the loft, and Water's lever thrown ON. That lever also works the gate between the hall and the lift, inverted, and the gate is the buffer that parks the rolling stone on the platform: shut, it stops the stone on the lift; open, it is the only way Earth gets from the hall past the lift to the stone. So Water has to throw the lever off to let Earth through to the stone and on again before it can be caught, and the gate Earth needed open is the gate that has to be shut to send the stone after him.
 - `juggler-keeps-two-clocks-spinning` — A slow powered lift is wired to two turbine clocks with required 2, and the clocks stand at the two ends of a hall, too far apart for anyone to hold both: Air alone can wind them, so she keeps the lift climbing by running back and forth like a plate spinner, and each clock goes untouched for two lengths of the hall (measured: 12 tiles between them, run-down 360 ticks, each rewound with 144-147 ticks to spare). A lapse is never a loss: a powered lift sinks back only while it is off and climbs on from there when the clock is wound again. The ride (597 ticks) is longer than one winding, so the juggler can never be a passenger: whoever sends the lift up stays at the bottom, and the riders have to make her a way up.
 - `lifter-is-the-only-unloader` — The one stone that has to end upstairs rises on a rope only while Earth rides the counterweight pan down (on a rope the light three weigh 2 1/2 against a loaded cage of 3 1/2, and Air's half only ties Earth and Fire), and only Earth can push it off at the top, so whenever it arrives he is on the wrong floor. Nothing waits for him but a brake: a one-tile door across the cage's top stop that is open only while Air's turbine runs, so the stone stalls under it, goes through when Air touches the turbine, and is left standing on it when the empty cage sinks away. The one way Earth gets back to it is on Fire's head up a gale that rises out of lava, which only Fire can stand in. Earth starts downstairs too, and nobody upstairs can ride the loaded rope down to him, so the level opens with Fire finding the other way down (the grating under the plate) to fly him up: the climb that the whole party just made is the one Earth has to make again after riding down.
+- `half-the-party-sends-the-other-up` — Four keys, one per element (heavy plate, torch, freeze pad, turbine), each hung a body high over a three-tile pocket of one element's own liquid under a two-tile roof, so each key is worked by exactly one carrier-and-rider pair: the pocket's owner carrying the key's owner (Air carries Earth to the scale over the mist, Water carries Fire to the torch over her pool, Earth carries Water to the pad over the mud, Fire carries Air to the turbine over the lava). With four players those four pairs fall into two complementary halves (Air+Earth / Water+Fire, Earth+Water / Fire+Air), so a key can only ever be worked by half the party for the other half: every storey is climbed twice, once by the half a key sends up while its pair stays behind holding it, and once by that pair, fetched by a key the half it sent works upstairs (a torch that opens their door for good, a turbine that runs the lift Earth needs). Every player carries once and rides once, and the heaviest rides on the lightest.
 
 ## Pairings not yet seen at this count
 
@@ -142,6 +143,7 @@ target.
 - glide-dismount + ice-holds-fire-once
 - far-bank-clocks-send-the-crossers-head-on + head-stack
 - door-pushes-you-through + invert-door
+- glide-dismount + half-the-party-sends-the-other-up
 - flying-stack-dealt-from-the-top + glide-dismount
 - head-stack + only-ladder-is-the-ride-home
 - glide-dismount + rope-banks-the-time-you-stood
@@ -150,7 +152,6 @@ target.
 - glide-dismount + lift-sorts-by-weight
 - lock-per-element + slow-door-outlives-its-signal
 - beam-hands-the-hat-on + glide-dismount
-- drop-reconfigures-circuit + lock-per-element
 
 ## This repo's 2-player levels
 

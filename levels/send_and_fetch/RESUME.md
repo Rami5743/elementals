@@ -21,7 +21,7 @@ key `half-the-party-sends-the-other-up` added to tools/ideas.mjs. NOTES.md and m
 Generator: scratchpad send_and_fetch/gen.mjs.
 
 ## What fails
-Nothing known. Publishing step (tools/build.mjs, tools/catalog.mjs, tools/audit.mjs --fast) in progress.
+Nothing known. tools/build.mjs, tools/catalog.mjs ran; tools/audit.mjs --fast: ok.
 
 ## Next
-Commit the regenerated index.html / catalog files with the level, push.
+Finished. Possible polish only: a playtest of the two-tile grating climbs for Earth.

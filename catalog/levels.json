@@ -12058,6 +12058,48 @@
   ]
  },
  {
+  "id": "send_and_fetch",
+  "name": "Send and Fetch",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-pair-working-a-key-sends-the-rest-up-and-is-fetched-by-them",
+  "ideas": [
+   "half-the-party-sends-the-other-up",
+   "rider-becomes-the-next-carrier",
+   "twist-stranding"
+  ],
+  "order": 463,
+  "line": "four keys, each hung a body high over a pocket of one element's liquid, so each is worked by exactly one pair: the pocket's owner carrying the key's owner. With four players those pairs fall into two complementary halves, so a key is only ever worked by half the party *for the other half*, and the half working it is the half left behind, to be fetched by the half it sent (idea `half-the-party-sends-the-other-up`, coined here; with `rider-becomes-the-next-carrier` and `twist-stranding`). Everybody carries once and rides once, and the heaviest rides on the lightest.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "ent:turbine",
+   "opt:elevator:powered",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "sent_up",
   "name": "Sent Up",
   "source": "mine",
