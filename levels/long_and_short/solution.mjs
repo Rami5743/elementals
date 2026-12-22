@@ -12,6 +12,8 @@ const stoneUp = (c) => stone(c).y < 6 * TILE - 20 && stone(c).x >= 30.5 * TILE;
 
 /** Earth pushes the stone left from the bay into the mouth of the feed, and steps back out. */
 function* load(c) {
+  // on the bay floor, to the right of the stone, then walk it left into the mouth
+  yield* until(c, () => c.me.grounded && c.bottom === 6 * TILE && c.me.x > stone(c).x + 30, IN_RIGHT, 300, 'behind the stone');
   yield* until(c, () => stone(c).x <= 28 * TILE + 1, IN_LEFT, 900, 'the stone into the feed');
   yield* go(c, 32);
 }
@@ -21,6 +23,12 @@ const earth = function* (c) {
   yield* until(c, () => c.player('fire').y < 4 * TILE, 0, 600, 'Fire up on his road');
   yield* load(c);
   c.flag('loaded');
+  // while the long throw goes round, the chute is empty: down it for the gem at its foot, and back
+  yield* until(c, () => c.ent('clock').s.on === 0 && stone(c).y > 12 * TILE, 0, 1200, 'the chute to empty');
+  yield* go(c, 19.3);
+  yield* go(c, 29.6);
+  yield* until(c, () => stoneUp(c) && c.ent('lift').s.y <= 6 * TILE, 0, 1500, 'the stone back up the lift');
+  yield* go(c, 33);
   // the long throw: the stone comes back up the lift into the bay
   yield* until(c, () => hatchOpen(c) && stoneUp(c) && c.ent('lift').s.y <= 6 * TILE, 0, 3000, 'the stone back in the bay');
   yield* wait(c, 10);
@@ -68,7 +76,11 @@ const fire = function* (c) {
   yield* until(c, () => c.ent('short').s.on === 1, 0, 300, 'the stone on the short ledge');
   yield* drop(c);
   yield* until(c, () => c.me.grounded && c.bottom === 10 * TILE, 0, 120, 'back on the lip');
-  yield* until(c, () => c.tx >= 30, IN_RIGHT, 900, 'up the chute and out of the mouth');
+  // home the long way, the stone's way: off the edge into the cave for the gem, down the chute,
+  // along the return belt and up the lift
+  yield* until(c, () => c.tx < 11.6 && c.bottom > 15 * TILE, IN_LEFT, 600, 'down into the cave');
+  yield* until(c, () => c.bottom >= 19 * TILE && c.me.grounded, IN_LEFT, 300, 'down the chute');
+  yield* until(c, () => c.bottom <= 6 * TILE && c.me.grounded, 0, 900, 'round the return belt and up the lift');
   yield* go(c, 33.5);
   yield* until(c, () => c.me.grounded && c.bottom === 10 * TILE, 0, 120, 'down into home');
   yield* go(c, 35);

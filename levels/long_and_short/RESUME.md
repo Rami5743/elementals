@@ -9,7 +9,7 @@ on Fire's lava, so Fire starts the stone himself and must race it round over his
 hatch shaft (the race is the motor moment).
 
 ## Passes
-- `node kit.mjs check long_and_short`: no problems, 26.4 s, 0 gems yet.
+- `node kit.mjs check long_and_short`: no problems, 32.3 s, 2/2 gems, par 3900. Race slack 133 ticks (2.2 s).
 
 ## Fails
 - nothing in check. Still to do: gems (one per player), race slack measurement (>= 90 ticks),
