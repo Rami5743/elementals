@@ -2,7 +2,7 @@
  "id": "valve",
  "name": "Valve",
  "order": 462,
- "description": "Whatever sits in the well stills the wind.",
+ "description": "The wind only ever stills for whoever sits at its foot.",
  "supports": [
   [
    "water",
@@ -11,9 +11,9 @@
  ],
  "parTicks": 3300,
  "hints": [
-  "Air can only come down the shaft while the wind there is still. Look at what stills it.",
-  "Only something sitting in the well at the foot stills the wind: Water can sit there, and so can the crate, for good.",
-  "Water sits first to bring Air down, rides Air up, frees the crate, and the crate takes her seat."
+  "Air cannot come down while the shaft blows. Who can be at the bottom of it?",
+  "Water sitting in the well lets Air down, but then Water is downstairs, and her door is upstairs. Something else will have to sit there at the end.",
+  "Let Air down, ride her up the west wind, put out the flames, and send the crate down the shaft before Air goes down."
  ],
  "tiles": [
   "########################################",
