@@ -44,7 +44,9 @@ export function* firePosts(c) {
 /** From the tunnel, down the drop onto the island. */
 export function* downToIsland(c) {
   yield* until(c, () => c.tx >= 26.6, IN_RIGHT, 300, 'to the drop');
-  yield* until(c, () => landed(c, 15), IN_RIGHT, 200, 'down the drop');
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 30, 'off the edge');
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'down the drop');
+  if (c.bottom !== 15 * T) throw new Error(`${c.me.element} did not land on the island`);
 }
 
 /** Fire, on the island with his head free at last: carry one partner over the lava strip. */
@@ -65,14 +67,18 @@ const fire = function* (c) {
   yield* fireLifts(c);
   yield* until(c, () => c.has('water_in_tunnel'), 0, 3000, 'Water in the tunnel');
   yield* firePosts(c);
-  yield* downToIsland(c);
+  yield* fireIslandTail(c);
+};
+/** Fire, from the tunnel: down onto the island, then ferry Water and then Earth over the lava strip. */
+export function* fireIslandTail(c, onIsland = false) {
+  if (!onIsland) yield* downToIsland(c);
   yield* fireFerry(c, 'ferry_water', 'water_aboard');
   yield* until(c, () => c.has('water_off'), 0, 600, 'Water off');
   yield* go(c, 28, { noHop: true });
   yield* fireFerry(c, 'ferry_earth', 'aboard_fire');
   yield* until(c, () => c.has('earth_off'), 0, 600, 'Earth off');
   yield* go(c, 34, { noHop: true });
-};
+}
 
 /** Water ferries Earth to the landing, then Fire, then takes Earth aboard again on the landing. */
 export function* waterFerries(c) {
@@ -113,6 +119,10 @@ export function* waterUpTheSlope(c) {
 const water = function* (c) {
   yield* waterFerries(c);
   yield* waterUpTheSlope(c);
+  yield* waterIslandTail(c);
+};
+/** Water, from the tunnel: down onto the island, aboard Fire, over the lava and home. */
+export function* waterIslandTail(c) {
   yield* downToIsland(c);
   yield* go(c, 28.3, { noHop: true, tol: 3 });
   yield* until(c, () => c.has('ferry_water') && c.player('fire').grounded, 0, 3000, 'Fire on the island');
@@ -123,7 +133,7 @@ const water = function* (c) {
   yield* until(c, () => c.tx >= 35.2, IN_RIGHT, 120, 'Water off');
   c.flag('water_off');
   yield* go(c, 36, { noHop: true });
-};
+}
 
 export function* earthBoards(c) {
   yield* until(c, () => c.has('ladder'), 0, 3000, 'Water standing for him');
@@ -150,6 +160,7 @@ export function* earthToAlcove(c) {
 /** Earth pounds through the alcove floor into the tunnel behind the lintel, and goes down to its post. */
 export function* earthPoundsDown(c) {
   yield* go(c, 23, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && Math.abs(c.me.vx) < 0.1, 0, 60, 'Earth standing on the slab');
   yield* wait(c, 14, IN_JUMP);
   yield* pound(c);
   yield* until(c, () => c.ent('crack').s.gone === 1, 0, 120, 'the alcove floor to break');
@@ -164,6 +175,10 @@ const earth = function* (c) {
   yield* earthToAlcove(c);
   yield* earthPoundsDown(c);
   yield* until(c, () => c.player('fire').x > 22 * T, 0, 3000, 'Fire past the lintel');
+  yield* earthIslandTail(c);
+};
+/** Earth, on the post once Fire is past the lintel: the gem, then aboard Fire, over the lava and home. */
+export function* earthIslandTail(c) {
   yield* jump(c, 0);                                // the gem over the post, once the lintel can shut
   if (!gone(c, 'gem_earth')) throw new Error('Earth missed his gem');
   yield* until(c, () => c.has('ferry_earth') && c.player('fire').grounded, 0, 3000, 'Fire back on the island');
@@ -174,7 +189,7 @@ const earth = function* (c) {
   yield* until(c, () => c.tx >= 34.8, IN_RIGHT, 120, 'Earth off');
   c.flag('earth_off');
   yield* go(c, 35, { noHop: true });
-};
+}
 
 export const scripts = { fire, water, earth };
 
