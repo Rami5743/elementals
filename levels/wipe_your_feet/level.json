@@ -2,7 +2,7 @@
   "id": "wipe_your_feet",
   "name": "Wipe Your Feet",
   "order": 472,
-  "description": "The stone on the mat keeps the gate shut. It has to go through the gate and come back.",
+  "description": "The stone that opens the exit keeps the gate shut. It has to go out through that gate, and come back.",
   "supports": [
     [
       "fire",
@@ -11,7 +11,11 @@
     ]
   ],
   "parTicks": 2700,
-  "hints": [],
+  "hints": [
+    "Push the stone onto the bridge and watch what the mat does to the gate, the exit door and the hatch on the landing.",
+    "A plate only feels the feet on it: whatever rides on a head weighs nothing to the mat. From the lava under the bridge, Fire can jump up and come out wearing the stone.",
+    "Earth loads the bridge, Fire lifts the stone, Water carries Earth over the mat. Earth holds the lintel open from below, and the lintel takes the stone off Fire's head."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -135,6 +139,18 @@
       "element": "earth",
       "x": 26,
       "y": 12
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 7,
+      "text": "Heavy feet on the mat shut the gate."
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 8,
+      "text": "A rider weighs nothing."
     },
     {
       "type": "exit",
