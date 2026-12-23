@@ -20689,3 +20689,53 @@ Entities:
   *  gem_water    gem        at (36,10)  water
   *  gem_earth    gem        at (19,14)  earth
 ```
+
+## Blink (`blink`) — 3p, core `the-gate-opens-only-as-its-lift-leaves`
+
+```
+Blink (blink) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###############D#############D##########
+ 2  ###############D#############D##########
+ 3  ###############D#############D##########
+ 4  ###############D#############D##########
+ 5  ###############D#############D##########
+ 6  ###############D#############D##########
+ 7  ###############D#############D##########
+ 8  #*.............D#############D........*#
+ 9  #..............D#############D...XX.X..#
+10  #.....@..@..@..D#############D...XX.X.T#
+11  ###=##########ED#############D.#########
+12  ###p##########.D.............D.#########
+13  ###W##########.D.......*.....D.#########
+14  ##############.D.............D.#########
+15  ##############.D.............D.#########
+16  ##############.D.............D.#########
+17  ##############.###=###########.#########
+18  ##################p###########E#########
+19  ##################L#####################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (6,10)  air (9,10)  fire (12,10)
+Entities:
+  E  lift         elevator   at (14,11)  <- keyWater, keyFire  speed 1  path (14,11)-(14,17)
+  D  wellPort     door       at (15,1)  1x16  <- keyWater, keyFire
+  D  wellShutter  door       at (15,12)  1x5  <- keyWater, keyFire  invert
+  E  hoist        elevator   at (30,18)  <- keyFire, keyAir  speed 0.8  invert  path (30,18)-(30,11)
+  D  loadPort     door       at (29,1)  1x16  <- keyFire, keyAir
+  D  loadShutter  door       at (29,12)  1x5  <- keyFire, keyAir  invert
+  p  keyWater     plate      at (3,12)  -> lift, wellPort, wellShutter
+  p  keyFire      plate      at (18,18)  -> lift, wellPort, wellShutter, hoist, loadPort, loadShutter
+  T  keyAir       turbine    at (38,10)  -> hoist, loadPort, loadShutter
+  "  sign_9       sign       at (4,8)  "Each gate opens only as its key is let go."
+  *  gem_10       gem        at (1,8)  water
+  *  gem_11       gem        at (23,13)  fire
+  *  gem_12       gem        at (38,8)  air
+  X  exit_13      exit       at (33,9)  water
+  X  exit_14      exit       at (34,9)  fire
+  X  exit_15      exit       at (36,9)  air
+```

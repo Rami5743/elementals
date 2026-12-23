@@ -7,11 +7,11 @@ portcullis + inverted 5-tile shutter) for 1.9 s while the lift leaves. Water's k
 lift and Air onto the other.
 
 ## What passes
-check: No problems, 41.9 s, 3/3 gems, 3 shortcuts fail for the right reason. recovery.mjs: 4/4.
-novelty: PASS (invented) gate-opens-as-its-lift-leaves.
+Everything: check No problems (41.9 s, par 85 s, 3/3 gems, 3 shortcuts fail for the right reason),
+recovery.mjs 4/4, novelty PASS (invented), audit --fast ok, build.mjs + catalog.mjs run.
 
 ## What fails
-Nothing in check. NOTES.md, review checklist, build.mjs + catalog.mjs, audit still to do.
+Nothing known.
 
 ## Next
-NOTES.md, review checklist, node tools/audit.mjs --fast, build, catalog, commit.
+Done. Optional: `node kit.mjs solo blink` (never a design goal).
