@@ -24,7 +24,7 @@ floor: on dry ground, at a seam, and finally in the air.
    handover's geometry on the ground, at no risk. (Air's gem hangs in the headroom above the
    notch: a straight hop from his head.)
 5. **The lava run** to a second dry spot, where they turn over again: Air under, Fire on top.
-6. **The thermal.** Air wades the last mist into the shaft and touches the turbine at its foot.
+6. **The thermal.** Air wades the last mist into the shaft and presses the timed button at its foot.
    The 1.54 thermal runs for four seconds and lifts Air with Fire on her head to the roof.
 7. **The flight.** Air glides out over the hole at 3.4 px a tick across and 1.6 down. The far side
    of the hole is lava against an overhang: Air cannot stand on it, and Fire cannot reach it
@@ -47,7 +47,7 @@ floor: on dry ground, at a seam, and finally in the air.
 
 - **Air** is the only one who glides and the only one a 1.54 thermal lifts, so she is the only way
   over the hole, and with Fire on her head the only way up for him. She wades the mist with Fire
-  aboard, and she alone works the two turbines (the thermal's clock and the far room's).
+  aboard, and she alone works the far room's turbine.
 - **Fire** is the only one who stands in lava, so out past the hole he is the only floor Air has.
   He carries her over the ford, through the tunnel and up the gale, and he lights both torches (the
   breeze, the door). His drop and her landing *are* the handover; nobody else can be either half.
@@ -79,7 +79,7 @@ plays five of them to a win:
 
 Other recoverable states: Air waiting too far back over the hole simply shortens the window (1.3 s
 instead of 2.3 s). If the thermal's four seconds run out mid-climb, the pair drops back onto the
-mist at its foot and she touches the turbine again. If Fire falls into the hole while Air is at
+mist at its foot and she presses the clock again. If Fire falls into the hole while Air is at
 the top of the far room, she drops down the far shaft into the cellar and they meet there. A
 checkpoint stands on the second dry spot, just before the thermal.
 
@@ -107,8 +107,8 @@ Each of these is a script in `shortcuts` in `solution.mjs`, and `check` confirms
 - **Fire never lights the door torch.** The door wants both the turbine and the torch (`required: 2`),
   so it stays shut.
 - **Hover station.** Without the turbine clock, Air could glide back into the thermal and wait there
-  while Fire dropped, which would remove all time pressure. So the thermal runs four seconds after
-  she leaves its turbine, about the climb plus a little. The shaft's right side is open, so there is
+  while Fire dropped, which would remove all time pressure. So the thermal runs on a timed button at
+  its foot, four seconds from the press, about the climb plus a little. The shaft's right side is open, so there is
   no wall top to rest on.
 - **Landing anywhere else.** Past the thermal every surface Air could reach in flight is lava (the
   notch, the tunnel floor) or the shut door. The niche floor sits behind the door, and the gale and
@@ -145,8 +145,8 @@ guided descent onto Fire who must step out of the breeze, and the door's second 
   (2.3 s)** after the stack leaves the thermal, provided Air brakes beside the notch. If she brakes
   2.5 tiles back over the middle of the hole, it is 75 ticks (1.3 s); the second hint tells her
   where to wait. Before the window opens he cannot reach the notch at all.
-- **The thermal's clock:** 240 ticks after Air leaves the turbine, against a climb of 127, so
-  113 ticks (1.9 s) of slack. Running out costs a drop back onto the mist at its foot.
+- **The thermal's clock:** 240 ticks from the press, against a climb of about 139, so roughly
+  100 ticks (1.7 s) of slack. Running out costs a drop back onto the mist at its foot.
 - **Precision moments: one,** the handover (Fire's drop onto a notch the overhang guides him into,
   Air's landing the overhang guides onto him). The seam hop and the descent in the far room use
   the same guidance with a safe floor under every miss.
@@ -166,8 +166,8 @@ guided descent onto Fire who must step out of the breeze, and the door's second 
    when to give up the ride.
 6. **Interchangeable roles?** No. Swap them and nothing works: only Air glides and rides the
    thermal, only Fire stands in lava.
-7. **Bookkeeping?** Two torches and two turbines, each in the hands of the element that needs the
-   result, on one route.
+7. **Bookkeeping?** Two torches, one turbine and the thermal's clock, each in the hands of the
+   element that needs the result, on one route.
 8. **Padding?** No walking stretch longer than the four-tile tunnel. The far room is three steps of
    the same idea.
 9. **A demanding ending with no retry?** The demanding beat is in the middle, and every miss leads

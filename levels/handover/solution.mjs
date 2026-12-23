@@ -1,5 +1,5 @@
 // Handover: Air flies Fire over the hole, Fire drops into the lava notch, Air lands on his head.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, until, wait } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, IN_INTERACT, TILE, go, until, wait } from '../../kit.mjs';
 
 const T = TILE;
 export const fireP = (c) => c.player('fire');
@@ -191,7 +191,9 @@ export function* airSeam(c) {
   yield* hold(c, () => has(c, 'fire-on2'), 300, 'Fire on my head');
 }
 export function* airClimbs(c) {
-  yield* until(c, () => c.tx > 21.4, IN_RIGHT, 200, 'over the mist into the thermal');
+  yield* until(c, () => c.tx > 21.4, IN_RIGHT, 200, 'over the mist to the thermal clock');
+  yield 0;
+  yield IN_INTERACT;                                   // the clock: four seconds of thermal
   yield* keepAt(c, 22 * T, () => c.bottom < 4 * T && c.me.vy > -0.5, 1200, 'the top of the thermal');
 }
 export function* airFlies(c, dropAt = 26.0, waitAt = 29.0) {

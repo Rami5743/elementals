@@ -16,7 +16,7 @@
 // 5. Air goes up the gale and pushes at her door before Fire has lit the torch: it stays shut until
 //    he rides up and lights it.
 import fs from 'node:fs';
-import { Director, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, until } from '../../kit.mjs';
+import { Director, IN_DOWN, IN_INTERACT, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, until } from '../../kit.mjs';
 import * as S from './solution.mjs';
 
 const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url), 'utf8'));
@@ -165,6 +165,8 @@ function* airLeavesFireAtTheDrySpot(c) {
   yield* S.stepOffAhead(c, 18);
   S.fl(c, 'air-off2');
   yield* until(c, () => c.tx > 21.4, IN_RIGHT, 200, 'into the thermal, alone');
+  yield 0;
+  yield IN_INTERACT;
 }
 
 let failed = 0;

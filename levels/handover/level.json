@@ -60,10 +60,11 @@
       "strength": 1.54
     },
     {
-      "id": "turbine_thermal",
-      "type": "turbine",
+      "id": "clock",
+      "type": "button",
       "x": 21,
       "y": 16,
+      "mode": "timed",
       "duration": 240,
       "targets": [
         "thermal"
