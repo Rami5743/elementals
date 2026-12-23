@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 376 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 377 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (128)
@@ -1321,7 +1321,7 @@ Totals: 79 campaign levels, 376 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (119)
+## 4 players — this repo (120)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1792,6 +1792,10 @@ Totals: 79 campaign levels, 376 in this repo, of which 11 now ship in the campai
   - idea: a landing held up by a hovering kite. Air holding Jump with no direction stops dead and sinks at one steady 1.6 px a tick, whoever is on her head, so a column of plates hung down her drop is a sand-glass. The deck beside it stands exactly while she sinks through the net, and her passengers have to step off her head and get off the deck before she sinks out of it. (New idea key: `hover-is-the-sand-glass`.)
   - ideas: hover-is-the-sand-glass, machine-strands-operator, twist-order
   - features: ent:belt ent:door ent:elevator ent:plate opt:belt:blocks-all opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:lava tile:one-way tile:water
+- **Catchment** `catchment` (4p: fire+water+earth+air) core=`water-opens-the-flame-floor-from-below-so-she-always-catches-the-stone` challenge=mind par=4200
+  - idea: a flame floor that falls on whoever opens it. Water puts flames out by touch, and from the room underneath she can only touch them from below, so the stone standing on them always lands on her head, and she cannot let it fall for anybody else.
+  - ideas: flame-floor-falls-on-its-opener, hatch-opens-only-under-a-catcher, boulder-carry, fan-passenger
+  - features: ent:boulder ent:door ent:fan ent:firewall ent:plate ent:torch opt:fan:hang-time opt:fan:lifts-air opt:heavy-plate opt:latch opt:required:2 tile:mist tile:one-way tile:sludge tile:water
 
 ## 4 players — campaign (23)
 

@@ -20910,3 +20910,59 @@ Entities:
   X  exit_15      exit       at (21,13)  fire
   X  exit_16      exit       at (23,13)  earth
 ```
+
+## Catchment (`catchment`) — 4p, core `water-opens-the-flame-floor-from-below-so-she-always-catches-the-stone`
+
+```
+Catchment (catchment) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ######^.*t.*############################
+ 3  ######^.....###..#######################
+ 4  ######^.....DO...#######################
+ 5  ######^###.#####p#######################
+ 6  ######^###.#####F#######################
+ 7  ######^###.#####......D........##......#
+ 8  ######^###.#####......D.......p........#
+ 9  ######^###.#####WWWWWWWWWWWWWWDWW##....#
+10  ######^###.###################.##..===.#
+11  ######^###...^..#......*.......##......#
+12  ######^###...^...p............p##..===.#
+13  ######^###.##^##V#VVVVVVVVVVVV###......#
+14  ######^###.##^###################..===.#
+15  #....D.......^.........................#
+16  #XXXXD.......^.....................===.#
+17  #XXXXD..@@..@^@.......................*#
+18  #####S##################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (8,17)  fire (9,17)  air (12,17)  water (14,17)
+Entities:
+  ^  thermal      fan        at (6,2)  1x13  strength 1.54
+  D  cage         door       at (12,4)  <- lamp
+  t  lamp         torch      at (9,2)  -> cage
+  O  stone        boulder    at (13,4)
+  F  flame        firewall   at (16,6)
+  p  trap         plate      at (16,5)  -> wdoor  weight heavy
+  "  sign_6       sign       at (14,15)  "Water puts flames out by touch. From underneath, she catches what stood on them."
+  D  wdoor        door       at (22,7)  1x2  <- trap  latch
+  D  hatch        door       at (30,9)  <- load, under (needs 2)
+  p  load         plate      at (30,8)  -> hatch  weight heavy
+  p  under        plate      at (30,12)  -> hatch
+  ^  breeze       fan        at (13,11)  1x7  strength 0.9
+  p  key          plate      at (17,12)  -> gate  weight heavy
+  D  gate         door       at (5,15)  1x3  <- key
+  *  gem_14       gem        at (11,2)  fire
+  *  gem_15       gem        at (8,2)  earth
+  *  gem_16       gem        at (23,11)  air
+  *  gem_17       gem        at (38,17)  water
+  X  exit_18      exit       at (1,16)  fire
+  X  exit_19      exit       at (4,16)  water
+  X  exit_20      exit       at (2,16)  earth
+  X  exit_21      exit       at (3,16)  air
+```
