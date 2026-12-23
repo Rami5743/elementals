@@ -8,6 +8,9 @@
 // 3. Air goes and stands under the hatch before the stone is on it. The hatch needs her underneath
 //    AND the stone on top, so it stays shut, Water walks over it safely, and the stone drops on Air
 //    the moment Water sets it down.
+// 5. Water rides Air up into the yard to put the flames out from above. The stone has dropped down
+//    a one-tile shaft onto them, so from the crawl she can only stand on the stone: the flames are
+//    out of her reach. She drops back down and goes round to her door.
 // 4. Air walks out of the pocket after the stone is on the hatch and comes back: the hatch shuts
 //    behind her and opens again when she returns.
 import fs from 'node:fs';
@@ -176,6 +179,59 @@ const traps = {
       yield* go(c, 9);
       yield* waitFlag(c, 'earth_home');
       yield* home(c, 3);
+    },
+  },
+  'Water rides up to the yard to reach the flames from above': {
+    fire: function* (c) {
+      yield* fireMelts(c);
+      yield* waitFlag(c, 'earth_up');
+      yield* dropDown(c, 14);
+      yield* until(c, () => gateOpen(c), 0, 9000, 'the gate');
+      yield* home(c, 1);
+      c.flag('fire_home');
+    },
+    earth: function* (c) {
+      yield* go(c, 11);
+      yield* earthUp(c);
+      yield* earthPushes(c);
+      c.flag('stone_on_trap');
+      yield* go(c, 17);                        // out of the way of the breeze
+      yield* until(c, () => gateOpen(c), 0, 9000, 'the gate');
+      yield* waitFlag(c, 'fire_home');
+      yield* home(c, 2);
+      c.flag('earth_home');
+    },
+    air: function* (c) {
+      yield* airFerries(c, 'fire');
+      yield* airFerries(c, 'earth');
+      yield* waitFlag(c, 'stone_on_trap');
+      yield* airFerries(c, 'water');
+      yield* airAfter(c);
+    },
+    water: function* (c) {
+      yield* go(c, 16);
+      yield* waitFlag(c, 'stone_on_trap');
+      yield* waitFlag(c, 'air_ready_water');
+      yield* go(c, 8);
+      yield* climbAboard(c, 'air');
+      c.flag('water_aboard');
+      yield* waitFlag(c, 'water_up');
+      yield* go(c, 9);
+      yield* hopTheShaft(c);
+      c.flag('water_off');
+      yield* go(c, 16);                        // the mistake: along the crawl, onto the stone
+      for (let i = 0; i < 3; i++) { yield* wait(c, 10, 8); yield* jump(c, 0); }
+      if (c.ent('flame').s.gone) throw new Error('Water put the flames out from the crawl');
+      yield* jump(c, -1, { steerUntil: 15 });   // hop back out of the shaft onto the crawl
+      if (c.tx > 15.6) throw new Error('Water could not get off the stone');
+      yield* go(c, 11);
+      yield* dropDown(c, 12);
+      yield* waterToHerDoor(c);
+      yield* waterCatches(c);
+      yield* waterSetsItOnTheHatch(c);
+      yield* waterDown(c);
+      yield* waitFlag(c, 'earth_home');
+      yield* home(c, 4);
     },
   },
 };

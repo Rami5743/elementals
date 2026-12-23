@@ -3,7 +3,7 @@ import { drop, go, holdAt, jump, leap, until, wait, waitFlag } from '../../kit.m
 import { climbAboard, clear } from '../_lib.mjs';
 
 const T = TILE;
-const YARD = 6 * T;                        // feet of anyone standing in the yard
+const YARD = 5 * T;                        // feet of anyone standing in the yard
 const HALL = 18 * T;                       // feet of anyone standing in the hall
 const LOFT = 13 * T;                       // feet of anyone standing in the loft
 const grounded = (c) => c.me.grounded === 1;
