@@ -93,12 +93,18 @@ export function* fireDrops(c) {
 }
 export function* fireWades(c) {
   yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
+  yield* walk(c, 35);
+  for (let t = 0; c.ent('torch_breeze').s.on !== 1; t++) {  // the torch over the lava starts the breeze
+    if (t > 60) throw new Error('fire could not light the breeze torch');
+    yield t < 14 ? IN_JUMP : 0;
+  }
+  yield* until(c, () => c.me.grounded, 0, 90, 'down in the lava');
   yield* walk(c, 36);                                  // into the breeze: it takes her off my head
   c.flag('at-breeze');
-  yield* hold(c, () => !airOnFire(c) && airP(c).y + 28 <= 7 * T && airP(c).vy === 0, 300, 'Air up on the bank');
+  yield* hold(c, () => !airOnFire(c) && airP(c).y + 28 <= 6 * T, 300, 'Air up the breeze');
   for (let t = 0; c.ent('gem_fire').s.gone !== 1; t++) {   // my gem, over the lava, while she is up there
     if (t > 90) throw new Error('fire missed his gem');
-    yield IN_LEFT | (t < 14 ? IN_JUMP : 0);
+    yield t < 14 ? IN_JUMP : 0;
   }
   yield* until(c, () => c.me.grounded, 0, 90, 'back in the lava');
   yield* walk(c, 34.85);                               // out of the breeze, against the tunnel mouth
@@ -165,13 +171,11 @@ export function* airFlies(c, dropAt = 26.0, waitAt = 26.6) {
   yield* until(c, () => airOnFire(c), IN_RIGHT | IN_JUMP, 300, 'down on Fire');
 }
 export function* airRidesToBank(c) {
-  yield* hold(c, () => c.has('at-breeze') && c.bottom < 5 * T, 300, 'the breeze to lift me');
-  yield* until(c, () => c.me.grounded && c.bottom === 7 * T, IN_RIGHT, 200, 'onto the bank');
-  yield* walk(c, 38);                                  // the turbine
+  yield* hold(c, () => c.has('at-breeze') && c.bottom < 3 * T, 300, 'the breeze to lift me');
+  yield* keepAt(c, 35 * T + 16, () => c.ent('turbine').s.on === 1, 200, 'the turbine');
   yield* hold(c, () => c.has('waiting'), 300, 'Fire out of the breeze');
-  // back over the breeze and down onto Fire, along the face over the tunnel mouth
-  yield* until(c, () => c.tx < 35.6, IN_LEFT, 120, 'over the breeze');
-  yield* keepAt(c, fireP(c).x + 11, () => airOnFire(c), 300, 'down on Fire', 0);
+  // down the column against the face, onto Fire
+  yield* keepAt(c, fireP(c).x + 11, () => airOnFire(c), 400, 'down on Fire', IN_JUMP);
   // up the gale (it lifts me off his head), and into my door once he has lit the torch
   yield* hold(c, () => c.has('home-run'), 600, 'the notch');
   yield* keepAt(c, 28.5 * T, () => c.has('lit') && c.bottom < 2.2 * T && c.ent('door').s.open >= 60, 600, 'the door open');
