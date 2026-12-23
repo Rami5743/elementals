@@ -227,18 +227,6 @@
       "strength": 1.54
     },
     {
-      "id": "colH4",
-      "type": "plate",
-      "x": 26,
-      "y": 4,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
       "id": "colH5",
       "type": "plate",
       "x": 26,

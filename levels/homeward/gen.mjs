@@ -64,7 +64,7 @@ ent({ id: 'loftEast', type: 'door', x: 28, y: 3, h: 2 });
 ent({ id: 'thermal', type: 'fan', x: 26, y: 3, w: 2, h: 6, strength: 1.54 });          // the shaft: always on
 ent({ id: 'thermalLow', type: 'fan', x: 26, y: 9, w: 2, h: 9, strength: 1.54 });      // the hall: only with Earth in it
 const col = [];
-for (let y = 4; y <= 17; y++) { col.push(`colH${y}`); ent({ id: `colH${y}`, type: 'plate', x: 26, y, w: 2, weight: 'heavy', targets: ['thermalLow', 'hatch'] }); }
+for (let y = 5; y <= 17; y++) { col.push(`colH${y}`); ent({ id: `colH${y}`, type: 'plate', x: 26, y, w: 2, weight: 'heavy', targets: ['thermalLow', 'hatch'] }); }
 ent({ id: 'hatch', type: 'door', x: 26, y: 5, w: 2, h: 1 });                            // over the shaft: open only with Earth in the column
 // gems: each a small detour
 ent({ id: 'gemFire', type: 'gem', element: 'fire', x: 28, y: 16 });
