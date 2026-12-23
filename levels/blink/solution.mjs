@@ -1,94 +1,112 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Blink: one key brings the lift down the well and, when it is LET GO, opens the gate at the foot.
+// The well gate is a sixteen-tile portcullis and a four-tile shutter in one doorway, the shutter
+// inverted: held, the portcullis goes right up but the shutter is down; let go, the shutter is up
+// at once and the portcullis takes two seconds to come down. Letting go also sends the lift back
+// up, so the rider steps off it as it leaves. The yard gate is the other way round (portcullis
+// inverted): it opens for two seconds after a key is PRESSED, and only while the key stays down.
+//   keyWater (upstairs, in Water's pocket): lift + well gate.
+//   keyFire  (in the vault, in Fire's pocket): lift + well gate + yard gate.
+//   keyAir   (turbine, beyond the yard gate): yard gate.
+// Order:
+//   1. Fire boards the lift with Air on his head; Water drops into her pocket: down they go.
+//      Water climbs out: the well gate opens as the lift rises, and they step off into the vault.
+//   2. Water walks to the lift, which has come back up, and boards it. Air waits at the yard gate.
+//   3. Fire drops into his pocket: the lift takes Water down, and the yard gate opens for Air.
+//   4. Fire climbs out: the well gate opens and Water steps off.
+//   5. Air stands on her turbine: the yard gate opens for Fire and Water. Home.
+import { TILE, go, jump, drop, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const T = TILE;
+const PORT = 16 * T;
+const liftAt = (c, row) => Math.abs(c.ent('lift').s.y - row * T) < 1;
+const up = (c, id) => c.ent(id).s.open >= PORT - 2;
+const wellOpen = (c) => c.ent('wellShutter').s.open >= 40 && c.ent('wellPort').s.open >= 64;
+const yardOpen = (c) => c.ent('yardShutter').s.open >= 40 && c.ent('yardPort').s.open >= 64;
+const grounded = (c) => c.me.grounded === 1;
+const near = (c, el, x) => Math.abs(c.player(el).x / T + 0.35 - (x + 0.5)) < 0.5;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+function* hold(c, pred, what, max = 6000) { yield* until(c, pred, 0, max, what); }
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+// climb out of a pocket through its one-way lid at x, landing beside it on the side dir
+function* climbOut(c, x, dir) {
+  yield* jump(c, 0, { hold: 20 });
+  yield* until(c, () => grounded(c) && c.bottom <= (x === 3 ? 11 : 17) * T, 0, 120, 'back on the lid');
+  yield* go(c, x + dir, { noHop: true });
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
+function* hopSludge(c, to) {
+  yield* go(c, 31, { noHop: true, tol: 4 });
+  yield* jump(c, 1, { hold: 12, steerUntil: 33.6 });
+  yield* go(c, to, { noHop: true });
+}
+
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const water = function* (c) {
+  yield* waitFlag(c, 'aboard');
+  yield* go(c, 3, { noHop: true });
+  yield* drop(c); // 1. into the pocket: the lift goes down with Fire and Air
+  yield* hold(c, () => liftAt(c, 17) && up(c, 'wellPort'), 'lift down, portcullis up');
+  yield* climbOut(c, 3, 1); // let go: the well gate opens as the lift rises
+  yield* hold(c, () => c.has('inVault'), 'the pair in the vault');
+  yield* hold(c, () => liftAt(c, 11), 'the lift back up');
+  yield* go(c, 14, { noHop: true }); // 2. aboard
+  yield* hold(c, () => grounded(c), 'standing on the lift');
+  c.flag('waterAboard');
+  yield* hold(c, () => liftAt(c, 17) && wellOpen(c), 'Fire to let go'); // 3-4.
+  yield* go(c, 31, { noHop: true });
+  c.flag('waterAtYard');
+  yield* hold(c, () => yardOpen(c), 'Air on her turbine');
+  yield* hopSludge(c, 34); // 5.
 };
 
-/** @type {import('../../kit.mjs').Solutions} */
+/** @type {import('../../kit.mjs').Script} */
+const fire = function* (c) {
+  yield* go(c, 14, { noHop: true });
+  yield* hold(c, () => grounded(c) && liftAt(c, 11), 'on the lift');
+  c.flag('fireOnLift');
+  yield* hold(c, () => c.has('aboard'), 'Air on my head');
+  yield* hold(c, () => liftAt(c, 17), 'riding down');
+  yield* hold(c, () => wellOpen(c), 'Water to let go');
+  yield* go(c, 17, { noHop: true }); // off the lift as it leaves
+  c.flag('inVault');
+  yield* hold(c, () => c.has('airOff'), 'Air off my head');
+  yield* go(c, 18, { noHop: true });
+  yield* hold(c, () => c.has('waterAboard') && c.has('airAtYard'), 'Water aboard, Air at the yard gate');
+  yield* drop(c); // 3. the lift takes Water down; the yard gate opens for Air
+  yield* hold(c, () => liftAt(c, 17) && up(c, 'wellPort') && c.has('airThrough'), 'Water down, Air through');
+  yield* climbOut(c, 18, 1); // 4. let go: Water steps off
+  yield* go(c, 30, { noHop: true });
+  yield* hold(c, () => yardOpen(c), 'Air on her turbine');
+  yield* hold(c, () => c.player('water').x > 33 * T, 'Water over the sill');
+  yield* hopSludge(c, 36); // 5.
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const air = function* (c) {
+  yield* hold(c, () => c.has('fireOnLift'), 'Fire on the lift');
+  yield* climbOnto(c, 'fire');
+  yield* hold(c, () => grounded(c) && c.bottom === c.player('fire').y, 'on Fire');
+  c.flag('aboard');
+  yield* hold(c, () => c.has('inVault') && c.player('fire').x >= 16 * T, 'in the vault');
+  yield* jump(c, 1, { hold: 12, steerUntil: 20 });
+  yield* until(c, () => grounded(c), 0, 120, 'landing');
+  c.flag('airOff');
+  yield* go(c, 31, { noHop: true });
+  c.flag('airAtYard');
+  yield* hold(c, () => yardOpen(c), 'Fire to press his key');
+  yield* hopSludge(c, 37);
+  c.flag('airThrough');
+  yield* hold(c, () => c.has('waterAtYard') && near(c, 'fire', 30), 'both at the yard gate');
+  yield* go(c, 38, { noHop: true }); // 5. onto the turbine
+  yield* hold(c, () => c.player('fire').x > 33.5 * T, 'Fire through');
+  yield* go(c, 37, { noHop: true });
+};
+
 export const solutions = {
-  sets: [
-    {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
-    },
-  ],
+  sets: [{ elements: ['fire', 'water', 'air'], scripts: { fire, water, air }, shortcuts: [] }],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
-    },
+    water: 'Holds the lift down from upstairs, and lets go to open the well gate.',
+    fire: 'Holds the lift down from the vault for Water, which also opens the yard gate for Air.',
+    air: "Stands on the turbine beyond the yard gate to let the other two through.",
   },
 };
