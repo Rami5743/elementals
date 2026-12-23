@@ -8479,6 +8479,43 @@
   ]
  },
  {
+  "id": "homeward",
+  "name": "Homeward",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-carries-one-across-and-needs-a-lifter-across-and-a-keyholder-home-to-come-back",
+  "ideas": [
+   "carrier-home-needs-a-hand-on-each-bank",
+   "kissing-gate-passes-only-what-earth-carries",
+   "gate-takes-the-carrier-alone-only-when-nobody-is-across",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 473,
+  "line": "a crossing where the carrier's way home needs a hand on each bank: somebody already across to lift him, and somebody still waiting to hold the door, so who can be which decides the order everybody crosses in.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:fan:hang-time",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:required:4",
+   "tile:lava",
+   "tile:mud",
+   "tile:water"
+  ]
+ },
+ {
   "id": "hop_scotch",
   "name": "Hop Scotch",
   "source": "mine",
