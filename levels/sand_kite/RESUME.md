@@ -5,9 +5,9 @@ existence; her riders must drop off and clear the deck in that time. Two launch 
 Earth's weight (near side), one by Fire and Water sitting in their pools across the wall, so Earth
 crosses last. See DESIGN.md.
 
-**Passes:** nothing yet (design only; level.json is still the kit's starter).
+**Passes:** level.json validates (spawns safe).
 
-**Fails:** n/a.
+**Fails:** solution.mjs is still the starter: "solution.mjs has no scripts for this group".
 
-**Next:** probe Air's hover (sink rate with 0/1/2 riders, drift) and build level.json via the
+**Next:** write plain scripts (flight 1 on lift A with Earth on the scale, flight 2 on lift B held by the two pool seats).
 generator in the scratchpad (p468/gen.mjs).
