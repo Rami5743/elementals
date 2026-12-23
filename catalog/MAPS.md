@@ -20966,3 +20966,49 @@ Entities:
   X  exit_20      exit       at (2,16)  earth
   X  exit_21      exit       at (3,16)  air
 ```
+
+## Split Shaft (`split_shaft`) — 2p, core `a-shut-door-cuts-one-lift-into-two-and-the-upper-room-is-reached-only-by-riding-down-onto-it`
+
+```
+Split Shaft (split_shaft) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ###################.........D........###
+ 3  ###################.........D...X.X..###
+ 4  ###################.........D...X.X..###
+ 5  ###################.####################
+ 6  ###################.####################
+ 7  ###################.####################
+ 8  ###################.####################
+ 9  ###################.####################
+10  #############*p...D.####################
+11  ##############L####D####################
+12  ###################...t.T..#############
+13  ###################.######.#############
+14  ###################.######.#############
+15  ##..........*.........................##
+16  ##....................................##
+17  ##....................................##
+18  ##....@..@.........E..................##
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,18)  air (9,18)
+Entities:
+  E  lift         elevator   at (19,18)  mode loop  speed 4  pause 45  path (19,18)-(19,5)
+  D  door         door       at (19,11)  <- turbine, post
+  T  turbine      turbine    at (24,12)  -> door, hatch
+  t  torch        torch      at (22,12)  -> gate
+  D  gate         door       at (28,2)  1x3  <- torch
+  p  post         plate      at (14,10)  -> door, hatch
+  D  hatch        door       at (18,10)  <- turbine, post  invert
+  *  gem_air      gem        at (12,15)  air
+  *  gem_fire     gem        at (13,10)  fire
+  "  sign         sign       at (3,16)  "Shut, the door stops the lift: under it going up, on it going down."
+  X  exit_fire    exit       at (32,3)  fire
+  X  exit_air     exit       at (34,3)  air
+```

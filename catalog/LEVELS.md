@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 377 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 378 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (128)
+## 2 players — this repo (129)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -539,6 +539,10 @@ Totals: 79 campaign levels, 377 in this repo, of which 11 now ship in the campai
   - idea: a change of carrier in mid-flight. Air glides Fire over the hole, and beyond it the only floor is Fire's lava, so Fire has to step off early and drop into a one-tile lava notch, and Air, sinking and unable to climb, has to come down on his head. The ferry becomes the passenger inside one flight.
   - ideas: glider-lands-on-the-passenger-she-dropped, glide-passenger, liquid-lane, twist-sacrifice
   - features: ent:button ent:door ent:fan ent:torch ent:turbine opt:button-timed opt:button:timed opt:fan:hang-time opt:fan:lifts-air opt:fan:lifts-fire-water opt:latch opt:required:2 opt:turbine-timed tile:lava tile:mist tile:one-way
+- **Split Shaft** `split_shaft` (2p: fire+air) core=`a-shut-door-cuts-one-lift-into-two-and-the-upper-room-is-reached-only-by-riding-down-onto-it` challenge=mind par=4800
+  - idea: a door across a loop lift's shaft that, while it is shut, turns one lift into two: from below the lift carries you up until your head meets the door and waits there; from above it sets you down on the door's top and, on its next way up, collects whoever stands on the door and takes them to the top. Only the empty platform ever crosses the shut door (idea `shut-door-splits-the-loop-lift`, coined for this level, built on `door-in-the-shaft-sieves-the-lift`).
+  - ideas: door-in-the-shaft-sieves-the-lift, shut-door-splits-the-loop-lift, twist-undo, twist-order
+  - features: ent:door ent:elevator ent:plate ent:torch ent:turbine opt:elevator:loop opt:invert:door tile:lava
 
 ## 2 players — campaign (34)
 

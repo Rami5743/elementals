@@ -13264,6 +13264,39 @@
   ]
  },
  {
+  "id": "split_shaft",
+  "name": "Split Shaft",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-shut-door-cuts-one-lift-into-two-and-the-upper-room-is-reached-only-by-riding-down-onto-it",
+  "ideas": [
+   "door-in-the-shaft-sieves-the-lift",
+   "shut-door-splits-the-loop-lift",
+   "twist-undo",
+   "twist-order"
+  ],
+  "order": 471,
+  "line": "a door across a loop lift's shaft that, while it is shut, turns one lift into two: from below the lift carries you up until your head meets the door and waits there; from above it sets you down on the door's top and, on its next way up, collects whoever stands on the door and takes them to the top. Only the empty platform ever crosses the shut door (idea `shut-door-splits-the-loop-lift`, coined for this level, built on `door-in-the-shaft-sieves-the-lift`).",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:invert:door",
+   "tile:lava"
+  ]
+ },
+ {
   "id": "springboard",
   "name": "Springboard",
   "source": "mine",
