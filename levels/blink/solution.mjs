@@ -22,11 +22,11 @@ import { TILE, IN_RIGHT, go, jump, drop, until, waitFlag, climbOnto } from '../.
 
 const T = TILE;
 const PORT = 16 * T;
-const at = (c, id, row) => Math.abs(c.ent(id).s.y - row * T) < 1;
-const up = (c, id) => c.ent(id).s.open >= PORT - 2;
+export const at = (c, id, row) => Math.abs(c.ent(id).s.y - row * T) < 1;
+export const up = (c, id) => c.ent(id).s.open >= PORT - 2;
 // low enough to walk under: a body goes through as soon as the shutter clears it
-const passable = (c, gate) => c.ent(gate + 'Shutter').s.open >= 34 && c.ent(gate + 'Port').s.open >= 64;
-const grounded = (c) => c.me.grounded === 1;
+export const passable = (c, gate) => c.ent(gate + 'Shutter').s.open >= 34 && c.ent(gate + 'Port').s.open >= 64;
+export const grounded = (c) => c.me.grounded === 1;
 
 export function* hold(c, pred, what, max = 6000) { yield* until(c, pred, 0, max, what); }
 

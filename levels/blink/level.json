@@ -10,8 +10,12 @@
    "air"
   ]
  ],
- "parTicks": 3600,
- "hints": [],
+ "parTicks": 5100,
+ "hints": [
+  "Watch the two doors in each gateway. While a key is held one of them is shut, and while it is free the other is. Only the change gets you through.",
+  "Holding a key brings its lift; letting go opens the gate at its foot for two seconds, and sends the lift away. Be on the lift (or right at the gate) before the key is let go.",
+  "Water lets Fire and Air down. Then Fire's one letting-go lets Water off the well lift and Air onto the hoist. In the loft, Air holds the hoist down for each of the others and lets go."
+ ],
  "tiles": [
   "########################################",
   "###############.#############.##########",
@@ -153,6 +157,12 @@
     "loadPort",
     "loadShutter"
    ]
+  },
+  {
+   "type": "sign",
+   "x": 4,
+   "y": 8,
+   "text": "Each gate opens only as its key is let go."
   },
   {
    "type": "gem",
