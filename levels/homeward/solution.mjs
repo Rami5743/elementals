@@ -5,7 +5,7 @@
 // is held open by Fire, standing in his lava seat in the west hall. Air is then shut in the loft
 // until Water, across, sits in her pool seat and opens the loft's east door. So Air crosses
 // first, Water second, and Fire, who holds the way home, last.
-import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, gone, jump, until, wait } from '../../kit.mjs';
 
 export const SIZE = { fire: [22, 30], water: [22, 30], earth: [26, 30], air: [20, 28] };
 export const P = (c, el) => c.player(el);
@@ -29,6 +29,7 @@ export function* earthThroughK(c, rider) {
   // the rider steps forward against the wall too, clear of the tunnel roof, before Earth jumps
   yield* until(c, () => P(c, rider).x / TILE >= 20.03, IN_RIGHT, 120, `${rider} clear of the roof`);
   yield* jump(c, 1, { steerUntil: 21.6 });
+  if (!gone(c, 'gemEarth')) yield* jump(c, 0); // Earth's gem hangs over the step
   yield* go(c, 22.5, { noHop: true });
 }
 
@@ -71,6 +72,11 @@ export function* airLiftsEarth(c, n) {
 export function* airComesDown(c) {
   yield* until(c, () => c.ent('loftEast').s.open >= 60, 0, FOREVER, 'Water to open the loft door');
   yield* until(c, () => c.tx >= 28.7, IN_RIGHT, 300, 'through the loft door');
+  if (!gone(c, 'gemAir')) {
+    // out of the bottom of the drop shaft, glide east through Air's gem
+    yield* until(c, () => feetRow(c.me) > 9.3, 0, 300, 'out of the drop shaft');
+    yield* until(c, () => c.tx > 32.4 || c.me.grounded === 1, IN_RIGHT | IN_JUMP, 300, 'gliding to the gem');
+  }
   yield* until(c, () => c.me.grounded === 1 && feetRow(c.me) > 18.5, 0, 600, 'down into the east hall');
 }
 
@@ -110,6 +116,8 @@ export const air = function* (c) {
 export const water = function* (c) {
   yield* go(c, 5);
   yield* rideThroughK(c, 'earthHome1');
+  yield* go(c, 30);
+  yield* jump(c, 0); // Water's gem, on the way to her seat
   yield* intoSeat(c, 1);
   yield* until(c, () => c.has('airDown2'), 0, FOREVER, 'Air down for good');
   yield* outOfSeat(c, 1, 35);
@@ -126,6 +134,8 @@ export const fire = function* (c) {
   yield* until(c, () => c.has('earthHome2'), 0, FOREVER, 'Earth home again');
   yield* outOfSeat(c, -1, 3);
   yield* rideThroughK(c, 'earthHome2');
+  yield* go(c, 28);
+  yield* jump(c, 0); // Fire's gem, beside the thermal
   yield* go(c, 31);
 };
 

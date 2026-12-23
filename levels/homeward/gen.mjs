@@ -57,6 +57,14 @@ ent({ id: 'waterSeat', type: 'plate', x: 38, y: 17, targets: ['loftEast'] });
 ent({ id: 'loftEast', type: 'door', x: 28, y: 3, h: 2 });
 // thermal (starts two rows above the floor: you jump into it)
 ent({ id: 'thermal', type: 'fan', x: 26, y: 3, w: 2, h: 15, strength: 1.54 });
+// gems: each a small detour
+ent({ id: 'gemFire', type: 'gem', element: 'fire', x: 28, y: 16 });
+ent({ id: 'gemWater', type: 'gem', element: 'water', x: 30, y: 16 });
+ent({ id: 'gemEarth', type: 'gem', element: 'earth', x: 21, y: 15 });
+ent({ id: 'gemAir', type: 'gem', element: 'air', x: 32, y: 11 });
+// signs
+ent({ type: 'sign', x: 2, y: 11, text: 'Only Earth, with a rider, opens the gate.' });
+ent({ type: 'sign', x: 15, y: 11, text: 'Back west: Earth and a rider.' });
 // exits on the east floor (row 20)
 ent({ type: 'exit', element: 'fire', x: 31, y: 18 });
 ent({ type: 'exit', element: 'earth', x: 23, y: 18 });
@@ -69,8 +77,12 @@ const level = {
   order: 473,
   description: 'The gate east only takes Earth with one of you on his head. Getting him home again takes two of you, one on each side.',
   supports: [['fire', 'water', 'earth', 'air']],
-  parTicks: 6000,
-  hints: [],
+  parTicks: 5400,
+  hints: [
+    'Earth has to come home twice, and his only way home is the loft. Who has to be on which side for that?',
+    "Only Air rises in the thermal with Earth on her head, and she is shut in the loft until Water sits in her booth. Only Fire can sit in the booth that opens the loft's west door.",
+    'Air crosses first, Water second, and Fire, who lets Earth home, last.',
+  ],
   tiles,
   spawns: { fire: [3, 19], water: [5, 19], earth: [8, 19], air: [7, 19] },
   entities: E,
