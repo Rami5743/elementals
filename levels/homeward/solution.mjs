@@ -7,18 +7,18 @@
 // first, Water second, and Fire, who holds the way home, last.
 import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until, wait } from '../../kit.mjs';
 
-const SIZE = { fire: [22, 30], water: [22, 30], earth: [26, 30], air: [20, 28] };
-const P = (c, el) => c.player(el);
-const tileX = (p) => (p.x + SIZE[p.element][0] / 2) / TILE;
-const feetRow = (p) => (p.y + SIZE[p.element][1]) / TILE;
-const onHeadOf = (c, top, bottom) => {
+export const SIZE = { fire: [22, 30], water: [22, 30], earth: [26, 30], air: [20, 28] };
+export const P = (c, el) => c.player(el);
+export const tileX = (p) => (p.x + SIZE[p.element][0] / 2) / TILE;
+export const feetRow = (p) => (p.y + SIZE[p.element][1]) / TILE;
+export const onHeadOf = (c, top, bottom) => {
   const a = P(c, top), b = P(c, bottom);
   return Math.abs(feetRow(a) * TILE - b.y) < 3 && Math.abs(tileX(a) - tileX(b)) * TILE < 16;
 };
-const grounded = (c, el) => P(c, el).grounded === 1;
+export const grounded = (c, el) => P(c, el).grounded === 1;
 
 // Earth, in the west hall: wait for a rider, carry it east through K to the foot of the stair.
-function* earthThroughK(c, rider) {
+export function* earthThroughK(c, rider) {
   yield* go(c, 8);
   yield* until(c, () => onHeadOf(c, rider, 'earth') && grounded(c, rider), 0, FOREVER, `${rider} on Earth's head`);
   yield* wait(c, 6);
@@ -26,19 +26,24 @@ function* earthThroughK(c, rider) {
   yield* until(c, () => c.ent('kOut').s.open >= 60, 0, 600, 'the gate east to open');
   // through the mud to the tunnel mouth, and up onto the step
   yield* until(c, () => c.tx >= 20.55, IN_RIGHT, 600, 'the tunnel mouth');
+  // the rider steps forward against the wall too, clear of the tunnel roof, before Earth jumps
+  yield* until(c, () => P(c, rider).x / TILE >= 20.03, IN_RIGHT, 120, `${rider} clear of the roof`);
   yield* jump(c, 1, { steerUntil: 21.6 });
   yield* go(c, 22.5, { noHop: true });
 }
 
 // A rider: climb onto Earth in the west hall, ride through K, walk off his head to the east.
-function* rideThroughK(c, flag) {
+export function* rideThroughK(c, flag) {
   yield* until(c, () => c.has(flag) && Math.abs(tileX(P(c, 'earth')) - 8.5) < 0.3 && grounded(c, 'earth'), 0, FOREVER, 'Earth back in the west hall');
+  yield* go(c, 6.6); // hops over a partner waiting in between
   yield* climbOnto(c, 'earth', -1);
+  yield* until(c, () => tileX(P(c, 'earth')) >= 20.5, 0, FOREVER, 'Earth at the tunnel mouth');
+  yield* until(c, () => tileX(P(c, 'earth')) > 21, IN_RIGHT, 240, 'Earth up out of the tunnel');
   yield* until(c, () => tileX(P(c, 'earth')) > 22.4 && grounded(c, 'earth'), 0, FOREVER, 'through the gate');
 }
 
 // Earth, in the east hall: climb onto Air, ride up, walk the loft west and drop home.
-function* earthGoesHome(c, n) {
+export function* earthGoesHome(c, n) {
   yield* until(c, () => c.has(`airReady${n}`), 0, FOREVER, 'Air ready to lift');
   yield* climbOnto(c, 'air', -1);
   c.flag(`earthOnAir${n}`);
@@ -51,7 +56,7 @@ function* earthGoesHome(c, n) {
 }
 
 // Air lifts Earth into the loft: stand under the thermal, take Earth aboard, jump into it.
-function* airLiftsEarth(c, n) {
+export function* airLiftsEarth(c, n) {
   yield* go(c, 26);
   c.flag(`airReady${n}`);
   yield* until(c, () => onHeadOf(c, 'earth', 'air') && grounded(c, 'earth'), 0, FOREVER, 'Earth on my head');
@@ -63,25 +68,25 @@ function* airLiftsEarth(c, n) {
 }
 
 // Air, in the loft: wait for Water's seat to open the east door, then drop into the east hall.
-function* airComesDown(c) {
+export function* airComesDown(c) {
   yield* until(c, () => c.ent('loftEast').s.open >= 60, 0, FOREVER, 'Water to open the loft door');
   yield* until(c, () => c.tx >= 28.7, IN_RIGHT, 300, 'through the loft door');
   yield* until(c, () => c.me.grounded === 1 && feetRow(c.me) > 18.5, 0, 600, 'down into the east hall');
 }
 
 // Into a seat: a one-tile booth two tiles up the end wall, its floor a pool of your own liquid.
-function* intoSeat(c, dir) {
+export function* intoSeat(c, dir) {
   const bits = dir < 0 ? IN_LEFT : IN_RIGHT;
   yield* go(c, dir < 0 ? 3 : 36);
   yield* until(c, () => c.me.grounded === 1 && (dir < 0 ? c.tx < 1.7 : c.tx > 38.3), bits | IN_JUMP, 120, 'into the seat');
 }
-function* outOfSeat(c, dir, x) {
+export function* outOfSeat(c, dir, x) {
   const floor = 20;
   yield* until(c, () => c.me.grounded === 1 && feetRow(c.me) > floor - 0.5, dir < 0 ? IN_RIGHT : IN_LEFT, 120, 'out of the seat');
   yield* go(c, x);
 }
 
-const earth = function* (c) {
+export const earth = function* (c) {
   yield* earthThroughK(c, 'air');
   yield* earthGoesHome(c, 1);
   yield* earthThroughK(c, 'water');
@@ -91,7 +96,7 @@ const earth = function* (c) {
   yield* go(c, 23);
 };
 
-const air = function* (c) {
+export const air = function* (c) {
   c.flag('start');
   yield* rideThroughK(c, 'start');
   yield* airLiftsEarth(c, 1);
@@ -102,15 +107,15 @@ const air = function* (c) {
   yield* go(c, 33);
 };
 
-const water = function* (c) {
-  yield* go(c, 4);
+export const water = function* (c) {
+  yield* go(c, 5);
   yield* rideThroughK(c, 'earthHome1');
   yield* intoSeat(c, 1);
   yield* until(c, () => c.has('airDown2'), 0, FOREVER, 'Air down for good');
   yield* outOfSeat(c, 1, 35);
 };
 
-const fire = function* (c) {
+export const fire = function* (c) {
   yield* go(c, 3);
   yield* until(c, () => c.has('airLanded1'), 0, FOREVER, 'Earth in the loft');
   yield* intoSeat(c, -1);
