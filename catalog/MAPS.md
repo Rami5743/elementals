@@ -20910,3 +20910,53 @@ Entities:
   X  exit_15      exit       at (21,13)  fire
   X  exit_16      exit       at (23,13)  earth
 ```
+
+## Wipe Your Feet (`wipe_your_feet`) — 3p, core `the-key-that-holds-the-gate-shut-goes-out-through-it-on-a-head-and-rolls-home`
+
+```
+Wipe Your Feet (wipe_your_feet) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #################....###################
+ 4  #################.......################
+ 5  #################.*.....################
+ 6  #################....##c################
+ 7  #........########....D......############
+ 8  #........########.../######.############
+ 9  #........##..##.D../#######.############
+10  #...............D./########.############
+11  #@..@.@.....O...D/###........###D......#
+12  #########WW=#ppp#####.....*..###D......#
+13  ###########.#=#######...........D.XXX..#
+14  ###########D......*.......p.....D.XXX..#
+15  ###########LLLLLLLLLLLLL#####LLL########
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (1,11)  water (6,11)  earth (4,11)
+Entities:
+  O  stone        boulder    at (12,11)
+  p  mat          plate      at (13,12)  3x1  -> gate, exitdoor, hatch  weight heavy
+  D  hatch        door       at (11,14)  <- mat
+  D  gate         door       at (16,9)  1x3  <- mat  invert
+  p  post         plate      at (26,14)  -> lintel  weight heavy
+  c  crack        cracked    at (23,6)
+  D  lintel       door       at (21,7)  <- post
+  D  exitdoor     door       at (32,11)  1x4  <- mat
+  *  gem_fire     gem        at (18,14)  fire
+  *  gem_water    gem        at (18,5)  water
+  *  gem_earth    gem        at (26,12)  earth
+  "  sign_11      sign       at (1,7)  "Heavy feet on the mat shut the gate."
+  "  sign_12      sign       at (1,8)  "A rider weighs nothing."
+  X  exit_13      exit       at (34,13)  fire
+  X  exit_14      exit       at (36,13)  water
+  X  exit_15      exit       at (35,13)  earth
+```
