@@ -78,13 +78,13 @@ export function* fireDrops(c) {
 }
 export function* fireWades(c) {
   yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
-  yield* walk(c, 33);
+  yield* walk(c, 34);
   c.flag('at-bank');
   yield* hold(c, () => galeOn(c), 600, 'the gale');
-  yield* walk(c, 30.5);
+  yield* walk(c, 32.5);
   yield* hold(c, () => c.bottom < 3 * T, 300, 'the top of the gale');
   yield* until(c, () => c.me.grounded && c.bottom === 5 * T, IN_RIGHT, 200, 'my ledge');
-  yield* walk(c, 35);
+  yield* walk(c, 37);
 }
 export function* fire(c) {
   yield* fireFord(c);
@@ -110,10 +110,10 @@ export function* airFord(c) {
   yield* hold(c, () => c.has('fire-on'), 300, 'Fire on my head');
 }
 export function* airClimbs(c) {
-  yield* until(c, () => c.tx > 9.4, IN_RIGHT, 120, 'into the thermal');
-  yield* keepAt(c, 10 * T, () => c.bottom < 4 * T && c.me.vy > -0.5, 1200, 'the top of the thermal');
+  yield* until(c, () => c.tx > 13.4, IN_RIGHT, 200, 'over the mist into the thermal');
+  yield* keepAt(c, 14 * T, () => c.bottom < 4 * T && c.me.vy > -0.5, 1200, 'the top of the thermal');
 }
-export function* airFlies(c, dropAt = 13.0, waitAt = 13.6) {
+export function* airFlies(c, dropAt = 17.0, waitAt = 17.6) {
   yield* until(c, () => c.tx > dropAt, IN_RIGHT | IN_JUMP, 300, 'over the hole');
   c.flag('drop');
   yield* keepAt(c, waitAt * T, () => c.has('in-notch'), 200, 'Fire in the notch', IN_JUMP);
