@@ -13,10 +13,10 @@ Lower hall A (spawns, lava mat pit under a chute). Upper level: west corridor (s
 6. Fire climbs, crosses the ice, R, G into B. Water follows. All home.
 
 ## What passes
-Nothing yet (design only).
+level.json validates; the solution runs and wins in 18.7 s; co-op necessity checks pass for all three.
 
 ## What fails
-n/a
+Nothing in check, but 18.7 s is under the 20 s floor: the level needs another phase of puzzle (not walking). No shortcuts, gems, NOTES.md, recovery.mjs yet.
 
 ## Next
-Write the generator, level.json, probe the chute/lava float, then the solution.
+Design the extra phase (ideas: Water must also go to the hall and come back through the pool door; or a second use of the stone/post). Then gems, shortcuts, NOTES, recovery.

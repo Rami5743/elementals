@@ -1,0 +1,144 @@
+{
+  "id": "hearthrug",
+  "name": "Hearthrug",
+  "order": 469,
+  "description": "Fire keeps the gate on a rug of lava. The stone that could take over falls only through a trapdoor his own weight holds shut.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 6000,
+  "hints": [
+    "Only Fire can stand on the lava rug, and the gate on the long way round is open only while someone does.",
+    "The trapdoor over the rug is shut while anything is on it. The stone can only fall onto the rug once Fire has stepped off.",
+    "When the stone leaves its plate the door by the pool shuts. Earth has to stand where the stone stood so Water can go back and freeze the pool for Fire."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##########..############################",
+    "#...######.................#############",
+    "#...######==...............#############",
+    "#..........................#############",
+    "#===#WWWW####S###S########.#############",
+    "#...######################.#############",
+    "#===....................##.#############",
+    "#...........................############",
+    "#########################LLL############",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      6,
+      18
+    ],
+    "earth": [
+      8,
+      18
+    ],
+    "fire": [
+      16,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "rug",
+      "type": "plate",
+      "x": 25,
+      "y": 18,
+      "w": 3,
+      "targets": [
+        "gate",
+        "trap"
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "door",
+      "x": 26,
+      "y": 17,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 17,
+      "y": 12,
+      "h": 3
+    },
+    {
+      "id": "post",
+      "type": "plate",
+      "x": 25,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "poolgate"
+      ]
+    },
+    {
+      "id": "poolgate",
+      "type": "door",
+      "x": 13,
+      "y": 12,
+      "h": 3
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 25,
+      "y": 14
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 11,
+      "y": 12,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 5,
+      "y": 15,
+      "w": 4,
+      "duration": 300
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 19,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 21,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 23,
+      "y": 13
+    }
+  ]
+}
