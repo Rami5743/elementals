@@ -15,18 +15,18 @@
   "hints": [
     "Earth has to come home twice, and his only way home is the loft. Who has to be on which side for that?",
     "Only Air rises in the thermal with Earth on her head, and she is shut in the loft until Water sits in her booth. Only Fire can sit in the booth that opens the loft's west door.",
-    "Air crosses first, Water second, and Fire, who lets Earth home, last."
+    "Air crosses first, Water second, and Fire, who lets Earth home, last. If Earth is ever stuck across with nobody, the upper gate takes him back alone while Fire sits in his booth and the other two stand on the two plates in the west hall."
   ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
-    "######........................##########",
-    "######........................##########",
-    "######.###################..#.##########",
-    "######.###################..#.##########",
-    "######.###################..#.##########",
-    "######.###################..#.##########",
+    "######............................######",
+    "######............................######",
+    "######.###################..#####.######",
+    "######.###################..#####.######",
+    "######.###################..#####.######",
+    "######.###################..#####.######",
     "##..........###.......................##",
     "##..........###.......................##",
     "##..........###.......................##",
@@ -206,7 +206,7 @@
     {
       "id": "loftEast",
       "type": "door",
-      "x": 28,
+      "x": 32,
       "y": 3,
       "h": 2
     },
@@ -244,7 +244,7 @@
       "id": "gemAir",
       "type": "gem",
       "element": "air",
-      "x": 32,
+      "x": 35,
       "y": 11
     },
     {
@@ -256,8 +256,14 @@
     {
       "type": "sign",
       "x": 15,
+      "y": 10,
+      "text": "Back west: Earth with a rider,"
+    },
+    {
+      "type": "sign",
+      "x": 15,
       "y": 11,
-      "text": "Back west: Earth and a rider."
+      "text": "or alone if the other three wait west."
     },
     {
       "type": "exit",

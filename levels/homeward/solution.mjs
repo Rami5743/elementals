@@ -71,13 +71,13 @@ export function* airLiftsEarth(c, n) {
 // Air, in the loft: wait for Water's seat to open the east door, then drop into the east hall.
 export function* airComesDown(c) {
   yield* until(c, () => c.ent('loftEast').s.open >= 60, 0, FOREVER, 'Water to open the loft door');
-  yield* until(c, () => c.tx >= 28.7, IN_RIGHT, 300, 'through the loft door');
+  yield* until(c, () => c.tx >= 33.45, IN_RIGHT, 300, 'through the loft door');
   if (!gone(c, 'gemAir')) {
     // out of the bottom of the drop shaft, glide east through Air's gem
     yield* until(c, () => feetRow(c.me) > 9.3, 0, 300, 'out of the drop shaft');
-    yield* until(c, () => c.tx > 32.4 || c.me.grounded === 1, IN_RIGHT | IN_JUMP, 300, 'gliding to the gem');
+    yield* until(c, () => c.tx > 35.4 || c.me.grounded === 1, IN_RIGHT | IN_JUMP, 300, 'gliding to the gem');
   }
-  yield* until(c, () => c.me.grounded === 1 && feetRow(c.me) > 18.5, 0, 600, 'down into the east hall');
+  yield* until(c, () => c.me.grounded === 1 && feetRow(c.me) > 17.5, 0, 600, 'down into the east hall');
 }
 
 // Into a seat: a one-tile booth two tiles up the end wall, its floor a pool of your own liquid.

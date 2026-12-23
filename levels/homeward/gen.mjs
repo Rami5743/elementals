@@ -30,10 +30,10 @@ box(22, 9, 37, 17); box(22, 18, 36, 19);
 // Water's seat: a booth two tiles up the east wall, its floor a tile of water
 set(38, 17, '.'); set(38, 18, 'W');
 // loft: rows 3..4, floor row 5, x 4..29
-box(6, 3, 29, 4);
+box(6, 3, 33, 4);
 box(6, 5, 6, 8);   // west drop shaft
 box(26, 5, 27, 8); // thermal shaft
-box(29, 5, 29, 8); // east drop shaft
+box(33, 5, 33, 8); // east drop shaft
 
 const tiles = g.map((r) => r.join(''));
 tiles.forEach((r, i) => { if (r.length !== W) throw new Error(`row ${i} len ${r.length}`); });
@@ -57,17 +57,18 @@ ent({ id: 'bOut', type: 'door', x: 12, y: 15, h: 2, required: 4 });
 ent({ id: 'fireSeat', type: 'plate', x: 1, y: 17, targets: ['loftWest', 'bIn', 'bOut'] });
 ent({ id: 'loftWest', type: 'door', x: 7, y: 3, h: 2 });
 ent({ id: 'waterSeat', type: 'plate', x: 38, y: 17, targets: ['loftEast'] });
-ent({ id: 'loftEast', type: 'door', x: 28, y: 3, h: 2 });
+ent({ id: 'loftEast', type: 'door', x: 32, y: 3, h: 2 });
 // thermal (starts two rows above the floor: you jump into it)
 ent({ id: 'thermal', type: 'fan', x: 26, y: 3, w: 2, h: 15, strength: 1.54 });
 // gems: each a small detour
 ent({ id: 'gemFire', type: 'gem', element: 'fire', x: 28, y: 16 });
 ent({ id: 'gemWater', type: 'gem', element: 'water', x: 30, y: 16 });
 ent({ id: 'gemEarth', type: 'gem', element: 'earth', x: 21, y: 15 });
-ent({ id: 'gemAir', type: 'gem', element: 'air', x: 32, y: 11 });
+ent({ id: 'gemAir', type: 'gem', element: 'air', x: 35, y: 11 });
 // signs
 ent({ type: 'sign', x: 2, y: 11, text: 'Only Earth, with a rider, opens the gate.' });
-ent({ type: 'sign', x: 15, y: 11, text: 'Back west: Earth and a rider.' });
+ent({ type: 'sign', x: 15, y: 10, text: 'Back west: Earth with a rider,' });
+ent({ type: 'sign', x: 15, y: 11, text: 'or alone if the other three wait west.' });
 // exits on the east floor (row 20)
 ent({ type: 'exit', element: 'fire', x: 31, y: 18 });
 ent({ type: 'exit', element: 'earth', x: 23, y: 18 });
@@ -84,7 +85,7 @@ const level = {
   hints: [
     'Earth has to come home twice, and his only way home is the loft. Who has to be on which side for that?',
     "Only Air rises in the thermal with Earth on her head, and she is shut in the loft until Water sits in her booth. Only Fire can sit in the booth that opens the loft's west door.",
-    'Air crosses first, Water second, and Fire, who lets Earth home, last.',
+    'Air crosses first, Water second, and Fire, who lets Earth home, last. If Earth is ever stuck across with nobody, the upper gate takes him back alone while Fire sits in his booth and the other two stand on the two plates in the west hall.',
   ],
   tiles,
   spawns: { fire: [3, 19], water: [5, 19], earth: [8, 19], air: [7, 19] },
