@@ -66,7 +66,7 @@ const water = function* (c) {
   yield* runJump(c, 1, 2.4, 5.5);                // back over the seat's dip
   yield* go(c, 8.6);
   yield* until(c, () => c.bottom <= 3 * TILE + 1, 0, 1500, 'the top of the plank');
-  yield* go(c, 6);                               // home, on the pad: Air's tunnel freezes
+  yield* go(c, 6);                               // home (the pad up here has frozen Air's tunnel)
   c.flag('water home');
 };
 

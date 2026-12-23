@@ -18,6 +18,7 @@ open(5, 10, 14, 14);           // the iced tunnel west under Water's hall, one t
 open(HOOK2, HOOK2, 15, 20);    // the long rope: hook at the tunnel's west end, 15 -> 20
 open(14, 14, 11, 12);          // the upper passage from the pit: its mouth is two tiles high
 open(15, 19, 12, 12);          // ...then one tile high, floor row 13
+open(18, 19, 11, 11);          // ...and two tiles high again at its end, so the seat can be left
 open(SEAT2, SEAT2, 8, 14);     // the long rope: seat 14 -> 9 (a tile below the passage floor)
 open(21, 22, 7, 8);            // Air's ledge, floor row 9
 g[15][7] = 'W'; g[15][8] = 'W';
@@ -41,7 +42,7 @@ E.push({ id: 'crate', type: 'box', x: HOOK1, y: 10 });
 E.push({ id: 'rope', type: 'pulley', x: HOOK2, y: 15, w: 1, to: [SEAT2, 14], range: 5, speed: 1 });
 E.push({ id: 'brake', type: 'door', x: HOOK2, y: 15, w: 1, h: 1 });
 for (const y of [13, 12, 11, 10, 9, 8]) E.push({ id: `seat${y}`, type: 'plate', x: SEAT2, y, targets: ['brake'] });
-E.push({ id: 'pad', type: 'freezepad', x: 6, y: 2, targets: ['ice'] });
+for (const x of LP) E.push({ id: `pad${x}`, type: 'freezepad', x, y: 2, targets: ['ice'] }); // hung at the top of Water's ride
 E.push({ id: 'ice', type: 'pool', x: 7, y: 15, w: 2, duration: 100000 });
 E.push({ type: 'exit', element: 'water', x: 6, y: 1 });
 E.push({ type: 'exit', element: 'air', x: 22, y: 7 });
