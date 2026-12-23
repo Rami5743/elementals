@@ -1,5 +1,5 @@
 // Sand Kite: plain scripts, one per player, sequenced with flags.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, leap, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, leap, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
 
 const LIFT_TOP = 4 * TILE;
 const WIDTH = { fire: 22, water: 22, earth: 26, air: 20 };
@@ -51,7 +51,7 @@ function* centreOn(c, who) {
 }
 
 /** Air: walk off the launch ledge into the net column and hover down it (Jump held, no direction). */
-function* kite(c) {
+function* kite(c, gemAfter = null) {
   yield* go(c, 13, { noHop: true });
   for (let t = 0; c.me.grounded === 1; t++) {
     if (t > 300) throw new Error('air could not walk off the launch ledge');
@@ -61,6 +61,7 @@ function* kite(c) {
   c.flag(c.has('kite1') ? 'kite2' : 'kite1');
   for (let t = 0; c.me.grounded !== 1; t++) {
     if (t > 900) throw new Error('air did not land under the net');
+    if (gemAfter && c.has(gemAfter)) { yield IN_JUMP | (c.cx < 20.7 * TILE ? IN_RIGHT : 0); continue; }
     yield IN_JUMP | (c.cx < 15 * TILE - 1 ? IN_RIGHT : 0); // glide, and hover once over the column
   }
 }
@@ -69,6 +70,8 @@ function* kite(c) {
 function* dismount(c, flag) {
   yield* waitFlag(c, flag);
   yield* until(c, () => deckUp(c), 0, 300, 'the deck to stand');
+  yield* until(c, () => c.tx >= 23.6, IN_RIGHT, 300, 'the end of the deck');
+  c.flag(`${c.me.element}Clear`);
   yield* until(c, () => c.tx >= 28.5, IN_RIGHT, 400, 'the tunnel');
   yield* until(c, () => c.bottom >= 20 * TILE - 1 && c.me.grounded === 1, IN_RIGHT, 300, 'the drop into the far hall');
 }
@@ -89,13 +92,14 @@ const air = function* (c) {
   c.flag('airOnB');
   yield* waitFlag(c, 'earthOnAir');
   yield* until(c, () => atTop(c, 'liftB'), 0, 900, 'lift B to the top');
-  yield* kite(c);
+  yield* kite(c, 'earthClear');
   yield* until(c, () => c.tx <= 12.5, IN_LEFT, 600, 'the belt home');
   yield* bound(c, 1);
   yield* go(c, 1);
 };
 
 const water = function* (c) {
+  yield* jump(c, 0); // the gem over her head
   yield* waitFlag(c, 'airOnA');
   yield* go(c, 5);
   yield* leap(c, 3.5, 12);
@@ -130,6 +134,8 @@ const fire = function* (c) {
   yield* waitFlag(c, 'earthOnAir');
   yield* go(c, 37);
   yield* waitFlag(c, 'earthAcross');
+  yield* go(c, 32);
+  yield* jump(c, 0); // the gem over the far hall
   yield* go(c, 33);
 };
 
@@ -137,7 +143,10 @@ const earth = function* (c) {
   yield* waitFlag(c, 'stacked');
   yield* go(c, 12);
   yield* until(c, () => c.has('kite1'), 0, 1200, 'Air to launch');
-  // lift A goes back down when Earth steps off; go and wait for Air by lift B
+  // lift A goes back down when Earth steps off; hop up from lift B for the gem, wait for Air beside it
+  yield* go(c, 10);
+  yield* leap(c, 8, 12);
+  yield* jump(c, 0);
   yield* bound(c, 6);
   yield* waitFlag(c, 'airOnB');
   yield* leap(c, 7, 12);

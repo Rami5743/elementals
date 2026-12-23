@@ -6,11 +6,11 @@ one-tile tunnel whose only floor is the deck. Two launch lifts: lift A keyed by 
 (near side), lift B keyed by Fire and Water sitting in their pool seats across the wall, so Earth
 crosses last.
 
-**Passes:** `check` — solved in 28.7 s, no deaths, every player necessary. No gems yet, no
+**Passes:** `check` clean — 29.0 s, 4/4 gems, par 3600, every player necessary.
 shortcut scripts yet, no NOTES/meta/recovery yet.
 
 **Fails:** nothing in check.
 
-**Next:** gems (tools/gem-spots.mjs), shortcut scripts (tower in the fall zone; Air-on-ledge-edge
+**Next:** shortcut scripts, signs/hints, meta.json, NOTES.md, recovery.mjs, window sweep.
 pressing the net; riders gliding straight into the tunnel; Earth on lift A), signs/hints, par,
 meta.json, NOTES.md, recovery.mjs.
