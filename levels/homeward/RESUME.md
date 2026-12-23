@@ -1,13 +1,13 @@
 # Homeward: resume notes
 
 ## Design (two sentences)
-Earth is the only one who can work the one-way gate east, and only with one partner on his head, so he has to come home twice; his only way home is a loft that Air must lift him into (and Air is then stuck up there until Water freezes the pool under the loft's drop) and whose west door only Fire, standing in his lava seat on the west bank, can hold open. So the crossing order is forced and not readable: Air first, Water second, Fire last; a reverse gate (Earth plus a passenger, back west) undoes any wrong crossing.
+Earth is the only one who can work the one-way gate east, and only with one partner on his head, so he has to come home twice; his only way home is a loft that Air must lift him into (and Air is then stuck up there until Water, across, sits in her pool seat and opens the loft's east door) and whose west door only Fire, standing in his lava seat on the west bank, can hold open. So the crossing order is forced and not readable: Air first, Water second, Fire last; a reverse gate (Earth plus a passenger, back west) undoes any wrong crossing.
 
 ## What passes
-level.json validates. The first round trip runs in the solution: Air rides Earth through gate K, Air lifts Earth up the 1.54 thermal (shaft two tiles wide), Fire holds the loft's west door from his lava seat, Earth drops home (tick ~840).
+`check`: no problems. Solved in 39.8 s, all four players necessary. Seats are raised booths (lava west wall, water east wall), thermal starts two rows above the floor and its shaft is two wide.
 
 ## What fails
-Solution not finished: Water's crossing, Air's descent through the loft's east door, the second lift, Fire's crossing and the exits are not scripted yet.
+3 warnings: "can jump over door loftEast from the left", believed false (both sides of that door lead down into the east hall). No gems, no shortcut scripts, no recovery.mjs, no NOTES/meta yet. Par is a placeholder.
 
 ## Next
-Script K2 (Water), Water to her seat at x=38, Air down the east drop, second lift, K3 (Fire), Air down again, exits. Then gems, shortcuts, recovery.mjs, NOTES.md.
+Investigate the loftEast warning; gems via tools/gem-spots.mjs; shortcut scripts (light player follows Earth through K; Earth alone; Fire leaves seat early); recovery.mjs (wrong rider first, undone through the reverse gate); NOTES.md, meta.json, ideas.mjs key, novelty, build, catalog.

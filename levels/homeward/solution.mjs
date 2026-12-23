@@ -15,65 +15,109 @@ const onHeadOf = (c, top, bottom) => {
   const a = P(c, top), b = P(c, bottom);
   return Math.abs(feetRow(a) * TILE - b.y) < 3 && Math.abs(tileX(a) - tileX(b)) * TILE < 16;
 };
+const grounded = (c, el) => P(c, el).grounded === 1;
 
-// Earth carries a rider east through K and on to the foot of the stair, then stops.
+// Earth, in the west hall: wait for a rider, carry it east through K to the foot of the stair.
 function* earthThroughK(c, rider) {
   yield* go(c, 10);
-  yield* until(c, () => onHeadOf(c, rider, 'earth'), 0, FOREVER, `${rider} on Earth's head`);
-  yield* wait(c, 10);
+  yield* until(c, () => onHeadOf(c, rider, 'earth') && grounded(c, rider), 0, FOREVER, `${rider} on Earth's head`);
+  yield* wait(c, 6);
   yield* go(c, 13, { noHop: true });
   yield* until(c, () => c.ent('kOut').s.open >= 60, 0, 600, 'the gate east to open');
   yield* go(c, 22, { noHop: true });
 }
 
-// Air lifts Earth into the loft: Air stands west of the thermal, Earth climbs on, Air steps in.
-function* airLiftsEarth(c) {
-  yield* go(c, 25);
-  c.flag('airReadyToLift');
-  yield* until(c, () => onHeadOf(c, 'earth', 'air'), 0, FOREVER, 'Earth on my head');
-  yield* wait(c, 10);
-  // step into the column and rise
-  yield* until(c, () => c.tx >= 25.9, IN_RIGHT, 120, 'into the thermal');
+// A rider: climb onto Earth in the west hall, ride through K, walk off his head to the east.
+function* rideThroughK(c, flag) {
+  yield* until(c, () => c.has(flag) && Math.abs(tileX(P(c, 'earth')) - 10.5) < 0.3 && grounded(c, 'earth'), 0, FOREVER, 'Earth back in the west hall');
+  yield* climbOnto(c, 'earth', -1);
+  yield* until(c, () => tileX(P(c, 'earth')) > 21.9, 0, FOREVER, 'through the gate');
+}
+
+// Earth, in the east hall: climb onto Air, ride up, walk the loft west and drop home.
+function* earthGoesHome(c, n) {
+  yield* until(c, () => c.has(`airReady${n}`), 0, FOREVER, 'Air ready to lift');
+  yield* climbOnto(c, 'air', -1);
+  c.flag(`earthOnAir${n}`);
+  yield* until(c, () => c.has(`airLanded${n}`), 0, FOREVER, 'the loft');
+  yield* go(c, 6);
+  yield* until(c, () => c.ent('loftWest').s.open >= 60, 0, FOREVER, 'Fire to open the loft door');
+  yield* until(c, () => c.tx < 4.6, IN_LEFT, 300, 'through the loft door');
+  yield* until(c, () => feetRow(c.me) > 19.5 && c.me.grounded === 1, 0, 600, 'down into the west hall');
+  c.flag(`earthHome${n}`);
+}
+
+// Air lifts Earth into the loft: stand under the thermal, take Earth aboard, jump into it.
+function* airLiftsEarth(c, n) {
+  yield* go(c, 26);
+  c.flag(`airReady${n}`);
+  yield* until(c, () => onHeadOf(c, 'earth', 'air') && grounded(c, 'earth'), 0, FOREVER, 'Earth on my head');
+  yield* wait(c, 6);
+  yield* until(c, () => feetRow(c.me) < 16.5, IN_JUMP, 60, 'into the thermal');
   yield* until(c, () => feetRow(c.me) < 5, 0, 600, 'up the shaft');
-  // out of the column to the west, onto the loft floor
-  yield* until(c, () => c.me.grounded === 1 && c.tx < 25.3, IN_LEFT, 300, 'onto the loft floor');
-  c.flag('airLanded');
+  yield* until(c, () => c.me.grounded === 1 && c.tx < 25.4, IN_LEFT, 300, 'onto the loft floor');
+  c.flag(`airLanded${n}`);
+}
+
+// Air, in the loft: wait for Water's seat to open the east door, then drop into the east hall.
+function* airComesDown(c) {
+  yield* until(c, () => c.ent('loftEast').s.open >= 60, 0, FOREVER, 'Water to open the loft door');
+  yield* until(c, () => c.tx >= 28.7, IN_RIGHT, 300, 'through the loft door');
+  yield* until(c, () => c.me.grounded === 1 && feetRow(c.me) > 18.5, 0, 600, 'down into the east hall');
+}
+
+// Into a seat: a one-tile booth two tiles up the end wall, its floor a pool of your own liquid.
+function* intoSeat(c, dir) {
+  const bits = dir < 0 ? IN_LEFT : IN_RIGHT;
+  yield* go(c, dir < 0 ? 3 : 36);
+  yield* until(c, () => c.me.grounded === 1 && (dir < 0 ? c.tx < 1.7 : c.tx > 38.3), bits | IN_JUMP, 120, 'into the seat');
+}
+function* outOfSeat(c, dir, x) {
+  const floor = dir < 0 ? 20 : 19;
+  yield* until(c, () => c.me.grounded === 1 && feetRow(c.me) > floor - 0.5, dir < 0 ? IN_RIGHT : IN_LEFT, 120, 'out of the seat');
+  yield* go(c, x);
 }
 
 const earth = function* (c) {
-  // K1: Air rides through
   yield* earthThroughK(c, 'air');
-  // climb onto Air for the lift
-  yield* until(c, () => c.has('airReadyToLift'), 0, FOREVER, 'Air ready');
-  yield* climbOnto(c, 'air', -1);
-  c.flag('earthOnAir');
-  yield* until(c, () => c.has('airLanded'), 0, FOREVER, 'the loft');
-  yield* go(c, 6);
-  yield* until(c, () => c.ent('loftWest').s.open >= 60, 0, FOREVER, 'Fire to open the loft door');
-  yield* until(c, () => feetRow(c.me) > 19.5 && c.me.grounded === 1, IN_LEFT, 600, 'down into the west hall');
-  c.flag('earthHome1');
-  yield* go(c, 9);
+  yield* earthGoesHome(c, 1);
+  yield* earthThroughK(c, 'water');
+  yield* earthGoesHome(c, 2);
+  yield* earthThroughK(c, 'fire');
+  yield* go(c, 31);
 };
 
 const air = function* (c) {
-  yield* wait(c, 20);
-  yield* climbOnto(c, 'earth', -1);
-  yield* until(c, () => tileX(P(c, 'earth')) > 21.5, 0, FOREVER, 'through the gate');
-  // walk off Earth's head, east
-  yield* until(c, () => tileX(P(c, 'earth')) > 21.9, 0, FOREVER, 'Earth to stop');
-  yield* airLiftsEarth(c);
+  c.flag('start');
+  yield* rideThroughK(c, 'start');
+  yield* airLiftsEarth(c, 1);
+  yield* airComesDown(c);
+  yield* airLiftsEarth(c, 2);
+  yield* airComesDown(c);
+  c.flag('airDown2');
+  yield* go(c, 33);
+};
+
+const water = function* (c) {
+  yield* go(c, 7);
+  yield* rideThroughK(c, 'earthHome1');
+  yield* intoSeat(c, 1);
+  yield* until(c, () => c.has('airDown2'), 0, FOREVER, 'Air down for good');
+  yield* outOfSeat(c, 1, 36);
 };
 
 const fire = function* (c) {
   yield* go(c, 3);
-  yield* until(c, () => c.has('airLanded'), 0, FOREVER, 'Earth in the loft');
-  yield* go(c, 1);
+  yield* until(c, () => c.has('airLanded1'), 0, FOREVER, 'Earth in the loft');
+  yield* intoSeat(c, -1);
   yield* until(c, () => c.has('earthHome1'), 0, FOREVER, 'Earth home');
-  yield* go(c, 3);
-};
-
-const water = function* (c) {
-  yield* go(c, 4);
+  yield* outOfSeat(c, -1, 6);
+  yield* until(c, () => c.has('airLanded2'), 0, FOREVER, 'Earth in the loft again');
+  yield* intoSeat(c, -1);
+  yield* until(c, () => c.has('earthHome2'), 0, FOREVER, 'Earth home again');
+  yield* outOfSeat(c, -1, 6);
+  yield* rideThroughK(c, 'earthHome2');
+  yield* go(c, 23);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
