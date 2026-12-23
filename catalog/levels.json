@@ -9451,6 +9451,43 @@
   ]
  },
  {
+  "id": "light_on_the_rope",
+  "name": "Light on the Rope",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-crate-water-and-air-take-turns-as-the-load",
+  "ideas": [
+   "each-lift-takes-a-different-pair",
+   "air-is-half-on-the-rope-whole-on-the-plank",
+   "freeze-bridge",
+   "twist-order"
+  ],
+  "order": 474,
+  "line": "three balances, one crate, two players, and one rule they disagree on: on a rope Air pulls with half a body, on the plank with a whole one. Each balance has exactly one loading that lifts its load, so the crate, Water and Air take turns as the load, in the one order that works.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:pulley",
+   "ent:seesaw",
+   "ent:turbine",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:seesaw-range",
+   "tile:water"
+  ]
+ },
+ {
   "id": "light_porter",
   "name": "Light Porter",
   "source": "mine",
