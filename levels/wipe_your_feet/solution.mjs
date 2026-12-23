@@ -8,11 +8,11 @@ const isOpen = (c, id, px) => c.ent(id).s.open >= px;
 const stoneHome = (c) => c.ent('stone').s.x <= 13.6 * T && c.ent('stone').s.y >= 12 * T;
 const landed = (c, row) => c.me.grounded === 1 && c.bottom === row * T;
 
-/** Hop the sludge sill under the gate (x16), eastward, from the mat. */
-export function* hopSill(c, hold = 4) {
+/** Hop from the mat up into the gate's doorway, a tile higher (x16), and on to the slope's foot. */
+export function* hopSill(c, hold = 10) {
   yield* go(c, 15, { noHop: true, tol: 3 });
   yield* jump(c, 1, { hold, steerUntil: 17.3 });
-  if (c.tx < 16.6 || c.me.dead) throw new Error(`${c.me.element} missed the sill (at ${c.tx.toFixed(2)})`);
+  if (c.tx < 16.3 || c.bottom > 12 * T) throw new Error(`${c.me.element} missed the doorway (at ${c.tx.toFixed(2)})`);
 }
 /** Fire rides Water over the ditch, steps off onto the landing's hatch and drops into the lava. */
 export function* fireToBridge(c) {
@@ -145,7 +145,7 @@ export function* earthLoadsTheBridge(c) {
 export function* earthToAlcove(c) {
   yield* until(c, () => c.has('water_at_top') && c.player('water').grounded, 0, 3000, 'Water at the top');
   yield* jump(c, 1, { steerUntil: 22 });
-  yield* until(c, () => landed(c, 7), 0, 60, 'Earth in the alcove');
+  yield* until(c, () => landed(c, 6), 0, 60, 'Earth in the alcove');
 }
 /** Earth pounds through the alcove floor into the tunnel behind the lintel, and goes down to its post. */
 export function* earthPoundsDown(c) {
@@ -153,7 +153,7 @@ export function* earthPoundsDown(c) {
   yield* wait(c, 14, IN_JUMP);
   yield* pound(c);
   yield* until(c, () => c.ent('crack').s.gone === 1, 0, 120, 'the alcove floor to break');
-  yield* until(c, () => landed(c, 9), 0, 90, 'Earth in the tunnel');
+  yield* until(c, () => landed(c, 8), 0, 90, 'Earth in the tunnel');
   yield* downToIsland(c);
   yield* go(c, 26, { noHop: true });
   c.flag('posted');
@@ -188,7 +188,8 @@ const fireLiftsAndWaits = function* (c) {
   yield* fireLifts(c);
   yield* wait(c, 4000);
 };
-/** Water ferries both, then props the gate: she stands at the sludge's edge under it. */
+/** Water ferries both, then props the gate: she stands in its doorway while Earth walks onto the mat,
+ *  and walks on up the slope the moment it rests on her head. */
 const waterPropsTheGate = function* (c) {
   yield* go(c, 8);
   c.flag('ladder');
@@ -205,11 +206,15 @@ const waterPropsTheGate = function* (c) {
   yield* go(c, 15);                                 // hops Earth on the landing
   c.flag('water_on_mat');
   yield* until(c, () => lifted(c), 0, 3000, 'the stone lifted');
-  yield* go(c, 15.25, { noHop: true, tol: 1 });   // her toes 3 px over the sludge, under the gate
+  yield* hopSill(c);
+  yield* go(c, 16, { noHop: true, tol: 2 });        // in the doorway, under the open gate
   c.flag('propping');
-  yield* wait(c, 4000);
+  yield* until(c, () => c.ent('gate').s.open < 96, 0, 600, 'the gate resting on her head');
+  yield* wait(c, 20);
+  c.flag('water_go');
+  yield* go(c, 20, { noHop: true });                // on up the slope, so Earth can slip in behind
 };
-/** Earth loads the bridge, then walks east over the mat on his own feet. */
+/** Earth loads the bridge, then walks onto the mat and follows Water through the held gate. */
 const earthWalksTheMat = function* (c) {
   yield* earthBoards(c);
   yield* until(c, () => c.has('in_ditch') && c.player('water').grounded, 0, 3000, 'Water in the ditch');
@@ -217,9 +222,11 @@ const earthWalksTheMat = function* (c) {
   yield* until(c, () => stoneHome(c), IN_RIGHT, 600, 'the stone onto the bridge');
   yield* go(c, 12.3, { noHop: true, tol: 4 });
   c.flag('loaded');
-  yield* until(c, () => c.has('propping') || lifted(c), 0, 3000, 'the stone lifted');
-  yield* until(c, () => c.has('propping'), 0, 600, 'Water propping the gate');
-  yield* go(c, 18);                                 // over the mat on foot, hopping whatever is in the way
+  yield* until(c, () => c.has('propping'), 0, 3000, 'Water propping the gate');
+  yield* go(c, 15, { noHop: true, tol: 3 });       // onto the mat: the gate comes down on Water
+  yield* until(c, () => c.has('water_go'), 0, 3000, 'Water moving on');
+  yield* jump(c, 1, { hold: 12, steerUntil: 17.5 }); // hop up into the doorway behind her
+  yield* go(c, 19);
 };
 /** Earth shoves the stone on across the mat toward the gate instead of letting Fire lift it. */
 const earthShovesTheStone = function* (c) {
@@ -251,6 +258,8 @@ const earthLeapsTheMat = function* (c) {
   yield* wait(c, 30);
   yield* jump(c, 1, { steerUntil: 20 });            // a running leap toward the gate
   yield* until(c, () => c.tx >= 17, IN_RIGHT, 300, 'Earth past the gate');
+  yield* go(c, 20, { noHop: true });
+  throw new Error('Earth got past the gate on his own');
 };
 const waterFerriesFireOnly = function* (c) {
   yield* go(c, 8);
