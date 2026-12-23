@@ -13,39 +13,39 @@
  "hints": [
   "Two balances. Try each of you on each one, with and without the crate.",
   "On the plank Air, Water and the crate all weigh the same. On the rope Air weighs half.",
-  "Water has to go home first, lifted by the plank. Then the crate can lift Air on the rope."
+  "Water rides the plank up against Air and the crate. Then the crate goes on the hook and lifts Air."
  ],
  "tiles": [
   "########################################",
-  "###################..####.##############",
-  "######......#######.......##############",
-  "######......#######..#WW################",
-  "##########..#######..###################",
-  "##########..#######..###################",
-  "#.................#..###################",
-  "#....................###################",
-  "#.................##.###################",
-  "##########....##=.######################",
-  "##########....##..######################",
-  "############......######################",
-  "############......######################",
-  "############......######################",
-  "############..#...######################",
-  "###############...######################",
-  "########...........#####################",
-  "########...........#####################",
-  "########...........#####################",
-  "################=.######################",
-  "################.#######################",
+  "########################################",
+  "#######..###############################",
+  "#######.....############################",
+  "#########...############################",
+  "#########...############################",
+  "#..................##..#################",
+  "#..................#...#################",
+  "#..................#.###################",
+  "#########......#####.###################",
+  "############...#####.###################",
+  "############.........###################",
+  "############....#WW#.###################",
+  "############....####.###################",
+  "############....########################",
+  "###############.########################",
+  "###############.########################",
+  "###############.########################",
+  "###############.########################",
+  "###############.########################",
+  "########################################",
   "########################################"
  ],
  "spawns": {
   "water": [
-   3,
+   4,
    8
   ],
   "air": [
-   5,
+   18,
    8
   ]
  },
@@ -53,160 +53,61 @@
   {
    "id": "plank",
    "type": "seesaw",
-   "x": 10,
+   "x": 9,
    "y": 9,
-   "w": 4,
+   "w": 6,
    "range": 10
   },
   {
    "id": "stop",
    "type": "door",
-   "x": 10,
-   "y": 10,
-   "w": 2,
+   "x": 9,
+   "y": 9,
+   "w": 1,
    "h": 1
   },
   {
-   "id": "crate",
-   "type": "box",
-   "x": 15,
-   "y": 8
-  },
-  {
-   "id": "hoist",
-   "type": "elevator",
-   "x": 16,
-   "y": 20,
-   "w": 1,
-   "path": [
-    [
-     16,
-     20
-    ],
-    [
-     16,
-     9
-    ]
-   ],
-   "mode": "powered"
-  },
-  {
-   "id": "hp10",
-   "type": "plate",
-   "x": 16,
-   "y": 9,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "hp11",
-   "type": "plate",
-   "x": 16,
-   "y": 10,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "hp12",
-   "type": "plate",
-   "x": 16,
-   "y": 11,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "hp13",
-   "type": "plate",
-   "x": 16,
-   "y": 12,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "hp14",
-   "type": "plate",
-   "x": 16,
-   "y": 13,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "hp15",
-   "type": "plate",
-   "x": 16,
-   "y": 14,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "hp16",
-   "type": "plate",
-   "x": 16,
-   "y": 15,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "hp17",
-   "type": "plate",
-   "x": 16,
-   "y": 16,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "hp18",
-   "type": "plate",
-   "x": 16,
-   "y": 17,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "hp19",
-   "type": "plate",
-   "x": 16,
-   "y": 18,
-   "targets": [
-    "hoist"
-   ]
-  },
-  {
-   "id": "rope",
-   "type": "pulley",
-   "x": 17,
-   "y": 9,
-   "w": 1,
-   "to": [
-    20,
-    8
-   ],
-   "range": 10,
-   "ratio": 2,
-   "weights": [
-    0,
-    1
-   ]
-  },
-  {
-   "id": "brake",
+   "id": "stop2",
    "type": "door",
-   "x": 17,
-   "y": 10,
+   "x": 10,
+   "y": 9,
    "w": 1,
    "h": 1
   },
   {
-   "id": "lock_a",
+   "id": "stop3",
+   "type": "door",
+   "x": 11,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockA",
+   "type": "door",
+   "x": 12,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockA2",
+   "type": "door",
+   "x": 13,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockA3",
+   "type": "door",
+   "x": 14,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockB",
    "type": "door",
    "x": 12,
    "y": 10,
@@ -214,7 +115,7 @@
    "h": 1
   },
   {
-   "id": "lock_b",
+   "id": "lockB2",
    "type": "door",
    "x": 13,
    "y": 10,
@@ -222,123 +123,505 @@
    "h": 1
   },
   {
-   "id": "ride10_3",
+   "id": "lockB3",
+   "type": "door",
+   "x": 14,
+   "y": 10,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "foot9_5",
    "type": "plate",
-   "x": 10,
-   "y": 3,
+   "x": 9,
+   "y": 5,
    "targets": [
-    "lock_a",
-    "lock_b"
+    "lockA",
+    "lockA2",
+    "lockA3"
    ]
   },
   {
-   "id": "ride11_3",
-   "type": "plate",
-   "x": 11,
-   "y": 3,
-   "targets": [
-    "lock_a",
-    "lock_b"
-   ]
-  },
-  {
-   "id": "ride10_4",
-   "type": "plate",
-   "x": 10,
-   "y": 4,
-   "targets": [
-    "lock_a",
-    "lock_b"
-   ]
-  },
-  {
-   "id": "ride11_4",
-   "type": "plate",
-   "x": 11,
-   "y": 4,
-   "targets": [
-    "lock_a",
-    "lock_b"
-   ]
-  },
-  {
-   "id": "ride10_5",
+   "id": "foot10_5",
    "type": "plate",
    "x": 10,
    "y": 5,
    "targets": [
-    "lock_a",
-    "lock_b"
+    "lockA",
+    "lockA2",
+    "lockA3"
    ]
   },
   {
-   "id": "ride11_5",
+   "id": "foot11_5",
    "type": "plate",
    "x": 11,
    "y": 5,
    "targets": [
-    "lock_a",
-    "lock_b"
+    "lockA",
+    "lockA2",
+    "lockA3"
    ]
   },
   {
-   "id": "ride10_6",
+   "id": "foot9_6",
+   "type": "plate",
+   "x": 9,
+   "y": 6,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot10_6",
    "type": "plate",
    "x": 10,
    "y": 6,
    "targets": [
-    "lock_a",
-    "lock_b"
+    "lockA",
+    "lockA2",
+    "lockA3"
    ]
   },
   {
-   "id": "ride11_6",
+   "id": "foot11_6",
    "type": "plate",
    "x": 11,
    "y": 6,
    "targets": [
-    "lock_a",
-    "lock_b"
+    "lockA",
+    "lockA2",
+    "lockA3"
    ]
   },
   {
-   "id": "ride10_7",
+   "id": "foot9_7",
+   "type": "plate",
+   "x": 9,
+   "y": 7,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot10_7",
    "type": "plate",
    "x": 10,
    "y": 7,
    "targets": [
-    "lock_a",
-    "lock_b"
+    "lockA",
+    "lockA2",
+    "lockA3"
    ]
   },
   {
-   "id": "ride11_7",
+   "id": "foot11_7",
    "type": "plate",
    "x": 11,
    "y": 7,
    "targets": [
-    "lock_a",
-    "lock_b"
+    "lockA",
+    "lockA2",
+    "lockA3"
    ]
   },
   {
-   "id": "ride10_8",
+   "id": "foot9_8",
+   "type": "plate",
+   "x": 9,
+   "y": 8,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot10_8",
    "type": "plate",
    "x": 10,
    "y": 8,
    "targets": [
-    "lock_a",
-    "lock_b"
+    "lockA",
+    "lockA2",
+    "lockA3"
    ]
   },
   {
-   "id": "ride11_8",
+   "id": "foot11_8",
    "type": "plate",
    "x": 11,
    "y": 8,
    "targets": [
-    "lock_a",
-    "lock_b"
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "vane12_7",
+   "type": "turbine",
+   "x": 12,
+   "y": 7,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane13_7",
+   "type": "turbine",
+   "x": 13,
+   "y": 7,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane14_7",
+   "type": "turbine",
+   "x": 14,
+   "y": 7,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane12_8",
+   "type": "turbine",
+   "x": 12,
+   "y": 8,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane13_8",
+   "type": "turbine",
+   "x": 13,
+   "y": 8,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane14_8",
+   "type": "turbine",
+   "x": 14,
+   "y": 8,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane12_9",
+   "type": "turbine",
+   "x": 12,
+   "y": 9,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane13_9",
+   "type": "turbine",
+   "x": 13,
+   "y": 9,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane14_9",
+   "type": "turbine",
+   "x": 14,
+   "y": 9,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane12_10",
+   "type": "turbine",
+   "x": 12,
+   "y": 10,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane13_10",
+   "type": "turbine",
+   "x": 13,
+   "y": 10,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane14_10",
+   "type": "turbine",
+   "x": 14,
+   "y": 10,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane12_11",
+   "type": "turbine",
+   "x": 12,
+   "y": 11,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane13_11",
+   "type": "turbine",
+   "x": 13,
+   "y": 11,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane14_11",
+   "type": "turbine",
+   "x": 14,
+   "y": 11,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane12_12",
+   "type": "turbine",
+   "x": 12,
+   "y": 12,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane13_12",
+   "type": "turbine",
+   "x": 13,
+   "y": 12,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane14_12",
+   "type": "turbine",
+   "x": 14,
+   "y": 12,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane12_13",
+   "type": "turbine",
+   "x": 12,
+   "y": 13,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane13_13",
+   "type": "turbine",
+   "x": 13,
+   "y": 13,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "vane14_13",
+   "type": "turbine",
+   "x": 14,
+   "y": 13,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "trap",
+   "type": "door",
+   "x": 9,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "trap2",
+   "type": "door",
+   "x": 10,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "trap3",
+   "type": "door",
+   "x": 11,
+   "y": 5,
+   "w": 1,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "top9",
+   "type": "plate",
+   "x": 9,
+   "y": 3,
+   "targets": [
+    "trap",
+    "trap2",
+    "trap3"
+   ]
+  },
+  {
+   "id": "top10",
+   "type": "plate",
+   "x": 10,
+   "y": 3,
+   "targets": [
+    "trap",
+    "trap2",
+    "trap3"
+   ]
+  },
+  {
+   "id": "top11",
+   "type": "plate",
+   "x": 11,
+   "y": 3,
+   "targets": [
+    "trap",
+    "trap2",
+    "trap3"
+   ]
+  },
+  {
+   "id": "crate",
+   "type": "box",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "id": "rope",
+   "type": "pulley",
+   "x": 15,
+   "y": 14,
+   "w": 1,
+   "to": [
+    20,
+    13
+   ],
+   "range": 5
+  },
+  {
+   "id": "brake",
+   "type": "door",
+   "x": 15,
+   "y": 14,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "seat12",
+   "type": "plate",
+   "x": 20,
+   "y": 12,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat11",
+   "type": "plate",
+   "x": 20,
+   "y": 11,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat10",
+   "type": "plate",
+   "x": 20,
+   "y": 10,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat9",
+   "type": "plate",
+   "x": 20,
+   "y": 9,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat8",
+   "type": "plate",
+   "x": 20,
+   "y": 8,
+   "targets": [
+    "brake"
    ]
   },
   {
@@ -346,51 +629,6 @@
    "type": "plate",
    "x": 20,
    "y": 7,
-   "targets": [
-    "brake"
-   ]
-  },
-  {
-   "id": "seat6",
-   "type": "plate",
-   "x": 20,
-   "y": 6,
-   "targets": [
-    "brake"
-   ]
-  },
-  {
-   "id": "seat5",
-   "type": "plate",
-   "x": 20,
-   "y": 5,
-   "targets": [
-    "brake"
-   ]
-  },
-  {
-   "id": "seat4",
-   "type": "plate",
-   "x": 20,
-   "y": 4,
-   "targets": [
-    "brake"
-   ]
-  },
-  {
-   "id": "seat3",
-   "type": "plate",
-   "x": 20,
-   "y": 3,
-   "targets": [
-    "brake"
-   ]
-  },
-  {
-   "id": "seat2",
-   "type": "plate",
-   "x": 20,
-   "y": 2,
    "targets": [
     "brake"
    ]
@@ -407,10 +645,10 @@
   {
    "id": "ice",
    "type": "pool",
-   "x": 22,
-   "y": 3,
+   "x": 17,
+   "y": 12,
    "w": 2,
-   "duration": 600
+   "duration": 100000
   },
   {
    "type": "exit",
@@ -421,20 +659,20 @@
   {
    "type": "exit",
    "element": "air",
-   "x": 25,
-   "y": 1
+   "x": 22,
+   "y": 6
   },
   {
    "type": "gem",
    "element": "water",
-   "x": 10,
-   "y": 18
+   "x": 3,
+   "y": 7
   },
   {
    "type": "gem",
    "element": "air",
-   "x": 3,
-   "y": 6
+   "x": 19,
+   "y": 11
   }
  ]
 }

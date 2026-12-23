@@ -1,0 +1,58 @@
+import fs from 'node:fs';
+const OUT = '/home/user/elementals/.claude/worktrees/agent-aa4d7a3dec67f4fb5/levels/light_on_the_rope/level.json';
+const g = Array.from({ length: 22 }, () => Array(40).fill('#'));
+const open = (x0, x1, y0, y1, ch = '.') => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y][x] = ch; };
+const L = [9, 10, 11], R = [12, 13, 14], HOOK = 15, SEAT = 20;
+open(1, 18, 6, 8);            // hall: body rows 6-8, floor row 9
+open(9, 11, 3, 9);            // left shaft (left pan level row 9, top row 4)
+open(7, 8, 2, 3);             // Water's alcove: her door and the pad
+open(12, 14, 9, 14);          // right shaft (pan level row 9, bottom row 14)
+open(HOOK, HOOK, 11, 19);     // the hook (Ra 14 -> 19) and its well
+open(16, 19, 11, 11);         // tunnel to the seat, floor row 12 (a tile above the seat)
+open(SEAT, SEAT, 7, 13);      // seat shaft (Rb 13 -> 8)
+open(21, 22, 6, 7);           // Air's ledge, floor row 8
+g[12][17] = 'W'; g[12][18] = 'W';
+const tiles = g.map((r) => r.join(''));
+for (const r of tiles) if (r.length !== 40) throw new Error('len');
+const E = [];
+E.push({ id: 'plank', type: 'seesaw', x: 9, y: 9, w: 6, range: 10 });
+const doors = (id, xs, y, extra = {}) => xs.forEach((x, i) => E.push({ id: i ? `${id}${i + 1}` : id, type: 'door', x, y, w: 1, h: 1, ...extra }));
+const ids = (id, n) => Array.from({ length: n }, (_, i) => (i ? `${id}${i + 1}` : id));
+// the left pan only goes up: shut doors in its own row hold whoever rides it
+doors('stop', L, 9);
+// the right pan sinks only while somebody stands on the left pan (lock A) and Air rides it (lock B)
+doors('lockA', R, 9);
+doors('lockB', R, 10);
+for (const y of [5, 6, 7, 8]) for (const x of L) E.push({ id: `foot${x}_${y}`, type: 'plate', x, y, targets: ids('lockA', 3) });
+for (const y of [7, 8, 9, 10, 11, 12, 13]) for (const x of R) E.push({ id: `vane${x}_${y}`, type: 'turbine', x, y, targets: ids('lockB', 3) });
+// whoever reaches the top of the left pan is held there: a door shuts under the top stop
+doors('trap', L, 5, { invert: true });
+for (const x of L) E.push({ id: `top${x}`, type: 'plate', x, y: 3, targets: ids('trap', 3) });
+E.push({ id: 'crate', type: 'box', x: 16, y: 8 });
+E.push({ id: 'rope', type: 'pulley', x: HOOK, y: 14, w: 1, to: [SEAT, 13], range: 5 });
+E.push({ id: 'brake', type: 'door', x: HOOK, y: 14, w: 1, h: 1 });
+for (const y of [12, 11, 10, 9, 8, 7]) E.push({ id: `seat${y}`, type: 'plate', x: SEAT, y, targets: ['brake'] });
+E.push({ id: 'pad', type: 'freezepad', x: 7, y: 3, targets: ['ice'] });
+E.push({ id: 'ice', type: 'pool', x: 17, y: 12, w: 2, duration: 100000 });
+E.push({ type: 'exit', element: 'water', x: 7, y: 2 });
+E.push({ type: 'exit', element: 'air', x: 22, y: 6 });
+E.push({ type: 'gem', element: 'water', x: 3, y: 7 });
+E.push({ type: 'gem', element: 'air', x: 19, y: 11 });
+const level = {
+  id: 'light_on_the_rope',
+  name: 'Light on the Rope',
+  order: 474,
+  description: 'On the plank Air weighs as much as Water. On the rope she weighs half.',
+  supports: [['water', 'air']],
+  parTicks: 3600,
+  hints: [
+    'Two balances. Try each of you on each one, with and without the crate.',
+    'On the plank Air, Water and the crate all weigh the same. On the rope Air weighs half.',
+    'Water rides the plank up against Air and the crate. Then the crate goes on the hook and lifts Air.',
+  ],
+  tiles,
+  spawns: { water: [4, 8], air: [18, 8] },
+  entities: E,
+};
+fs.writeFileSync(OUT, JSON.stringify(level, null, 1) + '\n');
+console.log(tiles.map((r, i) => String(i).padStart(2) + ' ' + r).join('\n'));

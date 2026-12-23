@@ -15,14 +15,16 @@ and crosses; 10 Water home through her gate. Wrong plans: Water rides the rope a
 Air rides the plank against the crate (tie).
 
 ## Passes
-level.json validates (generator: scratchpad light_on_the_rope/gen.mjs, copy kept in this file's history).
-Layout now: hall row 9; plank x10-13 (left pan lifts Water 5 to her alcove + pad; right pan sinks 5 to
-a pit); hoist x16 (plate column) returns crate/players from the deep area; rope Ra x17 (hall -> deep,
-range 10, ratio 2, Rb weight 1) with a brake door under Ra opened by plates on Rb's path; Rb x20 via a
-1-high tunnel, rises 5 to Air's ledge; pool on the ledge frozen by the pad in Water's exit.
+The core runs end to end: check solves it in 6.6 s (Water gem left). Plank: left pan held from below by
+shut doors in its own row (seesaw pans pass through doors and rock, only riders collide), lock A (plates
+on the left pan) + lock B (Air's turbines on the right pan) are doors in the right pan's rows; a door shuts
+under Water at the top so she can only go home; rope hook brake = door in the hook's row, opened by plates
+on the seat's path. Seat approached from a tunnel one tile above it (the hook settles 1 px and lifts the
+seat 1 px, a lip nobody can walk over).
 
 ## Fails
-No solution.mjs yet.
+Too short: 6.6 s, needs 20+ (aim 30). Water gem at 3,7 not collected by the script.
 
 ## Next
-Write solution.mjs (plain scripts), check that pans stop on the doors and the rope brake holds.
+Add a real phase before the plank (idea: crate starts at the bottom of the hook's well; both players stack
+on the seat to haul it up, since Air alone is half and Water alone ties).
