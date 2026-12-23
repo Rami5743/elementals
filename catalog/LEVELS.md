@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 380 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 381 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (129)
@@ -685,7 +685,7 @@ Totals: 79 campaign levels, 380 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (130)
+## 3 players — this repo (131)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1204,6 +1204,10 @@ Totals: 79 campaign levels, 380 in this repo, of which 11 now ship in the campai
   - idea: a key that holds its own gate shut. The stone that opens the exit lies on the gate's doormat, so it has to be lifted off, carried out through the very gate it was keeping shut (on a head, where it weighs nothing on the mat), and sent back to roll home and shut the gate behind everyone.
   - ideas: key-carried-through-its-own-gate, door-shut-by-its-own-doormat, weighbridge-weighs-only-the-feet, twist-backwards
   - features: ent:boulder ent:cracked ent:door ent:plate opt:heavy-plate opt:invert:door opt:rolling-boulder tile:lava tile:one-way tile:slope tile:water
+- **Long Fuse** `long_fuse` (3p: fire+water+air) core=`crate-on-a-belt-is-a-fuse-burned-by-the-wind` challenge=motor par=3600
+  - idea: a crate on a slow belt as a fuse. The gate upstairs is open only while something is on a plate lying on the belt, and the crate presses it only while it rides across. So whoever sets the crate going can be the one who goes, if they get round to the gate in time. And the belt runs only while the wind blows, so the wind that lifts you to the gate is what burns the fuse.
+  - ideas: crate-is-a-fuse, wind-burns-the-fuse, twist-order, freeze-bridge, timed-window
+  - features: ent:belt ent:box ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:belt:blocks-all opt:belt:walkable opt:fan:lifts-all opt:fan:lifts-fire-water opt:pool-timed tile:one-way tile:water
 
 ## 3 players — campaign (30)
 

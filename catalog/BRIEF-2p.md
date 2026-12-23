@@ -144,13 +144,14 @@ together. `twist-undo`×53, `twist-order`×28, `machine-strands-operator`×24, `
 - `key-carried-through-its-own-gate` — The one stone that opens the exit lies on the gate's own doormat (a heavy plate that shuts the gate and opens the exit door), and nothing heavy crosses that mat on its own feet without shutting the gate in its own face, the stone least of all: pushed onto the mat it shuts the gate behind it with everyone on the wrong side. So the key has to go out through the gate it is holding shut and come back: Fire lifts it off the mat from his lava pit under the bridge it lies on (it rides on his head, and a hat weighs nothing on a floor plate, like a rider), carries it through, and a lintel scrapes it off his head onto a slope so it rolls home through the gate, shuts it behind the party, and only then opens the exit. Everyone heavy, Earth included, has to be through while the key is in the air. The counter-intuitive first move is loading the stone onto the mat (shutting the gate yourself) because the bridge is the only place it can be lifted from.
 - `carrier-home-needs-a-hand-on-each-bank` — The only way across is a one-way gate that passes the carrier (Earth) with exactly one passenger on his head, so he has to come home between crossings, and his only road home needs a hand on each bank at once: a lifter already across (Air, the one body a thermal raises with Earth on her head) and a keyholder still waiting (Fire, in a lava seat that holds the loft's far door). The lifter is then shut up in the loft until a second crosser (Water, from a seat in her own pool) lets her out. So who can be which fixes the crossing order, lifter first, releaser second, keyholder last, although the map shows one gate and three riders who all look alike to it.
 - `gate-takes-the-carrier-alone-only-when-nobody-is-across` — The gate back (Earth with a passenger) also takes Earth alone, but only while every other player is on the home side holding a seat or a plate there. That is exactly the state in which Earth could otherwise be stranded across with nobody (a passenger who stepped back off him, a lifter shut in the loft), and a state in which an alone-trip home gains nothing, so it rescues every mistake and opens no shortcut.
+- `crate-is-a-fuse` — A crate on a slow belt (0.75 px a tick) is a fuse: the far gate opens only while something presses a plate lying on the belt, and the crate presses it only while it rides across (about two seconds over a two-tile plate), so whoever sets it going can be the one who goes, if they get round to the gate after it reaches the plate and before it leaves. How far up the belt the crate starts is how long they have, so a runner who misses pushes it further back and tries again. Whoever stands on the plate to let partners through can never be the one it lets through, so the last one always races the fuse. Two runners must not share one burn: here the ice in front of the gate outlasts its freezer by only a second and a half (nobody can wait there once she leaves her pad, and her own climb is longer than what is left of the ride), and the gate stands over a sweeping belt so nobody can hold it open with a head.
+- `wind-burns-the-fuse` — The belt that carries the crate fuse runs only while the gale blows, so the wind that lifts the runner up to the gate is what burns the fuse. Whoever keeps the wind on lights it; stilling the wind stops the crate where it lies (on the plate too, uselessly: nobody below can rise without wind, and turning it back on moves the crate off); and only with the wind stilled can the crate be pushed back up the belt to cut a new fuse. The wind's two keys are the crate itself on the foot plate (a little gust lifts anyone else off that plate) and Air on the turbine past the gate, so the crate cannot be the fuse until Air is upstairs keeping the wind for it, and she has to go first.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - double-throw-needs-air-under-it + invert-door
-- loader-and-load-take-turns + twist-undo
 - bridge-stands-under-a-heavy-flier + invert-door
 - glide-dismount + half-the-party-sends-the-other-up
 - door-sinks-to-the-shortest + lock-per-element
@@ -161,6 +162,7 @@ target.
 - glide-dismount + rider-becomes-the-next-carrier
 - lock-per-element + wide-door
 - glide-dismount + plank-forgets-the-flier
+- glide-dismount + outrun-the-counterweight
 
 ## This repo's 2-player levels
 

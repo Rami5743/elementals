@@ -1,0 +1,216 @@
+{
+ "id": "long_fuse",
+ "name": "Long Fuse",
+ "order": 475,
+ "description": "The crate on the belt is a fuse. Whoever lights it has to get round to the gate before it burns past.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "air"
+  ]
+ ],
+ "parTicks": 3600,
+ "hints": [
+  "Stand on the plate on the belt and watch the gate upstairs. The crate opens it too, but only while it rides across the plate.",
+  "Only the crate can keep the wind on from below, and Air can from the turbine past the gate. Water has to stay on her pad while anyone else crosses the pool.",
+  "Air goes first while Fire holds the plate. Then Fire sends the crate down the belt and races it. Last, Air stills the wind so Water can push the crate back up, and lights it for her."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "################################.......#",
+  "####################...#########.......#",
+  "####################...#########.......#",
+  "####################...................#",
+  "####################.#=WWWWWWW..######.#",
+  "####################.#.###############.#",
+  "####################.#.###############.#",
+  "####################.#.###############.#",
+  "####################.#.###############.#",
+  "####################.#.###############.#",
+  "####################.#.###############.#",
+  "#.......................##############.#",
+  "#.......................##############.#",
+  "#......................................#",
+  "#................#.....................#",
+  "#..............#.#######################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   18,
+   18
+  ],
+  "water": [
+   23,
+   18
+  ],
+  "air": [
+   19,
+   18
+  ]
+ },
+ "entities": [
+  {
+   "id": "fuse",
+   "type": "belt",
+   "x": 3,
+   "y": 19,
+   "w": 12,
+   "h": 1,
+   "speed": -0.75
+  },
+  {
+   "id": "seam",
+   "type": "belt",
+   "x": 1,
+   "y": 19,
+   "w": 2,
+   "h": 1,
+   "speed": 0.75
+  },
+  {
+   "id": "kick",
+   "type": "belt",
+   "x": 16,
+   "y": 19,
+   "w": 1,
+   "h": 1,
+   "speed": -0.75
+  },
+  {
+   "id": "match",
+   "type": "plate",
+   "x": 4,
+   "y": 18,
+   "w": 2,
+   "targets": [
+    "gate"
+   ]
+  },
+  {
+   "id": "crate",
+   "type": "box",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "id": "foot",
+   "type": "plate",
+   "x": 15,
+   "y": 18,
+   "targets": [
+    "gale",
+    "fuse"
+   ]
+  },
+  {
+   "id": "gust",
+   "type": "fan",
+   "x": 15,
+   "y": 17,
+   "w": 1,
+   "h": 2,
+   "strength": 2
+  },
+  {
+   "id": "gale",
+   "type": "fan",
+   "x": 20,
+   "y": 5,
+   "w": 1,
+   "h": 14,
+   "strength": 2.7
+  },
+  {
+   "id": "pool",
+   "type": "pool",
+   "x": 23,
+   "y": 8,
+   "w": 7,
+   "duration": 90
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 30,
+   "y": 7,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "sweep",
+   "type": "belt",
+   "x": 30,
+   "y": 8,
+   "w": 2,
+   "h": 1,
+   "speed": 4
+  },
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 23,
+   "y": 18,
+   "targets": [
+    "pool"
+   ]
+  },
+  {
+   "id": "turbine",
+   "type": "turbine",
+   "x": 36,
+   "y": 7,
+   "targets": [
+    "gale",
+    "fuse"
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 5,
+   "y": 15,
+   "text": "The belt runs only while the wind blows."
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 37,
+   "y": 4
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 34,
+   "y": 6
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 35,
+   "y": 6
+  }
+ ]
+}

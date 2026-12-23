@@ -9941,6 +9941,47 @@
   ]
  },
  {
+  "id": "long_fuse",
+  "name": "Long Fuse",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "motor",
+  "core": "crate-on-a-belt-is-a-fuse-burned-by-the-wind",
+  "ideas": [
+   "crate-is-a-fuse",
+   "wind-burns-the-fuse",
+   "twist-order",
+   "freeze-bridge",
+   "timed-window"
+  ],
+  "order": 475,
+  "line": "a crate on a slow belt as a fuse. The gate upstairs is open only while something is on a plate lying on the belt, and the crate presses it only while it rides across. So whoever sets the crate going can be the one who goes, if they get round to the gate in time. And the belt runs only while the wind blows, so the wind that lifts you to the gate is what burns the fuse.",
+  "tokens": [
+   "ent:belt",
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:belt:blocks-all",
+   "opt:belt:walkable",
+   "opt:fan:lifts-all",
+   "opt:fan:lifts-fire-water",
+   "opt:pool-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "low_lintel",
   "name": "Low Lintel",
   "source": "mine",
