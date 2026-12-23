@@ -7,11 +7,11 @@ shutter) for 2 s while the lift heads back up. Fire's key also opens the yard ga
 opens on a press); Air's turbine beyond the yard opens it for the last two.
 
 ## What passes
-level.json valid; solution runs: solved in 18.7 s, no deaths, co-op checks pass. No gems yet.
+level.json valid; solution runs: 41.0 s, no deaths, check says No problems (no gems yet).
 
 ## What fails
-Too short (18.7 s < 20). Four ? notes on the gates (held open) not yet answered. No shortcuts,
-recovery.mjs, NOTES.md, meta.json, gems.
+No gems, shortcuts, recovery, NOTES, meta yet. Four ? notes (gates held open) to answer.
+
 
 ## Next
 Add a real further phase (aim 30 s), gems via tools/gem-spots.mjs, shortcuts, NOTES, meta, recovery.
