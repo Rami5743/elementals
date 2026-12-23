@@ -11973,6 +11973,42 @@
   ]
  },
  {
+  "id": "sand_kite",
+  "name": "Sand Kite",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "kite-sinking-through-the-net-holds-up-the-landing-and-the-heavy-operator-crosses-last",
+  "ideas": [
+   "hover-is-the-sand-glass",
+   "machine-strands-operator",
+   "twist-order"
+  ],
+  "order": 468,
+  "line": "a landing held up by a hovering kite. Air holding Jump with no direction stops dead and sinks at one steady 1.6 px a tick, whoever is on her head, so a column of plates hung down her drop is a sand-glass. The deck beside it stands exactly while she sinks through the net, and her passengers have to step off her head and get off the deck before she sinks out of it. (New idea key: `hover-is-the-sand-glass`.)",
+  "tokens": [
+   "ent:belt",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "opt:belt:blocks-all",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "sand_rope",
   "name": "Sand Rope",
   "source": "mine",

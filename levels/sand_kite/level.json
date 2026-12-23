@@ -1,0 +1,406 @@
+{
+ "id": "sand_kite",
+ "name": "Sand Kite",
+ "order": 468,
+ "description": "The landing is only there while Air floats down through the net.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 3900,
+ "hints": [
+  "Watch the deck while Air drops down the column of plates next to it.",
+  "Air holding Jump with no direction sinks slowly, and the deck stands just as long. Riders: step off her head while your feet are still above the deck, then get into the tunnel.",
+  "Only Earth is heavy enough for the scale, so he crosses last: Air takes Fire and Water over first, and they sit in their pools to send the right lift up for Earth and Air."
+ ],
+ "tiles": [
+  "########################################",
+  "#....................###################",
+  "#....................###################",
+  "#....................###################",
+  "##===##===####.......###################",
+  "##...##...####.......###################",
+  "##...##...####.......###################",
+  "##...##...####.......###################",
+  "##...##...####.......###################",
+  "##...##...####................##########",
+  "##...##...####.........######.##########",
+  "##...##...####.........######.##########",
+  "##...##...####.........######.##########",
+  "##...##...####.........######.##########",
+  "##...##...####.........######.##########",
+  "#............#.........##..............#",
+  "#............#.........##..............#",
+  "#............#.........##..............#",
+  "#............#.........######......#####",
+  "#......................##..............#",
+  "#############..........##WWW########LLL#",
+  "########################################"
+ ],
+ "spawns": {
+  "air": [
+   5,
+   19
+  ],
+  "water": [
+   6,
+   19
+  ],
+  "fire": [
+   10,
+   19
+  ],
+  "earth": [
+   11,
+   19
+  ]
+ },
+ "entities": [
+  {
+   "id": "net_c4",
+   "type": "plate",
+   "x": 14,
+   "y": 4,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c5",
+   "type": "plate",
+   "x": 14,
+   "y": 5,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c6",
+   "type": "plate",
+   "x": 14,
+   "y": 6,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c7",
+   "type": "plate",
+   "x": 14,
+   "y": 7,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c8",
+   "type": "plate",
+   "x": 14,
+   "y": 8,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c9",
+   "type": "plate",
+   "x": 14,
+   "y": 9,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c10",
+   "type": "plate",
+   "x": 14,
+   "y": 10,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c11",
+   "type": "plate",
+   "x": 14,
+   "y": 11,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c12",
+   "type": "plate",
+   "x": 14,
+   "y": 12,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c13",
+   "type": "plate",
+   "x": 14,
+   "y": 13,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c14",
+   "type": "plate",
+   "x": 14,
+   "y": 14,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c15",
+   "type": "plate",
+   "x": 14,
+   "y": 15,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_c16",
+   "type": "plate",
+   "x": 14,
+   "y": 16,
+   "w": 2,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_u11",
+   "type": "plate",
+   "x": 16,
+   "y": 11,
+   "w": 7,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_u12",
+   "type": "plate",
+   "x": 16,
+   "y": 12,
+   "w": 7,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_u13",
+   "type": "plate",
+   "x": 16,
+   "y": 13,
+   "w": 7,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_u14",
+   "type": "plate",
+   "x": 16,
+   "y": 14,
+   "w": 7,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_u15",
+   "type": "plate",
+   "x": 16,
+   "y": 15,
+   "w": 7,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "net_u16",
+   "type": "plate",
+   "x": 16,
+   "y": 16,
+   "w": 7,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
+   "id": "deck",
+   "type": "door",
+   "x": 17,
+   "y": 10,
+   "w": 6,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "liftA",
+   "type": "elevator",
+   "x": 2,
+   "y": 19,
+   "w": 3,
+   "path": [
+    [
+     2,
+     19
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "speed": 3
+  },
+  {
+   "id": "liftB",
+   "type": "elevator",
+   "x": 7,
+   "y": 19,
+   "w": 3,
+   "path": [
+    [
+     7,
+     19
+    ],
+    [
+     7,
+     4
+    ]
+   ],
+   "speed": 3,
+   "required": 2
+  },
+  {
+   "id": "scale",
+   "type": "plate",
+   "x": 12,
+   "y": 19,
+   "weight": "heavy",
+   "targets": [
+    "liftA"
+   ]
+  },
+  {
+   "id": "waterSeat",
+   "type": "plate",
+   "x": 26,
+   "y": 19,
+   "targets": [
+    "liftB"
+   ]
+  },
+  {
+   "id": "lavaSeat",
+   "type": "plate",
+   "x": 37,
+   "y": 19,
+   "targets": [
+    "liftB"
+   ]
+  },
+  {
+   "id": "belt",
+   "type": "belt",
+   "x": 13,
+   "y": 20,
+   "w": 10,
+   "speed": -4
+  },
+  {
+   "id": "gemWater",
+   "type": "gem",
+   "element": "water",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "id": "gemFire",
+   "type": "gem",
+   "element": "fire",
+   "x": 32,
+   "y": 16
+  },
+  {
+   "id": "gemEarth",
+   "type": "gem",
+   "element": "earth",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "id": "gemAir",
+   "type": "gem",
+   "element": "air",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "sign",
+   "x": 1,
+   "y": 15,
+   "text": "While Air floats down the net, the deck is there."
+  },
+  {
+   "type": "sign",
+   "x": 1,
+   "y": 16,
+   "text": "The right lift runs while both pool seats are taken."
+  },
+  {
+   "type": "sign",
+   "x": 25,
+   "y": 15,
+   "text": "Sit in your pool to send the right lift."
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 30,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 33,
+   "y": 18
+  }
+ ]
+}

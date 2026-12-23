@@ -137,6 +137,7 @@ together. `twist-undo`×52, `twist-order`×27, `machine-strands-operator`×24, `
 - `half-the-party-sends-the-other-up` — Four keys, one per element (heavy plate, torch, freeze pad, turbine), each hung a body high over a three-tile pocket of one element's own liquid under a two-tile roof, so each key is worked by exactly one carrier-and-rider pair: the pocket's owner carrying the key's owner (Air carries Earth to the scale over the mist, Water carries Fire to the torch over her pool, Earth carries Water to the pad over the mud, Fire carries Air to the turbine over the lava). With four players those four pairs fall into two complementary halves (Air+Earth / Water+Fire, Earth+Water / Fire+Air), so a key can only ever be worked by half the party for the other half: every storey is climbed twice, once by the half a key sends up while its pair stays behind holding it, and once by that pair, fetched by a key the half it sent works upstairs (a torch that opens their door for good, a turbine that runs the lift Earth needs). Every player carries once and rides once, and the heaviest rides on the lightest.
 - `trapdoor-opens-only-under-a-loaded-earth` — A trapdoor wired (required 2) to a heavy plate lying on it and a light plate hung one body higher opens only for a heavy body with a rider on its head: Earth alone is one key, Fire alone is none, and Earth jumping on it never opens it (measured: not a pixel in twenty seconds of jumps). So the only way down for the light player is riding the heavy one, and the heavy one can never go down without a passenger. Below, Earth lands on the gate key, and the rider is free to walk back through the gate it opens, the wrong way, to fetch the partner stranded behind it. Going home reverses it: the gale lifts Earth only on a light partner's head, so the rider who came down on Earth carries him up.
 - `gale-waits-for-the-pit-and-the-key` — The gale home is wired inverted to two plates at once: the heavy key that holds the rescue gate open, and a plate covering the floor of the pit where the freezer waits. It blows only while both are empty, so nobody can go home while the gate is held for the rescue or while anybody is still down in the pit: the party can never leave a stranded partner behind, and the keyholder's letting go is what starts the ride home.
+- `hover-is-the-sand-glass` — Air gliding with Jump held and no direction stops dead and sinks at one steady 1.6 px a tick, with no rider, one, two or Earth on her head (measured), so a column of light plates hung down her drop is a sand-glass: a landing deck wired inverted to the column stands exactly while she sinks through it (about four seconds here) and nobody can stand in it to keep it. Her riders have to walk off her head before their feet sink below the deck and get off it before she sinks out, and the deck's far end runs under a one-tile roof so the tunnel beyond has no floor but the deck: nobody can glide, jump or dive into it without it. The kite holding the landing can never use it, since stepping out of the column eats the deck from its far end faster than she runs.
 
 ## Pairings not yet seen at this count
 
@@ -151,9 +152,9 @@ target.
 - invert-door + second-kite-blows-only-from-the-scale
 - glide-dismount + scale-under-the-landing
 - glide-dismount + hanger-is-the-stepping-stone
+- head-stack + hover-is-the-sand-glass
 - glide-passenger + lock-per-element
 - every-home-costs-a-holder + head-stack
-- lock-per-element + the-key-cannot-pass-its-own-gate
 
 ## This repo's 2-player levels
 
