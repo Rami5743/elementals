@@ -20689,3 +20689,74 @@ Entities:
   *  gem_water    gem        at (36,10)  water
   *  gem_earth    gem        at (19,14)  earth
 ```
+
+## Sand Kite (`sand_kite`) — 4p, core `kite-sinking-through-the-net-holds-up-the-landing-and-the-heavy-operator-crosses-last`
+
+```
+Sand Kite (sand_kite) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #....................###################
+ 2  #....................###################
+ 3  #....................###################
+ 4  ##===##===####pp.....###################
+ 5  ##...##...####pp.....###################
+ 6  ##...##...####pp.....###################
+ 7  ##...##...####pp.....###################
+ 8  ##...##...####pp.....###################
+ 9  ##...##...####pp..............##########
+10  ##...##...####pp.DDDDDD######.##########
+11  ##...##...####ppppppppp######.##########
+12  ##...##...####ppppppppp######.##########
+13  ##...##...####ppppppppp######.##########
+14  ##...##...####ppppppppp######.##########
+15  #............#ppppppppp##..............#
+16  #.....*.*....#ppppppppp##.......*......#
+17  #............#.......*.##..............#
+18  #X...........#.........######.XX.X.#####
+19  #XEEE@@EEE@@p..........##.p...XX.X...p.#
+20  #############<<<<<<<<<<##WWW########LLL#
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (5,19)  water (6,19)  fire (10,19)  earth (11,19)
+Entities:
+  p  net_c4       plate      at (14,4)  2x1  -> deck
+  p  net_c5       plate      at (14,5)  2x1  -> deck
+  p  net_c6       plate      at (14,6)  2x1  -> deck
+  p  net_c7       plate      at (14,7)  2x1  -> deck
+  p  net_c8       plate      at (14,8)  2x1  -> deck
+  p  net_c9       plate      at (14,9)  2x1  -> deck
+  p  net_c10      plate      at (14,10)  2x1  -> deck
+  p  net_c11      plate      at (14,11)  2x1  -> deck
+  p  net_c12      plate      at (14,12)  2x1  -> deck
+  p  net_c13      plate      at (14,13)  2x1  -> deck
+  p  net_c14      plate      at (14,14)  2x1  -> deck
+  p  net_c15      plate      at (14,15)  2x1  -> deck
+  p  net_c16      plate      at (14,16)  2x1  -> deck
+  p  net_u11      plate      at (16,11)  7x1  -> deck
+  p  net_u12      plate      at (16,12)  7x1  -> deck
+  p  net_u13      plate      at (16,13)  7x1  -> deck
+  p  net_u14      plate      at (16,14)  7x1  -> deck
+  p  net_u15      plate      at (16,15)  7x1  -> deck
+  p  net_u16      plate      at (16,16)  7x1  -> deck
+  D  deck         door       at (17,10)  6x1  <- net_c4, net_c5, net_c6, net_c7, net_c8, net_c9, net_c10, net_c11, net_c12, net_c13, net_c14, net_c15, net_c16, net_u11, net_u12, net_u13, net_u14, net_u15, net_u16  invert
+  E  liftA        elevator   at (2,19)  3x1  <- scale  speed 3  path (2,19)-(2,4)
+  E  liftB        elevator   at (7,19)  3x1  <- waterSeat, lavaSeat (needs 2)  speed 3  path (7,19)-(7,4)
+  p  scale        plate      at (12,19)  -> liftA  weight heavy
+  p  waterSeat    plate      at (26,19)  -> liftB
+  p  lavaSeat     plate      at (37,19)  -> liftB
+  >  belt         belt       at (13,20)  10x1  speed -4
+  *  gemWater     gem        at (6,16)  water
+  *  gemFire      gem        at (32,16)  fire
+  *  gemEarth     gem        at (8,16)  earth
+  *  gemAir       gem        at (21,17)  air
+  X  exit_30      exit       at (1,18)  air
+  "  sign_31      sign       at (1,15)  "While Air floats down the net, the deck is there."
+  "  sign_32      sign       at (1,16)  "The right lift runs while both pool seats are taken."
+  "  sign_33      sign       at (25,15)  "Sit in your pool to send the right lift."
+  X  exit_34      exit       at (30,18)  water
+  X  exit_35      exit       at (31,18)  earth
+  X  exit_36      exit       at (33,18)  fire
+```

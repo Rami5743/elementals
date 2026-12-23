@@ -5,10 +5,11 @@ sinks 1.6 px a tick, so the net is a sand-glass); her riders step off her head a
 through a one-tile tunnel whose only floor is the deck. Lift A is held by Earth on the scale, lift
 B by Fire and Water sitting in their pools across the wall, so Earth crosses last.
 
-**Passes:** `check` clean (31.5 s, 4/4 gems, par 3900, 5 shortcuts fail for the right reasons);
-recovery.mjs (3 mistakes, all win, no deaths); novelty PASS (invented: hover-is-the-sand-glass).
-Step-off window measured 106 ticks (Earth) / 110 (Water); deck stands 258 ticks.
+**Passes:** everything. `check` clean (31.5 s, 4/4 gems, par 3900, 5 shortcuts fail for the right
+reasons); recovery.mjs (3 mistakes, all win, no deaths); novelty PASS (invented:
+hover-is-the-sand-glass); audit --fast ok; build.mjs and catalog.mjs run. Step-off window 106
+ticks (Earth) / 110 (Water); deck stands 258 ticks.
 
 **Fails:** nothing.
 
-**Next:** NOTES.md, review checklist, audit --fast, tools/build.mjs + tools/catalog.mjs, commit.
+**Next:** nothing; finished. (Optional: `node kit.mjs solo sand_kite` was not run; co-op only.)

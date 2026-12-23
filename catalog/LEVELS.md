@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 372 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 373 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (127)
@@ -1309,7 +1309,7 @@ Totals: 79 campaign levels, 372 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (118)
+## 4 players — this repo (119)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1776,6 +1776,10 @@ Totals: 79 campaign levels, 372 in this repo, of which 11 now ship in the campai
   - idea: four keys, each hung a body high over a pocket of one element's liquid, so each is worked by exactly one pair: the pocket's owner carrying the key's owner. With four players those pairs fall into two complementary halves, so a key is only ever worked by half the party *for the other half*, and the half working it is the half left behind, to be fetched by the half it sent (idea `half-the-party-sends-the-other-up`, coined here; with `rider-becomes-the-next-carrier` and `twist-stranding`). Everybody carries once and rides once, and the heaviest rides on the lightest.
   - ideas: half-the-party-sends-the-other-up, rider-becomes-the-next-carrier, twist-stranding
   - features: ent:door ent:elevator ent:fan ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:elevator:powered opt:fan:lifts-all opt:heavy-plate opt:pool-timed tile:lava tile:mist tile:mud tile:one-way tile:sludge tile:water
+- **Sand Kite** `sand_kite` (4p: fire+water+earth+air) core=`kite-sinking-through-the-net-holds-up-the-landing-and-the-heavy-operator-crosses-last` challenge=motor par=3900
+  - idea: a landing held up by a hovering kite. Air holding Jump with no direction stops dead and sinks at one steady 1.6 px a tick, whoever is on her head, so a column of plates hung down her drop is a sand-glass. The deck beside it stands exactly while she sinks through the net, and her passengers have to step off her head and get off the deck before she sinks out of it. (New idea key: `hover-is-the-sand-glass`.)
+  - ideas: hover-is-the-sand-glass, machine-strands-operator, twist-order
+  - features: ent:belt ent:door ent:elevator ent:plate opt:belt:blocks-all opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:lava tile:one-way tile:water
 
 ## 4 players — campaign (23)
 
