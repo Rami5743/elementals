@@ -79,8 +79,18 @@
       "type": "turbine",
       "x": 38,
       "y": 6,
+      "duration": 36000,
       "targets": [
         "gale",
+        "door"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 26,
+      "y": 6,
+      "targets": [
         "door"
       ]
     },
@@ -91,14 +101,15 @@
       "y": 1,
       "w": 1,
       "h": 2,
+      "required": 2,
       "latch": true
     },
     {
       "id": "exit_fire",
       "type": "exit",
       "element": "fire",
-      "x": 35,
-      "y": 11
+      "x": 32,
+      "y": 1
     },
     {
       "id": "exit_air",

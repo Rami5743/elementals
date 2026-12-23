@@ -107,8 +107,14 @@ export function* fireWades(c) {
   yield* hold(c, () => airOnFire(c), 600, 'Air back on my head');
   yield* walk(c, 30);                                  // back to the notch, under her door
   c.flag('home-run');
-  yield* hold(c, () => !airOnFire(c) && airP(c).x < 29.5 * T, 200, 'Air into the gale');
-  yield* walk(c, 35);                                  // home: my door is in the far room
+  // up the gale with her, past the torch: her door wants it lit as well as the turbine
+  yield* until(c, () => c.tx < 29.3, IN_LEFT, 60, 'into the gale');
+  yield* keepAt(c, 26.6 * T, () => c.ent('torch').s.on === 1, 300, 'the torch');
+  c.flag('lit');
+  yield* keepAt(c, 28.6 * T, () => c.has('air-home'), 300, 'Air at her door');
+  // into the niche behind her: my door is the near one
+  yield* until(c, () => c.me.grounded && c.bottom === 3 * T && c.tx > 31.9, IN_RIGHT, 200, 'the niche');
+  yield* walk(c, 32);
 }
 export function* fire(c) {
   yield* fireFord(c);
@@ -166,10 +172,11 @@ export function* airRidesToBank(c) {
   // back over the breeze and down onto Fire, along the face over the tunnel mouth
   yield* until(c, () => c.tx < 35.6, IN_LEFT, 120, 'over the breeze');
   yield* keepAt(c, fireP(c).x + 11, () => airOnFire(c), 300, 'down on Fire', 0);
+  // up the gale (it lifts me off his head), and into my door once he has lit the torch
   yield* hold(c, () => c.has('home-run'), 600, 'the notch');
-  yield* until(c, () => c.tx < 29.4, IN_LEFT, 60, 'into the gale');
-  yield* keepAt(c, 28.5 * T, () => c.bottom < 2.2 * T, 300, 'the top of the gale');
+  yield* keepAt(c, 28.5 * T, () => c.has('lit') && c.bottom < 2.2 * T && c.ent('door').s.open >= 60, 600, 'the door open');
   yield* until(c, () => c.me.grounded && c.bottom === 3 * T && c.tx > 32.9, IN_RIGHT | IN_JUMP, 200, 'my door');
+  c.flag('air-home');
   yield* walk(c, 33);
 }
 export function* air(c) {
