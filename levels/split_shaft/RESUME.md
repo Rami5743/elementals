@@ -12,7 +12,7 @@ Probes (scratchpad): rider stops under a shut door; rider riding down is set on 
 picks up whoever stands on the shut door. The rolling-stone draft was dropped (owner-parks-the-runaway).
 
 ## Fails
-level.json not written yet.
+level.json validates; solution.mjs is still the starter (Fire + Water), so check fails.
 
 ## Next
 Generator for level.json, then the solution as companions.
