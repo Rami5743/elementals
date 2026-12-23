@@ -11,10 +11,10 @@ Fire walks up the slope through T: the lintel scrapes the stone off, it rolls ba
 Revised: no return lift (it would reach the exit door, open from the start). Instead T (1x1 door at the tunnel mouth) latches open from heavy plate P_E in an alcove over the tunnel, and a one-tile lava corridor joins the lava pit to the lower hall, so Fire alone can always walk back under the bridge and lift the stone again.
 
 ## What passes
-level.json validates (kit check: valid, spawns safe).
+check: no problems, solved in 13.8 s (stone home at start, core loop only). Pickup through the bridge, lintel scrape, roll home all measured working.
 
 ## What fails
-No solution.mjs yet.
+Too short (13.8 s < 20). No NOTES, gems, shortcuts, recovery yet.
 
 ## Next
-Probe hat pickup through the bridge, the lintel scrape on a slope, and the roll distance home; then write level.json.
+Opening phase: stone starts on the landing; Water ferries Earth over the ditch, Earth pushes the stone off the step onto the bridge (shutting the gate), remounts, then the core loop. Landing roof 3 tiles so he can remount.
