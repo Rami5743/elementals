@@ -1,0 +1,183 @@
+{
+  "id": "handover",
+  "name": "Handover",
+  "order": 466,
+  "description": "Air flies Fire over the hole. Out there the only floor she can land on is Fire.",
+  "supports": [
+    [
+      "fire",
+      "air"
+    ]
+  ],
+  "parTicks": 2700,
+  "hints": [
+    "Past the hole there is nowhere for Air to land but Fire's head: lava is his floor, and he is hers.",
+    "Fire has to step off Air's head early, as soon as you are clear of the thermal, and drop into the lava notch under the overhang. Air, brake right beside the notch, then sink along the overhang onto him.",
+    "In the far room: Fire lights the torch over the lava, the breeze takes Air up to the turbine, and Fire steps out of the breeze so she can come back down onto him. Then back to the notch: the hole lifts you both, and Fire lights the last torch on the way up."
+  ],
+  "tiles": [
+    "########################################",
+    "#####################.............#...##",
+    "#####################.............#...##",
+    "#####################..........####...##",
+    "#####################..........####...##",
+    "#####################..........####...##",
+    "#####################..........####...##",
+    "#####################..........####...##",
+    "#####################..........####...##",
+    "#####################..........####...##",
+    "#####################..........####...##",
+    "#####################.................##",
+    "#####################.................##",
+    "#####################.........LLLLLLL.##",
+    "########..###.####..#.........#######.##",
+    "#.............................#######.##",
+    "#.............................#######.##",
+    "#.##LLLL##VVVLLLLL==VVV.......#######.##",
+    "#.################..###.......#######.##",
+    "#.....................................##",
+    "#.....................................##",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      2,
+      16
+    ],
+    "air": [
+      3,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "thermal",
+      "type": "fan",
+      "x": 21,
+      "y": 1,
+      "w": 2,
+      "h": 16,
+      "strength": 1.54
+    },
+    {
+      "id": "clock",
+      "type": "button",
+      "x": 21,
+      "y": 16,
+      "mode": "timed",
+      "duration": 240,
+      "targets": [
+        "thermal"
+      ]
+    },
+    {
+      "id": "lift_home",
+      "type": "fan",
+      "x": 1,
+      "y": 17,
+      "w": 1,
+      "h": 4,
+      "strength": 2
+    },
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 26,
+      "y": 1,
+      "w": 4,
+      "h": 12,
+      "strength": 2,
+      "latch": true
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 36,
+      "y": 1,
+      "w": 1,
+      "h": 12,
+      "strength": 0.9,
+      "latch": true
+    },
+    {
+      "id": "torch_breeze",
+      "type": "torch",
+      "x": 35,
+      "y": 9,
+      "targets": [
+        "breeze"
+      ]
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 35,
+      "y": 1,
+      "duration": 36000,
+      "targets": [
+        "gale",
+        "door"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 26,
+      "y": 6,
+      "targets": [
+        "door"
+      ]
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "x": 31,
+      "y": 1,
+      "w": 1,
+      "h": 2,
+      "required": 2,
+      "latch": true
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 33,
+      "y": 1
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 1
+    },
+    {
+      "id": "checkpoint",
+      "type": "checkpoint",
+      "x": 18,
+      "y": 15
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 24,
+      "y": 6,
+      "text": "Lava is Fire's floor. Air's is Fire."
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 13,
+      "y": 14
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 36,
+      "y": 9
+    }
+  ]
+}
