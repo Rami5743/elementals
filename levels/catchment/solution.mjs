@@ -20,9 +20,10 @@ export function* ferryUp(c) {
 }
 
 /** Down the drop shaft at x=10 (from the yard or the loft) to the hall. */
-export function* dropDown(c) {
+export function* dropDown(c, aside = 9) {
   yield* go(c, 10, { noHop: true });
   yield* until(c, () => grounded(c) && c.bottom === HALL, 0, 300, 'down the drop shaft');
+  yield* go(c, aside);                     // out from under the shaft
 }
 
 /** Air: from the hall up the breeze (x=13) into the loft. */
