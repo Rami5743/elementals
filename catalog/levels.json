@@ -8033,6 +8033,43 @@
   ]
  },
  {
+  "id": "hearthrug",
+  "name": "Hearthrug",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "fire-works-the-airlock-from-a-lava-rug-and-is-relieved-only-after-he-lets-go",
+  "ideas": [
+   "relief-falls-only-once-the-keeper-has-let-go",
+   "shared-switch-two-gates",
+   "quorum",
+   "freeze-bridge"
+  ],
+  "order": 469,
+  "line": "a keeper who works an airlock for everyone else from a rug of his own lava, and whose only relief can fall onto the rug only after he has let it go, which shuts the gate he has to come home by.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:required:3",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "heavy_hat",
   "name": "Heavy Hat",
   "source": "mine",

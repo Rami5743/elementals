@@ -1,0 +1,191 @@
+{
+  "id": "hearthrug",
+  "name": "Hearthrug",
+  "order": 469,
+  "description": "Fire works both doors from a rug of lava. The only thing that can take his place falls through a trapdoor his own weight holds shut.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Watch both doors while Fire stands on the lava rug, and again when he steps off it.",
+    "Fire can work the doors for the others, but nobody can work them for him: something else has to lie on the rug when he leaves. The stone falls through the trapdoor only while the rug is empty and all three plates are held.",
+    "Fire lets Water through the gate, then the pool door; she freezes the pool. He lets Earth through the pool door, then the gate. Then he leaves the rug for good, walks round over the ice, and waits on an airlock plate with Water while Earth drops the stone and stands on its plate."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##########..############################",
+    "#...######.................#############",
+    "#...######==...............#############",
+    "#..........................#############",
+    "#===#WWWW####.###.########.#############",
+    "#...#########.###.########.#############",
+    "#===.........#...#......##.#############",
+    "#............................###########",
+    "#########################LLLL###########",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      20,
+      14
+    ],
+    "earth": [
+      8,
+      18
+    ],
+    "fire": [
+      17,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "rug",
+      "type": "plate",
+      "x": 25,
+      "y": 18,
+      "w": 3,
+      "targets": [
+        "gate",
+        "poolgate",
+        "trap"
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "door",
+      "x": 26,
+      "y": 17,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 17,
+      "y": 12,
+      "h": 3
+    },
+    {
+      "id": "poolgate",
+      "type": "door",
+      "x": 13,
+      "y": 12,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "lockW",
+      "type": "plate",
+      "x": 14,
+      "y": 14,
+      "targets": [
+        "latch"
+      ]
+    },
+    {
+      "id": "lockE",
+      "type": "plate",
+      "x": 16,
+      "y": 14,
+      "targets": [
+        "latch"
+      ]
+    },
+    {
+      "id": "post",
+      "type": "plate",
+      "x": 24,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "latch"
+      ]
+    },
+    {
+      "id": "latch",
+      "type": "door",
+      "x": 26,
+      "y": 16,
+      "w": 1,
+      "h": 1,
+      "required": 3
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 24,
+      "y": 14
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 11,
+      "y": 12,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 5,
+      "y": 15,
+      "w": 4,
+      "duration": 300
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 28,
+      "y": 18
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 6,
+      "y": 14
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 19,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 21,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 23,
+      "y": 13
+    }
+  ]
+}
