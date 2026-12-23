@@ -10,7 +10,11 @@
     ]
   ],
   "parTicks": 2700,
-  "hints": [],
+  "hints": [
+    "Past the hole there is nowhere for Air to land but Fire's head: lava is his floor, and he is hers.",
+    "Fire has to step off Air's head early, as soon as you are clear of the thermal, and drop into the lava notch under the overhang. Air, brake right beside the notch, then sink along the overhang onto him.",
+    "In the far room: Fire lights the torch over the lava, the breeze takes Air up to the turbine, and Fire steps out of the breeze so she can come back down onto him. Then back to the notch: the hole lifts you both, and Fire lights the last torch on the way up."
+  ],
   "tiles": [
     "########################################",
     "#####################.............#...##",
@@ -152,6 +156,13 @@
       "type": "checkpoint",
       "x": 18,
       "y": 15
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 24,
+      "y": 6,
+      "text": "Lava is Fire's floor. Air's is Fire."
     },
     {
       "id": "gem_air",
