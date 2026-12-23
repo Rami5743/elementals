@@ -1,13 +1,16 @@
 # RESUME — sand_kite
 
-**Design:** Air hovering through a net of hung plates is a sand-glass that keeps the landing deck in
-existence; her riders must drop off and clear the deck in that time. Two launch lifts: one keyed by
-Earth's weight (near side), one by Fire and Water sitting in their pools across the wall, so Earth
-crosses last. See DESIGN.md.
+**Design:** Air hovering down a net of hung plates keeps the landing deck in existence (she sinks
+1.6 px a tick, so the net is a sand-glass); her riders must step off and clear the deck through a
+one-tile tunnel whose only floor is the deck. Two launch lifts: lift A keyed by Earth on the scale
+(near side), lift B keyed by Fire and Water sitting in their pool seats across the wall, so Earth
+crosses last.
 
-**Passes:** level.json validates (spawns safe).
+**Passes:** `check` — solved in 28.7 s, no deaths, every player necessary. No gems yet, no
+shortcut scripts yet, no NOTES/meta/recovery yet.
 
-**Fails:** solution.mjs is still the starter: "solution.mjs has no scripts for this group".
+**Fails:** nothing in check.
 
-**Next:** write plain scripts (flight 1 on lift A with Earth on the scale, flight 2 on lift B held by the two pool seats).
-generator in the scratchpad (p468/gen.mjs).
+**Next:** gems (tools/gem-spots.mjs), shortcut scripts (tower in the fall zone; Air-on-ledge-edge
+pressing the net; riders gliding straight into the tunnel; Earth on lift A), signs/hints, par,
+meta.json, NOTES.md, recovery.mjs.

@@ -1,94 +1,170 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Sand Kite: plain scripts, one per player, sequenced with flags.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, leap, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
-
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
-
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const LIFT_TOP = 4 * TILE;
+const WIDTH = { fire: 22, water: 22, earth: 26, air: 20 };
+const atTop = (c, id) => c.ent(id).s.y <= LIFT_TOP + 0.5;
+const atBottom = (c, id) => c.ent(id).s.y >= 19 * TILE - 0.5;
+const deckUp = (c) => c.ent('deck').s.open <= 0;
+const onHeadOf = (c, who) => {
+  const p = c.player(who);
+  return c.me.grounded === 1 && Math.abs(c.bottom - p.y) < 2 && Math.abs(c.cx - (p.x + WIDTH[who] / 2)) < 24;
 };
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+
+/** A hopping walk: over the raised lift platforms in the hall. */
+function* bound(c, x, hold = 12, max = 900) {
+  const goal = x * TILE + TILE / 2;
+  let h = 0;
+  for (let t = 0; t < max; t++) {
+    const d = goal - c.cx;
+    if (Math.abs(d) < 6 && c.me.grounded === 1) return;
+    if (c.me.grounded === 1) h = h > 0 ? h : hold;
+    yield (d > 0 ? IN_RIGHT : IN_LEFT) | (h-- > 0 ? IN_JUMP : 0);
+    if (c.me.grounded === 1 && h <= 0) h = -3;
+  }
+  throw new Error(`${c.me.element} could not bound to ${x} (at ${c.tx.toFixed(1)})`);
+}
+
+/** From beside a partner on the same floor: jump straight up, then steer onto their head. */
+function* hopOnto(c, who) {
+  const top = () => c.player(who).y;
+  const px = () => c.player(who).x + WIDTH[who] / 2;
+  let t = 0;
+  const dir = px() > c.cx ? IN_RIGHT : IN_LEFT;
+  for (let k = 0; k < 60 && Math.abs(px() - c.cx) > (WIDTH[who] + WIDTH[c.me.element]) / 2 + 1; k++) yield dir;
+  for (; t < 20; t++) yield IN_JUMP | dir;
+  for (; t < 120 && c.me.grounded !== 1; t++) {
+    const d = px() - c.cx;
+    yield IN_JUMP | (Math.abs(d) > 2 ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0);
+  }
+  if (!onHeadOf(c, who)) throw new Error(`${c.me.element} missed ${who}'s head (at ${c.tx.toFixed(2)}, ${(c.bottom / TILE).toFixed(2)}; ${who} at ${(c.player(who).x / TILE).toFixed(2)}, ${(c.player(who).y / TILE).toFixed(2)})`);
+}
+
+/** Stand centred on the partner's head (a stack that overhangs catches on the shaft wall). */
+function* centreOn(c, who) {
+  for (let t = 0; t < 120; t++) {
+    const p = c.player(who);
+    const d = (p.x + WIDTH[who] / 2) - c.cx;
+    if (Math.abs(d) < 2) return;
+    yield d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+}
+
+/** Air: walk off the launch ledge into the net column and hover down it (Jump held, no direction). */
+function* kite(c) {
+  yield* go(c, 13, { noHop: true });
+  for (let t = 0; c.me.grounded === 1; t++) {
+    if (t > 300) throw new Error('air could not walk off the launch ledge');
+    yield IN_RIGHT;
+  }
+  for (let t = 0; t < 9; t++) yield c.cx < 15 * TILE ? IN_RIGHT : 0; // past the coyote ticks
+  c.flag(c.has('kite1') ? 'kite2' : 'kite1');
+  for (let t = 0; c.me.grounded !== 1; t++) {
+    if (t > 900) throw new Error('air did not land under the net');
+    yield IN_JUMP | (c.cx < 15 * TILE - 1 ? IN_RIGHT : 0); // glide, and hover once over the column
+  }
+}
+
+/** A rider: step off the kite's head onto the deck, run through the tunnel, drop into the far hall. */
+function* dismount(c, flag) {
+  yield* waitFlag(c, flag);
+  yield* until(c, () => deckUp(c), 0, 300, 'the deck to stand');
+  yield* until(c, () => c.tx >= 28.5, IN_RIGHT, 400, 'the tunnel');
+  yield* until(c, () => c.bottom >= 20 * TILE - 1 && c.me.grounded === 1, IN_RIGHT, 300, 'the drop into the far hall');
+}
+
+const air = function* (c) {
+  // flight 1: on lift A with Water and Fire stacked on her head
+  yield* leap(c, 2, 12);
+  yield* go(c, 2, { tol: 1 });
+  c.flag('airOnA');
+  yield* waitFlag(c, 'stacked');
+  yield* until(c, () => atTop(c, 'liftA'), 0, 900, 'lift A to the top');
+  yield* kite(c);
+  // back along the belt to the near hall, then lift B with Earth
+  yield* until(c, () => c.tx <= 12.5, IN_LEFT, 600, 'the belt home');
+  yield* until(c, () => atBottom(c, 'liftB'), 0, 600, 'lift B down');
+  yield* leap(c, 8.3, 12);
+  yield* go(c, 8.3, { tol: 1 });
+  c.flag('airOnB');
+  yield* waitFlag(c, 'earthOnAir');
+  yield* until(c, () => atTop(c, 'liftB'), 0, 900, 'lift B to the top');
+  yield* kite(c);
+  yield* until(c, () => c.tx <= 12.5, IN_LEFT, 600, 'the belt home');
+  yield* bound(c, 1);
+  yield* go(c, 1);
+};
+
+const water = function* (c) {
+  yield* waitFlag(c, 'airOnA');
+  yield* go(c, 5);
+  yield* leap(c, 3.5, 12);
+  yield* climbOnto(c, 'air', 1);
+  yield* centreOn(c, 'air');
+  c.flag('waterOnAir');
+  yield* until(c, () => c.has('fireOnWater'), 0, 600, 'Fire');
+  c.flag('stacked');
+  yield* until(c, () => c.has('fireOff'), 0, 1500, 'Fire to step off');
+  yield* wait(c, 6);
+  yield* dismount(c, 'kite1');
+  yield* go(c, 28);
+  yield* waitFlag(c, 'earthOnAir');
+  yield* go(c, 26);
+  yield* waitFlag(c, 'earthAcross');
+  yield* go(c, 30);
+};
+
+const fire = function* (c) {
+  yield* waitFlag(c, 'waterOnAir');
+  yield* bound(c, 5);
+  yield* leap(c, 4, 12);
+  yield* go(c, 4, { tol: 2 });
+  yield* climbOnto(c, 'water', 1);
+  yield* centreOn(c, 'water');
+  c.flag('fireOnWater');
+  yield* waitFlag(c, 'kite1');
+  yield* until(c, () => deckUp(c), 0, 300, 'the deck to stand');
+  c.flag('fireOff');
+  yield* dismount(c, 'kite1');
+  yield* go(c, 34);
+  yield* waitFlag(c, 'earthOnAir');
+  yield* go(c, 37);
+  yield* waitFlag(c, 'earthAcross');
+  yield* go(c, 33);
+};
+
+const earth = function* (c) {
+  yield* waitFlag(c, 'stacked');
+  yield* go(c, 12);
+  yield* until(c, () => c.has('kite1'), 0, 1200, 'Air to launch');
+  // lift A goes back down when Earth steps off; go and wait for Air by lift B
+  yield* bound(c, 6);
+  yield* waitFlag(c, 'airOnB');
+  yield* leap(c, 7, 12);
+  yield* go(c, 7, { tol: 2 });
+  yield* hopOnto(c, 'air');
+  yield* centreOn(c, 'air');
+  c.flag('earthOnAir');
+  yield* dismount(c, 'kite2');
+  c.flag('earthAcross');
+  yield* go(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth,air': {
+      air: 'The kite: carries the riders up and hovers down the net, which is what keeps the landing there.',
+      earth: 'Holds the scale that sends lift A up; crosses last, on lift B.',
+      fire: 'Rides the first flight, then sits in his lava seat to send lift B.',
+      water: 'Rides the first flight, then sits in her water seat to send lift B.',
     },
   },
 };
