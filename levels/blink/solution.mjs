@@ -20,8 +20,10 @@ const T = TILE;
 const PORT = 16 * T;
 const liftAt = (c, row) => Math.abs(c.ent('lift').s.y - row * T) < 1;
 const up = (c, id) => c.ent(id).s.open >= PORT - 2;
-const wellOpen = (c) => c.ent('wellShutter').s.open >= 40 && c.ent('wellPort').s.open >= 64;
-const yardOpen = (c) => c.ent('yardShutter').s.open >= 40 && c.ent('yardPort').s.open >= 64;
+const wellOpen = (c) => c.ent('wellShutter').s.open >= 4 * T - 2 && c.ent('wellPort').s.open >= 64;
+const yardOpen = (c) => c.ent('yardShutter').s.open >= 4 * T - 2 && c.ent('yardPort').s.open >= 64;
+// low enough to walk under: the rider steps off the rising lift as soon as the shutter clears a body
+const wellPassable = (c) => c.ent('wellShutter').s.open >= 34 && c.ent('wellPort').s.open >= 64;
 const grounded = (c) => c.me.grounded === 1;
 const near = (c, el, x) => Math.abs(c.player(el).x / T + 0.35 - (x + 0.5)) < 0.5;
 
@@ -36,7 +38,7 @@ function* climbOut(c, x, dir) {
 
 function* hopSludge(c, to) {
   yield* go(c, 31, { noHop: true, tol: 4 });
-  yield* jump(c, 1, { hold: 12, steerUntil: 33.6 });
+  yield* jump(c, 1, { hold: 6, steerUntil: 33.6 });
   yield* go(c, to, { noHop: true });
 }
 
@@ -52,10 +54,12 @@ const water = function* (c) {
   yield* go(c, 14, { noHop: true }); // 2. aboard
   yield* hold(c, () => grounded(c), 'standing on the lift');
   c.flag('waterAboard');
-  yield* hold(c, () => liftAt(c, 17) && wellOpen(c), 'Fire to let go'); // 3-4.
-  yield* go(c, 31, { noHop: true });
+  yield* hold(c, () => liftAt(c, 17), 'riding down'); // 3.
+  yield* hold(c, () => wellPassable(c), 'Fire to let go'); // 4.
+  yield* go(c, 30, { noHop: true });
   c.flag('waterAtYard');
   yield* hold(c, () => yardOpen(c), 'Air on her turbine');
+  yield* hold(c, () => c.player('fire').x > 33 * T, 'Fire over the sill');
   yield* hopSludge(c, 34); // 5.
 };
 
@@ -66,7 +70,7 @@ const fire = function* (c) {
   c.flag('fireOnLift');
   yield* hold(c, () => c.has('aboard'), 'Air on my head');
   yield* hold(c, () => liftAt(c, 17), 'riding down');
-  yield* hold(c, () => wellOpen(c), 'Water to let go');
+  yield* hold(c, () => wellPassable(c), 'Water to let go');
   yield* go(c, 17, { noHop: true }); // off the lift as it leaves
   c.flag('inVault');
   yield* hold(c, () => c.has('airOff'), 'Air off my head');
@@ -75,9 +79,9 @@ const fire = function* (c) {
   yield* drop(c); // 3. the lift takes Water down; the yard gate opens for Air
   yield* hold(c, () => liftAt(c, 17) && up(c, 'wellPort') && c.has('airThrough'), 'Water down, Air through');
   yield* climbOut(c, 18, 1); // 4. let go: Water steps off
-  yield* go(c, 30, { noHop: true });
+  yield* go(c, 31, { noHop: true });
+  c.flag('fireAtYard');
   yield* hold(c, () => yardOpen(c), 'Air on her turbine');
-  yield* hold(c, () => c.player('water').x > 33 * T, 'Water over the sill');
   yield* hopSludge(c, 36); // 5.
 };
 
@@ -96,9 +100,9 @@ const air = function* (c) {
   yield* hold(c, () => yardOpen(c), 'Fire to press his key');
   yield* hopSludge(c, 37);
   c.flag('airThrough');
-  yield* hold(c, () => c.has('waterAtYard') && near(c, 'fire', 30), 'both at the yard gate');
+  yield* hold(c, () => c.has('waterAtYard') && c.has('fireAtYard'), 'both at the yard gate');
   yield* go(c, 38, { noHop: true }); // 5. onto the turbine
-  yield* hold(c, () => c.player('fire').x > 33.5 * T, 'Fire through');
+  yield* hold(c, () => c.player('water').x > 33.5 * T, 'Water through');
   yield* go(c, 37, { noHop: true });
 };
 

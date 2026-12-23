@@ -1,17 +1,17 @@
 # Blink — resume notes
 
 ## Design
-A crawl one tile high is floored by two water pools on Water's one freeze pad, one of them
-inverted, so it is all ice only in the 2.5 s after Water steps on or off the pad, and stays ice
-only while she keeps stepping (on, off, on…) faster than that. Fire and Air need the crawl several
-times while Water also has to be elsewhere; the pad sits where every visit costs her a position.
+One key (Water's pocket upstairs, Fire's pocket in the vault) brings a one-seat lift down a well and,
+when it is LET GO, opens the changeover gate at the foot (16-tile portcullis + inverted 4-tile
+shutter) for 2 s while the lift heads back up. Fire's key also opens the yard gate (opposite phase,
+opens on a press); Air's turbine beyond the yard opens it for the last two.
 
 ## What passes
-Design only (probe: both pools frozen for `duration` after every change of the pad; re-stepping
-inside the grace keeps both frozen).
+level.json valid; solution runs: solved in 18.7 s, no deaths, co-op checks pass. No gems yet.
 
 ## What fails
-No level.json yet.
+Too short (18.7 s < 20). Four ? notes on the gates (held open) not yet answered. No shortcuts,
+recovery.mjs, NOTES.md, meta.json, gems.
 
 ## Next
-Write the generator, lay out the rooms, then solution.mjs.
+Add a real further phase (aim 30 s), gems via tools/gem-spots.mjs, shortcuts, NOTES, meta, recovery.
