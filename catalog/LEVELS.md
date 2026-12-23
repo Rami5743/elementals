@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 381 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 382 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (129)
+## 2 players — this repo (130)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -543,6 +543,10 @@ Totals: 79 campaign levels, 381 in this repo, of which 11 now ship in the campai
   - idea: a door across a loop lift's shaft that, while it is shut, turns one lift into two: from below the lift carries you up until your head meets the door and waits there; from above it sets you down on the door's top and, on its next way up, collects whoever stands on the door and takes them to the top. Only the empty platform ever crosses the shut door (idea `shut-door-splits-the-loop-lift`, coined for this level, built on `door-in-the-shaft-sieves-the-lift`).
   - ideas: door-in-the-shaft-sieves-the-lift, shut-door-splits-the-loop-lift, twist-undo, twist-order
   - features: ent:door ent:elevator ent:plate ent:torch ent:turbine opt:elevator:loop opt:invert:door tile:lava
+- **Light on the Rope** `light_on_the_rope` (2p: water+air) core=`the-crate-water-and-air-take-turns-as-the-load` challenge=mind par=2700
+  - idea: three balances, one crate, two players, and one rule they disagree on: on a rope Air pulls with half a body, on the plank with a whole one. Each balance has exactly one loading that lifts its load, so the crate, Water and Air take turns as the load, in the one order that works.
+  - ideas: each-lift-takes-a-different-pair, air-is-half-on-the-rope-whole-on-the-plank, freeze-bridge, twist-order
+  - features: ent:box ent:door ent:freezepad ent:plate ent:pool ent:pulley ent:seesaw ent:turbine opt:invert:door opt:pool-timed opt:seesaw-range tile:water
 
 ## 2 players — campaign (34)
 

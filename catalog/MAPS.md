@@ -21125,6 +21125,81 @@ Entities:
   X  exit_27      exit       at (35,18)  water
 ```
 
+## Light on the Rope (`light_on_the_rope`) — 2p, core `the-crate-water-and-air-take-turns-as-the-load`
+
+```
+Light on the Rope (light_on_the_rope) for water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ######X.################################
+ 2  ######X.ff##############################
+ 3  ########..##############################
+ 4  ########DD##############################
+ 5  ########pp##############################
+ 6  #.......pp........*#####################
+ 7  #*......pp.TTT.....##.X#################
+ 8  #......@pp#TTT...@.#p.X#################
+ 9  ###uu###DDDTTT#.####p###################
+10  ###..######TTT#x####p###################
+11  ###..######TTT.u##..p###################
+12  ###########TTT......p###################
+13  ###########TTT######p###################
+14  #####......TTT######u###################
+15  #####D#WW##...##########################
+16  #####.##################################
+17  #####.##################################
+18  #####.##################################
+19  #####.##################################
+20  #####.##################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (7,8)  air (17,8)
+Entities:
+  z  plank        seesaw     at (8,9)  6x1  range 12
+  D  stop         door       at (8,9)
+  D  stop2        door       at (9,9)
+  D  stop3        door       at (10,9)
+  D  lockA        door       at (11,9)  <- foot8_5, foot9_5, foot8_6, foot9_6, foot8_7, foot9_7, foot8_8, foot9_8
+  D  lockA2       door       at (12,9)  <- foot8_5, foot9_5, foot8_6, foot9_6, foot8_7, foot9_7, foot8_8, foot9_8
+  D  lockA3       door       at (13,9)  <- foot8_5, foot9_5, foot8_6, foot9_6, foot8_7, foot9_7, foot8_8, foot9_8
+  D  lockB        door       at (11,10)  <- vane
+  D  lockB2       door       at (12,10)  <- vane
+  D  lockB3       door       at (13,10)  <- vane
+  p  foot8_5      plate      at (8,5)  -> lockA, lockA2, lockA3
+  p  foot9_5      plate      at (9,5)  -> lockA, lockA2, lockA3
+  p  foot8_6      plate      at (8,6)  -> lockA, lockA2, lockA3
+  p  foot9_6      plate      at (9,6)  -> lockA, lockA2, lockA3
+  p  foot8_7      plate      at (8,7)  -> lockA, lockA2, lockA3
+  p  foot9_7      plate      at (9,7)  -> lockA, lockA2, lockA3
+  p  foot8_8      plate      at (8,8)  -> lockA, lockA2, lockA3
+  p  foot9_8      plate      at (9,8)  -> lockA, lockA2, lockA3
+  T  vane         turbine    at (11,7)  3x8  -> lockB, lockB2, lockB3
+  D  trap         door       at (8,4)  <- top8, top9  invert
+  D  trap2        door       at (9,4)  <- top8, top9  invert
+  p  top8         plate      at (8,2)  -> trap, trap2
+  p  top9         plate      at (9,2)  -> trap, trap2
+  u  winch        pulley     at (3,9)  2x1  speed 1  range 2  second platform at (15,11)
+  x  crate        box        at (15,10)
+  u  rope         pulley     at (5,15)  speed 1  range 5  second platform at (20,14)
+  D  brake        door       at (5,15)  <- seat13, seat12, seat11, seat10, seat9, seat8
+  p  seat13       plate      at (20,13)  -> brake
+  p  seat12       plate      at (20,12)  -> brake
+  p  seat11       plate      at (20,11)  -> brake
+  p  seat10       plate      at (20,10)  -> brake
+  p  seat9        plate      at (20,9)  -> brake
+  p  seat8        plate      at (20,8)  -> brake
+  f  pad8         freezepad  at (8,2)  -> ice
+  f  pad9         freezepad  at (9,2)  -> ice
+  W  ice          pool       at (7,15)  2x1  <- pad8, pad9  duration 100000
+  X  exit_36      exit       at (6,1)  water
+  X  exit_37      exit       at (22,7)  air
+  *  gem_38       gem        at (1,7)  water
+  "  sign_39      sign       at (1,6)  "Rope: Air weighs half. Plank: a whole."
+  *  gem_40       gem        at (18,6)  air
+```
+
 ## Long Fuse (`long_fuse`) — 3p, core `crate-on-a-belt-is-a-fuse-burned-by-the-wind`
 
 ```

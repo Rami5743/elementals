@@ -1,0 +1,424 @@
+{
+ "id": "light_on_the_rope",
+ "name": "Light on the Rope",
+ "order": 474,
+ "description": "On the plank Air weighs as much as Water. On a rope she weighs half.",
+ "supports": [
+  [
+   "water",
+   "air"
+  ]
+ ],
+ "parTicks": 2700,
+ "hints": [
+  "Three balances, one crate. Try each of you on each, with and without the crate.",
+  "On a rope Air weighs half: the crate lifts her, but she needs Water to lift the crate. On the plank all three weigh the same.",
+  "Haul the crate up together, ride Water up the plank against Air and the crate, then send the crate across the ice to lift Air."
+ ],
+ "tiles": [
+  "########################################",
+  "######..################################",
+  "######....##############################",
+  "########..##############################",
+  "########..##############################",
+  "########..##############################",
+  "#..................#####################",
+  "#..................##..#################",
+  "#.........#........#...#################",
+  "###..###......#.####.###################",
+  "###..######...#.####.###################",
+  "###..######.....##...###################",
+  "###########..........###################",
+  "###########...######.###################",
+  "#####.........######.###################",
+  "#####.#WW##...##########################",
+  "#####.##################################",
+  "#####.##################################",
+  "#####.##################################",
+  "#####.##################################",
+  "#####.##################################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   7,
+   8
+  ],
+  "air": [
+   17,
+   8
+  ]
+ },
+ "entities": [
+  {
+   "id": "plank",
+   "type": "seesaw",
+   "x": 8,
+   "y": 9,
+   "w": 6,
+   "range": 12
+  },
+  {
+   "id": "stop",
+   "type": "door",
+   "x": 8,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "stop2",
+   "type": "door",
+   "x": 9,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "stop3",
+   "type": "door",
+   "x": 10,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockA",
+   "type": "door",
+   "x": 11,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockA2",
+   "type": "door",
+   "x": 12,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockA3",
+   "type": "door",
+   "x": 13,
+   "y": 9,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockB",
+   "type": "door",
+   "x": 11,
+   "y": 10,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockB2",
+   "type": "door",
+   "x": 12,
+   "y": 10,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lockB3",
+   "type": "door",
+   "x": 13,
+   "y": 10,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "foot8_5",
+   "type": "plate",
+   "x": 8,
+   "y": 5,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot9_5",
+   "type": "plate",
+   "x": 9,
+   "y": 5,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot8_6",
+   "type": "plate",
+   "x": 8,
+   "y": 6,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot9_6",
+   "type": "plate",
+   "x": 9,
+   "y": 6,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot8_7",
+   "type": "plate",
+   "x": 8,
+   "y": 7,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot9_7",
+   "type": "plate",
+   "x": 9,
+   "y": 7,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot8_8",
+   "type": "plate",
+   "x": 8,
+   "y": 8,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "foot9_8",
+   "type": "plate",
+   "x": 9,
+   "y": 8,
+   "targets": [
+    "lockA",
+    "lockA2",
+    "lockA3"
+   ]
+  },
+  {
+   "id": "vane",
+   "type": "turbine",
+   "x": 11,
+   "y": 7,
+   "w": 3,
+   "h": 8,
+   "targets": [
+    "lockB",
+    "lockB2",
+    "lockB3"
+   ]
+  },
+  {
+   "id": "trap",
+   "type": "door",
+   "x": 8,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "trap2",
+   "type": "door",
+   "x": 9,
+   "y": 4,
+   "w": 1,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "top8",
+   "type": "plate",
+   "x": 8,
+   "y": 2,
+   "targets": [
+    "trap",
+    "trap2"
+   ]
+  },
+  {
+   "id": "top9",
+   "type": "plate",
+   "x": 9,
+   "y": 2,
+   "targets": [
+    "trap",
+    "trap2"
+   ]
+  },
+  {
+   "id": "winch",
+   "type": "pulley",
+   "x": 3,
+   "y": 9,
+   "w": 2,
+   "to": [
+    15,
+    11,
+    1
+   ],
+   "range": 2,
+   "speed": 1
+  },
+  {
+   "id": "crate",
+   "type": "box",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "id": "rope",
+   "type": "pulley",
+   "x": 5,
+   "y": 15,
+   "w": 1,
+   "to": [
+    20,
+    14
+   ],
+   "range": 5,
+   "speed": 1
+  },
+  {
+   "id": "brake",
+   "type": "door",
+   "x": 5,
+   "y": 15,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "seat13",
+   "type": "plate",
+   "x": 20,
+   "y": 13,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat12",
+   "type": "plate",
+   "x": 20,
+   "y": 12,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat11",
+   "type": "plate",
+   "x": 20,
+   "y": 11,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat10",
+   "type": "plate",
+   "x": 20,
+   "y": 10,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat9",
+   "type": "plate",
+   "x": 20,
+   "y": 9,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat8",
+   "type": "plate",
+   "x": 20,
+   "y": 8,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "pad8",
+   "type": "freezepad",
+   "x": 8,
+   "y": 2,
+   "targets": [
+    "ice"
+   ]
+  },
+  {
+   "id": "pad9",
+   "type": "freezepad",
+   "x": 9,
+   "y": 2,
+   "targets": [
+    "ice"
+   ]
+  },
+  {
+   "id": "ice",
+   "type": "pool",
+   "x": 7,
+   "y": 15,
+   "w": 2,
+   "duration": 100000
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "sign",
+   "x": 1,
+   "y": 6,
+   "text": "Rope: Air weighs half. Plank: a whole."
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 18,
+   "y": 6
+  }
+ ]
+}
