@@ -47,12 +47,14 @@ const air = function* (c) {
   // up the breeze into the loft
   yield* go(c, 13, { noHop: true });
   yield* wait(c, 16, IN_JUMP);
-  yield* holdAt(c, 13, () => c.bottom <= 11 * TILE, 600, 'the breeze to lift her');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 12 * TILE, IN_RIGHT, 300, 'out into the loft');
+  yield* holdAt(c, 13, () => c.bottom <= 12 * TILE, 600, 'the breeze to lift her');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 13 * TILE, IN_RIGHT, 300, 'out into the loft');
   yield* go(c, 15);
   yield* waitFlag(c, 'stone_on_hatch');     // stand under the hatch only once the stone is on it
+  yield* go(c, 23);
+  yield* jump(c, 0);                        // the air gem over the mist
   yield* go(c, 30);                         // across her mist to the pocket
-  yield* until(c, () => c.ent('stone').s.y >= 10 * TILE, 0, 300, 'the stone to drop onto her');
+  yield* until(c, () => c.ent('stone').s.y >= 11 * TILE, 0, 300, 'the stone to drop onto her');
   yield* go(c, 15.5);                       // back over the mist; the lintel sets the stone on the key
   yield* until(c, () => c.ent('key').s.on === 1, IN_LEFT, 300, 'the stone onto the key plate');
   yield* go(c, 11);
@@ -73,6 +75,7 @@ const fire = function* (c) {
   yield* go(c, 9);
   yield* leap(c, 11, 20);                  // over the drop shaft
   yield* clear(c, 'cage', IN_RIGHT);       // melt the ice that pins the stone
+  yield* jump(c, 0);                       // the fire gem under the yard's roof
   yield* go(c, 11);
   c.flag('fire_off');
   yield* waitFlag(c, 'earth_up');
@@ -91,6 +94,7 @@ const earth = function* (c) {
   yield* climbAboard(c, 'air');
   c.flag('earth_aboard');
   yield* waitFlag(c, 'earth_up');
+  yield* jump(c, 0);                       // the earth gem under the yard's roof
   yield* go(c, 9, { noHop: true });
   yield* leap(c, 11, 20);                  // over the drop shaft
   c.flag('earth_off');
@@ -128,6 +132,7 @@ const water = function* (c) {
   yield* go(c, 33.5);
   yield* go(c, 36);
   for (let i = 0; i < 4; i++) { yield* drop(c); yield* until(c, () => c.me.grounded === 1, 0, 120, 'down a ledge'); }
+  yield* go(c, 38);                        // the water gem in the corner
   yield* go(c, 30);
   yield* waitFlag(c, 'earth_home');
   yield* home(c, 4);
