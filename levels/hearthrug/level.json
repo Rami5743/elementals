@@ -2,7 +2,7 @@
   "id": "hearthrug",
   "name": "Hearthrug",
   "order": 469,
-  "description": "Fire keeps the gate on a rug of lava. The stone that could take over falls only through a trapdoor his own weight holds shut.",
+  "description": "Fire works both doors from a rug of lava. The only thing that can take his place falls through a trapdoor his own weight holds shut.",
   "supports": [
     [
       "fire",
@@ -10,11 +10,11 @@
       "earth"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 3000,
   "hints": [
-    "Only Fire can stand on the lava rug, and the gate on the long way round is open only while someone does.",
-    "The trapdoor over the rug is shut while anything is on it. The stone can only fall onto the rug once Fire has stepped off.",
-    "When the stone leaves its plate the door by the pool shuts. Earth has to stand where the stone stood so Water can go back and freeze the pool for Fire."
+    "Watch both doors while Fire stands on the lava rug, and again when he steps off it.",
+    "Fire can work the doors for the others, but nobody can work them for him: something else has to lie on the rug when he leaves. The stone falls through the trapdoor only while the rug is empty and all three plates are held.",
+    "Fire lets Water through the gate, then the pool door; she freezes the pool. He lets Earth through the pool door, then the gate. Then he leaves the rug for good, walks round over the ice, and waits on an airlock plate with Water while Earth drops the stone and stands on its plate."
   ],
   "tiles": [
     "########################################",
@@ -35,8 +35,8 @@
     "#===#WWWW####S###S########.#############",
     "#...######################.#############",
     "#===....................##.#############",
-    "#...........................############",
-    "#########################LLL############",
+    "#............................###########",
+    "#########################LLLL###########",
     "########################################",
     "########################################"
   ],
@@ -110,13 +110,23 @@
       ]
     },
     {
+      "id": "post",
+      "type": "plate",
+      "x": 24,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "latch"
+      ]
+    },
+    {
       "id": "latch",
       "type": "door",
       "x": 26,
       "y": 16,
       "w": 1,
       "h": 1,
-      "required": 2
+      "required": 3
     },
     {
       "id": "stone",
@@ -140,6 +150,24 @@
       "y": 15,
       "w": 4,
       "duration": 300
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 28,
+      "y": 18
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 6,
+      "y": 14
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 2,
+      "y": 12
     },
     {
       "type": "exit",
