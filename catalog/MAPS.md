@@ -21062,3 +21062,65 @@ Entities:
   X  exit_14      exit       at (36,13)  water
   X  exit_15      exit       at (35,13)  earth
 ```
+
+## Homeward (`homeward`) — 4p, core `earth-carries-one-across-and-needs-a-lifter-across-and-a-keyholder-home-to-come-back`
+
+```
+Homeward (homeward) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ######.D..................^^....D.######
+ 4  ######.D..................^^....D.######
+ 5  ######.###################^^#####.######
+ 6  ######.###################^^#####.######
+ 7  ######.###################^^#####.######
+ 8  ######.###################^^#####.######
+ 9  ##..........###...........^^..........##
+10  ##..........###...........^^..........##
+11  ##..........###...........^^.......*..##
+12  ##..........###...........^^..........##
+13  ##..........###...........^^..........##
+14  ##..........###...........^^..........##
+15  ##..........DpD......*....^^..........##
+16  ##..........DpD...........^^*.*.......##
+17  #p........##########......^^..........p#
+18  #L#.........DpD......#.X.......X.X.X.#W#
+19  ###@p@.@@...DpD......#.X.......X.X.X.###
+20  ###############MMMM#####################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (3,19)  water (5,19)  earth (8,19)  air (7,19)
+Entities:
+  p  kH           plate      at (13,19)  -> kIn, kOut  weight heavy
+  p  kR           plate      at (13,18)  -> kIn, kOut
+  D  kIn          door       at (12,18)  1x2  <- kH, kR (needs 2)  invert
+  D  kOut         door       at (14,18)  1x2  <- kH, kR (needs 2)
+  p  bH           plate      at (13,16)  -> bIn, bOut  weight heavy
+  p  bR           plate      at (13,15)  -> bIn, bOut
+  p  bR2          plate      at (13,15)  -> bIn, bOut
+  p  bR3          plate      at (13,15)  -> bIn, bOut
+  p  callA        plate      at (4,19)  -> bIn, bOut
+  p  callB        plate      at (7,19)  -> bIn, bOut
+  D  bIn          door       at (14,15)  1x2  <- bH, bR, bR2, bR3, callA, callB, fireSeat (needs 4)  invert
+  D  bOut         door       at (12,15)  1x2  <- bH, bR, bR2, bR3, callA, callB, fireSeat (needs 4)
+  p  fireSeat     plate      at (1,17)  -> loftWest, bIn, bOut
+  D  loftWest     door       at (7,3)  1x2  <- fireSeat
+  p  waterSeat    plate      at (38,17)  -> loftEast
+  D  loftEast     door       at (32,3)  1x2  <- waterSeat
+  ^  thermal      fan        at (26,3)  2x15  strength 1.54
+  *  gemFire      gem        at (28,16)  fire
+  *  gemWater     gem        at (30,16)  water
+  *  gemEarth     gem        at (21,15)  earth
+  *  gemAir       gem        at (35,11)  air
+  "  sign_21      sign       at (2,11)  "Only Earth, with a rider, opens the gate."
+  "  sign_22      sign       at (15,10)  "Back west: Earth with a rider,"
+  "  sign_23      sign       at (15,11)  "or alone if the other three wait west."
+  X  exit_24      exit       at (31,18)  fire
+  X  exit_25      exit       at (23,18)  earth
+  X  exit_26      exit       at (33,18)  air
+  X  exit_27      exit       at (35,18)  water
+```

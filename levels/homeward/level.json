@@ -1,0 +1,293 @@
+{
+  "id": "homeward",
+  "name": "Homeward",
+  "order": 473,
+  "description": "The gate east only takes Earth with one of you on his head. Getting him home again takes two of you, one on each side.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Earth has to come home twice, and his only way home is the loft. Who has to be on which side for that?",
+    "Only Air rises in the thermal with Earth on her head, and she is shut in the loft until Water sits in her booth. Only Fire can sit in the booth that opens the loft's west door.",
+    "Air crosses first, Water second, and Fire, who lets Earth home, last. If Earth is ever stuck across with nobody, the upper gate takes him back alone while Fire sits in his booth and the other two stand on the two plates in the west hall."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "######............................######",
+    "######............................######",
+    "######.###################..#####.######",
+    "######.###################..#####.######",
+    "######.###################..#####.######",
+    "######.###################..#####.######",
+    "##..........###.......................##",
+    "##..........###.......................##",
+    "##..........###.......................##",
+    "##..........###.......................##",
+    "##..........###.......................##",
+    "##..........###.......................##",
+    "##....................................##",
+    "##....................................##",
+    "#.........##########...................#",
+    "#L#..................#...............#W#",
+    "###..................#...............###",
+    "###############MMMM#####################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      3,
+      19
+    ],
+    "water": [
+      5,
+      19
+    ],
+    "earth": [
+      8,
+      19
+    ],
+    "air": [
+      7,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "kH",
+      "type": "plate",
+      "x": 13,
+      "y": 19,
+      "weight": "heavy",
+      "targets": [
+        "kIn",
+        "kOut"
+      ]
+    },
+    {
+      "id": "kR",
+      "type": "plate",
+      "x": 13,
+      "y": 18,
+      "targets": [
+        "kIn",
+        "kOut"
+      ]
+    },
+    {
+      "id": "kIn",
+      "type": "door",
+      "x": 12,
+      "y": 18,
+      "h": 2,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "kOut",
+      "type": "door",
+      "x": 14,
+      "y": 18,
+      "h": 2,
+      "required": 2
+    },
+    {
+      "id": "bH",
+      "type": "plate",
+      "x": 13,
+      "y": 16,
+      "weight": "heavy",
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "bR",
+      "type": "plate",
+      "x": 13,
+      "y": 15,
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "bR2",
+      "type": "plate",
+      "x": 13,
+      "y": 15,
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "bR3",
+      "type": "plate",
+      "x": 13,
+      "y": 15,
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "callA",
+      "type": "plate",
+      "x": 4,
+      "y": 19,
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "callB",
+      "type": "plate",
+      "x": 7,
+      "y": 19,
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "bIn",
+      "type": "door",
+      "x": 14,
+      "y": 15,
+      "h": 2,
+      "required": 4,
+      "invert": true
+    },
+    {
+      "id": "bOut",
+      "type": "door",
+      "x": 12,
+      "y": 15,
+      "h": 2,
+      "required": 4
+    },
+    {
+      "id": "fireSeat",
+      "type": "plate",
+      "x": 1,
+      "y": 17,
+      "targets": [
+        "loftWest",
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "loftWest",
+      "type": "door",
+      "x": 7,
+      "y": 3,
+      "h": 2
+    },
+    {
+      "id": "waterSeat",
+      "type": "plate",
+      "x": 38,
+      "y": 17,
+      "targets": [
+        "loftEast"
+      ]
+    },
+    {
+      "id": "loftEast",
+      "type": "door",
+      "x": 32,
+      "y": 3,
+      "h": 2
+    },
+    {
+      "id": "thermal",
+      "type": "fan",
+      "x": 26,
+      "y": 3,
+      "w": 2,
+      "h": 15,
+      "strength": 1.54
+    },
+    {
+      "id": "gemFire",
+      "type": "gem",
+      "element": "fire",
+      "x": 28,
+      "y": 16
+    },
+    {
+      "id": "gemWater",
+      "type": "gem",
+      "element": "water",
+      "x": 30,
+      "y": 16
+    },
+    {
+      "id": "gemEarth",
+      "type": "gem",
+      "element": "earth",
+      "x": 21,
+      "y": 15
+    },
+    {
+      "id": "gemAir",
+      "type": "gem",
+      "element": "air",
+      "x": 35,
+      "y": 11
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 11,
+      "text": "Only Earth, with a rider, opens the gate."
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 10,
+      "text": "Back west: Earth with a rider,"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 11,
+      "text": "or alone if the other three wait west."
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 31,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 23,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 33,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 35,
+      "y": 18
+    }
+  ]
+}
