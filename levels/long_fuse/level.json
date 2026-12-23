@@ -2,7 +2,7 @@
  "id": "long_fuse",
  "name": "Long Fuse",
  "order": 475,
- "description": "The crate on the slow belt is a fuse. Whoever lights it has to get round to the gate in time.",
+ "description": "The crate on the belt is a fuse. Whoever lights it has to get round to the gate before it burns past.",
  "supports": [
   [
    "fire",
@@ -12,9 +12,9 @@
  ],
  "parTicks": 3600,
  "hints": [
-  "Watch what the gate upstairs does while the crate rides over the plate on the belt.",
-  "Only the crate can hold the gale on from below. Air can keep it on from the room past the gate.",
-  "Water goes first and freezes the pool from inside; Air next, onto the turbine; Fire holds the plate for both, then sends the crate down the belt and runs."
+  "Watch the gate upstairs while somebody stands on the plate on the belt: the crate can stand in for them, but only while it rides across.",
+  "The belts run while the wind blows. Only the crate can hold the wind on from below; from the room past the gate, Air can.",
+  "Air goes first and Water goes last: Water has to stay on her pad while the others cross the pool. Fire holds the plate for Air, then sends the crate down the belt and races it; Water pushes it back up and races it too."
  ],
  "tiles": [
   "########################################",
@@ -32,25 +32,25 @@
   "####################.###################",
   "####################.###################",
   "####################.###################",
-  "#....................###################",
-  "#....................###################",
-  "#....................###################",
-  "#....................###################",
-  "###............#########################",
+  "#.......................################",
+  "#.......................################",
+  "#.......................################",
+  "#................#......################",
+  "#..............#.#######################",
   "########################################",
   "########################################"
  ],
  "spawns": {
   "fire": [
-   16,
+   18,
    18
   ],
   "water": [
-   17,
+   23,
    18
   ],
   "air": [
-   18,
+   19,
    18
   ]
  },
@@ -61,6 +61,24 @@
    "x": 3,
    "y": 19,
    "w": 12,
+   "h": 1,
+   "speed": -0.75
+  },
+  {
+   "id": "seam",
+   "type": "belt",
+   "x": 1,
+   "y": 19,
+   "w": 2,
+   "h": 1,
+   "speed": 0.75
+  },
+  {
+   "id": "kick",
+   "type": "belt",
+   "x": 16,
+   "y": 19,
+   "w": 1,
    "h": 1,
    "speed": -0.75
   },
@@ -86,7 +104,10 @@
    "x": 15,
    "y": 18,
    "targets": [
-    "gale"
+    "gale",
+    "fuse",
+    "seam",
+    "kick"
    ]
   },
   {
@@ -113,7 +134,7 @@
    "x": 23,
    "y": 8,
    "w": 7,
-   "duration": 120
+   "duration": 180
   },
   {
    "id": "gate",
@@ -126,8 +147,8 @@
   {
    "id": "pad",
    "type": "freezepad",
-   "x": 38,
-   "y": 7,
+   "x": 23,
+   "y": 18,
    "targets": [
     "pool"
    ]
@@ -135,27 +156,30 @@
   {
    "id": "turbine",
    "type": "turbine",
-   "x": 34,
+   "x": 38,
    "y": 7,
    "targets": [
-    "gale"
+    "gale",
+    "fuse",
+    "seam",
+    "kick"
    ]
   },
   {
    "type": "exit",
-   "element": "fire",
+   "element": "water",
    "x": 33,
    "y": 6
   },
   {
    "type": "exit",
-   "element": "air",
+   "element": "fire",
    "x": 35,
    "y": 6
   },
   {
    "type": "exit",
-   "element": "water",
+   "element": "air",
    "x": 37,
    "y": 6
   }

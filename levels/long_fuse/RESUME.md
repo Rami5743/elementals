@@ -1,17 +1,17 @@
 # RESUME — long_fuse
 
 ## Design
-A crate on an always-running slow belt is a fuse for the exit gate: it opens the gate only while it
-rides over plate `match`. The same crate is the only key to the gale from below, so the last one
-(Fire) frees it once Air keeps the wind on from the turbine, and Water crosses first to freeze the pool.
+The crate on a slow belt is a fuse: the gate upstairs is open only while it rides over plate `match`,
+and the belts run only while the gale blows (crate on the foot plate, or Air on the turbine past the
+gate). Order is forced Air, Fire, Water: Water holds the pool frozen from below for both crossings,
+then pushes the crate back up the stopped belt and races it while Air relights the wind.
 
 ## Passes
-level.json validates; `check` passes: solved in 19.9 s, co-op checks pass. No gems, no shortcuts yet.
+`check`: solved in 29.6 s, no problems, co-op checks pass.
 
 ## Fails
-Too short (19.9 s, needs >= 20 and aims at 30). No gems. No shortcut scripts, no recovery.mjs.
+No gems yet, no shortcut scripts, no recovery.mjs, NOTES.md is still the first design draft.
 
 ## Next
-Measure the fuse window (latest arrival at x=30). Add a phase beyond the core (aim 30 s). Gems via
-tools/gem-spots.mjs. Shortcuts: Water last, Air last, head under the gate, players in the gust.
-Generator lives in the scratchpad: long_fuse/gen.mjs (tiles are reproducible from level.json anyway).
+Measure both races (LF_WAIT knob in Fire's script), gems via tools/gem-spots.mjs, shortcuts (Water
+first, Fire last, gust hover, head under gate, crate parked on the plate), recovery.mjs, NOTES, meta.
