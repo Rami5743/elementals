@@ -6,12 +6,12 @@ one, so the winch hauls the crate only with both of them on its seat, the plank 
 Air AND the crate, and the long rope lifts Air with the crate alone (Water home freezes Air's tunnel).
 
 ## Passes
-check: no problems, 21.1 s (par 45 s), 2/2 gems, five shortcuts fail for the right reasons. novelty:
-PASS (invented, each-lift-takes-a-different-pair, added to tools/ideas.mjs). meta.json written.
+check: no problems, 21.1 s (par 45 s), 2/2 gems, five shortcuts fail for the right reasons.
+recovery.mjs 4/4. novelty: PASS (invented, each-lift-takes-a-different-pair). audit --fast: ok (1
+barrier: lock B is one turbine filling the right shaft). NOTES.md written, with the length line.
 
 ## Fails
-Nothing in check. Not yet written: NOTES.md, recovery.mjs; build + catalog not run.
+Nothing known.
 
 ## Next
-NOTES.md, recovery.mjs (mistakes: Water leaves the winch early; crate pushed onto the thawed pool; Air on
-the wrong side; Air lands on the raised crate), review checklist, tools/build.mjs + tools/catalog.mjs.
+tools/build.mjs and tools/catalog.mjs, commit their output, push. Then done.
