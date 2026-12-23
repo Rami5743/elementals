@@ -106,7 +106,7 @@ Each of these is a script in `shortcuts` in `solution.mjs`, and `check` confirms
   lava and her jump from his head reaches 4.7.
 - **Fire never lights the door torch.** The door wants both the turbine and the torch (`required: 2`),
   so it stays shut.
-- **Hover station.** Without the turbine clock, Air could glide back into the thermal and wait there
+- **Hover station.** Without the thermal's clock, Air could glide back into the thermal and wait there
   while Fire dropped, which would remove all time pressure. So the thermal runs on a timed button at
   its foot, four seconds from the press, about the climb plus a little. The shaft's right side is open, so there is
   no wall top to rest on.

@@ -20689,3 +20689,52 @@ Entities:
   *  gem_water    gem        at (36,10)  water
   *  gem_earth    gem        at (19,14)  earth
 ```
+
+## Handover (`handover`) — 2p, core `the-glider-has-to-land-on-the-passenger-she-just-dropped`
+
+```
+Handover (handover) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #####################^^...^^^^.DXX#T^.##
+ 2  #####################^^...^^^^.DXX#.^.##
+ 3  #####################^^...^^^^.####.^.##
+ 4  #####################^^...^^^^.####.^.##
+ 5  #####################^^...^^^^.####.^.##
+ 6  #####################^^...t^^^.####.^.##
+ 7  #####################^^...^^^^.####.^.##
+ 8  #####################^^...^^^^.####.^.##
+ 9  #####################^^...^^^^.####t*.##
+10  #####################^^...^^^^.####.^.##
+11  #####################^^...^^^^......^.##
+12  #####################^^...^^^^......^.##
+13  #####################^^.......LLLLLLL.##
+14  ########..###*####..#^^.......#######.##
+15  #.................!..^^.......#######.##
+16  #.@@..............!..b^.......#######.##
+17  #^##LLLL##VVVLLLLL==VVV.......#######.##
+18  #^################..###.......#######.##
+19  #^....................................##
+20  #^....................................##
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (2,16)  air (3,16)
+Entities:
+  ^  thermal      fan        at (21,1)  2x16  <- clock  strength 1.54
+  b  clock        button     at (21,16)  -> thermal  mode timed  duration 240
+  ^  lift_home    fan        at (1,17)  1x4  strength 2
+  ^  gale         fan        at (26,1)  4x12  <- turbine  strength 2  latch
+  ^  breeze       fan        at (36,1)  1x12  <- torch_breeze  strength 0.9  latch
+  t  torch_breeze torch      at (35,9)  -> breeze
+  T  turbine      turbine    at (35,1)  -> gale, door  duration 36000
+  t  torch        torch      at (26,6)  -> door
+  D  door         door       at (31,1)  1x2  <- turbine, torch (needs 2)  latch
+  X  exit_fire    exit       at (33,1)  fire
+  X  exit_air     exit       at (32,1)  air
+  !  checkpoint   checkpoint at (18,15)
+  "  sign         sign       at (24,6)  "Lava is Fire's floor. Air's is Fire."
+  *  gem_air      gem        at (13,14)  air
+  *  gem_fire     gem        at (36,9)  fire
+```

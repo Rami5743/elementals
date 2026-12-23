@@ -7748,6 +7748,47 @@
   ]
  },
  {
+  "id": "handover",
+  "name": "Handover",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-glider-has-to-land-on-the-passenger-she-just-dropped",
+  "ideas": [
+   "glider-lands-on-the-passenger-she-dropped",
+   "glide-passenger",
+   "liquid-lane",
+   "twist-sacrifice"
+  ],
+  "order": 466,
+  "line": "a change of carrier in mid-flight. Air glides Fire over the hole, and beyond it the only floor is Fire's lava, so Fire has to step off early and drop into a one-tile lava notch, and Air, sinking and unable to climb, has to come down on his head. The ferry becomes the passenger inside one flight.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:torch",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-air",
+   "opt:fan:lifts-fire-water",
+   "opt:latch",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "hard_hat",
   "name": "Hard Hat",
   "source": "mine",

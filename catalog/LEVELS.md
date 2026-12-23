@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 372 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 373 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (127)
+## 2 players — this repo (128)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -535,6 +535,10 @@ Totals: 79 campaign levels, 372 in this repo, of which 11 now ship in the campai
   - idea: a stone that only moves on ice, made by a freezer who works behind the very door the stone holds open, so freeing the stone shuts her in, and the pusher has to become her key.
   - ideas: freeing-the-stone-shuts-in-the-freezer, thaw-moors-the-stone, twist-stranding, invert-door
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed tile:water
+- **Handover** `handover` (2p: fire+air) core=`the-glider-has-to-land-on-the-passenger-she-just-dropped` challenge=motor par=2700
+  - idea: a change of carrier in mid-flight. Air glides Fire over the hole, and beyond it the only floor is Fire's lava, so Fire has to step off early and drop into a one-tile lava notch, and Air, sinking and unable to climb, has to come down on his head. The ferry becomes the passenger inside one flight.
+  - ideas: glider-lands-on-the-passenger-she-dropped, glide-passenger, liquid-lane, twist-sacrifice
+  - features: ent:button ent:door ent:fan ent:torch ent:turbine opt:button-timed opt:button:timed opt:fan:hang-time opt:fan:lifts-air opt:fan:lifts-fire-water opt:latch opt:required:2 opt:turbine-timed tile:lava tile:mist tile:one-way
 
 ## 2 players — campaign (34)
 

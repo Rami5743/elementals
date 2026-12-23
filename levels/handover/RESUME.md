@@ -1,21 +1,24 @@
 # Resume: Handover (2p, Fire + Air, motor ON)
 
 ## Design
-Air rides a walled thermal with Fire on her head and glides him over a hole; Fire drops into a
-one-tile lava notch against an overhang and Air, sinking at 1.6 px a tick, has to come down on his
-head, because out there lava is the only floor. After that: a far room where Fire lights a torch
-(breeze), Air rides the breeze to the turbine (gale in the hole + door), comes back down onto Fire,
-and the hole's gale lifts them both to the exit niche (Fire lights the door torch on the way up).
+Air glides Fire over a hole nobody jumps; past it the only floor is Fire's lava, so he steps off
+early into a one-tile notch under an overhang and Air, sinking and unable to climb, has to come down
+on his head. Around it: a route on which the stack turns over at every change of floor (lava ford,
+dry shelf, mist ford, mist-to-lava seam, dry spot, thermal), and a far room where Fire's torch, Air's
+turbine and a door torch Fire lights riding the hole's gale take them both up to the exit niche.
 
 ## Passes
-- `check`: no problems, 20.2 s, par 45 s, 2/2 gems, 5 shortcuts fail for the right reasons.
-- Hop window measured (scratchpad/handover/window.mjs): Fire may step off 0-128 ticks after the
-  stack leaves the shaft (2.1 s) when Air brakes beside the notch; 85 ticks if she brakes 2 tiles back.
-- Fire stepping off Air hovering at the top falls 62 px short of the notch.
+- `node kit.mjs check handover`: no problems, 21.2 s, par 45 s, 2/2 gems, 5 shortcuts fail for
+  the right reasons, no ? notes.
+- `node levels/handover/recovery.mjs`: 5/5 mistakes recovered without a restart.
+- `node tools/novelty.mjs handover`: PASS (invented), key glider-lands-on-the-passenger-she-dropped.
+- `node tools/audit.mjs --fast`: ok (1 barrier, interlock).
+- build.mjs and catalog.mjs run; committed and pushed.
+- Measured: hop window 136 ticks (2.3 s) with Air braking beside the notch (75 if 2.5 tiles back);
+  thermal clock slack ~100 ticks (1.7 s); Fire from the top of the thermal falls 62 px short.
 
 ## Fails
-- nothing in check. Still to do: recovery.mjs, NOTES.md, meta.json, ideas.mjs key, novelty,
-  hints, review checklist, audit, build, catalog.
+- nothing.
 
 ## Next
-- recovery.mjs (early drop, Air bails, Fire stands in the breeze, Air tries the door early).
+- done. Optional: `node kit.mjs solo handover` (never a design goal).
