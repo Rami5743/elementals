@@ -8,7 +8,7 @@
 import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 
 const crate = (c) => c.ent('crate').s;
-const gateOpen = (c) => c.ent('gate').s.open >= 80;
+const gateOpen = (c) => c.ent('gate').s.open >= 32;
 const galeOn = (c) => c.ent('gale').s.on === 1;
 const onGallery = (c) => c.me.grounded === 1 && c.bottom === 8 * TILE;
 
@@ -20,12 +20,13 @@ function* rideUp(c) {
   yield* until(c, () => onGallery(c), IN_RIGHT, 300, 'stepping onto the landing');
   yield* go(c, 22);
 }
-// over the sludge sill under the gate, from x=30 to x=32
-function* throughGate(c) {
-  yield* go(c, 30);
+// through the gate (x=30), which stands over a fast belt that sweeps whoever passes into the room
+function* throughGate(c, passed) {
+  yield* go(c, 29);
   yield* until(c, () => gateOpen(c), 0, FOREVER, 'the gate');
-  yield* jump(c, 1, { hold: 8, steerUntil: 32 });
-  if (c.tx < 32) yield* go(c, 32);
+  yield* until(c, () => c.tx >= 30.5, IN_RIGHT, 120, 'under the gate');
+  if (passed) c.flag(passed);
+  yield* until(c, () => c.tx >= 32.5 && c.me.grounded === 1, IN_RIGHT, 120, 'into the room');
 }
 // hop (over the crate, the step, or both) until past tile x, then land
 function* hopTo(c, x, max = 400) {
@@ -53,9 +54,11 @@ const fire = function* (c) {
   yield* jump(c, 0);
   yield* go(c, 6);
   c.flag('onPlate');
-  yield* holdPlate(c, () => c.has('turbine'));
-  // behind the crate, push it off the foot plate onto the belt, and race it to the gate
+  yield* holdPlate(c, () => c.has('airCell'));
+  // off the plate, so the inner door lets Air out of the cell
   yield* go(c, 13);
+  yield* until(c, () => c.has('turbine'), 0, 900, 'Air on the turbine');
+  // behind the crate, push it off the foot plate onto the belt, and race it to the gate
   yield* hopTo(c, 16);
   yield* until(c, () => crate(c).x < 15 * TILE - 2, IN_LEFT, 300, 'pushing the crate onto the belt');
   if (process.env.LF_WAIT) yield* wait(c, +process.env.LF_WAIT);
@@ -64,25 +67,25 @@ const fire = function* (c) {
   yield* go(c, 29);
   yield* throughGate(c);
   c.flag('fireThrough');
-  yield* go(c, 35);
+  yield* go(c, 34);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* rideUp(c);
   yield* go(c, 29); // over the ice Water holds from below
-  yield* throughGate(c); // Fire is on the plate
-  yield* go(c, 36); // the gem high in the exit room
+  yield* throughGate(c, 'airCell'); // Fire is on the plate, and lets go once she is in the cell
+  yield* go(c, 37); // the gem high in the exit room, over the chute's lip
   yield* jump(c, 0);
-  yield* go(c, 38);
+  yield* go(c, 36);
   c.flag('turbine');
   // let the wind (and the belts) stop so Water can push the crate back up
   yield* waitFlag(c, 'calm');
-  yield* go(c, 37);
+  yield* go(c, 35);
   yield* waitFlag(c, 'light');
-  yield* go(c, 38); // light the fuse: gale and belts run again
+  yield* go(c, 36); // light the fuse: gale and belts run again
   yield* waitFlag(c, 'waterThrough'); // the belt runs only while the wind does
-  yield* go(c, 37);
+  yield* go(c, 35);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -122,13 +125,15 @@ const water = function* (c) {
 const s1fire = function* (c) {
   yield* hopTo(c, 13);
   yield* go(c, 6);
-  yield* holdPlate(c, () => false);
+  yield* holdPlate(c, () => c.has('waterCell'));
+  yield* go(c, 10);
+  yield* wait(c, 3000);
 };
 const s1water = function* (c) {
   yield* go(c, 19);
   yield* rideUp(c);
   yield* go(c, 29);
-  yield* throughGate(c);
+  yield* throughGate(c, 'waterCell');
   yield* go(c, 33);
   c.flag('waterIn');
 };
@@ -137,7 +142,7 @@ const s1air = function* (c) {
   yield* rideUp(c);
   yield* go(c, 29);
   yield* throughGate(c);
-  yield* go(c, 37);
+  yield* go(c, 35);
 };
 
 // 2. Fire last, Water second (Fire holds the plate for both): once Water has left the pad the pool
@@ -145,7 +150,11 @@ const s1air = function* (c) {
 const s2fire = function* (c) {
   yield* hopTo(c, 13);
   yield* go(c, 6);
-  yield* holdPlate(c, () => c.has('waterIn'));
+  yield* holdPlate(c, () => c.has('airCell'));
+  yield* go(c, 9);
+  yield* until(c, () => c.has('turbine'), 0, 900, 'Air on the turbine');
+  yield* go(c, 6);
+  yield* holdPlate(c, () => c.has('waterCell'));
   yield* go(c, 13);
   yield* hopTo(c, 16);
   yield* until(c, () => crate(c).x < 15 * TILE - 2, IN_LEFT, 300, 'pushing the crate onto the belt');
@@ -153,13 +162,13 @@ const s2fire = function* (c) {
   yield* rideUp(c);
   yield* go(c, 29);
   yield* throughGate(c);
-  yield* go(c, 35);
+  yield* go(c, 34);
 };
 const s2air = function* (c) {
   yield* rideUp(c);
   yield* go(c, 29);
-  yield* throughGate(c);
-  yield* go(c, 38);
+  yield* throughGate(c, 'airCell');
+  yield* go(c, 36);
   c.flag('turbine');
 };
 const s2water = function* (c) {
@@ -167,9 +176,8 @@ const s2water = function* (c) {
   yield* go(c, 20, { tol: 4 });
   yield* rideUp(c);
   yield* go(c, 29);
-  yield* throughGate(c);
+  yield* throughGate(c, 'waterCell');
   yield* go(c, 33);
-  c.flag('waterIn');
 };
 
 // 3. Somebody stands on the gale's foot plate instead of the crate: the little gust over it lifts
@@ -192,55 +200,52 @@ const s3water = function* (c) {
   yield* wait(c, 3000);
 };
 
-// 4. Air holds the gate on her head from inside, so Fire would not need the fuse: the sludge sill
-//    under it leaves him nowhere to stand or pass.
+// 4. Air holds the gate on her head from inside, so Fire would not need the fuse: the gate stands in
+//    a corridor one tile high, so whoever holds it fills the only way through.
 const s4fire = function* (c) {
   yield* hopTo(c, 13);
   yield* go(c, 6);
   yield* holdPlate(c, () => c.has('holding'));
+  yield* go(c, 13);
   yield* wait(c, 60);
   // the crate stays on the foot plate, so the gale still blows for him
-  yield* go(c, 13);
   yield* hopTo(c, 18);
   yield* rideUp(c);
-  yield* go(c, 30);
-  for (let i = 0; i < 6; i++) yield* jump(c, 1, { hold: 8 + i * 4, steerUntil: 33 });
-  yield* go(c, 35);
+  yield* go(c, 34);
 };
 const s4air = function* (c) {
   yield* rideUp(c);
   yield* go(c, 29);
-  yield* throughGate(c);
-  // back to the sill's inner edge, overhanging it under the gate (tapping, so as not to slide in)
-  yield* go(c, 32, { tol: 3 });
-  for (let t = 0; t < 400 && c.me.x > 32 * TILE - 3; t++) yield t % 6 === 0 ? IN_LEFT : 0;
+  yield* until(c, () => gateOpen(c), 0, FOREVER, 'the gate');
+  yield* go(c, 30, { tol: 2 }); // stand under the gate
   c.flag('holding');
-  for (let t = 0; t < 5000; t++) yield c.me.x < 32 * TILE - 4 ? IN_RIGHT : 0;
+  yield* wait(c, 5000);
 };
 const s4water = function* (c) {
   yield* wait(c, 5000);
 };
 
-// 5. Air last: whoever goes last has to free the crate from the gale, and then nothing keeps the
-//    gale on for her (its other key is her own turbine, past the gate).
+// 5. Air last: she holds the plate for Fire, then has nobody to hold it for her, and the crate cannot
+//    be her fuse because it is the only thing keeping the gale on (its other key is her own turbine).
 const s5fire = function* (c) {
   yield* go(c, 20, { tol: 4 });
   yield* rideUp(c);
   yield* go(c, 29);
-  yield* throughGate(c);
-  c.flag('fireIn');
-  yield* go(c, 35);
+  yield* throughGate(c, 'fireIn');
+  yield* go(c, 34);
 };
 const s5air = function* (c) {
+  yield* go(c, 18);
   yield* hopTo(c, 13);
   yield* go(c, 6);
   yield* holdPlate(c, () => c.has('fireIn'));
   yield* go(c, 13);
-  yield* hopTo(c, 16);
-  yield* until(c, () => crate(c).x < 15 * TILE - 2, IN_LEFT, 300, 'pushing the crate onto the belt');
   yield* hopTo(c, 18);
   yield* go(c, 20, { tol: 4 });
   yield* rideUp(c);
+  yield* go(c, 29);
+  yield* throughGate(c);
+  yield* go(c, 35);
 };
 const s5water = function* (c) {
   yield* wait(c, 5000);
@@ -252,18 +257,18 @@ const s6fire = fire;
 const s6air = function* (c) {
   yield* rideUp(c);
   yield* go(c, 29);
-  yield* throughGate(c);
-  yield* go(c, 38);
+  yield* throughGate(c, 'airCell');
+  yield* go(c, 36);
   c.flag('turbine');
   yield* waitFlag(c, 'calm');
-  yield* go(c, 37);
+  yield* go(c, 35);
   yield* waitFlag(c, 'light');
-  yield* go(c, 38);
+  yield* go(c, 36);
   // off again the moment the crate reaches the plate, and on again a moment later
   yield* until(c, () => c.ent('match').s.on === 1, 0, 2000, 'the crate on the plate');
-  yield* go(c, 37);
+  yield* go(c, 35);
   yield* wait(c, 240);
-  yield* go(c, 38);
+  yield* go(c, 36);
   yield* wait(c, 3000);
 };
 const s6water = function* (c) {
@@ -290,6 +295,60 @@ const s6water = function* (c) {
   yield* go(c, 33);
 };
 
+// 7. Fire and Water through on one fuse: Fire crosses the ice early and waits at the gate, Water
+//    leaves the pad, kicks the crate off the foot plate and races up behind him. The cell behind the
+//    gate holds one body, so the second one through has to wait for another pass of the crate.
+const s7fire = function* (c) {
+  yield* hopTo(c, 13);
+  yield* go(c, 6);
+  yield* holdPlate(c, () => c.has('airCell'));
+  yield* go(c, 13);
+  yield* until(c, () => c.has('turbine'), 0, 900, 'Air on the turbine');
+  yield* hopTo(c, 18);
+  yield* rideUp(c);
+  yield* go(c, 29);
+  c.flag('fireWaiting');
+  yield* throughGate(c);
+  yield* go(c, 34);
+};
+const s7water = function* (c) {
+  yield* waitFlag(c, 'fireWaiting');
+  yield* go(c, 18);
+  yield* hopTo(c, 13);
+  yield* go(c, 13);
+  yield* hopTo(c, 16);
+  yield* until(c, () => crate(c).x < 15 * TILE - 2, IN_LEFT, 300, 'pushing the crate onto the belt');
+  yield* hopTo(c, 18);
+  yield* rideUp(c);
+  yield* go(c, 28);
+  yield* throughGate(c);
+  yield* go(c, 33);
+};
+const s7air = function* (c) {
+  yield* rideUp(c);
+  yield* go(c, 29);
+  yield* throughGate(c, 'airCell');
+  yield* go(c, 36);
+  c.flag('turbine');
+  yield* wait(c, 5000);
+};
+
+// 8. Fire and Water on one fuse the other way: Fire lights it and waits on the ice by the gate, and
+//    Water leaves the pad as late as she dares, while the crate is still short of the plate. The
+//    ice outlasts her by a second and a half, and her climb takes longer than what is left of the
+//    crate's ride.
+const s8water = function* (c) {
+  yield* waitFlag(c, 'turbine');
+  yield* until(c, () => c.player('fire').x >= 28.5 * TILE && c.player('fire').grounded === 1, 0, 3000, 'Fire waiting by the gate');
+  yield* until(c, () => crate(c).x <= (+(process.env.S8_K ?? 8)) * TILE, 0, 3000, 'the crate nearing the plate');
+  yield* go(c, 20, { tol: 4 });
+  yield* rideUp(c);
+  yield* go(c, 29);
+  yield* throughGate(c);
+  yield* go(c, 33);
+};
+const s8air = s7air;
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -302,6 +361,8 @@ export const solutions = {
         { name: 'Fire stands in the gust on the foot plate instead of the crate', scripts: { fire: s3fire, water: s3water, air: s3air }, maxTicks: 3000 },
         { name: 'Air holds the gate on her head from inside', scripts: { fire: s4fire, water: s4water, air: s4air }, maxTicks: 4000 },
         { name: 'Air goes last and frees the crate herself', scripts: { fire: s5fire, water: s5water, air: s5air }, maxTicks: 4000 },
+        { name: 'Fire and Water through on one fuse', scripts: { fire: s7fire, water: s7water, air: s7air }, maxTicks: 4000 },
+        { name: 'Fire waits on the ice by the gate and Water follows late', scripts: { fire, water: s8water, air: s8air }, maxTicks: 4000 },
         { name: 'the wind is stopped while the crate is on the plate', scripts: { fire: s6fire, water: s6water, air: s6air }, maxTicks: 5000 },
       ],
     },
