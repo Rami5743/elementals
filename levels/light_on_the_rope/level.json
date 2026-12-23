@@ -1,0 +1,440 @@
+{
+ "id": "light_on_the_rope",
+ "name": "Light on the Rope",
+ "order": 474,
+ "description": "On the plank Air weighs as much as Water. On the rope she weighs half.",
+ "supports": [
+  [
+   "water",
+   "air"
+  ]
+ ],
+ "parTicks": 3600,
+ "hints": [
+  "Two balances. Try each of you on each one, with and without the crate.",
+  "On the plank Air, Water and the crate all weigh the same. On the rope Air weighs half.",
+  "Water has to go home first, lifted by the plank. Then the crate can lift Air on the rope."
+ ],
+ "tiles": [
+  "########################################",
+  "###################..####.##############",
+  "######......#######.......##############",
+  "######......#######..#WW################",
+  "##########..#######..###################",
+  "##########..#######..###################",
+  "#.................#..###################",
+  "#....................###################",
+  "#.................##.###################",
+  "##########....##=.######################",
+  "##########....##..######################",
+  "############......######################",
+  "############......######################",
+  "############......######################",
+  "############..#...######################",
+  "###############...######################",
+  "########...........#####################",
+  "########...........#####################",
+  "########...........#####################",
+  "################=.######################",
+  "################.#######################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   3,
+   8
+  ],
+  "air": [
+   5,
+   8
+  ]
+ },
+ "entities": [
+  {
+   "id": "plank",
+   "type": "seesaw",
+   "x": 10,
+   "y": 9,
+   "w": 4,
+   "range": 10
+  },
+  {
+   "id": "stop",
+   "type": "door",
+   "x": 10,
+   "y": 10,
+   "w": 2,
+   "h": 1
+  },
+  {
+   "id": "crate",
+   "type": "box",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "id": "hoist",
+   "type": "elevator",
+   "x": 16,
+   "y": 20,
+   "w": 1,
+   "path": [
+    [
+     16,
+     20
+    ],
+    [
+     16,
+     9
+    ]
+   ],
+   "mode": "powered"
+  },
+  {
+   "id": "hp10",
+   "type": "plate",
+   "x": 16,
+   "y": 9,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "hp11",
+   "type": "plate",
+   "x": 16,
+   "y": 10,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "hp12",
+   "type": "plate",
+   "x": 16,
+   "y": 11,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "hp13",
+   "type": "plate",
+   "x": 16,
+   "y": 12,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "hp14",
+   "type": "plate",
+   "x": 16,
+   "y": 13,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "hp15",
+   "type": "plate",
+   "x": 16,
+   "y": 14,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "hp16",
+   "type": "plate",
+   "x": 16,
+   "y": 15,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "hp17",
+   "type": "plate",
+   "x": 16,
+   "y": 16,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "hp18",
+   "type": "plate",
+   "x": 16,
+   "y": 17,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "hp19",
+   "type": "plate",
+   "x": 16,
+   "y": 18,
+   "targets": [
+    "hoist"
+   ]
+  },
+  {
+   "id": "rope",
+   "type": "pulley",
+   "x": 17,
+   "y": 9,
+   "w": 1,
+   "to": [
+    20,
+    8
+   ],
+   "range": 10,
+   "ratio": 2,
+   "weights": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "brake",
+   "type": "door",
+   "x": 17,
+   "y": 10,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lock_a",
+   "type": "door",
+   "x": 12,
+   "y": 10,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "lock_b",
+   "type": "door",
+   "x": 13,
+   "y": 10,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "ride10_3",
+   "type": "plate",
+   "x": 10,
+   "y": 3,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride11_3",
+   "type": "plate",
+   "x": 11,
+   "y": 3,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride10_4",
+   "type": "plate",
+   "x": 10,
+   "y": 4,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride11_4",
+   "type": "plate",
+   "x": 11,
+   "y": 4,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride10_5",
+   "type": "plate",
+   "x": 10,
+   "y": 5,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride11_5",
+   "type": "plate",
+   "x": 11,
+   "y": 5,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride10_6",
+   "type": "plate",
+   "x": 10,
+   "y": 6,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride11_6",
+   "type": "plate",
+   "x": 11,
+   "y": 6,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride10_7",
+   "type": "plate",
+   "x": 10,
+   "y": 7,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride11_7",
+   "type": "plate",
+   "x": 11,
+   "y": 7,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride10_8",
+   "type": "plate",
+   "x": 10,
+   "y": 8,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "ride11_8",
+   "type": "plate",
+   "x": 11,
+   "y": 8,
+   "targets": [
+    "lock_a",
+    "lock_b"
+   ]
+  },
+  {
+   "id": "seat7",
+   "type": "plate",
+   "x": 20,
+   "y": 7,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat6",
+   "type": "plate",
+   "x": 20,
+   "y": 6,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat5",
+   "type": "plate",
+   "x": 20,
+   "y": 5,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat4",
+   "type": "plate",
+   "x": 20,
+   "y": 4,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat3",
+   "type": "plate",
+   "x": 20,
+   "y": 3,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "seat2",
+   "type": "plate",
+   "x": 20,
+   "y": 2,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 7,
+   "y": 3,
+   "targets": [
+    "ice"
+   ]
+  },
+  {
+   "id": "ice",
+   "type": "pool",
+   "x": 22,
+   "y": 3,
+   "w": 2,
+   "duration": 600
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 3,
+   "y": 6
+  }
+ ]
+}

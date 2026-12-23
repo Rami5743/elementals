@@ -15,10 +15,14 @@ and crosses; 10 Water home through her gate. Wrong plans: Water rides the rope a
 Air rides the plank against the crate (tie).
 
 ## Passes
-Nothing yet (design only).
+level.json validates (generator: scratchpad light_on_the_rope/gen.mjs, copy kept in this file's history).
+Layout now: hall row 9; plank x10-13 (left pan lifts Water 5 to her alcove + pad; right pan sinks 5 to
+a pit); hoist x16 (plate column) returns crate/players from the deep area; rope Ra x17 (hall -> deep,
+range 10, ratio 2, Rb weight 1) with a brake door under Ra opened by plates on Rb's path; Rb x20 via a
+1-high tunnel, rises 5 to Air's ledge; pool on the ledge frozen by the pad in Water's exit.
 
 ## Fails
-No level.json yet.
+No solution.mjs yet.
 
 ## Next
-Probe seesaw range and pulley numbers, write the generator, first level.json.
+Write solution.mjs (plain scripts), check that pans stop on the doors and the rope brake holds.
