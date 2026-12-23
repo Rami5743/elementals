@@ -28,10 +28,22 @@ const inHall = (c, el) => bottom(c, el) >= 19 * TILE - 1 && tx(c, el) < SX - 0.6
 const inB = (c, el) => bottom(c, el) <= 13 * TILE + 1 && bottom(c, el) > 12 * TILE && tx(c, el) > SX + 0.6;
 const inA = (c, el) => bottom(c, el) === 11 * TILE && tx(c, el) < SX - 0.4;
 const onPost = (c) => c.ent('post').s.on === 1;
+const torchLit = (c) => c.ent('torch').s.on === 1;
+/** Stopped under the shut door, beside room B. */
+const underDoor = (c, el) => bottom(c, el) <= 13 * TILE && bottom(c, el) > 12 * TILE && liftY(c) < 14 * TILE && c.ent('lift').s.vy === 0;
 
-/** From the hall, onto the lift while it waits at the bottom. */
-function* board(c, ready = () => true) {
-  const side = c.tx > SX ? SX + 1 : SX - 1;
+/** From room B down its chute to the hall. */
+function* chute(c) {
+  yield* go(c, 26, { tol: 2 });
+  yield* until(c, () => c.bottom >= 19 * TILE - 1, IN_LEFT, 300, 'the hall');
+}
+
+/** In the shaft's column, above the hall: riding the lift (or standing on the door). */
+const inShaft = (c) => Math.abs(c.cx - (SX + 0.5) * TILE) < 14 && c.bottom < 18 * TILE - 4;
+
+/** From the hall, onto the lift while it waits at the bottom (or nothing, if already aboard). */
+function* board(c, ready = () => true, side = c.tx > SX ? SX + 1 : SX - 1) {
+  if (inShaft(c)) return;
   yield* go(c, side, { tol: 3 });
   yield* until(c, () => ready(c) && liftAtBottom(c) && c.ent('lift').s.vy === 0, 0, FOREVER);
   yield* leap(c, SX, 14); // a hop up onto the platform, a tile above the hall floor
@@ -41,7 +53,11 @@ function* board(c, ready = () => true) {
 /** Stand in the middle of the shaft's column: the shaft is one tile wide. */
 function* centre(c) {
   const mid = (SX + 0.5) * TILE;
-  for (let t = 0; t < 60 && Math.abs(c.cx - mid) > 1.5; t++) yield c.cx < mid ? IN_RIGHT : IN_LEFT;
+  for (let t = 0; t < 120; t++) {
+    const d = mid - c.cx;
+    if (Math.abs(d) < 3) { if (c.me.vx === 0) return; yield 0; continue; }
+    yield (t % 2 === 0) ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0; // taps: a held key overshoots the column
+  }
 }
 
 /** @type {import('../../kit.mjs').Companion} */
@@ -50,8 +66,10 @@ const air = [
     say: 'Up the lift: it stops under the shut door',
     done: (c) => inB(c, 'air') || inGallery(c, 'fire') || inA(c, 'fire') || onPost(c) || inGallery(c, 'air'),
     *run(c) {
-      yield* board(c);
-      yield* until(c, () => bottom(c, 'air') <= 13 * TILE && liftY(c) < 14 * TILE && c.ent('lift').s.vy === 0, 0, 900, 'the lift to stop under the door');
+      if (!torchLit(c)) yield* go(c, 12, { tol: 3 }); // out of Fire's way while he lights the torch
+      yield* until(c, () => torchLit(c) && inHall(c, 'fire') && P(c, 'fire').x < (SX - 1) * TILE, 0, FOREVER);
+      yield* board(c, () => true, SX - 1);
+      yield* until(c, () => underDoor(c, 'air'), 0, 900, 'the lift to stop under the door');
       yield* go(c, SX + 2, { tol: 3 });
     },
   },
@@ -59,7 +77,7 @@ const air = [
     say: 'Holding my turbine: the door is open for Fire',
     done: (c) => inGallery(c, 'fire') || inA(c, 'fire') || onPost(c) || inGallery(c, 'air'),
     *run(c) {
-      yield* go(c, 23, { tol: 3 });
+      yield* go(c, 24, { tol: 3 });
       yield* until(c, () => inGallery(c, 'fire'), 0, FOREVER);
     },
   },
@@ -67,8 +85,7 @@ const air = [
     say: 'Letting go, and down the chute to the hall',
     done: (c) => inHall(c, 'air') || inGallery(c, 'air') || (bottom(c, 'air') >= 19 * TILE - 1),
     *run(c) {
-      yield* go(c, 25, { tol: 2 });
-      yield* until(c, () => c.bottom >= 19 * TILE - 1, IN_LEFT, 300, 'the hall');
+      yield* chute(c);
       yield* go(c, SX - 3, { tol: 3 });
     },
   },
@@ -92,10 +109,26 @@ const air = [
 /** @type {import('../../kit.mjs').Companion} */
 const fire = [
   {
+    say: 'Up the lift while the door is shut: it stops under it, at room B',
+    done: (c) => torchLit(c),
+    *run(c) {
+      if (!inB(c, 'fire')) {
+        if (!inShaft(c)) yield* board(c, doorShut, SX - 1);
+        yield* until(c, () => underDoor(c, 'fire'), 0, 900, 'the lift to stop under the door');
+      }
+      yield* go(c, 22, { tol: 2 }); // the torch: the gallery gate opens for good
+    },
+  },
+  {
+    say: 'Down room B\'s chute to the hall',
+    done: (c) => inHall(c, 'fire') || inGallery(c, 'fire') || inA(c, 'fire') || onPost(c) || bottom(c, 'fire') < 12 * TILE,
+    *run(c) { yield* chute(c); yield* go(c, SX - 2, { tol: 3 }); },
+  },
+  {
     say: 'Up the lift through the door Air holds',
     done: (c) => inGallery(c, 'fire') || inA(c, 'fire') || onPost(c),
     *run(c) {
-      yield* board(c, doorOpen);
+      yield* board(c, doorOpen, SX - 2);
       yield* until(c, () => liftAtTop(c), 0, 900, 'the lift at the top');
       yield* go(c, SX + 2, { tol: 3 });
     },
@@ -123,8 +156,10 @@ const fire = [
     done: (c) => inGallery(c, 'fire'),
     *run(c) {
       yield* go(c, 17, { tol: 3 });
-      yield* until(c, () => doorShut(c), 0, 300, 'the door to shut');
+      // wait until the lift is below the door: coming down, it would stop on my head
+      yield* until(c, () => doorShut(c) && liftY(c) > 12 * TILE && (c.ent('lift').s.vy < 0 || liftAtBottom(c)), 0, 1200, 'the lift below the door');
       yield* go(c, SX, { tol: 4 });
+      yield* centre(c);
       yield* until(c, () => liftAtTop(c) && c.bottom <= 5 * TILE + 1, 0, 1200, 'the gallery');
       yield* go(c, SX + 2, { tol: 3 });
     },

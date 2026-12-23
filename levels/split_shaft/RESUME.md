@@ -8,11 +8,12 @@ onto it. Air's turbine below (hold only) opens the door for Fire's first pass up
 room above opens it for Air's pass; each then has to let go so the door can shut again.
 
 ## Passes
-check: no problems (solved in 51.4 s, both needed, computer partners finish). No gems yet.
+check: no problems, solved in 39.2 s with the torch phase (Fire must light room B's torch while the door
+is still shut, before Air holds it open). Computer partners all finish.
 
 ## Fails
-Nothing in check. Missing: gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json, hints.
+Nothing in check. Missing: gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json, hints, sign.
 
 ## Next
-Faster lift (most of the 51 s is waiting), gems via tools/gem-spots.mjs, shortcut: Fire slipping into
-room A while riding up through the open door.
+Gems via tools/gem-spots.mjs; shortcut: Fire slipping into room A from the rising lift; Air opening the
+door for herself; then NOTES/meta/recovery, ideas.mjs key, build + catalog.
