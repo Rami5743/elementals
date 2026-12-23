@@ -58,7 +58,8 @@ function* kite(c, gemAfter = null) {
     yield IN_RIGHT;
   }
   for (let t = 0; t < 9; t++) yield c.cx < 15 * TILE ? IN_RIGHT : 0; // past the coyote ticks
-  c.flag(c.has('kite1') ? 'kite2' : 'kite1');
+  let n = 0; while (c.has(`kite${n}`)) n++;
+  c.flag(`kite${n}`);
   for (let t = 0; c.me.grounded !== 1; t++) {
     if (t > 900) throw new Error('air did not land under the net');
     if (gemAfter && c.has(gemAfter)) { yield IN_JUMP | (c.cx < 20.7 * TILE ? IN_RIGHT : 0); continue; }
@@ -76,90 +77,112 @@ function* dismount(c, flag) {
   yield* until(c, () => c.bottom >= 20 * TILE - 1 && c.me.grounded === 1, IN_RIGHT, 300, 'the drop into the far hall');
 }
 
-const air = function* (c) {
-  // flight 1: on lift A with Water and Fire stacked on her head
-  yield* leap(c, 2, 12);
-  yield* go(c, 2, { tol: 1 });
-  c.flag('airOnA');
-  yield* waitFlag(c, 'stacked');
-  yield* until(c, () => atTop(c, 'liftA'), 0, 900, 'lift A to the top');
-  yield* kite(c);
-  // back along the belt to the near hall, then lift B with Earth
+/** Off the belt and into the near hall (the belt carries everyone who falls under the net). */
+function* home(c) {
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE - 1, 0, 900, 'the foot of the net');
   yield* until(c, () => c.tx <= 12.5, IN_LEFT, 600, 'the belt home');
-  yield* until(c, () => atBottom(c, 'liftB'), 0, 600, 'lift B down');
-  yield* leap(c, 8.3, 12);
-  yield* go(c, 8.3, { tol: 1 });
-  c.flag('airOnB');
-  yield* waitFlag(c, 'earthOnAir');
-  yield* until(c, () => atTop(c, 'liftB'), 0, 900, 'lift B to the top');
-  yield* kite(c, 'earthClear');
-  yield* until(c, () => c.tx <= 12.5, IN_LEFT, 600, 'the belt home');
-  yield* go(c, 5.4);
-  yield* leap(c, 1, 16);
-  yield* go(c, 1);
-};
+}
 
-const water = function* (c) {
-  yield* jump(c, 0); // the gem over her head
-  yield* waitFlag(c, 'airOnA');
-  yield* go(c, 5);
-  yield* leap(c, 3.5, 12);
-  yield* climbOnto(c, 'air', 1);
-  yield* centreOn(c, 'air');
-  c.flag('waterOnAir');
-  yield* until(c, () => c.has('fireOnWater'), 0, 600, 'Fire');
-  c.flag('stacked');
-  yield* until(c, () => c.has('fireOff'), 0, 1500, 'Fire to step off');
-  yield* wait(c, 6);
-  yield* dismount(c, 'kite1');
-  yield* go(c, 28);
-  yield* waitFlag(c, 'earthOnAir');
-  yield* go(c, 26);
-  yield* waitFlag(c, 'earthAcross');
-  yield* go(c, 30);
-};
+const LIFT = { A: { id: 'liftA', air: 2, rider: 3.5, second: 4 }, B: { id: 'liftB', air: 8.3, rider: 7, second: 7 } };
 
-const fire = function* (c) {
-  yield* waitFlag(c, 'waterOnAir');
-  yield* bound(c, 5);
-  yield* leap(c, 4, 12);
-  yield* go(c, 4, { tol: 2 });
-  yield* climbOnto(c, 'water', 1);
-  yield* centreOn(c, 'water');
-  c.flag('fireOnWater');
-  yield* waitFlag(c, 'kite1');
-  yield* until(c, () => deckUp(c), 0, 300, 'the deck to stand');
-  c.flag('fireOff');
-  yield* dismount(c, 'kite1');
-  yield* go(c, 34);
-  yield* waitFlag(c, 'earthOnAir');
-  yield* go(c, 37);
-  yield* waitFlag(c, 'earthAcross');
-  yield* go(c, 32);
-  yield* jump(c, 0); // the gem over the far hall
-  yield* go(c, 33);
-};
+/**
+ * The four scripts for a plan of flights. Each flight: { lift: 'A' | 'B', riders: [...] (bottom
+ * first, on Air's head), miss: [...] (riders who stay aboard too long and come down with Air) }.
+ * Lift A is held by Earth on the scale; lift B by Fire and Water in their pool seats.
+ */
+export function makeScripts(plan) {
+  const last = plan.length - 1;
+  const crossed = (el, i) => plan.slice(0, i).some((f) => f.riders.includes(el) && !(f.miss || []).includes(el));
 
-const earth = function* (c) {
-  yield* waitFlag(c, 'stacked');
-  yield* go(c, 12);
-  yield* until(c, () => c.has('kite1'), 0, 1200, 'Air to launch');
-  // lift A goes back down when Earth steps off; hop up from lift B for the gem, wait for Air beside it
-  yield* go(c, 10);
-  yield* leap(c, 8, 12);
-  yield* jump(c, 0);
-  yield* bound(c, 6);
-  yield* waitFlag(c, 'airOnB');
-  yield* leap(c, 7, 12);
-  yield* go(c, 7, { tol: 2 });
-  yield* hopOnto(c, 'air');
-  yield* centreOn(c, 'air');
-  c.flag('earthOnAir');
-  yield* dismount(c, 'kite2');
-  c.flag('earthAcross');
-  yield* go(c, 31);
-};
+  const air = function* (c) {
+    for (let i = 0; i < plan.length; i++) {
+      const f = plan[i], L = LIFT[f.lift];
+      yield* until(c, () => atBottom(c, L.id), 0, 900, `${L.id} down`);
+      if (c.tx > 9.6) { yield* go(c, 10.5); yield* leap(c, 5.6, 16); }
+      if (f.lift === 'A' && c.tx > 4.6) { yield* go(c, 5.6, { tol: 4 }); }
+      yield* leap(c, L.air, 12);
+      yield* go(c, L.air, { tol: 1 });
+      c.flag(`board${i}`);
+      yield* waitFlag(c, `loaded${i}`);
+      yield* until(c, () => atTop(c, L.id), 0, 900, `${L.id} to the top`);
+      yield* kite(c, i === last ? `${f.riders[0]}Clear` : null);
+      c.flag(`landed${i}`);
+      yield* home(c);
+    }
+    yield* go(c, 5.4);
+    yield* leap(c, 1, 16);
+    yield* go(c, 1);
+  };
 
+  function rider(el) {
+    return function* (c) {
+      if (el === 'water') yield* jump(c, 0); // the gem over her head
+      let gemDone = el !== 'earth';
+      for (let i = 0; i < plan.length; i++) {
+        const f = plan[i], L = LIFT[f.lift];
+        const k = f.riders.indexOf(el);
+        if (crossed(el, i)) {
+          // already across: hold a seat for every lift B flight
+          if (f.lift !== 'B' || el === 'earth') continue;
+          const seat = el === 'fire' ? 37 : 26, wait_ = el === 'fire' ? 34 : 28;
+          yield* go(c, wait_);
+          yield* waitFlag(c, `loaded${i}`);
+          yield* go(c, seat);
+          yield* until(c, () => c.has(`landed${i}`) && (c.has(`${f.riders[0]}Clear`) || (f.miss || []).length), 0, 1500, 'the flight to end');
+          if ((f.miss || []).length) yield* go(c, wait_);
+          continue;
+        }
+        if (f.lift === 'A' && el === 'earth' && k < 0) {
+          // the operator of lift A
+          yield* waitFlag(c, `loaded${i}`);
+          if (c.tx < 11.5) yield* bound(c, 12); else yield* go(c, 12);
+          yield* waitFlag(c, `kite${i}`);
+          yield* go(c, 10);
+          if (!gemDone) { yield* leap(c, 8, 12); yield* jump(c, 0); gemDone = true; } // the gem over lift B
+          yield* bound(c, 6);
+          continue;
+        }
+        if (k < 0) continue;
+        // a rider on flight i
+        yield* waitFlag(c, k === 0 ? `board${i}` : `${f.riders[k - 1]}On${i}`);
+        const below = k === 0 ? 'air' : f.riders[k - 1];
+        if (el === 'earth') {
+          if (c.tx > 6.5 && c.tx < 9.6) {} else yield* bound(c, 6);
+          yield* leap(c, L.rider, 12);
+          yield* go(c, L.rider, { tol: 2 });
+          yield* hopOnto(c, below);
+        } else {
+          yield* bound(c, 5);
+          yield* leap(c, k === 0 ? L.rider : L.second, 12);
+          if (k > 0) yield* go(c, L.second, { tol: 2 });
+          yield* climbOnto(c, below, 1);
+        }
+        yield* centreOn(c, below);
+        c.flag(`${el}On${i}`);
+        if (k === f.riders.length - 1) c.flag(`loaded${i}`);
+        if ((f.miss || []).includes(el)) { yield* waitFlag(c, `landed${i}`); yield* home(c); continue; }
+        // the one above steps off first; then step off onto the deck
+        if (k < f.riders.length - 1) yield* until(c, () => c.has(`${f.riders[k + 1]}Off${i}`) || (f.miss || []).includes(f.riders[k + 1]), 0, 1500, 'the rider above');
+        yield* waitFlag(c, `kite${i}`);
+        yield* until(c, () => deckUp(c), 0, 300, 'the deck to stand');
+        if (k < f.riders.length - 1) yield* wait(c, 6);
+        c.flag(`${el}Off${i}`);
+        yield* dismount(c, `kite${i}`);
+      }
+      // home
+      if (el === 'fire') { yield* go(c, 32); yield* jump(c, 0); yield* go(c, 33); }
+      if (el === 'water') yield* go(c, 30);
+      if (el === 'earth') yield* go(c, 31);
+    };
+  }
+  return { air, water: rider('water'), fire: rider('fire'), earth: rider('earth') };
+}
+
+export const PLAN = [
+  { lift: 'A', riders: ['water', 'fire'] },
+  { lift: 'B', riders: ['earth'] },
+];
+const { air, water, fire, earth } = makeScripts(PLAN);
 
 // ---------------------------------------------------------------------------------------------
 // Shortcuts that must fail.
