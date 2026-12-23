@@ -42,15 +42,15 @@
   ],
   "spawns": {
     "water": [
-      6,
-      18
+      20,
+      14
     ],
     "earth": [
       8,
       18
     ],
     "fire": [
-      16,
+      17,
       18
     ]
   },
@@ -63,6 +63,7 @@
       "w": 3,
       "targets": [
         "gate",
+        "poolgate",
         "trap"
       ]
     },
@@ -83,26 +84,44 @@
       "h": 3
     },
     {
-      "id": "post",
-      "type": "plate",
-      "x": 25,
-      "y": 14,
-      "weight": "heavy",
-      "targets": [
-        "poolgate"
-      ]
-    },
-    {
       "id": "poolgate",
       "type": "door",
       "x": 13,
       "y": 12,
-      "h": 3
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "lockW",
+      "type": "plate",
+      "x": 14,
+      "y": 14,
+      "targets": [
+        "latch"
+      ]
+    },
+    {
+      "id": "lockE",
+      "type": "plate",
+      "x": 16,
+      "y": 14,
+      "targets": [
+        "latch"
+      ]
+    },
+    {
+      "id": "latch",
+      "type": "door",
+      "x": 26,
+      "y": 16,
+      "w": 1,
+      "h": 1,
+      "required": 2
     },
     {
       "id": "stone",
       "type": "boulder",
-      "x": 25,
+      "x": 24,
       "y": 14
     },
     {

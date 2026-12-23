@@ -1,10 +1,8 @@
 // Hearthrug: the intended solution, one script per player.
-import { IN_DOWN, IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, wait } from '../../kit.mjs';
+import { IN_DOWN, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait } from '../../kit.mjs';
 
 const T = TILE;
 const grounded = (c) => c.me.grounded === 1;
-const P = (c, el) => c.player(el);
-const ptx = (c, el) => (P(c, el).x + (el === 'earth' ? 13 : 11)) / T;
 const isOpen = (c, id, px = 90) => c.ent(id).s.open >= px;
 const rugOn = (c) => c.ent('rug').s.on === 1;
 const stoneDown = (c) => c.ent('stone').s.y >= 18 * T - 40;     // floating on the rug
@@ -19,87 +17,111 @@ export function* upTheStairs(c) {
   yield* until(c, () => grounded(c) && c.bottom === 15 * T, 0, 90, 'landing on the stair head');
 }
 
-/** Hop the sludge sill under a door at column x, going east. */
-function* hopSillEast(c, x) {
-  yield* go(c, x - 1, { noHop: true });
-  yield* jump(c, 1, { steerUntil: x + 0.6 });
+/** Hop the sludge sill under a door at column x, going east (dir 1) or west (dir -1). */
+export function* hopSill(c, x, dir = 1) {
+  yield* go(c, x - dir, { noHop: true });
+  yield* jump(c, dir, { steerUntil: x + 0.6 * dir });
   yield* until(c, () => grounded(c), 0, 90, 'landing past the sill');
 }
 
 // ---- Fire --------------------------------------------------------------------------------
+/** Into the pit and onto the lava rug: the gate opens, the pool door and the trapdoor shut. */
+export function* fireOnTheRug(c) {
+  yield* go(c, 26, { noHop: true });
+  yield* until(c, () => grounded(c) && rugOn(c), 0, 120, 'standing on the rug');
+}
+/** Out of the pit onto the hall floor: the pool door opens, the gate shuts. */
+export function* fireOffTheRug(c) {
+  yield* go(c, 23, { noHop: true });
+  yield* until(c, () => !rugOn(c), 0, 60, 'off the rug');
+}
+
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
-  yield* go(c, 26, { noHop: true });                       // onto the lava rug: the gate opens
-  c.flag('rug');
-  yield* until(c, () => c.has('earth_ready'), 0, 4000, 'Earth at the stone');
-  yield* go(c, 23, { noHop: true });                       // give the key up: the trapdoor opens
+  yield* fireOnTheRug(c);                                  // Water comes through the gate
+  yield* until(c, () => c.has('water_in_lock'), 0, 3000, 'Water in the airlock');
+  yield* fireOffTheRug(c);                                 // Water goes on through the pool door
+  yield* until(c, () => c.has('earth_in_lock'), 0, 3000, 'Earth in the airlock');
+  yield* fireOnTheRug(c);                                  // Earth goes on through the gate
+  yield* until(c, () => c.has('earth_in_hall'), 0, 3000, 'Earth in the hall');
+  yield* fireOffTheRug(c);                                 // for good: his own way is the long one
   c.flag('fire_off');
-  yield* until(c, () => stoneDown(c) && rugOn(c), 0, 1200, 'the stone on the rug');
   yield* upTheStairs(c);
   yield* until(c, () => frozen(c) && isOpen(c, 'poolgate'), 0, 3000, 'ice and the pool door');
   yield* go(c, 12, { noHop: true });
-  yield* hopSillEast(c, 13);
-  c.flag('fire_past_door');
-  yield* hopSillEast(c, 17);
+  yield* hopSill(c, 13);
+  yield* go(c, 16, { noHop: true });                       // on the airlock's east plate
+  c.flag('fire_in_lock');
+  yield* until(c, () => isOpen(c, 'gate'), 0, 3000, 'the gate (the stone on the rug)');
+  yield* hopSill(c, 17);
+  c.flag('fire_home_side');
   yield* go(c, 21);
 };
 
 // ---- Water -------------------------------------------------------------------------------
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* upTheStairs(c);
-  c.flag('water_up');
-  yield* go(c, 10, { noHop: true });                       // wade the pool, under the shelf
-  yield* jump(c, 1, { steerUntil: 11 });
+  yield* until(c, () => isOpen(c, 'gate'), 0, 600, 'the gate');
+  yield* hopSill(c, 17, -1);
+  yield* go(c, 15, { noHop: true });
+  c.flag('water_in_lock');
+  yield* until(c, () => isOpen(c, 'poolgate'), 0, 600, 'the pool door');
+  yield* hopSill(c, 13, -1);
+  yield* go(c, 12, { noHop: true });
+  yield* jump(c, -1, { steerUntil: 11 });
   yield* until(c, () => grounded(c) && c.bottom === 13 * T, 0, 90, 'landing on the shelf');
   yield* go(c, 11, { noHop: true });
   yield* until(c, () => frozen(c), 0, 60, 'the pool to freeze');
   c.flag('frozen');
-  yield* until(c, () => c.has('fire_past_door'), 0, 6000, 'Fire past the pool door');
+  yield* until(c, () => c.has('fire_in_lock'), 0, 6000, 'Fire in the airlock');
   yield* go(c, 10.5, { noHop: true });
   yield* wait(c, 2, IN_DOWN);
   yield* until(c, () => grounded(c) && c.bottom === 15 * T, IN_DOWN, 60, 'down off the shelf');
   yield* go(c, 12, { noHop: true });
-  yield* hopSillEast(c, 13);
-  c.flag('water_past_door');
-  yield* hopSillEast(c, 17);
+  yield* hopSill(c, 13);
+  yield* go(c, 14, { noHop: true });                       // on the airlock's west plate
+  yield* until(c, () => c.has('fire_home_side'), 0, 3000, 'Fire through the gate');
+  yield* go(c, 16, { noHop: true });
+  yield* hopSill(c, 17);
   yield* go(c, 19);
 };
 
 // ---- Earth -------------------------------------------------------------------------------
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
-  yield* until(c, () => c.has('water_up'), 0, 1200, 'Water up the stairs');
   yield* upTheStairs(c);
-  yield* until(c, () => c.has('frozen'), 0, 1200, 'the pool to freeze');
+  yield* until(c, () => c.has('frozen'), 0, 3000, 'the pool to freeze');
   yield* go(c, 12, { noHop: true });
+  yield* until(c, () => isOpen(c, 'poolgate'), 0, 1200, 'the pool door');
+  yield* hopSill(c, 13);
+  yield* go(c, 15, { noHop: true });
+  c.flag('earth_in_lock');
   yield* until(c, () => isOpen(c, 'gate'), 0, 1200, 'the gate');
-  yield* hopSillEast(c, 13);
-  yield* hopSillEast(c, 17);
-  yield* go(c, 24, { noHop: true });
-  c.flag('earth_ready');
-  yield* until(c, () => c.has('fire_off') && isOpen(c, 'trap', 30), 0, 1200, 'the trapdoor to open');
+  yield* hopSill(c, 17);
+  yield* go(c, 23, { noHop: true });
+  c.flag('earth_in_hall');
+  yield* until(c, () => c.has('fire_off') && isOpen(c, 'trap', 30), 0, 1500, 'the trapdoor to open');
   yield* until(c, () => c.tx >= 25.6, IN_RIGHT, 300, 'pushing the stone into the chute');
-  yield* until(c, () => stoneDown(c) && rugOn(c), 0, 300, 'the stone on the rug');
-  yield* go(c, 25, { noHop: true });                       // onto the stone's plate
-  yield* until(c, () => c.has('water_past_door') && c.has('fire_past_door'), 0, 6000, 'both past the pool door');
+  yield* until(c, () => stoneDown(c) && rugOn(c), 0, 3000, 'the stone on the rug');
   yield* go(c, 23, { noHop: true });
 };
+
+export const scripts = { fire, water, earth };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
-      scripts: { fire, water, earth },
+      scripts,
       shortcuts: [],
     },
   ],
   roles: {
     'fire,water,earth': {
-      fire: 'Keeps the gate on the lava rug, then gives the key up so the stone can fall onto it.',
-      water: 'Freezes the pool from the shelf for Earth, and again for Fire.',
-      earth: 'Pushes the stone down the chute, then stands on its plate to keep the pool door open.',
+      fire: 'Works the airlock from the lava rug (on: the gate, off: the pool door), then leaves it for good and comes home the long way.',
+      water: 'Goes back through the airlock to the shelf and freezes the pool for Earth, and keeps it frozen for Fire.',
+      earth: 'Comes over the ice and through the airlock, then pushes the stone down the chute once Fire and Water wait on the airlock plates.',
     },
   },
 };
