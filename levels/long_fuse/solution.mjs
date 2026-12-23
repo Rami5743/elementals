@@ -349,6 +349,8 @@ const s8water = function* (c) {
 };
 const s8air = s7air;
 
+export { crate, galeOn, gateOpen, rideUp, throughGate, hopTo, holdPlate, fire, water, air };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [

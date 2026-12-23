@@ -13,9 +13,8 @@ fuse both ways, wind stopped with the crate on the plate). One-way chute from th
 the hall (fixes the Water-first soft-lock).
 
 ## Fails
-Nothing in check. Still to do: recovery.mjs, NOTES.md (final), meta.json, ideas.mjs key, novelty,
+Nothing in check; recovery.mjs passes 7 cases. Still to do: NOTES.md (final), meta.json, ideas.mjs key, novelty,
 build + catalog, review checklist.
 
 ## Next
-recovery.mjs: Fire too slow, Water's fuse too short, Air off the turbine mid-race, crate knocked off
-the foot plate, Water first then back down the chute.
+NOTES.md, meta.json, ideas.mjs key `belt-is-a-delay-line`, novelty, review checklist, build + catalog.
