@@ -120,12 +120,37 @@ const fire = function* (c) {
   yield* go(c, 23);
 };
 
+// ---- Shortcuts that must fail ----
+
+// Water hugs Earth's back as he carries Air through the gate, hoping to slip through behind them.
+const waterTailgates = function* (c) {
+  yield* go(c, 9);
+  yield* until(c, () => onHeadOf(c, 'air', 'earth') && grounded(c, 'air'), 0, FOREVER, 'Air aboard');
+  yield* until(c, () => tileX(P(c, 'earth')) > 10.6, 0, 600, 'Earth to set off');
+  // hug Earth's back all the way: the far door comes down on Water's head, not in front of her
+  yield* until(c, () => c.tx > 20, IN_RIGHT, 900, 'east of the gate behind Earth');
+  yield* go(c, 36);
+};
+const earthCarriesAirOnly = function* (c) {
+  yield* earthThroughK(c, 'air');
+  yield* go(c, 31);
+};
+const airRidesThenHome = function* (c) {
+  c.flag('start');
+  yield* rideThroughK(c, 'start');
+  yield* go(c, 33);
+};
+const idle = function* () {};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
+      shortcuts: [
+        { name: 'Water tailgates Earth through the gate east', scripts: { fire: idle, water: waterTailgates, earth: earthCarriesAirOnly, air: airRidesThenHome }, maxTicks: 1500 },
+      ],
     },
   ],
 };
