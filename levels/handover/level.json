@@ -103,6 +103,20 @@
       "type": "checkpoint",
       "x": 18,
       "y": 15
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 13,
+      "y": 14
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 35,
+      "y": 9
     }
   ]
 }

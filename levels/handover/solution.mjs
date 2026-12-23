@@ -75,8 +75,9 @@ export function* fireSeam(c) {
     if (t > 120) throw new Error('fire could not step into the seam notch');
     yield c.me.x < airP(c).x + 21 ? IN_RIGHT : 0;   // just clear of her head, then straight down
   }
+  yield* walk(c, 12.95);                               // the left of the notch, under the open part
   c.flag('seam');
-  yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
+  yield* hold(c, () => c.has('aboard') && airOnFire(c), 300, 'Air on my head');
   yield* walk(c, 17.6);                                // the lava run, Air aboard
   c.flag('run');
   yield* hold(c, () => c.has('air-off2'), 300, 'Air off my head');
@@ -94,6 +95,13 @@ export function* fireWades(c) {
   yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
   yield* walk(c, 36.1);                                // against the bank
   c.flag('at-bank');
+  yield* hold(c, () => !airOnFire(c) && airP(c).y + 28 <= 10 * T, 200, 'Air up on the bank');
+  for (let t = 0; c.ent('gem_fire').s.gone !== 1; t++) {   // my gem, over the lava, while she is up there
+    if (t > 90) throw new Error('fire missed his gem');
+    yield IN_LEFT | (t < 14 ? IN_JUMP : 0);
+  }
+  yield* until(c, () => c.me.grounded, 0, 90, 'back in the lava');
+  yield* walk(c, 36.1);
   yield* hold(c, () => galeOn(c), 600, 'the turbine');
   yield* hold(c, () => airOnFire(c), 600, 'Air back on my head');
   yield* walk(c, 30);                                  // back to the notch: the gale takes us up
@@ -129,6 +137,11 @@ export function* airSeam(c) {
   c.flag('at-seam');
   yield* hold(c, () => c.has('seam'), 200, 'Fire in the notch');
   yield* hopOnto(c, 'fire');                           // onto his head; the lip stops an overshoot
+  yield* keepAt(c, 13 * T + 14, () => c.me.x >= 13 * T + 2, 40, 'the open part of the notch');
+  yield 0;
+  yield* until(c, () => c.ent('gem_air').s.gone === 1, IN_JUMP, 40, 'my gem over the notch');
+  yield* until(c, () => airOnFire(c), 0, 60, 'back on Fire');
+  c.flag('aboard');
   yield* hold(c, () => c.has('run'), 600, 'the end of the lava run');
   yield* stepOffAhead(c, 18);
   c.flag('air-off2');
