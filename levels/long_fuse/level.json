@@ -10,7 +10,7 @@
    "air"
   ]
  ],
- "parTicks": 3600,
+ "parTicks": 3900,
  "hints": [
   "Watch the gate upstairs while somebody stands on the plate on the belt: the crate can stand in for them, but only while it rides across.",
   "The belts run while the wind blows. Only the crate can hold the wind on from below; from the room past the gate, Air can.",
@@ -164,6 +164,24 @@
     "seam",
     "kick"
    ]
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 36,
+   "y": 4
   },
   {
    "type": "exit",
