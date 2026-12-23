@@ -21062,3 +21062,57 @@ Entities:
   X  exit_14      exit       at (36,13)  water
   X  exit_15      exit       at (35,13)  earth
 ```
+
+## Long Fuse (`long_fuse`) — 3p, core `crate-on-a-belt-is-a-fuse-burned-by-the-wind`
+
+```
+Long Fuse (long_fuse) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ################################.....*.#
+ 5  ####################^..#########.......#
+ 6  ####################^..#########.XXX...#
+ 7  ####################^.........D..XXXT..#
+ 8  ####################^#=WWWWWWW>>######.#
+ 9  ####################^#.###############.#
+10  ####################^#.###############.#
+11  ####################^#.###############.#
+12  ####################^#.###############.#
+13  ####################^#.###############.#
+14  ####################^#.###############.#
+15  #...................^...##############.#
+16  #.*.................^*..##############.#
+17  #..............^....^..................#
+18  #...pp.........^.#@@^..@...............#
+19  #>><<<<<<<<<<<<#<#######################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (18,18)  water (23,18)  air (19,18)
+Entities:
+  >  fuse         belt       at (3,19)  12x1  <- foot, turbine  speed -0.75
+  >  seam         belt       at (1,19)  2x1  speed 0.75
+  >  kick         belt       at (16,19)  speed -0.75
+  p  match        plate      at (4,18)  2x1  -> gate
+  x  crate        box        at (15,18)
+  p  foot         plate      at (15,18)  -> gale, fuse
+  ^  gust         fan        at (15,17)  1x2  strength 2
+  ^  gale         fan        at (20,5)  1x14  <- foot, turbine  strength 2.7
+  W  pool         pool       at (23,8)  7x1  <- pad  duration 90
+  D  gate         door       at (30,7)  <- match
+  >  sweep        belt       at (30,8)  2x1  speed 4
+  f  pad          freezepad  at (23,18)  -> pool
+  T  turbine      turbine    at (36,7)  -> gale, fuse
+  "  sign_13      sign       at (5,15)  "The belt runs only while the wind blows."
+  *  gem_14       gem        at (2,16)  fire
+  *  gem_15       gem        at (21,16)  water
+  *  gem_16       gem        at (37,4)  air
+  X  exit_17      exit       at (33,6)  water
+  X  exit_18      exit       at (34,6)  fire
+  X  exit_19      exit       at (35,6)  air
+```
