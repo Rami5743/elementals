@@ -19,6 +19,9 @@ export const fireOnAir = (c) => {
   return Math.abs(f.y + ph(f) - a.y) < 2 && Math.abs(tx(a) - tx(f)) < 0.8 && f.vy === 0;
 };
 export const galeOn = (c) => c.ent('gale').s.on === 1;
+/** Coordination flags, namespaced by round so a recovery can play the solution again. */
+export const fl = (c, n) => c.flag((c.ns || '') + n);
+export const has = (c, n) => c.has((c.ns || '') + n);
 
 /** Stand still (a rider: hold nothing) until pred. */
 function* hold(c, pred, max, what) { yield* until(c, pred, 0, max, what); }
@@ -32,6 +35,15 @@ export function* walk(c, x, max = 900) {
     yield d > 0 ? IN_RIGHT : IN_LEFT;
   }
   throw new Error(`${c.me.element} could not walk to ${x} (at ${c.tx.toFixed(2)})`);
+}
+
+/** From anywhere in the cellar: west along it, up the gale at x 1, into the start room. */
+export function* backToTheStart(c) {
+  yield* until(c, () => c.me.grounded && c.bottom === 21 * T, 0, 600, 'the cellar floor');
+  yield* until(c, () => c.tx < 1.6, IN_LEFT, 900, 'the gale at the west end of the cellar');
+  yield* keepAt(c, 1 * T + 16, () => c.bottom < 17 * T + 2, 300, 'the top of the gale');
+  yield* until(c, () => c.me.grounded && c.bottom === 17 * T && c.tx > 2, IN_RIGHT, 120, 'the start room');
+  yield* walk(c, 2);
 }
 
 /** Steer to keep centre at pixel px (in a fan: hover) until pred. */
@@ -61,14 +73,14 @@ export function* hopOnto(c, partner, max = 200) {
 // ---------------------------------------------------------------- fire
 export function* fireFord(c) {
   yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
-  yield* walk(c, 6.6);                                 // over the lava ford, Air aboard
-  c.flag('ford');
-  yield* hold(c, () => c.has('air-off'), 300, 'Air off my head');
+  yield* walk(c, 7.6);                                 // over the lava ford, Air aboard
+  fl(c, 'ford');
+  yield* hold(c, () => has(c, 'air-off'), 300, 'Air off my head');
   yield* hopOnto(c, 'air');                            // the shelf: now Fire rides Air
-  c.flag('fire-on');
+  fl(c, 'fire-on');
 }
 export function* fireSeam(c) {
-  yield* hold(c, () => c.has('at-seam'), 600, 'Air at the end of the mist');
+  yield* hold(c, () => has(c, 'at-seam'), 600, 'Air at the end of the mist');
   // off her head, forward, into the lava notch at the seam
   for (let t = 0; ; t++) {
     if (c.me.grounded && c.bottom === 17 * T && c.tx > 13) break;
@@ -76,20 +88,20 @@ export function* fireSeam(c) {
     yield c.me.x < airP(c).x + 21 ? IN_RIGHT : 0;   // just clear of her head, then straight down
   }
   yield* walk(c, 12.95);                               // the left of the notch, under the open part
-  c.flag('seam');
-  yield* hold(c, () => c.has('aboard') && airOnFire(c), 300, 'Air on my head');
+  fl(c, 'seam');
+  yield* hold(c, () => has(c, 'aboard') && airOnFire(c), 300, 'Air on my head');
   yield* walk(c, 17.6);                                // the lava run, Air aboard
-  c.flag('run');
-  yield* hold(c, () => c.has('air-off2'), 300, 'Air off my head');
+  fl(c, 'run');
+  yield* hold(c, () => has(c, 'air-off2'), 300, 'Air off my head');
   yield* hopOnto(c, 'air');                            // second dry spot: Fire rides Air again
-  c.flag('fire-on2');
+  fl(c, 'fire-on2');
 }
 export function* fireDrops(c) {
-  yield* hold(c, () => c.has('drop'), 1500, 'the word to drop');
+  yield* hold(c, () => has(c, 'drop'), 1500, 'the word to drop');
   // walk off Air's head toward the notch, steering on the way down; the face stops him over it
   yield* until(c, () => c.me.grounded && (c.bottom === 13 * T || c.bottom === 21 * T), IN_RIGHT, 300, 'the notch');
   if (c.bottom !== 13 * T) throw new Error('fire missed the notch');
-  c.flag('in-notch');
+  fl(c, 'in-notch');
 }
 export function* fireWades(c, { doorTorch = true } = {}) {
   yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
@@ -100,27 +112,29 @@ export function* fireWades(c, { doorTorch = true } = {}) {
   }
   yield* until(c, () => c.me.grounded, 0, 90, 'down in the lava');
   yield* walk(c, 36);                                  // into the breeze: it takes her off my head
-  c.flag('at-breeze');
-  yield* hold(c, () => !airOnFire(c) && airP(c).y + 28 <= 6 * T, 300, 'Air up the breeze');
-  for (let t = 0; c.ent('gem_fire').s.gone !== 1; t++) {   // my gem, over the lava, while she is up there
+  fl(c, 'at-breeze');
+  yield* hold(c, () => !airOnFire(c), 120, 'Air lifted off my head');
+  for (let t = 0; c.ent('gem_fire').s.gone !== 1; t++) {   // my gem, over the lava, while she rides up
     if (t > 90) throw new Error('fire missed his gem');
     yield t < 14 ? IN_JUMP : 0;
   }
   yield* until(c, () => c.me.grounded, 0, 90, 'back in the lava');
+  yield* hold(c, () => !airOnFire(c) && airP(c).y + 28 <= 6 * T, 300, 'Air up the breeze');
   yield* walk(c, 34.85);                               // out of the breeze, against the tunnel mouth
-  c.flag('waiting');
+  fl(c, 'waiting');
   yield* hold(c, () => galeOn(c), 600, 'the turbine');
   yield* hold(c, () => airOnFire(c), 600, 'Air back on my head');
   yield* walk(c, 30);                                  // back to the notch, under her door
-  c.flag('home-run');
+  fl(c, 'home-run');
   // up the gale with her, past the torch: her door wants it lit as well as the turbine
   yield* until(c, () => c.tx < 29.3, IN_LEFT, 60, 'into the gale');
   if (doorTorch) yield* keepAt(c, 26.6 * T, () => c.ent('torch').s.on === 1, 300, 'the torch');
-  c.flag('lit');
-  yield* keepAt(c, 28.6 * T, () => c.has('air-home'), 300, 'Air at her door');
-  // into the niche behind her: my door is the near one
-  yield* until(c, () => c.me.grounded && c.bottom === 3 * T && c.tx > 31.9, IN_RIGHT, 200, 'the niche');
-  yield* walk(c, 32);
+  fl(c, 'lit');
+  yield* keepAt(c, 28.6 * T, () => c.ent('door').s.open >= 60 && c.bottom < 3 * T - 2, 300, 'the door to open');
+  // into the niche first: my door is the far one
+  yield* until(c, () => c.me.grounded && c.bottom === 3 * T && c.tx > 32.4, IN_RIGHT, 200, 'the niche');
+  yield* walk(c, 33);
+  fl(c, 'fire-home');
 }
 export function* fire(c) {
   yield* fireFord(c);
@@ -140,25 +154,25 @@ export function* stepOffAhead(c, x) {
 }
 export function* airFord(c) {
   yield* hopOnto(c, 'fire');
-  yield* hold(c, () => c.has('ford'), 300, 'the far side of the ford');
-  yield* stepOffAhead(c, 7);
-  c.flag('air-off');
-  yield* hold(c, () => c.has('fire-on'), 300, 'Fire on my head');
+  yield* hold(c, () => has(c, 'ford'), 300, 'the far side of the ford');
+  yield* stepOffAhead(c, 8);
+  fl(c, 'air-off');
+  yield* hold(c, () => has(c, 'fire-on'), 300, 'Fire on my head');
 }
 export function* airSeam(c) {
-  yield* walk(c, 12.2);                                // to the end of the mist, Fire aboard
-  c.flag('at-seam');
-  yield* hold(c, () => c.has('seam'), 200, 'Fire in the notch');
+  yield* walk(c, 11.9);                                // to the end of the mist, Fire aboard
+  fl(c, 'at-seam');
+  yield* hold(c, () => has(c, 'seam'), 200, 'Fire in the notch');
   yield* hopOnto(c, 'fire');                           // onto his head; the lip stops an overshoot
   yield* keepAt(c, 13 * T + 14, () => c.me.x >= 13 * T + 2, 40, 'the open part of the notch');
   yield 0;
   yield* until(c, () => c.ent('gem_air').s.gone === 1, IN_JUMP, 40, 'my gem over the notch');
   yield* until(c, () => airOnFire(c), 0, 60, 'back on Fire');
-  c.flag('aboard');
-  yield* hold(c, () => c.has('run'), 600, 'the end of the lava run');
+  fl(c, 'aboard');
+  yield* hold(c, () => has(c, 'run'), 600, 'the end of the lava run');
   yield* stepOffAhead(c, 18);
-  c.flag('air-off2');
-  yield* hold(c, () => c.has('fire-on2'), 300, 'Fire on my head');
+  fl(c, 'air-off2');
+  yield* hold(c, () => has(c, 'fire-on2'), 300, 'Fire on my head');
 }
 export function* airClimbs(c) {
   yield* until(c, () => c.tx > 21.4, IN_RIGHT, 200, 'over the mist into the thermal');
@@ -166,22 +180,21 @@ export function* airClimbs(c) {
 }
 export function* airFlies(c, dropAt = 26.0, waitAt = 29.0) {
   yield* until(c, () => c.tx > dropAt, IN_RIGHT | IN_JUMP, 300, 'over the hole');
-  c.flag('drop');
-  yield* keepAt(c, waitAt * T, () => c.has('in-notch'), 200, 'Fire in the notch', IN_JUMP);
+  fl(c, 'drop');
+  yield* keepAt(c, waitAt * T, () => has(c, 'in-notch'), 200, 'Fire in the notch', IN_JUMP);
   yield* until(c, () => airOnFire(c), IN_RIGHT | IN_JUMP, 300, 'down on Fire');
 }
 export function* airRidesToBank(c) {
-  yield* hold(c, () => c.has('at-breeze') && c.bottom < 3 * T, 300, 'the breeze to lift me');
+  yield* hold(c, () => has(c, 'at-breeze') && c.bottom < 3 * T, 300, 'the breeze to lift me');
   yield* keepAt(c, 35 * T + 16, () => c.ent('turbine').s.on === 1, 200, 'the turbine');
-  yield* hold(c, () => c.has('waiting'), 300, 'Fire out of the breeze');
+  yield* hold(c, () => has(c, 'waiting'), 300, 'Fire out of the breeze');
   // down the column against the face, onto Fire
   yield* keepAt(c, fireP(c).x + 11, () => airOnFire(c), 400, 'down on Fire', IN_JUMP);
   // up the gale (it lifts me off his head), and into my door once he has lit the torch
-  yield* hold(c, () => c.has('home-run'), 600, 'the notch');
-  yield* keepAt(c, 28.5 * T, () => c.has('lit') && c.bottom < 2.2 * T && c.ent('door').s.open >= 60, 600, 'the door open');
-  yield* until(c, () => c.me.grounded && c.bottom === 3 * T && c.tx > 32.9, IN_RIGHT | IN_JUMP, 200, 'my door');
-  c.flag('air-home');
-  yield* walk(c, 33);
+  yield* hold(c, () => has(c, 'home-run'), 600, 'the notch');
+  yield* keepAt(c, 28.5 * T, () => c.bottom < 2.2 * T && fireP(c).x > 32.4 * T && fireP(c).y + 30 === 3 * T, 900, 'Fire through the door');
+  yield* until(c, () => c.me.grounded && c.bottom === 3 * T && c.tx > 31.6, IN_RIGHT | IN_JUMP, 200, 'my door');
+  yield* walk(c, 32);
 }
 export function* air(c) {
   yield* airFord(c);
@@ -196,13 +209,13 @@ export function* air(c) {
 /** Air hovers at the right edge of the thermal, at the very top, and stays there. */
 function* airHoversAtTheTop(c) {
   yield* airFord(c); yield* airSeam(c); yield* airClimbs(c);
-  c.flag('top');
+  fl(c, 'top');
   yield* keepAt(c, 23 * T - 11, () => false, 4000, 'forever');
 }
 /** Fire walks off the hovering Air's head toward the notch: the hole is wider than his fall. */
 function* fireStepsOffAtTheTop(c) {
   yield* fireFord(c); yield* fireSeam(c);
-  yield* hold(c, () => c.has('top') && airP(c).x + 20 >= 23 * T - 2, 1500, 'Air at the edge of the thermal');
+  yield* hold(c, () => has(c, 'top') && airP(c).x + 20 >= 23 * T - 2, 1500, 'Air at the edge of the thermal');
   yield* until(c, () => c.me.grounded && c.bottom > 6 * T, IN_RIGHT, 300, 'somewhere to land');
   if (c.bottom !== 13 * T) throw new Error(`fire fell short of the notch, into the hole (landed at x ${c.tx.toFixed(1)}, y ${(c.bottom / T).toFixed(0)})`);
   yield* fireWades(c);
@@ -216,7 +229,7 @@ function* airBoostsFromTheCellar(c) {
   for (let i = 0; i < 6; i++) {
     yield* walk(c, 28.8);
     yield* hold(c, () => fireOnAir(c), 400, 'Fire on my head');
-    c.flag('jump' + i);
+    fl(c, 'jump' + i);
     for (let t = 0; t < 16; t++) yield IN_JUMP;
     yield* until(c, () => c.me.grounded, 0, 120, 'down again');
     if (fireP(c).y + 30 === 13 * T) { yield* hold(c, () => false, 3000, 'the rest'); }
@@ -228,7 +241,7 @@ function* fireBoostsFromTheCellar(c) {
   yield* hold(c, () => airP(c).grounded && airP(c).y + 28 === 21 * T, 1500, 'the cellar on her head');
   for (let i = 0; i < 6; i++) {
     if (!fireOnAir(c)) { yield* until(c, () => c.me.grounded, 0, 120, 'the floor'); yield* hopOnto(c, 'air'); }
-    yield* hold(c, () => c.has('jump' + i), 600, 'her jump');
+    yield* hold(c, () => has(c, 'jump' + i), 600, 'her jump');
     yield* until(c, () => airP(c).vy > -1.5 + i * 0.5, 0, 40, 'the top of her jump');
     for (let t = 0; t < 16; t++) yield IN_JUMP | IN_RIGHT;
     yield* until(c, () => c.me.grounded, IN_RIGHT, 120, 'landing');
@@ -242,16 +255,11 @@ function* fireBoostsFromTheCellar(c) {
 function* airTriesASecondFlight(c) {
   yield* airFord(c); yield* airSeam(c); yield* airClimbs(c);
   yield* until(c, () => c.tx > 26.0, IN_RIGHT | IN_JUMP, 300, 'over the hole');
-  c.flag('drop');
+  fl(c, 'drop');
   yield* keepAt(c, 26 * T, () => c.me.grounded, 600, 'down into the cellar');
-  for (let t = 0; t < 600 && c.tx > 1.6; t++) yield IN_LEFT;   // home along the cellar
-  for (let i = 0; i < 2; i++) {                                 // up the two ledges at x 1
-    for (let t = 0; t < 14; t++) yield IN_JUMP;
-    yield* until(c, () => c.me.grounded, 0, 90, 'a ledge');
-  }
+  yield* backToTheStart(c);
   // and over the lava ford alone, as far as a run and a jump under the low roof will carry her
-  yield* walk(c, 2);
-  for (let t = 0; t < 120; t++) yield IN_RIGHT | (c.tx > 2.4 && t < 40 ? IN_JUMP : 0);
+  for (let t = 0; t < 120; t++) yield IN_RIGHT | (c.tx > 3.3 && t < 60 ? IN_JUMP : 0);
   yield* walk(c, 8);
   throw new Error('air crossed the ford alone');
 }
@@ -265,12 +273,12 @@ function* fireCarriesAirUnderTheTurbine(c) {
   yield* fireFord(c); yield* fireSeam(c); yield* fireDrops(c);
   yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
   yield* walk(c, 34.85);
-  c.flag('under-turbine');
+  fl(c, 'under-turbine');
   yield* hold(c, () => false, 3000, 'the turbine');
 }
 function* airJumpsForTheTurbine(c) {
   yield* airFord(c); yield* airSeam(c); yield* airClimbs(c); yield* airFlies(c);
-  yield* hold(c, () => c.has('under-turbine'), 600, 'under the turbine');
+  yield* hold(c, () => has(c, 'under-turbine'), 600, 'under the turbine');
   for (let i = 0; i < 5; i++) {
     yield 0;
     for (let t = 0; t < 30; t++) yield IN_JUMP;
