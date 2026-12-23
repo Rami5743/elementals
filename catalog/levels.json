@@ -3323,6 +3323,39 @@
   ]
  },
  {
+  "id": "blink",
+  "name": "Blink",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 5100,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-gate-opens-only-as-its-lift-leaves",
+  "ideas": [
+   "gate-opens-as-its-lift-leaves",
+   "slow-door-outlives-its-signal",
+   "machine-strands-operator"
+  ],
+  "order": 467,
+  "line": "a gate that is open only while its lift is leaving. Each key here brings a lift and, when it is let go, opens the gate at that lift's foot, and the same letting-go sends the lift away. So you get off a lift, or onto one, in the two seconds after somebody lets go of it, never while it waits for you.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "ent:turbine",
+   "opt:invert:door",
+   "opt:invert:elevator",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "borrowed_ice",
   "name": "Borrowed Ice",
   "source": "mine",

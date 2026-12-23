@@ -1,0 +1,204 @@
+{
+ "id": "blink",
+ "name": "Blink",
+ "order": 467,
+ "description": "The key that brings the lift down is the key whose letting go opens the door at the bottom.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "air"
+  ]
+ ],
+ "parTicks": 5100,
+ "hints": [
+  "Watch the two doors in each gateway. While a key is held one of them is shut, and while it is free the other is. Only the change gets you through.",
+  "Holding a key brings its lift; letting go opens the gate at its foot for two seconds, and sends the lift away. Be on the lift (or right at the gate) before the key is let go.",
+  "Water lets Fire and Air down. Then Fire's one letting-go lets Water off the well lift and Air onto the hoist. In the loft, Air holds the hoist down for each of the others and lets go."
+ ],
+ "tiles": [
+  "########################################",
+  "###############.#############.##########",
+  "###############.#############.##########",
+  "###############.#############.##########",
+  "###############.#############.##########",
+  "###############.#############.##########",
+  "###############.#############.##########",
+  "###############.#############.##########",
+  "#...............#############..........#",
+  "#...............#############..........#",
+  "#...............#############..........#",
+  "###=##########..#############..#########",
+  "###.##########.................#########",
+  "###W##########.................#########",
+  "##############.................#########",
+  "##############.................#########",
+  "##############.................#########",
+  "##############.###=###########.#########",
+  "##################.###########.#########",
+  "##################L#####################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   6,
+   10
+  ],
+  "air": [
+   9,
+   10
+  ],
+  "fire": [
+   12,
+   10
+  ]
+ },
+ "entities": [
+  {
+   "id": "lift",
+   "type": "elevator",
+   "x": 14,
+   "y": 11,
+   "w": 1,
+   "path": [
+    [
+     14,
+     11
+    ],
+    [
+     14,
+     17
+    ]
+   ],
+   "speed": 1
+  },
+  {
+   "id": "wellPort",
+   "type": "door",
+   "x": 15,
+   "y": 1,
+   "h": 16
+  },
+  {
+   "id": "wellShutter",
+   "type": "door",
+   "x": 15,
+   "y": 12,
+   "h": 5,
+   "invert": true
+  },
+  {
+   "id": "hoist",
+   "type": "elevator",
+   "x": 30,
+   "y": 18,
+   "w": 1,
+   "path": [
+    [
+     30,
+     18
+    ],
+    [
+     30,
+     11
+    ]
+   ],
+   "speed": 0.8,
+   "invert": true
+  },
+  {
+   "id": "loadPort",
+   "type": "door",
+   "x": 29,
+   "y": 1,
+   "h": 16
+  },
+  {
+   "id": "loadShutter",
+   "type": "door",
+   "x": 29,
+   "y": 12,
+   "h": 5,
+   "invert": true
+  },
+  {
+   "id": "keyWater",
+   "type": "plate",
+   "x": 3,
+   "y": 12,
+   "targets": [
+    "lift",
+    "wellPort",
+    "wellShutter"
+   ]
+  },
+  {
+   "id": "keyFire",
+   "type": "plate",
+   "x": 18,
+   "y": 18,
+   "targets": [
+    "lift",
+    "wellPort",
+    "wellShutter",
+    "hoist",
+    "loadPort",
+    "loadShutter"
+   ]
+  },
+  {
+   "id": "keyAir",
+   "type": "turbine",
+   "x": 38,
+   "y": 10,
+   "targets": [
+    "hoist",
+    "loadPort",
+    "loadShutter"
+   ]
+  },
+  {
+   "type": "sign",
+   "x": 4,
+   "y": 8,
+   "text": "Each gate opens only as its key is let go."
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 38,
+   "y": 8
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 33,
+   "y": 9
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 34,
+   "y": 9
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 36,
+   "y": 9
+  }
+ ]
+}
