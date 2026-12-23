@@ -220,7 +220,7 @@ const earthOnTheKey = function* (c) {
   }
   if (c.bottom !== LOFT) throw new Error('earth never got up the breeze');
   c.flag('earth_in_loft');
-  yield* go(c, 17);                        // onto the key plate: the gate opens while he stands there
+  yield* go(c, 17);                        // through the slot to the key plate: its floor is Air's mist
   yield* until(c, () => c.has('holder_ready'), 0, 1500, 'a partner under the gate');
   yield* go(c, 11);
   yield* dropDown(c);
@@ -274,7 +274,7 @@ export const solutions = {
           maxTicks: 3000,
         },
         {
-          name: 'Earth holds the key plate while Water holds the gate at the sludge',
+          name: 'Earth rides Air up the breeze to stand on the key plate himself, and Water holds the gate',
           scripts: { fire: fireGoesHome, water: waterHoldsTheGate, earth: earthOnTheKey, air: airLiftsEarth },
         },
       ],

@@ -13,9 +13,9 @@
  ],
  "parTicks": 4200,
  "hints": [
-  "The stone is in the crawl above the flame floor. Who can get up there, and who has to go first?",
-  "Water opens a flame floor by touching it, and from her room she can only touch it from underneath.",
-  "Air carries Fire up to melt the ice, then Earth to push the stone onto the flame floor. That opens Water's door: she springs the floor, catches the stone and wades it to the plate."
+  "Only Water can put out the flames under the stone, and from her room she can only reach them from underneath.",
+  "Whatever stands on flames lands on Water's head when she puts them out. She cannot hand it on: only a low ceiling takes it off her.",
+  "Air takes Fire up first to melt the ice, then Earth to push the stone into the shaft. Water catches it and wades it to the hatch; Air, waiting underneath, carries it over her mist to the key."
  ],
  "tiles": [
   "########################################",
@@ -31,7 +31,7 @@
   "######.###.###################.##..===.#",
   "######.###......#..............##......#",
   "######.###.....................##..===.#",
-  "######.###.##.####VVVVVVVVVVVV###......#",
+  "######.###.##.##V#VVVVVVVVVVVV###......#",
   "######.###.##.###################..===.#",
   "#......................................#",
   "#..................................===.#",
