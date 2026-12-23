@@ -1,0 +1,149 @@
+{
+ "id": "catchment",
+ "name": "Catchment",
+ "order": 470,
+ "description": "Only Water can open the flame floor, and only from underneath: whatever it holds lands on her.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 3600,
+ "hints": [
+  "The stone is in the crawl above the flame floor. Who can get up there, and who has to go first?",
+  "Water opens a flame floor by touching it, and from her room she can only touch it from underneath.",
+  "Air carries Fire up to melt the ice, then Earth to push the stone onto the flame floor. That opens Water's door: she springs the floor, catches the stone and wades it to the plate."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "######......############################",
+  "######......############################",
+  "######...........#######################",
+  "######.###.#####.#######################",
+  "######.###.#####...............##......#",
+  "######.###.#####.......................#",
+  "######.###.#####WWWWWWWWWWWWWW#WW##....#",
+  "######.###.######################..##..#",
+  "######.###.######################......#",
+  "######.###.######################....###",
+  "######.###.######################......#",
+  "######.###.########################....#",
+  "#......................................#",
+  "#...................................####",
+  "#...................................####",
+  "#####S##################################",
+  "########################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "earth": [
+   8,
+   17
+  ],
+  "fire": [
+   10,
+   17
+  ],
+  "air": [
+   12,
+   17
+  ],
+  "water": [
+   14,
+   17
+  ]
+ },
+ "entities": [
+  {
+   "id": "thermal",
+   "type": "fan",
+   "x": 6,
+   "y": 3,
+   "h": 15,
+   "strength": 1.54
+  },
+  {
+   "id": "cage",
+   "type": "ice",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "id": "flame",
+   "type": "firewall",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "id": "trap",
+   "type": "plate",
+   "x": 16,
+   "y": 5,
+   "weight": "heavy",
+   "targets": [
+    "wdoor"
+   ]
+  },
+  {
+   "id": "wdoor",
+   "type": "door",
+   "x": 22,
+   "y": 7,
+   "h": 2,
+   "latch": true
+  },
+  {
+   "id": "key",
+   "type": "plate",
+   "x": 30,
+   "y": 8,
+   "weight": "heavy",
+   "targets": [
+    "gate"
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 5,
+   "y": 15,
+   "h": 3
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 4,
+   "y": 16
+  }
+ ]
+}
