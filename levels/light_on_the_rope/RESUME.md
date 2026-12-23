@@ -6,13 +6,12 @@ one, so the winch hauls the crate only with both of them on its seat, the plank 
 Air AND the crate, and the long rope lifts Air with the crate alone (Water home freezes Air's tunnel).
 
 ## Passes
-check: no problems, 19.8 s, 2/2 gems. Crate now crosses the iced tunnel (west, under Water's hall) to the long rope's hook; Air reaches the seat by an upper passage. Winch (pulley, seat on Water's side x3-4, hook with
-crate in a pit at x15 on Air's side, range 2) + catch door under the raised hook; plank with a step at
-x10 between the pans (crate can never reach Water's pan); locks; trap at the top; long rope + brake.
-Generator copy: levels/light_on_the_rope/.gen.mjs.txt (remove before finishing).
+check: no problems, 21.1 s (par 45 s), 2/2 gems, five shortcuts fail for the right reasons. novelty:
+PASS (invented, each-lift-takes-a-different-pair, added to tools/ideas.mjs). meta.json written.
 
 ## Fails
-Water gem at 1,7 not taken. Solve time 14.7 s (< 20 s): needs another real phase.
+Nothing in check. Not yet written: NOTES.md, recovery.mjs; build + catalog not run.
 
 ## Next
-Gem placement (tools/gem-spots.mjs), then a further phase; NOTES.md, shortcuts, recovery.mjs.
+NOTES.md, recovery.mjs (mistakes: Water leaves the winch early; crate pushed onto the thawed pool; Air on
+the wrong side; Air lands on the raised crate), review checklist, tools/build.mjs + tools/catalog.mjs.

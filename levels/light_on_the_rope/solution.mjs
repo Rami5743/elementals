@@ -8,9 +8,10 @@
 //   2. the plank lifts Water only with Air AND the crate on its other pan; at the top she is held
 //      until she goes home, and her door is the freeze pad that ices Air's tunnel;
 //   3. the long rope lifts Air with the crate alone, which the plank has just carried down to it.
-import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, runJump, until, wait } from '../../kit.mjs';
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, leap, runJump, until, wait } from '../../kit.mjs';
 
 const crate = (c) => c.ent('crate').s;
+const P = (c, el) => c.player(el);
 
 /** Jump with right held: the body slides into the one-tile opening to the right as it passes it. */
 function* hopInto(c, toX) {
@@ -69,10 +70,104 @@ const water = function* (c) {
   c.flag('water home');
 };
 
+// ---- shortcuts that must fail ------------------------------------------------------------------
+
+/** Water alone on the winch's seat: she weighs what the crate weighs, so nothing moves. */
+const waterHaulsAlone = function* (c) {
+  yield* go(c, 3.5);
+  yield* wait(c, 900);
+  if (!winchDown(c)) throw new Error('the winch did not move under Water alone (she only ties with the crate)');
+};
+/** Air alone on the winch's seat: half a body. */
+const airHaulsAlone = function* (c) {
+  yield* go(c, 16.5);
+  yield* leap(c, 14, 14);
+  yield* go(c, 11);
+  yield* leap(c, 10.5, 14);
+  yield* go(c, 9);
+  yield* go(c, 3.5);
+  yield* wait(c, 900);
+  if (!winchDown(c)) throw new Error('the winch did not move under Air alone (half a body against the crate)');
+};
+const idle = function* (c) { yield* wait(c, 1200); };
+
+/** The plank without the crate: Air on the right pan, Water on the left. They tie. */
+const airOnPlank = function* (c) {
+  yield* go(c, 16.5);
+  yield* leap(c, 14, 14);
+  yield* go(c, 12.5);
+  yield* wait(c, 900);
+};
+const waterOnPlank = function* (c) {
+  yield* go(c, 8.6);
+  yield* until(c, () => c.bottom <= 3 * TILE + 1, 0, 900, 'the top of the plank (Air alone only ties with her)');
+};
+
+/** Water climbs to her door from Air's head on the left pan. */
+const airLadder = function* (c) {
+  yield* go(c, 16.5);
+  yield* leap(c, 14, 14);
+  yield* go(c, 11);
+  yield* leap(c, 10.5, 14);
+  yield* go(c, 8.0);
+  c.flag('ladder');
+  yield* wait(c, 1200);
+};
+const waterClimbs = function* (c) {
+  yield* go(c, 7);
+  yield* until(c, () => c.has('ladder'), 0, 900, 'Air on the left pan');
+  yield* wait(c, 30);
+  yield* climbOnto(c, 'air');                    // onto Air's head
+  if (c.bottom > P(c, 'air').y + 1) throw new Error('Water did not get onto Air');
+  let best = 99;
+  for (let i = 0; i < 3; i++) {                  // straight up the shaft, as high as she can
+    yield 0;
+    for (let t = 0; t < 70; t++) { yield t < 30 ? IN_JUMP : 0; best = Math.min(best, c.bottom / TILE); }
+  }
+  yield* go(c, 6);
+  if (c.bottom > 3 * TILE + 1) throw new Error(`from Air's head Water's feet reach row ${best.toFixed(2)}, short of her door's floor (row 3)`);
+};
+
+/** Air takes the crate down the plank with nobody on the left pan (lock A holds the right pan). */
+const airSinksWithCrate = function* (c) {
+  yield* go(c, 16.5);
+  yield* leap(c, 14, 14);
+  yield* go(c, 11);
+  yield* leap(c, 10.5, 14);
+  yield* go(c, 9);
+  yield* go(c, 4.0);
+  yield* until(c, () => winchDown(c), 0, 1500, 'the crate hauled up');
+  yield* leap(c, 6, 14);
+  yield* go(c, 9);
+  yield* leap(c, 10.5, 14);
+  yield* go(c, 13.5);
+  yield* leap(c, 17, 16);
+  yield* until(c, () => crate(c).x <= 11 * TILE + 1, IN_LEFT, 600, 'the crate onto the right pan');
+  yield* wait(c, 300);
+  if (c.bottom < 15 * TILE - 1) throw new Error('the right pan stayed up: nobody on the left pan');
+};
+const waterHoldsThenWanders = function* (c) {
+  yield* go(c, 2.95);
+  yield* until(c, () => crate(c).x <= 14 * TILE, 0, 2000, 'the crate off the hook');
+  yield* leap(c, 6, 14);
+  yield* go(c, 6.5);                             // stays off the left pan
+  yield* wait(c, 900);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
-    { elements: ['water', 'air'], scripts: { water, air } },
+    {
+      elements: ['water', 'air'],
+      scripts: { water, air },
+      shortcuts: [
+        { name: 'Water hauls the winch alone', scripts: { water: waterHaulsAlone, air: idle }, maxTicks: 1500 },
+        { name: 'Air hauls the winch alone', scripts: { water: idle, air: airHaulsAlone }, maxTicks: 1800 },
+        { name: 'The plank without the crate', scripts: { water: waterOnPlank, air: airOnPlank }, maxTicks: 1500 },
+        { name: 'Water climbs to her door on Air\'s head', scripts: { water: waterClimbs, air: airLadder }, maxTicks: 2000 },
+        { name: 'Air rides the plank down with the crate and nobody on the left', scripts: { water: waterHoldsThenWanders, air: airSinksWithCrate }, maxTicks: 3000 },
+      ],
+    },
   ],
   roles: {
     'water,air': {

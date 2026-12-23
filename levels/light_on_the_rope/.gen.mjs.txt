@@ -35,10 +35,10 @@ for (const y of [7, 8, 9, 10, 11, 12, 13, 14]) for (const x of RP) E.push({ id: 
 doors('trap', LP, 4, { invert: true });            // the top of the left pan keeps whoever reaches it
 for (const x of LP) E.push({ id: `top${x}`, type: 'plate', x, y: 2, targets: ids('trap', 2) });
 // the winch: its seat (first platform) on Water's side starts up; its hook, with the crate, starts down
-E.push({ id: 'winch', type: 'pulley', x: SEAT1[0], y: 9, w: 2, to: [HOOK1, 11, 1], range: 2 });
+E.push({ id: 'winch', type: 'pulley', x: SEAT1[0], y: 9, w: 2, to: [HOOK1, 11, 1], range: 2, speed: 1 });
 E.push({ id: 'crate', type: 'box', x: HOOK1, y: 10 });
 // the long rope: hook at the end of the iced tunnel, seat below Air's ledge
-E.push({ id: 'rope', type: 'pulley', x: HOOK2, y: 15, w: 1, to: [SEAT2, 14], range: 5 });
+E.push({ id: 'rope', type: 'pulley', x: HOOK2, y: 15, w: 1, to: [SEAT2, 14], range: 5, speed: 1 });
 E.push({ id: 'brake', type: 'door', x: HOOK2, y: 15, w: 1, h: 1 });
 for (const y of [13, 12, 11, 10, 9, 8]) E.push({ id: `seat${y}`, type: 'plate', x: SEAT2, y, targets: ['brake'] });
 E.push({ id: 'pad', type: 'freezepad', x: 6, y: 2, targets: ['ice'] });
@@ -53,7 +53,7 @@ const level = {
   order: 474,
   description: 'On the plank Air weighs as much as Water. On a rope she weighs half.',
   supports: [['water', 'air']],
-  parTicks: 3600,
+  parTicks: 2700,
   hints: [
     'Three balances, one crate. Try each of you on each, with and without the crate.',
     'On a rope Air weighs half: the crate lifts her, but she needs Water to lift the crate. On the plank all three weigh the same.',

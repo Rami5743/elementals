@@ -9,7 +9,7 @@
    "air"
   ]
  ],
- "parTicks": 3600,
+ "parTicks": 2700,
  "hints": [
   "Three balances, one crate. Try each of you on each, with and without the crate.",
   "On a rope Air weighs half: the crate lifts her, but she needs Water to lift the crate. On the plank all three weigh the same.",
@@ -531,7 +531,8 @@
     11,
     1
    ],
-   "range": 2
+   "range": 2,
+   "speed": 1
   },
   {
    "id": "crate",
@@ -549,7 +550,8 @@
     20,
     14
    ],
-   "range": 5
+   "range": 5,
+   "speed": 1
   },
   {
    "id": "brake",
