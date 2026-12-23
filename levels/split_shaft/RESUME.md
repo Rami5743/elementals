@@ -8,11 +8,11 @@ onto it. Air's turbine below (hold only) opens the door for Fire's first pass up
 room above opens it for Air's pass; each then has to let go so the door can shut again.
 
 ## Passes
-Probes (scratchpad): rider stops under a shut door; rider riding down is set on its top; the empty lift
-picks up whoever stands on the shut door. The rolling-stone draft was dropped (owner-parks-the-runaway).
+check: no problems (solved in 51.4 s, both needed, computer partners finish). No gems yet.
 
 ## Fails
-level.json validates; solution.mjs is still the starter (Fire + Water), so check fails.
+Nothing in check. Missing: gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json, hints.
 
 ## Next
-Generator for level.json, then the solution as companions.
+Faster lift (most of the 51 s is waiting), gems via tools/gem-spots.mjs, shortcut: Fire slipping into
+room A while riding up through the open door.
