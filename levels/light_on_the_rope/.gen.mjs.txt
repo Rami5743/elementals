@@ -2,25 +2,25 @@ import fs from 'node:fs';
 const OUT = '/home/user/elementals/.claude/worktrees/agent-aa4d7a3dec67f4fb5/levels/light_on_the_rope/level.json';
 const g = Array.from({ length: 22 }, () => Array(40).fill('#'));
 const open = (x0, x1, y0, y1, ch = '.') => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) g[y][x] = ch; };
-// plank x8-13: left half x8-10 (x10 is inside the pillar above the pan), right half x11-13
+// plank x8-13: left half x8-10 (x10 sits under the step), right half x11-13
 const LP = [8, 9], LH = [8, 9, 10], RP = [11, 12, 13];
-const HOOK1 = 15, SEAT1 = [3, 4], HOOK2 = 10, SEAT2 = 21;
+const HOOK1 = 15, SEAT1 = [3, 4], HOOK2 = 5, SEAT2 = 20;
 open(1, 9, 6, 8);              // Water's hall
-open(11, 19, 6, 8);            // Air's hall
+open(11, 18, 6, 8);            // Air's hall
 open(8, 10, 9, 9);             // plank row
+open(10, 10, 6, 7);            // the gap over the step between the halls (no crate climbs a step)
 open(8, 9, 2, 8);              // left shaft (left pan level row 9, top row 3)
-open(10, 10, 6, 7);            // the hole through the pillar (a step up: no crate)
 open(6, 7, 1, 2);              // Water's alcove: her door and the pad
 open(11, 13, 9, 15);           // right shaft (pan level row 9, bottom row 15)
-open(HOOK1, HOOK1, 9, 11);     // short rope: hook (crate) 11 -> 9
-open(SEAT1[0], SEAT1[1], 9, 11); // short rope: seat 9 -> 11
-open(HOOK2, HOOK2, 14, 20);    // long rope: hook 15 -> 20, under the pillar
-open(14, 14, 12, 14);          // the pit's east end, below the tunnel mouth
-open(15, 20, 13, 13);          // tunnel to the seat, floor row 14
-open(15, 15, 12, 12);          // its mouth is two tiles high
-open(SEAT2, SEAT2, 9, 15);     // long rope: seat 15 -> 10
-open(22, 23, 8, 9);            // Air's ledge, floor row 10
-g[14][16] = 'W'; g[14][17] = 'W';
+open(HOOK1, HOOK1, 9, 11);     // the winch: hook (crate) 11 -> 9
+open(SEAT1[0], SEAT1[1], 9, 11); // the winch: seat 9 -> 11
+open(5, 10, 14, 14);           // the iced tunnel west under Water's hall, one tile high, floor row 15
+open(HOOK2, HOOK2, 15, 20);    // the long rope: hook at the tunnel's west end, 15 -> 20
+open(14, 14, 11, 12);          // the upper passage from the pit: its mouth is two tiles high
+open(15, 19, 12, 12);          // ...then one tile high, floor row 13
+open(SEAT2, SEAT2, 8, 14);     // the long rope: seat 14 -> 9 (a tile below the passage floor)
+open(21, 22, 7, 8);            // Air's ledge, floor row 9
+g[15][7] = 'W'; g[15][8] = 'W';
 const tiles = g.map((r) => r.join(''));
 for (const r of tiles) if (r.length !== 40) throw new Error('len');
 const E = [];
@@ -34,22 +34,19 @@ for (const y of [5, 6, 7, 8]) for (const x of LP) E.push({ id: `foot${x}_${y}`, 
 for (const y of [7, 8, 9, 10, 11, 12, 13, 14]) for (const x of RP) E.push({ id: `vane${x}_${y}`, type: 'turbine', x, y, targets: ids('lockB', 3) });
 doors('trap', LP, 4, { invert: true });            // the top of the left pan keeps whoever reaches it
 for (const x of LP) E.push({ id: `top${x}`, type: 'plate', x, y: 2, targets: ids('trap', 2) });
-// the short rope: its seat (first platform) starts up, its hook starts down in a pit with the crate
+// the winch: its seat (first platform) on Water's side starts up; its hook, with the crate, starts down
 E.push({ id: 'winch', type: 'pulley', x: SEAT1[0], y: 9, w: 2, to: [HOOK1, 11, 1], range: 2 });
 E.push({ id: 'crate', type: 'box', x: HOOK1, y: 10 });
-// once the crate is up, a door shuts in the hook's own row under it, so nothing can dip it again
-E.push({ id: 'catch', type: 'door', x: HOOK1, y: 9, w: 1, h: 1, invert: true });
-E.push({ id: 'hookplate', type: 'plate', x: HOOK1, y: 8, targets: ['catch'] });
-// the long rope: hook at the pit floor, seat below Air's ledge
-E.push({ id: 'rope', type: 'pulley', x: HOOK2, y: 15, w: 1, to: [SEAT2, 15], range: 5 });
+// the long rope: hook at the end of the iced tunnel, seat below Air's ledge
+E.push({ id: 'rope', type: 'pulley', x: HOOK2, y: 15, w: 1, to: [SEAT2, 14], range: 5 });
 E.push({ id: 'brake', type: 'door', x: HOOK2, y: 15, w: 1, h: 1 });
-for (const y of [14, 13, 12, 11, 10, 9]) E.push({ id: `seat${y}`, type: 'plate', x: SEAT2, y, targets: ['brake'] });
+for (const y of [13, 12, 11, 10, 9, 8]) E.push({ id: `seat${y}`, type: 'plate', x: SEAT2, y, targets: ['brake'] });
 E.push({ id: 'pad', type: 'freezepad', x: 6, y: 2, targets: ['ice'] });
-E.push({ id: 'ice', type: 'pool', x: 16, y: 14, w: 2, duration: 100000 });
+E.push({ id: 'ice', type: 'pool', x: 7, y: 15, w: 2, duration: 100000 });
 E.push({ type: 'exit', element: 'water', x: 6, y: 1 });
-E.push({ type: 'exit', element: 'air', x: 23, y: 8 });
+E.push({ type: 'exit', element: 'air', x: 22, y: 7 });
 E.push({ type: 'gem', element: 'water', x: 1, y: 7 });
-E.push({ type: 'gem', element: 'air', x: 20, y: 13 });
+E.push({ type: 'gem', element: 'air', x: 18, y: 6 });
 const level = {
   id: 'light_on_the_rope',
   name: 'Light on the Rope',
@@ -60,10 +57,10 @@ const level = {
   hints: [
     'Three balances, one crate. Try each of you on each, with and without the crate.',
     'On a rope Air weighs half: the crate lifts her, but she needs Water to lift the crate. On the plank all three weigh the same.',
-    'Haul the crate up together, ride Water up the plank against Air and the crate, then let the crate lift Air.',
+    'Haul the crate up together, ride Water up the plank against Air and the crate, then send the crate across the ice to lift Air.',
   ],
   tiles,
-  spawns: { water: [6, 8], air: [17, 8] },
+  spawns: { water: [7, 8], air: [17, 8] },
   entities: E,
 };
 fs.writeFileSync(OUT, JSON.stringify(level, null, 1) + '\n');

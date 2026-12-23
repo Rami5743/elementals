@@ -8,7 +8,7 @@
 //   2. the plank lifts Water only with Air AND the crate on its other pan; at the top she is held
 //      until she goes home, and her door is the freeze pad that ices Air's tunnel;
 //   3. the long rope lifts Air with the crate alone, which the plank has just carried down to it.
-import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, leap, until, wait } from '../../kit.mjs';
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, runJump, until, wait } from '../../kit.mjs';
 
 const crate = (c) => c.ent('crate').s;
 
@@ -33,31 +33,36 @@ const air = function* (c) {
   yield* go(c, 9.3);
   yield* go(c, 4.0);
   yield* until(c, () => winchDown(c), 0, 1500, 'the crate hauled up');
-  // 2. back east, over the crate, and push it west onto the plank's right pan
+  // 2. back east, over the crate, and push it west onto the plank's right pan, up to the step
   yield* leap(c, 6, 14);                         // out of the seat's dip
   yield* go(c, 9);
   yield* leap(c, 10.5, 14);
   yield* go(c, 13.5);
-  yield* leap(c, 16.6, 14);                      // over the crate on the raised hook
+  yield* leap(c, 17, 16);                        // over the crate on the raised hook (not onto it)
+  yield* go(c, 18);
+  yield* jump(c, 0);                             // the gem under the roof
   yield* until(c, () => crate(c).x <= 11 * TILE + 1, IN_LEFT, 600, 'the crate onto the right pan');
   c.flag('loaded');
   yield* until(c, () => c.bottom >= 15 * TILE - 1, 0, 1500, 'the pit');
-  // 3. the crate west onto the long rope's hook, then east through the tunnel to the seat
-  yield* until(c, () => crate(c).x <= 10 * TILE + 1, IN_LEFT, 600, 'the crate onto the hook');
+  // 3. the crate west through the tunnel, over the ice, onto the long rope's hook
   yield* until(c, () => c.has('water home'), 0, 1500, 'Water home');
-  yield* go(c, 14);
-  yield* hopInto(c, 16);       // up into the tunnel
-  yield* go(c, 21);                              // across the ice and down onto the seat
-  yield* until(c, () => c.bottom <= 10 * TILE + 1, 0, 900, 'the top of the rope');
-  yield* go(c, 23);
+  yield* until(c, () => crate(c).x <= 5 * TILE + 1, IN_LEFT, 900, 'the crate onto the hook');
+  // back east over the ice, up into the passage, and down onto the seat
+  yield* go(c, 12.6);
+  yield* hopInto(c, 16);
+  yield* go(c, 20);
+  yield* until(c, () => c.bottom <= 9 * TILE + 1, 0, 900, 'the top of the rope');
+  yield* go(c, 22);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* go(c, 2.95);                            // onto the winch's seat: alone she only ties
   yield* until(c, () => c.has('loaded'), 0, 2000, 'the crate on the right pan');
-  // 2. the crate is off the hook: off the seat and onto the left pan
-  yield* leap(c, 6, 14);
+  // 2. the crate is off the hook: off the seat (her gem on the way) and onto the left pan
+  yield* leap(c, 2, 14);
+  yield* jump(c, 0);
+  yield* runJump(c, 1, 2.4, 5.5);                // back over the seat's dip
   yield* go(c, 8.6);
   yield* until(c, () => c.bottom <= 3 * TILE + 1, 0, 1500, 'the top of the plank');
   yield* go(c, 6);                               // home, on the pad: Air's tunnel freezes

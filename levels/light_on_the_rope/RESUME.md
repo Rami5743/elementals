@@ -6,7 +6,7 @@ one, so the winch hauls the crate only with both of them on its seat, the plank 
 Air AND the crate, and the long rope lifts Air with the crate alone (Water home freezes Air's tunnel).
 
 ## Passes
-check: solved in 14.7 s, no deaths, co-op tests pass. Winch (pulley, seat on Water's side x3-4, hook with
+check: no problems, 19.8 s, 2/2 gems. Crate now crosses the iced tunnel (west, under Water's hall) to the long rope's hook; Air reaches the seat by an upper passage. Winch (pulley, seat on Water's side x3-4, hook with
 crate in a pit at x15 on Air's side, range 2) + catch door under the raised hook; plank with a step at
 x10 between the pans (crate can never reach Water's pan); locks; trap at the top; long rope + brake.
 Generator copy: levels/light_on_the_rope/.gen.mjs.txt (remove before finishing).
