@@ -9,8 +9,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 4800,
+  "hints": [
+    "Watch the lift with the door shut: going up it stops under the door, coming down it sets you on top of it.",
+    "Air's turbine holds the door open from below and Fire's post holds it from above, and neither can ride through on their own key.",
+    "Fire lights the torch first, rides up while Air holds the door, then rides back down onto the shut door to reach his post."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -132,6 +136,13 @@
       "element": "fire",
       "x": 13,
       "y": 10
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 3,
+      "y": 16,
+      "text": "Shut, the door stops the lift: under it going up, on it going down."
     },
     {
       "id": "exit_fire",
