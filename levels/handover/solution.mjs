@@ -61,70 +61,73 @@ export function* hopOnto(c, partner, max = 200) {
 // ---------------------------------------------------------------- fire
 export function* fireFord(c) {
   yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
-  yield* walk(c, 7);                                   // over the ford, Air aboard
+  yield* walk(c, 6.6);                                 // to the end of the ford, Air aboard
   c.flag('ford');
   yield* hold(c, () => c.has('air-off'), 300, 'Air off my head');
 }
-export function* fireDownToPit(c) {
-  yield* until(c, () => c.me.grounded && c.bottom === 21 * T, IN_RIGHT, 600, 'the pit floor');
-  yield* walk(c, 13.2);
-  yield* hold(c, () => c.has('air-ready'), 900, 'Air under me');
-  yield* hopOnto(c, 'air');
+export function* fireMounts(c) {
+  yield* hopOnto(c, 'air');                            // now Fire rides Air
   c.flag('fire-on');
 }
-export function* fireRides(c) {
+export function* fireDrops(c) {
   yield* hold(c, () => c.has('drop'), 1500, 'the word to drop');
-  // walk off Air's head toward the notch, steering on the way down
-  yield* until(c, () => c.me.grounded && c.bottom === 12 * T, IN_RIGHT, 200, 'the notch');
+  // walk off Air's head toward the notch, steering on the way down; the face stops him over it
+  yield* until(c, () => c.me.grounded && (c.bottom === 13 * T || c.bottom === 21 * T), IN_RIGHT, 300, 'the notch');
+  if (c.bottom !== 13 * T) throw new Error('fire missed the notch');
   c.flag('in-notch');
 }
 export function* fireWades(c) {
   yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
-  yield* walk(c, 32);
+  yield* walk(c, 33);
   c.flag('at-bank');
   yield* hold(c, () => galeOn(c), 600, 'the gale');
-  yield* walk(c, 29.6);
+  yield* walk(c, 30.5);
   yield* hold(c, () => c.bottom < 3 * T, 300, 'the top of the gale');
-  yield* until(c, () => c.me.grounded && c.bottom === 4 * T, IN_RIGHT, 200, 'my ledge');
-  yield* walk(c, 34);
+  yield* until(c, () => c.me.grounded && c.bottom === 5 * T, IN_RIGHT, 200, 'my ledge');
+  yield* walk(c, 35);
 }
 export function* fire(c) {
   yield* fireFord(c);
-  yield* fireDownToPit(c);
-  yield* fireRides(c);
+  yield* fireMounts(c);
+  yield* fireDrops(c);
   yield* fireWades(c);
 }
 
 // ---------------------------------------------------------------- air
+/** Off Fire's head to the right, onto the shelf short of the thermal. */
+export function* stepOffAhead(c) {
+  for (let t = 0; t < 120; t++) {
+    if (c.me.grounded && c.bottom === 17 * T) return;
+    yield c.me.x < Math.max(fireP(c).x + 23, 7 * T + 4) ? IN_RIGHT : 0;
+  }
+  throw new Error('air did not get down ahead of Fire');
+}
 export function* airFord(c) {
   yield* hopOnto(c, 'fire');
   yield* hold(c, () => c.has('ford'), 300, 'the far side of the ford');
-  // off Fire's head, into the thermal, glide down into the hole
+  yield* stepOffAhead(c);
   c.flag('air-off');
-  yield* until(c, () => c.tx > 8.2, IN_RIGHT, 60, 'into the thermal');
-  yield* keepAt(c, 9 * T, () => c.bottom < 6 * T, 400, 'up the thermal');
-  yield* until(c, () => c.tx > 10.6, IN_RIGHT | IN_JUMP, 200, 'out of the thermal');
-  yield* keepAt(c, 10.6 * T, () => c.me.grounded, 600, 'the pit floor', IN_JUMP);
-  c.flag('air-ready');
-  yield* hold(c, () => c.has('fire-on'), 400, 'Fire on my head');
+  yield* hold(c, () => c.has('fire-on'), 300, 'Fire on my head');
 }
-export function* airFlies(c) {
-  yield* until(c, () => c.tx < 9.6, IN_LEFT, 120, 'into the thermal');
-  yield* keepAt(c, 9 * T, () => c.bottom < 4 * T && c.me.vy > -0.5, 1200, 'the top of the thermal');
-  yield* until(c, () => c.tx > 12.6, IN_RIGHT | IN_JUMP, 300, 'over the hole');
+export function* airClimbs(c) {
+  yield* until(c, () => c.tx > 9.4, IN_RIGHT, 120, 'into the thermal');
+  yield* keepAt(c, 10 * T, () => c.bottom < 4 * T && c.me.vy > -0.5, 1200, 'the top of the thermal');
+}
+export function* airFlies(c, dropAt = 13.0, waitAt = 13.6) {
+  yield* until(c, () => c.tx > dropAt, IN_RIGHT | IN_JUMP, 300, 'over the hole');
   c.flag('drop');
-  yield* until(c, () => c.has('in-notch'), IN_JUMP, 120, 'Fire in the notch');
+  yield* keepAt(c, waitAt * T, () => c.has('in-notch'), 200, 'Fire in the notch', IN_JUMP);
   yield* until(c, () => airOnFire(c), IN_RIGHT | IN_JUMP, 300, 'down on Fire');
 }
 export function* airRidesToBank(c) {
   yield* hold(c, () => c.has('at-bank'), 900, 'the bank');
-  yield* until(c, () => c.me.grounded && c.bottom === 9 * T, IN_RIGHT | IN_JUMP, 200, 'onto the bank');
-  yield* walk(c, 36);
-  yield* wait(c, 5);
+  yield* until(c, () => c.me.grounded && c.bottom === 10 * T, IN_RIGHT | IN_JUMP, 200, 'onto the bank');
+  yield* walk(c, 37);
   yield* walk(c, 38);
 }
 export function* air(c) {
   yield* airFord(c);
+  yield* airClimbs(c);
   yield* airFlies(c);
   yield* airRidesToBank(c);
 }
