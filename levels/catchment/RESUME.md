@@ -4,10 +4,10 @@
 Air ferries Fire, then Earth, up a thermal to the yard; Fire melts the ice that pins the stone and Earth pushes it down a one-tile crawl onto a flame floor, where its weight latches Water's door. Water can only touch the flame floor from underneath, so she always catches the stone herself and must wade it through her water duct to the heavy plate that opens the exits.
 
 ## What passes
-check: solved in 33.0 s, 4/4 gems, par 4200, no deaths, every player needed. Generator in scratchpad catchment/gen.mjs (copy gen.v4.mjs).
+check: solved in 33.0 s, 4/4 gems, par 4200, no deaths, every player needed; two shortcuts fail for the right reasons (early douse blocked by Water's latched door; Earth on the key + a holder at the gate blocked by the sludge). Generator: scratchpad catchment/gen.mjs (copy gen.v5.mjs).
 
 ## What fails
-Warnings only: false "can jump over ice cage" (it sits in a one-tile crawl); NOTES.md missing; no gems; no shortcuts scripted. Under 30 s and fairly linear.
+Warnings only: false "can jump over ice cage" (the kit's test falls down the drop shaft and walks along the hall); NOTES.md missing.
 
 ## Next
-Add a second phase with a real interlock (aim 30 s+), gems via tools/gem-spots.mjs, shortcut scripts, NOTES.md, meta.json, recovery.mjs.
+recovery.mjs, meta.json + idea key in tools/ideas.mjs, NOTES.md, novelty, review checklist, build + catalog.
