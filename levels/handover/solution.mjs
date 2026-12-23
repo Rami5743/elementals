@@ -92,13 +92,14 @@ export function* fireDrops(c) {
 }
 export function* fireWades(c) {
   yield* hold(c, () => airOnFire(c), 300, 'Air on my head');
-  yield* walk(c, 36);
+  yield* walk(c, 36.1);                                // against the bank
   c.flag('at-bank');
-  yield* hold(c, () => galeOn(c), 600, 'the gale');
-  yield* walk(c, 35.5);
-  yield* hold(c, () => c.bottom < 3 * T, 300, 'the top of the gale');
-  yield* until(c, () => c.me.grounded && c.bottom === 5 * T, IN_RIGHT, 200, 'my ledge');
-  yield* walk(c, 38);
+  yield* hold(c, () => galeOn(c), 600, 'the turbine');
+  yield* hold(c, () => airOnFire(c), 600, 'Air back on my head');
+  yield* walk(c, 30);                                  // back to the notch: the gale takes us up
+  yield* hold(c, () => c.bottom < 3.2 * T, 400, 'the top of the gale');
+  yield* until(c, () => c.me.grounded && c.bottom === 3 * T && c.tx > 32.9, IN_RIGHT, 200, 'the niche');
+  yield* walk(c, 33);
 }
 export function* fire(c) {
   yield* fireFord(c);
@@ -146,8 +147,15 @@ export function* airFlies(c, dropAt = 26.0, waitAt = 26.6) {
 export function* airRidesToBank(c) {
   yield* hold(c, () => c.has('at-bank'), 900, 'the bank');
   yield* until(c, () => c.me.grounded && c.bottom === 10 * T, IN_RIGHT | IN_JUMP, 200, 'onto the bank');
-  yield* walk(c, 37);
-  yield* walk(c, 38);
+  yield* walk(c, 38);                                  // the turbine
+  // back down onto Fire: off the edge, hugging the bank face
+  yield* until(c, () => !c.me.grounded, IN_LEFT, 60, 'off the bank');
+  yield* until(c, () => c.bottom > 10 * T + 4, 0, 30, 'below the bank top');
+  yield* keepAt(c, fireP(c).x + 11, () => airOnFire(c), 120, 'down on Fire');
+  yield* hold(c, () => fireP(c).x > 32.5 * T && fireP(c).y + 30 === 3 * T, 900, 'Fire at his door');
+  // off his head to the left, into her own door
+  yield* until(c, () => c.me.grounded && c.bottom === 3 * T, c.tx > 32.5 ? IN_LEFT : 0, 120, 'my door');
+  yield* walk(c, 32);
 }
 export function* air(c) {
   yield* airFord(c);
