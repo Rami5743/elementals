@@ -12,12 +12,14 @@
 // the door shuts. Fire rides the lift back down and is set down on the door: room A. He stands in
 // his lava on the post and the door opens again, and Air rides up through it to the gallery. Fire
 // steps off the post, the door shuts, he stands on it, and the empty lift collects him.
-import { FOREVER, IN_LEFT, IN_RIGHT, PHYSIQUE, TILE, go, goHome, leap, until } from '../../kit.mjs';
+import { FOREVER, IN_LEFT, IN_RIGHT, PHYSIQUE, TILE, companionScript, go, goHome, jump, leap, until, wait } from '../../kit.mjs';
 
 const SX = 19;
 const liftY = (c) => c.ent('lift').s.y;
 const liftAtBottom = (c) => liftY(c) >= 18 * TILE - 1;
 const liftAtTop = (c) => liftY(c) <= 5 * TILE + 1;
+/** The loop lift is on its way up (its state says where it is heading; `vy` stays 0 for lifts). */
+const liftRising = (c) => c.ent('lift').s.dir === 1 && !liftAtBottom(c);
 const doorOpen = (c) => c.ent('door').s.open >= 32;
 const doorShut = (c) => c.ent('door').s.open === 0;
 const P = (c, el) => c.player(el);
@@ -30,7 +32,17 @@ const inA = (c, el) => bottom(c, el) === 11 * TILE && tx(c, el) < SX - 0.4;
 const onPost = (c) => c.ent('post').s.on === 1;
 const torchLit = (c) => c.ent('torch').s.on === 1;
 /** Stopped under the shut door, beside room B. */
-const underDoor = (c, el) => bottom(c, el) <= 13 * TILE && bottom(c, el) > 12 * TILE && liftY(c) < 14 * TILE && c.ent('lift').s.vy === 0;
+const underDoor = (c, el) => bottom(c, el) <= 13 * TILE && bottom(c, el) > 12 * TILE && liftY(c) < 14 * TILE;
+
+/** In room B's chute, on the way down to the hall. */
+const inChute = (c, el) => tx(c, el) > 25.4 && tx(c, el) < 26.6 && bottom(c, el) > 13 * TILE && bottom(c, el) < 19 * TILE - 1;
+/** Fire is above the door: in the gallery, in room A, or in the shaft above the door. */
+const fireAbove = (c) => inGallery(c, 'fire') || inA(c, 'fire') || onPost(c)
+  || (Math.abs(tx(c, 'fire') - (SX + 0.5)) < 0.45 && bottom(c, 'fire') <= 10 * TILE);
+/** Fire has been up: in the gallery, in room A, or on his way down to the door (or standing on it). */
+const fireBeenUp = (c) => inGallery(c, 'fire') || inA(c, 'fire') || onPost(c)
+  || (Math.abs(tx(c, 'fire') - (SX + 0.5)) < 0.45 && bottom(c, 'fire') <= 11 * TILE
+      && (bottom(c, 'fire') === 11 * TILE || (c.ent('lift').s.dir === -1 && c.ent('lift').s.t === 0)));
 
 /** From room B down its chute to the hall. */
 function* chute(c) {
@@ -45,7 +57,7 @@ const inShaft = (c) => Math.abs(c.cx - (SX + 0.5) * TILE) < 14 && c.bottom < 18 
 function* board(c, ready = () => true, side = c.tx > SX ? SX + 1 : SX - 1) {
   if (inShaft(c)) return;
   yield* go(c, side, { tol: 3 });
-  yield* until(c, () => ready(c) && liftAtBottom(c) && c.ent('lift').s.vy === 0, 0, FOREVER);
+  yield* until(c, () => ready(c) && liftAtBottom(c), 0, FOREVER);
   yield* leap(c, SX, 14); // a hop up onto the platform, a tile above the hall floor
   yield* centre(c);
 }
@@ -63,19 +75,29 @@ function* centre(c) {
 /** @type {import('../../kit.mjs').Companion} */
 const air = [
   {
-    say: 'Up the lift: it stops under the shut door',
-    done: (c) => inB(c, 'air') || inGallery(c, 'fire') || inA(c, 'fire') || onPost(c) || inGallery(c, 'air'),
+    say: 'Jumping for my gem while Fire lights the torch',
+    done: (c) => c.ent('gem_air').s.gone === 1,
     *run(c) {
-      if (!torchLit(c)) yield* go(c, 12, { tol: 3 }); // out of Fire's way while he lights the torch
-      yield* until(c, () => torchLit(c) && inHall(c, 'fire') && P(c, 'fire').x < (SX - 1) * TILE, 0, FOREVER);
-      yield* board(c, () => true, SX - 1);
+      yield* go(c, 12, { tol: 2 });
+      yield* jump(c, 0, { hold: 30 });
+    },
+  },
+  {
+    say: 'Up the lift: it stops under the shut door',
+    done: (c) => inB(c, 'air') || fireAbove(c) || inGallery(c, 'air'),
+    *run(c) {
+      if (!inShaft(c)) {
+        if (!torchLit(c)) yield* go(c, 12, { tol: 3 }); // out of Fire's way while he lights the torch
+        yield* until(c, () => torchLit(c) && inHall(c, 'fire') && P(c, 'fire').x < (SX - 1) * TILE, 0, FOREVER);
+        yield* board(c, () => true, SX - 1);
+      }
       yield* until(c, () => underDoor(c, 'air'), 0, 900, 'the lift to stop under the door');
       yield* go(c, SX + 2, { tol: 3 });
     },
   },
   {
     say: 'Holding my turbine: the door is open for Fire',
-    done: (c) => inGallery(c, 'fire') || inA(c, 'fire') || onPost(c) || inGallery(c, 'air'),
+    done: (c) => fireAbove(c) || inGallery(c, 'air'),
     *run(c) {
       yield* go(c, 24, { tol: 3 });
       yield* until(c, () => inGallery(c, 'fire'), 0, FOREVER);
@@ -83,7 +105,7 @@ const air = [
   },
   {
     say: 'Letting go, and down the chute to the hall',
-    done: (c) => inHall(c, 'air') || inGallery(c, 'air') || (bottom(c, 'air') >= 19 * TILE - 1),
+    done: (c) => !inB(c, 'air') && !inChute(c, 'air'),
     *run(c) {
       yield* chute(c);
       yield* go(c, SX - 3, { tol: 3 });
@@ -91,7 +113,7 @@ const air = [
   },
   {
     say: 'Waiting for Fire to open the door from above',
-    done: (c) => (onPost(c) && doorOpen(c)) || inGallery(c, 'air'),
+    done: (c) => (onPost(c) && doorOpen(c)) || inGallery(c, 'air') || (inShaft(c) && bottom(c, 'air') < 11 * TILE),
     *run(c) { yield* until(c, () => onPost(c) && doorOpen(c), 0, FOREVER); },
   },
   {
@@ -121,12 +143,12 @@ const fire = [
   },
   {
     say: 'Down room B\'s chute to the hall',
-    done: (c) => inHall(c, 'fire') || inGallery(c, 'fire') || inA(c, 'fire') || onPost(c) || bottom(c, 'fire') < 12 * TILE,
+    done: (c) => !inB(c, 'fire') && !inChute(c, 'fire'),
     *run(c) { yield* chute(c); yield* go(c, SX - 2, { tol: 3 }); },
   },
   {
     say: 'Up the lift through the door Air holds',
-    done: (c) => inGallery(c, 'fire') || inA(c, 'fire') || onPost(c),
+    done: (c) => fireBeenUp(c),
     *run(c) {
       yield* board(c, doorOpen, SX - 2);
       yield* until(c, () => liftAtTop(c), 0, 900, 'the lift at the top');
@@ -137,11 +159,18 @@ const fire = [
     say: 'Down the lift onto the shut door: room A',
     done: (c) => inA(c, 'fire') || onPost(c),
     *run(c) {
-      yield* until(c, () => doorShut(c) && liftAtTop(c), 0, FOREVER);
-      yield* go(c, SX, { tol: 4 });
+      if (!inShaft(c)) {
+        yield* until(c, () => doorShut(c) && liftAtTop(c), 0, FOREVER);
+        yield* go(c, SX, { tol: 4 });
+      }
       yield* until(c, () => c.bottom === 11 * TILE && c.me.grounded === 1 && liftY(c) > 12 * TILE, 0, 900, 'the door under my feet');
       yield* go(c, 16, { tol: 3 });
     },
+  },
+  {
+    say: 'My gem at the back of room A',
+    done: (c) => c.ent('gem_fire').s.gone === 1,
+    *run(c) { yield* go(c, 13, { tol: 2 }); },
   },
   {
     say: 'Standing in my lava on the post until Air is up',
@@ -155,11 +184,13 @@ const fire = [
     say: 'Off the post and onto the shut door: the lift collects me',
     done: (c) => inGallery(c, 'fire'),
     *run(c) {
-      yield* go(c, 17, { tol: 3 });
-      // wait until the lift is below the door: coming down, it would stop on my head
-      yield* until(c, () => doorShut(c) && liftY(c) > 12 * TILE && (c.ent('lift').s.vy < 0 || liftAtBottom(c)), 0, 1200, 'the lift below the door');
-      yield* go(c, SX, { tol: 4 });
-      yield* centre(c);
+      if (!inShaft(c)) {
+        yield* go(c, 17, { tol: 3 });
+        // wait until the lift is below the door: coming down, it would stop on my head
+        yield* until(c, () => doorShut(c) && liftY(c) > 12 * TILE && (liftRising(c) || liftAtBottom(c)), 0, 1200, 'the lift below the door');
+        yield* go(c, SX, { tol: 4 });
+        yield* centre(c);
+      }
       yield* until(c, () => liftAtTop(c) && c.bottom <= 5 * TILE + 1, 0, 1200, 'the gallery');
       yield* go(c, SX + 2, { tol: 3 });
     },
@@ -167,13 +198,70 @@ const fire = [
   goHome(32),
 ];
 
+// ---- Shortcuts that must fail ---------------------------------------------------------------
+
+/** Play this player's own steps up to (not including) the step whose `say` starts with `stop`. */
+function stepsUntil(steps, stop) {
+  return function* (c) {
+    const idx = steps.findIndex((st) => st.say.startsWith(stop));
+    if (idx < 0) throw new Error(`no step "${stop}"`);
+    for (let n = 0; n < 50; n++) {
+      const st = steps.slice(0, idx).find((x) => !x.done(c));
+      if (!st) return;
+      yield* st.run(c);
+      yield 0;
+    }
+  };
+}
+/** This player's steps from the step whose `say` starts with `from` to the end. */
+const stepsFrom = (steps, from) => companionScript(steps.slice(steps.findIndex((st) => st.say.startsWith(from))));
+
+/**
+ * Fire rides up through the door Air holds open and leans left the whole way, trying to step off
+ * into room A as the platform passes it, instead of riding to the gallery and back down onto the
+ * shut door. If he gets in, he plays on from the post.
+ */
+function* fireSlipsIntoA(c) {
+  yield* stepsUntil(fire, 'Up the lift through the door Air holds')(c);
+  yield* board(c, doorOpen, SX - 2);
+  yield* until(c, () => c.bottom < 14 * TILE, 0, 600, 'the lift to leave the hall');
+  yield* until(c, () => inA(c, 'fire') || c.bottom <= 5 * TILE + 1, IN_LEFT, 900, 'room A or the top');
+  if (!inA(c, 'fire')) { yield* wait(c, 6000); return; }
+  yield* stepsFrom(fire, 'My gem')(c);
+}
+
+/**
+ * Air tries to open the door for herself: she holds her turbine until the empty lift is coming up
+ * just below room B, then runs out and drops onto it, hoping to ride through before the door
+ * shuts. Then she tries to go on up to the gallery. Fire plays his own steps.
+ */
+function* fireWaitsInTheHall(c) {
+  yield* stepsUntil(fire, 'Up the lift through the door Air holds')(c);
+  yield* wait(c, 6000);
+}
+function* airLetsHerselfThrough(c) {
+  yield* stepsUntil(air, 'Holding my turbine')(c);
+  for (let tries = 0; tries < 4 && !inGallery(c, 'air'); tries++) {
+    yield* go(c, 24, { tol: 3 });
+    yield* until(c, () => liftRising(c) && liftY(c) > 14 * TILE && liftY(c) < 16.5 * TILE, 0, 2400, 'the empty lift coming up');
+    yield* until(c, () => inShaft(c) || c.bottom > 14 * TILE, IN_LEFT, 200, 'the shaft');
+    yield* until(c, () => c.bottom <= 5 * TILE + 1 || underDoor(c, 'air') || c.bottom > 14 * TILE, 0, 600, 'the ride');
+    if (c.bottom <= 5 * TILE + 1) { yield* go(c, SX + 3, { tol: 3 }); break; }
+    if (inShaft(c)) yield* go(c, SX + 2, { tol: 3 }); // stopped under the door again: back into B
+  }
+  yield* goHome(34).run(c);
+}
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'air'],
       companions: { fire, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Fire steps off into room A from the rising lift', scripts: { fire: fireSlipsIntoA, air: companionScript(air) } },
+        { name: 'Air holds the door for herself and runs for the lift', scripts: { fire: fireWaitsInTheHall, air: airLetsHerselfThrough } },
+      ],
     },
   ],
   roles: {
