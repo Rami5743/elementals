@@ -20810,3 +20810,54 @@ Entities:
   X  exit_35      exit       at (31,18)  earth
   X  exit_36      exit       at (33,18)  fire
 ```
+
+## Hearthrug (`hearthrug`) — 3p, core `fire-works-the-airlock-from-a-lava-rug-and-is-relieved-only-after-he-lets-go`
+
+```
+Hearthrug (hearthrug) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ##########..############################
+12  #.*.######.f.D...D.........#############
+13  #...######==.D...D.X.X.X...#############
+14  #.....*......Dp.pD.X@X.XO..#############
+15  #===#WWWW####.###.########.#############
+16  #...#########.###.########D#############
+17  #===.........#...#......##D#############
+18  #.......@........@.......ppp*###########
+19  #########################LLLL###########
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (20,14)  earth (8,18)  fire (17,18)
+Entities:
+  p  rug          plate      at (25,18)  3x1  -> gate, poolgate, trap
+  D  trap         door       at (26,17)  <- rug  invert
+  D  gate         door       at (17,12)  1x3  <- rug
+  D  poolgate     door       at (13,12)  1x3  <- rug  invert
+  p  lockW        plate      at (14,14)  -> latch
+  p  lockE        plate      at (16,14)  -> latch
+  p  post         plate      at (24,14)  -> latch  weight heavy
+  D  latch        door       at (26,16)  <- lockW, lockE, post (needs 3)
+  O  stone        boulder    at (24,14)
+  f  pad          freezepad  at (11,12)  -> pool
+  W  pool         pool       at (5,15)  4x1  <- pad  duration 300
+  *  gem_11       gem        at (28,18)  fire
+  *  gem_12       gem        at (6,14)  water
+  *  gem_13       gem        at (2,12)  earth
+  X  exit_14      exit       at (19,13)  water
+  X  exit_15      exit       at (21,13)  fire
+  X  exit_16      exit       at (23,13)  earth
+```

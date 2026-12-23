@@ -13,10 +13,10 @@ Lower hall A (spawns, lava mat pit under a chute). Upper level: west corridor (s
 6. Fire climbs, crosses the ice, R, G into B. Water follows. All home.
 
 ## What passes
-check: no problems, 23.0 s, 3/3 gems, three shortcut proofs fail for the right reasons. recovery.mjs: 5/5. novelty: PASS (invented) with the coined key relief-falls-only-once-the-keeper-has-let-go (in tools/ideas.mjs). Door sills are two-tile ditches (not sludge) so a mistimed toggle never kills.
+Everything: check no problems (23.0 s, par 50 s, 3/3 gems, 3 shortcut proofs fail for the right reasons); recovery.mjs 5/5; novelty PASS (invented); audit --fast ok; NOTES.md written with the length line; build.mjs and catalog.mjs run.
 
 ## What fails
-Nothing. One ? note (the chute's latch hatch, skips nothing). NOTES.md not yet written; build/catalog not yet run.
+Nothing. One ? note (the chute's lower hatch), answered in NOTES.md.
 
 ## Next
-NOTES.md (with the under-30 s line), review checklist, tools/audit.mjs --fast, tools/build.mjs, tools/catalog.mjs, final commit.
+Finished. Only playtest feedback would change it.
