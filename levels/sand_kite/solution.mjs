@@ -159,13 +159,150 @@ const earth = function* (c) {
   yield* go(c, 31);
 };
 
+
+// ---------------------------------------------------------------------------------------------
+// Shortcuts that must fail.
+
+/** Shared start of flight 1, up to the top of lift A (Earth on the scale). */
+function* air1Up(c) {
+  yield* leap(c, 2, 12);
+  yield* go(c, 2, { tol: 1 });
+  c.flag('airOnA');
+  yield* waitFlag(c, 'stacked');
+  yield* until(c, () => atTop(c, 'liftA'), 0, 900, 'lift A to the top');
+  yield* go(c, 13, { noHop: true });
+}
+function* water1Up(c) {
+  yield* waitFlag(c, 'airOnA');
+  yield* go(c, 5);
+  yield* leap(c, 3.5, 12);
+  yield* climbOnto(c, 'air', 1);
+  yield* centreOn(c, 'air');
+  c.flag('waterOnAir');
+  yield* until(c, () => c.has('fireOnWater'), 0, 600, 'Fire');
+  c.flag('stacked');
+}
+function* fire1Up(c) {
+  yield* waitFlag(c, 'waterOnAir');
+  yield* bound(c, 5);
+  yield* leap(c, 4, 12);
+  yield* go(c, 4, { tol: 2 });
+  yield* climbOnto(c, 'water', 1);
+  yield* centreOn(c, 'water');
+  c.flag('fireOnWater');
+}
+const earthHolds = function* (c) {
+  yield* waitFlag(c, 'stacked');
+  yield* go(c, 12);
+  yield* until(c, () => false, 0, 6000, 'ever');
+};
+/** A rider who must end up in the far hall: fails (times out) if they never get there. */
+function* reachFar(c, bits = IN_RIGHT) {
+  yield* until(c, () => c.tx >= 28.5 && c.bottom >= 20 * TILE - 1, bits, 900, 'the far hall');
+  yield* until(c, () => false, 0, 6000, 'ever');
+}
+
+// 1. Earth goes first: Air carries him up lift A while Fire and Water stand on the scale.
+const s1air = function* (c) {
+  yield* leap(c, 2, 12);
+  yield* go(c, 2, { tol: 1 });
+  c.flag('airOnA');
+  yield* waitFlag(c, 'earthOnAir');
+  yield* until(c, () => atTop(c, 'liftA'), 0, 1200, 'lift A to rise (only Earth is heavy enough for the scale)');
+};
+const s1earth = function* (c) {
+  yield* waitFlag(c, 'airOnA');
+  yield* bound(c, 5);
+  yield* leap(c, 4, 12);
+  yield* go(c, 4, { tol: 2 });
+  yield* hopOnto(c, 'air');
+  c.flag('earthOnAir');
+  yield* until(c, () => false, 0, 6000, 'ever');
+};
+const s1fire = function* (c) { yield* waitFlag(c, 'earthOnAir'); yield* go(c, 12); yield* until(c, () => false, 0, 6000, 'ever'); };
+const s1water = function* (c) { yield* waitFlag(c, 'earthOnAir'); yield* go(c, 11); yield* until(c, () => false, 0, 6000, 'ever'); };
+
+// 2. No hovering: Air glides straight on towards the tunnel and the riders hold right all the way.
+const s2air = function* (c) {
+  yield* air1Up(c);
+  for (let t = 0; c.me.grounded === 1 && t < 300; t++) yield IN_RIGHT;
+  for (let t = 0; t < 9; t++) yield IN_RIGHT;
+  c.flag('kite1');
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT | IN_JUMP, 900, 'landing');
+  yield* until(c, () => false, 0, 6000, 'ever');
+};
+const s2water = function* (c) { yield* water1Up(c); yield* waitFlag(c, 'kite1'); yield* reachFar(c); };
+const s2fire = function* (c) { yield* fire1Up(c); yield* waitFlag(c, 'kite1'); yield* reachFar(c); };
+
+// 3. Everyone onto the deck: Air hovers, then lands on the deck with both riders, and they wait
+//    there so that the riders can stroll into the tunnel afterwards.
+const s3air = function* (c) {
+  yield* air1Up(c);
+  for (let t = 0; c.me.grounded === 1 && t < 300; t++) yield IN_RIGHT;
+  for (let t = 0; t < 9; t++) yield IN_RIGHT;
+  c.flag('kite1');
+  yield* until(c, () => deckUp(c), IN_JUMP | (0), 120, 'the deck');
+  yield* until(c, () => c.me.grounded === 1, IN_JUMP | IN_RIGHT, 300, 'landing on the deck');
+  c.flag('onDeck');
+  yield* until(c, () => false, 0, 6000, 'ever');
+};
+function* s3rider(c) {
+  yield* waitFlag(c, 'onDeck');
+  yield* wait(c, 120);
+  yield* reachFar(c);
+}
+const s3water = function* (c) { yield* water1Up(c); yield* s3rider(c); };
+const s3fire = function* (c) { yield* fire1Up(c); yield* s3rider(c); };
+
+// 4. Air holds the net from the launch ledge: she stands at its very edge, leaning over the net
+//    column, while the riders walk off her head towards the deck.
+const s4air = function* (c) {
+  yield* air1Up(c);
+  for (let t = 0; t < 40; t++) yield c.cx < 13 * TILE + 26 ? IN_RIGHT : 0; // as far over the edge as she stands
+  c.flag('kite1');
+  yield* until(c, () => false, 0, 6000, 'ever');
+};
+const s4water = function* (c) { yield* water1Up(c); yield* waitFlag(c, 'kite1'); yield* wait(c, 20); yield* reachFar(c); };
+const s4fire = function* (c) { yield* fire1Up(c); yield* waitFlag(c, 'kite1'); yield* reachFar(c); };
+
+// 5. A tower out of the pit: the riders stay aboard, all three come down under the deck and try to
+//    stack up there and jump for the tunnel lip.
+const s5air = function* (c) {
+  yield* air1Up(c);
+  for (let t = 0; c.me.grounded === 1 && t < 300; t++) yield IN_RIGHT;
+  for (let t = 0; t < 9; t++) yield IN_RIGHT;
+  for (let t = 0; c.me.grounded !== 1 && t < 900; t++) yield IN_JUMP | (c.cx < 21 * TILE ? IN_RIGHT : 0);
+  c.flag('down');
+  // stand still under the lip so the others can climb up
+  yield* until(c, () => c.tx >= 21, IN_RIGHT, 300, 'a place to stand under the lip (the belt carries her off)');
+  yield* until(c, () => false, IN_RIGHT, 6000, 'ever');
+};
+const s5water = function* (c) {
+  yield* water1Up(c);
+  yield* waitFlag(c, 'down');
+  yield* until(c, () => onHeadOf(c, 'air') && c.player('air').x > 20.5 * TILE, IN_RIGHT, 300, 'Air to stand still under the lip');
+  yield* reachFar(c, IN_RIGHT | IN_JUMP);
+};
+const s5fire = function* (c) {
+  yield* fire1Up(c);
+  yield* waitFlag(c, 'down');
+  yield* until(c, () => c.player('water').x > 20.5 * TILE, IN_RIGHT, 300, 'the tower');
+  yield* reachFar(c, IN_RIGHT | IN_JUMP);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth', 'air'],
       scripts: { fire, water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth crosses first, Fire and Water stand on the scale', scripts: { air: s1air, earth: s1earth, fire: s1fire, water: s1water }, maxTicks: 2500 },
+        { name: 'Air glides straight over without hovering in the net', scripts: { air: s2air, earth: earthHolds, fire: s2fire, water: s2water }, maxTicks: 3000 },
+        { name: 'Air lands on the deck with her riders and they wait there', scripts: { air: s3air, earth: earthHolds, fire: s3fire, water: s3water }, maxTicks: 3000 },
+        { name: 'Air holds the net from the edge of the launch ledge', scripts: { air: s4air, earth: earthHolds, fire: s4fire, water: s4water }, maxTicks: 3000 },
+        { name: 'The three climb out of the pit under the deck on each other', scripts: { air: s5air, earth: earthHolds, fire: s5fire, water: s5water }, maxTicks: 3000 },
+      ],
     },
   ],
   roles: {
