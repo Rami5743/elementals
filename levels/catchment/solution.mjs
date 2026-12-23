@@ -44,8 +44,21 @@ const air = function* (c) {
   c.flag('earth_up');
   yield* waitFlag(c, 'earth_off');
   yield* dropDown(c);
+  // up the breeze into the loft
+  yield* go(c, 13, { noHop: true });
+  yield* wait(c, 16, IN_JUMP);
+  yield* holdAt(c, 13, () => c.bottom <= 11 * TILE, 600, 'the breeze to lift her');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 12 * TILE, IN_RIGHT, 300, 'out into the loft');
+  yield* go(c, 15);
+  yield* waitFlag(c, 'stone_on_hatch');     // stand under the hatch only once the stone is on it
+  yield* go(c, 30);                         // across her mist to the pocket
+  yield* until(c, () => c.ent('stone').s.y >= 10 * TILE, 0, 300, 'the stone to drop onto her');
+  yield* go(c, 15.5);                       // back over the mist; the lintel sets the stone on the key
+  yield* until(c, () => c.ent('key').s.on === 1, IN_LEFT, 300, 'the stone onto the key plate');
+  yield* go(c, 11);
+  yield* go(c, 10, { noHop: true });
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 18 * TILE, 0, 300, 'down the drop shaft');
   yield* go(c, 9);
-  yield* until(c, () => c.ent('gate').s.open >= 90, 0, 6000, 'the gate');
   yield* waitFlag(c, 'earth_home');
   yield* home(c, 3);
 };
@@ -109,8 +122,9 @@ const water = function* (c) {
   // spring the flame floor from underneath: the stone lands on her head
   yield* jump(c, 0);
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing with the stone');
-  yield* go(c, 31.5);                      // the lintel scrapes the stone onto the plate
-  yield* until(c, () => c.ent('key').s.on === 1, IN_RIGHT, 300, 'the stone onto the plate');
+  yield* go(c, 31.5);                      // the lintel scrapes the stone onto the hatch
+  yield* until(c, () => c.ent('stone').s.x >= 29.5 * TILE && c.ent('stone').s.y <= 8.2 * TILE && c.tx >= 31.2, IN_RIGHT, 300, 'the stone onto the hatch');
+  c.flag('stone_on_hatch');
   yield* go(c, 33.5);
   yield* go(c, 36);
   for (let i = 0; i < 4; i++) { yield* drop(c); yield* until(c, () => c.me.grounded === 1, 0, 120, 'down a ledge'); }
