@@ -1,94 +1,87 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Homeward: the solution, one script per player.
+//
+// The gate east (K) opens only for Earth with somebody on his head, so Earth has to come home
+// twice. His only way home is the loft: Air lifts him up the thermal, and the loft's west door
+// is held open by Fire, standing in his lava seat in the west hall. Air is then shut in the loft
+// until Water, across, sits in her pool seat and opens the loft's east door. So Air crosses
+// first, Water second, and Fire, who holds the way home, last.
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, until, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
-
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
-
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const SIZE = { fire: [22, 30], water: [22, 30], earth: [26, 30], air: [20, 28] };
+const P = (c, el) => c.player(el);
+const tileX = (p) => (p.x + SIZE[p.element][0] / 2) / TILE;
+const feetRow = (p) => (p.y + SIZE[p.element][1]) / TILE;
+const onHeadOf = (c, top, bottom) => {
+  const a = P(c, top), b = P(c, bottom);
+  return Math.abs(feetRow(a) * TILE - b.y) < 3 && Math.abs(tileX(a) - tileX(b)) * TILE < 16;
 };
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+
+// Earth carries a rider east through K and on to the foot of the stair, then stops.
+function* earthThroughK(c, rider) {
+  yield* go(c, 10);
+  yield* until(c, () => onHeadOf(c, rider, 'earth'), 0, FOREVER, `${rider} on Earth's head`);
+  yield* wait(c, 10);
+  yield* go(c, 13, { noHop: true });
+  yield* until(c, () => c.ent('kOut').s.open >= 60, 0, 600, 'the gate east to open');
+  yield* go(c, 22, { noHop: true });
+}
+
+// Air lifts Earth into the loft: Air stands west of the thermal, Earth climbs on, Air steps in.
+function* airLiftsEarth(c) {
+  yield* go(c, 25);
+  c.flag('airReadyToLift');
+  yield* until(c, () => onHeadOf(c, 'earth', 'air'), 0, FOREVER, 'Earth on my head');
+  yield* wait(c, 10);
+  // step into the column and rise
+  yield* until(c, () => c.tx >= 25.9, IN_RIGHT, 120, 'into the thermal');
+  yield* until(c, () => feetRow(c.me) < 5, 0, 600, 'up the shaft');
+  // out of the column to the west, onto the loft floor
+  yield* until(c, () => c.me.grounded === 1 && c.tx < 25.3, IN_LEFT, 300, 'onto the loft floor');
+  c.flag('airLanded');
+}
+
+const earth = function* (c) {
+  // K1: Air rides through
+  yield* earthThroughK(c, 'air');
+  // climb onto Air for the lift
+  yield* until(c, () => c.has('airReadyToLift'), 0, FOREVER, 'Air ready');
+  yield* climbOnto(c, 'air', -1);
+  c.flag('earthOnAir');
+  yield* until(c, () => c.has('airLanded'), 0, FOREVER, 'the loft');
+  yield* go(c, 6);
+  yield* until(c, () => c.ent('loftWest').s.open >= 60, 0, FOREVER, 'Fire to open the loft door');
+  yield* until(c, () => feetRow(c.me) > 19.5 && c.me.grounded === 1, IN_LEFT, 600, 'down into the west hall');
+  c.flag('earthHome1');
+  yield* go(c, 9);
+};
+
+const air = function* (c) {
+  yield* wait(c, 20);
+  yield* climbOnto(c, 'earth', -1);
+  yield* until(c, () => tileX(P(c, 'earth')) > 21.5, 0, FOREVER, 'through the gate');
+  // walk off Earth's head, east
+  yield* until(c, () => tileX(P(c, 'earth')) > 21.9, 0, FOREVER, 'Earth to stop');
+  yield* airLiftsEarth(c);
+};
+
+const fire = function* (c) {
+  yield* go(c, 3);
+  yield* until(c, () => c.has('airLanded'), 0, FOREVER, 'Earth in the loft');
+  yield* go(c, 1);
+  yield* until(c, () => c.has('earthHome1'), 0, FOREVER, 'Earth home');
+  yield* go(c, 3);
+};
+
+const water = function* (c) {
+  yield* go(c, 4);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
     },
   ],
-  roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
-    },
-  },
 };
