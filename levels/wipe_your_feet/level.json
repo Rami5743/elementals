@@ -1,0 +1,174 @@
+{
+  "id": "wipe_your_feet",
+  "name": "Wipe Your Feet",
+  "order": 472,
+  "description": "The stone that opens the exit keeps the gate shut. It has to go out through that gate, and come back.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 2700,
+  "hints": [
+    "Push the stone onto the bridge and watch what the mat does to the gate, the exit door and the hatch on the landing.",
+    "A plate only feels the feet on it: whatever rides on a head weighs nothing to the mat. From the lava under the bridge, Fire can jump up and come out wearing the stone.",
+    "Earth loads the bridge, Fire lifts the stone, Water carries Earth over the mat. Earth holds the lintel open from below, and the lintel takes the stone off Fire's head."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "#################....###################",
+    "#################.......################",
+    "#################.......################",
+    "#################....##.################",
+    "#........########...........############",
+    "#........########.../######.############",
+    "#........##..##..../#######.############",
+    "#................./########.############",
+    "#................/###........###.......#",
+    "#########WW=#...#####........###.......#",
+    "###########.#=#######..................#",
+    "###########............................#",
+    "###########LLLLLLLLLLLLL#####LLL########",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      1,
+      11
+    ],
+    "water": [
+      6,
+      11
+    ],
+    "earth": [
+      4,
+      11
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 12,
+      "y": 11,
+      "rolls": true
+    },
+    {
+      "id": "mat",
+      "type": "plate",
+      "x": 13,
+      "y": 12,
+      "w": 3,
+      "weight": "heavy",
+      "targets": [
+        "gate",
+        "exitdoor",
+        "hatch"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 11,
+      "y": 14
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 16,
+      "y": 9,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "post",
+      "type": "plate",
+      "x": 26,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "lintel"
+      ]
+    },
+    {
+      "id": "crack",
+      "type": "cracked",
+      "x": 23,
+      "y": 6
+    },
+    {
+      "id": "lintel",
+      "type": "door",
+      "x": 21,
+      "y": 7,
+      "h": 1
+    },
+    {
+      "id": "exitdoor",
+      "type": "door",
+      "x": 32,
+      "y": 11,
+      "h": 4
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 18,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 18,
+      "y": 5
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 26,
+      "y": 12
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 7,
+      "text": "Heavy feet on the mat shut the gate."
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 8,
+      "text": "A rider weighs nothing."
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 34,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 36,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 35,
+      "y": 13
+    }
+  ]
+}

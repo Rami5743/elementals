@@ -16005,6 +16005,42 @@
   ]
  },
  {
+  "id": "wipe_your_feet",
+  "name": "Wipe Your Feet",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-key-that-holds-the-gate-shut-goes-out-through-it-on-a-head-and-rolls-home",
+  "ideas": [
+   "key-carried-through-its-own-gate",
+   "door-shut-by-its-own-doormat",
+   "weighbridge-weighs-only-the-feet",
+   "twist-backwards"
+  ],
+  "order": 472,
+  "line": "a key that holds its own gate shut. The stone that opens the exit lies on the gate's doormat, so it has to be lifted off, carried out through the very gate it was keeping shut (on a head, where it weighs nothing on the mat), and sent back to roll home and shut the gate behind everyone.",
+  "tokens": [
+   "ent:boulder",
+   "ent:cracked",
+   "ent:door",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:rolling-boulder",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "wrong_floor",
   "name": "Wrong Floor",
   "source": "mine",
