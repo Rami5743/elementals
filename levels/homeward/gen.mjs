@@ -41,31 +41,25 @@ tiles.forEach((r, i) => { if (r.length !== W) throw new Error(`row ${i} len ${r.
 const E = [];
 const ent = (o) => E.push(o);
 // K: the gate east, for Earth with one rider
-ent({ id: 'kH', type: 'plate', x: 13, y: 19, weight: 'heavy', targets: ['kIn', 'kOut', 'kCap'] });
-ent({ id: 'kHin', type: 'plate', x: 12, y: 19, weight: 'heavy', targets: ['kCap'] });
-// the cell's upper half: open only while Earth is in the gate, so a rider cannot step back into it
-ent({ id: 'kCap', type: 'door', x: 13, y: 18, h: 1 });
+ent({ id: 'kH', type: 'plate', x: 13, y: 19, weight: 'heavy', targets: ['kIn', 'kOut'] });
 ent({ id: 'kR', type: 'plate', x: 13, y: 18, targets: ['kIn', 'kOut'] });
 ent({ id: 'kIn', type: 'door', x: 12, y: 18, h: 2, required: 2, invert: true });
 ent({ id: 'kOut', type: 'door', x: 14, y: 18, h: 2, required: 2 });
 // the same gate, westward, one storey up
 ent({ id: 'bH', type: 'plate', x: 13, y: 16, weight: 'heavy', targets: ['bIn', 'bOut'] });
-ent({ id: 'bR', type: 'plate', x: 13, y: 15, targets: ['bIn', 'bOut'] });
-ent({ id: 'bIn', type: 'door', x: 14, y: 15, h: 2, required: 2, invert: true });
-ent({ id: 'bOut', type: 'door', x: 12, y: 15, h: 2, required: 2 });
+for (const k of ['bR', 'bR2', 'bR3']) ent({ id: k, type: 'plate', x: 13, y: 15, targets: ['bIn', 'bOut'] }); // a rider counts three
+// rescue: with Fire in his seat and somebody on each of these, the gate takes Earth home alone
+ent({ id: 'callA', type: 'plate', x: 4, y: 19, targets: ['bIn', 'bOut'] });
+ent({ id: 'callB', type: 'plate', x: 7, y: 19, targets: ['bIn', 'bOut'] });
+ent({ id: 'bIn', type: 'door', x: 14, y: 15, h: 2, required: 4, invert: true });
+ent({ id: 'bOut', type: 'door', x: 12, y: 15, h: 2, required: 4 });
 // loft doors and seats
-ent({ id: 'fireSeat', type: 'plate', x: 1, y: 17, targets: ['loftWest', 'loftWestIn'] });
-ent({ id: 'loftH', type: 'plate', x: 8, y: 4, weight: 'heavy', targets: ['loftWest', 'loftWestIn'] });
-ent({ id: 'loftWest', type: 'door', x: 7, y: 3, h: 2, required: 2 });
-ent({ id: 'loftWestIn', type: 'door', x: 9, y: 3, h: 2, required: 2, invert: true });
+ent({ id: 'fireSeat', type: 'plate', x: 1, y: 17, targets: ['loftWest', 'bIn', 'bOut'] });
+ent({ id: 'loftWest', type: 'door', x: 7, y: 3, h: 2 });
 ent({ id: 'waterSeat', type: 'plate', x: 38, y: 17, targets: ['loftEast'] });
 ent({ id: 'loftEast', type: 'door', x: 28, y: 3, h: 2 });
 // thermal (starts two rows above the floor: you jump into it)
-ent({ id: 'thermal', type: 'fan', x: 26, y: 3, w: 2, h: 6, strength: 1.54 });          // the shaft: always on
-ent({ id: 'thermalLow', type: 'fan', x: 26, y: 9, w: 2, h: 9, strength: 1.54 });      // the hall: only with Earth in it
-const col = [];
-for (let y = 5; y <= 17; y++) { col.push(`colH${y}`); ent({ id: `colH${y}`, type: 'plate', x: 26, y, w: 2, weight: 'heavy', targets: ['thermalLow', 'hatch'] }); }
-ent({ id: 'hatch', type: 'door', x: 26, y: 5, w: 2, h: 1 });                            // over the shaft: open only with Earth in the column
+ent({ id: 'thermal', type: 'fan', x: 26, y: 3, w: 2, h: 15, strength: 1.54 });
 // gems: each a small detour
 ent({ id: 'gemFire', type: 'gem', element: 'fire', x: 28, y: 16 });
 ent({ id: 'gemWater', type: 'gem', element: 'water', x: 30, y: 16 });

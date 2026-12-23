@@ -68,26 +68,8 @@
       "weight": "heavy",
       "targets": [
         "kIn",
-        "kOut",
-        "kCap"
+        "kOut"
       ]
-    },
-    {
-      "id": "kHin",
-      "type": "plate",
-      "x": 12,
-      "y": 19,
-      "weight": "heavy",
-      "targets": [
-        "kCap"
-      ]
-    },
-    {
-      "id": "kCap",
-      "type": "door",
-      "x": 13,
-      "y": 18,
-      "h": 1
     },
     {
       "id": "kR",
@@ -138,12 +120,52 @@
       ]
     },
     {
+      "id": "bR2",
+      "type": "plate",
+      "x": 13,
+      "y": 15,
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "bR3",
+      "type": "plate",
+      "x": 13,
+      "y": 15,
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "callA",
+      "type": "plate",
+      "x": 4,
+      "y": 19,
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
+      "id": "callB",
+      "type": "plate",
+      "x": 7,
+      "y": 19,
+      "targets": [
+        "bIn",
+        "bOut"
+      ]
+    },
+    {
       "id": "bIn",
       "type": "door",
       "x": 14,
       "y": 15,
       "h": 2,
-      "required": 2,
+      "required": 4,
       "invert": true
     },
     {
@@ -152,7 +174,7 @@
       "x": 12,
       "y": 15,
       "h": 2,
-      "required": 2
+      "required": 4
     },
     {
       "id": "fireSeat",
@@ -161,18 +183,8 @@
       "y": 17,
       "targets": [
         "loftWest",
-        "loftWestIn"
-      ]
-    },
-    {
-      "id": "loftH",
-      "type": "plate",
-      "x": 8,
-      "y": 4,
-      "weight": "heavy",
-      "targets": [
-        "loftWest",
-        "loftWestIn"
+        "bIn",
+        "bOut"
       ]
     },
     {
@@ -180,17 +192,7 @@
       "type": "door",
       "x": 7,
       "y": 3,
-      "h": 2,
-      "required": 2
-    },
-    {
-      "id": "loftWestIn",
-      "type": "door",
-      "x": 9,
-      "y": 3,
-      "h": 2,
-      "required": 2,
-      "invert": true
+      "h": 2
     },
     {
       "id": "waterSeat",
@@ -214,181 +216,8 @@
       "x": 26,
       "y": 3,
       "w": 2,
-      "h": 6,
+      "h": 15,
       "strength": 1.54
-    },
-    {
-      "id": "thermalLow",
-      "type": "fan",
-      "x": 26,
-      "y": 9,
-      "w": 2,
-      "h": 9,
-      "strength": 1.54
-    },
-    {
-      "id": "colH5",
-      "type": "plate",
-      "x": 26,
-      "y": 5,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH6",
-      "type": "plate",
-      "x": 26,
-      "y": 6,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH7",
-      "type": "plate",
-      "x": 26,
-      "y": 7,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH8",
-      "type": "plate",
-      "x": 26,
-      "y": 8,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH9",
-      "type": "plate",
-      "x": 26,
-      "y": 9,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH10",
-      "type": "plate",
-      "x": 26,
-      "y": 10,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH11",
-      "type": "plate",
-      "x": 26,
-      "y": 11,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH12",
-      "type": "plate",
-      "x": 26,
-      "y": 12,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH13",
-      "type": "plate",
-      "x": 26,
-      "y": 13,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH14",
-      "type": "plate",
-      "x": 26,
-      "y": 14,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH15",
-      "type": "plate",
-      "x": 26,
-      "y": 15,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH16",
-      "type": "plate",
-      "x": 26,
-      "y": 16,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "colH17",
-      "type": "plate",
-      "x": 26,
-      "y": 17,
-      "w": 2,
-      "weight": "heavy",
-      "targets": [
-        "thermalLow",
-        "hatch"
-      ]
-    },
-    {
-      "id": "hatch",
-      "type": "door",
-      "x": 26,
-      "y": 5,
-      "w": 2,
-      "h": 1
     },
     {
       "id": "gemFire",

@@ -141,6 +141,15 @@ export const fire = function* (c) {
 
 // ---- Shortcuts that must fail ----
 
+const idle = function* () {};
+
+// Earth tries the gate alone: without somebody on his head the far door never opens.
+const earthAlone = function* (c) {
+  yield* go(c, 8);
+  yield* until(c, () => c.tx > 16, IN_RIGHT, 600, 'through the gate alone');
+  yield* go(c, 23);
+};
+
 // Water hugs Earth's back as he carries Air through the gate, hoping to slip through behind them.
 const waterTailgates = function* (c) {
   yield* go(c, 7);
@@ -148,103 +157,60 @@ const waterTailgates = function* (c) {
   yield* until(c, () => tileX(P(c, 'earth')) > 8.6, 0, 600, 'Earth to set off');
   // hug Earth's back all the way: the far door comes down on Water's head, not in front of her
   yield* until(c, () => c.tx > 20, IN_RIGHT, 900, 'east of the gate behind Earth');
-  yield* go(c, 36);
+  yield* go(c, 35);
 };
 const earthCarriesAirOnly = function* (c) {
   yield* earthThroughK(c, 'air');
-  yield* go(c, 31);
+  yield* go(c, 23);
 };
 const airRidesThenHome = function* (c) {
   c.flag('start');
   yield* rideThroughK(c, 'start');
   yield* go(c, 33);
 };
-const idle = function* () {};
 
-// Earth tries the gate alone: without somebody on his head the far door never opens.
-const earthAlone = function* (c) {
-  yield* go(c, 8);
-  yield* until(c, () => c.tx > 16, IN_RIGHT, 600, 'through the gate alone');
-  yield* go(c, 31);
+// After Air is across, Earth tries to come home alone through the upper gate while Fire sits in
+// his seat and Water stands on one of the calling plates: with Air still east, it stays shut.
+const earthHomeByTheUpperGate = function* (c) {
+  yield* earthThroughK(c, 'air');
+  c.flag('across');
+  yield* go(c, 22);
+  yield* jump(c, -1, { steerUntil: 21.5 });
+  yield* jump(c, -1, { steerUntil: 19.5 });
+  yield* go(c, 13, { noHop: true });
+  yield* until(c, () => c.tx < 11, IN_LEFT, 600, 'home through the upper gate alone');
+};
+const fireSitsEarly = function* (c) {
+  yield* until(c, () => c.has('across'), 0, FOREVER, 'Earth across');
+  yield* intoSeat(c, -1);
+};
+const waterOnACallingPlate = function* (c) {
+  yield* until(c, () => c.has('across'), 0, FOREVER, 'Earth across');
+  yield* go(c, 4);
 };
 
-// Air, carried across first, tries to fly up the thermal alone: its lower half blows only while
-// something heavy is in the column, so she never gets near the shaft.
-const airFliesUpAlone = function* (c) {
-  c.flag('start');
-  yield* rideThroughK(c, 'start');
+// Air, out of the way on the upper gate's ledge.
+const airOnTheLedge = function* (c) {
+  yield* go(c, 9);
+  yield* until(c, () => c.me.grounded === 1 && feetRow(c.me) < 17.5, IN_RIGHT | IN_JUMP, 120, 'up onto the ledge');
+  yield* go(c, 10.5);
+};
+
+// Fire or Water try to do Air's job: neither rises in the thermal, with Earth or without him.
+const earthCarriesWater = function* (c) {
+  yield* earthThroughK(c, 'water');
+  yield* until(c, () => c.has('waterReady'), 0, FOREVER, 'Water ready');
+  yield* climbOnto(c, 'water', -1);
+  c.flag('earthOnWater');
+};
+const waterTriesToLift = function* (c) {
+  yield* until(c, () => feetRow(P(c, 'air')) < 17.5 && grounded(c, 'air') && tileX(P(c, 'air')) > 10, 0, 600, 'Air out of the way');
+  c.flag('go');
+  yield* rideThroughK(c, 'go');
   yield* go(c, 26);
-  for (let i = 0; i < 3; i++) yield* jump(c, 0);
-  yield* until(c, () => feetRow(c.me) < 8, IN_JUMP, 120, 'up the shaft alone');
-};
-
-// Air rides through, and as Earth steps out of the cell she walks back off his head into it,
-// to leave him east alone: the cell's cap has come down at rider height.
-const airStepsBackIntoTheCell = function* (c) {
-  c.flag('start');
-  yield* until(c, () => c.has('start') && Math.abs(tileX(P(c, 'earth')) - 8.5) < 0.3 && grounded(c, 'earth'), 0, FOREVER, 'Earth');
-  yield* climbOnto(c, 'earth', -1);
-  yield* until(c, () => tileX(P(c, 'earth')) > 14.4, 0, FOREVER, 'Earth out of the cell');
-  yield* until(c, () => c.tx < 13.5, IN_LEFT, 120, 'back into the cell');
-};
-const earthCarriesOnAlone = function* (c) {
-  yield* earthThroughK(c, 'air');
-  yield* go(c, 23);
-};
-
-// After the first lift Earth walks back over the top of the shaft and presses Down, to drop back
-// into the east hall (and leave Air shut in the loft): the hatch is shut once he is out of it.
-const earthDropsBack = function* (c) {
-  yield* earthThroughK(c, 'air');
-  yield* until(c, () => c.has('airReady1'), 0, FOREVER, 'Air ready to lift');
-  yield* climbOnto(c, 'air', -1);
-  yield* until(c, () => c.has('airLanded1'), 0, FOREVER, 'the loft');
-  yield* go(c, 26.5);
-  yield* until(c, () => feetRow(c.me) > 9, IN_DOWN, 300, 'back down the shaft');
-};
-const airLiftsOnce = function* (c) {
-  c.flag('start');
-  yield* rideThroughK(c, 'start');
-  yield* airLiftsEarth(c, 1);
-};
-
-// After the first lift, with Fire in his seat, Air walks west through the loft herself instead of
-// Earth: the loft's west cell needs something heavy in it.
-const earthWaitsInTheLoft = function* (c) {
-  yield* earthThroughK(c, 'air');
-  yield* until(c, () => c.has('airReady1'), 0, FOREVER, 'Air ready to lift');
-  yield* climbOnto(c, 'air', -1);
-  yield* until(c, () => c.has('airLanded1'), 0, FOREVER, 'the loft');
-  yield* go(c, 24);
-};
-const airGoesWestAlone = function* (c) {
-  c.flag('start');
-  yield* rideThroughK(c, 'start');
-  yield* airLiftsEarth(c, 1);
-  yield* until(c, () => c.has('airLanded1') && c.player('earth').x > 23 * TILE, 0, FOREVER, 'Earth off');
-  yield* until(c, () => c.tx < 6.6, IN_LEFT, 600, 'west through the loft alone');
-};
-const fireSits = function* (c) {
-  yield* intoSeat(c, -1);
-};
-
-// After the first lift, Air tries to come down without Water: down the shaft, and at the east door.
-const airComesDownAlone = function* (c) {
-  c.flag('start');
-  yield* rideThroughK(c, 'start');
-  yield* airLiftsEarth(c, 1);
-  yield* until(c, () => c.has('earthHome1'), 0, FOREVER, 'Earth home');
-  yield* until(c, () => c.tx > 26.3, IN_RIGHT, 120, 'over the shaft');
-  yield* wait(c, 120, IN_DOWN);
-  yield* until(c, () => c.tx > 29 || feetRow(c.me) > 9, IN_RIGHT | IN_DOWN, 300, 'out of the loft without Water');
-};
-const earthHomeOnce = function* (c) {
-  yield* earthThroughK(c, 'air');
-  yield* earthGoesHome(c, 1);
-};
-const fireSitsWhenNeeded = function* (c) {
-  yield* until(c, () => c.has('airLanded1'), 0, FOREVER, 'Earth in the loft');
-  yield* intoSeat(c, -1);
+  c.flag('waterReady');
+  yield* until(c, () => c.has('earthOnWater') && onHeadOf(c, 'earth', 'water') && grounded(c, 'earth'), 0, FOREVER, 'Earth aboard');
+  yield* until(c, () => feetRow(c.me) < 8, IN_JUMP, 300, 'up the thermal with Earth');
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -256,11 +222,8 @@ export const solutions = {
       shortcuts: [
         { name: 'Earth goes through the gate east alone', scripts: { fire: idle, water: idle, earth: earthAlone, air: idle }, maxTicks: 1200 },
         { name: 'Water tailgates Earth through the gate east', scripts: { fire: idle, water: waterTailgates, earth: earthCarriesAirOnly, air: airRidesThenHome }, maxTicks: 1500 },
-        { name: 'Air steps back off Earth into the gate, leaving him east alone', scripts: { fire: idle, water: idle, earth: earthCarriesOnAlone, air: airStepsBackIntoTheCell }, maxTicks: 1500 },
-        { name: 'Air flies up the thermal alone', scripts: { fire: idle, water: idle, earth: earthCarriesAirOnly, air: airFliesUpAlone }, maxTicks: 1500 },
-        { name: 'Earth drops back down the shaft from the loft', scripts: { fire: idle, water: idle, earth: earthDropsBack, air: airLiftsOnce }, maxTicks: 2000 },
-        { name: 'Air goes west through the loft alone', scripts: { fire: fireSits, water: idle, earth: earthWaitsInTheLoft, air: airGoesWestAlone }, maxTicks: 2000 },
-        { name: 'Air comes down from the loft without Water', scripts: { fire: fireSitsWhenNeeded, water: idle, earth: earthHomeOnce, air: airComesDownAlone }, maxTicks: 2500 },
+        { name: 'Earth comes home alone through the upper gate while Air is east', scripts: { fire: fireSitsEarly, water: waterOnACallingPlate, earth: earthHomeByTheUpperGate, air: airRidesThenHome }, maxTicks: 2000 },
+        { name: 'Water tries to lift Earth up the thermal', scripts: { fire: idle, water: waterTriesToLift, earth: earthCarriesWater, air: airOnTheLedge }, maxTicks: 2000 },
       ],
     },
   ],

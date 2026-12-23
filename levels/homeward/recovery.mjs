@@ -8,11 +8,17 @@
 // 2. Air first, then Fire second. Earth is east again with Fire, but Air is shut in the loft until
 //    Water sits in her seat, and Water is still west: no lift. Back west through the upper gate
 //    with Fire, then Water second, Fire last.
-// 3. Earth reaches the loft before Fire has sat down and walks into the loft's west cell. Its far
-//    door stays shut and its near door stays open, so he simply steps back out and waits.
+// 3. Air steps back off Earth's head as he leaves the gate, and walks home: Earth is east alone,
+//    with nobody to lift him or to ride the upper gate. With all three of the others west (Fire in
+//    his seat, Water and Air on the two calling plates) the upper gate takes him home alone.
+// 6. Air tries the thermal alone straight after crossing, and is shut in the loft. Fire sits in
+//    his seat, Air walks home through the loft's west door, and Earth comes home alone through the
+//    upper gate as in 3. Then the right order.
+// 5. Air follows Earth west through the loft's west door after the first lift (it is open while
+//    Fire sits in his seat). Everybody is west again; Earth simply carries Air across a second time.
 // 4. Water rides through first. As in 1: back through the upper gate with her, then Air first.
 import fs from 'node:fs';
-import { Director, FOREVER, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until } from '../../kit.mjs';
+import { Director, FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until } from '../../kit.mjs';
 import {
   P, tileX, feetRow, onHeadOf, grounded, earthThroughK, rideThroughK, earthGoesHome, airLiftsEarth,
   airComesDown, intoSeat, outOfSeat, earth, air, water, fire,
@@ -143,44 +149,157 @@ const traps = {
     },
     air: air,
   },
-  'Earth walks into the loft cell before Fire sits down': {
+  'Air steps back off Earth in the gate and leaves him east alone': {
+    earth: function* (c) {
+      yield* go(c, 8);
+      yield* until(c, () => onHeadOf(c, 'air', 'earth') && grounded(c, 'air'), 0, FOREVER, 'Air aboard');
+      yield* go(c, 13, { noHop: true });
+      yield* until(c, () => c.ent('kOut').s.open >= 60, 0, 600, 'the gate east to open');
+      yield* until(c, () => c.tx >= 20.55, IN_RIGHT, 600, 'the tunnel mouth');
+      yield* jump(c, 1, { steerUntil: 21.6 });
+      yield* go(c, 22.5);
+      // alone east: home through the upper gate, which takes him alone only while all three are west
+      yield* until(c, () => c.has('allWest'), 0, FOREVER, 'everybody else west');
+      yield* upToTheLanding(c, 16);
+      yield* go(c, 13, { noHop: true });
+      yield* until(c, () => c.ent('bOut').s.open >= 60, 0, 600, 'the upper gate west to open');
+      yield* until(c, () => feetRow(c.me) > 19.5 && c.me.grounded === 1 && c.tx < 10, IN_LEFT, 600, 'off the ledge into the west hall');
+      c.flag('reset');
+      yield* earth(c);
+    },
+    air: function* (c) {
+      c.flag('start');
+      yield* until(c, () => Math.abs(tileX(P(c, 'earth')) - 8.5) < 0.3 && grounded(c, 'earth'), 0, FOREVER, 'Earth');
+      yield* climbOnto(c, 'earth', -1);
+      yield* until(c, () => tileX(P(c, 'earth')) > 14.4, 0, FOREVER, 'Earth out of the cell');
+      yield* until(c, () => c.tx < 11.5 && c.me.grounded === 1, IN_LEFT, 300, 'back off him and out west');  // the mistake
+      yield* go(c, 7);                                  // on a calling plate
+      c.flag('airBack');
+      yield* until(c, () => c.has('reset'), 0, FOREVER, 'Earth home');
+      yield* air(c);
+    },
+    fire: function* (c) {
+      yield* until(c, () => c.has('airBack'), 0, FOREVER, 'Air back');
+      yield* intoSeat(c, -1);
+      c.flag('fireSeated');
+      yield* until(c, () => c.has('reset'), 0, FOREVER, 'Earth home');
+      yield* outOfSeat(c, -1, 3);
+      yield* fire(c);
+    },
+    water: function* (c) {
+      yield* until(c, () => c.has('airBack'), 0, FOREVER, 'Air back');
+      yield* go(c, 4);                                  // on the other calling plate
+      yield* until(c, () => c.has('fireSeated'), 0, FOREVER, 'Fire seated');
+      c.flag('allWest');
+      yield* until(c, () => c.has('reset'), 0, FOREVER, 'Earth home');
+      yield* water(c);
+    },
+  },
+  'Air tries the thermal alone and is shut in the loft': {
     earth: function* (c) {
       yield* earthThroughK(c, 'air');
-      yield* until(c, () => c.has('airReady1'), 0, FOREVER, 'Air ready to lift');
-      yield* climbOnto(c, 'air', -1);
-      yield* until(c, () => c.has('airLanded1'), 0, FOREVER, 'the loft');
-      yield* go(c, 8);                                  // into the cell: the far door stays shut
-      yield* until(c, () => c.tx < 8.7, IN_LEFT, 120, 'into the cell');
-      if (c.ent('loftWest').s.open > 0) throw new Error('the loft door opened with nobody in the seat');
-      yield* go(c, 10.5);                               // and back out: the near door is still open
-      c.flag('earthWaiting');
-      yield* until(c, () => c.ent('loftWest').s.open >= 60 || c.has('fireSeated'), 0, FOREVER, 'Fire in his seat');
-      yield* go(c, 8);
-      yield* until(c, () => c.tx < 6.6, IN_LEFT, 300, 'through the loft door');
+      yield* until(c, () => c.has('allWest'), 0, FOREVER, 'everybody else west');
+      yield* upToTheLanding(c, 16);
+      yield* go(c, 13, { noHop: true });
+      yield* until(c, () => c.ent('bOut').s.open >= 60, 0, 600, 'the upper gate west to open');
+      yield* until(c, () => feetRow(c.me) > 19.5 && c.me.grounded === 1 && c.tx < 10, IN_LEFT, 600, 'off the ledge into the west hall');
+      c.flag('reset');
+      yield* earth(c);
+    },
+    air: function* (c) {
+      c.flag('start');
+      yield* rideThroughK(c, 'start');
+      yield* go(c, 26);                                 // the mistake: up alone, without Earth
+      yield* until(c, () => feetRow(c.me) < 16.5, IN_JUMP, 60, 'into the thermal');
+      yield* until(c, () => feetRow(c.me) < 5, 0, 600, 'up the shaft');
+      yield* until(c, () => c.me.grounded === 1 && c.tx < 25.4, IN_LEFT, 300, 'onto the loft floor');
+      c.flag('airUpAlone');
+      // home through the loft's west door, which Fire opens from his seat
+      yield* until(c, () => c.ent('loftWest').s.open >= 60, 0, FOREVER, 'the loft door');
+      yield* until(c, () => c.tx < 6.6, IN_LEFT, 600, 'through the loft door');
       yield* until(c, () => feetRow(c.me) > 19.5 && c.me.grounded === 1, 0, 600, 'down into the west hall');
-      c.flag('earthHome1');
+      yield* go(c, 7);                                  // on a calling plate
+      c.flag('airBack');
+      yield* until(c, () => c.has('reset'), 0, FOREVER, 'Earth home');
+      yield* air(c);
+    },
+    fire: function* (c) {
+      yield* until(c, () => c.has('airUpAlone'), 0, FOREVER, 'Air stuck up there');
+      yield* intoSeat(c, -1);
+      yield* until(c, () => c.has('reset'), 0, FOREVER, 'Earth home');
+      yield* outOfSeat(c, -1, 3);
+      yield* fire(c);
+    },
+    water: function* (c) {
+      yield* until(c, () => c.has('airBack'), 0, FOREVER, 'Air back');
+      yield* go(c, 4);                                  // on the other calling plate
+      c.flag('allWest');
+      yield* until(c, () => c.has('reset'), 0, FOREVER, 'Earth home');
+      yield* water(c);
+    },
+  },
+  'Air follows Earth west out of the loft': {
+    earth: function* (c) {
+      yield* earthThroughK(c, 'air');
+      yield* earthGoesHome(c, 1);
+      yield* go(c, 10);                                 // out from under the drop
+      yield* until(c, () => c.has('airWest'), 0, FOREVER, 'Air down in the west hall');
+      c.flag('reset');
+      yield* earthThroughK(c, 'air');
+      yield* earthGoesHome(c, 'b');
       yield* earthThroughK(c, 'water');
       yield* earthGoesHome(c, 2);
       yield* earthThroughK(c, 'fire');
       yield* until(c, () => tileX(P(c, 'fire')) > 24.5, 0, FOREVER, 'Fire off my head');
       yield* go(c, 23);
     },
+    air: function* (c) {
+      c.flag('start');
+      yield* rideThroughK(c, 'start');
+      yield* airLiftsEarth(c, 1);
+      yield* until(c, () => c.has('earthHome1'), 0, FOREVER, 'Earth gone down');
+      yield* until(c, () => c.ent('loftWest').s.open >= 60, 0, FOREVER, 'the loft door');
+      // the mistake: after him, through the west door and down the drop
+      yield* until(c, () => c.tx < 6.6, IN_LEFT, 600, 'through the loft door');
+      yield* until(c, () => feetRow(c.me) > 19.5 && c.me.grounded === 1, 0, 600, 'down into the west hall');
+      yield* go(c, 7);
+      c.flag('airWest');
+      yield* rideThroughK(c, 'reset');
+      yield* airLiftsEarth(c, 'b');
+      yield* airComesDown(c);
+      yield* airLiftsEarth(c, 2);
+      yield* airComesDown(c);
+      c.flag('airDown2');
+      yield* go(c, 33);
+    },
     fire: function* (c) {
       yield* go(c, 3);
-      yield* until(c, () => c.has('earthWaiting'), 0, FOREVER, 'Earth waiting up in the loft');  // the mistake: late
+      yield* until(c, () => c.has('airLanded1'), 0, FOREVER, 'Earth in the loft');
       yield* intoSeat(c, -1);
-      c.flag('fireSeated');
-      yield* until(c, () => c.has('earthHome1'), 0, FOREVER, 'Earth home');
+      yield* until(c, () => c.has('airWest'), 0, FOREVER, 'Air down too');
       yield* outOfSeat(c, -1, 3);
-      yield* until(c, () => c.has('airLanded2'), 0, FOREVER, 'Earth in the loft again');
+      yield* until(c, () => c.has('airLandedb'), 0, FOREVER, 'Earth in the loft again');
+      yield* intoSeat(c, -1);
+      yield* until(c, () => c.has('earthHomeb'), 0, FOREVER, 'Earth home');
+      yield* outOfSeat(c, -1, 3);
+      yield* until(c, () => c.has('airLanded2'), 0, FOREVER, 'Earth in the loft a third time');
       yield* intoSeat(c, -1);
       yield* until(c, () => c.has('earthHome2'), 0, FOREVER, 'Earth home again');
       yield* outOfSeat(c, -1, 3);
       yield* rideThroughK(c, 'earthHome2');
+      yield* go(c, 28);
+      yield* jump(c, 0);
       yield* go(c, 31);
     },
-    air: air,
-    water: water,
+    water: function* (c) {
+      yield* go(c, 5);
+      yield* rideThroughK(c, 'earthHomeb');
+      yield* go(c, 30);
+      yield* jump(c, 0);
+      yield* intoSeat(c, 1);
+      yield* until(c, () => c.has('airDown2'), 0, FOREVER, 'Air down for good');
+      yield* outOfSeat(c, 1, 35);
+    },
   },
 };
 
