@@ -155,6 +155,24 @@
    ]
   },
   {
+   "type": "gem",
+   "element": "water",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 38,
+   "y": 8
+  },
+  {
    "type": "exit",
    "element": "water",
    "x": 33,

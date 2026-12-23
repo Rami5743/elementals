@@ -49,7 +49,10 @@ export function* board(c) {
 }
 
 /** @type {import('../../kit.mjs').Script} */
-const water = function* (c) {
+export const water = function* (c) {
+  yield* go(c, 2, { noHop: true }); // over the lid to the gem in the corner
+  yield* jump(c, -1, { hold: 30, steerUntil: 1 });
+  yield* until(c, () => grounded(c), 0, 120, 'landing');
   yield* waitFlag(c, 'aboard');
   yield* go(c, 3, { noHop: true });
   yield* drop(c); // 1. into the pocket: the lift goes down with Fire and Air
@@ -71,7 +74,7 @@ const water = function* (c) {
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const fire = function* (c) {
+export const fire = function* (c) {
   yield* go(c, 14, { noHop: true });
   yield* hold(c, () => grounded(c) && at(c, 'lift', 11), 'on the lift');
   c.flag('fireOnLift');
@@ -81,6 +84,9 @@ const fire = function* (c) {
   yield* go(c, 17, { noHop: true }); // off the lift as it leaves
   c.flag('inVault');
   yield* hold(c, () => c.has('airOff'), 'Air off my head');
+  yield* hold(c, () => c.has('airAtGate'), 'Air at the loading gate');
+  yield* go(c, 23, { noHop: true }); // the gem under the vault roof
+  yield* jump(c, 0);
   yield* go(c, 18, { noHop: true });
   yield* hold(c, () => c.has('waterAboard') && c.has('airAtGate'), 'Water aboard, Air at the loading gate');
   yield* drop(c); // 3. both lifts come down
@@ -94,7 +100,7 @@ const fire = function* (c) {
 };
 
 /** @type {import('../../kit.mjs').Script} */
-const air = function* (c) {
+export const air = function* (c) {
   yield* hold(c, () => c.has('fireOnLift'), 'Fire on the lift');
   yield* climbOnto(c, 'fire');
   yield* hold(c, () => grounded(c) && c.bottom === c.player('fire').y, 'on Fire');
@@ -106,6 +112,8 @@ const air = function* (c) {
   yield* go(c, 28, { noHop: true });
   c.flag('airAtGate');
   yield* board(c); // 4.
+  yield* go(c, 38, { noHop: true });
+  yield* jump(c, 0); // the gem over the turbine
   for (const who of ['fire', 'water']) {
     yield* go(c, 38, { noHop: true }); // 5. on the turbine: the hoist comes down
     yield* hold(c, () => at(c, 'hoist', 18) && up(c, 'loadPort') && c.has(who + 'AtGate'), `hoist down, ${who} waiting`);
@@ -115,8 +123,105 @@ const air = function* (c) {
   yield* go(c, 36, { noHop: true });
 };
 
+// ---- shortcuts that must fail ------------------------------------------------------------
+
+// Water lets go and runs for the well, to drop down the shaft and out under the same window.
+const waterChasesTheLift = function* (c) {
+  yield* waitFlag(c, 'aboard');
+  yield* go(c, 3, { noHop: true });
+  yield* drop(c);
+  yield* hold(c, () => at(c, 'lift', 17) && up(c, 'wellPort'), 'lift down, portcullis up');
+  yield* climbOut(c, 3, 11, 1);
+  yield* go(c, 13, { noHop: true });
+  yield* until(c, () => c.tx >= 14.5 || c.me.grounded === 0, IN_RIGHT, 60, 'into the shaft');
+  yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 300, 'landing');
+  yield* until(c, () => c.tx >= 16.5, IN_RIGHT, 240, 'out of the well into the vault');
+  yield* go(c, 27, { noHop: true });
+};
+
+// Fire lets go of both lifts and runs to catch the hoist himself.
+const fireChasesTheHoist = function* (c) {
+  yield* go(c, 14, { noHop: true });
+  yield* hold(c, () => grounded(c) && at(c, 'lift', 11), 'on the lift');
+  c.flag('fireOnLift');
+  yield* hold(c, () => c.has('aboard'), 'Air on my head');
+  yield* hold(c, () => at(c, 'lift', 17), 'riding down');
+  yield* hold(c, () => passable(c, 'well'), 'Water to let go');
+  yield* go(c, 17, { noHop: true });
+  c.flag('inVault');
+  yield* hold(c, () => c.has('airOff'), 'Air off my head');
+  yield* go(c, 18, { noHop: true });
+  yield* drop(c);
+  yield* hold(c, () => at(c, 'hoist', 18) && up(c, 'loadPort'), 'the hoist down');
+  yield* climbOut(c, 18, 17, 1);
+  yield* go(c, 28, { noHop: true });
+  if (!passable(c, 'load')) throw new Error('fire reached the loading gate after it had shut');
+  yield* board(c);
+};
+const airStaysInTheVault = function* (c) {
+  yield* hold(c, () => c.has('fireOnLift'), 'Fire on the lift');
+  yield* climbOnto(c, 'fire');
+  yield* hold(c, () => grounded(c) && c.bottom === c.player('fire').y, 'on Fire');
+  c.flag('aboard');
+  yield* hold(c, () => c.has('inVault') && c.player('fire').x >= 16 * T, 'in the vault');
+  yield* jump(c, 1, { hold: 12, steerUntil: 21 });
+  yield* until(c, () => grounded(c), 0, 120, 'landing');
+  c.flag('airOff');
+  yield* go(c, 16, { noHop: true }); // out of Fire's way
+};
+
+// Air props the well gate on her head, so that Water can walk off the lift while Fire keeps it down.
+const airPropsTheWellGate = function* (c) {
+  yield* hold(c, () => c.has('fireOnLift'), 'Fire on the lift');
+  yield* climbOnto(c, 'fire');
+  yield* hold(c, () => grounded(c) && c.bottom === c.player('fire').y, 'on Fire');
+  c.flag('aboard');
+  yield* hold(c, () => c.has('inVault') && c.player('fire').x >= 16 * T, 'in the vault');
+  yield* jump(c, 1, { hold: 12, steerUntil: 21 });
+  yield* until(c, () => grounded(c), 0, 120, 'landing');
+  c.flag('airOff');
+  c.flag('airAtGate'); // (a lie, so that Fire presses)
+  yield* go(c, 15, { noHop: true }); // back under the well gate while it is still open, and stay
+  yield* hold(c, () => c.has('waterAboard') && at(c, 'lift', 17), 'Water down');
+  yield* hold(c, () => c.player('water').x > 16 * T, 'Water out', 900);
+};
+const waterWalksUnderTheProp = function* (c) {
+  yield* waitFlag(c, 'aboard');
+  yield* go(c, 3, { noHop: true });
+  yield* drop(c);
+  yield* hold(c, () => at(c, 'lift', 17) && up(c, 'wellPort'), 'lift down, portcullis up');
+  yield* climbOut(c, 3, 11, 1);
+  yield* hold(c, () => at(c, 'lift', 11), 'the lift back up');
+  yield* go(c, 14, { noHop: true });
+  yield* hold(c, () => grounded(c), 'standing on the lift');
+  c.flag('waterAboard');
+  yield* hold(c, () => at(c, 'lift', 17), 'riding down');
+  yield* until(c, () => c.tx >= 16.5, IN_RIGHT, 600, 'off the held-down lift under the propped gate');
+};
+const fireKeepsHolding = function* (c) {
+  yield* go(c, 14, { noHop: true });
+  yield* hold(c, () => grounded(c) && at(c, 'lift', 11), 'on the lift');
+  c.flag('fireOnLift');
+  yield* hold(c, () => c.has('aboard'), 'Air on my head');
+  yield* hold(c, () => at(c, 'lift', 17), 'riding down');
+  yield* hold(c, () => passable(c, 'well'), 'Water to let go');
+  yield* go(c, 17, { noHop: true });
+  c.flag('inVault');
+  yield* hold(c, () => c.has('airOff'), 'Air off my head');
+  yield* go(c, 18, { noHop: true });
+  yield* hold(c, () => c.has('waterAboard'), 'Water aboard');
+  yield* drop(c); // and never lets go
+  yield* hold(c, () => false, 'nothing', 3000);
+};
+
 export const solutions = {
-  sets: [{ elements: ['fire', 'water', 'air'], scripts: { fire, water, air }, shortcuts: [] }],
+  sets: [{ elements: ['fire', 'water', 'air'], scripts: { fire, water, air },
+    shortcuts: [
+      { name: 'Water lets go and runs to drop down the well behind the lift', scripts: { fire, water: waterChasesTheLift, air }, maxTicks: 3000 },
+      { name: 'Fire lets go and runs to catch the hoist himself', scripts: { fire: fireChasesTheHoist, water, air: airStaysInTheVault }, maxTicks: 3000 },
+      { name: 'Air props the well gate open so Fire need never let go', scripts: { fire: fireKeepsHolding, water: waterWalksUnderTheProp, air: airPropsTheWellGate }, maxTicks: 4000 },
+    ],
+  }],
   roles: {
     water: 'Holds the well lift down from upstairs, and lets go to open its gate.',
     fire: 'Holds both lifts down from the vault: letting go lets Water off one and Air onto the other.',
