@@ -1,19 +1,17 @@
 # Split Shaft — resume notes
 
 ## Design
-Fire + Air, motor off. One loop lift in a one-wide shaft with a door across its middle: while the door
-is shut the lift is two shuttles (hall to under-door, and door-top to the gallery: it collects whoever
-stands on the shut door), so the room off the door's top is reached only by going past it and riding down
-onto it. Air's turbine below (hold only) opens the door for Fire's first pass up; Fire's lava post in the
-room above opens it for Air's pass; each then has to let go so the door can shut again.
+Fire + Air, motor off. A shut door across a loop lift's shaft makes it two lifts (it stops riders under
+it, sets them down on it, and collects whoever stands on it), so room A above the door is reached only by
+riding past the door and back down onto it; Air's turbine below and Fire's lava post above each hold the
+door for the other, and Fire must light room B's torch while the door is still shut.
 
 ## Passes
-check: no problems, solved in 39.2 s with the torch phase (Fire must light room B's torch while the door
-is still shut, before Air holds it open). Computer partners all finish.
+check: no problems (39.2 s, par 80 s, 2/2 gems, both shortcuts fail, computer partners finish).
+recovery.mjs: 3/3. novelty: PASS (invented, shut-door-splits-the-loop-lift). audit --fast: ok.
 
 ## Fails
-Nothing in check. Missing: gems, shortcut scripts, recovery.mjs, NOTES.md, meta.json, hints, sign.
+Nothing known.
 
 ## Next
-Gems via tools/gem-spots.mjs; shortcut: Fire slipping into room A from the rising lift; Air opening the
-door for herself; then NOTES/meta/recovery, ideas.mjs key, build + catalog.
+Done unless review asks for changes. Optional: `node kit.mjs solo split_shaft`.
