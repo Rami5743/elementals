@@ -94,7 +94,8 @@ const air = function* (c) {
   yield* until(c, () => atTop(c, 'liftB'), 0, 900, 'lift B to the top');
   yield* kite(c, 'earthClear');
   yield* until(c, () => c.tx <= 12.5, IN_LEFT, 600, 'the belt home');
-  yield* bound(c, 1);
+  yield* go(c, 5.4);
+  yield* leap(c, 1, 16);
   yield* go(c, 1);
 };
 

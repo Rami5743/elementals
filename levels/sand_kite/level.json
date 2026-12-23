@@ -12,7 +12,11 @@
   ]
  ],
  "parTicks": 3600,
- "hints": [],
+ "hints": [
+  "Watch the deck while Air drops down the column of plates next to it.",
+  "Air holding Jump with no direction sinks slowly, and the deck stands just as long. Riders: step off her head while your feet are still above the deck, then get into the tunnel.",
+  "Only Earth is heavy enough for the scale, so he crosses last: Air takes Fire and Water over first, and they sit in their pools to send the right lift up for Earth and Air."
+ ],
  "tiles": [
   "########################################",
   "#....................###################",
@@ -22,8 +26,8 @@
   "##...##...####.......###################",
   "##...##...####.......###################",
   "##...##...####.......###################",
+  "##...##...####.......###################",
   "##...##...####................##########",
-  "##...##...####.........######.##########",
   "##...##...####.........######.##########",
   "##...##...####.........######.##########",
   "##...##...####.........######.##########",
@@ -177,11 +181,11 @@
    ]
   },
   {
-   "id": "net_u10",
+   "id": "net_c16",
    "type": "plate",
-   "x": 16,
-   "y": 10,
-   "w": 7,
+   "x": 14,
+   "y": 16,
+   "w": 2,
    "targets": [
     "deck"
    ]
@@ -237,10 +241,20 @@
    ]
   },
   {
+   "id": "net_u16",
+   "type": "plate",
+   "x": 16,
+   "y": 16,
+   "w": 7,
+   "targets": [
+    "deck"
+   ]
+  },
+  {
    "id": "deck",
    "type": "door",
    "x": 17,
-   "y": 9,
+   "y": 10,
    "w": 6,
    "h": 1,
    "invert": true
@@ -351,6 +365,24 @@
    "element": "air",
    "x": 1,
    "y": 18
+  },
+  {
+   "type": "sign",
+   "x": 1,
+   "y": 15,
+   "text": "While Air floats down the net, the deck is there."
+  },
+  {
+   "type": "sign",
+   "x": 1,
+   "y": 16,
+   "text": "The right lift runs while both pool seats are taken."
+  },
+  {
+   "type": "sign",
+   "x": 25,
+   "y": 15,
+   "text": "Sit in your pool to send the right lift."
   },
   {
    "type": "exit",
