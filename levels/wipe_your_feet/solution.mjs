@@ -14,12 +14,19 @@ export function* hopSill(c, hold = 4) {
   yield* jump(c, 1, { hold, steerUntil: 17.3 });
   if (c.tx < 16.6 || c.me.dead) throw new Error(`${c.me.element} missed the sill (at ${c.tx.toFixed(2)})`);
 }
-/** Fire, from anywhere in the west hall: down the hatch and under the bridge. */
+/** Fire rides Water over the ditch, steps off onto the landing's hatch and drops into the lava. */
 export function* fireToBridge(c) {
-  yield* go(c, 7);
+  yield* until(c, () => c.has('ladder_fire') && c.player('water').grounded, 0, 3000, 'Water standing for Fire');
+  yield* go(c, 6.7, { noHop: true, tol: 3 });
+  yield* jump(c, 1, { steerUntil: c.player('water').x / T + 0.4 });
+  if (c.bottom !== c.player('water').y) throw new Error('Fire missed Water\'s head');
+  c.flag('fire_aboard');
+  yield* until(c, () => c.has('fire_in_ditch') && c.player('water').grounded, 0, 3000, 'Water in the ditch');
+  yield* until(c, () => c.tx >= 10.9 && c.me.grounded === 1 && c.bottom === 12 * T, IN_RIGHT, 120, 'Fire onto the landing');
+  yield* go(c, 11, { noHop: true, tol: 3 });
   yield* drop(c);
   yield* until(c, () => landed(c, 15), 0, 3000, 'Fire in the lava (the hatch opens with the mat)');
-  yield* go(c, 13, { noHop: true });
+  c.flag('fire_down');
 }
 /** Fire jumps up through the bridge and comes up wearing the stone. */
 export function* fireLifts(c) {
@@ -40,37 +47,47 @@ export function* downToIsland(c) {
   yield* until(c, () => landed(c, 15), IN_RIGHT, 200, 'down the drop');
 }
 
+/** Fire, on the island with his head free at last: carry one partner over the lava strip. */
+export function* fireFerry(c, flagReady, flagOff) {
+  yield* go(c, 27.6, { noHop: true, tol: 3 });
+  c.flag(flagReady);
+  yield* until(c, () => c.has(flagOff), 0, 3000, 'a rider aboard');
+  yield* until(c, () => isOpen(c, 'exitdoor', 120), 0, 3000, 'the exit door');
+  yield* go(c, 33.5, { noHop: true, tol: 3 });
+  c.flag(flagReady + '_over');
+}
 const fire = function* (c) {
   yield* fireToBridge(c);
+  yield* go(c, 18, { noHop: true });                // the gem down the lava corridor
+  if (!gone(c, 'gem_fire')) throw new Error('Fire missed his gem');
+  yield* go(c, 13, { noHop: true });
   yield* until(c, () => c.has('water_on_mat'), 0, 3000, 'Water waiting on the mat');
   yield* fireLifts(c);
   yield* until(c, () => c.has('water_in_tunnel'), 0, 3000, 'Water in the tunnel');
   yield* firePosts(c);
   yield* downToIsland(c);
-  yield* go(c, 27.6, { noHop: true, tol: 3 });
-  c.flag('ferry');
-  yield* until(c, () => c.has('aboard_fire'), 0, 3000, 'Earth aboard');
-  yield* until(c, () => isOpen(c, 'exitdoor', 120), 0, 3000, 'the exit door');
-  yield* go(c, 35, { noHop: true });
+  yield* fireFerry(c, 'ferry_water', 'water_aboard');
+  yield* until(c, () => c.has('water_off'), 0, 600, 'Water off');
+  yield* go(c, 28, { noHop: true });
+  yield* fireFerry(c, 'ferry_earth', 'aboard_fire');
+  yield* until(c, () => c.has('earth_off'), 0, 600, 'Earth off');
+  yield* go(c, 34, { noHop: true });
 };
 
-/** Water, from the west hall: stand for Earth, wade into the ditch and let him off on the landing. */
-export function* waterFerriesToLanding(c) {
-  if (!gone(c, 'gem_water')) {                      // the gem over the west end of the hall
-    yield* go(c, 1, { noHop: true });
-    yield* jump(c, 0);
-    if (!gone(c, 'gem_water')) throw new Error('Water missed her gem');
-  }
-  yield* until(c, () => c.player('fire').y > 12.5 * TILE, 0, 600, 'Fire down onto the hatch');
+/** Water ferries Earth to the landing, then Fire, then takes Earth aboard again on the landing. */
+export function* waterFerries(c) {
   yield* go(c, 8);
   c.flag('ladder');
   yield* until(c, () => c.has('aboard'), 0, 3000, 'Earth aboard');
   yield* go(c, 10, { noHop: true });
   c.flag('in_ditch');
-}
-/** Water, from the ditch with Earth aboard again: over the stone onto the mat. */
-export function* waterFerriesToMat(c) {
   yield* until(c, () => c.has('loaded'), 0, 3000, 'the stone on the bridge');
+  yield* go(c, 8, { noHop: true });
+  c.flag('ladder_fire');
+  yield* until(c, () => c.has('fire_aboard'), 0, 3000, 'Fire aboard');
+  yield* go(c, 10, { noHop: true });
+  c.flag('fire_in_ditch');
+  yield* until(c, () => c.has('fire_down'), 0, 3000, 'Fire down the hatch');
   yield* go(c, 11.2, { noHop: true });
   yield* until(c, () => c.has('aboard_again'), 0, 3000, 'Earth aboard again');
   yield* go(c, 15, { noHop: true });
@@ -82,16 +99,30 @@ export function* waterUpTheSlope(c) {
   yield* until(c, () => c.tx >= 20.2, IN_RIGHT, 300, 'Water to the top');
   yield* until(c, () => c.me.grounded === 1 && Math.abs(c.me.vx) < 0.1, 0, 60, 'Water standing');
   c.flag('water_at_top');
+  yield* until(c, () => c.player('earth').y + 30 < c.me.y - 20 || c.player('earth').x > 21 * T, 0, 3000, 'Earth off her head');
+  yield* until(c, () => c.player('earth').grounded && c.player('earth').x > 20.9 * T, 0, 300, 'Earth in the alcove');
+  if (!gone(c, 'gem_water')) {                      // the gem over the slope: a jump back from the top
+    yield* jump(c, -1, { steerUntil: 18.5 });
+    if (!gone(c, 'gem_water')) throw new Error('Water missed her gem');
+    yield* until(c, () => c.tx >= 20.2, IN_RIGHT, 300, 'Water back to the top');
+  }
   yield* until(c, () => isOpen(c, 'lintel', 32), 0, 3000, 'the lintel');
   yield* go(c, 25, { noHop: true });
   c.flag('water_in_tunnel');
 }
 const water = function* (c) {
-  yield* waterFerriesToLanding(c);
-  yield* waterFerriesToMat(c);
+  yield* waterFerries(c);
   yield* waterUpTheSlope(c);
   yield* downToIsland(c);
-  yield* go(c, 25);
+  yield* go(c, 28.3, { noHop: true, tol: 3 });
+  yield* until(c, () => c.has('ferry_water') && c.player('fire').grounded, 0, 3000, 'Fire on the island');
+  yield* jump(c, -1, { steerUntil: c.player('fire').x / T + 0.4 });
+  if (c.bottom !== c.player('fire').y) throw new Error('Water missed Fire\'s head');
+  c.flag('water_aboard');
+  yield* until(c, () => c.has('ferry_water_over'), 0, 3000, 'over the lava');
+  yield* until(c, () => c.tx >= 35.2, IN_RIGHT, 120, 'Water off');
+  c.flag('water_off');
+  yield* go(c, 36, { noHop: true });
 };
 
 export function* earthBoards(c) {
@@ -106,7 +137,7 @@ export function* earthLoadsTheBridge(c) {
   yield* until(c, () => stoneHome(c), IN_RIGHT, 600, 'the stone onto the bridge');
   yield* go(c, 12.3, { noHop: true, tol: 4 });
   c.flag('loaded');
-  yield* until(c, () => c.player('water').x >= 10.9 * T && c.player('water').grounded, 0, 600, 'Water on the landing');
+  yield* until(c, () => c.has('fire_down') && c.player('water').x >= 10.9 * T && c.player('water').grounded, 0, 3000, 'Water on the landing');
   yield* jump(c, -1, { steerUntil: c.player('water').x / T + 0.4 });
   if (c.bottom !== c.player('water').y) throw new Error('Earth missed Water\'s head');
   c.flag('aboard_again');
@@ -132,13 +163,17 @@ const earth = function* (c) {
   yield* earthLoadsTheBridge(c);
   yield* earthToAlcove(c);
   yield* earthPoundsDown(c);
-  yield* until(c, () => c.has('ferry') && c.player('fire').grounded, 0, 3000, 'Fire on the island');
+  yield* until(c, () => c.player('fire').x > 22 * T, 0, 3000, 'Fire past the lintel');
+  yield* jump(c, 0);                                // the gem over the post, once the lintel can shut
+  if (!gone(c, 'gem_earth')) throw new Error('Earth missed his gem');
+  yield* until(c, () => c.has('ferry_earth') && c.player('fire').grounded, 0, 3000, 'Fire back on the island');
   yield* jump(c, 1, { steerUntil: c.player('fire').x / T + 0.4 });
   if (c.bottom !== c.player('fire').y) throw new Error('Earth missed Fire\'s head');
   c.flag('aboard_fire');
-  yield* until(c, () => c.player('fire').x >= 34.6 * T, 0, 3000, 'Fire over the lava');
-  yield* until(c, () => c.tx >= 36.3, IN_RIGHT, 120, 'Earth off at his door');
-  yield* go(c, 36, { noHop: true, tol: 4 });
+  yield* until(c, () => c.has('ferry_earth_over'), 0, 3000, 'over the lava');
+  yield* until(c, () => c.tx >= 34.8, IN_RIGHT, 120, 'Earth off');
+  c.flag('earth_off');
+  yield* go(c, 35, { noHop: true });
 };
 
 export const scripts = { fire, water, earth };

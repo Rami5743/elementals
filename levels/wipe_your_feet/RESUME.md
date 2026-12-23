@@ -11,10 +11,10 @@ Fire walks up the slope through T: the lintel scrapes the stone off, it rolls ba
 Revised: no return lift (it would reach the exit door, open from the start). Instead T (1x1 door at the tunnel mouth) latches open from heavy plate P_E in an alcove over the tunnel, and a one-tile lava corridor joins the lava pit to the lower hall, so Fire alone can always walk back under the bridge and lift the stone again.
 
 ## What passes
-check: no problems, solved in 18.0 s. Phases: Water ferries Earth over the ditch, Earth pushes the stone onto the bridge (gate shuts), Fire lifts it from the lava (gate opens), Water carries Earth over the mat, Earth pounds through the alcove floor and holds the lintel's plate from the lower hall, Water then Fire through the lintel (scrape, roll home, exit door opens).
+check: solved in 21.3 s (par 45 s), 3/3 gems, co-op necessity for all three. Phases: Water ferries Earth to the landing, Earth pushes the stone onto the bridge (gate shuts, Fire's hatch opens), Water ferries Fire, Fire drops into the lava, Water carries Earth over the mat, Fire lifts the stone (gate opens), Earth pounds from the alcove into the tunnel and holds the lintel's post on the lava island, Water and Fire through the lintel (scrape, roll home, exit door opens), Fire ferries Water then Earth over the lava strip.
 
 ## What fails
-18.0 s < 20 (audit fails). No NOTES, gems, shortcuts, recovery yet. Gate G can be head-held: needs a sludge sill.
+Nothing in check. Not yet: shortcut scripts, recovery.mjs, NOTES.md, meta.json, ideas.mjs key, novelty, build/catalog.
 
 ## Next
-Sludge sill under G + shortcut proof; gems via tools/gem-spots.mjs; then NOTES, meta, recovery.mjs.
+Shortcuts (Earth on foot over the mat behind a head-held gate; Fire carries Earth through the lava tunnel; stone pushed through), recovery.mjs, NOTES, meta, novelty.
