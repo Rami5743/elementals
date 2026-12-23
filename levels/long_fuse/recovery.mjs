@@ -41,7 +41,7 @@ function* fireToPlate(c) {
   yield* hopTo(c, 13);
   yield* go(c, 2);
   yield* jump(c, 0);
-  yield* go(c, 6);
+  yield* go(c, 5);
   yield* holdPlate(c, () => c.has('airCell'));
   yield* go(c, 13);
   yield* until(c, () => c.has('turbine'), 0, 2400, 'Air on the turbine');
@@ -192,7 +192,7 @@ const traps = {
   'E. Water goes first and comes back down the chute': {
     fire: function* (c) {
       yield* hopTo(c, 13);
-      yield* go(c, 6);
+      yield* go(c, 5);
       yield* holdPlate(c, () => c.has('waterIn'));
       yield* go(c, 9);
       yield* waitFlag(c, 'waterHome');
@@ -269,7 +269,7 @@ const traps = {
       yield* hopTo(c, 16);
       yield* go(c, 4);
       yield* until(c, () => crate(c).x <= T + 6, IN_LEFT, 300, 'shoving the crate into the corner'); // the mistake
-      yield* go(c, 6); // let go
+      yield* go(c, 5); // let go
       yield* until(c, () => crate(c).x >= 2 * T + 30, 0, 300, 'the end belt to carry the crate out of the corner');
       yield* hopTo(c, 1);
       yield* go(c, 1);

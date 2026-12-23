@@ -12,9 +12,9 @@
  ],
  "parTicks": 3600,
  "hints": [
-  "Watch the gate upstairs while somebody stands on the plate on the belt: the crate can stand in for them, but only while it rides across.",
-  "The belts run while the wind blows. Only the crate can hold the wind on from below; from the room past the gate, Air can.",
-  "Air goes first and Water goes last: Water has to stay on her pad while the others cross the pool. Fire holds the plate for Air, then sends the crate down the belt and races it; Water pushes it back up and races it too."
+  "Stand on the plate on the belt and watch the gate upstairs. The crate opens it too, but only while it rides across the plate.",
+  "Only the crate can keep the wind on from below, and Air can from the turbine past the gate. Water has to stay on her pad while anyone else crosses the pool.",
+  "Air goes first while Fire holds the plate. Then Fire sends the crate down the belt and races it. Last, Air stills the wind so Water can push the crate back up, and lights it for her."
  ],
  "tiles": [
   "########################################",
@@ -85,7 +85,7 @@
   {
    "id": "match",
    "type": "plate",
-   "x": 5,
+   "x": 4,
    "y": 18,
    "w": 2,
    "targets": [
@@ -169,6 +169,12 @@
     "gale",
     "fuse"
    ]
+  },
+  {
+   "type": "sign",
+   "x": 5,
+   "y": 15,
+   "text": "The belt runs only while the wind blows."
   },
   {
    "type": "gem",

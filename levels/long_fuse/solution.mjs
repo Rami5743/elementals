@@ -41,9 +41,9 @@ function* hopTo(c, x, max = 400) {
   }
   throw new Error(`${c.me.element} could not hop to ${x} (at ${c.tx.toFixed(2)})`);
 }
-// stay on the fuse plate (x=5-6) against the belt, which runs left
+// stay on the fuse plate (x=4-5) against the belt, which runs left
 function* holdPlate(c, pred) {
-  for (let t = 0; t < 20000 && !pred(); t++) yield 6 * TILE - c.cx > 4 ? IN_RIGHT : 0;
+  for (let t = 0; t < 20000 && !pred(); t++) yield 5 * TILE - c.cx > 4 ? IN_RIGHT : 0;
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -52,7 +52,7 @@ const fire = function* (c) {
   yield* hopTo(c, 13);
   yield* go(c, 2); // the gem over the far end of the belt
   yield* jump(c, 0);
-  yield* go(c, 6);
+  yield* go(c, 5);
   c.flag('onPlate');
   yield* holdPlate(c, () => c.has('airCell'));
   // off the plate, so the inner door lets Air out of the cell
@@ -124,7 +124,7 @@ const water = function* (c) {
 //    left on the pad, and Air cannot cross the pool behind her.
 const s1fire = function* (c) {
   yield* hopTo(c, 13);
-  yield* go(c, 6);
+  yield* go(c, 5);
   yield* holdPlate(c, () => c.has('waterCell'));
   yield* go(c, 10);
   yield* wait(c, 3000);
@@ -149,11 +149,11 @@ const s1air = function* (c) {
 //    thaws in three seconds, and Fire's race up to it takes longer.
 const s2fire = function* (c) {
   yield* hopTo(c, 13);
-  yield* go(c, 6);
+  yield* go(c, 5);
   yield* holdPlate(c, () => c.has('airCell'));
   yield* go(c, 9);
   yield* until(c, () => c.has('turbine'), 0, 900, 'Air on the turbine');
-  yield* go(c, 6);
+  yield* go(c, 5);
   yield* holdPlate(c, () => c.has('waterCell'));
   yield* go(c, 13);
   yield* hopTo(c, 16);
@@ -204,7 +204,7 @@ const s3water = function* (c) {
 //    a corridor one tile high, so whoever holds it fills the only way through.
 const s4fire = function* (c) {
   yield* hopTo(c, 13);
-  yield* go(c, 6);
+  yield* go(c, 5);
   yield* holdPlate(c, () => c.has('holding'));
   yield* go(c, 13);
   yield* wait(c, 60);
@@ -237,7 +237,7 @@ const s5fire = function* (c) {
 const s5air = function* (c) {
   yield* go(c, 18);
   yield* hopTo(c, 13);
-  yield* go(c, 6);
+  yield* go(c, 5);
   yield* holdPlate(c, () => c.has('fireIn'));
   yield* go(c, 13);
   yield* hopTo(c, 18);
@@ -300,7 +300,7 @@ const s6water = function* (c) {
 //    gate holds one body, so the second one through has to wait for another pass of the crate.
 const s7fire = function* (c) {
   yield* hopTo(c, 13);
-  yield* go(c, 6);
+  yield* go(c, 5);
   yield* holdPlate(c, () => c.has('airCell'));
   yield* go(c, 13);
   yield* until(c, () => c.has('turbine'), 0, 900, 'Air on the turbine');
@@ -340,7 +340,7 @@ const s7air = function* (c) {
 const s8water = function* (c) {
   yield* waitFlag(c, 'turbine');
   yield* until(c, () => c.player('fire').x >= 28.5 * TILE && c.player('fire').grounded === 1, 0, 3000, 'Fire waiting by the gate');
-  yield* until(c, () => crate(c).x <= (+(process.env.S8_K ?? 8)) * TILE, 0, 3000, 'the crate nearing the plate');
+  yield* until(c, () => crate(c).x <= (+(process.env.S8_K ?? 7)) * TILE, 0, 3000, 'the crate nearing the plate');
   yield* go(c, 20, { tol: 4 });
   yield* rideUp(c);
   yield* go(c, 29);
