@@ -8,13 +8,13 @@ West hall (spawns) | water ditch 2 wide under a 2-tile roof (only Water wades, c
 Fire's only way east: a one-tile lava tunnel from the west hall to under the bridge; he jumps up through the bridge and comes up wearing the stone (G opens, X shuts).
 Water carries Earth over the ditch, the mat and through G (Fire's head is taken). Earth climbs from Water's head into an alcove over the slope onto heavy plate P_E, which opens T. Water goes through T and the tunnel.
 Fire walks up the slope through T: the lintel scrapes the stone off, it rolls back down, through G, across the mat and stops against the landing's step: home, G shut, X open. Fire on through the tunnel; Earth comes down from the alcove by his own passage; all home.
-Return lift from the lower hall to the west hall so every misstep (stone rolled home early, someone left west) is recoverable.
+Revised: no return lift (it would reach the exit door, open from the start). Instead T (1x1 door at the tunnel mouth) latches open from heavy plate P_E in an alcove over the tunnel, and a one-tile lava corridor joins the lava pit to the lower hall, so Fire alone can always walk back under the bridge and lift the stone again.
 
 ## What passes
-Nothing yet (design only).
+level.json validates (kit check: valid, spawns safe).
 
 ## What fails
-No level.json yet.
+No solution.mjs yet.
 
 ## Next
 Probe hat pickup through the bridge, the lintel scrape on a slope, and the roll distance home; then write level.json.
