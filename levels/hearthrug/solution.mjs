@@ -147,7 +147,7 @@ const earthHoldsTheGate = function* (c) {
   yield* until(c, () => isOpen(c, 'gate'), 0, 1200, 'the gate');
   yield* hopSill(c, 17);
   yield* go(c, 18, { noHop: true });
-  while (c.me.x > 574) yield IN_LEFT;                      // overhang the sludge as far as is safe
+  while (c.me.x > 558 && grounded(c)) yield IN_LEFT;       // overhang the ditch as far as he can
   c.flag('earth_holds_gate');
   yield* until(c, () => c.has('fire_home_side'), 0, 4000, 'Fire past him');
   yield* go(c, 23, { noHop: true });
