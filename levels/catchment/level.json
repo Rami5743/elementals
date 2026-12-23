@@ -15,7 +15,7 @@
  "hints": [
   "Only Water can put out the flames under the stone, and from her room she can only reach them from underneath.",
   "Whatever stands on flames lands on Water's head when she puts them out. She cannot hand it on: only a low ceiling takes it off her.",
-  "Air takes Fire up first to melt the ice, then Earth to push the stone into the shaft. Water catches it and wades it to the hatch; Air, waiting underneath, carries it over her mist to the key."
+  "Air takes Fire up first to light the lamp that opens the stone's door, then Earth to push the stone into the shaft. Water catches it and wades it to the hatch; Air, waiting underneath, carries it over her mist to the key."
  ],
  "tiles": [
   "########################################",
@@ -70,9 +70,19 @@
   },
   {
    "id": "cage",
-   "type": "ice",
+   "type": "door",
    "x": 12,
-   "y": 4
+   "y": 4,
+   "h": 1
+  },
+  {
+   "id": "lamp",
+   "type": "torch",
+   "x": 9,
+   "y": 2,
+   "targets": [
+    "cage"
+   ]
   },
   {
    "id": "stone",

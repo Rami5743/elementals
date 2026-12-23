@@ -4103,6 +4103,46 @@
   ]
  },
  {
+  "id": "catchment",
+  "name": "Catchment",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "water-opens-the-flame-floor-from-below-so-she-always-catches-the-stone",
+  "ideas": [
+   "flame-floor-falls-on-its-opener",
+   "hatch-opens-only-under-a-catcher",
+   "boulder-carry",
+   "fan-passenger"
+  ],
+  "order": 470,
+  "line": "a flame floor that falls on whoever opens it. Water puts flames out by touch, and from the room underneath she can only touch them from below, so the stone standing on them always lands on her head, and she cannot let it fall for anybody else.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:firewall",
+   "ent:plate",
+   "ent:torch",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:2",
+   "tile:mist",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "causeway",
   "name": "Causeway",
   "source": "mine",

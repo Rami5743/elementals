@@ -2,9 +2,9 @@
 // Each case plays a plausible mistake, recovers from it in place, and must still win with nobody dead.
 // Exits non-zero if any case fails.
 //
-// 1. Air ferries Earth up first. The ice still pins the stone, so he can do nothing; he drops back
-//    down the shaft, Air takes Fire up, and then Earth again.
-// 2. Fire drops back down the shaft before melting the ice. Air simply takes him up again.
+// 1. Air ferries Earth up first. The door in the crawl is still shut, so he can do nothing; he drops
+//    back down the shaft, Air takes Fire up to light the lamp, and then Earth again.
+// 2. Fire drops back down the shaft before lighting the lamp. Air simply takes him up again.
 // 3. Air goes and stands under the hatch before the stone is on it. The hatch needs her underneath
 //    AND the stone on top, so it stays shut, Water walks over it safely, and the stone drops on Air
 //    the moment Water sets it down.
@@ -25,7 +25,7 @@ const level = JSON.parse(fs.readFileSync(new URL('./level.json', import.meta.url
 const N = solutions.sets[0].scripts;
 const T = TILE;
 
-/** Fire's script after the ice, unchanged. */
+/** Fire's script after the lamp, unchanged. */
 function* fireAfter(c) {
   yield* waitFlag(c, 'earth_up');
   yield* dropDown(c);
@@ -53,7 +53,7 @@ function* airAfter(c) {
 }
 
 const traps = {
-  'Air ferries Earth up before the ice is melted': {
+  'Air ferries Earth up before the lamp is lit': {
     water: N.water,
     air: function* (c) {
       yield* airFerries(c, 'earth');           // the mistake: Earth first
@@ -72,8 +72,8 @@ const traps = {
       yield* go(c, 11);
       yield* earthUp(c);
       yield* go(c, 11);
-      yield* wait(c, 60, IN_RIGHT);            // pushes at the ice: nothing moves
-      if (c.ent('stone').s.x !== 13 * T + 1) throw new Error('the stone moved through the ice');
+      yield* wait(c, 60, IN_RIGHT);            // pushes at the shut door: nothing moves
+      if (c.ent('stone').s.x !== 13 * T + 1) throw new Error('the stone moved through the shut door');
       yield* go(c, 11);
       yield* dropDown(c, 12);                  // back down the shaft
       yield* go(c, 12);
@@ -95,7 +95,7 @@ const traps = {
       yield* fireAfter(c);
     },
   },
-  'Fire drops back down before melting the ice': {
+  'Fire drops back down before lighting the lamp': {
     water: N.water,
     earth: N.earth,
     air: function* (c) {
@@ -119,9 +119,10 @@ const traps = {
       c.flag('fire2_aboard');
       yield* waitFlag(c, 'fire2_up');
       yield* go(c, 9);
+      yield* jump(c, 0);                       // lights the lamp
+      yield* go(c, 9, { tol: 2 });
       yield* hopTheShaft(c);
       yield* go(c, 11);
-      yield* until(c, () => c.ent('cage').s.gone === 1, IN_RIGHT, 600, 'the ice to melt');
       c.flag('fire2_off');
       yield* fireAfter(c);
     },

@@ -1,6 +1,6 @@
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE } from '../../kit.mjs';
 import { drop, go, holdAt, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
-import { climbAboard, clear } from '../_lib.mjs';
+import { climbAboard } from '../_lib.mjs';
 
 const T = TILE;
 const YARD = 5 * T;                        // feet of anyone standing in the yard
@@ -134,7 +134,7 @@ const air = function* (c) {
 
 // ---- Fire ----------------------------------------------------------------------------------
 
-/** Fire: aboard Air at the thermal, up, and melt the ice that pins the stone. */
+/** Fire: aboard Air at the thermal, up, and light the lamp that opens the stone's door. */
 export function* fireMelts(c) {
   yield* waitFlag(c, 'air_ready_fire');
   yield* go(c, 8);
@@ -142,9 +142,11 @@ export function* fireMelts(c) {
   c.flag('fire_aboard');
   yield* waitFlag(c, 'fire_up');
   yield* go(c, 9);
+  yield* jump(c, 0);                       // up to the lamp under the yard's roof
+  if (!c.ent('lamp').s.on) throw new Error('the lamp did not light');
+  yield* go(c, 9, { tol: 2 });
   yield* jump(c, 1, { hold: 20, steerUntil: 11 });   // over the drop shaft
   yield* go(c, 11);
-  yield* clear(c, 'cage', IN_RIGHT);
   yield* jump(c, 0);                       // the fire gem under the yard's roof
   c.flag('fire_off');
 }
@@ -282,7 +284,7 @@ export const solutions = {
   ],
   roles: {
     'fire,water,earth,air': {
-      fire: 'Rides Air up the thermal and melts the ice that pins the stone.',
+      fire: 'Rides Air up the thermal and lights the lamp that opens the door holding the stone.',
       water: 'Climbs round to her duct, springs the flame floor from underneath, catches the stone and wades it to the hatch.',
       earth: 'Rides Air up and pushes the stone down the crawl onto the flame floor.',
       air: 'Ferries Fire and then Earth up the thermal, then catches the stone under the hatch and carries it over her mist to the key plate.',
