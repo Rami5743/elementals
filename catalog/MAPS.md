@@ -21253,3 +21253,56 @@ Entities:
   X  exit_18      exit       at (34,6)  fire
   X  exit_19      exit       at (35,6)  air
 ```
+
+## Staggered Start (`staggered_start`) — 2p, core `stones-spaced-wider-than-their-plates`
+
+```
+Staggered Start (staggered_start) for water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ##..................T.D.....D.....D..*.#
+ 9  ##....................D.....D.....D.X.X#
+10  ##....................D.....D.....D.X.X#
+11  ##..............#########=#####=########
+12  ##............==.......................#
+13  ##.....................................#
+14  ##..........==.........................#
+15  ##*....................................#
+16  ##.....#=#==...........................#
+17  ##@.@..#p#.............................#
+18  ########W###############################
+19  #.D.OxxO.......pppp.........pppppppp...#
+20  #<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<#
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (4,17)  air (2,17)
+Entities:
+  p  seat         plate      at (8,17)  -> brake
+  T  turbine      turbine    at (20,8)  -> belt, gateB, gateA, gateC  duration 1000
+  >  belt         belt       at (1,20)  38x1  <- turbine  mode reverse  speed -1.2
+  D  brake        door       at (2,19)  <- seat
+  O  stoneT       boulder    at (4,19)
+  x  spacer1      box        at (5,19)
+  x  spacer2      box        at (6,19)
+  O  stoneL       boulder    at (7,19)
+  p  plateA       plate      at (15,19)  4x1  -> gateA  weight heavy
+  p  plateB       plate      at (28,19)  4x1  -> gateB  weight heavy
+  p  plateC       plate      at (32,19)  4x1  -> gateC  weight heavy
+  D  gateB        door       at (22,8)  1x3  <- turbine, plateB (needs 2)
+  D  gateC        door       at (34,8)  1x3  <- turbine, plateC (needs 2)
+  D  gateA        door       at (28,8)  1x3  <- turbine, plateA (needs 2)
+  "  sign         sign       at (2,12)  "Each gate opens while a stone rides over its plate."
+  *  gem_water    gem        at (2,15)  water
+  *  gem_air      gem        at (37,8)  air
+  X  exit_water   exit       at (36,9)  water
+  X  exit_air     exit       at (38,9)  air
+```

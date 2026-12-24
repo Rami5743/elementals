@@ -174,6 +174,15 @@ const waterReleasesLate = function* (c) {
   yield* waterReleasesAndRuns(c, () => c.ent('gateB').s.open > 0);
 };
 
+// 5. A little too late: Water lets go when the lead stone is past tile 19.6 (about 420 ticks after
+//    the turbine starts). She still makes gate B and the trailing stone still opens A for her, but by
+//    the time anyone is through A the lead stone has left plate C: gate C is the upper bound.
+const waterReleasesJustLate = function* (c) {
+  yield* waterToTheSeat(c);
+  yield* waterLetsThemHome(c);
+  yield* waterReleasesAndRuns(c, () => c.ent('stoneL').s.x >= 19.6 * TILE);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -185,6 +194,7 @@ export const solutions = {
         { name: 'Only the lead stone goes', scripts: { water: waterKeepsTheBrake, air: airNoGem } },
         { name: 'Air spins before the stones are home', scripts: { water: waterRunsAtOnce, air: airSpinsAtOnce } },
         { name: 'Second stone let go once gate B opens', scripts: { water: waterReleasesLate, air: airNoGem } },
+        { name: 'Second stone let go a little too late', scripts: { water: waterReleasesJustLate, air: airNoGem } },
       ],
     },
   ],

@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 382 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 383 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (130)
+## 2 players — this repo (131)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -547,6 +547,10 @@ Totals: 79 campaign levels, 382 in this repo, of which 11 now ship in the campai
   - idea: three balances, one crate, two players, and one rule they disagree on: on a rope Air pulls with half a body, on the plank with a whole one. Each balance has exactly one loading that lifts its load, so the crate, Water and Air take turns as the load, in the one order that works.
   - ideas: each-lift-takes-a-different-pair, air-is-half-on-the-rope-whole-on-the-plank, freeze-bridge, twist-order
   - features: ent:box ent:door ent:freezepad ent:plate ent:pool ent:pulley ent:seesaw ent:turbine opt:invert:door opt:pool-timed opt:seesaw-range tile:water
+- **Staggered Start** `staggered_start` (2p: water+air) core=`stones-spaced-wider-than-their-plates` challenge=motor par=2700
+  - idea: two stones on one belt, each opening a gate while it rides over that gate's plate. The windows come in the order the stones reach their plates, not the order the plates lie in. The gates lie on the road in a different order from their plates along the belt, so the second stone has to be held back until the first is further ahead than the plates are apart. Hold it too long, though, and the third gate is gone.
+  - ideas: windows-come-in-stone-order, crate-is-a-fuse, timed-window
+  - features: ent:belt ent:boulder ent:box ent:door ent:plate ent:turbine opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:required:2 opt:turbine-timed tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

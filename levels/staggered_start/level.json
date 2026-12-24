@@ -2,7 +2,7 @@
  "id": "staggered_start",
  "name": "Staggered Start",
  "order": 476,
- "description": "Each gate opens while a stone crosses its plate. The gates come in the wrong order.",
+ "description": "Two stones, one belt, three gates. The gates come in the wrong order.",
  "supports": [
   [
    "water",
@@ -11,9 +11,9 @@
  ],
  "parTicks": 2700,
  "hints": [
-  "Watch the gates while the stones ride out: which one opens first, and which one do you reach first?",
-  "Gate A opens while a stone crosses the plate nearest home. Your seat holds back only the second stone.",
-  "Let the stones come home with Water in her seat. Then Air spins, and Water lets the second stone go as gate A flickers open for the first. Then run."
+  "Watch the three gates while the stones ride out: which one opens first, and which one do you reach first?",
+  "The middle gate opens while a stone crosses the plate nearest home. The brake under the water seat holds back only the second stone.",
+  "Let the stones come home with Water in her seat. Air spins the turbine; Water lets the second stone go as the middle gate flickers open for the first, then runs up the stair."
  ],
  "tiles": [
   "########################################",
@@ -168,6 +168,13 @@
    "y": 8,
    "h": 3,
    "required": 2
+  },
+  {
+   "id": "sign",
+   "type": "sign",
+   "x": 2,
+   "y": 12,
+   "text": "Each gate opens while a stone rides over its plate."
   },
   {
    "id": "gem_water",
