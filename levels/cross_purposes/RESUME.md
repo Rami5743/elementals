@@ -1,17 +1,17 @@
 # RESUME: cross_purposes (4p, motor ON, order 478)
 
 ## Design (two sentences)
-Fire's only floor over the sludge is a bridge of flames that Water erases on touch, and Water's is a
-row of one-tile ice blocks that Fire can cross exactly once and never stop on, so each of them
-destroys the other's road. The party has to send them in the order that spends each bridge only
-after it is no longer needed, with a timed gate at the end of the ice that must already be open
-when Fire commits to his one non-stop run (Earth moves the stone, Air works the far clock).
+(Revised: the flames/ice draft could soft-lock, so it was dropped.) Air ferries one rider at a time
+over a chasm, and only through a door held open by a clock that she starts from the head of Fire,
+who alone can stand in the lava niche under it, so Fire, the ladder, has to fly last. Water's pad on
+the near side freezes the far landing for every arrival and the same tile stills Air's breeze home;
+Earth flies first and breaks into the exit vault; Fire has a lava way back if he flies too early.
 
 ## Passes
-Nothing yet: design only.
+level.json validates (`node kit.mjs show cross_purposes`).
 
 ## Fails
-No level.json yet.
+No solution yet.
 
 ## Next
-Write the generator in the scratchpad, build level.json, `node kit.mjs show cross_purposes`.
+Probe: Air on Fire reaches the clock, glide from the lip lands on the pool; then write solution.mjs.
