@@ -8,10 +8,13 @@ the near side freezes the far landing for every arrival and the same tile stills
 Earth flies first and breaks into the exit vault; Fire has a lava way back if he flies too early.
 
 ## Passes
-level.json validates (`node kit.mjs show cross_purposes`).
+`node kit.mjs check cross_purposes`: No problems, solved in 27.7 s, co-op idle tests pass.
+One ? note: the lip door can be held open with a head (to think through).
 
 ## Fails
-No solution yet.
+Nothing in check. Still missing: gems (one per player), par (2x), shortcut scripts, recovery.mjs,
+NOTES.md, meta.json, novelty, build/catalog.
 
 ## Next
-Probe: Air on Fire reaches the clock, glide from the lip lands on the pool; then write solution.mjs.
+Shortcut scripts: two riders at once, Air on Earth at the chimney, Fire flies first (recover by lava),
+the lip door held open by a head. Then gems with tools/gem-spots.mjs.
