@@ -21253,3 +21253,57 @@ Entities:
   X  exit_18      exit       at (34,6)  fire
   X  exit_19      exit       at (35,6)  air
 ```
+
+## Cross Purposes (`cross_purposes`) — 4p, core `the-only-ladder-for-the-ferry-clock-flies-last`
+
+```
+Cross Purposes (cross_purposes) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #######........................^########
+ 2  #######.VVVVVVVVVVVVVVVVVVVVVVV^########
+ 3  #######.#######################^########
+ 4  ####T##.####..................#^....####
+ 5  ####.##.####..................#^....####
+ 6  ##*#.#....##..................#^....####
+ 7  ##.#*#....##..................#^....####
+ 8  #X...^...!.D.................*#^....####
+ 9  #X@..^@@.@.D..................#^.*..####
+10  ####L^#######..................^X...DXX#
+11  #####^#######..................^Xp..DXX#
+12  #####^#######............WWWWW####=#####
+13  #####^#######............#########.#####
+14  #####^#######............#########.#####
+15  #####^#######............#########.#####
+16  #####^#######............#########.#####
+17  #####^#######SSSSSSSSSSSS#########.#####
+18  #####^############################.#####
+19  #####^.................................#
+20  ######LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL#
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (2,9)  fire (6,9)  air (7,9)  earth (9,9)
+Entities:
+  T  clock        turbine    at (4,4)  -> lipdoor  duration 320
+  D  lipdoor      door       at (11,8)  1x2  <- clock
+  f  pad          freezepad  at (2,9)  -> landing
+  p  stillplate   plate      at (2,9)  -> breeze
+  W  landing      pool       at (25,12)  5x1  <- pad  duration 240
+  ^  breeze       fan        at (31,1)  1x11  <- stillplate  strength 0.9  invert
+  ^  gale         fan        at (5,8)  1x12  strength 2.7
+  p  scale        plate      at (33,11)  -> nookdoor  weight heavy
+  D  nookdoor     door       at (36,10)  1x2  <- scale
+  X  exit_9       exit       at (1,8)  water
+  X  exit_10      exit       at (32,10)  earth
+  X  exit_11      exit       at (37,10)  fire
+  X  exit_12      exit       at (38,10)  air
+  !  checkpoint_13 checkpoint at (9,8)
+  "  sign_14      sign       at (13,5)  "Only Fire can stand under the clock."
+  "  sign_15      sign       at (13,6)  "Water's pad: ice to land on, no wind home."
+  *  gem_16       gem        at (4,7)  fire
+  *  gem_17       gem        at (2,6)  water
+  *  gem_18       gem        at (33,9)  earth
+  *  gem_19       gem        at (29,8)  air
+```
