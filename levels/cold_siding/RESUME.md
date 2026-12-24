@@ -6,10 +6,12 @@ across her ice; only Air's turbine, whose clock outlasts her, can free her from 
 Water must wait with her door open until Air is back over the ice. (Full paper design in NOTES.md.)
 
 ## Passes
-Paper design written.
+`check`: no problems, solved in 27.0 s, no gems yet, no shortcut scripts yet.
+Generator: scratchpad cold_siding/gen.mjs (rebuilds level.json).
 
 ## Fails
-No level.json yet.
+Nothing known; gems, shortcuts, recovery, notes and par still to do.
 
 ## Next
-Generator script in the scratchpad (wea/gen.mjs), then validate with `node kit.mjs show cold_siding`.
+Shortcut scripts (Earth frees her from the post, Water walks out early, Air props the loft door),
+then gems via tools/gem-spots.mjs, recovery.mjs, NOTES.md.

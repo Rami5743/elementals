@@ -44,7 +44,12 @@ export const air = function* (c) {
   yield* waitFlag(c, 'waterOff');
   // back west over the gallery while the stone still holds its door, and down the drop
   yield* go(c, 3);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 20 * T, IN_LEFT, 300, 'down the west drop');
+  yield* until(c, () => c.cx <= 2.6 * T, IN_LEFT, 120, 'over the west drop');
+  for (let t = 0; !(c.me.grounded === 1 && c.bottom === 20 * T); t++) {
+    if (t > 400) throw new Error('air never got down the west drop');
+    const d = 2.5 * T - c.cx;
+    yield Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
   yield* go(c, 4);
   c.flag('airWest');
   yield* waitFlag(c, 'stoneHome');
@@ -52,11 +57,12 @@ export const air = function* (c) {
   c.flag('released');
   yield* go(c, 22);
   c.flag('airAcross');
-  yield* hopTo(c, 25);
+  yield* go(c, 23);
+  yield* hopTo(c, 26);
   yield* until(c, () => open(c, 'homeGate', 96), 0, 300, 'the home gate');
-  yield* go(c, 28);
-  yield* hopTo(c, 30);
-  yield* go(c, 30);
+  yield* go(c, 29);
+  yield* hopTo(c, 31);
+  yield* go(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -70,7 +76,7 @@ export const water = function* (c) {
   c.flag('waterOff');
   yield* go(c, 38); // through the loft door (the stone holds it) onto the pad
   yield* waitFlag(c, 'airAcross'); // the door opened a while ago: wait for Air to be over the ice
-  yield* go(c, 32);
+  yield* go(c, 33);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -78,13 +84,13 @@ export const earth = function* (c) {
   yield* until(c, () => iceOn(c), 0, FOREVER, 'the ice');
   yield* waitFlag(c, 'airWest');
   yield* go(c, 8);
-  yield* until(c, () => stone(c).x >= 24 * T, IN_RIGHT, 1200, 'pushing the stone onto its berth');
+  yield* until(c, () => stone(c).x >= 25 * T, IN_RIGHT, 1200, 'pushing the stone onto its berth');
   c.flag('stoneHome');
-  yield* hopTo(c, 25);
+  yield* hopTo(c, 26);
   yield* until(c, () => open(c, 'homeGate', 96), 0, 300, 'the home gate');
-  yield* go(c, 28);
-  yield* hopTo(c, 30);
-  yield* go(c, 31);
+  yield* go(c, 29);
+  yield* hopTo(c, 31);
+  yield* go(c, 32);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
