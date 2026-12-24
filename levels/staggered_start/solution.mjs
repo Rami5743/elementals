@@ -2,11 +2,20 @@ import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE } from '../../kit.mjs';
 import { go, leap, until, wait } from '../../kit.mjs';
 
 // Ticks Water waits, after Air has spun the turbine, before she sits in her seat.
-export const DELAY = 250;
+export const DELAY = +(process.env.DELAY ?? 220);
 
-/** Up a ledge: stand under it a little to the side and jump onto the step at tile x. */
-function* up(c, x, rowTop) {
-  yield* leap(c, x, 16);
+/** Up a ledge: jump and steer onto the step whose top is row `rowTop`, centred on tile x. */
+function* up(c, x, rowTop, hold = 16) {
+  const goal = x * TILE;
+  let t = 0;
+  for (;;) {
+    const d = goal - c.cx;
+    const steer = Math.abs(d) < 3 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+    yield (t < hold ? IN_JUMP : 0) | (t > 2 ? steer : 0);
+    t++;
+    if (t > 6 && c.me.grounded === 1) break;
+    if (t > 240) throw new Error(`${c.me.element} never landed going up to ${x}`);
+  }
   if (c.bottom !== rowTop * TILE) throw new Error(`${c.me.element} missed the step at ${x} (bottom ${c.bottom})`);
 }
 
@@ -18,42 +27,61 @@ function* climb(c) {
   yield* up(c, 16.5, 11);
 }
 
-/** Through a gate standing over a strip of sludge: wait for it, then jump the strip. */
+/** Through a gate: wait in front of it until it is open, then walk on. */
 function* through(c, gate, gx) {
   yield* go(c, gx - 1);
   yield* until(c, () => c.ent(gate).s.open >= 40, 0, 2000, `${gate} to open`);
-  yield* leap(c, gx + 1.5, 12);
+  yield* go(c, gx + 1);
+}
+
+const home = (c) => c.ent('stoneT').s.x <= 1 * TILE + 2 && c.ent('stoneL').s.x <= 4 * TILE;
+
+/** Drop through the lid into the water pocket: the seat opens the brake. */
+function* sit(c) {
+  yield* go(c, 20, { tol: 3 });
+  yield* until(c, () => c.ent('seat').s.on === 1, IN_DOWN, 60, 'the seat');
+}
+
+/** Climb back out of the pocket onto the landing. */
+function* standUp(c) {
+  yield* up(c, 20.2, 11);
 }
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
-  yield* go(c, 4);                                   // the turbine: the belt runs forward
-  c.flag('spun');
-  c.dir.flags.add('spun@' + c.state.tick);
-  yield* up(c, 7.5, 16);                             // over the seat block
   yield* go(c, 9.6);
   yield* climb(c);
+  yield* go(c, 22);
+  yield* until(c, () => c.has('home'), 0, 900, 'the stones to come home');
+  yield* until(c, () => c.ent('turbine').s.on === 1, IN_JUMP, 40, 'the turbine');   // jump to spin it
+  c.flag('spun');
+  c.dir.flags.add('spun@' + c.state.tick);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
   yield* through(c, 'gateB', 24);
-  yield* through(c, 'gateA', 31);
+  yield* through(c, 'gateA', 33);
   yield* go(c, 37);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
-  yield* up(c, 7.3, 16);                             // onto the seat block, beside the lid
-  yield* until(c, () => c.has('spun'), 0, 600, 'the turbine');
-  const t0 = [...c.dir.flags].find((f) => f.startsWith('spun@'));
-  const spun = +t0.split('@')[1];
   yield* go(c, 8);
-  yield* until(c, () => c.state.tick >= spun + DELAY, 0, 1200, 'the moment to sit');
-  // drop through the lid into the pocket: the seat opens the brake
-  yield* until(c, () => c.ent('seat').s.on === 1, IN_DOWN, 60, 'the seat');
-  yield* until(c, () => c.ent('stoneT').s.x > 2 * TILE + 4, 0, 60, 'the trailing stone to slip under the brake');
-  yield* up(c, 8.5, 16);
+  yield* until(c, () => c.player('air').x > 15 * TILE, 0, 600, 'air to clear the stair');
   yield* go(c, 9.6);
   yield* climb(c);
+  // the stones are pressed against the shut brake from the wrong side: let them come home
+  yield* sit(c);
+  yield* until(c, () => home(c), 0, 900, 'the stones to come home');
+  yield* standUp(c);
+  c.flag('home');
+  yield* go(c, 19);
+  yield* until(c, () => c.has('spun'), 0, 600, 'the turbine');
+  const spun = +[...c.dir.flags].find((f) => f.startsWith('spun@')).split('@')[1];
+  yield* until(c, () => c.state.tick >= spun + DELAY, 0, 1200, 'the moment to sit');
+  yield* sit(c);
+  yield* until(c, () => c.ent('stoneT').s.x > 2 * TILE + 4, 0, 60, 'the trailing stone to slip under the brake');
+  yield* standUp(c);
   yield* through(c, 'gateB', 24);
-  yield* through(c, 'gateA', 31);
+  yield* through(c, 'gateA', 33);
   yield* go(c, 35);
 };
 
