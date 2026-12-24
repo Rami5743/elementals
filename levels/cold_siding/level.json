@@ -10,7 +10,14 @@
       "air"
     ]
   ],
-  "parTicks": 3300,
+  "solo": [
+    [
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
   "hints": [
     "Water can't get past the stone in the tunnel. Who can take her the high way round?",
     "When the stone leaves its post the loft shuts with Water inside. That is fine: she has to keep the ice for the push anyway.",
