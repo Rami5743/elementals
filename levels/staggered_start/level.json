@@ -9,8 +9,12 @@
    "air"
   ]
  ],
- "parTicks": 3600,
- "hints": [],
+ "parTicks": 2700,
+ "hints": [
+  "Watch the gates while the stones ride out: which one opens first, and which one do you reach first?",
+  "Gate A opens while a stone crosses the plate nearest home. Your seat holds back only the second stone.",
+  "Let the stones come home with Water in her seat. Then Air spins, and Water lets the second stone go as gate A flickers open for the first. Then run."
+ ],
  "tiles": [
   "########################################",
   "########################################",
@@ -74,7 +78,7 @@
    "x": 1,
    "y": 20,
    "w": 38,
-   "speed": -1.25,
+   "speed": -1.2,
    "mode": "reverse"
   },
   {
@@ -111,7 +115,7 @@
   {
    "id": "plateA",
    "type": "plate",
-   "x": 16,
+   "x": 14,
    "y": 19,
    "w": 4,
    "weight": "heavy",
@@ -133,7 +137,7 @@
   {
    "id": "plateC",
    "type": "plate",
-   "x": 32,
+   "x": 34,
    "y": 19,
    "w": 4,
    "weight": "heavy",
