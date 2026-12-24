@@ -13532,6 +13532,43 @@
   ]
  },
  {
+  "id": "staggered_start",
+  "name": "Staggered Start",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "motor",
+  "core": "stones-spaced-wider-than-their-plates",
+  "ideas": [
+   "windows-come-in-stone-order",
+   "crate-is-a-fuse",
+   "timed-window"
+  ],
+  "order": 476,
+  "line": "two stones on one belt, each opening a gate while it rides over that gate's plate. The windows come in the order the stones reach their plates, not the order the plates lie in. The gates lie on the road in a different order from their plates along the belt, so the second stone has to be held back until the first is further ahead than the plates are apart. Hold it too long, though, and the third gate is gone.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:plate",
+   "ent:turbine",
+   "opt:belt:reverse",
+   "opt:belt:walkable",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "stair_switch",
   "name": "Stair Switch",
   "source": "mine",

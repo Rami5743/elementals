@@ -1,0 +1,208 @@
+{
+ "id": "staggered_start",
+ "name": "Staggered Start",
+ "order": 476,
+ "description": "Two stones, one belt, three gates. The gates come in the wrong order.",
+ "supports": [
+  [
+   "water",
+   "air"
+  ]
+ ],
+ "parTicks": 2700,
+ "hints": [
+  "Watch the three gates while the stones ride out: which one opens first, and which one do you reach first?",
+  "The middle gate opens while a stone crosses the plate nearest home. The brake under the water seat holds back only the second stone.",
+  "Let the stones come home with Water in her seat. Air spins the turbine; Water lets the second stone go as the middle gate flickers open for the first, then runs up the stair."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "##.....................................#",
+  "##.....................................#",
+  "##.....................................#",
+  "##..............#########=#####=########",
+  "##............==.......................#",
+  "##.....................................#",
+  "##..........==.........................#",
+  "##.....................................#",
+  "##.....#=#==...........................#",
+  "##.....#.#.............................#",
+  "########W###############################",
+  "#......................................#",
+  "#......................................#",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   4,
+   17
+  ],
+  "air": [
+   2,
+   17
+  ]
+ },
+ "entities": [
+  {
+   "id": "seat",
+   "type": "plate",
+   "x": 8,
+   "y": 17,
+   "targets": [
+    "brake"
+   ]
+  },
+  {
+   "id": "turbine",
+   "type": "turbine",
+   "x": 20,
+   "y": 8,
+   "duration": 1000,
+   "targets": [
+    "belt",
+    "gateB",
+    "gateA",
+    "gateC"
+   ]
+  },
+  {
+   "id": "belt",
+   "type": "belt",
+   "x": 1,
+   "y": 20,
+   "w": 38,
+   "speed": -1.2,
+   "mode": "reverse"
+  },
+  {
+   "id": "brake",
+   "type": "door",
+   "x": 2,
+   "y": 19,
+   "h": 1
+  },
+  {
+   "id": "stoneT",
+   "type": "boulder",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "id": "spacer1",
+   "type": "box",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "id": "spacer2",
+   "type": "box",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "id": "stoneL",
+   "type": "boulder",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "id": "plateA",
+   "type": "plate",
+   "x": 15,
+   "y": 19,
+   "w": 4,
+   "weight": "heavy",
+   "targets": [
+    "gateA"
+   ]
+  },
+  {
+   "id": "plateB",
+   "type": "plate",
+   "x": 28,
+   "y": 19,
+   "w": 4,
+   "weight": "heavy",
+   "targets": [
+    "gateB"
+   ]
+  },
+  {
+   "id": "plateC",
+   "type": "plate",
+   "x": 32,
+   "y": 19,
+   "w": 4,
+   "weight": "heavy",
+   "targets": [
+    "gateC"
+   ]
+  },
+  {
+   "id": "gateB",
+   "type": "door",
+   "x": 22,
+   "y": 8,
+   "h": 3,
+   "required": 2
+  },
+  {
+   "id": "gateC",
+   "type": "door",
+   "x": 34,
+   "y": 8,
+   "h": 3,
+   "required": 2
+  },
+  {
+   "id": "gateA",
+   "type": "door",
+   "x": 28,
+   "y": 8,
+   "h": 3,
+   "required": 2
+  },
+  {
+   "id": "sign",
+   "type": "sign",
+   "x": 2,
+   "y": 12,
+   "text": "Each gate opens while a stone rides over its plate."
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "x": 2,
+   "y": 15,
+   "element": "water"
+  },
+  {
+   "id": "gem_air",
+   "type": "gem",
+   "x": 37,
+   "y": 8,
+   "element": "air"
+  },
+  {
+   "id": "exit_water",
+   "type": "exit",
+   "x": 36,
+   "y": 9,
+   "element": "water"
+  },
+  {
+   "id": "exit_air",
+   "type": "exit",
+   "x": 38,
+   "y": 9,
+   "element": "air"
+  }
+ ]
+}
