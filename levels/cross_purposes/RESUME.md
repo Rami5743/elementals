@@ -8,7 +8,7 @@ the near side freezes the far landing for every arrival and the same tile stills
 Earth flies first and breaks into the exit vault; Fire has a lava way back if he flies too early.
 
 ## Passes
-`node kit.mjs check cross_purposes`: No problems, solved in 27.7 s, co-op idle tests pass.
+`node kit.mjs check cross_purposes`: No problems, solved in 28.1 s, 4/4 gems, par 60 s; clock 280 ticks leaves 160-180 ticks of slack after mounting.
 One ? note: the lip door can be held open with a head (to think through).
 
 ## Fails

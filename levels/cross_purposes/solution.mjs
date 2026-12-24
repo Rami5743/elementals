@@ -33,12 +33,13 @@ function* press(c, flagName) {
 }
 
 // Air with a rider: walk out through the door onto the lip and glide to the landing.
-function* fly(c, rider) {
+function* fly(c, rider, gemHop = false) {
   yield* until(c, () => doorOpen(c), 0, 300, 'the lip door');
   yield* until(c, () => c.tx >= 12.5, IN_RIGHT, 300, 'the lip');
   // jump off the lip and glide right
   let t = 0;
   yield* until(c, () => (t++ > 10 && c.me.grounded === 1), IN_RIGHT | IN_JUMP, 400, 'the landing');
+  if (gemHop) yield* jump(c, 1, { hold: 15, steerUntil: 29.5 });
   // walk off the pool into the far hall
   yield* until(c, () => c.tx >= 33, IN_RIGHT, 300, 'the far hall');
 }
@@ -49,7 +50,7 @@ const air = function* (c) {
   yield* go(c, 7.5);
   c.flag('airMount1');
   yield* until(c, () => rides(c, 'earth', 'air'), 0, 400, 'earth aboard');
-  yield* fly(c, 'earth');
+  yield* fly(c, 'earth', true);
   yield* until(c, () => !rides(c, 'earth', 'air') && c.player('earth').grounded === 1, 0, 200, 'earth off');
   c.flag('trip1');
   yield* go(c, 37);
@@ -78,6 +79,8 @@ const fire = function* (c) {
   yield* go(c, 6.2);
   yield* waitFlag(c, 'carry1');
   yield* go(c, 4);
+  yield* until(c, () => c.player('air').x > 6 * TILE, 0, 400, 'air gone');
+  yield* jump(c, 0);
   yield* waitFlag(c, 'airBack');
   yield* go(c, 6.2);
   yield* waitFlag(c, 'carry2');
@@ -106,6 +109,7 @@ const earth = function* (c) {
   yield* go(c, 32);
   yield* waitFlag(c, 'airBack');
   yield* go(c, 38);
+  yield* jump(c, 0);
   yield* waitFlag(c, 'trip2');
   yield* go(c, 33);
   yield* wait(c, 14, IN_JUMP);
@@ -117,6 +121,7 @@ const earth = function* (c) {
 
 const water = function* (c) {
   // on the pad from the start: the landing is frozen, the breeze is still
+  yield* jump(c, 0);
   yield* waitFlag(c, 'trip1');
   yield* until(c, () => c.player('earth').x > 31 * TILE && c.player('air').x > 31 * TILE, 0, 400, 'off the ice');
   yield* go(c, 3);
