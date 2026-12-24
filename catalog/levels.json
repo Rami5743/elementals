@@ -4773,6 +4773,45 @@
   ]
  },
  {
+  "id": "cold_siding",
+  "name": "Cold Siding",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "mind",
+  "core": "only-a-clock-can-free-the-freezer-because-her-releaser-still-needs-her-ice",
+  "ideas": [
+   "release-must-outlast-the-releaser",
+   "freed-freezer-waits-at-the-open-door",
+   "freeing-the-stone-shuts-in-the-freezer",
+   "fan-passenger"
+  ],
+  "order": 477,
+  "line": "a freezer shut in behind a door whose keys are both on the far side of her ice, so the only key that can let her out is one that outlasts the player who turns it: Air's turbine clock, not Earth's post. And when her door opens she has to stay on her pad, because the player who opened it still has to come back over her ice.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:turbine-timed",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "commitment_bureau",
   "name": "Commitment Bureau",
   "source": "mine",
