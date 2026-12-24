@@ -21253,3 +21253,56 @@ Entities:
   X  exit_18      exit       at (34,6)  fire
   X  exit_19      exit       at (35,6)  air
 ```
+
+## Cold Siding (`cold_siding`) — 3p, core `only-a-clock-can-free-the-freezer-because-her-releaser-still-needs-her-ice`
+
+```
+Cold Siding (cold_siding) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  #^................D...............^#####
+ 4  #^................D...............^#####
+ 5  #^................D...............^#####
+ 6  #^.##############################.^#####
+ 7  #^.##############################.^#####
+ 8  #^.##############################.^#####
+ 9  #^.##############################.^#####
+10  #^.##############################.^#####
+11  #^.##############################.^#####
+12  #^.##############################.^#####
+13  #^.##############################.^#####
+14  #^.......##############.......D...^#####
+15  #^.......##############.......D...^#####
+16  #^...*...##############....*..D...^D.*.#
+17  #^.......##############.......DXXX^D...#
+18  #^.......##############.......DXXX^D..f#
+19  #^..@@.@.pT..............p####S#########
+20  ###################WW###################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (4,19)  water (5,19)  earth (7,19)
+Entities:
+  O  stone        boulder    at (9,19)
+  p  post         plate      at (9,19)  -> loftGate, galleryGate  weight heavy
+  T  clock        turbine    at (10,19)  -> loftGate  duration 480
+  W  ice          pool       at (19,20)  2x1  <- pad  duration 60
+  f  pad          freezepad  at (38,18)  -> ice
+  D  loftGate     door       at (35,16)  1x3  <- post, clock
+  D  galleryGate  door       at (18,3)  1x3  <- post
+  p  berth        plate      at (25,19)  -> homeGate  weight heavy
+  D  homeGate     door       at (30,14)  1x5  <- berth
+  ^  thermal      fan        at (1,3)  1x17  strength 1.54
+  ^  breeze       fan        at (34,3)  1x16  strength 0.9
+  *  gem_11       gem        at (37,16)  water
+  *  gem_12       gem        at (27,16)  earth
+  *  gem_13       gem        at (5,16)  air
+  "  sign_14      sign       at (23,14)  "Ice lasts 1 s after Water steps off."
+  "  sign_15      sign       at (2,15)  "The turbine holds the loft 8 s."
+  X  exit_16      exit       at (31,17)  air
+  X  exit_17      exit       at (32,17)  earth
+  X  exit_18      exit       at (33,17)  water
+```
