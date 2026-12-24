@@ -10,8 +10,12 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 3300,
+  "hints": [
+    "Water can't get past the stone in the tunnel. Who can take her the high way round?",
+    "When the stone leaves its post the loft shuts with Water inside. That is fine: she has to keep the ice for the push anyway.",
+    "Earth's post holds the loft door only while he stands on it. Air's turbine keeps it open after she has gone: Air spins it, walks back over the ice, and only then does Water step off her pad."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -143,6 +147,36 @@
       "w": 1,
       "h": 16,
       "strength": 0.9
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 37,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 27,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 5,
+      "y": 16
+    },
+    {
+      "type": "sign",
+      "x": 23,
+      "y": 14,
+      "text": "Ice lasts 1 s after Water steps off."
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 15,
+      "text": "The turbine holds the loft 8 s."
     },
     {
       "type": "exit",

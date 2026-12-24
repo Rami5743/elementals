@@ -4,7 +4,7 @@
 // open. Air flies Water over the gallery to the loft; Water freezes the pool; Earth pushes the stone
 // over the ice to its berth, which shuts Water in. Air touches the turbine at the tunnel's west end
 // (the loft door opens for 8 s) and walks back over the ice; only then does Water step off her pad.
-import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 import { climbAboard } from '../_lib.mjs';
 
 const T = TILE;
@@ -50,7 +50,8 @@ export const air = function* (c) {
     const d = 2.5 * T - c.cx;
     yield Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
   }
-  yield* go(c, 4);
+  yield* go(c, 5);
+  yield* jump(c, 0); // her gem, high in the west hall
   c.flag('airWest');
   yield* waitFlag(c, 'stoneHome');
   yield* go(c, 10); // the turbine: the loft door opens for 8 s
@@ -74,7 +75,9 @@ export const water = function* (c) {
   // off Air's head into the east drop
   yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, IN_RIGHT, 300, 'down the east drop');
   c.flag('waterOff');
-  yield* go(c, 38); // through the loft door (the stone holds it) onto the pad
+  yield* go(c, 37); // through the loft door (the stone holds it)
+  yield* jump(c, 0); // her gem, under the loft roof
+  yield* go(c, 38); // onto the pad
   yield* waitFlag(c, 'airAcross'); // the door opened a while ago: wait for Air to be over the ice
   yield* go(c, 33);
 };
@@ -87,6 +90,8 @@ export const earth = function* (c) {
   yield* until(c, () => stone(c).x >= 25 * T, IN_RIGHT, 1200, 'pushing the stone onto its berth');
   c.flag('stoneHome');
   yield* hopTo(c, 26);
+  yield* go(c, 27);
+  yield* jump(c, 0); // his gem, over the antechamber
   yield* until(c, () => open(c, 'homeGate', 96), 0, 300, 'the home gate');
   yield* go(c, 29);
   yield* hopTo(c, 31);

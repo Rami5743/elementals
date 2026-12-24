@@ -6,7 +6,7 @@ across her ice; only Air's turbine, whose clock outlasts her, can free her from 
 Water must wait with her door open until Air is back over the ice. (Full paper design in NOTES.md.)
 
 ## Passes
-`check`: no problems, solved in 27.0 s, no gems yet, no shortcut scripts yet.
+`check`: no problems, solved in 27.8 s, 3/3 gems, par 55 s, signs and hints in; no shortcut scripts yet.
 Generator: scratchpad cold_siding/gen.mjs (rebuilds level.json).
 
 ## Fails
