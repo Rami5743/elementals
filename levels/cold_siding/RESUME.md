@@ -1,15 +1,15 @@
 # RESUME — cold_siding
 
 ## Design
-Water, Earth, Air, mind. One freeze pad throws two pools in opposite phase (a points switch) on a
-one-tile-high line, and the line's only siding is too short for more than one traveller plus the
-stone, which moors wherever a thaw catches it. Design still being settled on paper (DESIGN in NOTES.md soon).
+Water, Earth, Air, mind. Water is shut in on her pad when Earth pushes the stone (her loft's key)
+across her ice; only Air's turbine, whose clock outlasts her, can free her from the far side, and
+Water must wait with her door open until Air is back over the ice. (Full paper design in NOTES.md.)
 
 ## Passes
-Nothing yet: folder scaffolded by `kit.mjs new`.
+Paper design written.
 
 ## Fails
-No level.json of ours yet.
+No level.json yet.
 
 ## Next
-Finish the paper design, then the generator script and the first validating level.json.
+Generator script in the scratchpad (wea/gen.mjs), then validate with `node kit.mjs show cold_siding`.
