@@ -98,13 +98,129 @@ export const earth = function* (c) {
   yield* go(c, 32);
 };
 
+
+// ---- cheats that must not work ------------------------------------------------------------------
+const loftOpen = (c) => c.ent('loftGate').s.open >= 64;
+// Air's ferry, then she drops into the east hall instead of going back west
+function* airFerryThenEast(c) {
+  yield* go(c, 3);
+  c.flag('airReady');
+  yield* waitFlag(c, 'waterAboard');
+  yield* flyUp(c);
+  yield* go(c, 32);
+  c.flag('ferried');
+  yield* waitFlag(c, 'waterOff');
+  yield* until(c, () => c.cx >= 33.2 * T, IN_RIGHT, 120, 'over the east drop');
+  for (let t = 0; !(c.me.grounded === 1 && c.bottom === 19 * T); t++) {
+    if (t > 400) throw new Error('air never got down the east drop');
+    const d = 33.4 * T - c.cx;
+    yield Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+}
+// Water rides over, drops, walks onto her pad, and walks out the moment the loft door opens
+function* waterOutAtOnce(c) {
+  yield* waitFlag(c, 'airReady');
+  yield* climbAboard(c, 'air');
+  c.flag('waterAboard');
+  yield* waitFlag(c, 'ferried');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, IN_RIGHT, 300, 'down the east drop');
+  c.flag('waterOff');
+  yield* go(c, 38);
+  yield* until(c, () => c.has('stoneHome'), 0, FOREVER, 'the stone home');
+  yield* until(c, () => loftOpen(c), 0, FOREVER, 'the loft door');
+  yield* go(c, 33);
+}
+// 1. Earth frees Water by walking back over her ice to the post, then races home.
+const earthFreesHerFromThePost = function* (c) {
+  yield* until(c, () => iceOn(c), 0, FOREVER, 'the ice');
+  yield* go(c, 8);
+  yield* until(c, () => stone(c).x >= 25 * T, IN_RIGHT, 1200, 'pushing the stone onto its berth');
+  c.flag('stoneHome');
+  yield* go(c, 9); // back over the ice, onto the post: the loft door opens
+  yield* until(c, () => c.player('water').x < 34 * T, 0, 1200, 'Water out of the loft');
+  yield* go(c, 24); // and home before the ice goes
+  yield* hopTo(c, 26);
+  yield* go(c, 29);
+  yield* hopTo(c, 31);
+  yield* go(c, 32);
+};
+const airHomeAfterThePush = function* (c) {
+  yield* airFerryThenEast(c);
+  c.flag('airWest'); // (only so Earth's script starts pushing)
+  yield* go(c, 31);
+};
+// 2. Water walks out the moment Air's turbine opens her door; Air then crosses.
+// (uses the intended Air and Earth, and waterOutAtOnce)
+// 3. Air stands in the loft doorway as the stone leaves its post, so the door rests on her head.
+const airPropsTheLoftDoor = function* (c) {
+  yield* airFerryThenEast(c);
+  yield* until(c, () => c.cx >= 35.3 * T && c.me.grounded === 1, IN_RIGHT, 300, 'into the loft doorway');
+  yield* go(c, 35);
+  c.flag('airWest'); // (only so Earth's script starts pushing)
+  yield* until(c, () => c.has('stoneHome'), 0, FOREVER, 'the stone home');
+  yield* wait(c, 600);
+  yield* go(c, 31);
+};
+const waterSqueezesOut = function* (c) {
+  yield* waitFlag(c, 'airReady');
+  yield* climbAboard(c, 'air');
+  c.flag('waterAboard');
+  yield* waitFlag(c, 'ferried');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, IN_RIGHT, 300, 'down the east drop');
+  c.flag('waterOff');
+  yield* go(c, 38);
+  yield* until(c, () => c.has('stoneHome'), 0, FOREVER, 'the stone home');
+  yield* go(c, 33);
+};
+// 4. Water steps off her pad as soon as Earth starts pushing, and the push lives on leftover ice.
+const waterStepsOffEarly = function* (c) {
+  yield* waitFlag(c, 'airReady');
+  yield* climbAboard(c, 'air');
+  c.flag('waterAboard');
+  yield* waitFlag(c, 'ferried');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * T, IN_RIGHT, 300, 'down the east drop');
+  c.flag('waterOff');
+  yield* go(c, 38);
+  yield* until(c, () => stone(c).x > 9 * T + 2, 0, FOREVER, 'the push to start');
+  yield* go(c, 33);
+};
+// 5. Air spins the turbine and goes home the high way, so nobody needs the ice afterwards.
+const airHomeOverTheGallery = function* (c) {
+  yield* go(c, 3);
+  c.flag('airReady');
+  yield* waitFlag(c, 'waterAboard');
+  yield* flyUp(c);
+  yield* go(c, 32);
+  c.flag('ferried');
+  yield* waitFlag(c, 'waterOff');
+  yield* go(c, 3);
+  yield* until(c, () => c.cx <= 2.6 * T, IN_LEFT, 120, 'over the west drop');
+  for (let t = 0; !(c.me.grounded === 1 && c.bottom === 20 * T); t++) {
+    if (t > 400) throw new Error('air never got down the west drop');
+    const d = 2.5 * T - c.cx;
+    yield Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+  c.flag('airWest');
+  yield* waitFlag(c, 'stoneHome');
+  yield* go(c, 10); // the turbine
+  yield* go(c, 3);
+  yield* flyUp(c);
+  yield* go(c, 32); // the gallery door shut when the stone left its post
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['water', 'earth', 'air'],
       scripts: { water, earth, air },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth frees Water from his post and races the thaw home', scripts: { water: waterOutAtOnce, earth: earthFreesHerFromThePost, air: airHomeAfterThePush } },
+        { name: 'Water walks out the moment the turbine opens her door', scripts: { water: waterOutAtOnce, earth, air } },
+        { name: 'Air props the loft door with her head as the stone leaves', scripts: { water: waterSqueezesOut, earth, air: airPropsTheLoftDoor } },
+        { name: 'Water steps off her pad as the push starts', scripts: { water: waterStepsOffEarly, earth, air } },
+        { name: 'Air spins the turbine and flies home over the gallery', scripts: { water: waterOutAtOnce, earth, air: airHomeOverTheGallery } },
+      ],
     },
   ],
   roles: {
