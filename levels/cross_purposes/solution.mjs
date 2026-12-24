@@ -35,7 +35,9 @@ export function* press(c, flagName) {
 // Air with a rider: walk out through the door onto the lip and glide to the landing.
 export function* fly(c, rider, gemHop = false) {
   yield* until(c, () => doorOpen(c), 0, 300, 'the lip door');
-  yield* until(c, () => c.tx >= 12.5, IN_RIGHT, 300, 'the lip');
+  // out from under the tunnel roof, rider included, before the jump
+  const clear = () => c.me.x >= 12 * TILE + 1 && (!c.playing(rider) || !rides(c, rider, 'air') || c.player(rider).x >= 12 * TILE + 1);
+  yield* until(c, () => (clear() && c.tx >= 12.5) || c.cx > 13 * TILE - 4, IN_RIGHT, 300, 'the lip');
   // jump off the lip and glide right
   let t = 0;
   yield* until(c, () => (t++ > 10 && c.me.grounded === 1), IN_RIGHT | IN_JUMP, 400, 'the landing');
@@ -277,7 +279,7 @@ const s4 = {
     c.flag('fireReady');
     yield* until(c, () => rides(c, 'earth', 'fire'), 0, 600, 'earth aboard');
     yield* until(c, () => c.tx >= 12.5, IN_RIGHT, 300, 'the lip');
-    yield* until(c, () => c.me.grounded === 1 && c.me.y > 15 * TILE, IN_RIGHT, 300, 'down in the lava');
+    yield* until(c, () => c.me.grounded === 1 && c.me.y > 15 * TILE, IN_RIGHT, 300, 'down in the chasm');
     yield* go(c, 23.5);
     c.flag('boost');
     yield* wait(c, 30, IN_JUMP);

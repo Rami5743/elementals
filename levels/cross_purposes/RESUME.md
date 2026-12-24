@@ -8,14 +8,12 @@ the near side freezes the far landing for every arrival and the same tile stills
 Earth flies first and breaks into the exit vault; Fire has a lava way back if he flies too early.
 
 ## Passes
-`node kit.mjs check cross_purposes`: No problems, solved in 28.1 s, 4/4 gems, par 60 s; clock 280 ticks leaves 160-180 ticks of slack after mounting.
-One ? note: the lip door can be held open with a head (to think through).
+check: No problems, 29.8 s, 4/4 gems, par 60 s; 4 shortcuts fail for the right reasons.
+recovery.mjs: 4/4 cases win (Fire flies first; missed glide in checkpoint mode; clock runs out; Air
+scouts alone). Clock 320 ticks: 160-200 ticks of slack after mounting.
 
 ## Fails
-Nothing in check; 4 shortcuts fail for the right reasons. Chasm floor is now sludge (a 3-high throw
-from a lava floor reached the landing). Still missing: recovery.mjs,
-NOTES.md, meta.json, novelty, build/catalog.
+Nothing. Still to do: NOTES.md, meta.json, ideas.mjs key, novelty, review checklist, build, catalog.
 
 ## Next
-recovery.mjs (Fire flies first and walks home through the lava; missed glide in checkpoint mode;
-Air dawdles past the clock; Air scouts alone), then NOTES.md, meta.json, novelty, build, catalog.
+Write NOTES.md and meta.json (order 478), coin the idea key, run tools/novelty.mjs.
