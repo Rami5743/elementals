@@ -12,9 +12,10 @@ Earth flies first and breaks into the exit vault; Fire has a lava way back if he
 One ? note: the lip door can be held open with a head (to think through).
 
 ## Fails
-Nothing in check. Still missing: gems (one per player), par (2x), shortcut scripts, recovery.mjs,
+Nothing in check; 4 shortcuts fail for the right reasons. Chasm floor is now sludge (a 3-high throw
+from a lava floor reached the landing). Still missing: recovery.mjs,
 NOTES.md, meta.json, novelty, build/catalog.
 
 ## Next
-Shortcut scripts: two riders at once, Air on Earth at the chimney, Fire flies first (recover by lava),
-the lip door held open by a head. Then gems with tools/gem-spots.mjs.
+recovery.mjs (Fire flies first and walks home through the lava; missed glide in checkpoint mode;
+Air dawdles past the clock; Air scouts alone), then NOTES.md, meta.json, novelty, build, catalog.
