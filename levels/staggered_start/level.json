@@ -64,7 +64,7 @@
    "type": "turbine",
    "x": 20,
    "y": 8,
-   "duration": 800,
+   "duration": 1000,
    "targets": [
     "belt",
     "gateB",
@@ -115,7 +115,7 @@
   {
    "id": "plateA",
    "type": "plate",
-   "x": 14,
+   "x": 15,
    "y": 19,
    "w": 4,
    "weight": "heavy",
@@ -126,7 +126,7 @@
   {
    "id": "plateB",
    "type": "plate",
-   "x": 27,
+   "x": 28,
    "y": 19,
    "w": 4,
    "weight": "heavy",
@@ -137,7 +137,7 @@
   {
    "id": "plateC",
    "type": "plate",
-   "x": 34,
+   "x": 32,
    "y": 19,
    "w": 4,
    "weight": "heavy",
@@ -179,7 +179,7 @@
   {
    "id": "gem_air",
    "type": "gem",
-   "x": 23,
+   "x": 37,
    "y": 8,
    "element": "air"
   },

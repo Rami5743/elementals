@@ -60,12 +60,13 @@ export function* airSpins(c) {
 }
 export function* airGates(c, gem = true) {
   yield* through(c, 'gateB', 22);
+  yield* through(c, 'gateA', 28);
+  yield* through(c, 'gateC', 34);
   if (gem) {
+    yield* go(c, 37);
     yield* until(c, () => c.ent('gem_air').s.gone === 1, IN_JUMP, 60, 'the air gem');
     yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
   }
-  yield* through(c, 'gateA', 28);
-  yield* through(c, 'gateC', 34);
   yield* go(c, 38);
 }
 
