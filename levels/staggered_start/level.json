@@ -166,6 +166,20 @@
    "required": 2
   },
   {
+   "id": "gem_water",
+   "type": "gem",
+   "x": 2,
+   "y": 15,
+   "element": "water"
+  },
+  {
+   "id": "gem_air",
+   "type": "gem",
+   "x": 23,
+   "y": 8,
+   "element": "air"
+  },
+  {
    "id": "exit_water",
    "type": "exit",
    "x": 36,
