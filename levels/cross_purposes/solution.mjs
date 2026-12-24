@@ -33,7 +33,7 @@ export function* press(c, flagName) {
 }
 
 // Air with a rider: walk out through the door onto the lip and glide to the landing.
-export function* fly(c, rider, gemHop = false) {
+export function* fly(c, rider, gemHop = false, stopX = 33) {
   yield* until(c, () => doorOpen(c), 0, 300, 'the lip door');
   // out from under the tunnel roof, rider included, before the jump
   const clear = () => c.me.x >= 12 * TILE + 1 && (!c.playing(rider) || !rides(c, rider, 'air') || c.player(rider).x >= 12 * TILE + 1);
@@ -43,7 +43,7 @@ export function* fly(c, rider, gemHop = false) {
   yield* until(c, () => (t++ > 10 && c.me.grounded === 1), IN_RIGHT | IN_JUMP, 400, 'the landing');
   if (gemHop) yield* jump(c, 1, { hold: 15, steerUntil: 29.5 });
   // walk off the pool into the far hall
-  yield* until(c, () => c.tx >= 33, IN_RIGHT, 300, 'the far hall');
+  yield* until(c, () => c.tx >= stopX, IN_RIGHT, 300, 'the far hall');
 }
 
 export const air = function* (c) {
@@ -55,7 +55,7 @@ export const air = function* (c) {
   yield* fly(c, 'earth', true);
   yield* until(c, () => !rides(c, 'earth', 'air') && c.player('earth').grounded === 1, 0, 200, 'earth off');
   c.flag('trip1');
-  yield* go(c, 37);
+  yield* go(c, 31);
   // home by the breeze, once Water steps off her pad
   yield* until(c, () => c.me.y < 1.5 * TILE, 0, 600, 'the breeze');
   yield* until(c, () => c.tx <= 7.5, IN_LEFT, 600, 'the corridor');
@@ -67,14 +67,11 @@ export const air = function* (c) {
   c.flag('pressed2');
   yield* go(c, 7.5);
   yield* until(c, () => rides(c, 'fire', 'air'), 0, 400, 'fire aboard');
-  yield* fly(c, 'fire');
+  yield* fly(c, 'fire', false, 32);
   yield* until(c, () => !rides(c, 'fire', 'air') && c.player('fire').grounded === 1, 0, 200, 'fire off');
   c.flag('trip2');
-  yield* go(c, 36);
-  yield* waitFlag(c, 'smashed');
-  yield* go(c, 33);
-  yield* until(c, () => c.me.grounded === 1 && c.me.y > 12 * TILE, 0, 200, 'into the vault');
-  yield* go(c, 36);
+  yield* until(c, () => c.ent('nookdoor').s.open >= 60 && c.player('fire').inDoor === 1, 0, 600, 'fire home');
+  yield* go(c, 38);
 };
 
 export const fire = function* (c) {
@@ -92,14 +89,11 @@ export const fire = function* (c) {
   yield* go(c, 6.2);
   yield* until(c, () => c.player('air').grounded === 1 && Math.abs(c.player('air').x / TILE - 7.2) < 0.6, 0, 300, 'air in the pocket');
   yield* climbOnto(c, 'air', -1);
-  yield* until(c, () => c.player('air').x / TILE >= 32.6 && c.player('air').grounded === 1, 0, 600, 'the far hall');
-  yield* jump(c, 1, { hold: 12, steerUntil: 35 });
-  yield* go(c, 35);
-  yield* waitFlag(c, 'smashed');
-  yield* until(c, () => c.player('air').y > 12 * TILE && c.player('air').x / TILE > 35.5, 0, 300, 'air in the vault');
-  yield* go(c, 33);
-  yield* until(c, () => c.me.grounded === 1 && c.me.y > 12 * TILE, 0, 200, 'into the vault');
-  yield* go(c, 34);
+  yield* until(c, () => c.player('air').x / TILE >= 31.6 && c.player('air').grounded === 1, 0, 600, 'the far hall');
+  // off Air's head and over Earth on the scale
+  yield* jump(c, 1, { hold: 20, steerUntil: 35 });
+  yield* until(c, () => c.ent('nookdoor').s.open >= 60, 0, 300, 'the nook door');
+  yield* go(c, 37);
 };
 
 export const earth = function* (c) {
@@ -107,17 +101,13 @@ export const earth = function* (c) {
   yield* until(c, () => c.player('air').grounded === 1 && Math.abs(c.player('air').x / TILE - 7.2) < 0.6, 0, 300, 'air ready');
   yield* climbOnto(c, 'air', 1);
   yield* until(c, () => c.player('air').x / TILE >= 32.6 && c.player('air').grounded === 1, 0, 600, 'the far hall');
-  yield* jump(c, -1, { hold: 12, steerUntil: 32 });
-  yield* go(c, 32);
-  yield* waitFlag(c, 'airBack');
-  yield* go(c, 38);
-  yield* jump(c, 0);
-  yield* waitFlag(c, 'trip2');
+  yield* jump(c, 1, { hold: 12, steerUntil: 35 });
+  yield* go(c, 35);
+  yield* until(c, () => c.player('air').y < 4 * TILE, 0, 900, 'air going home');
+  // onto the scale: the nook door opens and stays open while he stands here
   yield* go(c, 33);
-  yield* wait(c, 14, IN_JUMP);
-  yield* pound(c);
-  yield* until(c, () => c.ent('floor1').s.gone, 0, 120, 'the floor to break');
-  c.flag('smashed');
+  yield* jump(c, 0);
+  yield* until(c, () => c.player('fire').inDoor === 1 && c.player('air').inDoor === 1, 0, 3000, 'fire and air in the nook');
   yield* go(c, 32);
 };
 
@@ -135,24 +125,19 @@ export const water = function* (c) {
 
 
 // ---------------------------------------------------------------- shortcuts that must fail
-const inVault = (c) => c.me.grounded === 1 && c.me.y > 12 * TILE;
 function* earthPoundsWhenAllIn(c, who) {
+  // Earth on the scale until the others are home in the nook
   yield* until(c, () => who.every((e) => c.player(e).x > 31 * TILE && c.player(e).grounded === 1), 0, 3000, 'everyone in the far hall');
   yield* go(c, 33);
-  yield* wait(c, 14, IN_JUMP);
-  yield* pound(c);
-  yield* until(c, () => c.ent('floor1').s.gone, 0, 120, 'the floor to break');
-  c.flag('smashed');
+  yield* until(c, () => who.every((e) => c.player(e).inDoor === 1), 0, 1200, 'the others home');
   yield* go(c, 32);
 }
 function* dropHome(c, x) {
-  yield* waitFlag(c, 'smashed');
-  yield* go(c, 33);
-  yield* until(c, () => inVault(c), 0, 300, 'into the vault');
+  yield* until(c, () => c.ent('nookdoor').s.open >= 60, 0, 3000, 'the nook door');
   yield* go(c, x);
 }
 const waterHolds = function* (c) {
-  yield* until(c, () => c.has('smashed'), 0, 6000, 'the end');
+  yield* until(c, () => c.player('fire').x > 31 * TILE, 0, 6000, 'the end');
   yield* go(c, 1);
 };
 
@@ -165,8 +150,8 @@ const s1 = {
     c.flag('airMount1');
     yield* until(c, () => rides(c, 'earth', 'air') && rides(c, 'fire', 'earth'), 0, 600, 'both aboard');
     yield* fly(c, 'earth');
-    yield* go(c, 36.2);
-    yield* dropHome(c, 36);
+    if (c.player('fire').x < 30 * TILE) throw new Error('fire was scraped off at the tunnel and never came across');
+    yield* dropHome(c, 38);
   },
   fire: function* (c) {
     yield* go(c, 6.2);
@@ -177,8 +162,7 @@ const s1 = {
     yield* climbOnto(c, 'earth', -1);
     yield* until(c, () => c.player('air').x / TILE >= 32.6 && c.player('air').grounded === 1, 0, 900, 'the far hall');
     yield* jump(c, 1, { hold: 12, steerUntil: 35 });
-    yield* go(c, 35);
-    yield* dropHome(c, 34);
+    yield* dropHome(c, 37);
   },
   earth: function* (c) {
     yield* waitFlag(c, 'airMount1');
@@ -205,14 +189,13 @@ const s2 = {
     yield* go(c, 7.5);
     yield* until(c, () => rides(c, 'fire', 'air'), 0, 400, 'fire aboard');
     yield* fly(c, 'fire');
-    yield* go(c, 36.2);
-    yield* dropHome(c, 36);
+    yield* dropHome(c, 38);
   },
   earth: function* (c) {
     yield* go(c, 6.3);
     yield* waitFlag(c, 'onEarth');
     yield* go(c, 5.0);
-    yield* until(c, () => c.has('smashed'), 0, 6000, 'never');
+    yield* until(c, () => false, 0, 6000, 'never');
   },
   fire: function* (c) {
     yield* until(c, () => clockOn(c), 0, 3000, 'the clock');
@@ -221,8 +204,7 @@ const s2 = {
     yield* climbOnto(c, 'air', 1);
     yield* until(c, () => c.player('air').x / TILE >= 32.6 && c.player('air').grounded === 1, 0, 900, 'the far hall');
     yield* jump(c, 1, { hold: 12, steerUntil: 35 });
-    yield* go(c, 35);
-    yield* dropHome(c, 34);
+    yield* dropHome(c, 37);
   },
   water: waterHolds,
 };
@@ -246,7 +228,7 @@ const s3 = {
     yield* waitFlag(c, 'carry1');
     yield* until(c, () => clockOn(c), 0, 600, 'the clock');
     yield* go(c, 11);
-    yield* until(c, () => c.has('smashed'), 0, 6000, 'never');
+    yield* until(c, () => false, 0, 6000, 'never');
   },
   fire: function* (c) {
     yield* go(c, 6.2);
@@ -255,7 +237,7 @@ const s3 = {
     yield* waitFlag(c, 'late');
     yield* go(c, 6.5);
     yield* climbOnto(c, 'air', -1);
-    yield* until(c, () => c.has('smashed'), 0, 6000, 'never');
+    yield* until(c, () => false, 0, 6000, 'never');
   },
   water: waterHolds,
 };
@@ -268,7 +250,7 @@ const s4 = {
   air: function* (c) {
     yield* press(c, 'carry1');
     yield* go(c, 9);
-    yield* until(c, () => c.has('smashed'), 0, 6000, 'never');
+    yield* until(c, () => false, 0, 6000, 'never');
   },
   fire: function* (c) {
     yield* go(c, 6.2);
@@ -283,7 +265,7 @@ const s4 = {
     yield* go(c, 23.5);
     c.flag('boost');
     yield* wait(c, 30, IN_JUMP);
-    yield* until(c, () => c.has('smashed'), 0, 6000, 'never');
+    yield* until(c, () => false, 0, 6000, 'never');
   },
   earth: function* (c) {
     yield* waitFlag(c, 'fireReady');
@@ -293,7 +275,7 @@ const s4 = {
     yield* wait(c, 30, IN_JUMP | IN_RIGHT);
     yield* until(c, () => c.me.grounded === 1, IN_RIGHT, 200, 'a landing');
     if (c.tx < 25) throw new Error('earth did not reach the landing');
-    yield* until(c, () => c.has('smashed'), 0, 6000, 'never');
+    yield* until(c, () => false, 0, 6000, 'never');
   },
   water: waterHolds,
 };
@@ -314,7 +296,7 @@ export const solutions = {
     'fire,water,earth,air': {
       fire: 'The only one who can stand in the lava niche under the clock: the ladder for both presses, so he flies last.',
       water: 'Freezes the far landing from her pad, and steps off it to let the breeze carry Air home.',
-      earth: 'Flies first, and breaks the floor into the exit vault.',
+      earth: 'Flies first, then holds the scale that opens the nook where Fire and Air go home.',
       air: 'Starts the clock from Fire\'s head and ferries one rider at a time.',
     },
   },
