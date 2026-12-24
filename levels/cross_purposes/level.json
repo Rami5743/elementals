@@ -1,0 +1,208 @@
+{
+  "id": "cross_purposes",
+  "name": "Cross Purposes",
+  "order": 478,
+  "description": "One clock, one ferry, one seat, and the only ladder has to fly last.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "Only one rider fits on Air through the tunnel. Who has to stay behind for the clock?",
+    "Air reaches the clock only from the head of someone standing in the lava niche.",
+    "Earth flies first; Fire starts the clock both times and flies last. Water keeps the landing frozen, and steps off to let Air fly home."
+  ],
+  "tiles": [
+    "########################################",
+    "#######.........................########",
+    "#######.VVVVVVVVVVVVVVVVVVVVVVV.########",
+    "#######.#######################.########",
+    "####.##.####..................#.....####",
+    "####.##.####..................#.....####",
+    "##.#.#....##..................#.....####",
+    "##.#.#....##..................#.....####",
+    "#.............................#.....####",
+    "#.............................#.....####",
+    "####L.#######..........................#",
+    "#####.#######..........................#",
+    "#####.#######............WWWWW####=#####",
+    "#####.#######............#########.#####",
+    "#####.#######............#########.#####",
+    "#####.#######............#########.#####",
+    "#####.#######............#########.#####",
+    "#####.#######SSSSSSSSSSSS#########.#####",
+    "#####.############################.#####",
+    "#####..................................#",
+    "######LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL#",
+    "########################################"
+  ],
+  "spawns": {
+    "water": [
+      2,
+      9
+    ],
+    "fire": [
+      6,
+      9
+    ],
+    "air": [
+      7,
+      9
+    ],
+    "earth": [
+      9,
+      9
+    ]
+  },
+  "entities": [
+    {
+      "id": "clock",
+      "type": "turbine",
+      "x": 4,
+      "y": 4,
+      "duration": 320,
+      "targets": [
+        "lipdoor"
+      ]
+    },
+    {
+      "id": "lipdoor",
+      "type": "door",
+      "x": 11,
+      "y": 8,
+      "h": 2
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 2,
+      "y": 9,
+      "targets": [
+        "landing"
+      ]
+    },
+    {
+      "id": "stillplate",
+      "type": "plate",
+      "x": 2,
+      "y": 9,
+      "targets": [
+        "breeze"
+      ]
+    },
+    {
+      "id": "landing",
+      "type": "pool",
+      "x": 25,
+      "y": 12,
+      "w": 5,
+      "duration": 240
+    },
+    {
+      "id": "breeze",
+      "type": "fan",
+      "x": 31,
+      "y": 1,
+      "w": 1,
+      "h": 11,
+      "strength": 0.9,
+      "invert": true
+    },
+    {
+      "id": "gale",
+      "type": "fan",
+      "x": 5,
+      "y": 8,
+      "w": 1,
+      "h": 12,
+      "strength": 2.7
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 33,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "nookdoor"
+      ]
+    },
+    {
+      "id": "nookdoor",
+      "type": "door",
+      "x": 36,
+      "y": 10,
+      "h": 2
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 1,
+      "y": 8
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 32,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 38,
+      "y": 10
+    },
+    {
+      "type": "checkpoint",
+      "x": 9,
+      "y": 8
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 5,
+      "text": "Only Fire can stand under the clock."
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 6,
+      "text": "Water's pad: ice to land on, no wind home."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 33,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 29,
+      "y": 8
+    }
+  ]
+}

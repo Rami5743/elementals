@@ -5140,6 +5140,49 @@
   ]
  },
  {
+  "id": "cross_purposes",
+  "name": "Cross Purposes",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-only-ladder-for-the-ferry-clock-flies-last",
+  "ideas": [
+   "landing-ice-stills-the-ferrys-wind",
+   "ladder-then-passenger",
+   "near-pad-freezes-the-far-pool",
+   "glide-passenger",
+   "twist-order"
+  ],
+  "order": 478,
+  "line": "a one-seat ferry whose clock only the last passenger can start. Air glides one rider at a time across the chasm, but only through a door opened by a clock she can reach only from Fire's head, and only Fire can stand under it, so Fire has to fly last. Water's pad freezes the far landing for every arrival, and the same tile stills the breeze that is Air's only way home, so Water counts each flight in and each return out (`landing-ice-stills-the-ferrys-wind`, coined here).",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:turbine",
+   "opt:fan:lifts-air",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:invert:fan",
+   "opt:pool-timed",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "crossed_hatches",
   "name": "Crossed Hatches",
   "source": "mine",
