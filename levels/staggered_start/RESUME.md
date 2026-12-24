@@ -6,10 +6,10 @@ gates lie on the road in the opposite order to their plates, so the stones must 
 staggered wider than the plate spacing (Air's turbine releases one, Water's seat the other).
 
 ## Passes
-Design written (NOTES.md draft). No JSON yet.
+Design written (NOTES.md draft). level.json validates. Probe: brake holds the trailing stone, belt 1.5 px/t, each gate passable ~118 ticks.
 
 ## Fails
-Nothing built yet.
+solution.mjs: air died jumping gate B's sludge (jumped while the gate was only 40 px open).
 
 ## Next
-Probe a boulder on a belt stopping against a shut door, then build level.json with a generator.
+Wait for gates fully open before the hop; tune DELAY; generator lives in scratchpad gen.mjs (params via P env).
