@@ -8,10 +8,13 @@ the bridge from below, which opens the way down to the vault plate only Earth ca
 and strands Fire on the start side, so Air must ferry him over the open shaft.
 
 ## What passes
-Nothing yet: design only (no level.json beyond the scaffold).
+Core draft passes `check` (12.2 s): Fire on his lava plate + Earth on the far heavy plate open the
+window, Water douses the pillar, falls into the vault, Earth drops in onto the vault plate for her
+door, Air ferries Fire over the open shaft. No gems, no shortcuts, no NOTES yet.
 
 ## What fails
-n/a
+Too small: 12.2 s, far under 20. The puzzle is thin (wiring-driven).
 
 ## Next
-Write the generator in the scratchpad, lay out tiles and entities, run `node kit.mjs show snuffer`.
+Add a second phase that makes the bridge a contested resource (boulder that must ride the collapse
+down, or a second pillar), then gems, shortcuts, recovery.mjs, NOTES.md, meta.json.

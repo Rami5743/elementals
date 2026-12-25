@@ -1,94 +1,70 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Snuffer: solution scripts (see docs/SOLUTIONS.md).
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
+import { climbOnto, rideAlong } from '../_lib.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const gone = (c, id) => c.ent(id).s.gone === 1;
+const open = (c, id) => c.ent(id).s.open >= 60;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Air jumps off the edge and glides, a rider or not, until she lands past tile `x`. */
+export function* glideTo(c, x, dir = 1, max = 600) {
+  for (let t = 0; t < max; t++) {
+    const past = dir > 0 ? c.tx >= x : c.tx <= x;
+    if (t > 4 && c.me.grounded === 1 && past) return;
+    yield (past ? 0 : dir > 0 ? IN_RIGHT : IN_LEFT) | IN_JUMP;
+  }
+  throw new Error(`air could not glide to ${x} (at ${c.tx.toFixed(1)})`);
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+export const earth = function* (c) {
+  yield* go(c, 24);                                      // over the bridge, onto the far heavy plate
+  c.flag('earthAcross');
+  yield* until(c, () => gone(c, 'pillar'), 0, 3000, 'the bridge to go out');
+  yield* until(c, () => c.player('water').x > 25 * TILE && c.player('water').y > 17 * TILE, 0, 600, 'Water clear of the drop');
+  yield* until(c, () => c.bottom === 19 * TILE, IN_LEFT, 300, 'the drop into the vault');
+  yield* go(c, 18.5);                                    // the vault plate: Water's door
+  yield* until(c, () => c.player('water').inDoor === 1, 0, 3000, 'Water home');
+  yield* go(c, 24);
 };
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+
+export const fire = function* (c) {
+  yield* waitFlag(c, 'earthAcross');
+  yield* go(c, 2);                                       // into the lava pocket, onto the plate
+  yield* until(c, () => c.player('water').y > 15 * TILE, 0, 3000, 'Water through the window');
+  yield* go(c, 14);
+  yield* until(c, () => c.has('airAtEdge'), 0, 1200, 'Air at the edge');
+  yield* climbOnto(c, 'air');
+  c.flag('fireAboard');
+  yield* rideAlong(c, 'air', () => c.has('airLanded'));
+  yield* go(c, 31);
+};
+
+export const air = function* (c) {
+  yield* until(c, () => gone(c, 'pillar'), 0, 3000, 'the bridge to go out');
+  yield* until(c, () => c.player('water').y > 15 * TILE, 0, 3000, 'Water through the window');
+  yield* go(c, 16);
+  c.flag('airAtEdge');
+  yield* waitFlag(c, 'fireAboard');
+  yield* wait(c, 10);
+  yield* glideTo(c, 23);
+  c.flag('airLanded');
+  yield* wait(c, 30);
+  yield* go(c, 34);
+};
+
+export const water = function* (c) {
+  yield* until(c, () => open(c, 'window'), 0, 3000, 'the window');
+  yield* until(c, () => gone(c, 'pillar'), IN_RIGHT, 300, 'the flames to go out');
+  yield* until(c, () => c.bottom === 19 * TILE, IN_RIGHT, 300, 'the drop into the vault');
+  yield* go(c, 26);
+  yield* until(c, () => open(c, 'nookdoor'), 0, 3000, 'her door');
+  yield* go(c, 29);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
-  sets: [
-    {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
-    },
-  ],
-  roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
-    },
-  },
+  sets: [{
+    elements: ['fire', 'water', 'earth', 'air'],
+    scripts: { fire, water, earth, air },
+    shortcuts: [],
+  }],
 };
