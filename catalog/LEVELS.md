@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 388 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 389 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (132)
@@ -697,7 +697,7 @@ Totals: 79 campaign levels, 388 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (133)
+## 3 players — this repo (134)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1228,6 +1228,10 @@ Totals: 79 campaign levels, 388 in this repo, of which 11 now ship in the campai
   - idea: gates that open only with a key held on each of their banks, in a level where Fire and Water can always walk round by their own liquid roads, so the gates are there only for the two who cannot: Earth and the stone.
   - ideas: walkers-go-round-the-stone-goes-through, gate-held-from-both-banks, twist-backwards
   - features: ent:boulder ent:box ent:door ent:plate opt:required:2 opt:rolling-boulder opt:wide-door tile:lava tile:slope tile:water
+- **Back Draught** `back_draught` (3p: water+earth+air) core=`the-flier-s-own-draught-bars-the-flue-so-she-dives-by-the-hatch` challenge=motor par=3000
+  - idea: the wind you start bars your own way down. The flue to the loft blows on Earth's weight in the hall or on a clock in the loft, and only Air can carry anyone up it. To fetch Earth, the keeper who can never ride his own wind, Air has to start the clock upstairs. That wind then blows her straight back up whenever she tries to come down the flue to him. So she dives down the other way, through a hatch Water holds open, and has to bring Earth up before her own clock runs out. (New idea key: `the-wind-you-wind-bars-your-way-down`.)
+  - ideas: the-wind-you-wind-bars-your-way-down, crown-melts-the-cap, timed-window, machine-strands-operator
+  - features: ent:button ent:door ent:fan ent:firewall ent:plate opt:button-timed opt:button:timed opt:fan:hang-time opt:heavy-plate tile:one-way
 
 ## 3 players — campaign (30)
 
