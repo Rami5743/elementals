@@ -1,0 +1,181 @@
+{
+  "id": "toll_road",
+  "name": "Toll Road",
+  "order": 480,
+  "description": "Every gate wants a hand on both sides.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "solo": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 5400,
+  "hints": [
+    "Fire can never sit in the seat by the homes: his road stops in the middle hall. What else can hold a seat?",
+    "A crate or the stone dropped into a seat stays there for good. Only Water can reach the homes early, by her road, and the crate is there.",
+    "Water has to go back to the start to hold the plate for Earth, and Earth has to bring the stone back from the homes into the middle seat."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#........##...............##...........#",
+    "#........##...............##...........#",
+    "#........##...............##...........#",
+    "#......................................#",
+    "#.....###LL###.........###WW###....###.#",
+    "#\\................................/###L#",
+    "#################.######################",
+    "#################L######################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      5,
+      17
+    ],
+    "water": [
+      4,
+      17
+    ],
+    "earth": [
+      2,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "gate0",
+      "type": "door",
+      "x": 9,
+      "y": 17,
+      "w": 2,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "gate1",
+      "type": "door",
+      "x": 26,
+      "y": 17,
+      "w": 2,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "p0",
+      "type": "plate",
+      "x": 3,
+      "y": 17,
+      "targets": [
+        "gate0"
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "plate",
+      "x": 17,
+      "y": 18,
+      "targets": [
+        "gate0"
+      ]
+    },
+    {
+      "id": "p1",
+      "type": "plate",
+      "x": 20,
+      "y": 17,
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "plate",
+      "x": 38,
+      "y": 16,
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 32,
+      "y": 17,
+      "rolls": true
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 37,
+      "y": 15
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 12,
+      "text": "A gate needs a hand on each side."
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 12,
+      "text": "Fire sits in a seat. A crate or stone dropped in stays."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 13,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 29,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 20,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 28,
+      "y": 14
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 29,
+      "y": 14
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 36,
+      "y": 14
+    }
+  ]
+}

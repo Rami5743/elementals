@@ -14661,6 +14661,40 @@
   ]
  },
  {
+  "id": "toll_road",
+  "name": "Toll Road",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 5400,
+  "dark": false,
+  "challenge": "mind",
+  "core": "walkers-wade-round-and-tolls-pass-the-cargo",
+  "ideas": [
+   "walkers-go-round-the-stone-goes-through",
+   "gate-held-from-both-banks",
+   "twist-backwards"
+  ],
+  "order": 480,
+  "line": "gates that open only with a key held on each of their banks, in a level where Fire and Water can always walk round by their own liquid roads, so the gates are there only for the two who cannot: Earth and the stone.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:plate",
+   "opt:required:2",
+   "opt:rolling-boulder",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "top_hat",
   "name": "Top Hat",
   "source": "mine",

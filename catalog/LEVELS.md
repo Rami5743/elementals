@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 386 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 387 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (131)
@@ -693,7 +693,7 @@ Totals: 79 campaign levels, 386 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (132)
+## 3 players — this repo (133)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1220,6 +1220,10 @@ Totals: 79 campaign levels, 386 in this repo, of which 11 now ship in the campai
   - idea: a freezer shut in behind a door whose keys are both on the far side of her ice, so the only key that can let her out is one that outlasts the player who turns it: Air's turbine clock, not Earth's post. And when her door opens she has to stay on her pad, because the player who opened it still has to come back over her ice.
   - ideas: release-must-outlast-the-releaser, freed-freezer-waits-at-the-open-door, freeing-the-stone-shuts-in-the-freezer, fan-passenger
   - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:heavy-plate opt:pool-timed opt:turbine-timed tile:sludge tile:water
+- **Toll Road** `toll_road` (3p: fire+water+earth) core=`walkers-wade-round-and-tolls-pass-the-cargo` challenge=mind par=5400
+  - idea: gates that open only with a key held on each of their banks, in a level where Fire and Water can always walk round by their own liquid roads, so the gates are there only for the two who cannot: Earth and the stone.
+  - ideas: walkers-go-round-the-stone-goes-through, gate-held-from-both-banks, twist-backwards
+  - features: ent:boulder ent:box ent:door ent:plate opt:required:2 opt:rolling-boulder opt:wide-door tile:lava tile:slope tile:water
 
 ## 3 players — campaign (30)
 
