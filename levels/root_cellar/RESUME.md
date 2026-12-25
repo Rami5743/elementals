@@ -11,7 +11,7 @@ Fire + Water, motor off. A wide lid over a deep cellar is a bridge only while so
 - Twist: the obvious plan (crate on the cellar plate as the bridge, Water on the pad) gets Fire across but strands the key below; the crate must be used as the bridge's stand-in only at the very end, or not at all.
 - Wrong plans: (1) both stand on the plate together / crate on plate first: the crate is roofed in and the exit gate never opens (recoverable: cellar stair). (2) Water on the pad first: no bridge.
 
-## What passes
+
 `node kit.mjs check root_cellar`: no problems, solved in 25.4 s, 0 gems yet.
 
 ## What fails
