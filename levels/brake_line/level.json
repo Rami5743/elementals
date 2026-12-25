@@ -186,10 +186,11 @@
    ]
   },
   {
-   "id": "turbBot",
-   "type": "turbine",
+   "id": "callButton",
+   "type": "button",
    "x": 30,
-   "y": 18,
+   "y": 19,
+   "mode": "timed",
    "duration": 300,
    "targets": [
     "lift"
@@ -224,6 +225,13 @@
    "y": 17
   },
   {
+   "id": "signX",
+   "type": "sign",
+   "x": 11,
+   "y": 1,
+   "text": "This door is open while the stone lies on its lock."
+  },
+  {
    "id": "exitF",
    "type": "exit",
    "element": "fire",
@@ -251,5 +259,10 @@
    "x": 38,
    "y": 1
   }
+ ],
+ "hints": [
+  "The door in the tunnel is open only while the stone lies on its lock at the foot of the hill. Who has to be through it before anybody touches the stone?",
+  "A berth opens its door only while the stone rests on it and its brake stands on the post just below. Water reaches her post down her own water; Fire reaches his only along his lava, behind the tunnel door.",
+  "Fire goes first, through the tunnel door to his post, and Water walks down to hers. Then Air takes the stone off its lock from underneath and brings it up her lift. Earth rolls it down, gets into the bay while it rests on Water, and home while it rests on Fire. Fire lets it go last, and it rolls home."
  ]
 }

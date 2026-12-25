@@ -1,21 +1,17 @@
 # RESUME — brake_line
 
 ## Design
-The stone starts on the anvil it must end on; Air lifts it off from below (shutting gate X, Fire's
-road), carries it up her lift to the shelf, Earth rolls it down a hill split into zones only Water
-and Fire can reach, and each brake's berth opens Earth's way home before it rolls back onto the
-anvil. Full design in DESIGN.md; generator in the session scratchpad (gen.mjs, mirrored here as
-the tiles in level.json).
+The stone starts on the lock (anvil) that holds gate X open; Fire must pass X to his post before
+Air lifts the stone off from below, then Earth rolls it down a hill split into zones only Water and
+Fire can reach, each berth opening Earth's way home while held, and it rolls back onto the lock.
 
 ## What passes
-Full solution wins in 41.4 s with no deaths (`node kit.mjs check brake_line`).
+`node kit.mjs check brake_line`: no problems, 37.9 s, 4/4 gems, 4 shortcuts fail for the right
+reasons. `node levels/brake_line/recovery.mjs`: 3 cases win. novelty: PASS (invented), key added to
+tools/ideas.mjs. NOTES.md, meta.json written.
 
 ## What fails
-- "the others finish without fire": the inner door is latched, so the stone rolling past berth L
-  opens it for good. Remove the latch and make sure a passing stone can't let Earth slip through.
-- par 30 s < 41.4 s (set parTicks to 2x).
-- no gems yet; hatch can be held open (? note, to think through).
+Nothing known. Remaining: tools/build.mjs and tools/catalog.mjs (build is slow), final commit.
 
 ## Next
-Drop the latch on `inner`, add a shortcut script (Earth pressed against the inner door while the
-stone rolls past an empty berth L), set par, place 4 gems with tools/gem-spots.mjs, write NOTES.md.
+Run build + catalog, commit everything together, push.

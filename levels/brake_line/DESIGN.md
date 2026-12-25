@@ -1,5 +1,9 @@
 # Brake Line — design (draft 2, before any JSON)
 
+(Kept as the first plan. The built level differs in detail: the zones are split by one-tile
+liquid sills rather than sludge moats, Water walks to her post down the hill, and the berth doors
+need the brake's post plate too. NOTES.md describes the level as built.)
+
 4 players (Fire, Water, Earth, Air), motor OFF.
 
 ## Core, in one sentence

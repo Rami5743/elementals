@@ -1,5 +1,5 @@
 // Brake Line — solution scripts (one per player) and the shortcuts that must fail.
-import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, runJump, until, wait } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, interact, jump, runJump, until, wait } from '../../kit.mjs';
 
 const ent = (c, id) => c.ent(id);
 const stone = (c) => c.ent('stone').s;
@@ -108,8 +108,8 @@ export function* airUp(c) {
   yield* jump(c, -1, { steerUntil: 13.3 });              // into the way out
   yield* go(c, 12.4);
   yield* until(c, () => c.bottom >= 20 * TILE - 1, IN_LEFT, 200, 'down the drop');
-  yield* go(c, 30.5, { max: 900 });
-  yield* jump(c, 0, { hold: 6 });                        // touch the bottom turbine (it calls the lift)
+  yield* go(c, 30, { max: 900, tol: 4 });
+  yield* interact(c);                                    // the call button brings the lift down
   yield* until(c, () => ent(c, 'lift').s.y >= 20 * TILE - 2, 0, 900, 'the lift down');
   yield* settleUnder(c, () => 33 * TILE);
   yield* until(c, () => ent(c, 'lift').s.y <= 4 * TILE + 1, 0, 1200, 'the lift up');
@@ -196,6 +196,30 @@ const waterStaysHome = function* (c) {
   yield* idle(c);
 };
 
+/** Water carries Fire across her water on her head; Fire then means to brake both berths. */
+const waterFerriesFire = function* (c) {
+  yield* until(c, () => ptx(c, 'fire') < 28.3, 0, 300, 'Fire out of the way');
+  yield* settleUnder(c, () => 29.2 * TILE);
+  yield* until(c, () => pl(c, 'fire').y + 30 <= c.me.y + 1 && pl(c, 'fire').grounded === 1, 0, 600, 'Fire aboard');
+  yield* go(c, 25.4);
+  yield* go(c, 22.6, { max: 600 });
+  yield* settleUnder(c, () => 23.6 * TILE);                 // out of his way, up the zone
+  c.flag('water-at-post');
+  yield* idle(c);
+};
+const fireRidesWater = function* (c) {
+  yield* settleUnder(c, () => 28.0 * TILE);
+  yield* until(c, () => Math.abs(pl(c, 'water').x + 11 - 29.2 * TILE) < 3 && Math.abs(pl(c, 'water').vx) < 0.01, 0, 300, 'Water beside him');
+  for (let t = 0; t < 40; t++) yield (t < 30 ? IN_JUMP : 0) | (c.cx > pl(c, 'water').x + 12 ? IN_LEFT : c.cx < pl(c, 'water').x + 10 ? IN_RIGHT : 0);
+  c.flag('fire-past-x');
+  yield* until(c, () => c.bottom > 6 * TILE, 0, 900, 'Fire carried into Water\'s zone');
+  yield* go(c, 22.6); yield* settleUnder(c, () => 22.4 * TILE);
+  c.flag('fire-at-post');
+  yield* until(c, () => pl(c, 'earth').x >= 36 * TILE, 0, 9000, 'Earth in the bay');
+  yield* until(c, () => c.tx < 19.5, IN_LEFT, 900, 'walk the stone down over his lava');
+  yield* settleUnder(c, () => 18.45 * TILE);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
@@ -208,6 +232,8 @@ export const solutions = {
         scripts: { fire: fireStaysOut, water: waterStepsAsideAnyway, earth: earthSlipsHome, air } },
       { name: 'Air hops over the water and takes Water\'s post', maxTicks: 6000,
         scripts: { fire, water: waterStaysHome, earth, air: airTakesWatersPost } },
+      { name: 'Fire rides on Water\'s head into her zone and brakes both berths', maxTicks: 6000,
+        scripts: { fire: fireRidesWater, water: waterFerriesFire, earth, air } },
     ],
   }],
 };
