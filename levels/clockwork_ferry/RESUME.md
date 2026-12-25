@@ -22,10 +22,12 @@ Paper design:
   climbs back to the home bank.
 
 ## What passes
-Nothing yet.
+`node kit.mjs check clockwork_ferry`: no problems, solved in 25.3 s, no deaths, co-op checks pass.
 
 ## What fails
-No level.json of our own yet (scaffold only).
+Not yet done: gems (0/4), shortcut scripts, motor-window measurements, recovery.mjs, NOTES.md, meta.json,
+novelty, build/catalog. Solve time 25.3 s is under 30.
 
 ## Next
-Write the generator `scratchpad/clockwork_ferry/gen.mjs` and get a level.json that validates.
+Decide on a further phase toward 30 s; place gems with tools/gem-spots.mjs; write shortcuts (all four board,
+Air glides across, crossing without Air, Earth rides crossing 1).

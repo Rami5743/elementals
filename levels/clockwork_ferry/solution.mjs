@@ -38,10 +38,8 @@ const earth = function* (c) {
   yield* until(c, () => docked(c) && c.has('airForward'), 0, 2000, 'the ferry home with Air at the front');
   yield* go(c, 11);
   yield* interact(c);                                // the starter
-  yield* until(c, () => arrived(c) && c.has('airOff'), 0, 1500, 'the far dock');
-  yield* go(c, 30);
-  yield* jump(c, 1, { steerUntil: 32.5 });           // over Fire's pit
-  yield* go(c, 35);
+  yield* until(c, () => arrived(c), 0, 1500, 'the far dock');
+  yield* go(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -49,22 +47,22 @@ const water = function* (c) {
   yield* go(c, 12);
   yield* until(c, () => arrived(c), 0, 2000, 'the far dock');
   yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 300, 'the flames to go out');
-  yield* go(c, 30);
-  yield* jump(c, 1, { steerUntil: 32.5 });
-  yield* go(c, 37);
+  yield* go(c, 28);                                  // let Fire by
+  yield* until(c, () => c.has('fireOnKey'), 0, 600, 'Fire on the far key');
+  yield* go(c, 33);
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   yield* go(c, 11);
-  yield* until(c, () => c.has('homekey') && c.player('air').x < 11 * TILE && c.player('air').x > 9.9 * TILE, 0, 900, 'everyone aboard');
+  yield* until(c, () => c.has('homekey') && c.player('air').x >= 10 * TILE && c.player('air').grounded === 1, 0, 900, 'everyone aboard');
   yield* interact(c);
   yield* until(c, () => arrived(c) && c.ent('flames').s.gone === 1, 0, 2000, 'the far dock and no flames');
-  yield* go(c, 30);
-  yield* until(c, () => on(c, 'farkey'), IN_RIGHT, 200, 'Fire on the far key');
+  yield* go(c, 35);
+  yield* until(c, () => on(c, 'farkey'), IN_RIGHT, 400, 'Fire on the far key');
   c.flag('fireOnKey');
-  yield* until(c, () => c.has('earthHome'), 0, 4000, 'Earth in his door');
-  yield* jump(c, 1, { steerUntil: 33.5 });
+  yield* until(c, () => c.player('earth').inDoor === 1 && c.player('air').inDoor === 1 && c.player('water').inDoor === 1, 0, 4000, 'the others in their doors');
+  yield* jump(c, -1, { steerUntil: 34.5 });
   yield* go(c, 34);
 };
 
@@ -78,11 +76,8 @@ const air = function* (c) {
   c.flag('airForward');
   yield* until(c, () => ferryX(c) > HOME_X + 4, 0, 2000, 'the ferry to leave');
   yield* wind(c);
-  yield* until(c, () => arrived(c), 0, 1500, 'the far dock');
-  yield* go(c, 30);
-  c.flag('airOff');
-  yield* jump(c, 1, { steerUntil: 32.5 });
-  yield* go(c, 36);
+  yield* until(c, () => arrived(c) && c.player('earth').x > 27.5 * TILE, 0, 1500, 'the far dock and Earth off');
+  yield* go(c, 32);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
