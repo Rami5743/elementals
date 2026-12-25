@@ -9,8 +9,12 @@
    "water"
   ]
  ],
- "parTicks": 3600,
- "hints": [],
+ "parTicks": 3900,
+ "hints": [
+  "Look at the cellar: which of you could ever get out of it again without the bridge?",
+  "The gale in the lava crawl is Fire's way out of the cellar, and it only blows once the torch on the far bank is lit.",
+  "Water holds the plate first. Fire crosses, lights the torch, comes back down and takes the plate from her; then she climbs out and crosses."
+ ],
  "tiles": [
   "########################################",
   "########################################",
@@ -118,6 +122,34 @@
    "w": 1,
    "h": 11,
    "strength": 2.7
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 32,
+   "y": 5
+  },
+  {
+   "id": "sign1",
+   "type": "sign",
+   "x": 17,
+   "y": 11,
+   "text": "The bridge stands only"
+  },
+  {
+   "id": "sign2",
+   "type": "sign",
+   "x": 17,
+   "y": 12,
+   "text": "while someone is down here."
   },
   {
    "id": "exit_fire",

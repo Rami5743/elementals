@@ -1,5 +1,5 @@
 // Root Cellar: the bridge over the cellar stands only while someone holds the plate down below.
-import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, drop, go, until, wait } from '../../kit.mjs';
+import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, drop, go, jump, until, wait } from '../../kit.mjs';
 import { climbAboard, rideAlong } from '../_lib.mjs';
 
 export const lidShut = (c) => c.ent('lid').s.open === 0;
@@ -37,6 +37,9 @@ export const fire = function* (c) {
   yield* until(c, () => lidShut(c), 0, 3000, 'the bridge');
   yield* go(c, 31); // the torch: it lights the gale that is Fire's own way out of the cellar
   yield* until(c, () => c.ent('torch').s.on === 1, IN_RIGHT, 120, 'the torch');
+  yield* go(c, 32);
+  yield* jump(c, 0); // the gem over the torch
+  yield* go(c, 31);
   yield* until(c, () => lidShut(c), 0, 3000, 'the bridge');
   yield* downTheShaft(c);
   yield* go(c, 20);
@@ -50,6 +53,8 @@ export const fire = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 export const water = function* (c) {
   yield* go(c, 18); // over her pool, off the edge into the cellar, onto the freeze pad
+  yield* jump(c, -1, { steerUntil: 17.5, hold: 12 }); // the gem beside the pad (the ice lasts five seconds after she steps off)
+  yield* go(c, 18);
   yield* until(c, () => c.player('fire').x >= 13 * TILE, 0, 3000, 'Fire across the pool');
   yield* go(c, 21); // the plate: the bridge goes up
   yield* until(c, () => c.has('relieved'), 0, 6000, 'Fire to take over');
