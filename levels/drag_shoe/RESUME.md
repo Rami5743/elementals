@@ -5,12 +5,13 @@ A crate (the shoe) stops a rolling stone and is a brake that stays; it can only 
 grating under it, by the next brake. Full design in DESIGN.md.
 
 ## What passes
-Design written. Probes: stone parks against a crate and does not push it; jumping up through a grating
-under a crate puts it on your head and leaves you standing on the grating.
-level.json validates (generator in the scratchpad, drag_shoe/gen.mjs).
+The solution runs and check passes at 17.5 s: Air's turbine drops the shoe on the upper grating,
+Earth launches, the stone stops on the shoe, the trapdoor opens, Water carries Fire into the lava pocket,
+Fire comes up wearing the shoe, walks the stone down and drops through the lower grating.
 
 ## What fails
-Solution scripts crash: predicates passed bare to until().
+Too short (17.5 s, the floor is 20, aim 30). No gems, NOTES, shortcuts or recovery yet.
 
 ## Next
-Fix the script predicates; run check; trace the stone's resting place at the shoe.
+Add a second relay: a third grating gC past a gate only Earth's weight latches, so the stone at the
+lower grating opens Earth's way into the pocket below it and Earth carries the shoe on to gC.
