@@ -1,94 +1,130 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Foothold: solution scripts. `node kit.mjs check foothold`.
+import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, drop, go, gone, jump, until, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+export const UP = 15 * TILE;        // feet on the upstairs floor
+export const BANK = 18 * TILE;      // feet on the bank
+export const POCKET = 19 * TILE;    // feet in Water's pocket (and in the lava trough)
+export const LAVA = 19 * TILE;      // feet in the lava trough
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Walk to tile x, hopping whenever a wall or a notch edge stops the walk. */
+export function* bound(c, x, max = 900) {
+  const goal = x * TILE + TILE / 2;
+  let h = 0, lastX = c.me.x, still = 0;
+  for (let t = 0; t < max; t++) {
+    const d = goal - c.cx;
+    if (Math.abs(d) < 6 && c.me.grounded === 1) return;
+    still = Math.abs(c.me.x - lastX) < 0.5 ? still + 1 : 0;
+    lastX = c.me.x;
+    if (c.me.grounded === 1 && still > 2 && h <= 0) h = 14;
+    const dir = Math.abs(d) < 6 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+    yield dir | (h-- > 0 ? IN_JUMP : 0);
+  }
+  throw new Error(`${c.me.element} could not bound to ${x} (at ${c.tx.toFixed(1)})`);
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/** From standing on a partner or the crate under a hole: jump straight up and land upstairs. */
+export function* climbHole(c, hx = Math.floor(c.cx / TILE)) {
+  const goal = hx * TILE + TILE / 2;
+  for (let t = 0; t < 140; t++) {
+    if (t > 30 && c.me.grounded === 1) break;
+    const d = goal - c.cx;
+    yield (t < 30 ? IN_JUMP : 0) | (Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT);
+  }
+  if (c.bottom > UP + 40) throw new Error(`${c.me.element} did not get up the hole (bottom ${c.bottom})`);
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+/** Step off the bank onto a partner's head: they stand in their own liquid, two pixels below the bank. */
+export function* stepOnto(c, who) {
+  for (let t = 0; t < 300; t++) {
+    const f = c.player(who), fc = f.x + 11;
+    if (c.me.grounded === 1 && c.bottom === f.y && Math.abs(c.cx - fc) < 4) { yield* wait(c, 10); return; }
+    yield c.cx < fc - 3 ? IN_RIGHT : c.cx > fc + 3 ? IN_LEFT : 0;
+  }
+  throw new Error(`${c.me.element} could not step onto ${who}`);
+}
+
+/** Drop down the one-way hole under your feet into your own liquid. */
+export function* dropDown(c, floor = POCKET) {
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'standing in the notch');
+  yield* go(c, Math.floor(c.cx / TILE), { tol: 2, noHop: true });
+  yield* wait(c, 4);
+  yield* until(c, () => c.bottom > UP + 40, IN_DOWN, 60, 'dropping through the hole');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === floor, 0, 120, 'landing below');
+}
+
+const inLava = (c, who, x) => { const p = c.player(who); return p.grounded === 1 && p.y + 30 === LAVA && Math.abs(p.x + 11 - (x * TILE + 16)) < 12; };
+
+/** Water: up the lava hole on Fire's head, douse the flames, back down her own hole as his ladder. */
+export function* waterFirstTrip(c) {
+  yield* go(c, 5);
+  yield* until(c, () => inLava(c, 'fire', 6), 0, 900, 'Fire to stand under the lava hole');
+  yield* stepOnto(c, 'fire');
+  yield* climbHole(c);
+  yield* bound(c, 7);
+  yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 900, 'the flames to go out');
+  c.flag('doused');
+  yield* bound(c, 1);
+  yield* dropDown(c);
+  c.flag('waterInPocket');
+}
+
+/** Water: second time up the lava hole, on Fire's head again, and home. */
+export function* waterSecondTrip(c) {
+  yield* until(c, () => c.has('fireDown'), 0, 3000, 'Fire to come back down');
+  yield* jump(c, 1, { steerUntil: 2.5 });                 // out of her pocket onto the bank
+  yield* go(c, 5);
+  yield* until(c, () => inLava(c, 'fire', 6), 0, 900, 'Fire under the lava hole');
+  yield* stepOnto(c, 'fire');
+  yield* climbHole(c);
+  c.flag('waterUp2');
+  yield* bound(c, 8);
+}
+
+/** Fire: ladder for Water in his trough, then up the water hole on her head. */
+export function* fireFirstTrip(c) {
+  yield* go(c, 5);
+  yield* until(c, () => c.tx >= 5.9 && c.me.grounded === 1, IN_RIGHT, 120, 'stepping into the lava');
+  yield* go(c, 6);
+  yield* until(c, () => c.has('waterInPocket'), 0, 3000, 'Water to drop into her pocket');
+  yield* jump(c, -1, { steerUntil: 4.5 });               // out of the trough onto the bank
+  yield* go(c, 2);
+  yield* stepOnto(c, 'water');
+  yield* climbHole(c);
+}
+
+/** Fire: light the torch, come back down the lava hole as Water's ladder. */
+export function* fireTorch(c) {
+  yield* bound(c, 14);
+  yield* until(c, () => c.ent('torch').s.on === 1, IN_RIGHT, 300, 'the torch');
+  yield* bound(c, 6);
+  yield* dropDown(c);
+  c.flag('fireDown');
+}
+
+
+const water = function* (c) { yield* waterFirstTrip(c); yield* waterSecondTrip(c); };
+const fire = function* (c) {
+  yield* fireFirstTrip(c);
+  yield* fireTorch(c);
+  yield* until(c, () => c.has('waterUp2'), 0, 3000, 'Water to go up');
+  yield* go(c, 7);
+  yield* until(c, () => c.ent('crate').s.x >= 10 * TILE + 2, IN_RIGHT, 600, 'pushing the crate to the far hole');
+  yield* go(c, 9);
+  yield* jump(c, 1, { hold: 12, steerUntil: 10 });       // onto the crate
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'landing on the crate');
+  yield* climbHole(c);
+  yield* bound(c, 11);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
-    {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
-    },
+    { elements: ['fire', 'water'], scripts: { fire, water }, shortcuts: [] },
   ],
   roles: {
     'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+      fire: 'Stands in his lava as Water\'s ladder (twice), lights the torch upstairs, and is the only one who can fetch the crate through the lava for his own last climb.',
+      water: 'Puts out the flames upstairs, drops back down her own hole into her pocket as Fire\'s ladder, then climbs his head again.',
     },
   },
 };
