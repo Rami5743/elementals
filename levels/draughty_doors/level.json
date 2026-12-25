@@ -2,15 +2,19 @@
   "id": "draughty_doors",
   "name": "Draughty Doors",
   "order": 488,
-  "description": "Air's door is at the top of the wind, and nobody lands in a wind.",
+  "description": "Air's door is at the top of the wind, and nobody can land in a wind.",
   "supports": [
     [
       "water",
       "air"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 3000,
+  "hints": [
+    "Look at Air's door: nobody can stand still where the wind blows, so somebody below has to stop it.",
+    "Only Water keeps her feet in a breeze. The lift will not carry anyone past its hatch until the plate in the loft's pit has been pressed.",
+    "Crate on the breeze plate. Water rides up on Air, opens the hatch and drops back down, then takes the crate off. Air lands, then steps out of her door to send the lift up."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -185,6 +189,20 @@
       "element": "air",
       "x": 30,
       "y": 3
+    },
+    {
+      "id": "sign_wind",
+      "type": "sign",
+      "x": 7,
+      "y": 16,
+      "text": "Something on the breeze plate starts the thermal."
+    },
+    {
+      "id": "sign_lift",
+      "type": "sign",
+      "x": 26,
+      "y": 5,
+      "text": "Air's door calls the lift down."
     }
   ]
 }
