@@ -10,7 +10,11 @@
   ]
  ],
  "parTicks": 2700,
- "hints": [],
+ "hints": [
+  "Look at what is under each hole in the ceiling: a pocket of water, or a pocket of lava.",
+  "Only the pocket's owner can stand under a hole, so only they can be the ladder there, and only they can drop down it. Whoever comes down their own hole lands as the other's ladder.",
+  "Fire lifts Water to the flames; she drops back down as his ladder. After the torch, Fire has to come back down: Water climbs him again, and only he can push the crate off its step for himself."
+ ],
  "tiles": [
   "########################################",
   "########################################",
