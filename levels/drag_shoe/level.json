@@ -1,0 +1,259 @@
+{
+ "id": "drag_shoe",
+ "name": "Drag Shoe",
+ "order": 484,
+ "description": "A crate stops the stone and stays. Getting it back is another matter.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 3000,
+ "hints": [
+  "Watch what the stone does when it meets the crate on the grating, and what the crate does when the stone leans on it.",
+  "Nothing can pull the crate off from above. Jump up under the grating it stands on: you come up wearing it, and the stone leans on you instead. Drop through a grating and the crate stays behind.",
+  "Water carries Fire to the lava under the first grating. Fire brings the stone down to the middle grating and drops through. Earth comes up under it there, takes it on to the last grating, then pushes it back up and drops through the middle grating again."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "#........###############################",
+  "#..........##....#######################",
+  "#...........#....#######################",
+  "#................#######################",
+  "##...#####\\....#########################",
+  "#.........#\\....########################",
+  "#.........##\\....#######################",
+  "#............=\\.....####################",
+  "#.............#\\.....###################",
+  "#=########WWWL##\\.....##################",
+  "#................=#\\...#################",
+  "#.................##\\..#################",
+  "##=#########=########\\.#################",
+  "##.#########.#########=#################",
+  "##.#########.#########.#################",
+  "##.#########.###########################",
+  "##.....................................#",
+  "##.....................................#",
+  "##.....................................#",
+  "########################################"
+ ],
+ "spawns": {
+  "air": [
+   2,
+   5
+  ],
+  "fire": [
+   3,
+   5
+  ],
+  "water": [
+   4,
+   5
+  ],
+  "earth": [
+   6,
+   5
+  ]
+ },
+ "entities": [
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 7,
+   "y": 5,
+   "rolls": true
+  },
+  {
+   "id": "berth",
+   "type": "door",
+   "x": 8,
+   "y": 2,
+   "h": 4
+  },
+  {
+   "id": "wait",
+   "type": "plate",
+   "x": 13,
+   "y": 8,
+   "targets": [
+    "berth"
+   ]
+  },
+  {
+   "id": "shoe",
+   "type": "box",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "id": "belt",
+   "type": "belt",
+   "x": 14,
+   "y": 5,
+   "w": 3,
+   "speed": -1
+  },
+  {
+   "id": "turbine",
+   "type": "turbine",
+   "x": 1,
+   "y": 5,
+   "duration": 240,
+   "targets": [
+    "belt"
+   ]
+  },
+  {
+   "id": "hA",
+   "type": "plate",
+   "x": 12,
+   "y": 7,
+   "weight": "heavy",
+   "targets": [
+    "trap"
+   ]
+  },
+  {
+   "id": "trap",
+   "type": "door",
+   "x": 2,
+   "y": 6,
+   "w": 3,
+   "h": 1
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 8,
+   "y": 10,
+   "targets": [
+    "trap"
+   ]
+  },
+  {
+   "id": "hB",
+   "type": "plate",
+   "x": 16,
+   "y": 10,
+   "weight": "heavy",
+   "targets": [
+    "pocket",
+    "inner"
+   ]
+  },
+  {
+   "id": "pocket",
+   "type": "door",
+   "x": 11,
+   "y": 12,
+   "h": 2
+  },
+  {
+   "id": "hG",
+   "type": "plate",
+   "x": 17,
+   "y": 11,
+   "weight": "heavy",
+   "targets": [
+    "gate"
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 18,
+   "y": 9,
+   "h": 3,
+   "latch": true
+  },
+  {
+   "id": "hC",
+   "type": "plate",
+   "x": 21,
+   "y": 12,
+   "weight": "heavy",
+   "targets": [
+    "outer"
+   ]
+  },
+  {
+   "id": "outer",
+   "type": "door",
+   "x": 24,
+   "y": 18,
+   "h": 3,
+   "latch": true
+  },
+  {
+   "id": "inner",
+   "type": "door",
+   "x": 26,
+   "y": 18,
+   "h": 3
+  },
+  {
+   "type": "sign",
+   "x": 1,
+   "y": 2,
+   "text": "A crate stops the stone, and stays."
+  },
+  {
+   "type": "sign",
+   "x": 1,
+   "y": 7,
+   "text": "Whoever takes the crate is the brake."
+  },
+  {
+   "type": "gem",
+   "x": 5,
+   "y": 18,
+   "element": "fire"
+  },
+  {
+   "type": "gem",
+   "x": 8,
+   "y": 8,
+   "element": "water"
+  },
+  {
+   "type": "gem",
+   "x": 15,
+   "y": 18,
+   "element": "earth"
+  },
+  {
+   "type": "gem",
+   "x": 18,
+   "y": 18,
+   "element": "air"
+  },
+  {
+   "type": "exit",
+   "x": 30,
+   "y": 19,
+   "element": "water"
+  },
+  {
+   "type": "exit",
+   "x": 31,
+   "y": 19,
+   "element": "air"
+  },
+  {
+   "type": "exit",
+   "x": 32,
+   "y": 19,
+   "element": "fire"
+  },
+  {
+   "type": "exit",
+   "x": 29,
+   "y": 19,
+   "element": "earth"
+  }
+ ]
+}

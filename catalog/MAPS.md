@@ -21603,3 +21603,63 @@ Entities:
   X  exit_water   exit       at (18,10)  water
   X  exit_fire    exit       at (18,13)  fire
 ```
+
+## Drag Shoe (`drag_shoe`) — 4p, core `shoe-is-taken-from-below-by-the-next-brake`
+
+```
+Drag Shoe (drag_shoe) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #.......D###############################
+ 3  #.......D..##....#######################
+ 4  #.......D...#..x.#######################
+ 5  #T@@@.@OD.....<<<#######################
+ 6  ##DDD#####\....#########################
+ 7  #.........#\p...########################
+ 8  #.......*.##\p...#######################
+ 9  #............=\...D.####################
+10  #.......l.....#\p.D..###################
+11  #=########WWWL##\pD...##################
+12  #..........D.....=#\.p.#################
+13  #..........D......##\..#################
+14  ##=#########=########\.#################
+15  ##.#########.#########=#################
+16  ##.#########.#########.#################
+17  ##.#########.###########################
+18  ##...*.........*..*.....D.D............#
+19  ##......................D.D..XXXX......#
+20  ##......................D.D..XXXX......#
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (2,5)  fire (3,5)  water (4,5)  earth (6,5)
+Entities:
+  O  stone        boulder    at (7,5)
+  D  berth        door       at (8,2)  1x4  <- wait
+  p  wait         plate      at (13,8)  -> berth
+  x  shoe         box        at (15,4)
+  >  belt         belt       at (14,5)  3x1  <- turbine  speed -1
+  T  turbine      turbine    at (1,5)  -> belt  duration 240
+  p  hA           plate      at (12,7)  -> trap  weight heavy
+  D  trap         door       at (2,6)  3x1  <- hA, lever
+  l  lever        lever      at (8,10)  -> trap
+  p  hB           plate      at (16,10)  -> pocket, inner  weight heavy
+  D  pocket       door       at (11,12)  1x2  <- hB
+  p  hG           plate      at (17,11)  -> gate  weight heavy
+  D  gate         door       at (18,9)  1x3  <- hG  latch
+  p  hC           plate      at (21,12)  -> outer  weight heavy
+  D  outer        door       at (24,18)  1x3  <- hC  latch
+  D  inner        door       at (26,18)  1x3  <- hB
+  "  sign_16      sign       at (1,2)  "A crate stops the stone, and stays."
+  "  sign_17      sign       at (1,7)  "Whoever takes the crate is the brake."
+  *  gem_18       gem        at (5,18)  fire
+  *  gem_19       gem        at (8,8)  water
+  *  gem_20       gem        at (15,18)  earth
+  *  gem_21       gem        at (18,18)  air
+  X  exit_22      exit       at (30,19)  water
+  X  exit_23      exit       at (31,19)  air
+  X  exit_24      exit       at (32,19)  fire
+  X  exit_25      exit       at (29,19)  earth
+```
