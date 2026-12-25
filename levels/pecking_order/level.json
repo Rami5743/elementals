@@ -1,0 +1,180 @@
+{
+  "id": "pecking_order",
+  "name": "Pecking Order",
+  "order": 487,
+  "description": "Only the one on top can step off, and only Fire can melt the ice.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "The lift stops under a shut hatch, and only whoever is on top of the tower is level with the ledge beside it.",
+    "Each hatch opens for good when its owner steps off onto its ledge and into the pool of their own element there.",
+    "Fire owns the first hatch and the ice at the very top: he has to get off first, and ride on top the second time."
+  ],
+  "tiles": [
+    "########################################",
+    "###################....................#",
+    "###################....................#",
+    "###################....................#",
+    "###################.####################",
+    "###################.####################",
+    "#################...####################",
+    "###################.####################",
+    "###################.####################",
+    "#################.....##################",
+    "###################.#V##################",
+    "###################.####################",
+    "#################.....##################",
+    "###################.#W##################",
+    "###################.####################",
+    "#################.....##################",
+    "###################.#L##################",
+    "#...................####################",
+    "#...................####################",
+    "#...................####################",
+    "###################..###################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      12,
+      19
+    ],
+    "water": [
+      14,
+      19
+    ],
+    "air": [
+      16,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "lift",
+      "type": "elevator",
+      "x": 19,
+      "y": 4,
+      "path": [
+        [
+          19,
+          4
+        ],
+        [
+          19,
+          20
+        ]
+      ],
+      "mode": "loop",
+      "pause": 300,
+      "speed": 2.5
+    },
+    {
+      "id": "h1",
+      "type": "door",
+      "x": 19,
+      "y": 14,
+      "latch": true
+    },
+    {
+      "id": "h2",
+      "type": "door",
+      "x": 19,
+      "y": 11,
+      "latch": true
+    },
+    {
+      "id": "h3",
+      "type": "door",
+      "x": 19,
+      "y": 8,
+      "latch": true
+    },
+    {
+      "id": "ice",
+      "type": "ice",
+      "x": 19,
+      "y": 5
+    },
+    {
+      "id": "seat_fire",
+      "type": "plate",
+      "x": 21,
+      "y": 15,
+      "targets": [
+        "h1"
+      ]
+    },
+    {
+      "id": "seat_water",
+      "type": "plate",
+      "x": 21,
+      "y": 12,
+      "targets": [
+        "h2"
+      ]
+    },
+    {
+      "id": "seat_air",
+      "type": "plate",
+      "x": 21,
+      "y": 9,
+      "targets": [
+        "h3"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 38,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 34,
+      "y": 1
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 28,
+      "y": 1
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 36,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 34,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 2
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 17,
+      "text": "Only the one on top can step off."
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 17,
+      "text": "With anyone aboard, the lift waits under a shut hatch."
+    }
+  ]
+}

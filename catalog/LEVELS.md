@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 393 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 394 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (134)
@@ -705,7 +705,7 @@ Totals: 79 campaign levels, 393 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (134)
+## 3 players — this repo (135)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1240,6 +1240,10 @@ Totals: 79 campaign levels, 393 in this repo, of which 11 now ship in the campai
   - idea: the wind you start bars your own way down. The flue to the loft blows on Earth's weight in the hall or on a clock in the loft, and only Air can carry anyone up it. To fetch Earth, the keeper who can never ride his own wind, Air has to start the clock upstairs. That wind then blows her straight back up whenever she tries to come down the flue to him. So she dives down the other way, through a hatch Water holds open, and has to bring Earth up before her own clock runs out. (New idea key: `the-wind-you-wind-bars-your-way-down`.)
   - ideas: the-wind-you-wind-bars-your-way-down, crown-melts-the-cap, timed-window, machine-strands-operator
   - features: ent:button ent:door ent:fan ent:firewall ent:plate opt:button-timed opt:button:timed opt:fan:hang-time opt:heavy-plate tile:one-way
+- **Pecking Order** `pecking_order` (3p: fire+water+air) core=`the-lift-waits-under-each-hatch-until-its-owner-steps-off-the-top-and-fire-is-needed-first-and-last` challenge=mind par=4200
+  - idea: a lift that waits under each hatch for its owner to step off the top of the tower. The only way up is a one-wide loop lift. While anyone rides it, it stops under every shut hatch, and only whoever is on top of the tower is then level with the ledge beside it. Each hatch latches open when its owner steps off there into a pocket of their own element. Fire owns the lowest hatch and is also the only head the ice at the very top melts for, so he has to be dealt off first and ride on top last: the first ride can never be the last. (New idea keys: `lift-waits-under-each-hatch-for-its-owner-on-top`, `the-melter-is-needed-first-and-last`.)
+  - ideas: lift-waits-under-each-hatch-for-its-owner-on-top, the-melter-is-needed-first-and-last, head-stack, twist-order
+  - features: ent:door ent:elevator ent:ice ent:plate opt:elevator:loop opt:latch tile:lava tile:mist tile:water
 
 ## 3 players — campaign (30)
 
