@@ -8,6 +8,8 @@
 //     stranded below alone gets her wind back.
 // Exits non-zero if any case fails.
 //
+// (7.) Air goes back down the still flue alone once everyone is up: Earth comes down after her,
+//    holds the plate so she rides up alone, and the turbine-hatch-ride is done again.
 // 1. Air tries the flue alone first: she hangs under the plug until Earth stills the wind.
 // 2. Fire drops back down the flue after the plug: Earth stills the wind, Air comes down the
 //    still flue, and they ride up again on Earth's plate.
@@ -30,6 +32,7 @@ const cases = {
   'Earth leaves the plate and Air comes down the still flue': { flueDown: 1 },
   'Air tries the flue with the turbine running': { blownBack: 1 },
   'Air dawdles 5 s at the hatch (the wind dies on the ride)': { lateBy: 300 },
+  'Air drops back down alone at the end (Earth comes down for her)': { airBackDown: 1 },
   'no mistake (the plain solution)': {},
 };
 let failed = 0;

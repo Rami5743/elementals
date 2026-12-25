@@ -70,6 +70,9 @@ function* passenger(c, side, dir) {
 //   flueDown       Earth leaves his plate first and Air comes down the still flue to fetch him.
 //   blownBack      Air winds the turbine and tries to go down the flue: the wind throws her back.
 //   lateBy         Air waits this many ticks at the hatch before diving (the wind may die on them).
+//   earthWaits     Earth stays on his plate until Air reaches the foot of the flue, then walks over.
+//   airBackDown    at the very end Air drops back down the still flue alone: nothing in the hall
+//                  blows for her, so Earth comes back down to hold the plate and they do it again.
 export function make(m = {}) {
   const fire = function* (c) {
     // 1. ride Air up the flue: his head melts the plug
@@ -101,6 +104,12 @@ export function make(m = {}) {
     yield* go(c, 14);
     yield* jump(c, 0);
     yield* go(c, 29);
+    if (m.airBackDown) {
+      yield* waitFlag(c, 'airStranded');
+      yield* go(c, 2); // the hatch again
+      yield* waitFlag(c, 'earthUp9');
+      yield* go(c, 29);
+    }
   };
 
   const air = function* (c) {
@@ -193,7 +202,29 @@ export function make(m = {}) {
     }
     yield* waitFlag(c, 'earthUp');
     yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
-    yield* go(c, 32);
+    if (!m.airBackDown) yield* go(c, 32);
+    if (m.airBackDown) {
+      // once the turbine has run down she drops back down the still flue, alone
+      yield* until(c, () => !windOn(c), 0, 900, 'the turbine to run down');
+      yield* go(c, FLUE, { tol: 4 }); // hops Earth in his door
+      yield* downTheFlue(c, 5);
+      c.flag('airStranded');
+      yield* go(c, 23); // Earth comes down and takes his plate: the wind is hers again
+      yield* airUpAlone(c);
+      yield* go(c, 9);
+      c.flag('wound9');
+      yield* until(c, () => c.ent('hatch').s.open >= 30, 0, 600, 'the hatch');
+      yield* go(c, 5, { tol: 3 });
+      yield* until(c, () => c.me.grounded === 1 && c.bottom >= HALL, 0, 300, 'land in the hall');
+      yield* go(c, 22);
+      c.flag('airDown9');
+      yield* until(c, () => aboard(c, 'earth'), 0, 600, 'Earth aboard');
+      yield* until(c, () => c.tx >= FLUE + 0.3, IN_RIGHT, 120, 'into the flue');
+      yield* centre(c, () => c.bottom < LOFT - 8, 900, 'rise with Earth again');
+      yield* waitFlag(c, 'earthUp9');
+      yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
+      yield* go(c, 32);
+    }
   };
 
   const earth = function* (c) {
@@ -221,6 +252,7 @@ export function make(m = {}) {
     }
     for (let attempt = 0; ; attempt++) {
       yield* waitFlag(c, `wound${attempt}`);
+      if (m.earthWaits) yield* waitFlag(c, `airDown${attempt}`); // stays on the plate till she is there
       yield* go(c, 23);
       yield* waitFlag(c, `airDown${attempt}`);
       yield* climbOnto(c, 'air', 1);
@@ -240,6 +272,19 @@ export function make(m = {}) {
     yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
     c.flag('earthUp');
     yield* go(c, 26);
+    if (m.airBackDown) {
+      yield* waitFlag(c, 'airStranded');
+      yield* downTheFlue(c, 10); // the still flue takes him down too
+      yield* waitFlag(c, 'wound9');
+      yield* go(c, 23);
+      yield* waitFlag(c, 'airDown9');
+      yield* climbOnto(c, 'air', 1);
+      yield* ride(c, () => c.player('air').x + 10 > (FLUE + 0.3) * TILE, 300, 'carried into the flue');
+      yield* centre(c, () => c.bottom < LOFT - 8, 900, 'ride up again');
+      yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
+      c.flag('earthUp9');
+      yield* go(c, 26);
+    }
   };
   return { fire, earth, air };
 }

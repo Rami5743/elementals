@@ -85,7 +85,7 @@
       "type": "turbine",
       "x": 9,
       "y": 5,
-      "duration": 600,
+      "duration": 720,
       "targets": [
         "flue"
       ]
