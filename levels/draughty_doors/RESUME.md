@@ -1,18 +1,19 @@
 # RESUME — draughty_doors (2p, Water + Air, motor OFF)
 
 ## Design
-The win needs both players standing on the ground in their own doors, and each door stands in a
-draught: Air's door under a breeze (lifts only Air), Water's under a gale (lifts both), and each
-draught is stilled only by a plate inside the OTHER door, so neither can be home first. The one crate
-breaks the deadlock, but it is also the only thing that can hold the gate that lets Water reach the
-upper hall, so it has to be won back from that job first.
+Air's door stands at the top of the thermal that is her only way up, so she can only land at home
+once the wind stops; the wind blows only while Water stands on a plate in a breeze (where Air cannot
+stand). Air's door plate drives Water's lift DOWN, so once home Air must step out of her own door to
+send Water up to hers.
 
 ## What passes
-Nothing built yet: design only.
+Probed: thermal lifts Air off her door; Water holds plates in breeze/thermal; Water cannot climb a
+1.54 thermal; Air carries Water up it; Air cannot hold the breeze plate.
 
 ## What fails
-n/a
+v5 (mutual wind-door deadlock) dropped: kit check places each player in their door at tick 0 and
+requires inDoor, so a door under a wind that blows at the start is a hard problem; and the
+necessity test teleports the idle player home, which is exactly the deadlock breaker.
 
 ## Next
-Probe: does a 0.9 breeze / 2.0 gale over an exit keep the player off the ground (no win)? Then
-write the generator in the scratchpad and the first level.json.
+Rebuild the generator for v7, write solution.mjs, run check.
