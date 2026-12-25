@@ -123,19 +123,71 @@ const fire = function* (c) {
   yield* rideHome(c, 36, 38);
 };
 
+// ---- shortcuts that must fail -------------------------------------------------------------------
+
+/** Build a tower on the lift at the bottom, `under` is the partner we climb onto (none: we board). */
+export function* towerUp(c, at, under, myFlag) {
+  yield* awaitLift(c, at);
+  if (under) {
+    yield* waitFlag(c, `${under}On`);
+    yield* go(c, 18);
+    yield* climbOnto(c, under);
+    yield* centre(c);
+  } else {
+    yield* board(c);
+  }
+  c.flag(myFlag);
+}
+const h1Open = (c) => c.ent('h1').s.on === 1;
+
+/** Nobody steps off: does Fire's head on top open the first hatch, as it would the ice? */
+const headsOnly = {
+  air: function* (c) { yield* towerUp(c, 17, null, 'airOn'); yield* until(c, () => liftUp(c), 0, 2400, 'the lift at the top'); },
+  water: function* (c) { yield* towerUp(c, 16, 'air', 'waterOn'); yield* until(c, () => liftUp(c), 0, 2400, 'the lift at the top'); },
+  fire: function* (c) { yield* towerUp(c, 15, 'water', 'fireOn'); yield* until(c, () => liftUp(c), 0, 2400, 'the lift at the top'); },
+};
+
+/** Water on top steps off beside Fire's lava and waits there: does anybody but Fire open his hatch? */
+const besideTheLava = {
+  air: function* (c) { yield* towerUp(c, 17, null, 'airOn'); yield* until(c, () => h1Open(c), 0, 2400, 'the first hatch to open'); },
+  fire: function* (c) { yield* towerUp(c, 16, 'air', 'fireOn'); yield* until(c, () => h1Open(c), 0, 2400, 'the first hatch to open'); },
+  water: function* (c) {
+    yield* towerUp(c, 15, 'fire', 'waterOn');
+    yield* until(c, () => headAt(c, 15), 0, 1500, 'the tower to stop under the first hatch');
+    yield* until(c, () => c.tx >= 20.4 && c.me.grounded === 1, IN_RIGHT, 160, 'onto the dry step by the lava');
+    yield* until(c, () => h1Open(c), 0, 2400, 'the first hatch to open');          // beside the plate, not in the lava
+  },
+};
+
+/** Fire in the middle of the tower walks for his own pocket: can anyone but the top step off? */
+const middleStepsOff = {
+  air: function* (c) { yield* towerUp(c, 17, null, 'airOn'); yield* until(c, () => h1Open(c), 0, 2400, 'the first hatch to open'); },
+  fire: function* (c) {
+    yield* towerUp(c, 16, 'air', 'fireOn');
+    yield* until(c, () => c.has('waterOn') && c.player('water').y === 15 * TILE, 0, 1500, 'the tower to stop under the first hatch');
+    yield* until(c, () => h1Open(c), IN_RIGHT, 2400, 'the first hatch to open');   // pressing right, into rock
+  },
+  water: function* (c) { yield* towerUp(c, 15, 'fire', 'waterOn'); yield* until(c, () => h1Open(c), 0, 2400, 'the first hatch to open'); },
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'air'],
       scripts: { fire, water, air },
+      shortcuts: [
+        { name: "Nobody steps off: Fire's head on top meets the first hatch", scripts: headsOnly, maxTicks: 2600 },
+        { name: "Water steps off onto the dry step beside Fire's lava pocket", scripts: besideTheLava, maxTicks: 2600 },
+        { name: 'Fire, in the middle of the tower, walks for his own pocket', scripts: middleStepsOff, maxTicks: 2600 },
+      ],
     },
   ],
   roles: {
     'fire,water,air': {
-      fire: 'Melts both ice blocks, so he has to be on top of the first ride and of the second.',
-      water: 'Puts out the flames from the top of the tower once Fire has stepped off.',
-      air: 'The only head that opens the hatch: at the bottom of the first ride, so she is on top when it gets there.',
+      fire: 'Owns the lowest hatch (his lava pocket) and is the only head the ice at the top melts for: dealt off first on the first ride, on top of the second.',
+      water: 'Owns the middle hatch (her water pocket): the middle of the first tower, on top once Fire has stepped off.',
+      air: 'Owns the top hatch (her mist pocket): the bottom of the first tower, on top only once both the others have gone.',
     },
   },
 };
