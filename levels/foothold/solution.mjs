@@ -69,6 +69,36 @@ export function* climbOut(c, dir) {
 
 export const HW = 1, HL = 4, HA = 7, HB = 10, KEY = 2;
 
+/** Walk onto the crate floating under a hole (its top is two pixels below the bank) and line up under it. */
+export function* stepOntoCrate(c, hx) {
+  const goal = hx * TILE + TILE / 2;
+  let ok = 0;
+  for (let t = 0; t < 400; t++) {
+    const on = c.me.grounded === 1 && c.bottom === c.ent('crate').s.y;
+    const d = goal - c.cx;
+    ok = on && Math.abs(d) <= 2 && Math.abs(c.me.vx ?? 0) < 0.1 ? ok + 1 : 0;
+    if (ok >= 6) return;
+    yield Math.abs(d) <= 1.5 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+  throw new Error(`${c.me.element} could not get onto the crate under ${hx}`);
+}
+
+/** Hop onto the crate from the lava beside it (the roof is two tiles up: a short hop is enough). */
+export function* hopOntoCrate(c, dir) {
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === c.ent('crate').s.y, (dir > 0 ? IN_RIGHT : IN_LEFT) | IN_JUMP, 60, 'hopping onto the crate');
+  yield* wait(c, 4);
+}
+
+const fireUp = (c) => { const f = c.player('fire'); return f.grounded === 1 && f.y + 30 <= UP + 32; };
+
+/** Fire: down his own hole from upstairs; he lands in his pocket as Water's ladder. */
+export function* fireDownFirst(c) {
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'standing');
+  yield* until(c, () => c.me.grounded === 0, IN_LEFT, 120, 'stepping into his pocket');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === POCKET, 0, 120, 'landing in his pocket');
+  yield* go(c, HL, { tol: 2, noHop: true });
+}
+
 /** Water: up the lava hole on Fire's head, douse the flames, back down her own hole as his ladder. */
 export function* waterFirstTrip(c) {
   yield* until(c, () => inLava(c, 'fire', HL), 0, 900, 'Fire to stand in his pocket');
@@ -77,57 +107,51 @@ export function* waterFirstTrip(c) {
   yield* bound(c, 10);
   yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 900, 'the flames to go out');
   yield* bound(c, HW);
-  yield* dropDown(c);
+  yield* dropDown(c);                                     // into her pocket: on the key, the curb opens
 }
 
-/** Water: up the lava hole again, and onto the key that opens the curb in the trough. */
-export function* waterSecondTrip(c) {
-  yield* until(c, () => c.ent('torch').s.on === 1 && inLava(c, 'fire', HL), 0, 3000, 'Fire to come back down');
-  yield* climbOut(c, 1);
-  yield* stepOnto(c, 'fire', HL);
-  yield* climbHole(c, HL);
-  yield* bound(c, KEY);
-  yield* until(c, () => c.player('fire').y + 30 <= UP + 40, 0, 1500, 'Fire to come up the far hole');
-  yield* bound(c, 6);
-}
-
-/** Fire: ladder for Water in his pocket, then up the water hole on her head. */
-export function* fireFirstTrip(c) {
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === POCKET, IN_LEFT, 120, 'stepping into his pocket');
-  yield* go(c, HL, { tol: 2, noHop: true });
+/** Fire: up the water hole on her head, light the torch, down his own hole again. */
+export function* fireTorch(c) {
   yield* until(c, () => { const w = c.player('water'); return w.grounded === 1 && w.y + 30 === POCKET && w.x < 2 * TILE; }, 0, 3000, 'Water to drop into her pocket');
   yield* climbOut(c, -1);
   yield* go(c, 2, { noHop: true });
   yield* stepOnto(c, 'water', HW);
   yield* climbHole(c, HW);
-}
-
-/** Fire: light the torch, come back down the lava hole as Water's ladder. */
-export function* fireTorch(c) {
   yield* bound(c, 14);
   yield* until(c, () => c.ent('torch').s.on === 1, IN_RIGHT, 300, 'the torch');
   yield* bound(c, HL);
   yield* dropDown(c);
 }
 
-/** Fire: into the trough, the crate to the far hole, and up it. */
-export function* fireCrate(c) {
-  yield* until(c, () => c.ent('curb').s.open >= 30, 0, 3000, 'Water to open the curb');
+/** Fire: once Water is up his head again, into the trough, round the crate, push it off its step
+ *  under the near hole, and up it. */
+export function* fireLast(c) {
+  yield* until(c, () => { const w = c.player('water'); return w.grounded === 1 && w.y + 30 <= UP + 32; }, 0, 3000, 'Water to climb his head');
   yield* climbOut(c, 1);
   yield* go(c, 6, { noHop: true });
   yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 120, 'stepping off the bank');
   yield* until(c, () => c.me.grounded === 1 && c.bottom === POCKET, 0, 120, 'landing in the trough');
-  yield* until(c, () => c.ent('crate').s.x >= HB * TILE, IN_RIGHT, 600, 'pushing the crate to the far hole');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === c.ent('crate').s.y, IN_RIGHT | IN_JUMP, 60, 'hopping onto the crate');
-  yield* wait(c, 6);
-  yield* go(c, HB, { tol: 2, noHop: true });
-  yield* wait(c, 6);
-  yield* climbHole(c, HB);
-  yield* bound(c, 11);
+  yield* hopOntoCrate(c, 1);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK && c.cx > 9 * TILE + 6, IN_RIGHT, 120, 'over the crate into the stall');
+  yield* until(c, () => c.ent('crate').s.y + 28 > BANK + 16, IN_LEFT, 600, 'pushing the crate off its step');
+  yield* until(c, () => c.ent('crate').s.y + 30 >= POCKET - 2 && c.ent('crate').s.vy === 0 || c.ent('crate').s.y + 30 >= POCKET, 0, 60, 'the crate to settle');
+  yield* wait(c, 10);
+  yield* stepOntoCrate(c, HA);
+  yield* climbHole(c, HA);
+  yield* bound(c, 10);
 }
 
-const water = function* (c) { yield* waterFirstTrip(c); yield* waterSecondTrip(c); };
-const fire = function* (c) { yield* fireFirstTrip(c); yield* fireTorch(c); yield* fireCrate(c); };
+/** Water: out of her pocket once Fire is back in his, up his head, home. */
+export function* waterLast(c) {
+  yield* until(c, () => c.ent('torch').s.on === 1 && inLava(c, 'fire', HL), 0, 4000, 'Fire back in his pocket');
+  yield* climbOut(c, 1);
+  yield* stepOnto(c, 'fire', HL);
+  yield* climbHole(c, HL);
+  yield* bound(c, 6);
+}
+
+const water = function* (c) { yield* waterFirstTrip(c); yield* waterLast(c); };
+const fire = function* (c) { yield* fireDownFirst(c); yield* fireTorch(c); yield* fireLast(c); };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
