@@ -12801,6 +12801,44 @@
   ]
  },
  {
+  "id": "shortstop",
+  "name": "Shortstop",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "spin-bareheaded-then-catch-the-stone-inside-the-clock",
+  "ideas": [
+   "brake-is-the-pickup",
+   "hat-grounds-the-wearer",
+   "turbine-self-timer",
+   "twist-order"
+  ],
+  "order": 485,
+  "line": "a stone that only Earth can push and only Air can carry, and a wind that will not carry Air while she wears it. She takes the stone by stopping it on the slope and jumping. After that, no wind lifts her, so the ride she needs has to be called *before* the catch, and the catch has to happen inside the clock she started.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:elevator:powered",
+   "opt:fan:lifts-air",
+   "opt:heavy-plate",
+   "opt:rolling-boulder",
+   "opt:turbine-timed",
+   "tile:one-way",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "shoulder_dispatch",
   "name": "Shoulder Dispatch",
   "source": "mine",
