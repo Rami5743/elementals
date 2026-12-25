@@ -1,15 +1,13 @@
 # Foothold — resume notes
 
 ## Design (two sentences)
-Fire + Water, motor off. Every way up is a one-tile hole over a one-tile pocket of one element's liquid, so only the pocket's owner can be the ladder (and only the owner can drop back down it): Water lifts Fire through the water hole, Fire lifts Water through the lava hole, and the ladder always stays below; the one ladder that can be left behind is the crate floating in a pocket, which is stuck there for good unless Water freezes the pocket, and the crate is also the weight the exit gate needs at the end.
-
-(Draft — not yet built. Plan: crate first serves as a ladder, is recovered from the frozen pocket, ends on the gate plate.)
+Fire + Water, motor off. Every hole up is a one-tile hole over a one-tile pocket of one element's liquid, so each hole lets only its owner down (into their own liquid, which is exactly where they then stand as the other's ladder) and lets the other up only from the owner's head: Fire lifts Water up the lava hole to douse the flames, she drops back down the water hole as Fire's ladder, and Fire lights the torch that frees the only ladder that can be left behind (a crate held between two curbs in his lava trough), so Fire, already upstairs, has to come back down, lift Water again, and fetch the crate for his own last climb.
 
 ## What passes
-Nothing yet: design only.
+level.json validates (`node kit.mjs show foothold`).
 
 ## What fails
-No level.json yet.
+No solution yet (the starter solution.mjs does not fit the map).
 
 ## Next
-Probe: does a crate floating in a one-tile pocket stay stuck, and is it pushable once the pocket is frozen? Then lay out tiles.
+Write solution.mjs (companions for fire and water), run check, then shortcuts (Water jumps into the lava hole from the bank; Fire climbs the crate early; Fire stays up).
