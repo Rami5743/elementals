@@ -30,12 +30,12 @@ export function* bound(c, x, max = 900) {
 }
 
 /** Jump (and glide, for Air) toward tile x, steering, until landing. */
-export function* leapTo(c, x, hold = 30, max = 400) {
+export function* leapTo(c, x, hold = 30, max = 400, delay = 0) {
   const goal = x * TILE + TILE / 2;
   for (let t = 0; t < max; t++) {
     if (t > 4 && c.me.grounded === 1) return;
     const d = goal - c.cx;
-    const dir = Math.abs(d) < 4 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+    const dir = t < delay || Math.abs(d) < 4 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
     const glide = c.me.element === 'air' && c.me.vy > 0 && Math.abs(d) > TILE;
     yield dir | (t < hold || glide ? IN_JUMP : 0);
   }
@@ -61,6 +61,12 @@ export function* earthTips(c) {
   yield* until(c, () => stone(c).x > 8 * TILE, IN_RIGHT, 300, 'tipping the stone over the crest');
   yield* go(c, 6, { noHop: true });
 }
+/** Out of the tunnel, behind the stone Air left in the valley. */
+export function* earthToTheStone(c) {
+  yield* until(c, () => c.has('dropped'), 0, 3000, 'the stone in the valley');
+  yield* until(c, () => c.player('air').x > 21 * TILE || c.has('airEast'), 0, 600, 'Air back east');
+  yield* go(c, 20.4, { noHop: true });
+}
 export const earth = function* (c) {
   yield* earthLoads(c);
   yield* until(c, () => c.has('ready'), 0, 3000, 'Air on the slope');
@@ -79,13 +85,13 @@ export function* airUp(c) {
 }
 /** Spin the turbine: the lift comes down. */
 export function* airSpins(c) {
-  yield* go(c, 34, { noHop: true, tol: 4 });
+  yield* go(c, 35, { noHop: true, tol: 4 });
   yield* until(c, () => c.ent('turbine').s.on === 1, 0, 30, 'the turbine');
   c.flag('spun');
 }
 /** Back across to the slope: stand on it where the stone will stop against her. */
 export function* airToTheSlope(c, x = 13) {
-  yield* go(c, 23, { noHop: true });
+  yield* go(c, 25, { noHop: true });
   yield* leapTo(c, x);
   yield* go(c, x, { noHop: true, tol: 3 });
   c.flag('ready');
@@ -99,16 +105,35 @@ export function* airHops(c) {
 }
 /** Onto the lift at its bottom stop, ride it up, unload onto the plate, home. */
 export function* airDelivers(c) {
-  yield* go(c, 18.5, { noHop: true });
+  yield* go(c, 17.6, { noHop: true, tol: 3 });
+  yield* leapTo(c, 19.6, 30, 400, 6);                       // onto the lintel
+  if (c.bottom !== 18 * TILE) throw new Error(`Air is not on the lintel (bottom ${c.bottom})`);
   yield* until(c, () => liftLow(c), 0, 400, 'the lift down');
-  yield* leapTo(c, 21, 20);
+  yield* leapTo(c, 23, 30, 400);
   if (c.bottom !== LIFT_LOW) throw new Error(`Air is not on the lift (bottom ${c.bottom})`);
   yield* until(c, () => liftHigh(c), 0, 900, 'the lift up');
-  yield* go(c, 28, { noHop: true, tol: 3 });
+  yield* go(c, 30, { noHop: true, tol: 3 });
   yield* until(c, () => c.bottom > LEDGE + 20, IN_DOWN, 60, 'dropping through the shelf');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the pocket');
-  yield* go(c, 31, { tol: 4 });
+  yield* go(c, 33, { tol: 4 });
 };
+/** Up the chimney into the stone: it lands on her head and the wind lets her fall. */
+export function* airFetches(c) {
+  yield* go(c, 23, { noHop: true, tol: 3 });
+  yield* until(c, () => onAir(c), 0, 300, 'the stone on her head');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === FLOOR, 0, 300, 'falling back down the chimney');
+}
+/** West under the lintel: it scrapes the stone off into the valley. */
+export function* airScrapes(c) {
+  yield* go(c, 16, { noHop: true });
+  if (onAir(c)) throw new Error('the lintel did not scrape the stone off');
+  c.flag('dropped');
+}
+/** Back east over the lintel and the stone. */
+export function* airBackEast(c) {
+  yield* leapTo(c, 21);
+  c.flag('airEast');
+}
 export const air = function* (c) {
   yield* airUp(c);
   yield* until(c, () => c.has('loaded'), 0, 2000, 'Earth on the crest');
