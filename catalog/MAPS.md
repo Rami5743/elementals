@@ -21711,3 +21711,49 @@ Entities:
   X  exit_24      exit       at (32,19)  fire
   X  exit_25      exit       at (29,19)  earth
 ```
+
+## Shortstop (`shortstop`) — 2p, core `spin-bareheaded-then-catch-the-stone-inside-the-clock`
+
+```
+Shortstop (shortstop) for earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ###....................................#
+ 3  ###..................^.................#
+ 4  ###..................^........*........#
+ 5  ###..................^.................#
+ 6  ###..................^.................#
+ 7  #.D*.................^......pppp....T..#
+ 8  #XD..................^EE#####===########
+ 9  #XD..................^..#####...DX######
+10  ###\.................^..#####...DX######
+11  ########\............^..################
+12  #########\...........^..################
+13  ##########\..........^..################
+14  ###########\.........^..################
+15  ############\........^..################
+16  #############\.......^..################
+17  ##############\......^..################
+18  ###############\...##^.#################
+19  ################\@.O@^/#################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (20,19)  air (17,19)
+Entities:
+  O  stone        boulder    at (19,19)
+  E  lift         elevator   at (22,8)  2x1  <- turbine  mode powered  speed 2  path (22,8)-(22,17)
+  T  turbine      turbine    at (36,7)  -> lift  duration 680
+  ^  breeze       fan        at (21,3)  1x17  strength 0.9
+  p  plate        plate      at (28,7)  4x1  -> gate, home  weight heavy
+  D  gate         door       at (32,9)  1x2  <- plate
+  D  home         door       at (2,7)  1x3  <- plate
+  *  gemEarth     gem        at (3,7)  earth
+  *  gemAir       gem        at (30,4)  air
+  "  sign_9       sign       at (5,4)  "Stop the stone on the slope, and it rides up on Air's head when she jumps."
+  X  exit_10      exit       at (1,8)  earth
+  X  exit_11      exit       at (33,9)  air
+```

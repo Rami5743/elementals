@@ -1,0 +1,158 @@
+{
+ "id": "shortstop",
+ "name": "Shortstop",
+ "order": 485,
+ "description": "Only Earth can push the stone. Only Air can lift it, and only if she stops it on the slope.",
+ "supports": [
+  [
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 3000,
+ "hints": [
+  "Only Earth can push the stone, and only Air can carry it. Look at the slope: that is where it changes hands.",
+  "Air standing on the slope stops the stone with her head, and her jump takes it up with her. A stone on her head keeps every wind from lifting her.",
+  "So Air spins the turbine first and comes back to the slope. Earth tips the stone down to her, and she jumps onto the lift before the turbine runs down.",
+  "Lost the stone on her head? Walk Air under the low beam: it knocks the stone off, and Earth can push it back up."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "###....................................#",
+  "###....................................#",
+  "###....................................#",
+  "###....................................#",
+  "###....................................#",
+  "#......................................#",
+  "#.......................#####===########",
+  "#.......................#####.....######",
+  "###\\....................#####.....######",
+  "########\\...............################",
+  "#########\\..............################",
+  "##########\\.............################",
+  "###########\\............################",
+  "############\\...........################",
+  "#############\\..........################",
+  "##############\\.........################",
+  "###############\\...##..#################",
+  "################\\...../#################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "earth": [
+   20,
+   19
+  ],
+  "air": [
+   17,
+   19
+  ]
+ },
+ "entities": [
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 19,
+   "y": 19,
+   "rolls": true
+  },
+  {
+   "id": "lift",
+   "type": "elevator",
+   "x": 22,
+   "y": 8,
+   "w": 2,
+   "path": [
+    [
+     22,
+     8
+    ],
+    [
+     22,
+     17
+    ]
+   ],
+   "mode": "powered",
+   "speed": 2
+  },
+  {
+   "id": "turbine",
+   "type": "turbine",
+   "x": 36,
+   "y": 7,
+   "duration": 680,
+   "targets": [
+    "lift"
+   ]
+  },
+  {
+   "id": "breeze",
+   "type": "fan",
+   "x": 21,
+   "y": 3,
+   "w": 1,
+   "h": 17,
+   "strength": 0.9
+  },
+  {
+   "id": "plate",
+   "type": "plate",
+   "x": 28,
+   "y": 7,
+   "w": 4,
+   "weight": "heavy",
+   "targets": [
+    "gate",
+    "home"
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 32,
+   "y": 9,
+   "h": 2
+  },
+  {
+   "id": "home",
+   "type": "door",
+   "x": 2,
+   "y": 7,
+   "h": 3
+  },
+  {
+   "id": "gemEarth",
+   "type": "gem",
+   "element": "earth",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "gemAir",
+   "type": "gem",
+   "element": "air",
+   "x": 30,
+   "y": 4
+  },
+  {
+   "type": "sign",
+   "x": 5,
+   "y": 4,
+   "text": "Stop the stone on the slope, and it rides up on Air's head when she jumps."
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 33,
+   "y": 9
+  }
+ ]
+}
