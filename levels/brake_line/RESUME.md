@@ -8,16 +8,14 @@ anvil. Full design in DESIGN.md; generator in the session scratchpad (gen.mjs, m
 the tiles in level.json).
 
 ## What passes
-level.json validates and builds. Solution runs: Fire reaches his post via gate X, Air takes the
-stone off the anvil from below (gate X shuts), rides the lift up, the lintel scrapes the stone off,
-Earth pushes it over the crest, it stops against Water at berth H and the hatch opens, Earth gets
-into the bay.
+Full solution wins in 41.4 s with no deaths (`node kit.mjs check brake_line`).
 
 ## What fails
-Water's step-aside: the stone parks with its corner resting on Water's head, so her jump into the
-ceiling hole carries it off ("water died at tick 2130": she then walks into the lava).
+- "the others finish without fire": the inner door is latched, so the stone rolling past berth L
+  opens it for good. Remove the latch and make sure a passing stone can't let Earth slip through.
+- par 30 s < 41.4 s (set parTicks to 2x).
+- no gems yet; hatch can be held open (? note, to think through).
 
 ## Next
-Change how a brake steps aside (stand on a flat cell at the slope's foot and drop through a
-grating, or move the stone's berth so it rests clear of the head), then finish L and the final
-roll onto the anvil.
+Drop the latch on `inner`, add a shortcut script (Earth pressed against the inner door while the
+stone rolls past an empty berth L), set par, place 4 gems with tools/gem-spots.mjs, write NOTES.md.
