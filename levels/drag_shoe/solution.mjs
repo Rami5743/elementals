@@ -7,13 +7,13 @@ const T = TILE;
 export const shoeOnA = (c) => { const s = c.ent('shoe').s; return s.x > 12.9 * T && s.x < 13.4 * T && s.y > 7.9 * T && s.y < 8.5 * T; };
 export const stoneAtA = (c) => c.ent('hA').s.on === 1;
 export const stoneAtB = (c) => c.ent('hB').s.on === 1;
-export const stoneAtC = (c) => c.ent('hC').s.on === 1 || c.ent('hC2').s.on === 1;
+export const stoneAtC = (c) => c.ent('hC').s.on === 1;
 export const vaultOpen = (c) => c.ent('outer').s.open >= 90 && c.ent('inner').s.open >= 90;
 export const trapOpen = (c) => c.ent('trap').s.open >= 60;
 export const gateOpen = (c) => c.ent('gate').s.open >= 90;
 export const pocketOpen = (c) => c.ent('pocket').s.open >= 60;
 export const below = (c, el) => c.player(el).y > 7 * T;           // through the trapdoor
-export const inHall = (c, el) => c.player(el).y > 16 * T;          // down in the outer hall
+export const inHall = (c, el) => c.player(el).y > 17 * T;          // down in the outer hall
 const earthAhead = (c) => c.player('earth').y > 11 * T && c.player('earth').x > 6 * T;
 const everyoneDown = (c) => ['water', 'earth', 'air'].every((el) => below(c, el));
 
@@ -34,9 +34,12 @@ export function* intoCrawl(c) {
   yield* dropTo(c, 14);
 }
 /** In the outer hall: wait for the vault, hop the sludge, go home. */
+const ORDER = ['fire', 'air', 'water', 'earth'];          // into the vault, furthest exit first
 export function* home(c, waitX, exitX) {
   yield* go(c, waitX, { noHop: true });
   yield* until(c, () => vaultOpen(c), 0, 6000, 'the vault to open');
+  const ahead = ORDER[ORDER.indexOf(c.me.element) - 1];
+  if (ahead) yield* until(c, () => c.player(ahead).x > 27 * T, 0, 2000, `${ahead} into the vault`);
   yield* go(c, exitX, { noHop: true });
 }
 
@@ -49,8 +52,10 @@ const air = function* (c) {
   yield* until(c, () => earthAhead(c), 0, 3000, 'earth ahead in the crawl');
   yield* intoCrawl(c);
   yield* go(c, 2, { noHop: true });
-  yield* dropTo(c, 20);
-  yield* home(c, 16, 31);
+  yield* dropTo(c, 21);
+  yield* go(c, 18, { noHop: true });
+  yield* jump(c, 0);                                       // her gem
+  yield* home(c, 17, 31);
 };
 
 const earth = function* (c) {
@@ -74,13 +79,17 @@ const earth = function* (c) {
   yield* waitStill(c, 'stone');
   yield* dropTo(c, 14);
   yield* go(c, 12, { noHop: true });
-  yield* dropTo(c, 20);
-  yield* home(c, 12, 29);
+  yield* dropTo(c, 21);
+  yield* go(c, 15, { noHop: true });
+  yield* jump(c, 0);                                       // his gem
+  yield* home(c, 15, 29);
 };
 
 const water = function* (c) {
   yield* dropThroughTrap(c, 4);
   yield* go(c, 8);
+  yield* jump(c, 0);                                       // her gem, overhead
+  c.flag('waterReady');
   yield* until(c, () => c.has('fireOn'), 0, 600, 'fire aboard');
   yield* go(c, 12);                                        // across her water to the pocket
   yield* until(c, () => c.has('fireIn'), 0, 600, 'fire off');
@@ -88,13 +97,13 @@ const water = function* (c) {
   yield* until(c, () => earthAhead(c), 0, 3000, 'earth ahead in the crawl');
   yield* intoCrawl(c);
   yield* go(c, 2, { noHop: true });
-  yield* dropTo(c, 20);
+  yield* dropTo(c, 21);
   yield* home(c, 14, 30);
 };
 
 const fire = function* (c) {
   yield* dropThroughTrap(c, 3);
-  yield* until(c, () => c.player('water').grounded && Math.abs(c.player('water').x / T - 7.65) < 0.4, 0, 900, 'water at the channel');
+  yield* until(c, () => c.has('waterReady') && c.player('water').grounded, 0, 900, 'water at the channel');
   yield* go(c, 7);
   yield* climbAboard(c, 'water');
   c.flag('fireOn');
@@ -107,8 +116,10 @@ const fire = function* (c) {
   yield* until(c, () => stoneAtB(c), 0, 300, 'the stone at the lower grating');
   yield* dropTo(c, 14);
   yield* go(c, 12, { noHop: true });
-  yield* dropTo(c, 20);
-  yield* home(c, 18, 32);
+  yield* dropTo(c, 21);
+  yield* go(c, 5, { noHop: true });
+  yield* jump(c, 0);                                       // his gem, up in the hall
+  yield* home(c, 20, 32);
 };
 
 export { fire, water, earth, air };

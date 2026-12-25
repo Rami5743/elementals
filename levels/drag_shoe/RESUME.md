@@ -5,13 +5,13 @@ A crate (the shoe) stops a rolling stone and is a brake that stays; it can only 
 grating under it, by the next brake. Full design in DESIGN.md.
 
 ## What passes
-The solution runs and check passes at 17.5 s: Air's turbine drops the shoe on the upper grating,
-Earth launches, the stone stops on the shoe, the trapdoor opens, Water carries Fire into the lava pocket,
-Fire comes up wearing the shoe, walks the stone down and drops through the lower grating.
+check: no problems, solved in 24.2 s, 4/4 gems, par 3000. Two relays and a push back up:
+Fire (lava pocket, ferried by Water) brings the stone from gA to gB; Earth (only his weight latches the
+gate past gB) takes it on to gC, which latches the outer vault door, and pushes it back up to gB,
+which holds the inner one.
 
 ## What fails
-Too short (17.5 s, the floor is 20, aim 30). No gems, NOTES, shortcuts or recovery yet.
+Nothing in check. Still to do: shortcuts, recovery.mjs, NOTES.md, novelty, hints/signs, review, build.
 
 ## Next
-Add a second relay: a third grating gC past a gate only Earth's weight latches, so the stone at the
-lower grating opens Earth's way into the pocket below it and Earth carries the shoe on to gC.
+Coin crate-is-a-brake-that-stays in tools/ideas.mjs, run novelty, then shortcut scripts.
