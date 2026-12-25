@@ -40,13 +40,26 @@ export function* climbStairs(c) {
   if (c.bottom > 9 * TILE + 1) throw new Error(`${c.me.element} did not climb the stairwell (bottom ${c.bottom}, x ${c.tx.toFixed(2)})`);
 }
 
+/** Climb onto Air at the start-side edge and ride her glide over the shaft. */
+export function* flyOver(c, flag) {
+  yield* until(c, () => c.has(flag), 0, 3000, 'Air at the edge');
+  yield* climbOnto(c, 'air');
+  c.flag(flag + 'Aboard');
+  yield* rideAlong(c, 'air', () => c.has(flag + 'Landed'));
+}
+
 export const earth = function* (c) {
   yield* earthParks(c);
   yield* until(c, () => gone(c, 'pillar') && c.bottom === 19 * TILE && c.me.grounded === 1, 0, 3000, 'the fall into the vault');
-  yield* go(c, 18);                                      // the vault plate: Water's door
-  yield* until(c, () => c.player('water').inDoor === 1, 0, 3000, 'Water home');
-  yield* climbStairs(c);                                 // home is on the start side
+  yield* until(c, () => c.player('water').x > 20 * TILE, 0, 600, 'Water past');
+  yield* climbStairs(c);                                 // the only way out of the vault
+  yield* go(c, 10);
+  yield* until(c, () => c.has('ferryFireLanded'), 0, 3000, 'Fire flown over');
   yield* go(c, 11);
+  yield* hopTo(c, 14);
+  yield* go(c, 14);
+  yield* flyOver(c, 'ferryEarth');
+  yield* go(c, 33);
 };
 
 export const fire = function* (c) {
@@ -57,11 +70,8 @@ export const fire = function* (c) {
   yield* hopTo(c, 14);
   yield* go(c, 14);
   yield* jump(c, 0);                                     // gem, while Air comes
-  yield* until(c, () => c.has('airAtEdge'), 0, 1200, 'Air at the edge');
-  yield* climbOnto(c, 'air');
-  c.flag('fireAboard');
-  yield* rideAlong(c, 'air', () => c.has('airLanded'));
-  yield* go(c, 34);
+  yield* flyOver(c, 'ferryFire');
+  yield* go(c, 35);
 };
 
 export const air = function* (c) {
@@ -69,11 +79,19 @@ export const air = function* (c) {
   yield* go(c, 11);
   yield* hopTo(c, 15);
   yield* go(c, 16);
-  c.flag('airAtEdge');
-  yield* waitFlag(c, 'fireAboard');
+  c.flag('ferryFire');
+  yield* waitFlag(c, 'ferryFireAboard');
   yield* wait(c, 10);
   yield* glideTo(c, 23);
-  c.flag('airLanded');
+  c.flag('ferryFireLanded');
+  yield* wait(c, 30);
+  yield* glideTo(c, 16, -1);                             // back for Earth
+  yield* until(c, () => c.player('earth').x > 13 * TILE && c.player('earth').y < 9 * TILE, 0, 3000, 'Earth up the stairwell');
+  c.flag('ferryEarth');
+  yield* waitFlag(c, 'ferryEarthAboard');
+  yield* wait(c, 10);
+  yield* glideTo(c, 23);
+  c.flag('ferryEarthLanded');
   yield* wait(c, 30);
   yield* go(c, 29);
   yield* jump(c, 0);                                     // gem
@@ -84,12 +102,11 @@ export const water = function* (c) {
   yield* until(c, () => open(c, 'window'), 0, 3000, 'the window');
   yield* until(c, () => gone(c, 'pillar'), IN_RIGHT, 300, 'the flames to go out');
   yield* until(c, () => c.me.y > 17 * TILE && c.me.grounded === 1, IN_RIGHT, 300, 'the drop into the vault');
-  yield* go(c, 14);
+  yield* go(c, 21);                                      // over Earth
   yield* jump(c, 0);                                     // gem
-  yield* go(c, 23);                                      // over Earth, onto her pocket plate: the far gate
-  yield* until(c, () => ['fire', 'air'].every((e) => c.player(e).inDoor === 1), 0, 3000, 'the others home');
+  yield* go(c, 23);                                      // onto her pocket plate: the far gate
+  yield* until(c, () => ['fire', 'earth', 'air'].every((e) => c.player(e).inDoor === 1), 0, 3000, 'the others home');
   yield* go(c, 25.5);
-  yield* until(c, () => open(c, 'nookdoor'), 0, 3000, 'her door');
   yield* jump(c, 1, { steerUntil: 29 });
   yield* go(c, 29);
 };
