@@ -33,14 +33,14 @@ const turbineStill = (c) => c.ent('turbine').s.on === 0;
 
 /** Earth from the crest down the slope, over the lintel, to the east side of the stone. */
 function* earthOverTheLintel(c) {
-  yield* go(c, 16.4, { noHop: true, tol: 4 });
-  for (let t = 0; t < 400; t++) {
-    if (c.me.grounded === 1 && c.bottom === 18 * TILE && c.cx > 19 * TILE) break;
-    const d = 19.6 * TILE - c.cx;
-    yield (Math.abs(d) < 4 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT) | (c.me.grounded === 1 && t % 30 < 18 ? IN_JUMP : 0);
+  yield* go(c, 17.5, { noHop: true, tol: 3 });
+  for (let t = 0; t < 120; t++) {
+    if (t > 4 && c.me.grounded === 1) break;
+    const high = c.bottom < 18 * TILE - 2;
+    yield (t < 30 ? IN_JUMP : 0) | (high || t > 40 ? IN_RIGHT : 0);
   }
-  if (c.bottom !== 18 * TILE) throw new Error('Earth did not get onto the lintel');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 20 * TILE && c.cx > 21 * TILE, IN_RIGHT, 200, 'down east of the lintel');
+  if (c.bottom !== 18 * TILE) throw new Error(`Earth did not get onto the lintel (bottom ${c.bottom}, x ${c.tx.toFixed(2)})`);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE && c.cx > 21 * TILE + 4, IN_RIGHT, 200, 'down east of the lintel');
 }
 /** Earth fetches the stone back up from the valley and stands behind it on the crest. */
 function* earthFetchesBack(c) {
@@ -53,9 +53,11 @@ function* airKnocksItOff(c) {
     yield* until(c, () => c.me.grounded === 1, 0, 200, 'standing');
     yield* leapTo(c, 17.4, 30, 400);
   }
-  yield* go(c, 22, { noHop: true, tol: 4 });
+  yield* until(c, () => c.cx > 21 * TILE, IN_RIGHT, 200, 'east under the lintel');
   if (onAir(c)) throw new Error('the lintel did not knock the stone off');
   c.flag('knocked');
+  yield* rise(c, 6 * TILE, 400, 'rising in the breeze');     // and straight up, out of Earth's way
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === LEDGE && c.cx > 24 * TILE + 6, IN_RIGHT, 300, 'the far ledge');
 }
 /** Air, once Earth has the stone back on the crest: up again, spin, and the intended run. */
 function* airAgain(c) {
@@ -75,6 +77,21 @@ function* earthWaitsAndTips(c) {
   yield* earthTips(c);
   yield* until(c, () => c.ent('home').s.open >= 90, 0, 3000, 'his door');
   yield* go(c, 1, { tol: 4 });
+}
+
+/** With the stone on her head: up onto the lintel, then a full jump that comes down into the breeze from above. */
+export function* intoTheBreezeFromAbove(c) {
+  yield* go(c, 17.6, { noHop: true, tol: 3 });
+  yield* leapTo(c, 19.6, 30, 400, 6);
+  const mid = 21 * TILE + TILE / 2;
+  let lowest = 0, inWind = 0;
+  for (let t = 0; t < 200; t++) {
+    if (t > 4 && c.me.grounded === 1) break;
+    const d = mid - c.cx;
+    if (Math.abs(d) < 8 && onAir(c)) { inWind++; if (c.me.vy < -0.5 && inWind > 20) throw new Error('the breeze lifted her with the stone on her head'); }
+    yield (t < 30 ? IN_JUMP : 0) | (Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT);
+  }
+  if (inWind < 10) throw new Error('she never hung in the breeze with the stone: this proves nothing');
 }
 
 const cases = {
@@ -145,15 +162,9 @@ const cases = {
       c.flag('ready');
       yield* airHops(c);
       yield* go(c, 17.6, { noHop: true, tol: 3 });
-      yield* leapTo(c, 19.6, 30, 400, 6);
-      yield* until(c, () => c.cx > 21 * TILE + 4, IN_RIGHT, 60, 'into the breeze');
-      yield* wait(c, 90);
-      if (c.bottom < 19 * TILE) throw new Error('the breeze lifted her with the stone: this case proves nothing');
+      yield* intoTheBreezeFromAbove(c);
+      yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing');
       yield* airKnocksItOff(c);
-      yield* go(c, 23.4, { noHop: true });                      // out of the way, on the ramp
-      c.dir.flags.delete('loaded');
-      yield* until(c, () => loadedNow(c), 0, 3000, 'the stone back on the crest');
-      yield* go(c, 21.5, { noHop: true });
       yield* airAgain(c);
     },
   },
@@ -174,10 +185,6 @@ const cases = {
       yield* airHops(c);
       yield* until(c, () => !liftLow(c) && turbineStill(c), 0, 1200, 'the lift to leave');   // too slow
       yield* airKnocksItOff(c);
-      yield* go(c, 23.4, { noHop: true });
-      c.dir.flags.delete('loaded');
-      yield* until(c, () => loadedNow(c), 0, 3000, 'the stone back on the crest');
-      yield* go(c, 21.5, { noHop: true });
       yield* airAgain(c);
     },
   },

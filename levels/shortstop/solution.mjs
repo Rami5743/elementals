@@ -182,11 +182,27 @@ const airCatchesFirst = function* (c) {
   yield* go(c, 13, { noHop: true, tol: 3 });
   c.flag('ready');
   yield* airHops(c);
+  // up onto the lintel, then a full jump that comes down into the breeze column from above
   yield* go(c, 17.6, { noHop: true, tol: 3 });
   yield* leapTo(c, 19.6, 30, 400, 6);
-  yield* rise(c, 12 * TILE, 600, 'the breeze to lift her with the stone on her head');
-  yield* airUp(c);
-  yield* airSpins(c);
+  const mid = 21 * TILE + TILE / 2;
+  let inWind = 0;
+  for (let t = 0; t < 200; t++) {
+    if (t > 4 && c.me.grounded === 1) break;
+    if (inWind > 10 && !onAir(c)) break;                       // it came off (on the lintel top)
+    if (Math.abs(mid - c.cx) < 8 && onAir(c)) inWind++;
+    if (inWind > 20 && onAir(c) && c.me.vy < -0.5) break;      // she is rising with it: the wind has her
+    const d = mid - c.cx;
+    yield IN_JUMP | (Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT);   // gliding: she hangs in the column
+  }
+  if (inWind < 10) throw new Error('she never hung in the breeze with the stone (script error)');
+  if (!(onAir(c) && c.me.vy < -0.5)) throw new Error(`the breeze never lifted her with the stone on her head (she sank through ${inWind} ticks of it)`);
+  yield* rise(c, 6 * TILE, 400, 'rising in the breeze');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === LEDGE && c.cx > 24 * TILE + 6, IN_RIGHT, 300, 'landing on the far ledge');
+  yield* go(c, 30, { noHop: true, tol: 3 });
+  yield* until(c, () => c.bottom > LEDGE + 20, IN_DOWN, 60, 'dropping through the shelf');
+  yield* until(c, () => c.ent('gate').s.open >= 60, 0, 300, 'her door');
+  yield* go(c, 33, { tol: 4 });
 };
 /** Earth climbs onto the lift from the lintel, rides up and holds the plate himself. */
 const earthRidesUp = function* (c) {

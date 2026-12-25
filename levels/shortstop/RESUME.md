@@ -19,10 +19,11 @@ start pit, so Earth pushes it up again.
 Invented idea key: `short-brake-hops-the-stone-aboard`.
 
 ## Passes
-check: no problems, 23.0 s, par 60 s placeholder, no gems yet, turbine clock 700 (tuning).
+check: no problems, 24.4 s, 2/2 gems, par 50 s, clock 680; two shortcuts fail for the right reasons
+(hatted Air sinks through the breeze; Earth on the plate cannot also be home). recovery.mjs: 4 cases win.
 
 ## Fails
-Nothing failing; length is 23 s (under 30), no gems, no shortcuts scripted, clock untuned.
+Nothing failing. Length 24.4 s (under 30): NOTES must carry the further-phase line.
 
 ## Next
-Add the further phase (aim 30 s), measure the clock windows, gems, shortcuts, recovery.mjs.
+NOTES.md, meta.json, ideas.mjs key, novelty, review checklist, build.mjs, catalog.mjs, audit.
