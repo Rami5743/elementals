@@ -9,7 +9,7 @@
    "water"
   ]
  ],
- "parTicks": 3600,
+ "parTicks": 2700,
  "hints": [],
  "tiles": [
   "########################################",
@@ -76,6 +76,20 @@
    "targets": [
     "hatchA"
    ]
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 9,
+   "y": 16
   },
   {
    "id": "exit_water",

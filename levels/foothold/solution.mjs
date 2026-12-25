@@ -146,6 +146,8 @@ export function* fireLast(c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom === POCKET, 0, 120, 'landing in the trough');
   yield* hopOntoCrate(c, 1);
   yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK && c.cx > 9 * TILE + 6, IN_RIGHT, 120, 'over the crate into the stall');
+  yield* jump(c, 0, { hold: 14 });                        // the gem up in the corner of the stall
+  yield* until(c, () => gone(c, 'gem_fire'), 0, 30, 'the stall gem');
   yield* until(c, () => c.ent('crate').s.y + 28 > BANK + 16, IN_LEFT, 600, 'pushing the crate off its step');
   yield* until(c, () => c.ent('crate').s.y + 30 >= POCKET - 2 && c.ent('crate').s.vy === 0 || c.ent('crate').s.y + 30 >= POCKET, 0, 60, 'the crate to settle');
   yield* wait(c, 10);
@@ -168,16 +170,138 @@ export function* waterLast(c) {
   yield* until(c, () => inUpPocket(c), 0, 3000, 'Fire to stand in his pocket upstairs');
   yield* stepOnto(c, 'fire', HU);
   yield* climbHole(c, HU);
+  yield* bound(c, HU - 1);
+  yield* jump(c, 0, { hold: 14 });                        // the gem in the corner of her loft
+  yield* until(c, () => gone(c, 'gem_water'), 0, 30, 'the loft gem');
   yield* bound(c, 18);
 }
 
 const water = function* (c) { yield* waterFirstTrip(c); yield* waterLast(c); };
 const fire = function* (c) { yield* fireDownFirst(c); yield* fireTorch(c); yield* fireLast(c); };
 
+// ---- Shortcuts that must fail ---------------------------------------------------------------
+
+const idle = function* (c) { yield* wait(c, 60); };
+
+/** Try `tries` jumps from the bank tile you stand on, steering toward column hx while rising and
+ *  back over the bank while falling; fail unless one lands you at least two tiles higher. */
+function* jumpAt(c, hx, tries = 8) {
+  const from = c.bottom, home = Math.floor(c.cx / TILE) * TILE + TILE / 2, goal = hx * TILE + TILE / 2;
+  for (let n = 0; n < tries; n++) {
+    for (let t = 0; t < 60; t++) {
+      const rising = t < 3 || (c.me.vy ?? 0) < 0;
+      const d = (rising ? goal : home) - c.cx;
+      yield (t < 30 ? IN_JUMP : 0) | (Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT);
+      if (t > 8 && c.me.grounded === 1) break;
+    }
+    if (c.bottom <= from - 60) return;
+    yield* wait(c, 6);
+  }
+  throw new Error(`${c.me.element} never got up the hole at ${hx} from the bank (bottom ${c.bottom})`);
+}
+
+const waterUpAndAway = function* (c) {
+  yield* until(c, () => inLava(c, 'fire', HL), 0, 900, 'Fire in his pocket');
+  yield* stepOnto(c, 'fire', HL);
+  yield* climbHole(c, HL);
+  yield* bound(c, 10);
+};
+
+/** Fire, alone at the water hole: from the bank beside Water's pocket, without her. */
+const fireJumpsWaterHole = function* (c) {
+  yield* fireDownFirst(c);
+  yield* until(c, () => c.player('water').y + 30 <= UP + 32, 0, 1500, 'Water to go up');
+  yield* climbOut(c, -1);
+  yield* go(c, 2, { noHop: true });
+  yield* jumpAt(c, HW);
+  yield* bound(c, 14);
+};
+/** Water, alone at the lava hole: from the bank on either side of Fire's pocket, without him. */
+const waterJumpsLavaHole = function* (c) {
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'standing');
+  yield* go(c, 3, { noHop: true });
+  yield* jumpAt(c, HL);
+};
+const fireStaysOnBank = function* (c) { yield* until(c, () => c.me.grounded === 1, 0, 60, 'standing'); yield* go(c, 6, { noHop: true }); };
+
+/** Fire takes the crate before the torch: off its step under the near hole and up it. */
+const fireCrateFirst = function* (c) {
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'standing');
+  yield* go(c, 6, { noHop: true });
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 120, 'stepping off the bank');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === POCKET, 0, 120, 'landing in the trough');
+  yield* hopOntoCrate(c, 1);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK && c.cx > 9 * TILE + 6, IN_RIGHT, 120, 'over the crate into the stall');
+  yield* until(c, () => c.ent('crate').s.y + 28 > BANK + 16, IN_LEFT, 600, 'pushing the crate off its step');
+  yield* wait(c, 30);
+  yield* stepOntoCrate(c, HA);
+  yield* climbHole(c, HA);
+};
+const waterWaits = function* (c) { yield* wait(c, 3000); };
+
+/** After the torch Fire stays upstairs, and Water goes for the crate herself. */
+const fireStaysUp = function* (c) { yield* fireDownFirst(c); yield* fireTorch2(c); yield* bound(c, 13); };
+function* fireTorch2(c) {
+  yield* until(c, () => { const w = c.player('water'); return w.grounded === 1 && w.y + 30 === POCKET && w.x < 2 * TILE; }, 0, 3000, 'Water to drop into her pocket');
+  yield* climbOut(c, -1);
+  yield* go(c, 2, { noHop: true });
+  yield* stepOnto(c, 'water', HW);
+  yield* climbHole(c, HW);
+  yield* bound(c, 14);
+  yield* until(c, () => c.ent('torch').s.on === 1, IN_RIGHT, 300, 'the torch');
+}
+const waterFetchesCrate = function* (c) {
+  yield* waterFirstTrip(c);
+  yield* until(c, () => c.ent('torch').s.on === 1, 0, 3000, 'the torch');
+  yield* climbOut(c, 1);
+  yield* go(c, 6, { noHop: true });                       // over Fire's empty lava pocket
+  yield* go(c, 9, { noHop: true });
+};
+
+/** At the end Fire stands on the floor beside the loft hole instead of in his pocket under it,
+ *  and Water climbs his head there and jumps for the hole. */
+const fireBesideLoft = function* (c) {
+  yield* fireDownFirst(c); yield* fireTorch(c);
+  yield* until(c, () => { const w = c.player('water'); return w.grounded === 1 && w.y + 30 <= UP + 32; }, 0, 3000, 'Water to climb his head');
+  yield* climbOut(c, 1);
+  yield* go(c, 6, { noHop: true });
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 120, 'stepping off the bank');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === POCKET, 0, 120, 'landing in the trough');
+  yield* hopOntoCrate(c, 1);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === BANK && c.cx > 9 * TILE + 6, IN_RIGHT, 120, 'over the crate into the stall');
+  yield* until(c, () => c.ent('crate').s.y + 28 > BANK + 16, IN_LEFT, 600, 'pushing the crate off its step');
+  yield* wait(c, 30);
+  yield* stepOntoCrate(c, HA);
+  yield* climbHole(c, HA);
+  yield* bound(c, HU - 1);                                // on the floor beside his pocket
+  c.flag('fireBeside');
+};
+const waterFromFireBeside = function* (c) {
+  yield* waterFirstTrip(c);
+  yield* until(c, () => c.ent('torch').s.on === 1 && inLava(c, 'fire', HL), 0, 4000, 'Fire back in his pocket');
+  yield* climbOut(c, 1);
+  yield* stepOnto(c, 'fire', HL);
+  yield* climbHole(c, HL);
+  yield* bound(c, HU - 3);
+  yield* until(c, () => c.has('fireBeside'), 0, 3000, 'Fire beside the loft hole');
+  yield* climbOnto(c, 'fire');
+  yield* jumpAt(c, HU);
+  yield* bound(c, 18);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
-    { elements: ['fire', 'water'], scripts: { fire, water }, shortcuts: [] },
+    {
+      elements: ['fire', 'water'], scripts: { fire, water },
+      shortcuts: [
+        { name: 'Fire jumps up the water hole from the bank, without Water', scripts: { fire: fireJumpsWaterHole, water: waterUpAndAway }, maxTicks: 2000 },
+        { name: 'Water jumps up the lava hole from the bank, without Fire', scripts: { fire: fireStaysOnBank, water: waterJumpsLavaHole }, maxTicks: 1500 },
+        { name: 'Fire takes the crate to the near hole before the torch is lit', scripts: { fire: fireCrateFirst, water: waterWaits }, maxTicks: 2500 },
+        { name: 'Fire stays upstairs after the torch, Water goes for the crate', scripts: { fire: fireStaysUp, water: waterFetchesCrate }, maxTicks: 4000 },
+        { name: 'Fire stands beside the loft hole, not in his pocket under it', scripts: { fire: fireBesideLoft, water: waterFromFireBeside }, maxTicks: 4000 },
+      ],
+    },
   ],
   roles: {
     'fire,water': {
