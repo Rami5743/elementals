@@ -7230,6 +7230,37 @@
   ]
  },
  {
+  "id": "foothold",
+  "name": "Foothold",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "every-hole-lets-its-owner-down-and-the-other-up-so-the-first-up-comes-back-down",
+  "ideas": [
+   "own-drop-lands-as-the-ladder",
+   "every-ladder-stays-below",
+   "twist-backwards"
+  ],
+  "order": 482,
+  "line": "a hole that runs one way for each player. Every hole up is over a one-tile pocket of one element's liquid, so its owner can drop down it but never climb it, and the guest can climb it from the owner's head but never drop down it. Whoever comes down their own hole lands exactly where they are the other's ladder.",
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:firewall",
+   "ent:torch",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "footloose",
   "name": "Footloose",
   "source": "mine",
