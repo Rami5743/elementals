@@ -3,8 +3,9 @@
 // A one-wide loop lift runs up a shaft shut by three hatches and, at the very top, a block of ice.
 // A loaded lift stops under a shut hatch (an empty one runs straight through), and only whoever is
 // on top of the tower is then level with the ledge beside it. Each hatch latches open when its
-// owner steps off onto its ledge and into the pocket of their own element at the far end: lava for
-// the lowest, water for the middle one, void mist for the top one. The ice melts only for Fire's
+// owner steps off to the right, into the one-tile pocket of their own element beside the shaft:
+// lava for the lowest, water for the middle one, void mist for the top one (anyone can step off to
+// the left, onto a dry ledge, and nothing opens). The ice melts only for Fire's
 // head. So the first ride is a tower dealt from the top (Fire, then Water, then Air step off) and
 // the empty lift runs on through the ice; everyone drops back down the shaft, and the second ride
 // goes up with Fire on top, for the ice.
@@ -12,7 +13,7 @@ import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } fro
 import { climbOnto } from '../_lib.mjs';
 
 const BAY = 19;                       // the shaft's column, and the lift's bottom stop
-const BOTTOM = 19 * TILE;             // the platform's top at the bottom stop
+const BOTTOM = 20 * TILE;             // the platform's top at the bottom stop
 const TOP = 4 * TILE;                 // ...and at the top stop
 const liftY = (c) => c.ent('lift').s.y;
 const liftDown = (c) => liftY(c) === BOTTOM;
@@ -42,10 +43,10 @@ export function* board(c) {
   yield* centre(c);
 }
 
-/** Step off the tower into the ledge on the right, once our head is under the block in `row`. */
-export function* stepOffUnder(c, row, what, deep = 21.5) {
+/** Step off the tower into our own pocket on the right, once our head is under the hatch above `row`. */
+export function* stepOffUnder(c, row, what) {
   yield* until(c, () => headAt(c, row), 0, 1500, `the tower to stop under the ${what}`);
-  yield* until(c, () => c.tx >= deep, IN_RIGHT, 120, `onto the ledge under the ${what}`);
+  yield* until(c, () => c.tx >= 20.45 && c.me.grounded === 1, IN_RIGHT, 120, `into the pocket under the ${what}`);
 }
 
 /** Drop back down the shaft from a ledge once the lift has gone up past it, and climb out of the notch. */
@@ -73,7 +74,7 @@ const air = function* (c) {
   yield* awaitLift(c, 17);
   yield* board(c);
   c.flag('airOn');
-  yield* stepOffUnder(c, 9, 'top hatch', 22.3);     // into the mist: the top hatch latches open
+  yield* stepOffUnder(c, 9, 'top hatch');           // into the mist: the top hatch latches open
   c.flag('airOff');
   yield* dropBack(c);
   // second ride: in the middle
@@ -93,7 +94,7 @@ const water = function* (c) {
   yield* climbOnto(c, 'air');
   yield* centre(c);
   c.flag('waterOn');
-  yield* stepOffUnder(c, 12, 'middle hatch', 22.3); // into her water: the middle hatch latches open
+  yield* stepOffUnder(c, 12, 'middle hatch');       // into her water: the middle hatch latches open
   yield* dropBack(c);
   yield* until(c, () => !liftDown(c), 0, 3000, 'the lift to leave');
   // second ride: at the bottom
@@ -110,7 +111,7 @@ const fire = function* (c) {
   yield* go(c, 18);
   yield* climbOnto(c, 'water');
   yield* centre(c);
-  yield* stepOffUnder(c, 15, 'first hatch', 22.3);  // into the lava: the first hatch latches open
+  yield* stepOffUnder(c, 15, 'first hatch');        // into the lava: the first hatch latches open
   yield* dropBack(c);
   // second ride: on top
   yield* until(c, () => c.has('airOn2'), 0, 4000, 'Air on the lift');
