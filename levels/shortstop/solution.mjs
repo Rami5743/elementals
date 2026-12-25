@@ -68,8 +68,16 @@ export function* earthToTheStone(c) {
   yield* until(c, () => c.player('air').x > 21 * TILE || c.has('airEast'), 0, 600, 'Air back east');
   yield* go(c, 20.4, { noHop: true });
 }
+/** While Air is away: up the little ramp for the gem over it, and back behind the stone. */
+export function* earthGem(c) {
+  yield* go(c, 3.6, { noHop: true, tol: 3 });
+  for (let t = 0; t < 90; t++) { if (t > 4 && c.me.grounded === 1) break; yield (t < 14 ? IN_LEFT : 0) | (t < 20 ? IN_JUMP : 0); }
+  if (!c.ent('gemEarth').s.gone) throw new Error('Earth missed his gem');
+  yield* go(c, 4.5, { noHop: true });
+}
 export const earth = function* (c) {
   yield* earthLoads(c);
+  yield* earthGem(c);
   yield* until(c, () => c.has('ready'), 0, 3000, 'Air on the slope');
   yield* earthTips(c);
   yield* until(c, () => c.ent('home').s.open >= 90, 0, 3000, 'his door');
@@ -124,6 +132,8 @@ export function* airDelivers(c) {
   if (c.bottom !== LIFT_LOW) throw new Error(`Air is not on the lift (bottom ${c.bottom})`);
   yield* until(c, () => liftHigh(c), 0, 900, 'the lift up');
   yield* go(c, 30, { noHop: true, tol: 3 });
+  for (let t = 0; t < 120; t++) { if (t > 4 && c.me.grounded === 1) break; yield t < 30 ? IN_JUMP : 0; }   // the gem, stone and all
+  if (!c.ent('gemAir').s.gone) throw new Error('Air missed her gem');
   yield* until(c, () => c.bottom > LEDGE + 20, IN_DOWN, 60, 'dropping through the shelf');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the pocket');
   yield* until(c, () => c.ent('gate').s.open >= 60, 0, 300, 'her door');

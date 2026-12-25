@@ -9,8 +9,13 @@
    "air"
   ]
  ],
- "parTicks": 3600,
- "hints": [],
+ "parTicks": 3000,
+ "hints": [
+  "Only Earth can push the stone, and only Air can carry it. Look at the slope: that is where it changes hands.",
+  "Air standing on the slope stops the stone with her head, and her jump takes it up with her. A stone on her head keeps every wind from lifting her.",
+  "So Air spins the turbine first and comes back to the slope. Earth tips the stone down to her, and she jumps onto the lift before the turbine runs down.",
+  "Lost the stone on her head? Walk Air under the low beam: it knocks the stone off, and Earth can push it back up."
+ ],
  "tiles": [
   "########################################",
   "########################################",
@@ -116,6 +121,26 @@
    "x": 2,
    "y": 7,
    "h": 3
+  },
+  {
+   "id": "gemEarth",
+   "type": "gem",
+   "element": "earth",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "gemAir",
+   "type": "gem",
+   "element": "air",
+   "x": 30,
+   "y": 4
+  },
+  {
+   "type": "sign",
+   "x": 5,
+   "y": 4,
+   "text": "Stop the stone on the slope, and it rides up on Air's head when she jumps."
   },
   {
    "type": "exit",
