@@ -1,0 +1,169 @@
+{
+ "id": "root_cellar",
+ "name": "Root Cellar",
+ "order": 479,
+ "description": "The bridge stands only while somebody stays down in the cellar.",
+ "supports": [
+  [
+   "fire",
+   "water"
+  ]
+ ],
+ "parTicks": 3900,
+ "hints": [
+  "Look at the cellar: which of you could ever get out of it again without the bridge?",
+  "The gale in the lava crawl is Fire's way out of the cellar, and it only blows once the torch on the far bank is lit.",
+  "Water holds the plate first. Fire crosses, lights the torch, comes back down and takes the plate from her; then she climbs out and crosses."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "#.......#####..........................#",
+  "#.......#####..........................#",
+  "#......................................#",
+  "########WWWWW##=#......####=############",
+  "###############.#......####.############",
+  "###############.#......####.############",
+  "###############.#......####.############",
+  "###############.#......####.############",
+  "###############.#......####.############",
+  "###############.#......####.############",
+  "###############.#......####.############",
+  "###############.#......####.############",
+  "###############.............############",
+  "###############.########LLLL############",
+  "########################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   3,
+   7
+  ],
+  "water": [
+   5,
+   7
+  ]
+ },
+ "entities": [
+  {
+   "id": "pool",
+   "type": "pool",
+   "x": 8,
+   "y": 8,
+   "w": 5,
+   "duration": 600
+  },
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 18,
+   "y": 17,
+   "targets": [
+    "pool"
+   ]
+  },
+  {
+   "id": "post",
+   "type": "plate",
+   "x": 20,
+   "y": 17,
+   "w": 2,
+   "targets": [
+    "lid"
+   ]
+  },
+  {
+   "id": "lid",
+   "type": "door",
+   "x": 17,
+   "y": 8,
+   "w": 6,
+   "h": 1,
+   "invert": true
+  },
+  {
+   "id": "lift",
+   "type": "elevator",
+   "x": 15,
+   "y": 18,
+   "path": [
+    [
+     15,
+     18
+    ],
+    [
+     15,
+     8
+    ]
+   ],
+   "mode": "loop",
+   "speed": 3,
+   "pause": 30
+  },
+  {
+   "id": "torch",
+   "type": "torch",
+   "x": 31,
+   "y": 7,
+   "targets": [
+    "gale"
+   ]
+  },
+  {
+   "id": "gale",
+   "type": "fan",
+   "x": 27,
+   "y": 7,
+   "w": 1,
+   "h": 11,
+   "strength": 2.7
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 32,
+   "y": 5
+  },
+  {
+   "id": "sign1",
+   "type": "sign",
+   "x": 17,
+   "y": 11,
+   "text": "The bridge stands only"
+  },
+  {
+   "id": "sign2",
+   "type": "sign",
+   "x": 17,
+   "y": 12,
+   "text": "while someone is down here."
+  },
+  {
+   "id": "exit_fire",
+   "type": "exit",
+   "element": "fire",
+   "x": 34,
+   "y": 6
+  },
+  {
+   "id": "exit_water",
+   "type": "exit",
+   "element": "water",
+   "x": 37,
+   "y": 6
+  }
+ ]
+}
