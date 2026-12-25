@@ -49,6 +49,11 @@ const water = function* (c) {
   yield* go(c, 13);
   yield* until(c, () => c.has('homekey') && c.player('air').x >= 10 * TILE && c.player('air').grounded === 1 && c.player('fire').x >= 10.5 * TILE, 0, 900, 'everyone aboard');
   yield* interact(c);                                // the starter
+  yield* waterAcross(c);
+};
+
+/** Water from the moment the ferry sails: her gem, the flames, then her door. */
+export function* waterAcross(c) {
   yield* until(c, () => arrived(c), 0, 2000, 'the far dock');
   yield* go(c, 27);
   yield* jump(c, 0);                                 // her gem over the dock
@@ -56,11 +61,16 @@ const water = function* (c) {
   yield* go(c, 28);                                  // let Fire by
   yield* until(c, () => c.has('fireOnKey'), 0, 600, 'Fire on the far key');
   yield* go(c, 33);
-};
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
   yield* go(c, 11);
+  yield* fireAcross(c);
+};
+
+/** Fire from his place on the deck: over to the far key, and home last. */
+export function* fireAcross(c) {
   yield* until(c, () => arrived(c) && c.ent('flames').s.gone === 1, 0, 2000, 'the far dock and no flames');
   yield* go(c, 32);
   yield* jump(c, 0);                                 // his gem over the doors
@@ -70,11 +80,16 @@ const fire = function* (c) {
   yield* until(c, () => c.player('earth').inDoor === 1 && c.player('air').inDoor === 1 && c.player('water').inDoor === 1, 0, 4000, 'the others in their doors');
   yield* jump(c, -1, { steerUntil: 34.5 });
   yield* go(c, 34);
-};
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* go(c, 10);
+  yield* airFromDeck(c);
+};
+
+/** Air from her place on the deck at the home dock: both crossings. */
+export function* airFromDeck(c) {
   yield* wind(c);
   // ride home: stay aboard, move to the front so Earth can board behind
   yield* until(c, () => docked(c), 0, 3000, 'the ferry home');
@@ -86,7 +101,7 @@ const air = function* (c) {
   yield* wind(c, 16.2, true, 3.5);                              // the gem high in the notch on the way to the turbine
   yield* until(c, () => arrived(c), 0, 1500, 'the far dock');
   yield* go(c, 32);
-};
+}
 
 // ---------------------------------------------------------------- shortcuts that must fail
 // After the ferry reaches the far dock: everyone off and home (used by the cheats below).
@@ -185,3 +200,4 @@ export const solutions = {
     },
   },
 };
+export { fire, water, earth, air };
