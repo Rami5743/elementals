@@ -21757,3 +21757,52 @@ Entities:
   X  exit_10      exit       at (1,8)  earth
   X  exit_11      exit       at (33,9)  air
 ```
+
+## Clockwork Ferry (`clockwork_ferry`) — 4p, core `ferry-sails-on-two-keys-so-the-first-keeper-is-fetched-by-the-second`
+
+```
+Clockwork Ferry (clockwork_ferry) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ##############..*.T..###################
+ 8  ##############.......###################
+ 9  ##############.......######**F..*......#
+10  #...##########.......######..F.XXXX....#
+11  #..@.@.@@....b...............F.XXXX....#
+12  ##p##==###EEEE.............#########p###
+13  ##M##..###.................#########L###
+14  #####==....................#############
+15  #####......................#############
+16  #####==....................#############
+17  #####......................#############
+18  #####==....................#############
+19  #####......................#############
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (3,11)  air (5,11)  fire (7,11)  water (8,11)
+Entities:
+  E  ferry        elevator   at (10,12)  4x1  <- start, clock, homekey, farkey (needs 2)  mode powered  path (10,12)-(23,12)
+  b  start        button     at (13,11)  -> ferry  mode timed  duration 210
+  T  clock        turbine    at (18,7)  -> ferry  duration 420
+  p  homekey      plate      at (2,12)  -> ferry  weight heavy
+  p  farkey       plate      at (36,12)  -> ferry
+  F  flames       firewall   at (29,9)  1x3
+  X  exit_6       exit       at (31,10)  earth
+  X  exit_7       exit       at (32,10)  air
+  X  exit_8       exit       at (33,10)  water
+  X  exit_9       exit       at (34,10)  fire
+  *  gem_10       gem        at (32,9)  fire
+  *  gem_11       gem        at (27,9)  water
+  *  gem_12       gem        at (28,9)  earth
+  *  airgem       gem        at (16,7)  air
+  "  sign_14      sign       at (3,11)  "The ferry sails while two keys are on."
+```

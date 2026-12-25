@@ -1,0 +1,6 @@
+{
+ "order": 486,
+ "challenge": "motor",
+ "core": "ferry-sails-on-two-keys-so-the-first-keeper-is-fetched-by-the-second",
+ "ideas": ["ferry-sails-on-any-two-keys", "home-keeper-fetched-by-the-far-keeper", "machine-strands-operator"]
+}

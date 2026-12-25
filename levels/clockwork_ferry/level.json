@@ -1,0 +1,185 @@
+{
+  "id": "clockwork_ferry",
+  "name": "Clockwork Ferry",
+  "order": 486,
+  "description": "The ferry sails while any two of its keys are on, and drifts home the moment fewer are.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "Count the ferry's keys: a plate on each bank, the button on the deck, and the turbine over the middle. It needs two at once.",
+    "Only Earth can stand on the home plate and only Fire on the far one, so whoever keeps a bank key cannot ride. Air winds the turbine from the deck as it passes under the notch.",
+    "Earth keeps the home plate while Fire, Water and Air cross; Air rides back; then Fire keeps the far plate while Air brings Earth over."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##############.......###################",
+    "##############.......###################",
+    "##############.......######............#",
+    "#...##########.......######............#",
+    "#......................................#",
+    "##.##==###.................#########.###",
+    "##M##..###.................#########L###",
+    "#####==....................#############",
+    "#####......................#############",
+    "#####==....................#############",
+    "#####......................#############",
+    "#####==....................#############",
+    "#####......................#############",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      3,
+      11
+    ],
+    "air": [
+      5,
+      11
+    ],
+    "fire": [
+      7,
+      11
+    ],
+    "water": [
+      8,
+      11
+    ]
+  },
+  "entities": [
+    {
+      "id": "ferry",
+      "type": "elevator",
+      "x": 10,
+      "y": 12,
+      "w": 4,
+      "path": [
+        [
+          10,
+          12
+        ],
+        [
+          23,
+          12
+        ]
+      ],
+      "mode": "powered",
+      "required": 2
+    },
+    {
+      "id": "start",
+      "type": "button",
+      "x": 13,
+      "y": 11,
+      "mode": "timed",
+      "duration": 210,
+      "targets": [
+        "ferry"
+      ]
+    },
+    {
+      "id": "clock",
+      "type": "turbine",
+      "x": 18,
+      "y": 7,
+      "duration": 420,
+      "targets": [
+        "ferry"
+      ]
+    },
+    {
+      "id": "homekey",
+      "type": "plate",
+      "x": 2,
+      "y": 12,
+      "weight": "heavy",
+      "targets": [
+        "ferry"
+      ]
+    },
+    {
+      "id": "farkey",
+      "type": "plate",
+      "x": 36,
+      "y": 12,
+      "targets": [
+        "ferry"
+      ]
+    },
+    {
+      "id": "flames",
+      "type": "firewall",
+      "x": 29,
+      "y": 9,
+      "h": 3
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 31,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 33,
+      "y": 10
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 34,
+      "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 32,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 27,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 28,
+      "y": 9
+    },
+    {
+      "id": "airgem",
+      "type": "gem",
+      "element": "air",
+      "x": 16,
+      "y": 7
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 11,
+      "text": "The ferry sails while two keys are on."
+    }
+  ]
+}
