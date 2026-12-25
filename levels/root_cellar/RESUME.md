@@ -1,7 +1,7 @@
 # Root Cellar — resume notes
 
-## Design (two sentences)
-Fire + Water, motor off. A wide lid over a cellar is a bridge only while something stands on the plate on the cellar floor, and the pool beyond it freezes only from a pad on that same floor, too far from the plate for one body — so whoever goes down to build a crossing is roofed in under it, and the crate is the only third body that can take a post.
+## Design (two sentences) — REVISED, no crate
+Fire + Water, motor off. A wide lid over a deep cellar is a bridge only while someone stands on the plate on the cellar floor, so every crossing leaves its holder behind; Water must hold it first (she is already down there freezing the pool for Fire), and Fire must cross, light the torch that starts his own way out of the cellar (a gale rising from a lava crawl), come back and take her post.
 
 ## Design on paper (before JSON)
 - Core: the bridge and the ice are both worked from under the bridge.
@@ -12,10 +12,10 @@ Fire + Water, motor off. A wide lid over a cellar is a bridge only while somethi
 - Wrong plans: (1) both stand on the plate together / crate on plate first: the crate is roofed in and the exit gate never opens (recoverable: cellar stair). (2) Water on the pad first: no bridge.
 
 ## What passes
-Nothing yet — design only.
+level.json validates (generator: scratchpad/root_cellar/gen.mjs). Solution runs through the pool, the first bridge, the torch.
 
 ## What fails
-—
+`fire timed out waiting for the bottom of the shaft at tick 1874 (at 15.53)` — dropping through the `=` at the top of the lift shaft.
 
 ## Next
-Write generator in scratchpad, build level.json, validate with `node kit.mjs show root_cellar`.
+Trace the shaft drop (`--trace 10 --ents lift`), fix, then shortcuts / gems / NOTES.
