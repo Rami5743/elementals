@@ -50,11 +50,12 @@ export function* stepOffUnder(c, row, what) {
 }
 
 /** Drop back down the shaft from a ledge once the lift has gone up past it, and climb out of the notch. */
-export function* dropBack(c) {
+export function* dropBack(c, rest = 0) {
   yield* until(c, () => liftY(c) < c.me.y, 0, 1500, 'the lift to go past');
   yield* until(c, () => c.tx <= 19.5 || !c.me.grounded, IN_LEFT, 160, 'off the ledge');
   yield* until(c, () => c.me.grounded === 1, 0, 300, 'the bottom of the shaft');
   yield* jump(c, -1, { steerUntil: 17.5 });          // up out of the notch
+  if (rest) yield* go(c, rest);                      // and out of the way
 }
 
 /** Ride the second trip to the top, step off into the loft, jump for our gem and walk home. */
