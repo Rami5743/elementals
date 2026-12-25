@@ -46,6 +46,8 @@ const fire = function* (c) {
   yield* go(c, 2);
   c.flag('latchHeld');
   yield* waitFlag(c, 'earthUp');
+  yield* go(c, 14);
+  yield* jump(c, 0); // Fire's gem over the loft floor
   yield* go(c, 22.5);
   yield* jump(c, 1, { steerUntil: 26 }); // over the hole the plug left
   yield* go(c, 29);
@@ -61,6 +63,9 @@ const air = function* (c) {
   yield* centre(c, () => c.bottom < LOFT - 8 && c.ent('plug').s.gone, 900, 'rise');
   yield* waitFlag(c, 'fireUp');
   yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
+  // Air's gem, up the nook in the loft roof
+  yield* go(c, 20);
+  yield* jump(c, 0);
   yield* waitFlag(c, 'latchHeld');
   // 2. wind the turbine and dive down the hatch
   yield* go(c, 9);
@@ -85,7 +90,8 @@ const air = function* (c) {
 };
 
 const earth = function* (c) {
-  yield* waitFlag(c, 'fireOn');
+  yield* go(c, 1);
+  yield* jump(c, 0); // Earth's gem in the corner
   yield* go(c, 10);
   yield* waitFlag(c, 'wound');
   yield* go(c, 23);
