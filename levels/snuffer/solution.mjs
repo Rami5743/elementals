@@ -21,6 +21,8 @@ export function* glideTo(c, x, dir = 1, max = 600) {
 export function* earthParks(c) {
   yield* go(c, 25.5);                                    // over the bridge, up to the stone
   yield* jump(c, 1, { steerUntil: 28.6 });               // over it
+  yield* go(c, 29);
+  yield* jump(c, 0);                                     // gem
   yield* until(c, () => stoneX(c) <= 18.6, IN_LEFT, 900, 'the stone onto the bridge plate');
   yield* go(c, 24);                                      // and onto the far plate himself
   c.flag('earthSet');
@@ -37,6 +39,7 @@ export const fire = function* (c) {
   yield* go(c, 2);                                       // into the lava pocket, onto the plate
   yield* until(c, () => waterBelow(c), 0, 3000, 'Water through the window');
   yield* go(c, 14.5);
+  yield* jump(c, 0);                                     // gem, while Air comes
   yield* until(c, () => c.has('airAtEdge'), 0, 1200, 'Air at the edge');
   yield* climbOnto(c, 'air');
   c.flag('fireAboard');
@@ -54,6 +57,8 @@ export const air = function* (c) {
   yield* glideTo(c, 23);
   c.flag('airLanded');
   yield* wait(c, 30);
+  yield* go(c, 29);
+  yield* jump(c, 0);                                     // gem
   yield* go(c, 37);
 };
 
@@ -61,6 +66,8 @@ export const water = function* (c) {
   yield* until(c, () => open(c, 'window'), 0, 3000, 'the window');
   yield* until(c, () => gone(c, 'pillar'), IN_RIGHT, 300, 'the flames to go out');
   yield* until(c, () => c.me.y > 17 * TILE && c.me.grounded === 1, IN_RIGHT, 300, 'the drop into the vault');
+  yield* go(c, 14);
+  yield* jump(c, 0);                                     // gem
   yield* go(c, 23);                                      // her plate in the pocket: the far gate
   yield* until(c, () => ['fire', 'earth', 'air'].every((e) => c.player(e).inDoor === 1), 0, 3000, 'the others home');
   yield* go(c, 25.5);
