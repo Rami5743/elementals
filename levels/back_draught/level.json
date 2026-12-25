@@ -13,14 +13,14 @@
   "parTicks": 3000,
   "hints": [
     "Only Water can put out the flames at the top of the flue, and only from Air's head.",
-    "The flue blows while Earth stands on the plate, or while the turbine upstairs turns.",
-    "Once the turbine turns, Air cannot come down the flue. Water opens the other way down."
+    "The flue blows while Earth stands on the plate, or for a while after the button on the high shelf is pressed.",
+    "Once the button is pressed, Air cannot come down the flue: Water opens the other way down."
   ],
   "tiles": [
     "########################################",
     "####################.###################",
     "#.................................######",
-    "#.................................######",
+    "#.........##......................######",
     "#.................................######",
     "#.................................######",
     "#####.##################=###############",
@@ -81,11 +81,12 @@
       ]
     },
     {
-      "id": "wind",
-      "type": "turbine",
-      "x": 9,
-      "y": 5,
-      "duration": 720,
+      "id": "clock",
+      "type": "button",
+      "mode": "timed",
+      "x": 11,
+      "y": 2,
+      "duration": 750,
       "targets": [
         "flue"
       ]
@@ -133,9 +134,9 @@
     },
     {
       "type": "sign",
-      "x": 11,
+      "x": 13,
       "y": 2,
-      "text": "The turbine keeps it blowing a while."
+      "text": "The button keeps it blowing a while."
     },
     {
       "type": "exit",
