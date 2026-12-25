@@ -2,16 +2,17 @@
 
 ## Design
 The four-wide bridge is the top of one flame pillar whose foot Water, shut in her cell, touches
-through a window that opens only with Fire on his lava plate (start side), the stone floating in the
-far sludge notch (a plate only it can hold) and Earth on the bridge's own plate; so the douse drops
-Earth into the vault onto Water's door plate, Water holds the far gate from her pocket while Air
-ferries the stranded Fire over, and Earth climbs home to the start side last.
+through a window that opens only with Fire in his lava pocket, the stone floating on the far plate's
+sludge notch and Earth on the bridge's own plate. The douse drops Earth into the vault; Water holds
+the exits gate from her pocket, Earth climbs the stairwell, and Air flies Fire and then Earth over.
 
 ## What passes
-`check`: no problems, 21.4 s, 4/4 gems, all four co-op idle tests pass.
+Everything: `node kit.mjs check snuffer` no problems (20.8 s, par 45 s, 4/4 gems, four shortcuts
+fail for the right reasons), `node levels/snuffer/recovery.mjs` five cases win, novelty PASS
+(invented), audit ok, build.mjs and catalog.mjs run. Solo test fails (co-op only, by design).
 
 ## What fails
-Nothing in check. Missing: shortcuts, recovery.mjs, NOTES.md, meta.json, ideas key, novelty, build.
+Nothing. Under 30 s: NOTES.md names the further phases tried.
 
 ## Next
-meta.json + ideas.mjs key + novelty; shortcut scripts; recovery.mjs; NOTES; hints; par = 2x.
+Done. Only playtest feedback would change it.
