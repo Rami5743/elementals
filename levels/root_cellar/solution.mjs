@@ -53,7 +53,7 @@ export const fire = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 export const water = function* (c) {
   yield* go(c, 18); // over her pool, off the edge into the cellar, onto the freeze pad
-  yield* jump(c, -1, { steerUntil: 17.5, hold: 12 }); // the gem beside the pad (the ice lasts five seconds after she steps off)
+  yield* jump(c, -1, { steerUntil: 17.5, hold: 12 }); // the gem beside the pad (the ice lasts ten seconds after she steps off)
   yield* go(c, 18);
   yield* until(c, () => c.player('fire').x >= 13 * TILE, 0, 3000, 'Fire across the pool');
   yield* go(c, 21); // the plate: the bridge goes up
