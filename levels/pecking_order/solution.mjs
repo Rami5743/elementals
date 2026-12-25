@@ -1,94 +1,137 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Pecking Order: the solution for Fire + Water + Air.
+//
+// A one-wide lift shaft holds four blocks: ice, flames, a hatch, and a second ice. A loaded lift
+// stops under any block it meets, and only the head on top of the tower ever meets one; the hatch
+// is latched open by a vane on the ledge under it, which only Air turns. So the first ride goes up
+// as a tower dealt from the top: Fire melts the first ice and steps off under the flames, Water
+// puts them out and steps off under the hatch, Air steps off after her onto the vane and the empty
+// lift runs on up. Everyone drops back down the shaft, and the second ride goes up with Fire on
+// top for the last ice.
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
+import { climbOnto } from '../_lib.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const BAY = 19;                       // the shaft's column, and the lift's bottom stop
+const BOTTOM = 19 * TILE;             // the platform's top at the bottom stop
+const TOP = 4 * TILE;                 // ...and at the top stop
+const liftY = (c) => c.ent('lift').s.y;
+const liftDown = (c) => liftY(c) === BOTTOM;
+const liftUp = (c) => liftY(c) === TOP;
+const headAt = (c, row) => Math.abs(c.me.y - row * TILE) <= 2 && c.me.vy === 0; // our head is under the block above that row
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Wait in the hall at tile x until the lift is standing at the bottom. */
+export function* awaitLift(c, x) {
+  yield* go(c, x);
+  yield* until(c, () => liftDown(c), 0, 3000, 'the lift at the bottom');
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/** Stand centred over the shaft: a tower that overhangs it catches on the rock beside it. */
+export function* centre(c) {
+  const mid = BAY * TILE + TILE / 2;
+  for (let t = 0; t < 120; t++) {
+    const d = mid - c.cx;
+    if (Math.abs(d) < 1.5 && c.me.grounded === 1) return;
+    yield (t % 2 === 0 && Math.abs(d) >= 1.5) ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0;
+  }
+  throw new Error(`${c.me.element} could not centre over the shaft (at ${c.tx.toFixed(2)})`);
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
+/** Board the empty lift: walk onto the platform. */
+export function* board(c) {
+  yield* until(c, () => c.tx >= 19.3 && c.me.grounded === 1, IN_RIGHT, 300, 'onto the lift');
+  yield* centre(c);
+}
+
+/** Step off the tower into the ledge on the right, once our head is under the block in `row`. */
+export function* stepOffUnder(c, row, what, deep = 21.5) {
+  yield* until(c, () => headAt(c, row), 0, 1500, `the tower to stop under the ${what}`);
+  yield* until(c, () => c.tx >= deep, IN_RIGHT, 120, `onto the ledge under the ${what}`);
+}
+
+/** Drop back down the shaft from a ledge once the lift has gone up past it, and climb out of the notch. */
+export function* dropBack(c) {
+  yield* until(c, () => liftY(c) < c.me.y, 0, 1500, 'the lift to go past');
+  yield* until(c, () => c.tx < 19.6 || !c.me.grounded, IN_LEFT, 120, 'off the ledge');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'the bottom of the shaft');
+  yield* jump(c, -1, { steerUntil: 17.5 });
+}
+
+/** Ride the second trip to the top, step off into the loft and walk home. */
+export function* rideHome(c, exit) {
+  yield* until(c, () => liftUp(c), 0, 1500, 'the lift at the top');
+  if (c.me.y < 3 * TILE - 2) {
+    // up on somebody's head: step off into the loft
+    yield* until(c, () => c.tx >= 20.5, IN_RIGHT, 120, 'into the loft');
+    yield* until(c, () => c.me.grounded === 1, 0, 120, 'the loft floor');
+  }
+  yield* go(c, exit);
+}
+
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const air = function* (c) {
+  // first ride: at the bottom of the tower
+  yield* awaitLift(c, 17);
+  yield* board(c);
+  c.flag('airOn');
+  yield* stepOffUnder(c, 9, 'hatch', 20.5);         // onto the vane: the hatch latches open
+  c.flag('airOff');
+  yield* dropBack(c);
+  // second ride: in the middle
+  yield* until(c, () => c.has('waterOn2'), 0, 3000, 'Water on the lift');
+  yield* go(c, 18);
+  yield* climbOnto(c, 'water');
+  yield* centre(c);
+  c.flag('airOn2');
+  yield* rideHome(c, 32);
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const water = function* (c) {
+  yield* awaitLift(c, 16);
+  yield* waitFlag(c, 'airOn');
+  yield* go(c, 18);
+  yield* climbOnto(c, 'air');
+  yield* centre(c);
+  c.flag('waterOn');
+  yield* stepOffUnder(c, 9, 'hatch', 22.4);         // flames out over her head, then the hatch
+  yield* dropBack(c);
+  yield* until(c, () => !liftDown(c), 0, 3000, 'the lift to leave');
+  // second ride: at the bottom
+  yield* awaitLift(c, 17);
+  yield* board(c);
+  c.flag('waterOn2');
+  yield* rideHome(c, 34);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const fire = function* (c) {
+  yield* awaitLift(c, 15);
+  yield* waitFlag(c, 'waterOn');
+  yield* go(c, 18);
+  yield* climbOnto(c, 'water');
+  yield* centre(c);
+  yield* stepOffUnder(c, 12, 'flames');             // the first ice melted over his head
+  yield* dropBack(c);
+  // second ride: on top
+  yield* until(c, () => c.has('airOn2'), 0, 4000, 'Air on the lift');
+  yield* go(c, 18);
+  yield* climbOnto(c, 'air');
+  yield* centre(c);
+  yield* rideHome(c, 36);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'air'],
+      scripts: { fire, water, air },
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,air': {
+      fire: 'Melts both ice blocks, so he has to be on top of the first ride and of the second.',
+      water: 'Puts out the flames from the top of the tower once Fire has stepped off.',
+      air: 'The only head that opens the hatch: at the bottom of the first ride, so she is on top when it gets there.',
     },
   },
 };

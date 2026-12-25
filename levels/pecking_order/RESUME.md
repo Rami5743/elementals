@@ -1,13 +1,13 @@
 # Pecking Order: resume
 
 ## The design in two sentences
-In a one-wide lift shaft every cap yields only to its own element's head (ice to Fire, flames to Water, a turbine-latched hatch to Air), and only the TOP of the load ever meets a cap; a loaded lift stalls under a cap it cannot open, and an empty lift runs straight through. So the party rides up as a stack ordered by the caps, sheds its top at a landing to let the head below meet the next cap, and a second mechanism around the landings decides who can be shed where.
+In a one-wide loop-lift shaft every block yields only to the head on TOP of the tower (ice to Fire, flames to Water); the hatch is latched by a vane on the ledge under it that only Air turns, and a loaded lift waits forever under a block it cannot open while an empty one runs straight through. Fire is needed at the first and the last block, so the first ride is a tower of Air, Water, Fire dealt from the top (each steps off onto the ledge under the block they can't open) and the second ride has Fire on top.
 
 ## What passes
-Probes (scratchpad p487): stack Fire-on-Water melts an ice cap and rides on; Fire on top stalls under flames; the top rider jumping off at a landing lets the lift carry Water up into the flames, which she douses.
+`node kit.mjs check pecking_order`: no problems, solved in 43.8 s (par 60 s), co-op idle tests pass. No gems yet, no shortcuts yet, no NOTES/meta/recovery yet.
 
 ## What fails
-Nothing built yet: level.json is still the kit starter.
+Nothing in check. Still to do: gems (one per player, gem-spots), par to 2x rounded, shortcut scripts (one-ride tower, Air on top first, jumps from heads in the bay), NOTES.md, meta.json, recovery.mjs, novelty, build + catalog.
 
 ## Next
-Write the full layout in a generator, then level.json, then solution.mjs.
+Gems via `node tools/gem-spots.mjs pecking_order`; then shortcuts; then the notes.
