@@ -6305,6 +6305,41 @@
   ]
  },
  {
+  "id": "draughty_doors",
+  "name": "Draughty Doors",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "home-at-the-top-of-the-wind-you-cannot-land-in",
+  "ideas": [
+   "home-in-the-wind",
+   "leave-home-to-send-the-lift",
+   "fan-passenger",
+   "twist-undo"
+  ],
+  "order": 488,
+  "line": "a door you are carried to but cannot land in. Air's exit stands at the top of the thermal that is her only way up to it, and the level is won only by feet on the ground, so she can be home only once somebody below stops the wind, and whoever stops it is then downstairs with no way up. That somebody is fetched by a lift that Air's own door holds DOWN: once home, Air has to step out of her door to send it up. (New idea keys: `home-in-the-wind`, `leave-home-to-send-the-lift`.)",
+  "tokens": [
+   "ent:belt",
+   "ent:box",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "opt:belt:walkable",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-air",
+   "opt:latch"
+  ]
+ },
+ {
   "id": "drawbridge",
   "name": "Drawbridge",
   "source": "mine",
