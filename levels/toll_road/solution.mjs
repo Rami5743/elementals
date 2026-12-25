@@ -37,6 +37,7 @@ export function* fireRoadTo0(c) {
 }
 export function* fireSitS1(c) {
   yield* fireRoadTo1(c);
+  yield* go(c, 13);                                     // gem: in the tunnel under his landing
   yield* go(c, S1);                                     // drops into his seat
   yield* until(c, () => ent(c, 's1').on === 1 && grounded(c), 0, 120, 'seat s1');
   c.flag('fireS1');
@@ -99,6 +100,7 @@ export function* waterCrate(c) {
   yield* go(c, 15.6);
   yield* hop(c, 1, 18.6);                               // over Fire in his seat
   yield* waterRoadTo2(c);
+  yield* jump(c, 0);                                    // gem: straight up off her landing
   yield* go(c, 31.4);                                   // down off the landing
   yield* go(c, 32);
   yield* hop(c, 1, 34.6);                               // over the stone
@@ -167,6 +169,8 @@ export function* earthStone(c) {
   c.flag('stoneIn1');
   yield* waitFlag(c, 'fireLeft1');
   yield* until(c, () => ent(c, 'stone').y > 17.6 * TILE, IN_LEFT, 600, 'the stone into s1');
+  yield* go(c, 20);
+  yield* jump(c, 0);                                    // gem: over the plate
   yield* go(c, 21);
   c.flag('earthReady');
 }

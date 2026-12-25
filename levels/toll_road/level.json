@@ -10,8 +10,12 @@
       "earth"
     ]
   ],
-  "parTicks": 6000,
-  "hints": [],
+  "parTicks": 5400,
+  "hints": [
+    "Fire can never sit in the seat by the homes: his road stops in the middle hall. What else can hold a seat?",
+    "A crate or the stone dropped into a seat stays there for good. Only Water can reach the homes early, by her road, and the crate is there.",
+    "Water has to go back to the start to hold the plate for Earth, and Earth has to bring the stone back from the homes into the middle seat."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -114,6 +118,36 @@
       "type": "box",
       "x": 36,
       "y": 17
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 12,
+      "text": "A gate needs a hand on each side."
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 12,
+      "text": "Fire sits in a seat. A crate or stone dropped in stays."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 13,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 29,
+      "y": 12
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 20,
+      "y": 15
     },
     {
       "type": "exit",
