@@ -1,14 +1,14 @@
 // Clockwork Ferry: the ferry sails while any two of its keys are on.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_INTERACT, TILE, go, jump, until, wait, waitFlag, interact } from '../../kit.mjs';
 
-const HOME_X = 10 * TILE, FAR_X = 23 * TILE;
-const ferryX = (c) => c.ent('ferry').s.x;
-const docked = (c) => ferryX(c) <= HOME_X + 0.5;
-const arrived = (c) => ferryX(c) >= FAR_X - 0.5;
-const on = (c, id) => c.ent(id).s.on === 1;
+export const HOME_X = 10 * TILE, FAR_X = 23 * TILE;
+export const ferryX = (c) => c.ent('ferry').s.x;
+export const docked = (c) => ferryX(c) <= HOME_X + 0.5;
+export const arrived = (c) => ferryX(c) >= FAR_X - 0.5;
+export const on = (c, id) => c.ent(id).s.on === 1;
 
 // Air: wind the turbine from the moving deck, then land back on it.
-function* wind(c, from = 16.9, gem = false) {
+export function* wind(c, from = 16.9, gem = false, land = 0.5) {
   yield* until(c, () => c.tx >= from, 0, 900, 'the deck to carry Air under the notch');
   let t = 0;
   // jump, steering to stay under the turbine column until the clock is wound
@@ -21,7 +21,7 @@ function* wind(c, from = 16.9, gem = false) {
   // come down onto the deck: steer to the deck's middle
   for (let k = 0; k < 200; k++) {
     if (c.me.grounded === 1) return;
-    const mid = ferryX(c) + 3.5 * TILE;              // the front tile
+    const mid = ferryX(c) + land * TILE;               // back where she stood on the deck
     const d = mid - c.cx;
     yield d > 4 ? IN_RIGHT : d < -4 ? IN_LEFT : 0;
   }
@@ -83,7 +83,7 @@ const air = function* (c) {
   yield* until(c, () => c.has('earthAboard') && c.player('earth').grounded === 1, 0, 2000, 'Earth aboard');
   yield* interact(c);                                // the starter
   yield* until(c, () => ferryX(c) > HOME_X + 4, 0, 2000, 'the ferry to leave');
-  yield* wind(c, 16.2, true);                              // the gem high in the notch on the way to the turbine
+  yield* wind(c, 16.2, true, 3.5);                              // the gem high in the notch on the way to the turbine
   yield* until(c, () => arrived(c), 0, 1500, 'the far dock');
   yield* go(c, 32);
 };

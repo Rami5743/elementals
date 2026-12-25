@@ -22,12 +22,14 @@ Paper design:
   climbs back to the home bank.
 
 ## What passes
-`node kit.mjs check clockwork_ferry`: no problems, solved in 25.3 s, no deaths, co-op checks pass.
+`node kit.mjs check clockwork_ferry`: no problems. 25.1 s, 4/4 gems, par 55 s, four shortcut scripts all fail
+for the blocked reason. Air's wind window measured at 124 ticks (2.1 s) from the rear of the deck
+(scratchpad window.mjs sweeps her jump position: 14.6..20.3 tiles succeed).
 
 ## What fails
-Not yet done: gems (0/4), shortcut scripts, motor-window measurements, recovery.mjs, NOTES.md, meta.json,
-novelty, build/catalog. Solve time 25.3 s is under 30.
+Nothing in check. Still to do: meta.json, ideas.mjs keys, NOTES.md (with the under-30 s line), recovery.mjs,
+review checklist, novelty, build, catalog.
 
 ## Next
-Decide on a further phase toward 30 s; place gems with tools/gem-spots.mjs; write shortcuts (all four board,
-Air glides across, crossing without Air, Earth rides crossing 1).
+Write recovery.mjs (missed wind retried on the drift home; Air steps off at the far dock and walks home through
+the chasm; Earth lets go too early), then NOTES/meta/novelty.
