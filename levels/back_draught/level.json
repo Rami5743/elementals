@@ -5,16 +5,16 @@
   "description": "The wind Air winds upstairs will not let her come back down for Earth.",
   "supports": [
     [
-      "fire",
+      "water",
       "earth",
       "air"
     ]
   ],
   "parTicks": 3000,
   "hints": [
-    "Only Fire can open the ice at the top of the flue, and only from Air's head.",
+    "Only Water can put out the flames at the top of the flue, and only from Air's head.",
     "The flue blows while Earth stands on the plate, or while the turbine upstairs turns.",
-    "Once the turbine turns, Air cannot come down the flue. Fire opens the other way down."
+    "Once the turbine turns, Air cannot come down the flue. Water opens the other way down."
   ],
   "tiles": [
     "########################################",
@@ -45,7 +45,7 @@
       8,
       18
     ],
-    "fire": [
+    "water": [
       16,
       18
     ],
@@ -57,7 +57,7 @@
   "entities": [
     {
       "id": "plug",
-      "type": "ice",
+      "type": "firewall",
       "x": 24,
       "y": 7
     },
@@ -115,7 +115,7 @@
     },
     {
       "type": "gem",
-      "element": "fire",
+      "element": "water",
       "x": 14,
       "y": 3
     },
@@ -145,7 +145,7 @@
     },
     {
       "type": "exit",
-      "element": "fire",
+      "element": "water",
       "x": 29,
       "y": 4
     },

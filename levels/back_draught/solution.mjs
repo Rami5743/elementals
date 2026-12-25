@@ -2,7 +2,7 @@ import { IN_LEFT, IN_RIGHT, IN_DOWN, TILE, go, jump, until, wait, waitFlag, clim
 
 // Back Draught. The flue (x=24) is a one-wide 1.54 thermal from the hall (floor row 19) to the
 // loft (floor row 6). It blows while Earth stands on the heavy plate in the hall OR while the
-// turbine in the loft runs down. An ice plug (24,7) closes it under the grating at its mouth.
+// turbine in the loft runs down. A firewall plug (24,7) closes it under the grating at its mouth.
 
 const FLUE = 24;
 const LOFT = 6 * TILE; // feet on the loft floor
@@ -63,9 +63,9 @@ function* passenger(c, side, dir) {
 
 // The intended solution, with optional mistakes (m) that recovery.mjs plays and recovers from:
 //   airAloneFirst  Air tries the flue alone while Earth holds the wind: she hangs under the plug.
-//   fireFalls      Earth leaves his plate early and Fire goes back down the still flue: Air has to
-//                  come down for him and carry him up again (with the wind on, Fire cannot go down:
-//                  a 1.54 thermal holds him level).
+//   waterFalls      Earth leaves his plate early and Water goes back down the still flue: Air has to
+//                  come down for her and carry her up again (with the wind on, Water cannot go down:
+//                  a 1.54 thermal holds her level).
 //   airDropsEarly  Air drops through the hatch before winding the turbine.
 //   flueDown       Earth leaves his plate first and Air comes down the still flue to fetch him.
 //   blownBack      Air winds the turbine and tries to go down the flue: the wind throws her back.
@@ -74,33 +74,33 @@ function* passenger(c, side, dir) {
 //   airBackDown    at the very end Air drops back down the still flue alone: nothing in the hall
 //                  blows for her, so Earth comes back down to hold the plate and they do it again.
 export function make(m = {}) {
-  const fire = function* (c) {
-    // 1. ride Air up the flue: his head melts the plug
+  const water = function* (c) {
+    // 1. ride Air up the flue: her head puts out the plug
     yield* waitFlag(c, 'airReady');
     yield* climbOnto(c, 'air');
-    c.flag('fireOn');
+    c.flag('waterOn');
     yield* ride(c, () => c.player('air').x + 10 > (FLUE + 0.3) * TILE, 300, 'carried into the flue');
     yield* centre(c, () => c.ent('plug').s.gone, 900, 'the plug to melt');
     yield* until(c, () => c.bottom < LOFT - 8, 0, 300, 'rise above the loft floor');
     yield* until(c, () => c.me.grounded === 1 && c.tx < 23.5, IN_LEFT, 300, 'step off west');
-    c.flag('fireUp');
-    if (m.fireFalls) {
+    c.flag('waterUp');
+    if (m.waterFalls) {
       yield* until(c, () => !windOn(c), 0, 600, 'Earth to leave his plate');
       yield* downTheFlue(c, 20); // the flue is still: he drops back to the hall
-      c.flag('fireDown');
+      c.flag('waterDown');
       yield* waitFlag(c, 'airReady2');
       yield* climbOnto(c, 'air');
-      c.flag('fireOn2');
+      c.flag('waterOn2');
       yield* ride(c, () => c.player('air').x + 10 > (FLUE + 0.3) * TILE, 300, 'carried into the flue');
       yield* centre(c, () => c.bottom < LOFT - 8, 600, 'rise again');
       yield* until(c, () => c.me.grounded === 1 && c.tx < 23.5, IN_LEFT, 300, 'step off west');
-      c.flag('fireUp2');
+      c.flag('waterUp2');
     }
     // 2. hold the hatch open for Air
     yield* go(c, 2);
     c.flag('latchHeld');
     yield* waitFlag(c, 'earthUp');
-    // 3. home, by his gem
+    // 3. home, by her gem
     yield* go(c, 14);
     yield* jump(c, 0);
     yield* go(c, 29);
@@ -125,22 +125,22 @@ export function make(m = {}) {
     }
     yield* go(c, 23);
     c.flag('airReady');
-    yield* waitFlag(c, 'fireOn');
-    yield* until(c, () => aboard(c, 'fire') && windOn(c), 0, 900, 'Fire aboard and the wind on');
+    yield* waitFlag(c, 'waterOn');
+    yield* until(c, () => aboard(c, 'water') && windOn(c), 0, 900, 'Water aboard and the wind on');
     yield* until(c, () => c.tx >= FLUE + 0.3, IN_RIGHT, 120, 'into the flue');
     yield* centre(c, () => c.bottom < LOFT - 8 && c.ent('plug').s.gone, 900, 'rise');
-    yield* waitFlag(c, 'fireUp');
+    yield* waitFlag(c, 'waterUp');
     yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
-    if (m.fireFalls) {
-      // Fire is back in the hall: still the wind (Earth steps off), come down, carry him up again
-      yield* waitFlag(c, 'fireDown');
+    if (m.waterFalls) {
+      // Water is back in the hall: come down the still flue and carry her up again
+      yield* waitFlag(c, 'waterDown');
       yield* downTheFlue(c, 23);
       c.flag('airReady2');
-      yield* waitFlag(c, 'fireOn2');
-      yield* until(c, () => aboard(c, 'fire') && windOn(c), 0, 900, 'Fire aboard and the wind on');
+      yield* waitFlag(c, 'waterOn2');
+      yield* until(c, () => aboard(c, 'water') && windOn(c), 0, 900, 'Water aboard and the wind on');
       yield* until(c, () => c.tx >= FLUE + 0.3, IN_RIGHT, 120, 'into the flue');
       yield* centre(c, () => c.bottom < LOFT - 8, 600, 'rise again');
-      yield* waitFlag(c, 'fireUp2');
+      yield* waitFlag(c, 'waterUp2');
       yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
     }
     if (m.flueDown) {
@@ -175,7 +175,7 @@ export function make(m = {}) {
         yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
         yield* go(c, 9);
       }
-      // ... and dive down the hatch Fire holds open
+      // ... and dive down the hatch Water holds open
       yield* until(c, () => c.ent('hatch').s.open >= 30, 0, 300, 'the hatch');
       yield* go(c, 5, { tol: 3 });
       if (m.lateBy && attempt === 0) yield* wait(c, m.lateBy);
@@ -237,14 +237,14 @@ export function make(m = {}) {
       yield* until(c, () => c.player('air').grounded === 1 && c.player('air').y > 17 * TILE, 0, 600, 'Air back down');
       yield* go(c, 10);
     }
-    if (m.fireFalls) {
-      yield* waitFlag(c, 'fireUp');
-      yield* go(c, 8); // steps off too early; Fire goes back down the still flue to help
+    if (m.waterFalls) {
+      yield* waitFlag(c, 'waterUp');
+      yield* go(c, 8); // steps off too early; Water goes back down the still flue to help
       yield* waitFlag(c, 'airReady2');
       yield* go(c, 10);
     }
     if (m.flueDown) {
-      yield* waitFlag(c, 'fireUp');
+      yield* waitFlag(c, 'waterUp');
       yield* go(c, 13); // leaves his plate before the turbine turns: the wind dies
       yield* waitFlag(c, 'airBelow');
       yield* go(c, 10); // back to the plate: the wind takes Air up alone
@@ -286,16 +286,16 @@ export function make(m = {}) {
       yield* go(c, 26);
     }
   };
-  return { fire, earth, air };
+  return { water, earth, air };
 }
 
 const plain = make();
 
 // ---- shortcuts that must fail -------------------------------------------------------------------
 
-// Earth carried first: Air takes Earth up while Fire stands on the heavy plate (too light).
-const sFireHolds = {
-  fire: function* (c) { yield* go(c, 10); },
+// Earth carried first: Air takes Earth up while Water stands on the heavy plate (too light).
+const sWaterHolds = {
+  water: function* (c) { yield* go(c, 10); },
   air: function* (c) {
     yield* go(c, 23);
     c.flag('ready');
@@ -315,10 +315,10 @@ const sFireHolds = {
   },
 };
 
-// Earth holds the wind and Air goes up without Fire: the plug stops her under the loft.
+// Earth holds the wind and Air goes up without Water: the plug stops her under the loft.
 const sAirAlone = {
   earth: function* (c) { yield* go(c, 10); },
-  fire: function* (c) { yield* wait(c, 10); },
+  water: function* (c) { yield* wait(c, 10); },
   air: function* (c) {
     yield* go(c, 23);
     yield* until(c, () => windOn(c), 0, 600, 'the wind');
@@ -332,7 +332,7 @@ const sAirAlone = {
 function blownBackScripts() {
   const s = make();
   return {
-    fire: s.fire,
+    water: s.water,
     earth: function* (c) {
       yield* go(c, 10);
       yield* waitFlag(c, 'wound0');
@@ -347,11 +347,11 @@ function blownBackScripts() {
     air: function* (c) {
       yield* go(c, 23);
       c.flag('airReady');
-      yield* waitFlag(c, 'fireOn');
-      yield* until(c, () => aboard(c, 'fire') && windOn(c), 0, 900, 'Fire aboard and the wind on');
+      yield* waitFlag(c, 'waterOn');
+      yield* until(c, () => aboard(c, 'water') && windOn(c), 0, 900, 'Water aboard and the wind on');
       yield* until(c, () => c.tx >= FLUE + 0.3, IN_RIGHT, 120, 'into the flue');
       yield* centre(c, () => c.bottom < LOFT - 8 && c.ent('plug').s.gone, 900, 'rise');
-      yield* waitFlag(c, 'fireUp');
+      yield* waitFlag(c, 'waterUp');
       yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
       yield* go(c, 9);
       c.flag('wound0');
@@ -372,7 +372,7 @@ function blownBackScripts() {
 
 // Air stands on the heavy plate with Earth on her head: he is a rider, not a weight on the plate.
 const sStackOnPlate = {
-  fire: function* (c) { yield* wait(c, 10); },
+  water: function* (c) { yield* wait(c, 10); },
   air: function* (c) {
     yield* go(c, 10);
     c.flag('onPlate');
@@ -388,18 +388,18 @@ const sStackOnPlate = {
 
 export const solutions = {
   sets: [{
-    elements: ['fire', 'earth', 'air'],
+    elements: ['water', 'earth', 'air'],
     scripts: plain,
     shortcuts: [
-      { name: 'Air carries Earth first, Fire on the heavy plate', scripts: sFireHolds, maxTicks: 3000 },
-      { name: 'Earth holds the wind, Air goes up without Fire', scripts: sAirAlone, maxTicks: 3000 },
+      { name: 'Air carries Earth first, Water on the heavy plate', scripts: sWaterHolds, maxTicks: 3000 },
+      { name: 'Earth holds the wind, Air goes up without Water', scripts: sAirAlone, maxTicks: 3000 },
       { name: 'Air winds the turbine and comes down the flue for Earth', scripts: blownBackScripts(), maxTicks: 4000 },
       { name: 'Air stands on the heavy plate wearing Earth', scripts: sStackOnPlate, maxTicks: 1500 },
     ],
   }],
   roles: {
-    'fire,earth,air': {
-      fire: 'Melts the ice plug from Air\'s head, then holds the hatch for her.',
+    'water,earth,air': {
+      water: 'Melts the ice plug from Air\'s head, then holds the hatch for her.',
       earth: 'Holds the wind from the hall, then rides up last on Air.',
       air: 'Carries both up the flue, winds the turbine, and dives down the hatch for Earth.',
     },
