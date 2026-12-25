@@ -1,9 +1,9 @@
 # RESUME — brake_line
 
 ## Design
-A rolling stone parks just uphill of whoever stands in its way, so heavy plates hung over
-element-only liquid notches on a long slope are keys only the stone can hold, at berths only one
-element can brake for. Draft in DESIGN.md.
+The stone starts on the anvil it must end on; Air lifts it off (shutting Fire's road), Earth rolls
+it down a hill split by sludge moats into zones only Water and Fire can reach, and each brake's
+berth opens Earth's way home before the stone rolls back onto the anvil. Full design in DESIGN.md.
 
 ## What passes
 Nothing yet (scaffold only).

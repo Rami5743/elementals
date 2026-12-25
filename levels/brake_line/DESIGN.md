@@ -1,18 +1,52 @@
-# Brake Line — design (draft 1, before any JSON)
+# Brake Line — design (draft 2, before any JSON)
 
 4 players (Fire, Water, Earth, Air), motor OFF.
 
-Spine: `stone-held-from-below` (unused at 4 players): a rolling stone stops only against a body
-already standing in its path, and parks in the cell just uphill of that body, so a heavy plate
-hung in that cell is a key that neither the brake (too light, cannot reach it) nor the pusher
-(pushes from above) can hold. Berths are reserved for one element each by a notch of that
-element's own liquid set into the slope (only its owner can stand there).
+## Core, in one sentence
+The stone starts on the lock it must end on: taking it off shuts the way to the brakes' posts, so
+both brakes must be at their posts before Air lifts it, and its one roll down the hill (stopping on
+each brake in turn) is what carries it back onto that lock.
 
-Draft plan (to be refined):
-- Earth is the only one who can start the stone and the only one who can push it back up.
-- Fire and Water are the brakes, each only in their own notch; the upper berth's plate opens the
-  way to the lower notch, so the order of berths is forced and giving up the high berth (stepping
-  aside) is the price of the low one.
-- Air cannot brake (the stone would ride off on her head) and works the machine that brings the
-  stone or Earth back to the top for its second use.
-- Aim: 30 s+, with a second phase where the stone has to be used twice.
+core tag: `stone-rounds-back-onto-its-own-lock`
+ideas: `stone-rounds-back-onto-its-own-lock` (new), `stone-held-from-below`, `crate-worn-as-a-hat`,
+`twist-undo`, `twist-order`
+
+## The machine
+Stone path, top-left to bottom-right: shelf (Earth pushes the stone over the crest) -> slope 1 ->
+sludge moat 1 -> slope 2 (Water's zone; berth H hangs uphill of her post) -> moat 2 -> slope 3
+(Fire's zone; berth L) -> moat 3 -> the anvil (a heavy plate on a grating against the end wall).
+The moats split the hill into zones nobody walks between; the stone rolls over sludge at speed.
+
+- H (stone braked by Water)  -> the hatch into Earth's bay (not latched)
+- L (stone braked by Fire)   -> the inner door of the bay, Earth's exit (latched)
+- anvil (stone at the bottom) -> PF, the door on Fire's lava crawl to his zone, and X, the door
+  to Fire's and Water's exits
+- Each brake reaches its zone only through its own liquid (a one-tile-high crawl floored with
+  water / lava), drops in through a hole in the slope's ceiling onto its post (the lowest cell of
+  its zone), and steps aside by jumping back up into that hole.
+- Air takes the stone off the anvil from underneath (jumps up under the grating: it rides on her
+  head), climbs a sealed shaft to her loft, drops to the shelf and walks under a lintel that
+  scrapes the stone off for Earth. Nobody else can get under the anvil or into the loft.
+
+## Each player's job, and why only they can do it
+- Earth: the only one who can push the stone (and the only one whose door is in the bay).
+- Air: the only one who can get under the anvil and carry the stone up (breeze and 3-tile jumps).
+- Water: the only one who can reach berth H's post (water crawl).
+- Fire: the only one who can reach berth L's post (lava crawl, behind PF).
+
+## Forced order, and why it is not on the map
+Fire must walk to his post FIRST, while the stone still sits on the anvil (PF open); then Air
+takes it off (PF shuts). Earth must get into the bay while the stone is at H; only then may Water
+step aside; L then latches Earth's exit; Fire steps aside and the stone rolls home onto the anvil,
+which opens X for Fire and Water.
+
+## The twist
+The obvious first move (Air fetches the stone that is lying there) is the trap: it shuts Fire's
+road. The stone has to leave the lock to come back to it.
+
+## Plausible wrong plans
+1. Air lifts the stone first: PF shuts, nobody brakes at L, the round only puts it back. Costs a
+   round, not the level.
+2. Water steps aside before Earth is in the bay: the hatch shuts on an empty bay. Another round
+   (Water drops back onto her post from her hole).
+3. Earth pushes before Water is at her post: the stone runs on. Another round.
