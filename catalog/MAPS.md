@@ -21604,6 +21604,54 @@ Entities:
   X  exit_fire    exit       at (18,13)  fire
 ```
 
+## Back Draught (`back_draught`) — 3p, core `the-flier-s-own-draught-bars-the-flue-so-she-dives-by-the-hatch`
+
+```
+Back Draught (back_draught) for water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ##########..########*###################
+ 2  #..........b............^.........######
+ 3  #.........##..*.........^.........######
+ 4  #.......................^.X..X..X.######
+ 5  #.p.....................^.X..X..X.######
+ 6  #####D##################^###############
+ 7  #####.##################^###############
+ 8  #####.##################^###############
+ 9  #####.##################^###############
+10  #####.##################^###############
+11  #####.##################^###############
+12  #####.##################^###############
+13  #####.##################^###############
+14  #.......................^###############
+15  #.......................^###############
+16  #*......................^###############
+17  #.......................^###############
+18  #.......@.p.....@...@...^###############
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (8,18)  water (16,18)  air (20,18)
+Entities:
+  F  plug         firewall   at (24,7)
+  ^  flue         fan        at (24,2)  1x17  <- post, clock  strength 1.54
+  p  post         plate      at (10,18)  -> flue  weight heavy
+  b  clock        button     at (11,2)  -> flue  mode timed  duration 750
+  D  hatch        door       at (5,6)  <- latch
+  p  latch        plate      at (2,5)  -> hatch
+  *  gem_6        gem        at (1,16)  earth
+  *  gem_7        gem        at (14,3)  water
+  *  gem_8        gem        at (20,1)  air
+  "  sign_9       sign       at (3,14)  "The flue blows while Earth stands on the plate."
+  "  sign_10      sign       at (13,2)  "The button keeps it blowing a while."
+  X  exit_11      exit       at (26,4)  earth
+  X  exit_12      exit       at (29,4)  water
+  X  exit_13      exit       at (32,4)  air
+```
+
 ## Drag Shoe (`drag_shoe`) — 4p, core `shoe-is-taken-from-below-by-the-next-brake`
 
 ```

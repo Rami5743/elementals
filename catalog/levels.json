@@ -3043,6 +3043,41 @@
   ]
  },
  {
+  "id": "back_draught",
+  "name": "Back Draught",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "motor",
+  "core": "the-flier-s-own-draught-bars-the-flue-so-she-dives-by-the-hatch",
+  "ideas": [
+   "the-wind-you-wind-bars-your-way-down",
+   "crown-melts-the-cap",
+   "timed-window",
+   "machine-strands-operator"
+  ],
+  "order": 483,
+  "line": "the wind you start bars your own way down. The flue to the loft blows on Earth's weight in the hall or on a clock in the loft, and only Air can carry anyone up it. To fetch Earth, the keeper who can never ride his own wind, Air has to start the clock upstairs. That wind then blows her straight back up whenever she tries to come down the flue to him. So she dives down the other way, through a hatch Water holds open, and has to bring Earth up before her own clock runs out. (New idea key: `the-wind-you-wind-bars-your-way-down`.)",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:firewall",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:hang-time",
+   "opt:heavy-plate",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "back_of_the_queue",
   "name": "Back of the Queue",
   "source": "mine",

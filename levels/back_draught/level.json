@@ -1,0 +1,160 @@
+{
+  "id": "back_draught",
+  "name": "Back Draught",
+  "order": 483,
+  "description": "The wind Air starts upstairs will not let her come back down for Earth.",
+  "supports": [
+    [
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Only Water can put out the flames at the top of the flue, and only from Air's head.",
+    "The flue blows while Earth stands on the plate, or for a while after the button on the high shelf is pressed.",
+    "Once the button is pressed, Air cannot come down the flue: Water opens the other way down."
+  ],
+  "tiles": [
+    "########################################",
+    "##########..########.###################",
+    "#.................................######",
+    "#.........##......................######",
+    "#.................................######",
+    "#.................................######",
+    "#####.##################=###############",
+    "#####.##################.###############",
+    "#####.##################.###############",
+    "#####.##################.###############",
+    "#####.##################.###############",
+    "#####.##################.###############",
+    "#####.##################.###############",
+    "#####.##################.###############",
+    "#........................###############",
+    "#........................###############",
+    "#........................###############",
+    "#........................###############",
+    "#........................###############",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      8,
+      18
+    ],
+    "water": [
+      16,
+      18
+    ],
+    "air": [
+      20,
+      18
+    ]
+  },
+  "entities": [
+    {
+      "id": "plug",
+      "type": "firewall",
+      "x": 24,
+      "y": 7
+    },
+    {
+      "id": "flue",
+      "type": "fan",
+      "x": 24,
+      "y": 2,
+      "w": 1,
+      "h": 17,
+      "strength": 1.54
+    },
+    {
+      "id": "post",
+      "type": "plate",
+      "x": 10,
+      "y": 18,
+      "weight": "heavy",
+      "targets": [
+        "flue"
+      ]
+    },
+    {
+      "id": "clock",
+      "type": "button",
+      "mode": "timed",
+      "x": 11,
+      "y": 2,
+      "duration": 750,
+      "targets": [
+        "flue"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 5,
+      "y": 6,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "latch",
+      "type": "plate",
+      "x": 2,
+      "y": 5,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 1,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 14,
+      "y": 3
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 20,
+      "y": 1
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 14,
+      "text": "The flue blows while Earth stands on the plate."
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 2,
+      "text": "The button keeps it blowing a while."
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 26,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 29,
+      "y": 4
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 32,
+      "y": 4
+    }
+  ]
+}
