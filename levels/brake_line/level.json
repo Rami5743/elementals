@@ -11,7 +11,7 @@
    "air"
   ]
  ],
- "parTicks": 5400,
+ "parTicks": 4800,
  "tiles": [
   "########################################",
   "#.............................#........#",
@@ -173,14 +173,14 @@
     ]
    ],
    "mode": "powered",
-   "speed": 2
+   "speed": 3
   },
   {
    "id": "turbTop",
    "type": "turbine",
    "x": 33,
    "y": 1,
-   "duration": 420,
+   "duration": 300,
    "targets": [
     "lift"
    ]
@@ -190,7 +190,7 @@
    "type": "turbine",
    "x": 30,
    "y": 18,
-   "duration": 420,
+   "duration": 300,
    "targets": [
     "lift"
    ]

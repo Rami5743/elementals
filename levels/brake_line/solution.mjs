@@ -40,6 +40,13 @@ export function* intoNiche(c, nicheFloorRow, nicheX) {
   throw new Error(`${c.me.element} could not get into the niche (at ${c.tx.toFixed(2)})`);
 }
 
+/** A brake who stepped aside goes back onto its post (straight down its hole). */
+export function* repost(c, holeX) {
+  yield* settleUnder(c, () => (holeX + 0.5) * TILE);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom > (holeX === 22 ? 8.2 : 14.2) * TILE, 0, 200, 'back on the post');
+  yield* settleUnder(c, () => (holeX + 0.45) * TILE);
+}
+
 /** Fire: west through gate X, down his diagonal and lava crawl, into his post at P3. */
 export function* fireToPost(c) {
   yield* toTunnel(c);
@@ -88,15 +95,16 @@ export function* waterHome(c) {
 const water = function* (c) { yield* waterToPost(c); yield* waterStepAside(c); yield* waterHome(c); };
 
 /** Air: down the lift, takes the stone off the anvil from below, brings it up to the shelf. */
-export function* airFetch(c) {
-  yield* until(c, () => c.has('fire-past-x'), 0, 3000, 'Fire past gate X');
+export function* airDown(c) {
   yield* settleUnder(c, () => 33.4 * TILE);             // on the lift, under the turbine
   yield* jump(c, 0, { hold: 20 });                       // touch the turbine: the lift goes down
   yield* until(c, () => c.bottom >= 20 * TILE - 1 && c.me.grounded === 1, 0, 600, 'Air at the bottom');
-  yield* go(c, 25, { max: 600 });                        // her gem, in the nook over the passage
-  yield* jump(c, 0, { hold: 30 });
+}
+export function* airTake(c) {
   yield* settleUnder(c, () => stone(c).x + 15);          // under the anvil, centred on the stone
   yield* jump(c, 0, { hold: 30 });                       // up through the grating: the stone on her head
+}
+export function* airUp(c) {
   yield* jump(c, -1, { steerUntil: 13.3 });              // into the way out
   yield* go(c, 12.4);
   yield* until(c, () => c.bottom >= 20 * TILE - 1, IN_LEFT, 200, 'down the drop');
@@ -109,6 +117,14 @@ export function* airFetch(c) {
   c.flag('stone-on-shelf');
   yield* toTunnel(c);                                    // up into the tunnel, out of the stone's way
   yield* go(c, 22);
+}
+export function* airFetch(c) {
+  yield* until(c, () => c.has('fire-past-x'), 0, 3000, 'Fire past gate X');
+  yield* airDown(c);
+  yield* go(c, 25, { max: 600 });                        // her gem, in the nook over the passage
+  yield* jump(c, 0, { hold: 30 });
+  yield* airTake(c);
+  yield* airUp(c);
 }
 export function* airHome(c) {
   yield* until(c, () => openDoor(c, 'gateX'), 0, 9000, 'gate X (stone back on the anvil)');
