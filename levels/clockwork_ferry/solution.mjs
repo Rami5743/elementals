@@ -8,12 +8,12 @@ const arrived = (c) => ferryX(c) >= FAR_X - 0.5;
 const on = (c, id) => c.ent(id).s.on === 1;
 
 // Air: wind the turbine from the moving deck, then land back on it.
-function* wind(c) {
-  yield* until(c, () => c.tx >= 16.9, 0, 900, 'the deck to carry Air under the notch');
+function* wind(c, from = 16.9, gem = false) {
+  yield* until(c, () => c.tx >= from, 0, 900, 'the deck to carry Air under the notch');
   let t = 0;
   // jump, steering to stay under the turbine column until the clock is wound
   while (!on(c, 'clock') || t < 4) {
-    const goal = 18.5 * TILE;
+    const goal = (gem && !c.ent('airgem').s.gone ? 16.5 : 18.5) * TILE;
     const d = goal - c.cx;
     yield (t < 30 ? IN_JUMP : 0) | (d > 4 ? IN_RIGHT : d < -4 ? IN_LEFT : 0);
     if (++t > 120) throw new Error('air missed the turbine');
@@ -21,7 +21,7 @@ function* wind(c) {
   // come down onto the deck: steer to the deck's middle
   for (let k = 0; k < 200; k++) {
     if (c.me.grounded === 1) return;
-    const mid = ferryX(c) + 2 * TILE;
+    const mid = ferryX(c) + 3.5 * TILE;              // the front tile
     const d = mid - c.cx;
     yield d > 4 ? IN_RIGHT : d < -4 ? IN_LEFT : 0;
   }
@@ -38,7 +38,9 @@ const earth = function* (c) {
   yield* until(c, () => docked(c) && c.has('airForward'), 0, 2000, 'the ferry home with Air at the front');
   yield* go(c, 11);
   c.flag('earthAboard');
-  yield* until(c, () => arrived(c), 0, 1500, 'the far dock');
+  yield* until(c, () => arrived(c) && c.player('air').x > 29 * TILE, 0, 1500, 'the far dock and Air off');
+  yield* go(c, 28);
+  yield* jump(c, 0);                                 // his gem over the dock
   yield* go(c, 31);
 };
 
@@ -48,6 +50,8 @@ const water = function* (c) {
   yield* until(c, () => c.has('homekey') && c.player('air').x >= 10 * TILE && c.player('air').grounded === 1 && c.player('fire').x >= 10.5 * TILE, 0, 900, 'everyone aboard');
   yield* interact(c);                                // the starter
   yield* until(c, () => arrived(c), 0, 2000, 'the far dock');
+  yield* go(c, 27);
+  yield* jump(c, 0);                                 // her gem over the dock
   yield* until(c, () => c.ent('flames').s.gone === 1, IN_RIGHT, 300, 'the flames to go out');
   yield* go(c, 28);                                  // let Fire by
   yield* until(c, () => c.has('fireOnKey'), 0, 600, 'Fire on the far key');
@@ -58,6 +62,8 @@ const water = function* (c) {
 const fire = function* (c) {
   yield* go(c, 11);
   yield* until(c, () => arrived(c) && c.ent('flames').s.gone === 1, 0, 2000, 'the far dock and no flames');
+  yield* go(c, 32);
+  yield* jump(c, 0);                                 // his gem over the doors
   yield* go(c, 35);
   yield* until(c, () => on(c, 'farkey'), IN_RIGHT, 400, 'Fire on the far key');
   c.flag('fireOnKey');
@@ -77,8 +83,8 @@ const air = function* (c) {
   yield* until(c, () => c.has('earthAboard') && c.player('earth').grounded === 1, 0, 2000, 'Earth aboard');
   yield* interact(c);                                // the starter
   yield* until(c, () => ferryX(c) > HOME_X + 4, 0, 2000, 'the ferry to leave');
-  yield* wind(c);
-  yield* until(c, () => arrived(c) && c.player('earth').x > 27.5 * TILE, 0, 1500, 'the far dock and Earth off');
+  yield* wind(c, 16.2, true);                              // the gem high in the notch on the way to the turbine
+  yield* until(c, () => arrived(c), 0, 1500, 'the far dock');
   yield* go(c, 32);
 };
 

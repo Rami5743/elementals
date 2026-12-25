@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3300,
   "hints": [
     "Count the ferry's keys: a plate on each bank, the button on the deck, and the turbine over the middle. It needs two at once.",
     "Only Earth can stand on the home plate and only Fire on the far one, so whoever keeps a bank key cannot ride. Air winds the turbine from the deck as it passes under the notch.",
@@ -149,6 +149,31 @@
       "element": "fire",
       "x": 34,
       "y": 10
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 32,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 27,
+      "y": 9
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 28,
+      "y": 9
+    },
+    {
+      "id": "airgem",
+      "type": "gem",
+      "element": "air",
+      "x": 16,
+      "y": 7
     },
     {
       "type": "sign",
