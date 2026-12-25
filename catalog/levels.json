@@ -13429,6 +13429,40 @@
   ]
  },
  {
+  "id": "snuffer",
+  "name": "Snuffer",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "water-puts-out-the-bridge-from-the-foot-of-its-flame-and-earth-rides-it-down",
+  "ideas": [
+   "flame-is-put-out-from-its-far-end",
+   "keeper-rides-the-bridge-he-holds",
+   "glide-passenger"
+  ],
+  "order": 481,
+  "line": "a block of flames is one thing however big, so Water puts out a bridge in the hall by touching the foot of its pillar from a cell far below, without ever standing on it or under it, and whatever is on the bridge goes down the shaft. Here the thing that must be on it is Earth.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:firewall",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:required:3",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "sounding",
   "name": "Sounding",
   "source": "mine",

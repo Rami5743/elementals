@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 385 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 386 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (131)
@@ -1345,7 +1345,7 @@ Totals: 79 campaign levels, 385 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (122)
+## 4 players — this repo (123)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1828,6 +1828,10 @@ Totals: 79 campaign levels, 385 in this repo, of which 11 now ship in the campai
   - idea: a one-seat ferry whose clock only the last passenger can start. Air glides one rider at a time across the chasm, but only through a door opened by a clock she can reach only from Fire's head, and only Fire can stand under it, so Fire has to fly last. Water's pad freezes the far landing for every arrival, and the same tile stills the breeze that is Air's only way home, so Water counts each flight in and each return out (`landing-ice-stills-the-ferrys-wind`, coined here).
   - ideas: landing-ice-stills-the-ferrys-wind, ladder-then-passenger, near-pad-freezes-the-far-pool, glide-passenger, twist-order
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:fan:lifts-air opt:fan:lifts-all opt:heavy-plate opt:invert:fan opt:pool-timed opt:turbine-timed tile:lava tile:mist tile:one-way tile:sludge tile:water
+- **Snuffer** `snuffer` (4p: fire+water+earth+air) core=`water-puts-out-the-bridge-from-the-foot-of-its-flame-and-earth-rides-it-down` challenge=mind par=2700
+  - idea: a block of flames is one thing however big, so Water puts out a bridge in the hall by touching the foot of its pillar from a cell far below, without ever standing on it or under it, and whatever is on the bridge goes down the shaft. Here the thing that must be on it is Earth.
+  - ideas: flame-is-put-out-from-its-far-end, keeper-rides-the-bridge-he-holds, glide-passenger
+  - features: ent:boulder ent:door ent:firewall ent:plate opt:heavy-plate opt:required:3 tile:lava tile:one-way tile:sludge tile:water
 
 ## 4 players — campaign (23)
 

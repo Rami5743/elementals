@@ -1,0 +1,188 @@
+{
+ "id": "snuffer",
+ "name": "Snuffer",
+ "order": 481,
+ "description": "The bridge is the top of one tall flame, and Water can reach its foot.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 2700,
+ "hints": [
+  "Look at the flames under the bridge: they run all the way down past the window of Water's cell.",
+  "The window opens only with Fire in his lava, something heavy on the bridge, and something heavy over the sludge. Nobody can stand in sludge.",
+  "The stone goes over the sludge, Earth stands on the bridge and rides it down onto Water's door, and Air flies Fire across afterwards."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "#.............................##########",
+  "#.............................##########",
+  "#.............................##########",
+  "#.............................##########",
+  "#......................................#",
+  "####...................................#",
+  "#...........#..........................#",
+  "#LLL##==#########....#S#################",
+  "######..#########....###################",
+  "######==#########....###################",
+  "######..#####........###################",
+  "######==#####........###################",
+  "######..#########....###################",
+  "######==#########....###################",
+  "#..............................#########",
+  "#.....==..............###......#########",
+  "#..........................#############",
+  "######################WWW###############",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   9,
+   8
+  ],
+  "earth": [
+   13,
+   8
+  ],
+  "air": [
+   10,
+   8
+  ],
+  "water": [
+   14,
+   13
+  ]
+ },
+ "entities": [
+  {
+   "id": "pillar",
+   "type": "firewall",
+   "x": 17,
+   "y": 9,
+   "w": 4,
+   "h": 7
+  },
+  {
+   "id": "lp",
+   "type": "plate",
+   "x": 2,
+   "y": 8,
+   "targets": [
+    "window"
+   ]
+  },
+  {
+   "id": "hb",
+   "type": "plate",
+   "x": 18,
+   "y": 8,
+   "w": 2,
+   "weight": "heavy",
+   "targets": [
+    "window"
+   ]
+  },
+  {
+   "id": "hw",
+   "type": "plate",
+   "x": 22,
+   "y": 8,
+   "weight": "heavy",
+   "targets": [
+    "window"
+   ]
+  },
+  {
+   "id": "window",
+   "type": "door",
+   "x": 16,
+   "y": 12,
+   "w": 1,
+   "h": 2,
+   "required": 3
+  },
+  {
+   "id": "wp",
+   "type": "plate",
+   "x": 23,
+   "y": 18,
+   "targets": [
+    "gate"
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 30,
+   "y": 6,
+   "w": 1,
+   "h": 3
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 3,
+   "text": "Bridge and pillar are one flame: touch any of it and all of it goes."
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 29,
+   "y": 4
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 35,
+   "y": 7
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 37,
+   "y": 7
+  }
+ ]
+}

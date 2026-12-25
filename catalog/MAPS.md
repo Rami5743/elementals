@@ -21413,3 +21413,54 @@ Entities:
   *  gem_18       gem        at (33,9)  earth
   *  gem_19       gem        at (29,8)  air
 ```
+
+## Snuffer (`snuffer`) — 4p, core `water-puts-out-the-bridge-from-the-foot-of-its-flame-and-earth-rides-it-down`
+
+```
+Snuffer (snuffer) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  #.............................##########
+ 3  #.............................##########
+ 4  #............................*##########
+ 5  #.............*...............##########
+ 6  #............*................D........#
+ 7  ####..........................D..X.X.X.#
+ 8  #.p......@@.#@.O..pp..p.......D..X.X.X.#
+ 9  #LLL##==#########FFFF#S#################
+10  ######..#########FFFF###################
+11  ######==#########FFFF###################
+12  ######..#####...DFFFF###################
+13  ######==#####.@.DFFFF###################
+14  ######..#########FFFF###################
+15  ######==#########FFFF###################
+16  #....................*.......X.#########
+17  #.....==..............###....X.#########
+18  #......................p...#############
+19  ######################WWW###############
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (9,8)  earth (13,8)  air (10,8)  water (14,13)
+Entities:
+  F  pillar       firewall   at (17,9)  4x7
+  p  lp           plate      at (2,8)  -> window
+  p  hb           plate      at (18,8)  2x1  -> window  weight heavy
+  p  hw           plate      at (22,8)  -> window  weight heavy
+  D  window       door       at (16,12)  1x2  <- lp, hb, hw (needs 3)
+  p  wp           plate      at (23,18)  -> gate
+  D  gate         door       at (30,6)  1x3  <- wp
+  O  stone        boulder    at (15,8)
+  "  sign_8       sign       at (2,3)  "Bridge and pillar are one flame: touch any of it and all of it goes."
+  *  gem_9        gem        at (14,5)  fire
+  *  gem_10       gem        at (13,6)  earth
+  *  gem_11       gem        at (29,4)  air
+  *  gem_12       gem        at (21,16)  water
+  X  exit_13      exit       at (29,16)  water
+  X  exit_14      exit       at (33,7)  earth
+  X  exit_15      exit       at (35,7)  fire
+  X  exit_16      exit       at (37,7)  air
+```
