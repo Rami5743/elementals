@@ -1,20 +1,17 @@
 # Snuffer — resume notes
 
 ## Design
-A block of flames is one thing however big, so the four-wide bridge in the hall is the top of a flame
-pillar whose foot Water, shut in her cellar, can touch through a window (open only while Fire stands
-on a plate in his lava pocket and the boulder floats in the sludge notch by the exits): she puts out
-the bridge from below, which opens the way down to the vault plate only Earth can hold for her door
-and strands Fire on the start side, so Air must ferry him over the open shaft.
+The four-wide bridge is the top of one flame pillar whose foot Water, shut in her cell, touches
+through a window that opens only with Fire on his lava plate (start side), the stone on the bridge's
+own plate and Earth on the far plate; the douse drops the stone onto Water's vault-door plate and lets
+Water down to the pocket plate that opens the far exits, while Fire is stranded and Air ferries him.
 
 ## What passes
-Core draft passes `check` (12.2 s): Fire on his lava plate + Earth on the far heavy plate open the
-window, Water douses the pillar, falls into the vault, Earth drops in onto the vault plate for her
-door, Air ferries Fire over the open shaft. No gems, no shortcuts, no NOTES yet.
+`check`: no problems, 18.6 s, all four co-op idle tests pass. No gems, shortcuts, NOTES, meta yet.
 
 ## What fails
-Too small: 12.2 s, far under 20. The puzzle is thin (wiring-driven).
+Under 20 s. No gems (audit needs one per player).
 
 ## Next
-Add a second phase that makes the bridge a contested resource (boulder that must ride the collapse
-down, or a second pillar), then gems, shortcuts, recovery.mjs, NOTES.md, meta.json.
+Gems (tools/gem-spots.mjs), shortcut scripts, recovery.mjs, NOTES.md, meta.json, ideas.mjs key,
+then look for a real further phase toward 30 s.
