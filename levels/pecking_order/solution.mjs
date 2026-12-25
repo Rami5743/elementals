@@ -13,7 +13,7 @@ import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } fro
 import { climbOnto } from '../_lib.mjs';
 
 const BAY = 19;                       // the shaft's column, and the lift's bottom stop
-const BOTTOM = 20 * TILE;             // the platform's top at the bottom stop
+const BOTTOM = 20 * TILE;             // the platform's top at the bottom stop, flush with the hall floor
 const TOP = 4 * TILE;                 // ...and at the top stop
 const liftY = (c) => c.ent('lift').s.y;
 const liftDown = (c) => liftY(c) === BOTTOM;
@@ -46,25 +46,27 @@ export function* board(c) {
 /** Step off the tower into our own pocket on the right, once our head is under the hatch above `row`. */
 export function* stepOffUnder(c, row, what) {
   yield* until(c, () => headAt(c, row), 0, 1500, `the tower to stop under the ${what}`);
-  yield* until(c, () => c.tx >= 20.45 && c.me.grounded === 1, IN_RIGHT, 120, `into the pocket under the ${what}`);
+  yield* until(c, () => c.tx >= 21.45 && c.me.grounded === 1, IN_RIGHT, 160, `into the pocket under the ${what}`);
 }
 
 /** Drop back down the shaft from a ledge once the lift has gone up past it, and climb out of the notch. */
 export function* dropBack(c) {
   yield* until(c, () => liftY(c) < c.me.y, 0, 1500, 'the lift to go past');
-  yield* until(c, () => c.tx < 19.6 || !c.me.grounded, IN_LEFT, 120, 'off the ledge');
+  yield* until(c, () => c.tx <= 19.5 || !c.me.grounded, IN_LEFT, 160, 'off the ledge');
   yield* until(c, () => c.me.grounded === 1, 0, 300, 'the bottom of the shaft');
-  yield* jump(c, -1, { steerUntil: 17.5 });
+  yield* jump(c, -1, { steerUntil: 17.5 });          // up out of the notch
 }
 
-/** Ride the second trip to the top, step off into the loft and walk home. */
-export function* rideHome(c, exit) {
+/** Ride the second trip to the top, step off into the loft, jump for our gem and walk home. */
+export function* rideHome(c, exit, gemX) {
   yield* until(c, () => liftUp(c), 0, 1500, 'the lift at the top');
   if (c.me.y < 3 * TILE - 2) {
     // up on somebody's head: step off into the loft
     yield* until(c, () => c.tx >= 20.5, IN_RIGHT, 120, 'into the loft');
     yield* until(c, () => c.me.grounded === 1, 0, 120, 'the loft floor');
   }
+  yield* go(c, gemX);
+  yield* jump(c, 0, { hold: 12 });
   yield* go(c, exit);
 }
 
@@ -83,7 +85,7 @@ const air = function* (c) {
   yield* climbOnto(c, 'water');
   yield* centre(c);
   c.flag('airOn2');
-  yield* rideHome(c, 32);
+  yield* rideHome(c, 32, 28);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -101,7 +103,7 @@ const water = function* (c) {
   yield* awaitLift(c, 17);
   yield* board(c);
   c.flag('waterOn2');
-  yield* rideHome(c, 34);
+  yield* rideHome(c, 34, 34);
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -118,7 +120,7 @@ const fire = function* (c) {
   yield* go(c, 18);
   yield* climbOnto(c, 'air');
   yield* centre(c);
-  yield* rideHome(c, 36);
+  yield* rideHome(c, 36, 38);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
