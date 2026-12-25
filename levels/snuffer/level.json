@@ -11,8 +11,12 @@
    "air"
   ]
  ],
- "parTicks": 3600,
- "hints": [],
+ "parTicks": 2700,
+ "hints": [
+  "Look at the flames under the bridge: they run all the way down past the window of Water's cell.",
+  "The window opens only with Fire in his lava, something heavy on the bridge, and something heavy over the sludge. Nobody can stand in sludge.",
+  "The stone goes over the sludge, Earth stands on the bridge and rides it down onto Water's door, and Air flies Fire across afterwards."
+ ],
  "tiles": [
   "########################################",
   "########################################",
@@ -144,6 +148,12 @@
    "type": "boulder",
    "x": 15,
    "y": 8
+  },
+  {
+   "type": "sign",
+   "x": 2,
+   "y": 3,
+   "text": "Bridge and pillar are one flame: touch any of it and all of it goes."
   },
   {
    "type": "gem",

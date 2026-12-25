@@ -1,5 +1,5 @@
 // Snuffer: solution scripts (see docs/SOLUTIONS.md).
-import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, runJump, until, wait, waitFlag } from '../../kit.mjs';
 import { climbOnto, rideAlong } from '../_lib.mjs';
 
 const gone = (c, id) => c.ent(id).s.gone === 1;
@@ -86,7 +86,7 @@ export const water = function* (c) {
   yield* until(c, () => c.me.y > 17 * TILE && c.me.grounded === 1, IN_RIGHT, 300, 'the drop into the vault');
   yield* go(c, 14);
   yield* jump(c, 0);                                     // gem
-  yield* go(c, 23);                                      // over Earth on the vault plate                                      // her plate in the pocket: the far gate
+  yield* go(c, 23);                                      // over Earth, onto her pocket plate: the far gate
   yield* until(c, () => ['fire', 'air'].every((e) => c.player(e).inDoor === 1), 0, 3000, 'the others home');
   yield* go(c, 25.5);
   yield* until(c, () => open(c, 'nookdoor'), 0, 3000, 'her door');
@@ -94,11 +94,62 @@ export const water = function* (c) {
   yield* go(c, 29);
 };
 
+// ---- shortcuts that must fail ----------------------------------------------------------------
+
+/** Earth leaves the stone on the bridge's plate and tries to hold the far plate himself. */
+const earthOverTheSludge = function* (c) {
+  yield* until(c, () => stoneX(c) >= 18.2, IN_RIGHT, 900, 'the stone onto the bridge plate');
+  yield* jump(c, 1, { steerUntil: 20.5 });               // over the stone
+  yield* go(c, 22);                                      // the far plate stands over sludge
+  c.flag('earthSet');
+};
+
+/** The stone rides the bridge instead of Earth: Earth waits past the notch. */
+const stoneOnTheBridge = function* (c) {
+  yield* until(c, () => stoneX(c) >= 18.2, IN_RIGHT, 900, 'the stone onto the bridge plate');
+  yield* jump(c, 1, { steerUntil: 20.5 });
+  yield* go(c, 21);
+  yield* jump(c, 1, { steerUntil: 24 });                 // over the sludge notch
+  c.flag('earthSet');
+};
+
+/** Fire holds his plate for the douse, then tries to jump the open shaft himself. */
+const fireJumpsTheShaft = function* (c) {
+  yield* waitFlag(c, 'earthSet');
+  yield* go(c, 2);
+  yield* until(c, () => waterBelow(c), 0, 3000, 'Water through the window');
+  yield* go(c, 11);
+  yield* hopTo(c, 13);
+  yield* runJump(c, 13, 16, 22);
+  yield* until(c, () => c.me.grounded === 1, 0, 200, 'landing');
+  if (c.bottom > 10 * TILE) throw new Error('fire fell short, into the vault');
+  yield* go(c, 34);
+};
+
+/** Fire crosses first and Air tries to hold the lava plate for him. */
+const fireCrossesFirst = function* (c) {
+  yield* waitFlag(c, 'earthSet');
+  yield* go(c, 14);
+  yield* hopTo(c, 23);                                   // over Earth on the bridge, and the notch
+  yield* go(c, 26);
+};
+const airInTheLava = function* (c) {
+  yield* waitFlag(c, 'earthSet');
+  yield* go(c, 2);                                       // the pocket's floor is lava
+  yield* wait(c, 600);
+};
+const idle = function* (c) { yield* wait(c, 6000); };
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Earth holds the far plate himself', scripts: { fire, water, air, earth: earthOverTheSludge } },
+      { name: 'the stone rides the bridge instead of Earth', scripts: { fire, water, air, earth: stoneOnTheBridge } },
+      { name: 'Fire jumps the open shaft', scripts: { water, earth, air: idle, fire: fireJumpsTheShaft } },
+      { name: 'Air holds the lava plate so Fire can cross first', scripts: { water, earth, fire: fireCrossesFirst, air: airInTheLava } },
+    ],
   }],
 };
