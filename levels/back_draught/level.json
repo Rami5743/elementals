@@ -2,7 +2,7 @@
   "id": "back_draught",
   "name": "Back Draught",
   "order": 483,
-  "description": "The wind Air winds upstairs will not let her come back down for Earth.",
+  "description": "The wind Air starts upstairs will not let her come back down for Earth.",
   "supports": [
     [
       "water",
