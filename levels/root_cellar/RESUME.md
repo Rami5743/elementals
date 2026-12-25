@@ -12,10 +12,10 @@ Fire + Water, motor off. A wide lid over a deep cellar is a bridge only while so
 - Wrong plans: (1) both stand on the plate together / crate on plate first: the crate is roofed in and the exit gate never opens (recoverable: cellar stair). (2) Water on the pad first: no bridge.
 
 ## What passes
-level.json validates (generator: scratchpad/root_cellar/gen.mjs). Solution runs through the pool, the first bridge, the torch.
+`node kit.mjs check root_cellar`: no problems, solved in 25.4 s, 0 gems yet.
 
 ## What fails
-`fire timed out waiting for the bottom of the shaft at tick 1874 (at 15.53)` — dropping through the `=` at the top of the lift shaft.
+Nothing in check. Still to do: shortcuts list, gems (gem-spots), par/hints/sign, NOTES, meta.json, recovery.mjs, novelty, build+catalog.
 
 ## Next
-Trace the shaft drop (`--trace 10 --ents lift`), fix, then shortcuts / gems / NOTES.
+Shortcut scripts: Fire riding Water over the pool; a boost/head-stack out of the cellar; Water riding Fire up the gale; Fire as first holder.

@@ -1,5 +1,5 @@
 // Root Cellar: the bridge over the cellar stands only while someone holds the plate down below.
-import { IN_DOWN, IN_LEFT, IN_RIGHT, TILE, go, until, wait } from '../../kit.mjs';
+import { IN_DOWN, IN_LEFT, IN_RIGHT, TILE, drop, go, until, wait } from '../../kit.mjs';
 
 const lidShut = (c) => c.ent('lid').s.open === 0;
 const liftAtBottom = (c) => c.ent('lift').s.y === 18 * TILE;
@@ -7,7 +7,9 @@ const liftAtBottom = (c) => c.ent('lift').s.y === 18 * TILE;
 /** Drop down the lift shaft from its top at x=15 and get off at the bottom. */
 function* downTheShaft(c) {
   yield* go(c, 15);
-  yield* until(c, () => c.bottom >= 18 * TILE && c.me.grounded === 1, IN_DOWN, 1200, 'the bottom of the shaft');
+  yield* until(c, () => c.ent('lift').s.y > 9 * TILE, 0, 1200, 'the lift to leave the top');
+  yield* drop(c);
+  yield* until(c, () => c.bottom >= 18 * TILE && c.me.grounded === 1, 0, 1200, 'the bottom of the shaft');
 }
 
 /** Ride the loop lift up from the cellar to the top of the shaft. */
