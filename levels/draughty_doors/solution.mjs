@@ -1,4 +1,4 @@
-import { IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 
 // Tiles (see level.json): crate starts at x=11; the wind plate is x=14, in a breeze; thermal shaft
 // x=24..25; Air's doorstep pocket x=22..23 (door and plate at 23); the loft x=26..32 with the drop to
@@ -31,9 +31,17 @@ const water = function* (c) {
     const air = c.player('air'), d = (air.x + 10) - c.cx;
     yield Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
   }
-  yield* until(c, () => c.cx > (SHAFT + 1.9) * TILE, IN_RIGHT, 300, 'into the loft');
-  yield* until(c, () => c.me.grounded === 1, 0, 300, 'landing in the loft');
+  c.flag('at_top');
+  // stay aboard while Air carries her out over the loft: her gem hangs up under the roof
+  const airLanded = () => c.player('air').grounded === 1 && c.player('air').y + 28 === 8 * TILE;
+  for (let t = 0; !(c.ent('gem_water').s.gone && airLanded()); t++) {
+    if (t > 600) throw new Error('water never got her gem');
+    const air = c.player('air'), d = (air.x + 10) - c.cx;
+    yield Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 8 * TILE, IN_LEFT, 120, 'stepping off Air into the loft');
   c.flag('water_in_loft');
+  yield* waitFlag(c, 'air_in_pocket');
   yield* go(c, DROP, { noHop: true });                   // fall past the plug: it goes out
   yield* until(c, () => c.me.grounded === 1 && c.me.y > 17 * TILE, 0, 300, 'the bay floor');
   yield* go(c, PLATE + 1.5);
@@ -56,8 +64,18 @@ const air = function* (c) {
   yield* waitFlag(c, 'on_head');
   yield* until(c, () => c.cx > (SHAFT - 0.1) * TILE, IN_RIGHT, 300, 'into the thermal');
   yield* until(c, () => c.cx >= SHAFT * TILE + 6, IN_RIGHT, 60, 'the middle of the shaft');
-  yield* waitFlag(c, 'water_in_loft');
+  yield* waitFlag(c, 'at_top');
+  // carry Water out over the loft (her gem), then fetch her own from the far corner
+  yield* until(c, () => c.ent('gem_water').s.gone && c.cx > 29.6 * TILE, IN_RIGHT | IN_JUMP, 300, "water's gem");
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 8 * TILE, 0, 300, 'landing in the loft');
+  yield* go(c, 32);
+  yield* jump(c, 0);
+  if (!c.ent('gem_air').s.gone) throw new Error('air missed her gem');
+  yield* go(c, LIFT);                                    // the lift's roof, beside the drop
+  yield* until(c, () => c.cx < SHAFT * TILE, IN_LEFT | IN_JUMP, 300, 'back into the thermal'); // hop the drop
+  yield* until(c, () => c.me.y < 4 * TILE, 0, 300, 'the top again');
   yield* until(c, () => c.cx < (SPARE_A + 0.6) * TILE, IN_LEFT, 300, 'into the doorstep pocket');
+  c.flag('air_in_pocket');
   yield* until(c, () => c.me.grounded === 1, 0, 3000, 'landing on the doorstep');
   yield* go(c, DOOR_A);                                  // home: the lift comes down
   yield* waitFlag(c, 'aboard');
