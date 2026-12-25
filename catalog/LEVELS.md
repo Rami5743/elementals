@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 393 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 394 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (134)
+## 2 players — this repo (135)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -563,6 +563,10 @@ Totals: 79 campaign levels, 393 in this repo, of which 11 now ship in the campai
   - idea: a stone that only Earth can push and only Air can carry, and a wind that will not carry Air while she wears it. She takes the stone by stopping it on the slope and jumping. After that, no wind lifts her, so the ride she needs has to be called *before* the catch, and the catch has to happen inside the clock she started.
   - ideas: brake-is-the-pickup, hat-grounds-the-wearer, turbine-self-timer, twist-order
   - features: ent:boulder ent:door ent:elevator ent:fan ent:plate ent:turbine opt:elevator:powered opt:fan:lifts-air opt:heavy-plate opt:rolling-boulder opt:turbine-timed tile:one-way tile:slope
+- **Draughty Doors** `draughty_doors` (2p: water+air) core=`home-at-the-top-of-the-wind-you-cannot-land-in` challenge=mind par=2700
+  - idea: a door you are carried to but cannot land in. Air's exit stands at the top of the thermal that is her only way up to it, and the level is won only by feet on the ground, so she can be home only once somebody below stops the wind, and whoever stops it is then downstairs with no way up. That somebody is fetched by a lift that Air's own door holds DOWN: once home, Air has to step out of her door to send it up. (New idea keys: `home-in-the-wind`, `leave-home-to-send-the-lift`.)
+  - ideas: home-in-the-wind, leave-home-to-send-the-lift, fan-passenger, twist-undo
+  - features: ent:belt ent:box ent:door ent:elevator ent:fan ent:plate opt:belt:walkable opt:fan:hang-time opt:fan:lifts-air opt:latch
 
 ## 2 players — campaign (34)
 

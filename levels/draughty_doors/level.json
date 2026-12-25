@@ -9,7 +9,7 @@
       "air"
     ]
   ],
-  "parTicks": 3000,
+  "parTicks": 2700,
   "hints": [
     "Look at Air's door: nobody can stand still where the wind blows, so somebody below has to stop it.",
     "Only Water keeps her feet in a breeze. The lift will not carry anyone past its hatch until the plate in the loft's pit has been pressed.",
@@ -141,7 +141,7 @@
           19
         ]
       ],
-      "speed": 2
+      "speed": 3
     },
     {
       "id": "hatch",

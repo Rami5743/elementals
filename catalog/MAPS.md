@@ -21806,3 +21806,55 @@ Entities:
   *  airgem       gem        at (16,7)  air
   "  sign_14      sign       at (3,11)  "The ferry sails while two keys are on."
 ```
+
+## Draughty Doors (`draughty_doors`) — 2p, core `home-at-the-top-of-the-wind-you-cannot-land-in`
+
+```
+Draughty Doors (draughty_doors) for water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ######################^X^^.*..*..#######
+ 4  ######################^p^^....^..#######
+ 5  ########################^^....^..#######
+ 6  ########################^^...X^..#######
+ 7  ########################^^...X^..#######
+ 8  ########################^^#.E#^#########
+ 9  ########################^^#.D#p#########
+10  ########################^^#..###########
+11  ########################^^#..###########
+12  ########################^^#..###########
+13  ########################^^#..###########
+14  ########################^^#..###########
+15  ########################^^#..###########
+16  ######........^.........^^.....#########
+17  ######........^.........^^.....#########
+18  ######...@.x..p..@......^^.....#########
+19  ######>>##########<<########.###########
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): water (9,18)  air (17,18)
+Entities:
+  >  fence_left   belt       at (6,19)  2x1  speed 2
+  >  fence_right  belt       at (18,19)  2x1  speed -2
+  x  crate        box        at (11,18)
+  ^  breeze       fan        at (14,16)  1x3  strength 0.9
+  p  wind_plate   plate      at (14,18)  -> thermal, thermal_top
+  ^  thermal      fan        at (24,3)  2x16  <- wind_plate  strength 1.54
+  ^  thermal_top  fan        at (22,3)  2x2  <- wind_plate  strength 1.54
+  X  exit_air     exit       at (23,3)  air
+  p  air_door_plate plate      at (23,4)  -> lift
+  E  lift         elevator   at (28,8)  <- air_door_plate  speed 3  path (28,8)-(28,19)
+  D  hatch        door       at (28,9)  <- hatch_plate  latch
+  ^  loft_breeze  fan        at (30,3)  1x7  strength 0.9
+  p  hatch_plate  plate      at (30,9)  -> hatch
+  X  exit_water   exit       at (29,6)  water
+  *  gem_water    gem        at (27,3)  water
+  *  gem_air      gem        at (30,3)  air
+  "  sign_wind    sign       at (7,16)  "Something on the breeze plate starts the thermal."
+  "  sign_lift    sign       at (26,5)  "Air's door calls the lift down."
+```
