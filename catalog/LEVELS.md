@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 393 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 394 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (134)
@@ -1365,7 +1365,7 @@ Totals: 79 campaign levels, 393 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (125)
+## 4 players — this repo (126)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1860,6 +1860,10 @@ Totals: 79 campaign levels, 393 in this repo, of which 11 now ship in the campai
   - idea: a ferry that sails on any two of its keys at once, and one of those keys only ever travels with it. A plate on each bank pins its keeper ashore, a starter on the deck runs out halfway, and Air's turbine clock over mid-chasm can only be wound by jumping from the moving deck. So every crossing needs somebody left behind on a bank and Air aboard, and whoever stays behind on the home bank can only be fetched by somebody keeping the far bank.
   - ideas: ferry-sails-on-any-two-keys, home-keeper-fetched-by-the-far-keeper, machine-strands-operator
   - features: ent:button ent:elevator ent:firewall ent:plate ent:turbine opt:button-timed opt:button:timed opt:elevator:powered opt:heavy-plate opt:required:2 opt:turbine-timed tile:lava tile:mud tile:one-way
+- **Brake Line** `brake_line` (4p: fire+water+earth+air) core=`stone-rounds-back-onto-its-own-lock` challenge=mind par=4800
+  - idea: a stone that starts lying on the lock it has to end on. The lock holds the road to the brakes' posts open, so taking the key out of the lock is what shuts out the people it will need: both brakes have to be at their posts before Air lifts it, and its one roll down the hill, stopping on each brake in turn, carries it home onto that same lock.
+  - ideas: stone-rounds-back-onto-its-own-lock, stone-held-from-below, crate-worn-as-a-hat, twist-order, twist-undo
+  - features: ent:boulder ent:button ent:door ent:elevator ent:plate ent:turbine opt:button-timed opt:button:timed opt:elevator:powered opt:heavy-plate opt:required:2 opt:rolling-boulder opt:turbine-timed tile:lava tile:mist tile:one-way tile:slope tile:water
 
 ## 4 players — campaign (23)
 

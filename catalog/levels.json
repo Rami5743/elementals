@@ -3575,6 +3575,50 @@
   ]
  },
  {
+  "id": "brake_line",
+  "name": "Brake Line",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 4800,
+  "dark": false,
+  "challenge": "mind",
+  "core": "stone-rounds-back-onto-its-own-lock",
+  "ideas": [
+   "stone-rounds-back-onto-its-own-lock",
+   "stone-held-from-below",
+   "crate-worn-as-a-hat",
+   "twist-order",
+   "twist-undo"
+  ],
+  "order": 489,
+  "line": "a stone that starts lying on the lock it has to end on. The lock holds the road to the brakes' posts open, so taking the key out of the lock is what shuts out the people it will need: both brakes have to be at their posts before Air lifts it, and its one roll down the hill, stopping on each brake in turn, carries it home onto that same lock.",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "opt:rolling-boulder",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "breakwater",
   "name": "Breakwater",
   "source": "mine",

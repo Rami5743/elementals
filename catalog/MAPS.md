@@ -21806,3 +21806,60 @@ Entities:
   *  airgem       gem        at (16,7)  air
   "  sign_14      sign       at (3,11)  "The ferry sails while two keys are on."
 ```
+
+## Brake Line (`brake_line`) — 4p, core `stone-rounds-back-onto-its-own-lock`
+
+```
+Brake Line (brake_line) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #.........D................*..#..T.D.DX#
+ 2  #...#\..#######\..######\....@.@@.@DbDX#
+ 3  #XXX##\..#######\..###.##==/####EE######
+ 4  #XXX###\..#######\.*#..#../#####..######
+ 5  ########\..#######\......W######..######
+ 6  #########\..#######WW#.p/#######..######
+ 7  ##########\..########.p/########..######
+ 8  ###########\..######../#########..######
+ 9  ############\..###.#.L##########..######
+10  #############\.*#..#.###########..######
+11  ##############\......###########..######
+12  ###############LL#.p/###########..######
+13  #################.p/############..######
+14  ############....../#############..######
+15  ############.....W##############..######
+16  ############.#ppp###############..######
+17  ############.#===########*######..######
+18  ############......................######
+19  ############..................b...######
+20  ############VVVVVVVVVVVVVVVVVVVV..######
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (29,2)  water (31,2)  earth (34,2)  air (32,2)
+Entities:
+  O  stone        boulder    at (14,16)
+  p  anvil        plate      at (14,16)  3x1  -> gateX  weight heavy
+  p  berthH       plate      at (23,6)  -> hatch  weight heavy
+  p  postH        plate      at (22,7)  -> hatch
+  p  berthL       plate      at (19,12)  -> inner  weight heavy
+  p  postL        plate      at (18,13)  -> inner
+  D  hatch        door       at (35,1)  1x2  <- berthH, postH, bayOutA, bayOutB (needs 2)
+  b  bayOutA      button     at (36,2)  -> hatch  mode timed  duration 300
+  b  bayOutB      button     at (36,2)  -> hatch  mode timed  duration 300
+  D  inner        door       at (37,1)  1x2  <- berthL, postL (needs 2)
+  D  gateX        door       at (10,1)  <- anvil
+  E  lift         elevator   at (32,3)  2x1  <- turbTop, callButton  mode powered  speed 3  path (32,3)-(32,20)
+  T  turbTop      turbine    at (33,1)  -> lift  duration 300
+  b  callButton   button     at (30,19)  -> lift  mode timed  duration 300
+  *  gemF         gem        at (15,10)  fire
+  *  gemW         gem        at (19,4)  water
+  *  gemE         gem        at (27,1)  earth
+  *  gemA         gem        at (25,17)  air
+  "  signX        sign       at (11,1)  "This door is open while the stone lies on its lock."
+  X  exitF        exit       at (1,3)  fire
+  X  exitW        exit       at (2,3)  water
+  X  exitA        exit       at (3,3)  air
+  X  exitE        exit       at (38,1)  earth
+```

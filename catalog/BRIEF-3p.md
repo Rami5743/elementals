@@ -158,6 +158,7 @@ together. `twist-order`×50, `twist-undo`×45, `quorum`×31, `twist-backwards`×
 - `chock-is-taken-from-below-by-the-next-brake` — A chock standing on a grating comes away only from underneath: whoever jumps up under it comes up wearing it and standing on the grating where it stood, so the stone is now pressed against them instead, and it follows them downhill as they walk, stopping wherever they stop. Dropping through the next grating takes the body out and leaves the crate lying there as the brake again. So the chock travels with the stone only by being worn, the one who carries it is decided by who can get into the pocket under it and out of the pocket under the next grating, and only Earth can carry it back UP, pushing the stone ahead of him.
 - `ferry-sails-on-any-two-keys` — A powered ferry over a dry chasm wired to four keys with required 2: it sails out only while two are on at once and drifts home the moment fewer are. A plate on each bank, in a one-tile pit of that bank's keeper's own liquid (mud at home, lava across), is one key and pins its keeper ashore; a starter button on the docked deck, too short to last the crossing, lets the riders cast off; and a turbine clock in a notch over mid-chasm, which only Air reaches and only by jumping from the moving deck, is the only key that travels with the ferry. So every crossing needs one keeper left on a bank plus Air aboard winding as she passes, a crossing with nobody ashore never even starts, and a missed wind is retried as the ferry drifts back under the notch.
 - `home-keeper-fetched-by-the-far-keeper` — The keeper who holds the home key so the first load can sail is stranded by it: he can come across only once somebody keeps the far key, so the far keeper has to be on the first load, and Air has to come home to wind for him. To call the ferry home he has to step off his own plate, because his key and the far key together keep it moored at the far dock.
+- `stone-rounds-back-onto-its-own-lock` — The one stone starts lying on the lock it has to end on (a heavy plate on a grating at the foot of a hill), and that lock is what keeps the road to the brakes' posts open, so taking the key out of the lock is what shuts the way to the people the key will need. Both brakes must already be standing at their posts before Air lifts the stone off (from underneath: it rides on her head), carries it up her lift and lets a lintel scrape it off for Earth at the top; Earth rolls it down a hill split by liquid sills into zones only one brake can reach, it stops on each brake in turn (each berth opens only while the stone lies there AND its brake stands on the post below it, so a stone that merely rolls past opens nothing), and when the last brake steps aside it rolls home onto the lock it came from, which reopens the road for whoever still has to walk it. The obvious first move, fetching the stone that is lying right there, is the one that strands a brake; and a lost round always ends with the stone back on its lock, so it can be tried again.
 
 ## Pairings not yet seen at this count
 
@@ -167,6 +168,7 @@ target.
 - ladder-then-passenger + twist-stranding
 - dark + wide-door
 - raft-moors-the-freezer + twist-stranding
+- machine-strands-operator + stone-rounds-back-onto-its-own-lock
 - lift-corner-path + striped-ford-turns-the-stack
 - ballast-rides-into-the-wrong-bath + twist-stranding
 - flying-stack-dealt-from-the-top + twist-stranding
@@ -174,7 +176,6 @@ target.
 - beam-hands-the-hat-on + twist-stranding
 - lift-corner-path + light-one-climbs-first-to-fetch-the-makeweight
 - bridge-maker-stranded-below + dark
-- brake-fires-the-ferry + machine-strands-operator
 
 ## This repo's 3-player levels
 

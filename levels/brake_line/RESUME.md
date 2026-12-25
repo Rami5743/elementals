@@ -11,7 +11,7 @@ reasons. `node levels/brake_line/recovery.mjs`: 3 cases win. novelty: PASS (inve
 tools/ideas.mjs. NOTES.md, meta.json written.
 
 ## What fails
-Nothing known. Remaining: tools/build.mjs and tools/catalog.mjs (build is slow), final commit.
+Nothing known. build.mjs and catalog.mjs have been run and committed.
 
 ## Next
-Run build + catalog, commit everything together, push.
+Done. Optional: `node kit.mjs solo brake_line` (not run; co-op only).
