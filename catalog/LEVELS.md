@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 390 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 391 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (133)
@@ -1357,7 +1357,7 @@ Totals: 79 campaign levels, 390 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (124)
+## 4 players — this repo (125)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1848,6 +1848,10 @@ Totals: 79 campaign levels, 390 in this repo, of which 11 now ship in the campai
   - idea: a crate as a brake that stays. A rolling stone stops dead against a crate and never pushes it, so a crate parked in front of the stone holds it after everybody has walked away, which no body can do. But once it is holding the stone nobody can take it back from above: it comes away only from underneath the grating it stands on, and whoever takes it comes up wearing it and is the brake now, with the stone leaning on them.
   - ideas: crate-is-a-brake-that-stays, chock-is-taken-from-below-by-the-next-brake, twist-backwards
   - features: ent:belt ent:boulder ent:box ent:door ent:lever ent:plate ent:turbine opt:belt:walkable opt:heavy-plate opt:latch opt:rolling-boulder opt:turbine-timed opt:wide-door tile:lava tile:one-way tile:slope tile:water
+- **Clockwork Ferry** `clockwork_ferry` (4p: fire+water+earth+air) core=`ferry-sails-on-two-keys-so-the-first-keeper-is-fetched-by-the-second` challenge=motor par=3300
+  - idea: a ferry that sails on any two of its keys at once, and one of those keys only ever travels with it. A plate on each bank pins its keeper ashore, a starter on the deck runs out halfway, and Air's turbine clock over mid-chasm can only be wound by jumping from the moving deck. So every crossing needs somebody left behind on a bank and Air aboard, and whoever stays behind on the home bank can only be fetched by somebody keeping the far bank.
+  - ideas: ferry-sails-on-any-two-keys, home-keeper-fetched-by-the-far-keeper, machine-strands-operator
+  - features: ent:button ent:elevator ent:firewall ent:plate ent:turbine opt:button-timed opt:button:timed opt:elevator:powered opt:heavy-plate opt:required:2 opt:turbine-timed tile:lava tile:mud tile:one-way
 
 ## 4 players — campaign (23)
 
