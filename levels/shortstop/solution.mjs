@@ -46,7 +46,7 @@ export function* leapTo(c, x, hold = 30, max = 400) {
 
 /** Push the stone from the valley up the slope onto the crest, then get round behind it. */
 export function* earthLoads(c) {
-  yield* until(c, () => stone(c).x <= 4.6 * TILE, IN_LEFT, 1500, 'pushing the stone up onto the crest');
+  yield* until(c, () => stone(c).x <= 6.2 * TILE, IN_LEFT, 1500, 'pushing the stone up onto the crest');
   yield* wait(c, 6);
   // hop back over the stone onto its uphill side
   for (let t = 0; t < 120; t++) {

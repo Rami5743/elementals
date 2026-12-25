@@ -19,10 +19,10 @@ start pit, so Earth pushes it up again.
 Invented idea key: `short-brake-hops-the-stone-aboard`.
 
 ## Passes
-Nothing yet: only the design and the kit's starter files.
+check: no problems, 23.0 s, par 60 s placeholder, no gems yet, turbine clock 700 (tuning).
 
 ## Fails
-Not built.
+Nothing failing; length is 23 s (under 30), no gems, no shortcuts scripted, clock untuned.
 
 ## Next
-Probe the glide distance with a stone on Air's head, and the turbine/lift window; write gen.mjs.
+Add the further phase (aim 30 s), measure the clock windows, gems, shortcuts, recovery.mjs.

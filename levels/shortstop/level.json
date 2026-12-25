@@ -77,7 +77,7 @@
    "type": "turbine",
    "x": 34,
    "y": 7,
-   "duration": 420,
+   "duration": 700,
    "targets": [
     "lift"
    ]
