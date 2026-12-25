@@ -7,7 +7,7 @@ stand). Air's door plate drives Water's lift DOWN, so once home Air must step ou
 send Water up to hers.
 
 ## What passes
-Probed: thermal lifts Air off her door; Water holds plates in breeze/thermal; Water cannot climb a
+v7 core: check passes, 14.5 s, both necessary. Probed: thermal lifts Air off her door; Water holds plates in breeze/thermal; Water cannot climb a
 1.54 thermal; Air carries Water up it; Air cannot hold the breeze plate.
 
 ## What fails
@@ -16,4 +16,4 @@ requires inDoor, so a door under a wind that blows at the start is a hard proble
 necessity test teleports the idle player home, which is exactly the deadlock breaker.
 
 ## Next
-Rebuild the generator for v7, write solution.mjs, run check.
+Extend: 14.5 s core passes check. Add a phase (crate as the stand-in on the wind plate?) to reach 30 s.
