@@ -24,13 +24,13 @@ export function* bound(c, x, max = 900) {
 
 /** From standing on a partner or the crate under a hole: jump straight up and land upstairs. */
 export function* climbHole(c, hx = Math.floor(c.cx / TILE)) {
-  const goal = hx * TILE + TILE / 2;
+  const goal = hx * TILE + TILE / 2, from = c.bottom;
   for (let t = 0; t < 140; t++) {
     if (t > 30 && c.me.grounded === 1) break;
     const d = goal - c.cx;
     yield (t < 30 ? IN_JUMP : 0) | (Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT);
   }
-  if (c.bottom > UP + 40) throw new Error(`${c.me.element} did not get up the hole (bottom ${c.bottom})`);
+  if (c.bottom > from - 60) throw new Error(`${c.me.element} did not get up the hole (bottom ${c.bottom})`);
 }
 
 /** Step off the bank onto a partner's head: they stand in their own liquid, two pixels below the bank. */
@@ -64,10 +64,23 @@ export function* climbOut(c, dir) {
   const x0 = Math.floor(c.cx / TILE);
   yield* jump(c, dir, { hold: 14, steerUntil: x0 + dir * 0.9 });
   yield* until(c, () => c.me.grounded === 1, 0, 60, 'landing on the bank');
-  if (c.bottom !== BANK) throw new Error(`${c.me.element} did not get out of the pocket (bottom ${c.bottom})`);
+  if (c.bottom !== BANK && c.bottom !== UP) throw new Error(`${c.me.element} did not get out of the pocket (bottom ${c.bottom})`);
 }
 
-export const HW = 1, HL = 4, HA = 7, HB = 10, KEY = 2;
+export const HW = 1, HL = 4, HA = 7, HU = 16;
+export const UPPOCKET = 16 * TILE;  // feet in Fire's pocket upstairs
+const inUpPocket = (c) => { const p = c.player('fire'); return p.grounded === 1 && p.y + 30 === UPPOCKET && Math.abs(p.x + 11 - (HU * TILE + 16)) < 12; };
+
+/** Step down into the one-tile pocket at column px, centred so as not to catch the far edge. */
+export function* intoPocket(c, px, floor) {
+  const goal = px * TILE + TILE / 2;
+  for (let t = 0; t < 200; t++) {
+    if (c.me.grounded === 1 && c.bottom === floor && Math.abs(goal - c.cx) < 4) return;
+    const d = goal - c.cx;
+    yield Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+  throw new Error(`${c.me.element} could not get into the pocket at ${px}`);
+}
 
 /** Walk onto the crate floating under a hole (its top is two pixels below the bank) and line up under it. */
 export function* stepOntoCrate(c, hx) {
@@ -138,7 +151,11 @@ export function* fireLast(c) {
   yield* wait(c, 10);
   yield* stepOntoCrate(c, HA);
   yield* climbHole(c, HA);
-  yield* bound(c, 10);
+  yield* bound(c, HU - 1);
+  yield* intoPocket(c, HU, UPPOCKET);
+  yield* until(c, () => c.player('water').y + 30 <= 12 * TILE + 2, 0, 1200, 'Water to climb into her loft');
+  yield* climbOut(c, 1);
+  yield* bound(c, 18);
 }
 
 /** Water: out of her pocket once Fire is back in his, up his head, home. */
@@ -147,7 +164,11 @@ export function* waterLast(c) {
   yield* climbOut(c, 1);
   yield* stepOnto(c, 'fire', HL);
   yield* climbHole(c, HL);
-  yield* bound(c, 6);
+  yield* bound(c, HU - 1);
+  yield* until(c, () => inUpPocket(c), 0, 3000, 'Fire to stand in his pocket upstairs');
+  yield* stepOnto(c, 'fire', HU);
+  yield* climbHole(c, HU);
+  yield* bound(c, 18);
 }
 
 const water = function* (c) { yield* waterFirstTrip(c); yield* waterLast(c); };
