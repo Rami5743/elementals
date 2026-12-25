@@ -7,9 +7,10 @@ grating under it, by the next brake. Full design in DESIGN.md.
 ## What passes
 Design written. Probes: stone parks against a crate and does not push it; jumping up through a grating
 under a crate puts it on your head and leaves you standing on the grating.
+level.json validates (generator in the scratchpad, drag_shoe/gen.mjs).
 
 ## What fails
-No level.json yet.
+Solution scripts crash: predicates passed bare to until().
 
 ## Next
-Write the generator (scratchpad/drag_shoe/gen.mjs), get a validating level.json.
+Fix the script predicates; run check; trace the stone's resting place at the shoe.
