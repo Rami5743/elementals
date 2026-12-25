@@ -6052,6 +6052,47 @@
   ]
  },
  {
+  "id": "drag_shoe",
+  "name": "Drag Shoe",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "shoe-is-taken-from-below-by-the-next-brake",
+  "ideas": [
+   "crate-is-a-brake-that-stays",
+   "chock-is-taken-from-below-by-the-next-brake",
+   "twist-backwards"
+  ],
+  "order": 484,
+  "line": "a crate as a brake that stays. A rolling stone stops dead against a crate and never pushes it, so a crate parked in front of the stone holds it after everybody has walked away, which no body can do. But once it is holding the stone nobody can take it back from above: it comes away only from underneath the grating it stands on, and whoever takes it comes up wearing it and is the brake now, with the stone leaning on them.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:rolling-boulder",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "draught",
   "name": "Draught",
   "source": "mine",

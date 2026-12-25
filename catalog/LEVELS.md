@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 388 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 389 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (132)
@@ -1353,7 +1353,7 @@ Totals: 79 campaign levels, 388 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (123)
+## 4 players — this repo (124)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1840,6 +1840,10 @@ Totals: 79 campaign levels, 388 in this repo, of which 11 now ship in the campai
   - idea: a block of flames is one thing however big, so Water puts out a bridge in the hall by touching the foot of its pillar from a cell far below, without ever standing on it or under it, and whatever is on the bridge goes down the shaft. Here the thing that must be on it is Earth.
   - ideas: flame-is-put-out-from-its-far-end, keeper-rides-the-bridge-he-holds, glide-passenger
   - features: ent:boulder ent:door ent:firewall ent:plate opt:heavy-plate opt:required:3 tile:lava tile:one-way tile:sludge tile:water
+- **Drag Shoe** `drag_shoe` (4p: fire+water+earth+air) core=`shoe-is-taken-from-below-by-the-next-brake` challenge=mind par=3000
+  - idea: a crate as a brake that stays. A rolling stone stops dead against a crate and never pushes it, so a crate parked in front of the stone holds it after everybody has walked away, which no body can do. But once it is holding the stone nobody can take it back from above: it comes away only from underneath the grating it stands on, and whoever takes it comes up wearing it and is the brake now, with the stone leaning on them.
+  - ideas: crate-is-a-brake-that-stays, chock-is-taken-from-below-by-the-next-brake, twist-backwards
+  - features: ent:belt ent:boulder ent:box ent:door ent:lever ent:plate ent:turbine opt:belt:walkable opt:heavy-plate opt:latch opt:rolling-boulder opt:turbine-timed opt:wide-door tile:lava tile:one-way tile:slope tile:water
 
 ## 4 players — campaign (23)
 

@@ -12,7 +12,11 @@
   ]
  ],
  "parTicks": 3000,
- "hints": [],
+ "hints": [
+  "Watch what the stone does when it meets the crate on the grating, and what the crate does when the stone leans on it.",
+  "Nothing can pull the crate off from above. Jump up under the grating it stands on: you come up wearing it, and the stone leans on you instead. Drop through a grating and the crate stays behind.",
+  "Water carries Fire to the lava under the first grating. Fire brings the stone down to the middle grating and drops through. Earth comes up under it there, takes it on to the last grating, then pushes it back up and drops through the middle grating again."
+ ],
  "tiles": [
   "########################################",
   "########################################",
@@ -190,6 +194,18 @@
    "x": 26,
    "y": 18,
    "h": 3
+  },
+  {
+   "type": "sign",
+   "x": 1,
+   "y": 2,
+   "text": "A crate stops the stone, and stays."
+  },
+  {
+   "type": "sign",
+   "x": 1,
+   "y": 7,
+   "text": "Whoever takes the crate is the brake."
   },
   {
    "type": "gem",

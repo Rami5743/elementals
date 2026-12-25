@@ -154,6 +154,8 @@ together. `twist-order`×50, `twist-undo`×45, `quorum`×31, `twist-backwards`×
 - `flame-is-put-out-from-its-far-end` — A block of flames is one thing however big, and Water puts out all of it by touching any part (measured: a 4x7 firewall goes at once when she leans on its side through a window halfway down). So a bridge in the hall that is the flat top of a flame pillar is put out from a cell beside the pillar's foot, by a Water who never stands on it or under it: whatever is on the bridge falls past her down the shaft into the vault, and the hall is cut in two for good. The douse is a remote trapdoor whose switch is the same visible flame, and it is the only way down for her and for whatever must reach the vault.
 - `keeper-rides-the-bridge-he-holds` — The window onto the pillar opens only while something heavy stands ON the bridge, and the one other heavy thing (the stone) is wanted on a plate over a sludge notch that no body can stand in, so Earth has to stand on the very bridge Water is about to put out, and goes down with it. Below, he lands on the plate of Water's own door, and holds it for her; his home is back on the start side, which he reaches last, by the vault's stairwell, while Fire, who held the window from the start side, is stranded there and must be flown over.
 - `relief-opens-his-own-road-first` — A bridge held up from below (a lid wired inverted to a plate on the floor of the deep cellar it roofs) always strands whoever holds it, so with two players the second crossing needs the first crosser to come back down and take over the post, and he can do that only if the cellar has a road out that is his alone: a gale rising out of a lava crawl, which only Fire can wade into and which blows only once a torch on the far bank is lit. Fire's first crossing is therefore spent fetching the key to his own way out; he crosses back over the bridge Water is still holding, drops into the cellar, takes the plate from her, and she climbs out and crosses on the bridge he now holds, after which he leaves by the gale. Water cannot be the relief (no road of her own) and Fire cannot be the first holder (his road is not lit yet), so the obvious holder is right only the first time.
+- `crate-is-a-brake-that-stays` — A rolling stone stops dead against a crate in its path and never pushes it, on the flat or on a slope, and a crate never slides on a slope (measured 2026-12-25: a stone off a three-tile slope parks against a crate and neither moves again). So a crate is a brake that is still there when everybody has walked away, which a body never is. But nobody can pull a crate, and the stone is pressed against its uphill face, so once it is holding the stone it cannot be taken back from above at all: not pushed (into the stone), not pushed away (nobody fits between), and Earth cannot back the stone off it (he would have to stand where the crate is).
+- `chock-is-taken-from-below-by-the-next-brake` — A chock standing on a grating comes away only from underneath: whoever jumps up under it comes up wearing it and standing on the grating where it stood, so the stone is now pressed against them instead, and it follows them downhill as they walk, stopping wherever they stop. Dropping through the next grating takes the body out and leaves the crate lying there as the brake again. So the chock travels with the stone only by being worn, the one who carries it is decided by who can get into the pocket under it and out of the pocket under the next grating, and only Earth can carry it back UP, pushing the stone ahead of him.
 
 ## Pairings not yet seen at this count
 
@@ -161,6 +163,7 @@ Candidates only, and a rolled sample — inventing something the vocabulary cann
 target. 
 - ferry-calls-at-his-own-home + twist-stranding
 - foot-plate-in-its-own-gust + machine-strands-operator
+- chock-is-taken-from-below-by-the-next-brake + lift-corner-path
 - bridge-outlasts-a-passing-load + twist-stranding
 - lift-corner-path + plank-sums-plate-maxes
 - the-flier-is-thrown-second + twist-stranding
@@ -170,7 +173,6 @@ target.
 - dark + moving-veto-silence
 - machine-strands-operator + ring-of-seats-each-holds-the-last-ones-door
 - dark + torch-relieves-the-post
-- dark + two-in-the-air-at-once
 
 ## This repo's 3-player levels
 
