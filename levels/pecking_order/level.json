@@ -169,6 +169,12 @@
       "x": 1,
       "y": 17,
       "text": "Only the one on top can step off."
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 17,
+      "text": "With anyone aboard, the lift waits under a shut hatch."
     }
   ]
 }

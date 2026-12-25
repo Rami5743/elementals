@@ -11149,6 +11149,40 @@
   ]
  },
  {
+  "id": "pecking_order",
+  "name": "Pecking Order",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-lift-waits-under-each-hatch-until-its-owner-steps-off-the-top-and-fire-is-needed-first-and-last",
+  "ideas": [
+   "lift-waits-under-each-hatch-for-its-owner-on-top",
+   "the-melter-is-needed-first-and-last",
+   "head-stack",
+   "twist-order"
+  ],
+  "order": 487,
+  "line": "a lift that waits under each hatch for its owner to step off the top of the tower. The only way up is a one-wide loop lift. While anyone rides it, it stops under every shut hatch, and only whoever is on top of the tower is then level with the ledge beside it. Each hatch latches open when its owner steps off there into a pocket of their own element. Fire owns the lowest hatch and is also the only head the ice at the very top melts for, so he has to be dealt off first and ride on top last: the first ride can never be the last. (New idea keys: `lift-waits-under-each-hatch-for-its-owner-on-top`, `the-melter-is-needed-first-and-last`.)",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:ice",
+   "ent:plate",
+   "opt:elevator:loop",
+   "opt:latch",
+   "tile:lava",
+   "tile:mist",
+   "tile:water"
+  ]
+ },
+ {
   "id": "phase_canon",
   "name": "Phase Canon",
   "source": "mine",

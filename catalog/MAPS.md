@@ -21711,3 +21711,53 @@ Entities:
   X  exit_24      exit       at (32,19)  fire
   X  exit_25      exit       at (29,19)  earth
 ```
+
+## Pecking Order (`pecking_order`) — 3p, core `the-lift-waits-under-each-hatch-until-its-owner-steps-off-the-top-and-fire-is-needed-first-and-last`
+
+```
+Pecking Order (pecking_order) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###################.........*.....*...*#
+ 2  ###################.............X.X.X..#
+ 3  ###################.............X.X.X..#
+ 4  ###################E####################
+ 5  ###################I####################
+ 6  #################...####################
+ 7  ###################.####################
+ 8  ###################D####################
+ 9  #################....p##################
+10  ###################.#V##################
+11  ###################D####################
+12  #################....p##################
+13  ###################.#W##################
+14  ###################D####################
+15  #################....p##################
+16  ###################.#L##################
+17  #...................####################
+18  #...................####################
+19  #...........@.@.@...####################
+20  ###################..###################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (12,19)  water (14,19)  air (16,19)
+Entities:
+  E  lift         elevator   at (19,4)  mode loop  speed 2.5  pause 300  path (19,4)-(19,20)
+  D  h1           door       at (19,14)  <- seat_fire  latch
+  D  h2           door       at (19,11)  <- seat_water  latch
+  D  h3           door       at (19,8)  <- seat_air  latch
+  I  ice          ice        at (19,5)
+  p  seat_fire    plate      at (21,15)  -> h1
+  p  seat_water   plate      at (21,12)  -> h2
+  p  seat_air     plate      at (21,9)  -> h3
+  *  gem_8        gem        at (38,1)  fire
+  *  gem_9        gem        at (34,1)  water
+  *  gem_10       gem        at (28,1)  air
+  X  exit_11      exit       at (36,2)  fire
+  X  exit_12      exit       at (34,2)  water
+  X  exit_13      exit       at (32,2)  air
+  "  sign_14      sign       at (1,17)  "Only the one on top can step off."
+  "  sign_15      sign       at (8,17)  "With anyone aboard, the lift waits under a shut hatch."
+```
