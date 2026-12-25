@@ -10,6 +10,13 @@
       "earth"
     ]
   ],
+  "solo": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
   "parTicks": 5400,
   "hints": [
     "Fire can never sit in the seat by the homes: his road stops in the middle hall. What else can hold a seat?",

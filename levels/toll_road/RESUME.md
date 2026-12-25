@@ -1,13 +1,13 @@
 # Toll Road: resume
 
 ## Design
-Two gates in one-tile tunnels, each needing a key held on both of its banks at once; Fire and Water walk round by their own liquid roads (lava between halls 0-1, water between halls 1-2), while Earth and the stone can only go through the gates. Fire's seats (two-deep lava holes) are both on the far side of their gates, so the crate and the stone, which start in the exit hall, must become stand-ins: the crate pushed into the far seat by Water, the stone brought BACK by Earth into the middle seat.
+Two gates in one-tile tunnels (wide doors, so nobody can hold one on a head), each opening only while a key is held on BOTH of its banks; Fire and Water walk round by their own liquid roads (lava between halls 0-1, water between halls 1-2), while Earth and the rolling stone can only go through the gates. Fire's seats are both on the far side of their gates, so the crate (posted into the far seat by Water) and the stone (carried BACK from the homes by Earth into the middle seat) must become his stand-ins.
 
 ## What passes
-`check`: solved in 42.7 s, no deaths, nobody can idle in their door. Only warning: Fire "can jump over gate0" (that is his lava road, by design).
+Everything: `check` reports no problems, no warnings, no ? notes (43.0 s, par 90 s, 3/3 gems, nobody can idle, three shortcuts fail for the right reasons, solo passes and is recorded). `recovery.mjs`: four mistakes recovered in place, all win, no deaths. `tools/novelty.mjs`: PASS (invented). `tools/audit.mjs --fast`: ok. NOTES.md with the review checklist.
 
 ## What fails
-Nothing in check yet; still missing gems, shortcuts, recovery.mjs, NOTES.md, meta.json, hints, par.
+Nothing.
 
 ## Next
-gem-spots for three gems; shortcut scripts (hold a gate on a head in the tunnel; Water/Earth into Fire's road; crate pushed into a road); recovery.mjs; NOTES.md; novelty; build + catalog.
+Finished once build.mjs and catalog.mjs have run and everything is pushed. Playtest feedback only.

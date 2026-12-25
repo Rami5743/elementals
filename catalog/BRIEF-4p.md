@@ -162,6 +162,7 @@ together. `twist-undo`×43, `twist-order`×40, `quorum`×39, `machine-strands-op
 - `release-must-outlast-the-releaser` — The freezer is shut in behind a door with two keys, both on the far side of her ice: a heavy post that holds it only while Earth stands on it, and Air's turbine, whose clock runs on for a while after she leaves it. Whoever lets her out still has to come back over the ice she is holding, and the ice goes a second after she steps off her pad, so a key that lets go the moment its holder walks away can never free her (Earth on the post opens her door and is then stranded on the wrong side of the thaw): only the clock can, set going by the one player who then walks home over her ice while it runs.
 - `freed-freezer-waits-at-the-open-door` — When her door opens she must not walk out: the player who opened it is still on the wrong side of her ice, so she stays on her pad with the door standing open, and leaves only once the releaser is over, while the clock still runs. Walking out at once thaws the crossing in front of the releaser, who has to wind the clock again while she goes back in.
 - `windows-come-in-stone-order` — Two stones ride one belt and each gate is open only while a stone crosses that gate's plate, so the windows arrive in the order the stones reach their plates, not the order the plates lie in. Lay the gates on the road in a different order from their plates along the belt (B before A, where A's plate is the one nearer home) and a single stone, or two stones let go together, opens them backwards: A first, while nobody is through B yet. The trailing stone has to be held back (a brake door on a plate in Water's own pocket) until the lead stone is further ahead than the plates are apart, and a third gate keyed to the lead stone further on bounds the delay from above, so the release is a window (measured: 180 to 370 ticks after the belt starts, against a sprint of about 330 ticks from the seat to the first gate). Two crates riding between the stones make the brake reset itself: on the stones' way home the door comes down on a crate (28 px) and the trailing stone (30 px) cannot pass under it.
+- `walkers-go-round-the-stone-goes-through` — Three halls in a row, two gates between them, and each gate opens only while a key is held on BOTH of its banks (gate-held-from-both-banks). Fire and Water each have a private road round one gate (a tube one tile high floored with their own liquid: it carries no rider and no cargo, and kills anyone else), Fire's between the first two halls and Water's between the last two, while Earth and the stone have no road and only ever go through the gates. So the walkers never need a gate for themselves, yet they are the only ones who can be on the far bank of a gate to hold it; which halls each road joins decides who can be the far key of which gate, and the gates exist only for the two who cannot walk round. Fire's two seats both lie on the far side of their gates, so the crate and the stone, which start in the last hall, have to become his stand-ins: the crate posted into the far seat by Water, the only one whose road reaches it, and the stone carried BACK by Earth through the gate it is about to hold, into the middle seat, while Water goes back to the start to be the near key behind him.
 
 ## Pairings not yet seen at this count
 
@@ -173,12 +174,12 @@ target.
 - lock-per-element + stilt-stands-as-long-as-it-is-tall
 - dark + two-in-the-air-at-once
 - cap-plate-stills-its-own-draught + lock-per-element
-- light-one-climbs-first-to-fetch-the-makeweight + turbine-out-of-reach
 - beam-hands-the-hat-on + dark
 - curtain-sorts-by-the-wind + head-stack
 - counterweight-is-the-passenger + lock-per-element
 - gale-plucks-the-rider-off-the-ferry + lock-per-element
 - cage-door-opens-only-on-a-tie + turbine-out-of-reach
+- brake-lets-the-loader-ride + head-stack
 
 ## This repo's 4-player levels
 
