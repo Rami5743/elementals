@@ -53,7 +53,7 @@ export function* fireToPost(c) {
   c.flag('fire-at-post');
 }
 export function* fireStepAside(c) {
-  yield* until(c, () => ent(c, 'inner').s.open > 0, 0, 9000, 'the inner door (stone at L)');
+  yield* until(c, () => pl(c, 'earth').inDoor === 1, 0, 9000, 'Earth home (stone at L)');
   yield* intoNiche(c, 12, 17);
 }
 export function* fireHome(c) {

@@ -11,7 +11,7 @@
    "air"
   ]
  ],
- "parTicks": 1800,
+ "parTicks": 5100,
  "tiles": [
   "########################################",
   "#.............................#........#",
@@ -84,6 +84,15 @@
    ]
   },
   {
+   "id": "postH",
+   "type": "plate",
+   "x": 22,
+   "y": 7,
+   "targets": [
+    "hatch"
+   ]
+  },
+  {
    "id": "berthL",
    "type": "plate",
    "x": 19,
@@ -94,14 +103,35 @@
    ]
   },
   {
+   "id": "postL",
+   "type": "plate",
+   "x": 18,
+   "y": 13,
+   "targets": [
+    "inner"
+   ]
+  },
+  {
    "id": "hatch",
    "type": "door",
    "x": 35,
    "y": 1,
-   "h": 2
+   "h": 2,
+   "required": 2
   },
   {
-   "id": "bayButton",
+   "id": "bayOutA",
+   "type": "button",
+   "x": 36,
+   "y": 2,
+   "mode": "timed",
+   "duration": 300,
+   "targets": [
+    "hatch"
+   ]
+  },
+  {
+   "id": "bayOutB",
    "type": "button",
    "x": 36,
    "y": 2,
@@ -117,7 +147,7 @@
    "x": 37,
    "y": 1,
    "h": 2,
-   "latch": true
+   "required": 2
   },
   {
    "id": "gateX",
