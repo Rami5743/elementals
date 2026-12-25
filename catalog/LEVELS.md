@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 388 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 389 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (132)
+## 2 players — this repo (133)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -555,6 +555,10 @@ Totals: 79 campaign levels, 388 in this repo, of which 11 now ship in the campai
   - idea: a relief who has to open his own way out before he can take over. The bridge over the cellar stands only while somebody stands on the plate down in the cellar, so whoever holds it is always left behind; with two players the first one across has to come back down and take the post, and he can only ever leave it again by a road of his own, which he must first switch on from the far bank.
   - ideas: lid-roofs-its-pier, relief-opens-his-own-road-first, freeze-bridge, twist-backwards
   - features: ent:door ent:elevator ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:elevator:loop opt:fan:lifts-all opt:invert:door opt:pool-timed opt:wide-door tile:lava tile:one-way tile:water
+- **Foothold** `foothold` (2p: fire+water) core=`every-hole-lets-its-owner-down-and-the-other-up-so-the-first-up-comes-back-down` challenge=mind par=2700
+  - idea: a hole that runs one way for each player. Every hole up is over a one-tile pocket of one element's liquid, so its owner can drop down it but never climb it, and the guest can climb it from the owner's head but never drop down it. Whoever comes down their own hole lands exactly where they are the other's ladder.
+  - ideas: own-drop-lands-as-the-ladder, every-ladder-stays-below, twist-backwards
+  - features: ent:box ent:door ent:firewall ent:torch tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

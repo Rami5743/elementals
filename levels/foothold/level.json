@@ -1,0 +1,113 @@
+{
+ "id": "foothold",
+ "name": "Foothold",
+ "order": 482,
+ "description": "Every hole lets its owner down and the other up, from the owner's head.",
+ "supports": [
+  [
+   "fire",
+   "water"
+  ]
+ ],
+ "parTicks": 2700,
+ "hints": [
+  "Look at what is under each hole in the ceiling: a pocket of water, or a pocket of lava.",
+  "Only the pocket's owner can stand under a hole, so only they can be the ladder there, and only they can drop down it. Whoever comes down their own hole lands as the other's ladder.",
+  "Fire lifts Water to the flames; she drops back down as his ladder. After the torch, Fire has to come back down: Water climbs him again, and only he can push the crate off its step for himself."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "###############.....####################",
+  "###############.....####################",
+  "################.#######################",
+  "#...............=..#####################",
+  "#..................#####################",
+  "#.##.##.########.#######################",
+  "#=..=..=..######L#######################",
+  "#.........##############################",
+  "#.##.##.LL##############################",
+  "#W##L##L################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "water": [
+   3,
+   17
+  ],
+  "fire": [
+   5,
+   17
+  ]
+ },
+ "entities": [
+  {
+   "id": "hatchA",
+   "type": "door",
+   "x": 7,
+   "y": 15,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "id": "crate",
+   "type": "box",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "id": "flames",
+   "type": "firewall",
+   "x": 12,
+   "y": 13,
+   "w": 1,
+   "h": 2
+  },
+  {
+   "id": "torch",
+   "type": "torch",
+   "x": 14,
+   "y": 14,
+   "targets": [
+    "hatchA"
+   ]
+  },
+  {
+   "id": "gem_water",
+   "type": "gem",
+   "element": "water",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "id": "exit_water",
+   "type": "exit",
+   "element": "water",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "id": "exit_fire",
+   "type": "exit",
+   "element": "fire",
+   "x": 18,
+   "y": 13
+  }
+ ]
+}
