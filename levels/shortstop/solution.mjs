@@ -1,4 +1,5 @@
 // Shortstop: solution scripts. `node kit.mjs check shortstop`.
+export { go } from "../../kit.mjs";
 import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, until, wait } from '../../kit.mjs';
 
 export const CREST = 11 * TILE;     // feet on the crest
@@ -71,7 +72,7 @@ export const earth = function* (c) {
   yield* earthLoads(c);
   yield* until(c, () => c.has('ready'), 0, 3000, 'Air on the slope');
   yield* earthTips(c);
-  yield* until(c, () => c.ent('gate').s.open >= 90, 0, 3000, 'the gate');
+  yield* until(c, () => c.ent('home').s.open >= 90, 0, 3000, 'his door');
   yield* go(c, 1, { tol: 4 });
 };
 
@@ -115,6 +116,7 @@ export function* airDelivers(c) {
   yield* go(c, 30, { noHop: true, tol: 3 });
   yield* until(c, () => c.bottom > LEDGE + 20, IN_DOWN, 60, 'dropping through the shelf');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the pocket');
+  yield* until(c, () => c.ent('gate').s.open >= 60, 0, 300, 'her door');
   yield* go(c, 33, { tol: 4 });
 };
 /** Up the chimney into the stone: it lands on her head and the wind lets her fall. */

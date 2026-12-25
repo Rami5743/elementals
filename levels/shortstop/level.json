@@ -99,11 +99,19 @@
    "w": 4,
    "weight": "heavy",
    "targets": [
-    "gate"
+    "gate",
+    "home"
    ]
   },
   {
    "id": "gate",
+   "type": "door",
+   "x": 32,
+   "y": 9,
+   "h": 2
+  },
+  {
+   "id": "home",
    "type": "door",
    "x": 2,
    "y": 8,
