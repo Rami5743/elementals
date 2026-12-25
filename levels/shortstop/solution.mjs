@@ -78,22 +78,31 @@ export const earth = function* (c) {
 
 // ---------------------------------------------------------------- Air
 
-/** Through the tunnel, up the breeze, onto the far ledge. */
+/** Ride the one-wide breeze up, centred in its column, until the feet are above `top`. */
+export function* rise(c, top, max, what) {
+  const mid = 21 * TILE + TILE / 2;
+  for (let t = 0; t < max; t++) {
+    if (c.bottom < top) return;
+    const d = mid - c.cx;
+    yield Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT;
+  }
+  throw new Error(`${c.me.element} timed out waiting for ${what} (feet at row ${(c.bottom / TILE).toFixed(2)})`);
+}
+/** Over the lintel, up the breeze, onto the far ledge. */
 export function* airUp(c) {
-  yield* bound(c, 35.5);
-  yield* until(c, () => c.cx > 37 * TILE, IN_RIGHT, 120, "into the breeze");
-  yield* until(c, () => c.bottom < 6 * TILE, 0, 400, 'rising in the breeze');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === LEDGE, IN_LEFT, 300, 'landing on the far ledge');
+  if (c.cx < 19 * TILE) yield* leapTo(c, 19.6, 30, 400);                  // onto the lintel
+  yield* rise(c, 6 * TILE, 400, 'rising in the breeze');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === LEDGE && c.cx > 24 * TILE + 6, IN_RIGHT, 300, 'landing on the far ledge');
 }
 /** Spin the turbine: the lift comes down. */
 export function* airSpins(c) {
-  yield* go(c, 35, { noHop: true, tol: 4 });
+  yield* go(c, 36, { noHop: true, tol: 4 });
   yield* until(c, () => c.ent('turbine').s.on === 1, 0, 30, 'the turbine');
   c.flag('spun');
 }
 /** Back across to the slope: stand on it where the stone will stop against her. */
 export function* airToTheSlope(c, x = 13) {
-  yield* go(c, 25, { noHop: true });
+  yield* go(c, 24.5, { noHop: true });
   yield* leapTo(c, x);
   yield* go(c, x, { noHop: true, tol: 3 });
   c.flag('ready');
@@ -111,7 +120,7 @@ export function* airDelivers(c) {
   yield* leapTo(c, 19.6, 30, 400, 6);                       // onto the lintel
   if (c.bottom !== 18 * TILE) throw new Error(`Air is not on the lintel (bottom ${c.bottom})`);
   yield* until(c, () => liftLow(c), 0, 400, 'the lift down');
-  yield* leapTo(c, 23, 30, 400);
+  yield* leapTo(c, 22.7, 30, 400);
   if (c.bottom !== LIFT_LOW) throw new Error(`Air is not on the lift (bottom ${c.bottom})`);
   yield* until(c, () => liftHigh(c), 0, 900, 'the lift up');
   yield* go(c, 30, { noHop: true, tol: 3 });
@@ -146,11 +155,65 @@ export const air = function* (c) {
   yield* airDelivers(c);
 };
 
+// ---------------------------------------------------------------- shortcuts that must fail
+
+/** Earth tips the stone as soon as it is up, without waiting for the turbine. */
+const earthTipsAtOnce = function* (c) {
+  yield* earthLoads(c);
+  yield* until(c, () => c.has('ready'), 0, 3000, 'Air on the slope');
+  yield* earthTips(c);
+  yield* until(c, () => c.ent('home').s.open >= 90, 0, 6000, 'his door');
+  yield* go(c, 1, { tol: 4 });
+};
+/** Air takes the stone first and then tries to fly up to the turbine with it. */
+const airCatchesFirst = function* (c) {
+  yield* leapTo(c, 19.6, 30, 400);
+  yield* until(c, () => c.has('loaded'), 0, 2000, 'Earth on the crest');
+  yield* go(c, 13, { noHop: true, tol: 3 });
+  c.flag('ready');
+  yield* airHops(c);
+  yield* go(c, 17.6, { noHop: true, tol: 3 });
+  yield* leapTo(c, 19.6, 30, 400, 6);
+  yield* rise(c, 12 * TILE, 600, 'the breeze to lift her with the stone on her head');
+  yield* airUp(c);
+  yield* airSpins(c);
+};
+/** Earth climbs onto the lift from the lintel, rides up and holds the plate himself. */
+const earthRidesUp = function* (c) {
+  yield* go(c, 18, { noHop: true, tol: 3 });
+  yield* leapTo(c, 19.6, 30, 400, 6);
+  yield* until(c, () => liftLow(c), 0, 3000, 'the lift down');
+  yield* leapTo(c, 22.5, 30, 400);
+  yield* until(c, () => liftHigh(c) && c.bottom === LEDGE, 0, 3000, 'the lift up');
+  yield* go(c, 29, { noHop: true, tol: 3 });
+  c.flag('earthOnPlate');
+  yield* until(c, () => c.player('air').inDoor === 1, 0, 1200, 'Air in her door');
+  yield* wait(c, 30);
+  yield* go(c, 24.5, { noHop: true });
+  yield* leapTo(c, 14);                                       // back over to the slope
+  yield* until(c, () => c.ent('home').s.open >= 90, 0, 600, 'his door, with nobody on the plate');
+  yield* go(c, 1, { tol: 4 });
+};
+/** Air spins, waits on the far ledge for Earth on the plate, and goes home. */
+const airWithoutTheStone = function* (c) {
+  yield* airUp(c);
+  yield* airSpins(c);
+  yield* go(c, 33.5, { noHop: true });
+  yield* until(c, () => c.has('earthOnPlate') && c.ent('gate').s.open >= 60, 0, 2400, 'Earth on the plate');
+  yield* go(c, 31, { noHop: true, tol: 3 });
+  yield* until(c, () => c.bottom > LEDGE + 20, IN_DOWN, 60, 'dropping into the pocket');
+  yield* go(c, 33, { tol: 4 });
+  yield* wait(c, 900);
+};
+
 export const solutions = {
   sets: [{
     elements: ['earth', 'air'],
     scripts: { earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Air takes the stone first, then flies up to the turbine with it', scripts: { earth: earthTipsAtOnce, air: airCatchesFirst } },
+      { name: 'Earth rides the lift up and holds the plate himself', scripts: { earth: earthRidesUp, air: airWithoutTheStone } },
+    ],
   }],
   roles: {
     'earth,air': {
