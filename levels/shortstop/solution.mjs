@@ -54,7 +54,7 @@ export function* earthLoads(c) {
     if (t > 6 && c.me.grounded === 1 && c.cx < stone(c).x) break;
     yield IN_LEFT | (t < 16 ? IN_JUMP : 0);
   }
-  yield* go(c, 3.4, { noHop: true });
+  yield* go(c, 4.5, { noHop: true });
   c.flag('loaded');
 }
 /** Tip the stone over the crest: it rolls down the slope. */
@@ -80,7 +80,8 @@ export const earth = function* (c) {
 
 /** Through the tunnel, up the breeze, onto the far ledge. */
 export function* airUp(c) {
-  yield* go(c, 37.5, { noHop: true });
+  yield* bound(c, 35.5);
+  yield* until(c, () => c.cx > 37 * TILE, IN_RIGHT, 120, "into the breeze");
   yield* until(c, () => c.bottom < 6 * TILE, 0, 400, 'rising in the breeze');
   yield* until(c, () => c.me.grounded === 1 && c.bottom === LEDGE, IN_LEFT, 300, 'landing on the far ledge');
 }
