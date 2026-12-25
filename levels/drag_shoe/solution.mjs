@@ -15,7 +15,7 @@ export const pocketOpen = (c) => c.ent('pocket').s.open >= 60;
 export const below = (c, el) => c.player(el).y > 7 * T;           // through the trapdoor
 export const inHall = (c, el) => c.player(el).y > 17 * T;          // down in the outer hall
 const earthAhead = (c) => c.player('earth').y > 11 * T && c.player('earth').x > 6 * T;
-const everyoneDown = (c) => ['water', 'earth', 'air'].every((el) => below(c, el));
+export const everyoneDown = (c) => ['water', 'earth', 'air'].every((el) => below(c, el));
 
 /** Fall through the open trapdoor from where you stand. */
 export function* dropThroughTrap(c, x) {
@@ -40,7 +40,7 @@ export function* home(c, waitX, exitX) {
   yield* until(c, () => vaultOpen(c), 0, 6000, 'the vault to open');
   const ahead = ORDER[ORDER.indexOf(c.me.element) - 1];
   if (ahead) yield* until(c, () => c.player(ahead).x > 27 * T, 0, 2000, `${ahead} into the vault`);
-  yield* go(c, exitX, { noHop: true });
+  yield* go(c, exitX);
 }
 
 const air = function* (c) {
@@ -124,10 +124,91 @@ const fire = function* (c) {
 
 export { fire, water, earth, air };
 
+// --- shortcuts that must fail ---
+
+/** A: Fire, wearing the shoe, walks the stone on past the middle grating instead of dropping. */
+const fireWalksOn = function* (c) {
+  const gen = fire(c);
+  for (let r = gen.next(); !r.done; r = gen.next()) {
+    if (c.has('fireIn') && c.me.grounded && c.cx > 16.6 * T && c.bottom <= 12 * T) break;
+    yield r.value;
+  }
+  yield* go(c, 21, { noHop: true, max: 600 });             // the gate past the grating will not open for him
+};
+
+/** B: a tower in the outer hall puts Earth up into the pocket under the last grating, to work its plate himself. */
+const towerBase = function* (c) {
+  yield* dropThroughTrap(c, 3);
+  yield* go(c, 6);
+  yield* until(c, () => c.has('towerGo'), 0, 3000, 'the tower');
+  yield* intoCrawl(c);
+  yield* go(c, 2, { noHop: true });
+  yield* dropTo(c, 21);
+  yield* go(c, 22, { noHop: true });
+  c.flag('baseIn');
+  yield* until(c, () => false, 0, 5000, 'forever');
+};
+const towerMiddle = function* (c) {
+  yield* dropThroughTrap(c, 4);
+  yield* go(c, 7);
+  c.flag('towerGo');
+  yield* until(c, () => c.has('baseIn'), 0, 3000, 'the base');
+  yield* intoCrawl(c);
+  yield* go(c, 2, { noHop: true });
+  yield* dropTo(c, 21);
+  yield* go(c, 20, { noHop: true });
+  yield* climbAboard(c, 'fire');
+  c.flag('middleOn');
+  yield* until(c, () => false, 0, 5000, 'forever');
+};
+const towerTop = function* (c) {
+  yield* until(c, () => c.ent('berth').s.open >= 120, 0, 900, 'the berth door');
+  yield* until(c, () => c.ent('stone').s.x > 10 * T, IN_RIGHT, 600, 'the stone away');
+  yield* until(c, () => stoneAtA(c), 0, 300, 'the stone at the shoe');
+  yield* dropThroughTrap(c, 3);
+  yield* go(c, 8);
+  yield* until(c, () => c.has('middleOn'), 0, 3000, 'the tower');
+  yield* intoCrawl(c);
+  yield* go(c, 2, { noHop: true });
+  yield* dropTo(c, 21);
+  yield* go(c, 19, { noHop: true });
+  yield* climbAboard(c, 'water');
+  for (let k = 0; k < 6; k++) {                             // jump for the pocket, again and again
+    for (let t = 0; t < 40; t++) { const d = 22.5 * T - c.cx; yield (t < 20 ? IN_JUMP : 0) | (Math.abs(d) < 2 ? 0 : d > 0 ? IN_RIGHT : IN_LEFT); }
+    if (c.bottom <= 17 * T) break;
+  }
+  yield* until(c, () => c.bottom <= 17 * T, 0, 30, 'up into the pocket under the last grating');
+  yield* go(c, 21);                                         // (never reached)
+};
+
+const airStandsBy = function* (c) {
+  yield* go(c, 1, { noHop: true });
+  yield* until(c, () => shoeOnA(c), 0, 600, 'the shoe on the grating');
+  yield* dropThroughTrap(c, 2);
+  yield* go(c, 9);
+};
+
+/** C: Earth leaves the stone at the last grating (the outer door latches) and never pushes it back up. */
+const earthLeavesItLow = function* (c) {
+  const gen = earth(c);
+  for (let r = gen.next(); !r.done; r = gen.next()) {
+    if (c.ent('outer').s.on === 1 && c.me.grounded && c.cx > 22.4 * T) break;
+    yield r.value;
+  }
+  yield* waitStill(c, 'stone');
+  yield* dropTo(c, 17);                                     // into the pocket: a dead end
+  yield* until(c, () => false, 0, 3000, 'a way out of the pocket');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
+    shortcuts: [
+      { name: 'Fire walks the stone on past the middle grating', scripts: { fire: fireWalksOn, water, earth, air }, maxTicks: 3000 },
+      { name: 'A tower lifts Earth into the pocket under the last grating', scripts: { fire: towerBase, water: towerMiddle, earth: towerTop, air: airStandsBy }, maxTicks: 4000 },
+      { name: 'Earth leaves the stone at the last grating', scripts: { fire, water, earth: earthLeavesItLow, air }, maxTicks: 4000 },
+    ],
   }],
 };
