@@ -42,7 +42,7 @@ export function* ride(c, pred, max, what) {
 export function* pressClock(c) {
   yield* go(c, 12.6);
   yield* jump(c, -1, { steerUntil: 11.4 });
-  if (c.bottom > 3 * TILE + 1) throw new Error(`air missed the shelf (at ${c.tx.toFixed(2)},${(c.bottom / TILE).toFixed(2)})`);
+  if (c.bottom > 3 * TILE + 1) throw new Error(`${c.me.element} missed the shelf (at ${c.tx.toFixed(2)},${(c.bottom / TILE).toFixed(2)})`);
   yield* interact(c);
 }
 
@@ -395,6 +395,78 @@ const sStackOnPlate = {
   },
 };
 
+// Air dives on Earth's own wind without pressing the clock: Water holds the hatch, Air goes
+// down and runs to the flue, and Earth steps off his plate to climb aboard. The wind dies with him.
+function noClockScripts() {
+  const s = make();
+  return {
+    water: function* (c) {
+      yield* waitFlag(c, 'airReady');
+      yield* climbOnto(c, 'air');
+      c.flag('waterOn');
+      yield* ride(c, () => c.player('air').x + 10 > (FLUE + 0.3) * TILE, 300, 'carried into the flue');
+      yield* centre(c, () => c.ent('plug').s.gone, 900, 'the plug to go out');
+      yield* until(c, () => c.bottom < LOFT - 8, 0, 300, 'rise above the loft floor');
+      yield* until(c, () => c.me.grounded === 1 && c.tx < 23.5, IN_LEFT, 300, 'step off west');
+      yield* go(c, 2);
+      c.flag('latchHeld');
+    },
+    air: function* (c) {
+      yield* go(c, 23);
+      c.flag('airReady');
+      yield* waitFlag(c, 'waterOn');
+      yield* until(c, () => aboard(c, 'water') && windOn(c), 0, 900, 'Water aboard and the wind on');
+      yield* until(c, () => c.tx >= FLUE + 0.3, IN_RIGHT, 120, 'into the flue');
+      yield* centre(c, () => c.bottom < LOFT - 8 && c.ent('plug').s.gone, 900, 'rise');
+      yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
+      yield* waitFlag(c, 'latchHeld');
+      yield* until(c, () => c.ent('hatch').s.open >= 30, 0, 300, 'the hatch');
+      yield* go(c, 5, { tol: 3 });
+      yield* until(c, () => c.me.grounded === 1 && c.bottom >= HALL, 0, 300, 'land in the hall');
+      yield* go(c, 22);
+      c.flag('airDown');
+      yield* until(c, () => aboard(c, 'earth'), 0, 600, 'Earth aboard');
+      yield* until(c, () => c.tx >= FLUE + 0.3, IN_RIGHT, 120, 'into the flue');
+      yield* centre(c, () => c.bottom < LOFT - 8, 900, 'rise with Earth on no wind');
+      yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
+      yield* go(c, 32);
+    },
+    earth: function* (c) {
+      yield* go(c, 10);
+      yield* waitFlag(c, 'airDown');
+      yield* go(c, 23);
+      yield* climbOnto(c, 'air', 1);
+      yield* centre(c, () => c.bottom < LOFT - 8, 900, 'ride up');
+      yield* until(c, () => c.me.grounded === 1 && c.tx > 25.4, IN_RIGHT, 300, 'step off east');
+      yield* go(c, 26);
+    },
+  };
+}
+
+// Water presses the clock herself, so that Air is free to dive at once: she cannot jump onto the
+// shelf (it is three tiles up; she jumps 2.7).
+function waterClockScripts() {
+  const n = noClockScripts();
+  return {
+    water: function* (c) {
+      yield* waitFlag(c, 'airReady');
+      yield* climbOnto(c, 'air');
+      c.flag('waterOn');
+      yield* ride(c, () => c.player('air').x + 10 > (FLUE + 0.3) * TILE, 300, 'carried into the flue');
+      yield* centre(c, () => c.ent('plug').s.gone, 900, 'the plug to go out');
+      yield* until(c, () => c.bottom < LOFT - 8, 0, 300, 'rise above the loft floor');
+      yield* until(c, () => c.me.grounded === 1 && c.tx < 23.5, IN_LEFT, 300, 'step off west');
+      for (let i = 0; i < 3 && c.bottom > 3 * TILE + 1; i++) {
+        try { yield* pressClock(c); } catch (e) { if (i === 2) throw e; yield* go(c, 14); }
+      }
+      yield* go(c, 2);
+      c.flag('latchHeld');
+    },
+    air: n.air,
+    earth: n.earth,
+  };
+}
+
 export const solutions = {
   sets: [{
     elements: ['water', 'earth', 'air'],
@@ -404,6 +476,8 @@ export const solutions = {
       { name: 'Earth holds the wind, Air goes up without Water', scripts: sAirAlone, maxTicks: 3000 },
       { name: 'Air presses the clock and comes down the flue for Earth', scripts: blownBackScripts(), maxTicks: 4000 },
       { name: 'Air stands on the heavy plate wearing Earth', scripts: sStackOnPlate, maxTicks: 1500 },
+      { name: 'Air dives on Earth\'s own wind, without the clock', scripts: noClockScripts(), maxTicks: 4000 },
+      { name: 'Water jumps for the clock herself', scripts: waterClockScripts(), maxTicks: 4000 },
     ],
   }],
   roles: {
