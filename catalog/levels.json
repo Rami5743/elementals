@@ -12209,6 +12209,46 @@
   ]
  },
  {
+  "id": "root_cellar",
+  "name": "Root Cellar",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-relief-lights-his-own-road-out-before-taking-the-post",
+  "ideas": [
+   "lid-roofs-its-pier",
+   "relief-opens-his-own-road-first",
+   "freeze-bridge",
+   "twist-backwards"
+  ],
+  "order": 479,
+  "line": "a relief who has to open his own way out before he can take over. The bridge over the cellar stands only while somebody stands on the plate down in the cellar, so whoever holds it is always left behind; with two players the first one across has to come back down and take the post, and he can only ever leave it again by a road of his own, which he must first switch on from the far bank.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "opt:elevator:loop",
+   "opt:fan:lifts-all",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "rope_palindrome",
   "name": "Rope Palindrome",
   "source": "mine",

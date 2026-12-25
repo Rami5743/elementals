@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 385 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 386 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (131)
+## 2 players — this repo (132)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -551,6 +551,10 @@ Totals: 79 campaign levels, 385 in this repo, of which 11 now ship in the campai
   - idea: two stones on one belt, each opening a gate while it rides over that gate's plate. The windows come in the order the stones reach their plates, not the order the plates lie in. The gates lie on the road in a different order from their plates along the belt, so the second stone has to be held back until the first is further ahead than the plates are apart. Hold it too long, though, and the third gate is gone.
   - ideas: windows-come-in-stone-order, crate-is-a-fuse, timed-window
   - features: ent:belt ent:boulder ent:box ent:door ent:plate ent:turbine opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:required:2 opt:turbine-timed tile:one-way tile:water
+- **Root Cellar** `root_cellar` (2p: fire+water) core=`the-relief-lights-his-own-road-out-before-taking-the-post` challenge=mind par=3900
+  - idea: a relief who has to open his own way out before he can take over. The bridge over the cellar stands only while somebody stands on the plate down in the cellar, so whoever holds it is always left behind; with two players the first one across has to come back down and take the post, and he can only ever leave it again by a road of his own, which he must first switch on from the far bank.
+  - ideas: lid-roofs-its-pier, relief-opens-his-own-road-first, freeze-bridge, twist-backwards
+  - features: ent:door ent:elevator ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:elevator:loop opt:fan:lifts-all opt:invert:door opt:pool-timed opt:wide-door tile:lava tile:one-way tile:water
 
 ## 2 players — campaign (34)
 

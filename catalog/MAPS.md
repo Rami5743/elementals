@@ -21413,3 +21413,50 @@ Entities:
   *  gem_18       gem        at (33,9)  earth
   *  gem_19       gem        at (29,8)  air
 ```
+
+## Root Cellar (`root_cellar`) — 2p, core `the-relief-lights-his-own-road-out-before-taking-the-post`
+
+```
+Root Cellar (root_cellar) for fire+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  #.......#####...................*......#
+ 6  #.......#####.....................X..X.#
+ 7  #..@.@.....................^...t..X..X.#
+ 8  ########WWWWW##=#DDDDDD####^############
+ 9  ###############.#......####^############
+10  ###############.#......####^############
+11  ###############.#......####^############
+12  ###############.#......####^############
+13  ###############.#......####^############
+14  ###############.#......####^############
+15  ###############.#......####^############
+16  ###############.#*.....####^############
+17  ###############...f.pp.....^############
+18  ###############E########LLLL############
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (3,7)  water (5,7)
+Entities:
+  W  pool         pool       at (8,8)  5x1  <- pad  duration 600
+  f  pad          freezepad  at (18,17)  -> pool
+  p  post         plate      at (20,17)  2x1  -> lid
+  D  lid          door       at (17,8)  6x1  <- post  invert
+  E  lift         elevator   at (15,18)  mode loop  speed 3  pause 30  path (15,18)-(15,8)
+  t  torch        torch      at (31,7)  -> gale
+  ^  gale         fan        at (27,7)  1x11  <- torch  strength 2.7
+  *  gem_water    gem        at (17,16)  water
+  *  gem_fire     gem        at (32,5)  fire
+  "  sign1        sign       at (17,11)  "The bridge stands only"
+  "  sign2        sign       at (17,12)  "while someone is down here."
+  X  exit_fire    exit       at (34,6)  fire
+  X  exit_water   exit       at (37,6)  water
+```

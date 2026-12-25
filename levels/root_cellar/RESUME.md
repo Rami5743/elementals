@@ -6,10 +6,10 @@ Fire + Water, motor off. A wide lid over a deep cellar is a bridge only while so
 (The first paper design used a crate as a third body; dropped because a crate falling into the cellar could not be recovered safely.)
 
 ## What passes
-`node kit.mjs check root_cellar`: no problems, about 25.5 s; four shortcuts fail for the right reasons (the pool's roof, the cellar too deep to boost out of, the crawl scrapes a rider off, the gale needs the torch). Generator: scratchpad/root_cellar/gen.mjs.
+Finished. `node kit.mjs check root_cellar`: no problems, 30.1 s with both gems (25.5 s bare), par 65 s; four shortcuts fail for the right reasons; `recovery.mjs`: four mistakes all recover; `tools/novelty.mjs`: PASS (invented: relief-opens-his-own-road-first); audit ok; build + catalog run.
 
 ## What fails
-Nothing in check. Still to do: gems in place, par/hints/sign, NOTES, meta.json, recovery.mjs, novelty, build + catalog.
+Nothing.
 
 ## Next
-Gems at (17,15) for Water (jump while on the pad) and (32,5) for Fire (jump by the torch); then NOTES and meta.
+Nothing; playtest feedback if any.
