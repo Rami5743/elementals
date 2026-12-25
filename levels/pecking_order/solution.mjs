@@ -1,12 +1,13 @@
 // Pecking Order: the solution for Fire + Water + Air.
 //
-// A one-wide lift shaft holds four blocks: ice, flames, a hatch, and a second ice. A loaded lift
-// stops under any block it meets, and only the head on top of the tower ever meets one; the hatch
-// is latched open by a vane on the ledge under it, which only Air turns. So the first ride goes up
-// as a tower dealt from the top: Fire melts the first ice and steps off under the flames, Water
-// puts them out and steps off under the hatch, Air steps off after her onto the vane and the empty
-// lift runs on up. Everyone drops back down the shaft, and the second ride goes up with Fire on
-// top for the last ice.
+// A one-wide loop lift runs up a shaft shut by three hatches and, at the very top, a block of ice.
+// A loaded lift stops under a shut hatch (an empty one runs straight through), and only whoever is
+// on top of the tower is then level with the ledge beside it. Each hatch latches open when its
+// owner steps off onto its ledge and into the pocket of their own element at the far end: lava for
+// the lowest, water for the middle one, void mist for the top one. The ice melts only for Fire's
+// head. So the first ride is a tower dealt from the top (Fire, then Water, then Air step off) and
+// the empty lift runs on through the ice; everyone drops back down the shaft, and the second ride
+// goes up with Fire on top, for the ice.
 import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 import { climbOnto } from '../_lib.mjs';
 
@@ -72,7 +73,7 @@ const air = function* (c) {
   yield* awaitLift(c, 17);
   yield* board(c);
   c.flag('airOn');
-  yield* stepOffUnder(c, 9, 'hatch', 20.5);         // onto the vane: the hatch latches open
+  yield* stepOffUnder(c, 9, 'top hatch', 22.3);     // into the mist: the top hatch latches open
   c.flag('airOff');
   yield* dropBack(c);
   // second ride: in the middle
@@ -92,7 +93,7 @@ const water = function* (c) {
   yield* climbOnto(c, 'air');
   yield* centre(c);
   c.flag('waterOn');
-  yield* stepOffUnder(c, 9, 'hatch', 22.4);         // flames out over her head, then the hatch
+  yield* stepOffUnder(c, 12, 'middle hatch', 22.3); // into her water: the middle hatch latches open
   yield* dropBack(c);
   yield* until(c, () => !liftDown(c), 0, 3000, 'the lift to leave');
   // second ride: at the bottom
@@ -109,7 +110,7 @@ const fire = function* (c) {
   yield* go(c, 18);
   yield* climbOnto(c, 'water');
   yield* centre(c);
-  yield* stepOffUnder(c, 12, 'flames');             // the first ice melted over his head
+  yield* stepOffUnder(c, 15, 'first hatch', 22.3);  // into the lava: the first hatch latches open
   yield* dropBack(c);
   // second ride: on top
   yield* until(c, () => c.has('airOn2'), 0, 4000, 'Air on the lift');

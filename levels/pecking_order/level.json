@@ -2,7 +2,7 @@
   "id": "pecking_order",
   "name": "Pecking Order",
   "order": 487,
-  "description": "Only the head on top can open the way up.",
+  "description": "Only the one on top can step off, and only Fire can melt the ice.",
   "supports": [
     [
       "fire",
@@ -12,9 +12,9 @@
   ],
   "parTicks": 3600,
   "hints": [
-    "Watch which head meets each block in the shaft: only the top of the tower ever touches it.",
-    "Whoever is on top can step off at the ledge under a block, and the lift carries the rest on up to it.",
-    "Fire is needed at the bottom block and at the top one, so the first ride cannot be the last."
+    "The lift stops under a shut hatch, and only whoever is on top of the tower is level with the ledge beside it.",
+    "Each hatch opens for good when its owner steps off onto its ledge and into the pool of their own element there.",
+    "Fire owns the first hatch and the ice at the very top: he has to get off first, and ride on top the second time."
   ],
   "tiles": [
     "########################################",
@@ -27,13 +27,13 @@
     "###################.####################",
     "###################.####################",
     "###################....#################",
-    "###################.####################",
-    "###################.####################",
-    "###################....#################",
-    "###################.####################",
+    "###################.##V#################",
     "###################.####################",
     "###################....#################",
-    "#...................####################",
+    "###################.##W#################",
+    "###################.####################",
+    "###################....#################",
+    "#...................##L#################",
     "#...................####################",
     "#...................####################",
     "###################.####################",
@@ -59,54 +59,74 @@
       "id": "lift",
       "type": "elevator",
       "x": 19,
-      "y": 19,
+      "y": 4,
       "path": [
         [
           19,
-          19
+          4
         ],
         [
           19,
-          4
+          19
         ]
       ],
       "mode": "loop",
       "pause": 300,
-      "speed": 2
+      "speed": 2.5
     },
     {
-      "id": "ice1",
-      "type": "ice",
+      "id": "h1",
+      "type": "door",
       "x": 19,
-      "y": 14
+      "y": 14,
+      "latch": true
     },
     {
-      "id": "flames",
-      "type": "firewall",
+      "id": "h2",
+      "type": "door",
       "x": 19,
-      "y": 11
+      "y": 11,
+      "latch": true
     },
     {
-      "id": "hatch",
+      "id": "h3",
       "type": "door",
       "x": 19,
       "y": 8,
       "latch": true
     },
     {
-      "id": "vane",
-      "type": "turbine",
-      "x": 20,
-      "y": 9,
-      "targets": [
-        "hatch"
-      ]
-    },
-    {
-      "id": "ice2",
+      "id": "ice",
       "type": "ice",
       "x": 19,
       "y": 5
+    },
+    {
+      "id": "seat_fire",
+      "type": "plate",
+      "x": 22,
+      "y": 15,
+      "targets": [
+        "h1"
+      ]
+    },
+    {
+      "id": "seat_water",
+      "type": "plate",
+      "x": 22,
+      "y": 12,
+      "targets": [
+        "h2"
+      ]
+    },
+    {
+      "id": "seat_air",
+      "type": "plate",
+      "x": 22,
+      "y": 9,
+      "targets": [
+        "h3"
+      ]
     },
     {
       "type": "exit",
@@ -130,7 +150,7 @@
       "type": "sign",
       "x": 1,
       "y": 16,
-      "text": "Only the head on top opens a block."
+      "text": "Only the one on top can step off."
     }
   ]
 }
