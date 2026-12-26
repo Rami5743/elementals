@@ -1,13 +1,13 @@
-# RESUME — firebreak (3p, motor OFF, order 496)
+# RESUME — firebreak (3p Fire + Water + Earth, motor OFF, order 496)
 
 ## Design
-Flames across a one-wide loop-lift shaft stop every rider but Water, who puts them out by riding into them. Fire (riding down, set on the flames) and Earth (riding up, stalled under them) must each use the flames as a stop to free the next player before Water rides. Generator: scratchpad firebreak/gen.mjs (copy of the logic is in level.json).
+Flames across a one-wide loop-lift shaft are its only middle stops (a rider going up stalls under them, one coming down is set on top of them) and Water puts them out by riding into them. Fire rides down to the loft lever that frees Earth, Earth rides up to the cellar post that frees Water, and Water rides last. Generator: scratchpad firebreak/gen.mjs (level.json is the source of truth).
 
 ## What passes
-Core v1 + one gem per player: `check` passes, 46.3 s, 3/3 gems, all three needed. No shortcuts or recovery.mjs yet.
+`check`: no problems, 36.5 s, par 75 s, 3/3 gems, both shortcuts fail for the right reason. `recovery.mjs`: 5/5 cases win. `novelty.mjs`: PASS (invented). `audit.mjs --fast`: ok. NOTES.md complete with the review checklist.
 
 ## What fails
-Nothing in check; design is linear (no real decision yet) — needs a second phase / a genuine wrong plan.
+Nothing.
 
 ## Next
-Deepen: add a phase where the flames' stops are wanted again or a resource with two claims; then gems, shortcuts, recovery.mjs, NOTES, meta, novelty.
+build.mjs + catalog.mjs, commit and push. Optional: a deeper second phase (all tried so far stranded the level or made the flames redundant).

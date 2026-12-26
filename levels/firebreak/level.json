@@ -10,7 +10,7 @@
    "earth"
   ]
  ],
- "parTicks": 5700,
+ "parTicks": 4500,
  "hints": [
   "Ride the lift into the flames and watch where it leaves you.",
   "The flames stop every rider but Water: going up you stop under them, coming down you are left on top of them. Water puts them out the moment she meets them.",
@@ -71,8 +71,8 @@
     ]
    ],
    "mode": "loop",
-   "pause": 90,
-   "speed": 3
+   "pause": 75,
+   "speed": 4
   },
   {
    "id": "flames",

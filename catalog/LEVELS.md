@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 400 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 401 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (136)
@@ -713,7 +713,7 @@ Totals: 79 campaign levels, 400 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (137)
+## 3 players — this repo (138)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1260,6 +1260,10 @@ Totals: 79 campaign levels, 400 in this repo, of which 11 now ship in the campai
   - idea: one shaft with three winds stacked in it (4.0 at the foot, 2.0 above, the 0.9 breeze at the top). One ride sorts the party by weight onto three storeys, and nobody but Earth can come back down while it blows. Earth comes down with a ground-pound dive, and the light players only in a calm, which is Earth himself on the heavy plate at the foot.
   - ideas: winds-stacked-by-weight, the-diver-is-the-calm, pound-dives-through-the-gale, timed-window, twist-order
   - features: ent:button ent:door ent:fan ent:plate ent:torch ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:fan:lifts-all opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan opt:latch tile:lava
+- **Firebreak** `firebreak` (3p: fire+water+earth) core=`flames-in-the-lift-shaft-stop-everyone-but-the-one-who-ends-them` challenge=mind par=4500
+  - idea: a block of flames across a lift shaft is a stop for everybody but Water. The loop lift only ever stops at the top and the bottom, but its empty platform runs straight through the flames while a loaded one cannot: going up, a rider stalls with their head under the flames and the lift waits beneath them until they step off sideways; coming down, a rider is set on top of the flames while the platform goes on without them (measured, see the probe in the design notes). So the flames give the shaft its only two middle landings, the **cellar** under them (reachable only from below) and the **loft** on them (reachable only from above). Water puts the flames out the moment the lift carries her into them, so the one player who can clear the shaft is the one whose ride takes away the stops the other two still need: she has to ride last.
+  - ideas: flames-are-a-lift-stop-only-water-ends, door-in-the-shaft-sieves-the-lift, twist-order, twist-undo
+  - features: ent:door ent:elevator ent:firewall ent:lever ent:plate opt:elevator:loop opt:heavy-plate opt:invert:door
 
 ## 3 players — campaign (30)
 
