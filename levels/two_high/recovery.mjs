@@ -274,6 +274,96 @@ const cases = {
       yield* endWater(c);
     },
   },
+  'Fire and Water go on over the second bridge as soon as the stone has fallen': {
+    earth: function* (c) {
+      yield* earthPost(c);
+      yield* go(c, 17.5);                                   // off Air's head
+      yield* go(c, 21);                                     // to the lava: no Fire
+      yield* until(c, () => P(c, 'water').y > 14 * TILE && P(c, 'fire').y > 14 * TILE, 0, 4000, 'Fire and Water back down');
+      yield* waitFlag(c, 'liftWUp');
+      yield* go(c, 16);                                     // back through the tunnel
+      yield* dropP1(c);
+      yield* go(c, 9);
+      yield* riderLift(c, 'liftE');
+      yield* waitFlag(c, 'tower3E');
+      yield* endEarth(c);
+    },
+    air: function* (c) {
+      yield* waitFlag(c, 'towerE');
+      yield* dropP1(c);
+      yield* airFetch(c);
+      yield* until(c, () => P(c, 'water').y > 14 * TILE && P(c, 'fire').y > 14 * TILE, 0, 4000, 'Fire and Water back down');
+      yield* dropP1(c);                                     // from the east bank, back into the pit hall
+      yield* airLift(c, 'fire', 'liftF');
+      yield* until(c, () => P(c, 'fire').x > 5.6 * TILE, 0, 300, 'Fire off her head'); yield* go(c, 3);
+      yield* dropP1(c);
+      yield* airLift(c, 'water', 'liftW');
+      yield* go(c, 2.5);
+      yield* waitFlag(c, 'towerE2');
+      yield* until(c, () => below({ me: P(c, 'earth'), bottom: P(c, 'earth').y + 30 }) && P(c, 'earth').x < 10 * TILE, 0, 3000, 'Earth back down');
+      yield* dropP1(c);
+      yield* airLift(c, 'earth', 'liftE');
+      yield* towerP1(c);
+      c.flag('tower3E');
+      yield* endAir(c);
+    },
+    fire: function* (c) {
+      yield* waitFlag(c, 'waterUpE');
+      yield* towerP1(c); c.flag('towerE');
+      yield* until(c, () => P(c, 'water').x > 20.5 * TILE, 0, 1200, 'Water through');
+      yield* go(c, 21); c.flag('fireThroughE');
+      yield* waitFlag(c, 'waterUp2E');
+      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'Water to put out the flames');
+      yield* go(c, 28.5);
+      yield* interact(c);
+      yield* until(c, () => on(c, 'seat'), 0, 300, 'the stone on its seat');
+      yield* until(c, () => c.ent('trapdoor').s.open === 0, 0, 300, 'the trapdoor shut');
+      yield* go(c, 36);                                     // the mistake: on over the second bridge with Water
+      c.flag('ffOver');
+      yield* until(c, () => P(c, 'earth').x > 20.5 * TILE && P(c, 'earth').y < 11 * TILE, 0, 4000, 'Earth at the lava');
+      yield* go(c, 33, { max: 300 });                       // back: alone, the second bridge is a shaft
+      yield* until(c, () => below(c), 0, 300, 'down');
+      yield* go(c, 8);
+      yield* riderLift(c, 'liftF');
+      yield* go(c, 6);
+      yield* waitFlag(c, 'waterUpW');
+      yield* towerP1(c); c.flag('towerE2');
+      yield* until(c, () => P(c, 'water').x > 21.5 * TILE, 0, 1200, 'Water through');
+      yield* go(c, 21);
+      c.flag('fireAt21');
+      yield* waitFlag(c, 'waterUp3');
+      yield* go(c, 28.5);                                   // Water over again
+      yield* waitFlag(c, 'waterOffE');
+      yield* endFire(c);
+    },
+    water: function* (c) {
+      yield* go(c, 4.5);
+      yield* mount(c, 'fire', -1); c.flag('waterUpE');
+      yield* waitFlag(c, 'towerE'); yield* offP1(c);
+      yield* until(c, () => open(c, 'gate', 32), 0, 3000, 'the gate');
+      yield* go(c, 22);
+      yield* waitFlag(c, 'fireThroughE'); yield* mount(c, 'fire', 1); c.flag('waterUp2E');
+      yield* until(c, () => P(c, 'fire').x > 25.5 * TILE && P(c, 'fire').vx === 0, 0, 900, 'Fire at the flames');
+      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 120, 'her hand on the flames');
+      yield* waitFlag(c, 'ffOver');
+      yield* go(c, 37.6);                                   // off his head, home: too early
+      yield* until(c, () => P(c, 'fire').y > 14 * TILE, 0, 4000, 'Fire gone back down');
+      yield* go(c, 33, { max: 300 });
+      yield* until(c, () => below(c), 0, 300, 'down');
+      yield* go(c, 15);
+      yield* waitFlag(c, 'liftFUp');
+      yield* riderLift(c, 'liftW');
+      yield* go(c, 4.4);
+      yield* climb(c, 'fire'); c.flag('waterUpW');
+      yield* waitFlag(c, 'towerE2'); yield* offP1(c);
+      yield* go(c, 22);
+      yield* waitFlag(c, 'fireAt21');
+      yield* mount(c, 'fire', 1); c.flag('waterUp3');
+      yield* until(c, () => P(c, 'fire').x > 27.5 * TILE && P(c, 'fire').vx === 0, 0, 900, 'the far bank');
+      yield* go(c, 29.4); c.flag('waterOffE');
+      yield* endWater(c);
+    },
+  },
 };
 
 let failed = 0;
