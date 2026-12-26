@@ -75,14 +75,15 @@ export function* airFirstRide(c) {
   // the bus is empty: when Fire's clock runs out the wind dies and Air sinks to the foot
   yield* until(c, () => !windOn(c) && c.me.grounded === 1 && feet(c, 'air') > 19.9, 0, FOREVER, 'back at the foot');
   yield* go(c, 16, { tol: 3 });
+  yield* jump(c, 0);                                   // her gem in the bay's roof
   c.flag('air-waiting');
 }
 export function* airSecondRide(c) {
   yield* until(c, () => onHead(c, 'fire', 'earth') && onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth and Fire aboard');
   yield* go(c, BAY, { tol: 3 });
   yield* airRide(c, 'fire', 'stack2');
-  yield* until(c, () => upstairs(c, 'fire') && c.player('earth').x >= 22 * TILE, 0, 1200, 'Fire and Earth off');
-  yield* until(c, () => c.tx >= HALL, IN_RIGHT, 300, 'Air through the stop');   // alone, she bobs level with it
+  yield* until(c, () => c.player('earth').x < 27 * TILE && c.player('earth').y < 4 * TILE, 0, 1200, 'Fire and Earth off and into the gallery');
+  yield* until(c, () => c.tx >= 27.9, IN_RIGHT, 300, 'Air through the stop');   // alone, she bobs level with it
   yield* toGallery(c, HOME.air);
 }
 
@@ -104,6 +105,8 @@ export function* earthSetsTheStone(c) {
   yield* alight(c);
   yield* go(c, 31, { tol: 3 });
   yield* until(c, () => c.ent('stone').s.x >= 35 * TILE - 1, IN_RIGHT, 600, 'the stone onto the scale');
+  yield* go(c, 30, { tol: 3 });
+  yield* jump(c, 0);                                   // his gem, on the way back to the stairs
   yield* go(c, 28, { tol: 3 });
   yield* drop(c);
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE - 1, 0, 300, 'down the back stairs');
@@ -125,6 +128,8 @@ export function* waterBoard(c) {
 }
 export function* waterToAlcove(c) {
   yield* alight(c);
+  yield* go(c, 29, { tol: 3 });
+  yield* jump(c, 0);                                   // her gem high over the landing
   yield* go(c, 30, { tol: 3 });
   yield* jump(c, 1, { hold: 30, steerUntil: 31.5 });   // up onto the ledge, out of Earth's way
   yield* until(c, () => c.ent('alcove_gate').s.open >= 30, 0, FOREVER, 'the stone on the scale');
@@ -150,6 +155,8 @@ export function* fireBoard(c) {
   yield* mount(c, 'earth', -1);
 }
 export function* fireUp(c) {
+  yield* until(c, () => parked(c, 'fire'), 0, 600, 'Fire parked level with the stop');
+  yield* jump(c, 0, { hold: 12 });                     // his gem, in the top of the warm air
   yield* alight(c);
   yield* toGallery(c, HOME.fire);
 }
