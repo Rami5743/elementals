@@ -2,7 +2,7 @@
   "id": "stowaway",
   "name": "Stowaway",
   "order": 490,
-  "description": "The hatches open only for something heavy with someone on top.",
+  "description": "Every way down opens only for something heavy with Fire on top.",
   "supports": [
     [
       "fire",
@@ -11,28 +11,28 @@
   ],
   "parTicks": 3600,
   "hints": [
-    "A hatch with two plates wants something heavy on the floor and someone standing on top of it.",
-    "The stone is heavy too. Fire can ride it, but only once the shutter in its shaft is open.",
-    "Ride Earth down; Fire flies up to throw the lever while Earth pushes the stone into the pit; Fire rides the stone down, flies back to the middle, and rides Earth down."
+    "A trapdoor with two plates wants something heavy on the floor and someone standing on top of it. A stone is heavy.",
+    "Fire is the only one who can stand on top, and the only one the wind lifts: he always goes down first and comes back up.",
+    "Fire rides each stone down, flies back up and rides Earth down. Upstairs the lever must stay on until Earth is down; then Fire flies up once more to turn it off."
   ],
   "tiles": [
     "########################################",
     "########################################",
-    "###.....................################",
-    "###.....................################",
-    "###.....................################",
-    "###.....................################",
+    "###.........................############",
+    "###.........................############",
+    "###.........................############",
+    "###.........................############",
     "###.####.LLLL#######.###################",
     "###.####.###########.###################",
     "###.####.##########..###################",
-    "###......................###############",
-    "###......................###############",
-    "###......................###############",
-    "###.####.######....###.#################",
-    "###.####.######....###.#################",
-    "###.####.######....###.#################",
-    "###.####.######....###.#################",
-    "###.####...............#################",
+    "###........................#############",
+    "###........................#############",
+    "###........................#############",
+    "###.####.######..........#.#############",
+    "###.####.######....#######.#############",
+    "###.####.######....#######.#############",
+    "###.####.######....#######.#############",
+    "###.####...................#############",
     "###.###..###############################",
     "###................#####################",
     "###................#####################",
@@ -41,7 +41,7 @@
   ],
   "spawns": {
     "earth": [
-      15,
+      27,
       5
     ],
     "fire": [
@@ -55,11 +55,18 @@
       "type": "lever",
       "x": 7,
       "y": 5,
+      "on": true,
       "targets": [
         "hatch",
         "lid",
         "shutter"
       ]
+    },
+    {
+      "id": "stoneA",
+      "type": "boulder",
+      "x": 20,
+      "y": 7
     },
     {
       "id": "feet",
@@ -69,7 +76,8 @@
       "weight": "heavy",
       "targets": [
         "hatch",
-        "lid"
+        "lid",
+        "cell"
       ]
     },
     {
@@ -81,6 +89,15 @@
         "hatch",
         "lid"
       ]
+    },
+    {
+      "id": "cell",
+      "type": "door",
+      "x": 25,
+      "y": 2,
+      "w": 1,
+      "h": 4,
+      "invert": true
     },
     {
       "id": "hatch",
@@ -142,15 +159,6 @@
       ]
     },
     {
-      "id": "tunnelGale",
-      "type": "fan",
-      "x": 22,
-      "y": 12,
-      "w": 1,
-      "h": 5,
-      "strength": 2
-    },
-    {
       "id": "drop1",
       "type": "door",
       "x": 15,
@@ -181,6 +189,15 @@
       "y": 12,
       "w": 1,
       "h": 1
+    },
+    {
+      "id": "tunnelGale",
+      "type": "fan",
+      "x": 26,
+      "y": 12,
+      "w": 1,
+      "h": 5,
+      "strength": 2
     },
     {
       "id": "stone",
@@ -273,13 +290,6 @@
       "element": "fire",
       "x": 4,
       "y": 5
-    },
-    {
-      "id": "gem_earth",
-      "type": "gem",
-      "element": "earth",
-      "x": 21,
-      "y": 9
     },
     {
       "id": "exit_fire",
