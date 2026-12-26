@@ -144,7 +144,7 @@
       "x": 14,
       "y": 12,
       "w": 6,
-      "duration": 40
+      "duration": 360000
     },
     {
       "type": "freezepad",
@@ -167,22 +167,22 @@
     {
       "type": "gem",
       "id": "gemA",
-      "x": 18,
+      "x": 20,
       "y": 4,
       "element": "air"
     },
     {
       "type": "gem",
       "id": "gemW",
-      "x": 17,
-      "y": 11,
+      "x": 35,
+      "y": 9,
       "element": "water"
     },
     {
       "type": "gem",
       "id": "gemF",
-      "x": 25,
-      "y": 10,
+      "x": 28,
+      "y": 9,
       "element": "fire"
     },
     {
