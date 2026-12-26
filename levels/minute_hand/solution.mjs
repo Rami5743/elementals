@@ -1,94 +1,78 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Minute Hand: the dial (a crate on a slow shuttle in the slot at the top) moves only while Air
+// holds the crank in the loft. Mark B opens the gate past the lake, mark A (with the torch) Air's
+// hatch down. Water wades through on B and freezes the lake from the far side, Fire walks the ice
+// and lights the torch, and only then does Air turn the hand on to A, shutting the gate behind
+// the others, and come down himself.
+import { IN_INTERACT, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const on = (c, id) => c.ent(id).s.on === 1;
+const gateOpen = (c) => c.ent('gate').s.open >= 40;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Ride the breeze up the left shaft and step out onto the loft floor. */
+function* upToLoft(c) {
+  yield* go(c, 2.5);
+  yield* until(c, () => c.bottom < 7 * TILE - 6, 0, 600, 'the breeze to lift me');
+  yield* until(c, () => c.tx > 4.2 && c.me.grounded === 1, IN_RIGHT, 300, 'to step onto the loft floor');
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const air = function* (c) {
+  yield* upToLoft(c);
+  yield* go(c, 8);
+  yield* until(c, () => c.has('waterAtGate'), 0, 1200, 'Water at the gate');
+  // Turn the hand towards B, and let go while it is on the mark.
+  yield* until(c, () => on(c, 'markB'), IN_INTERACT, 2000, 'the hand to reach B');
+  for (let i = 0; i < 40; i++) yield IN_INTERACT; // into the middle of the mark
+  // Gate open. Wait for both partners to be through and the torch lit.
+  yield* until(c, () => c.has('fireThrough'), 0, 3000, 'Fire through the gate');
+  yield* until(c, () => on(c, 'markA'), IN_INTERACT, 2000, 'the hand to reach A');
+  yield* until(c, () => c.ent('hatch').s.open >= 30, 0, 300, 'the hatch to open');
+  yield* go(c, 18);
+  yield* jump(c, 0); // Air's gem, up under the loft roof
+  yield* go(c, 28);
+  yield* until(c, () => c.bottom >= 12 * TILE && c.me.grounded === 1, 0, 300, 'to land in the far hall');
+  yield* go(c, 30);
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const water = function* (c) {
+  yield* go(c, 17); // wading; her gem hangs over the lake
+  yield* go(c, 21);
+  c.flag('waterAtGate');
+  yield* until(c, () => gateOpen(c), 0, 2000, 'the gate to open');
+  yield* go(c, 36); // the freeze pad, at the far end of the hall
+  c.flag('waterOnPad');
+  yield* until(c, () => c.has('fireOffIce'), 0, 2000, 'Fire off the ice');
+  yield* go(c, 32);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const fire = function* (c) {
+  yield* go(c, 12);
+  yield* until(c, () => c.has('waterOnPad') && on(c, 'lake'), 0, 3000, 'the lake to freeze');
+  yield* go(c, 21);
+  c.flag('fireOffIce');
+  yield* until(c, () => gateOpen(c), 0, 600, 'the gate');
+  yield* go(c, 25);
+  yield* jump(c, 0); // the torch and Fire's gem
+  c.flag('fireThrough');
+  yield* go(c, 31);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'air'],
+      scripts: { fire, water, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,air': {
+      air: 'Rides the breeze to the loft, the only place the dial can be turned; stops the hand on B, then turns it on to A and comes down the hatch last.',
+      water: 'Wades the lake under the low roof, goes through the gate on B, and freezes the lake from the far side for Fire.',
+      fire: 'Walks the ice once Water is on the pad, and lights the torch that, with mark A, opens Air\'s hatch.',
     },
   },
 };
