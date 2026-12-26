@@ -1,0 +1,145 @@
+{
+ "id": "inchworm",
+ "name": "Inchworm",
+ "order": 495,
+ "description": "The bridge carries the stone only while it shuts.",
+ "supports": [
+  [
+   "fire",
+   "air"
+  ]
+ ],
+ "parTicks": 4500,
+ "hints": [
+  "Watch the stone while the bridge opens and while it shuts: it only moves one way.",
+  "Each touch of the turbine is one stroke. A stroke longer than the stone is from the end drops it where it stands.",
+  "Fire stands out past the stone; one short stroke drops him into the lava and carries the stone out over him. A second, long one drops it."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "#.......#........................#######",
+  "#.......#........................#######",
+  "#................................#######",
+  "#..####.......................##########",
+  "#..####.........#.................#..###",
+  "#..####.........#.................#..###",
+  "#..####..............................###",
+  "#..####.........#===============########",
+  "#...............#...............########",
+  "#...............#LLLLLLLLLLLLLLL########",
+  "#..=============########################",
+  "#...............########################",
+  "##LLLLLLLLLLLLLL########################",
+  "########################################"
+ ],
+ "spawns": {
+  "air": [
+   4,
+   10
+  ],
+  "fire": [
+   6,
+   10
+  ]
+ },
+ "entities": [
+  {
+   "id": "bridge",
+   "type": "door",
+   "x": 7,
+   "y": 11,
+   "w": 23,
+   "h": 1
+  },
+  {
+   "id": "turbine",
+   "type": "turbine",
+   "x": 5,
+   "y": 8,
+   "duration": 70,
+   "targets": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "lift",
+   "type": "elevator",
+   "x": 1,
+   "y": 18,
+   "w": 2,
+   "path": [
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     11
+    ]
+   ],
+   "mode": "loop",
+   "pause": 60,
+   "speed": 2
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "id": "plate",
+   "type": "plate",
+   "x": 33,
+   "y": 14,
+   "weight": "heavy",
+   "targets": [
+    "gate"
+   ]
+  },
+  {
+   "id": "gate",
+   "type": "door",
+   "x": 30,
+   "y": 8,
+   "h": 3
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 32,
+   "y": 9
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 36,
+   "y": 13
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 35,
+   "y": 12
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "sign",
+   "x": 10,
+   "y": 8,
+   "text": "The bridge carries what is on it only while it shuts."
+  }
+ ]
+}

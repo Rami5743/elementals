@@ -22241,3 +22241,48 @@ Entities:
   X  exit_15      exit       at (25,2)  air
   X  exit_16      exit       at (26,2)  water
 ```
+
+## Inchworm (`inchworm`) — 2p, core `drawbridge-ratchet-inches-the-load-out-stroke-by-stroke`
+
+```
+Inchworm (inchworm) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  #....T..#.....*...............D..#######
+ 9  #.......#.....................D.X#######
+10  #...@.@.......................D.X#######
+11  #..####DDDDDDDDDDDDDDDDDDDDDDD##########
+12  #..####.........#.................#*.###
+13  #..####.........#.................#.X###
+14  #..####..........................p..X###
+15  #..####.........#===============########
+16  #...............#...............########
+17  #...........O...#LLLLLLLLLLLLLLL########
+18  #EE=============########################
+19  #...............########################
+20  ##LLLLLLLLLLLLLL########################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (4,10)  fire (6,10)
+Entities:
+  D  bridge       door       at (7,11)  23x1  <- turbine
+  T  turbine      turbine    at (5,8)  -> bridge  duration 70
+  E  lift         elevator   at (1,18)  2x1  mode loop  speed 2  pause 60  path (1,18)-(1,11)
+  O  stone        boulder    at (12,17)
+  p  plate        plate      at (33,14)  -> gate  weight heavy
+  D  gate         door       at (30,8)  1x3  <- plate
+  X  exit_6       exit       at (32,9)  air
+  X  exit_7       exit       at (36,13)  fire
+  *  gem_8        gem        at (35,12)  fire
+  *  gem_9        gem        at (14,8)  air
+  "  sign_10      sign       at (10,8)  "The bridge carries what is on it only while it shuts."
+```
