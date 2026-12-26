@@ -1,13 +1,13 @@
 # Tare — resume notes
 
 ## Design
-One key tile carries a light plate and a heavy plate, so it reads three ways (nothing / light / heavy) and each reading opens a different door; a tower weighs only what its foot weighs, so Earth riding on Water reads light and Water riding on Earth reads heavy. Fire, Water, Earth; motor off.
+A scale (a light plate and a heavy plate on the same four tiles) lies before a gate over a sludge sill: the gate opens on a light reading and is vetoed by a heavy one, and the same heavy reading opens the store door far across, where Water's freeze pad is; so Earth (heavy) can pass the gate only riding a light partner's head, and whoever holds the store open cannot leave. Fire crosses the roofed pool on Water's ice and must light the torch over there (a permanent light input to the gate), because only then can Water come back through the gate for Earth.
 
 ## What passes
-Nothing built yet: design in progress (no level.json).
+level.json validates (`node kit.mjs show tare`). Generator: scratchpad tare/gen.mjs (rebuild from this file if lost).
 
 ## What fails
-n/a
+No solution yet.
 
 ## Next
-Fix the door wiring on paper, then scaffold with `node kit.mjs new "Tare"` and write the generator.
+Write solution.mjs (scripts): W through gate, E on scale, W to pad, E off, F over ice + torch, E on, W back, E rides W.
