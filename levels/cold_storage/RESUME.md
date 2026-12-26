@@ -7,7 +7,7 @@ Earth + Water: two lakes in a one-tile tunnel, each ice only while Water stands 
 check: no problems, 31.3 s, 2/2 gems, three shortcuts fail, both co-op tests pass.
 
 ## Fails
-check: no problems; recovery.mjs passes; novelty PASS (invented). Remaining: build + catalog commit, review checklist.
+Nothing: check no problems, recovery passes, novelty PASS (invented), audit ok, build + catalog run.
 
 ## Next
-Run tools/build.mjs and tools/catalog.mjs, commit generated files, final push.
+Finished. Possible follow-up: a playtest of the cell hops.

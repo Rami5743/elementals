@@ -4965,6 +4965,40 @@
   ]
  },
  {
+  "id": "cold_storage",
+  "name": "Cold Storage",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+earth"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "mind",
+  "core": "one-freezer-two-lakes-she-changes-cells-only-while-the-island-plate-is-weighted",
+  "ideas": [
+   "freezer-changes-cells-only-on-the-middle-weight",
+   "freeing-the-stone-shuts-in-the-freezer",
+   "keel-only-a-float-can-press"
+  ],
+  "order": 500,
+  "line": "one freezer for two lakes, who can change from one lake's cell to the other only while something heavy stands on the plate between them.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:wide-door",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "commitment_bureau",
   "name": "Commitment Bureau",
   "source": "mine",
