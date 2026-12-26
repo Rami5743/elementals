@@ -7,11 +7,11 @@ so Earth rides as ballast under every light passenger. Fire drives the first rid
 alcove below, Water the second from a water alcove above, so Water goes first and Earth rides twice.
 
 ## What passes
-level.json validates; spawns safe. Probes (scratchpad) confirm: a lone light rider cannot enter
+check passes: solved in 20.1 s, no gems yet, co-op idle tests pass.
 the stop even holding Right through the rise; every ballasted top rider can.
 
 ## What fails
-`check`: solution.mjs has no scripts for this group (starter solution still in place).
+Too short (20.1 s; aim 30 with a real extra phase). No gems, no shortcuts, no recovery.mjs yet.
 
 ## Next
-Write solution.mjs (companions or scripts), then shortcuts: light rider alone, Fire boards his own ride.
+Design the extra phase; gems via tools/gem-spots.mjs; shortcut scripts; recovery.mjs.
