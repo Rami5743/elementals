@@ -10,8 +10,12 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
-  "hints": [],
+  "parTicks": 3000,
+  "hints": [
+    "Watch the gate when Earth steps onto the scale, and the store door far across.",
+    "The scale weighs only feet: whoever rides on a partner's head is not weighed.",
+    "Earth keeps the store open while Water freezes the pool for Fire. Fire lights the torch, so Water can come back through the gate and carry Earth out on her head."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -120,6 +124,33 @@
       "y": 17,
       "w": 5,
       "duration": 480
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 13,
+      "text": "The scale weighs only feet."
+    },
+    {
+      "id": "gemFire",
+      "type": "gem",
+      "element": "fire",
+      "x": 13,
+      "y": 13
+    },
+    {
+      "id": "gemEarth",
+      "type": "gem",
+      "element": "earth",
+      "x": 14,
+      "y": 13
+    },
+    {
+      "id": "gemWater",
+      "type": "gem",
+      "element": "water",
+      "x": 38,
+      "y": 13
     },
     {
       "type": "exit",

@@ -37,6 +37,10 @@ export function* waterToPad(c) {
 /** Hold the pad until Fire is over, then out of the store when Earth opens it. */
 export function* waterOut(c) {
   yield* until(c, () => c.has('fAcross'), 0, 3000, 'Fire to cross the ice');
+  if (!c.ent('gemWater').s.gone) {                          // the gem up in the corner of the store
+    yield* go(c, 38);
+    yield* jump(c, 0, { hold: 20 });
+  }
   yield* until(c, () => open(c, 'store', 100), 0, 3000, 'the store door again');
   yield* hopStore(c, -1);
   c.flag('wOut');
@@ -57,6 +61,7 @@ export const water = function* (c) {
   yield* go(c, 11);                                         // her feet on the scale: light, Earth rides
   yield* until(c, () => gateOpen(c), 0, 200, 'the gate with Earth aboard');
   yield* hopSill(c, 1, 6);
+  yield* until(c, () => c.has('eGem'), 0, 300, 'Earth to jump for his gem');
   yield* go(c, 16);
   yield* until(c, () => c.has('eOff'), 0, 600, 'Earth to step off');
   yield* go(c, 26);
@@ -81,7 +86,10 @@ export const earth = function* (c) {
   yield* until(c, () => c.player('water').x - c.me.x < T(1.1), IN_RIGHT, 300, 'Earth beside Water');
   yield* climbAboard(c, 'water');
   c.flag('eAboard');
-  yield* rideAlong(c, 'water', () => c.player('water').x > T(14.6) && c.player('water').grounded === 1, 1200);
+  yield* rideAlong(c, 'water', () => c.player('water').x > T(13.4) && c.player('water').grounded === 1, 1200);
+  yield* until(c, () => c.tx >= 14.1, IN_RIGHT, 30, 'Earth over his gem');
+  yield* jump(c, 0, { hold: 30 });                          // off Water's head: the gem under the roof
+  c.flag('eGem');
   yield* go(c, 15);
   c.flag('eOff');
 };
@@ -92,6 +100,8 @@ export const fire = function* (c) {
   yield* go(c, 11);
   yield* until(c, () => gateOpen(c), 0, 200, 'the gate for Fire');
   yield* hopSill(c, 1);
+  yield* go(c, 13);
+  yield* jump(c, 0, { hold: 30 });                          // the gem under the roof
   yield* go(c, 16);
   yield* jump(c, 0, { hold: 12 });                          // touch the torch
   yield* until(c, () => c.ent('torch').s.on === 1, 0, 60, 'the torch');
