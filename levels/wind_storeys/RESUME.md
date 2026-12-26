@@ -26,11 +26,12 @@ then dive down inside the clock to make the calm that drops them home.
   run-down, and Earth's dive + the fall inside the clock.
 
 ## What passes
-level.json validates; the solution runs and check reports no problems (18.3 s, par 60 s, no gems yet).
+Two rounds now: round 1 Air goes up alone to spin the turbine that opens the kiln (Fire lights the
+torch that opens Earth's post room) and Earth's first calm brings her back down; round 2 is the core.
+check: no problems, 24.4 s, no gems yet.
 
 ## What fails
-Too short (18.3 s, under the 20 s floor and the 30 s aim). No gems, NOTES, meta, shortcuts, recovery.
+No gems, NOTES, meta, shortcuts, recovery yet. Under 30 s.
 
 ## Next
-Add a real second phase (candidate: the stone as a second calm), gems via tools/gem-spots.mjs,
-shortcuts (Earth waits on the calm; Air holds the niche gate; Fire rides alone), then NOTES/meta.
+Gems via node tools/gem-spots.mjs wind_storeys; shortcuts; measure the dive window; NOTES/meta.

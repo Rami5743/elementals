@@ -30,6 +30,14 @@ export function* dropDownShaft(c, what) {
 }
 
 export const fire = function* (c) {
+  // Round 1: the kiln opens only once Air has spun the turbine up in the crawl.
+  yield* until(c, () => c.ent('kiln_door').s.open >= 64, 0, 1200, 'the kiln door');
+  yield* go(c, 4, { noHop: true });
+  yield* until(c, () => c.ent('torch').s.on === 1, IN_LEFT, 60, 'the torch');
+  yield* waitFlag(c, 'air_down');
+  yield* go(c, 17);
+  yield* until(c, () => !calmOn(c), 0, 600, 'the wind back');
+  // Round 2: up first, so that Air can come up under him.
   yield* rideTo(c, 8.2, 'fire to the top of the middle wind');
   c.flag('fire_waiting');
   yield* until(c, () => c.bottom / T <= 2.0, 0, 600, 'Air to carry fire up');
@@ -42,29 +50,43 @@ export const fire = function* (c) {
   c.flag('fire_out');
   yield* until(c, () => calmOn(c) && feet(c, 'air') > 5, 0, 1200, 'the calm');
   yield* dropDownShaft(c, 'fire down the dead shaft');
-  yield* go(c, 24, { noHop: true });
+  yield* go(c, 25, { noHop: true });
 };
 
 export const air = function* (c) {
+  // Round 1: up alone, spin the turbine for the kiln, back into the shaft, down in Earth's calm.
+  yield* rideTo(c, 2.0, 'air up the shaft');
+  yield* until(c, () => c.ent('turbine').s.on === 1, IN_RIGHT, 120, 'the turbine');
+  yield* until(c, () => inShaft(c, 'air'), IN_LEFT, 120, 'air back into the shaft');
+  c.flag('air_top1');
+  yield* until(c, () => calmOn(c), 0, 1200, 'the first calm');
+  yield* until(c, () => c.bottom / T >= 19.9 && c.me.grounded === 1, 0, 300, 'air down the dead shaft');
+  yield* go(c, 20, { tol: 3, noHop: true });
+  c.flag('air_down');
+  // Round 2: under Fire, and carry him to the clock.
   yield* waitFlag(c, 'fire_waiting');
   yield* rideTo(c, 2.9, 'air carrying fire up');
   yield* waitFlag(c, 'fire_out');
   yield* until(c, () => calmOn(c), 0, 3000, 'the calm');
   yield* until(c, () => c.bottom / T >= 19.9 && c.me.grounded === 1, 0, 300, 'air down the dead shaft');
-  yield* go(c, 27, { noHop: true });
+  yield* go(c, 28, { noHop: true });
 };
 
 export const earth = function* (c) {
+  yield* waitFlag(c, 'air_top1');
+  yield* go(c, 18, { tol: 4, noHop: true });          // the calm: Air drops out of the top breeze
+  yield* waitFlag(c, 'air_down');
+  yield* go(c, 14, { noHop: true });                   // off the calm, out of Fire's way
   yield* waitFlag(c, 'fire_up');
   yield* rideTo(c, 14.2, 'earth to the top of the strong wind');
   yield* until(c, () => c.me.grounded === 1 && c.tx < 18.5, IN_LEFT, 200, 'earth onto his storey');
-  yield* go(c, 16, { noHop: true });
+  yield* go(c, 15, { noHop: true });
   yield* waitFlag(c, 'fire_out');
   yield* diveToCalm(c);
   yield* until(c, () => c.player('fire').inDoor && c.player('air').inDoor, 0, 900, 'both home');
   yield* rideTo(c, 14.2, 'earth back up');
   yield* until(c, () => c.me.grounded === 1 && c.tx < 18.5, IN_LEFT, 200, 'earth onto his storey');
-  yield* go(c, 12, { noHop: true });
+  yield* go(c, 13, { noHop: true });
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
