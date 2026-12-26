@@ -63,7 +63,11 @@ export function* waterGoesHome(c) {
   yield* until(c, () => doorShut(c, 'door_a'), 0, 3000, 'Earth to leave the island plate');      // shut in a third time
   yield* until(c, () => doorOpen(c, 'door_a'), 0, 3000, 'Earth on the home plate');
   yield* go(c, 26.6);
-  yield* dropOutOfCell(c, 1, 4.2);
+  yield* dropOutOfCell(c, 1, 6);
+  yield* until(c, () => c.tx <= 4.5, IN_LEFT, 120, 'into the exit room');
+  yield* wait(c, 3);
+  yield* until(c, () => c.ent('gem_water').s.gone === 1, IN_JUMP, 40, 'her gem over the gate');
+  yield* until(c, () => c.me.grounded === 1, 0, 90, 'land');
   yield* until(c, () => c.tx <= 3.6, IN_LEFT, 120, 'step into her door');
   yield* until(c, () => c.me.inDoor === 1, 0, 120, 'stand in the door');
 }
@@ -91,8 +95,11 @@ export function* earthHoldsTheIsland(c) {
 export function* earthLetsHerOut(c) {
   yield* go(c, 7.5, { max: 1200 });                    // home over the first ice; her door shuts behind him
   yield* until(c, () => c.player('water').x > T(26.8), 0, 600, 'Water out of cell A');
-  yield* go(c, 3.2);
-  yield* until(c, () => c.tx <= 2.6, IN_LEFT, 120, 'step into his door');
+  yield* go(c, 1.5);
+  yield* wait(c, 3);
+  yield* until(c, () => c.ent('gem_earth').s.gone === 1, IN_JUMP, 40, 'his gem in the corner');
+  yield* until(c, () => c.me.grounded === 1, 0, 90, 'land');
+  yield* until(c, () => c.tx >= 2.4, IN_RIGHT, 120, 'step into his door');
   yield* until(c, () => c.me.inDoor === 1, 0, 120, 'stand in the door');
 }
 const earth = function* (c) {
@@ -102,12 +109,50 @@ const earth = function* (c) {
   yield* earthLetsHerOut(c);
 };
 
+// ---------- shortcuts that must fail ----------
+/** Earth does not wait for the ice: he pushes the stone straight into the first lake. */
+const earthPushesIntoWater = function* (c) {
+  yield* until(c, () => c.player('water').x > T(12), 0, 600, 'Water ahead');
+  yield* until(c, () => stone(c).x >= T(21.97), IN_RIGHT, 1500, 'push the stone over the first lake');
+};
+/** Water stands in her far cell's doorway as the stone leaves the island, then goes home free;
+ *  Earth races the thaw: stone into the keel and home over both lakes. */
+const waterHoldsDoorB = function* (c) {
+  yield* waterToCellA(c);
+  yield* waterAtoB(c);
+  yield* until(c, () => stone(c).x > T(22.1), 0, 3000, 'the stone to start moving');
+  yield* until(c, () => c.tx <= 36.0, IN_LEFT, 60, 'step into the doorway');
+  yield* wait(c, 40);
+  yield* until(c, () => c.tx <= 33.6, IN_LEFT, 200, 'out of the cell');
+  yield* dropOutOfCell(c, -1, 6);
+  yield* until(c, () => c.tx <= 3.6, IN_LEFT, 300, 'into her door');
+  yield* until(c, () => c.me.inDoor === 1, 0, 600, 'stand in the door');
+};
+const earthRacesHome = function* (c) {
+  yield* earthStoneToIsland(c);
+  yield* earthStoneToKeel(c);
+  yield* go(c, 3.2, { max: 1500 });
+  yield* until(c, () => c.tx <= 2.6, IN_LEFT, 120, 'step into his door');
+  yield* until(c, () => c.me.inDoor === 1, 0, 600, 'stand in the door');
+};
+/** After the keel Earth walks straight home, leaving Water shut in the far cell. */
+const waterWaitsInB = function* (c) {
+  yield* waterToCellA(c);
+  yield* waterAtoB(c);
+  yield* waterBtoA(c);
+  yield* waterGoesHome(c);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['water', 'earth'],
     scripts: { water, earth },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Earth pushes the stone over the first lake without waiting for the ice', scripts: { water, earth: earthPushesIntoWater }, maxTicks: 2000 },
+      { name: 'Water stands in her far doorway as the stone leaves and goes home while Earth races the thaw', scripts: { water: waterHoldsDoorB, earth: earthRacesHome } },
+      { name: 'Earth walks straight home after the keel, leaving Water shut in the far cell', scripts: { water: waterWaitsInB, earth: earthRacesHome } },
+    ],
   }],
   roles: {
     'water,earth': {

@@ -9,7 +9,7 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3900,
   "hints": [
     "Earth crosses a lake only while it is ice, and only Water standing on that lake's pad makes ice. Her pads are in cells.",
     "The cell doors stand open while something heavy is on a plate: the stone, or Earth. Take it away and she is shut in, on her pad, and the ice holds.",
@@ -147,6 +147,20 @@
       "targets": [
         "lake_2"
       ]
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "x": 1,
+      "y": 12,
+      "element": "earth"
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "x": 4,
+      "y": 12,
+      "element": "water"
     },
     {
       "id": "keel",
