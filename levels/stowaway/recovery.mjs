@@ -76,7 +76,8 @@ const cases = {
       c.flag('stoneADown');
       yield* fireFliesUp(c, 'fireUp1');
       yield* fireDropsIntoUpperPit(c, 'earthInUpperPit');
-      yield* jump(c, -1, { hold: 14, steerUntil: 17.5 });
+      yield* jump(c, -1, { hold: 5, steerUntil: 19 });
+      yield* go(c, 12, { max: 900 });                      // out of Earth's way, through the low passage
       c.flag('fireUp2');                                   // lets Earth push at once
       yield* until(c, () => pitHeld(c), 0, 2000, 'Earth to load the pit');
       yield* fireTallGaleUp(c);                             // the pit gale is still: the tall one instead
@@ -114,7 +115,7 @@ const cases = {
       yield* fireFliesUp(c, 'fireUp1');
       yield* fireDropsIntoUpperPit(c, 'earthInUpperPit');
       c.flag('fireUp2');
-      yield* jump(c, -1, { hold: 14, steerUntil: 17.5 });
+      yield* jump(c, -1, { hold: 5, steerUntil: 19 });
       yield* go(c, 9, { max: 900 });
       yield* until(c, () => pitHeld(c), 0, 2000, 'the stone in the pit');
       yield* dropIn(c, -1, 11, 'Fire onto the shut shutter');
@@ -161,7 +162,7 @@ const cases = {
       yield* fireFliesUp(c, 'fireUp1');
       yield* fireDropsIntoUpperPit(c, 'earthInUpperPit');
       c.flag('bothDown');
-      yield* jump(c, -1, { hold: 14, steerUntil: 17.5 });
+      yield* jump(c, -1, { hold: 5, steerUntil: 19 });
       yield* go(c, 9, { max: 900 });
       yield* until(c, () => c.me.y < 9 * T, IN_LEFT, 300, 'the pit gale to catch Fire');  // straight into the column
       for (let t = 0; t < 400 && c.me.y >= 4 * T; t++) yield 0;
