@@ -9,7 +9,7 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3000,
   "hints": [
     "A trapdoor with two plates wants something heavy on the floor and someone standing on top of it. A stone is heavy.",
     "Fire is the only one who can stand on top, and the only one the wind lifts: he always goes down first and comes back up.",
@@ -290,6 +290,13 @@
       "element": "fire",
       "x": 4,
       "y": 5
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 19,
+      "y": 16
     },
     {
       "id": "exit_fire",

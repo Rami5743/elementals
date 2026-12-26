@@ -105,6 +105,7 @@ export function* earthRides(c) {
 export function* earthLoadsThePit(c) {
   for (let t = 0; t < 600 && !landed(c, 15); t++) yield IN_LEFT | (c.tx > 18.6 && t % 24 < 14 ? IN_JUMP : 0);
   if (!landed(c, 15)) throw new Error('Earth did not drop through the stilts into the tunnel');
+  yield* go(c, 19.5);               // Earth's gem, a step along the tunnel
   yield* waitFlag(c, 'fireUp2');
   yield* until(c, () => stone(c).x <= 8 * T + 1, IN_LEFT, 900, 'the stone into the pit');
   yield* go(c, 11);                 // back out of the pit's mouth
