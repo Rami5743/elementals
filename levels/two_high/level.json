@@ -215,6 +215,34 @@
       "element": "water"
     },
     {
+      "id": "gem_earth",
+      "type": "gem",
+      "x": 24,
+      "y": 15,
+      "element": "earth"
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "x": 16,
+      "y": 8,
+      "element": "air"
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "x": 25,
+      "y": 9,
+      "element": "fire"
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "x": 29,
+      "y": 8,
+      "element": "water"
+    },
+    {
       "type": "sign",
       "x": 1,
       "y": 8,

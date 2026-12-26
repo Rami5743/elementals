@@ -45,6 +45,14 @@ export function* sill(c, x, from = 17.1, takeoff = 18.1) {
   }
   throw new Error(`${c.me.element} did not land after the sill`);
 }
+/** Jump straight up for a gem and land again. */
+export function* jumpFor(c, id) {
+  for (let t = 0; t < 120; t++) {
+    if (t > 4 && c.me.grounded) break;
+    yield t < 20 ? IN_JUMP : 0;
+  }
+  if (!gone(c, id)) throw new Error(`${c.me.element} missed ${id} (at ${c.tx.toFixed(2)},${(c.bottom / TILE).toFixed(2)})`);
+}
 /** Ride the draught up (Air, possibly carrying), then steer out onto the west bank. */
 export function* rideUp(c) {
   yield* until(c, () => c.tx <= 1.6, IN_LEFT, 600, 'into the draught');
@@ -58,6 +66,10 @@ const earth = function* (c) {
   yield* until(c, () => below(c), 0, 200, 'down into the pit hall');
   yield* go(c, 19);                                     // the post: the gate opens
   c.flag('post');
+  yield* waitFlag(c, 'fireThrough');                    // both through: the post can be left
+  yield* go(c, 24);
+  yield* jumpFor(c, 'gem_earth');                       // his gem, high in the pit hall
+  yield* go(c, 19);
   yield* until(c, () => on(c, 'seat') && c.has('airBelow'), 0, 4000, 'the stone, and Air');
   yield* mount(c, 'air', 1);
   c.flag('earthOnAir');
@@ -88,6 +100,9 @@ const air = function* (c) {
   yield* rideUp(c);                                     // the draught lifts Air with Earth on her head
   yield* go(c, 15.4);                                   // the second tower, over the first bridge again
   c.flag('tower2Over');
+  yield* until(c, () => c.player('earth').x > 18 * TILE, 0, 600, 'Earth off her head');
+  yield* go(c, 16);
+  yield* jumpFor(c, 'gem_air');                         // her gem, under the east bank's roof
   yield* waitFlag(c, 'earthOnFire');
   yield* wait(c, 30);
   yield* sill(c, 21, 17.0, 18.1);
@@ -116,6 +131,8 @@ const fire = function* (c) {
   yield* until(c, () => on(c, 'seat'), 0, 300, 'the stone to fall onto its seat');
   c.flag('stoneDown');
   yield* waitFlag(c, 'waterOff2');
+  yield* go(c, 25);
+  yield* jumpFor(c, 'gem_fire');                        // a hop in his own lava
   yield* go(c, 22.5);                                   // back over the lava, to wait for the others
   c.flag('fireWaiting');
   yield* waitFlag(c, 'earthOnFire');
@@ -145,6 +162,8 @@ const water = function* (c) {
   c.flag('waterUp2');
   yield* until(c, () => c.player('fire').x > 25.5 * TILE && c.player('fire').vx === 0, 0, 900, 'Fire at the flames');
   yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 120, 'her hand on the flames');
+  yield* until(c, () => c.player('fire').vx === 0 && c.player('fire').x > 28 * TILE, 0, 300, 'Fire at the button');
+  yield* jumpFor(c, 'gem_water');                       // a hop from Fire's head
   yield* waitFlag(c, 'stoneDown');
   yield* go(c, 29.4);                                   // off his head, beside the shut trapdoor
   c.flag('waterOff2');
