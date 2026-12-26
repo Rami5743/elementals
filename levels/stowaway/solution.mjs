@@ -107,8 +107,7 @@ export function* earthRides(c) {
 }
 /** Down through the stilt hatch, then push the stone along the tunnel into the pit. */
 export function* earthLoadsThePit(c) {
-  yield* go(c, 25);
-  yield* until(c, () => landed(c, 15), 0, 300, 'Earth to drop into the tunnel');
+  yield* until(c, () => landed(c, 15), IN_LEFT, 600, 'Earth to drop through the floor into the tunnel');
   yield* waitFlag(c, 'fireUp');
   yield* until(c, () => stone(c).x <= 8 * T + 1, IN_LEFT, 900, 'the stone into the pit');
   yield* go(c, 11);                 // back out of the pit's mouth
@@ -138,22 +137,33 @@ const earthAlone = function* (c) {
   yield* until(c, () => c.me.y > 8 * T, IN_RIGHT, 1200, 'Earth to go down the upper hatch alone');
 };
 
-/** Fire rides Earth into the chamber, then tries to step back out as the hatch opens, to stay upstairs. */
-const fireStaysUp = function* (c) {
+/** Hop on the carrier's head (hold h ticks, release r) until it drops away or `ticks` pass. */
+function* hopOn(c, h, r, ticks, belowRow) {
+  for (let t = 0; t < ticks; t++) {
+    if (c.me.y > belowRow * T) return;
+    yield t % (h + r) < h ? IN_JUMP | (t % 7 === 0 ? IN_LEFT : 0) : 0;
+  }
+}
+
+/** Fire drops onto Earth in the upper pit and keeps hopping, hoping Earth drops away without him. */
+const upperBounce = (h, r) => function* (c) {
   yield* fireArms(c);
-  yield* waitFlag(c, 'earthReady');
-  yield* climbOnto(c, 'earth');
-  c.flag('aboard');
-  yield* until(c, () => c.ent('hatch').s.on === 1, 0, 900, 'the hatch to start opening');
-  for (let t = 0; t < 40; t++) yield IN_LEFT | (t % 16 < 10 ? IN_JUMP : 0);
-  if (c.me.y > 7 * T) throw new Error('Fire went down with Earth: the lock shut behind him');
+  yield* go(c, 18, { max: 900 });
+  yield* waitFlag(c, 'earthInUpperPit');
+  yield* dropIn(c, 1, 5, 'Fire to drop onto Earth', 20);
+  yield* hopOn(c, h, r, 300, 8);
+  if (c.me.y > 8 * T) throw new Error(`Fire went down with Earth (hops ${h}/${r})`);
+  if (c.player('earth').y < 8 * T) throw new Error(`the trap never let Earth drop while Fire hopped (${h}/${r})`);
+  // stayed upstairs: out of the pit, throw the lever, ride the stone from the top
+  for (let t = 0; t < 200 && !(landed(c, 3) && c.me.y < 6 * T); t++) yield t % 30 < 16 ? IN_JUMP | IN_LEFT : IN_LEFT;
   c.flag('fireUp');
+  yield* go(c, 7, { max: 900 });
   yield* fireThrowsLever(c);
   yield* until(c, () => pitHeld(c), 0, 1500, 'the stone in the pit');
-  yield* dropIn(c, 1, 16, 'Fire to drop onto the stone');
+  yield* dropIn(c, 1, 17, 'Fire to drop onto the stone');
   yield* fireFliesBack(c);
   yield* waitFlag(c, 'earthInPit');
-  yield* dropIn(c, 1, 16, 'Fire to drop onto Earth');
+  yield* dropIn(c, 1, 17, 'Fire to drop onto Earth');
   yield* waitFlag(c, 'earthHome');
   yield* go(c, 16, { max: 900 });
 };
@@ -180,17 +190,16 @@ const fireSkipsTheLever = function* (c) {
 };
 
 /** Fire opens the trap on the stone but jumps off as it falls, to stay in the pit and skip the bottom hall. */
-const bounce = (delay) => function* (c) {
+const bounce = (h, r) => function* (c) {
   yield* fireArms(c);
   yield* fireBoards(c);
   yield* fireFliesUp(c);
   yield* fireThrowsLever(c);
   yield* until(c, () => pitHeld(c), 0, 1500, 'the stone in the pit');
-  for (let t = 0; t < 300 && c.ent('trap').s.on !== 1; t++) yield Math.abs(c.cx - (8 * T + 16)) > 4 && c.me.grounded ? IN_RIGHT : 0;
-  yield* wait(c, delay);
-  for (let t = 0; t < 14; t++) yield IN_JUMP;
-  yield* wait(c, 30);
-  if (c.me.y > 16 * T) throw new Error(`Fire went down with the stone (jump after ${delay} ticks)`);
+  for (let t = 0; t < 300 && !(landed(c, 13) && c.me.y < 16 * T); t++) yield Math.abs(c.cx - (8 * T + 16)) > 4 && c.me.grounded ? IN_RIGHT : 0;
+  yield* hopOn(c, h, r, 400, 16);
+  if (c.me.y > 16 * T) throw new Error(`Fire went down with the stone (hops ${h}/${r})`);
+  if (stone(c).y < 17 * T) throw new Error(`the trap never let the stone drop while Fire hopped (${h}/${r})`);
   // stayed in the pit: jump up into the pit gale, then drop onto Earth from upstairs
   for (let t = 0; t < 300 && c.me.y > 9 * T; t++) yield t % 20 < 12 ? IN_JUMP : 0;
   yield* until(c, () => c.me.y < 5 * T, 0, 600, 'the pit gale to lift Fire');
@@ -210,10 +219,10 @@ export const solutions = {
       scripts: { fire, earth },
       shortcuts: [
         { name: 'Earth goes down the upper hatch alone', scripts: { fire: fireArms, earth: earthAlone }, maxTicks: 2000 },
-        { name: 'Fire steps back out of the chamber as the hatch opens', scripts: { fire: fireStaysUp, earth } },
+        ...[[1, 1], [2, 3], [4, 4], [10, 2], [14, 8], [20, 20]].map(([h, r]) => ({ name: `Fire hops on Earth in the upper pit (${h}/${r})`, scripts: { fire: upperBounce(h, r), earth } })),
         { name: 'Earth walks over the lava to the shafts', scripts: { fire: idle, earth: earthOverLava }, maxTicks: 1200 },
         { name: 'Fire rides the stone without throwing the lever back', scripts: { fire: fireSkipsTheLever, earth } },
-        ...[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24].map((d) => ({ name: `Fire jumps off the falling stone (${d} ticks)`, scripts: { fire: bounce(d), earth } })),
+        ...[[1, 1], [2, 3], [4, 4], [10, 2], [14, 8], [20, 20]].map(([h, r]) => ({ name: `Fire hops on the stone in the pit (${h}/${r})`, scripts: { fire: bounce(h, r), earth } })),
       ],
     },
   ],
