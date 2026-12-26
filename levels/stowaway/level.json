@@ -2,7 +2,7 @@
   "id": "stowaway",
   "name": "Stowaway",
   "order": 490,
-  "description": "The hatch opens only for Earth with someone on his head.",
+  "description": "The hatches open only for something heavy with Fire on top.",
   "supports": [
     [
       "fire",
@@ -11,61 +11,50 @@
   ],
   "parTicks": 3600,
   "hints": [
-    "Look at what the lever does upstairs and what it does downstairs.",
-    "The hatch wants Earth carrying a rider, and the only rider is Fire. The gale only lifts Fire.",
-    "Throw the lever, ride down together, then Fire flies back up to throw it again. Earth stands on the plate to let him down."
+    "A hatch with two plates wants something heavy on the floor and someone standing on top of it.",
+    "The stone is heavy too, and Fire can ride it.",
+    "Earth pushes the stone into the pit and Fire rides it down; then Fire flies back up the gale to ride Earth down."
   ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
-    "########################################",
-    "########################################",
-    "########.............###################",
-    "########.............###################",
-    "######...............###################",
-    "######...............###################",
-    "#####..#######LLLL##.###################",
-    "######.#############.###################",
-    "######.#############.###################",
-    "######.#############.###################",
-    "######.#############.###################",
-    "######.#############.###################",
-    "#................###.###################",
-    "#................###.###################",
-    "#....................###################",
-    "########################################",
+    "###########################.......######",
+    "###########################.......######",
+    "#########################.........######",
+    "#########################.........######",
+    "########################..##############",
+    "###............................#########",
+    "###............................#########",
+    "###............................#########",
+    "###.####.##LLLL#####.###################",
+    "###.####.###########.###################",
+    "###.####.###########.###################",
+    "###.####.###########.###################",
+    "###.####.............###################",
+    "###.###..###############################",
+    "###................#####################",
+    "###................#####################",
+    "###................#####################",
     "########################################",
     "########################################"
   ],
   "spawns": {
     "fire": [
-      11,
-      9
+      31,
+      6
     ],
     "earth": [
-      9,
-      9
+      29,
+      6
     ]
   },
   "entities": [
     {
-      "id": "lever",
-      "type": "lever",
-      "x": 13,
-      "y": 9,
-      "targets": [
-        "hatch",
-        "lock",
-        "gate"
-      ]
-    },
-    {
       "id": "feet",
       "type": "plate",
-      "x": 6,
-      "y": 9,
+      "x": 25,
+      "y": 6,
       "weight": "heavy",
       "targets": [
         "hatch",
@@ -75,8 +64,8 @@
     {
       "id": "head",
       "type": "plate",
-      "x": 6,
-      "y": 8,
+      "x": 25,
+      "y": 5,
       "targets": [
         "hatch",
         "lock"
@@ -85,64 +74,117 @@
     {
       "id": "hatch",
       "type": "door",
-      "x": 5,
-      "y": 10,
+      "x": 24,
+      "y": 7,
       "w": 2,
       "h": 1,
-      "required": 3
+      "required": 2
     },
     {
       "id": "lock",
       "type": "door",
-      "x": 7,
-      "y": 8,
+      "x": 26,
+      "y": 5,
       "w": 1,
       "h": 2,
-      "required": 3,
+      "required": 2,
       "invert": true
     },
     {
-      "id": "still",
+      "id": "dropKey",
       "type": "plate",
-      "x": 10,
-      "y": 18,
+      "x": 20,
+      "y": 10,
       "weight": "heavy",
       "targets": [
-        "gale"
+        "drop"
       ]
     },
     {
-      "id": "gale",
-      "type": "fan",
+      "id": "drop",
+      "type": "door",
       "x": 20,
-      "y": 6,
+      "y": 11,
       "w": 1,
-      "h": 13,
+      "h": 1
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 15,
+      "y": 15
+    },
+    {
+      "id": "pitGale",
+      "type": "fan",
+      "x": 8,
+      "y": 8,
+      "w": 1,
+      "h": 6,
       "strength": 2,
       "invert": true
     },
     {
-      "id": "gate",
+      "id": "pitFeet",
+      "type": "plate",
+      "x": 8,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "pitGale",
+        "trap",
+        "mouth"
+      ]
+    },
+    {
+      "id": "pitHead",
+      "type": "plate",
+      "x": 8,
+      "y": 14,
+      "targets": [
+        "trap"
+      ]
+    },
+    {
+      "id": "mouth",
       "type": "door",
-      "x": 4,
-      "y": 16,
+      "x": 9,
+      "y": 15,
       "w": 1,
-      "h": 3,
+      "h": 1,
       "invert": true
     },
     {
-      "id": "exit_earth",
-      "type": "exit",
-      "element": "earth",
-      "x": 1,
-      "y": 17
+      "id": "trap",
+      "type": "door",
+      "x": 7,
+      "y": 16,
+      "w": 2,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "upGale",
+      "type": "fan",
+      "x": 3,
+      "y": 8,
+      "w": 1,
+      "h": 12,
+      "strength": 2
     },
     {
       "id": "exit_fire",
       "type": "exit",
       "element": "fire",
-      "x": 3,
-      "y": 17
+      "x": 16,
+      "y": 18
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 17,
+      "y": 18
     }
   ]
 }
