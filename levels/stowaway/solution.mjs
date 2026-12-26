@@ -8,11 +8,11 @@ export const stone = (c) => c.ent('stone').s;
 const landed = (c, row) => c.me.grounded === 1 && c.me.y > row * T;
 
 /** Step into the pit column (dir -1 left, 1 right) and fall, hands off, until landing below `row`. */
-export function* dropIn(c, dir, row, what) {
+export function* dropIn(c, dir, row, what, col = 8) {
   const bits = dir < 0 ? IN_LEFT : IN_RIGHT;
   for (let t = 0; t < 900; t++) {
     if (landed(c, row)) return;
-    const inColumn = Math.abs(c.cx - (8 * T + 16)) < 4;
+    const inColumn = Math.abs(c.cx - (col * T + 16)) < 4;
     yield inColumn || c.me.grounded === 0 ? 0 : bits;
   }
   throw new Error(`${c.me.element} timed out: ${what}`);
@@ -44,37 +44,37 @@ export function* climbOnto(c, who) {
 // ---- Fire ----
 export function* fireArms(c) {
   yield* go(c, 7);
-  yield* interact(c); // lever ON: the upper hatch can open, the shutter in the pit column shuts
+  yield* interact(c); // lever ON: the upper trap can open, the shutter in the pit column shuts
   c.flag('armed');
 }
+/** Drop into the upper pit onto Earth's head; the trap opens and both land in the middle hall. */
 export function* fireBoards(c) {
-  yield* waitFlag(c, 'earthReady');
-  yield* climbOnto(c, 'earth');
-  c.flag('aboard');
-  yield* until(c, () => landed(c, 7), 0, 900, 'Fire to ride down into the middle hall');
+  yield* go(c, 18, { max: 900 });
+  yield* waitFlag(c, 'earthInUpperPit');
+  yield* dropIn(c, 1, 8, 'Fire to drop onto Earth and ride him down to the middle hall', 20);
   yield* wait(c, 6);
 }
 /** Over the middle hall's lava to the pit column; its gale (on while the pit is empty) lifts him upstairs. */
 export function* fireFliesUp(c) {
   yield* go(c, 9, { max: 900 });
-  for (let t = 0; t < 600 && c.me.y >= 5 * T; t++) yield Math.abs(c.cx - (8 * T + 16)) > 3 ? (c.cx > 8 * T + 16 ? IN_LEFT : IN_RIGHT) : 0;
-  if (c.me.y >= 5 * T) throw new Error('the pit gale did not lift Fire');
+  for (let t = 0; t < 600 && c.me.y >= 4 * T; t++) yield Math.abs(c.cx - (8 * T + 16)) > 3 ? (c.cx > 8 * T + 16 ? IN_LEFT : IN_RIGHT) : 0;
+  if (c.me.y >= 4 * T) throw new Error('the pit gale did not lift Fire');
   c.flag('fireUp');
-  for (let t = 0; t < 300 && !(landed(c, 4) && c.me.y < 7 * T); t++) yield c.tx > 7.5 ? IN_LEFT : 0;
-  if (!(landed(c, 4) && c.me.y < 7 * T)) throw new Error('Fire did not step off upstairs');
+  for (let t = 0; t < 300 && !(landed(c, 3) && c.me.y < 6 * T); t++) yield c.tx > 7.5 ? IN_LEFT : 0;
+  if (!(landed(c, 3) && c.me.y < 6 * T)) throw new Error('Fire did not step off upstairs');
 }
 export function* fireThrowsLever(c) {
   yield* go(c, 7);
-  yield* interact(c); // lever OFF: the shutter in the pit column opens (and the upper hatch is disarmed)
+  yield* interact(c); // lever OFF: the shutter in the pit column opens (and the upper trap is disarmed)
   c.flag('leverOff');
-  yield* go(c, 7);
 }
 /** Up the tall gale from the bottom hall, stepping off in the middle hall. */
 export function* fireFliesBack(c) {
+  yield* go(c, 4);
   for (let t = 0; t < 600 && c.me.y >= 10 * T; t++) yield Math.abs(c.cx - (3 * T + 16)) > 3 ? (c.cx > 3 * T + 16 ? IN_LEFT : IN_RIGHT) : 0;
   if (c.me.y >= 10 * T) throw new Error('the tall gale did not lift Fire');
-  for (let t = 0; t < 300 && !(landed(c, 8) && c.me.y < 11 * T); t++) yield c.tx < 4.5 ? IN_RIGHT : 0;
-  if (!(landed(c, 8) && c.me.y < 11 * T)) throw new Error('Fire did not step off in the middle hall');
+  for (let t = 0; t < 300 && !(landed(c, 8) && c.me.y < 12 * T); t++) yield c.tx < 4.5 ? IN_RIGHT : 0;
+  if (!(landed(c, 8) && c.me.y < 12 * T)) throw new Error('Fire did not step off in the middle hall');
   yield* go(c, 7, { tol: 4 });
   c.flag('fireBack');
 }
@@ -86,11 +86,11 @@ const fire = function* (c) {
   yield* fireFliesUp(c);
   yield* fireThrowsLever(c);
   yield* until(c, () => pitHeld(c), 0, 1500, 'the stone in the pit');
-  yield* dropIn(c, 1, 16, 'Fire to drop onto the stone and through the trap');   // rides the stone down
+  yield* dropIn(c, 1, 17, 'Fire to drop onto the stone and through the trap');   // rides the stone down
   yield* wait(c, 6);
   yield* fireFliesBack(c);
   yield* waitFlag(c, 'earthInPit');
-  yield* dropIn(c, 1, 16, 'Fire to drop onto Earth and through the trap');
+  yield* dropIn(c, 1, 17, 'Fire to drop onto Earth and through the trap');
   yield* wait(c, 6);
   yield* waitFlag(c, 'earthHome');
   yield* go(c, 16, { max: 900 });
@@ -100,22 +100,20 @@ const fire = function* (c) {
 export function* earthRides(c) {
   yield* waitFlag(c, 'armed');
   yield* go(c, 19);
-  c.flag('earthReady');
-  yield* waitFlag(c, 'aboard');
-  yield* wait(c, 10);
-  yield* until(c, () => c.me.y > 8 * T, IN_RIGHT, 900, 'Earth to go through the upper hatch');
-  yield* until(c, () => c.me.grounded === 1, 0, 300, 'Earth to land');
+  yield* until(c, () => landed(c, 6), IN_RIGHT, 300, 'Earth to step into the upper pit');
+  c.flag('earthInUpperPit');
+  yield* until(c, () => landed(c, 10), 0, 900, 'Fire to ride Earth down');
   yield* until(c, () => c.player('fire').x < c.me.x - T, 0, 600, 'Fire to step off');
 }
 /** Down through the stilt hatch, then push the stone along the tunnel into the pit. */
 export function* earthLoadsThePit(c) {
   yield* go(c, 25);
-  yield* until(c, () => landed(c, 14), 0, 300, 'Earth to drop into the tunnel');
+  yield* until(c, () => landed(c, 15), 0, 300, 'Earth to drop into the tunnel');
   yield* waitFlag(c, 'fireUp');
   yield* until(c, () => stone(c).x <= 8 * T + 1, IN_LEFT, 900, 'the stone into the pit');
   yield* go(c, 11);                 // back out of the pit's mouth
   c.flag('stoneIn');
-  yield* until(c, () => stone(c).y > 17 * T, 0, 3000, 'the stone to go down');
+  yield* until(c, () => stone(c).y > 18 * T, 0, 3000, 'the stone to go down');
 }
 
 /** @type {import('../../kit.mjs').Script} */
@@ -123,11 +121,85 @@ const earth = function* (c) {
   yield* earthRides(c);
   yield* earthLoadsThePit(c);
   yield* waitFlag(c, 'fireBack');
-  yield* until(c, () => landed(c, 14) && c.tx < 8.6, IN_LEFT, 300, 'Earth into the pit');
+  yield* until(c, () => landed(c, 15) && c.tx < 8.6, IN_LEFT, 300, 'Earth into the pit');
   c.flag('earthInPit');
-  yield* until(c, () => landed(c, 17), 0, 900, 'Earth to go down with Fire');
+  yield* until(c, () => landed(c, 18), 0, 900, 'Earth to go down with Fire');
   yield* go(c, 17, { max: 900 });   // carries Fire off the stone and home
   c.flag('earthHome');
+};
+
+// ---- Shortcuts that must fail ----
+const idle = function* (c) { yield* wait(c, 6000); };
+
+/** Earth walks onto the upper hatch alone, with the lever armed. */
+const earthAlone = function* (c) {
+  yield* waitFlag(c, 'armed');
+  yield* go(c, 19);
+  yield* until(c, () => c.me.y > 8 * T, IN_RIGHT, 1200, 'Earth to go down the upper hatch alone');
+};
+
+/** Fire rides Earth into the chamber, then tries to step back out as the hatch opens, to stay upstairs. */
+const fireStaysUp = function* (c) {
+  yield* fireArms(c);
+  yield* waitFlag(c, 'earthReady');
+  yield* climbOnto(c, 'earth');
+  c.flag('aboard');
+  yield* until(c, () => c.ent('hatch').s.on === 1, 0, 900, 'the hatch to start opening');
+  for (let t = 0; t < 40; t++) yield IN_LEFT | (t % 16 < 10 ? IN_JUMP : 0);
+  if (c.me.y > 7 * T) throw new Error('Fire went down with Earth: the lock shut behind him');
+  c.flag('fireUp');
+  yield* fireThrowsLever(c);
+  yield* until(c, () => pitHeld(c), 0, 1500, 'the stone in the pit');
+  yield* dropIn(c, 1, 16, 'Fire to drop onto the stone');
+  yield* fireFliesBack(c);
+  yield* waitFlag(c, 'earthInPit');
+  yield* dropIn(c, 1, 16, 'Fire to drop onto Earth');
+  yield* waitFlag(c, 'earthHome');
+  yield* go(c, 16, { max: 900 });
+};
+
+/** Earth walks for the shaft tops over the upper hall's lava. */
+const earthOverLava = function* (c) {
+  yield* go(c, 7, { max: 600 });
+};
+
+/** Fire never goes back upstairs: once the stone is in the pit he drops onto it from the middle hall. */
+const fireSkipsTheLever = function* (c) {
+  yield* fireArms(c);
+  yield* fireBoards(c);
+  c.flag('fireUp');
+  yield* go(c, 9, { max: 900 });
+  c.flag('leverOff');
+  yield* until(c, () => pitHeld(c), 0, 1500, 'the stone in the pit');
+  yield* dropIn(c, -1, 16, 'Fire to drop onto the stone past the shut shutter');
+  yield* fireFliesBack(c);
+  yield* waitFlag(c, 'earthInPit');
+  yield* dropIn(c, 1, 16, 'Fire to drop onto Earth');
+  yield* waitFlag(c, 'earthHome');
+  yield* go(c, 16, { max: 900 });
+};
+
+/** Fire opens the trap on the stone but jumps off as it falls, to stay in the pit and skip the bottom hall. */
+const bounce = (delay) => function* (c) {
+  yield* fireArms(c);
+  yield* fireBoards(c);
+  yield* fireFliesUp(c);
+  yield* fireThrowsLever(c);
+  yield* until(c, () => pitHeld(c), 0, 1500, 'the stone in the pit');
+  for (let t = 0; t < 300 && c.ent('trap').s.on !== 1; t++) yield Math.abs(c.cx - (8 * T + 16)) > 4 && c.me.grounded ? IN_RIGHT : 0;
+  yield* wait(c, delay);
+  for (let t = 0; t < 14; t++) yield IN_JUMP;
+  yield* wait(c, 30);
+  if (c.me.y > 16 * T) throw new Error(`Fire went down with the stone (jump after ${delay} ticks)`);
+  // stayed in the pit: jump up into the pit gale, then drop onto Earth from upstairs
+  for (let t = 0; t < 300 && c.me.y > 9 * T; t++) yield t % 20 < 12 ? IN_JUMP : 0;
+  yield* until(c, () => c.me.y < 5 * T, 0, 600, 'the pit gale to lift Fire');
+  for (let t = 0; t < 300 && !(landed(c, 4) && c.me.y < 7 * T); t++) yield c.tx > 7.5 ? IN_LEFT : 0;
+  c.flag('fireBack');
+  yield* waitFlag(c, 'earthInPit');
+  yield* dropIn(c, 1, 16, 'Fire to drop onto Earth');
+  yield* waitFlag(c, 'earthHome');
+  yield* go(c, 16, { max: 900 });
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
@@ -136,7 +208,13 @@ export const solutions = {
     {
       elements: ['fire', 'earth'],
       scripts: { fire, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Earth goes down the upper hatch alone', scripts: { fire: fireArms, earth: earthAlone }, maxTicks: 2000 },
+        { name: 'Fire steps back out of the chamber as the hatch opens', scripts: { fire: fireStaysUp, earth } },
+        { name: 'Earth walks over the lava to the shafts', scripts: { fire: idle, earth: earthOverLava }, maxTicks: 1200 },
+        { name: 'Fire rides the stone without throwing the lever back', scripts: { fire: fireSkipsTheLever, earth } },
+        ...[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24].map((d) => ({ name: `Fire jumps off the falling stone (${d} ticks)`, scripts: { fire: bounce(d), earth } })),
+      ],
     },
   ],
   roles: {
