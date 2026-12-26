@@ -3,20 +3,19 @@
 // the stone's counterweight. Plain scripts, sequenced by watching the game.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, gone, until, wait, jump, climbOnto } from '../../kit.mjs';
 
-const LOFT = 11 * TILE; // feet on the loft
-const YARD = 19 * TILE; // feet in the yard
+export const LOFT = 11 * TILE; // feet on the loft
+export const YARD = 19 * TILE; // feet in the yard
 const P = (c, el) => c.player(el);
-const ptx = (c, el) => {
+export const ptx = (c, el) => {
   const p = P(c, el);
   const w = { fire: 22, water: 22, earth: 26, air: 20 }[el];
   return (p.x + w / 2) / TILE;
 };
-const pbot = (c, el) => P(c, el).y + (el === 'air' ? 28 : 30);
+export const pbot = (c, el) => P(c, el).y + (el === 'air' ? 28 : 30);
 
-const G = 5.5; // centre of the gale shaft
 /** Ride the gale from the yard to the loft and step off on side `dir` (-1 left, 1 right),
  *  hovering at the top until `ready()` says the landing is clear. */
-function* fly(c, dir, ready = () => true) {
+export function* fly(c, dir, ready = () => true, G = 5.5) {
   const fromLeft = c.tx < G;
   yield* until(c, () => (fromLeft ? c.tx >= G - 0.15 : c.tx <= G + 0.15), fromLeft ? IN_RIGHT : IN_LEFT, 900, 'into the tunnel under the gale');
   yield* until(c, () => c.bottom < 17 * TILE, IN_JUMP, 60, 'jump up into the wind');
@@ -25,8 +24,8 @@ function* fly(c, dir, ready = () => true) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= LOFT - 2 && c.bottom <= LOFT + 40 && (dir < 0 ? c.tx < G - 0.6 : c.tx > G + 0.6), dir < 0 ? IN_LEFT : IN_RIGHT, 300, 'step off the gale');
 }
 
-const hatchOpen = (c) => c.ent('hatch').s.open >= 8 * TILE - 8;
-const inPit = (c, el) => pbot(c, el) === 14 * TILE && ptx(c, el) > 11 && ptx(c, el) < 19;
+export const hatchOpen = (c) => c.ent('hatch').s.open >= 8 * TILE - 8;
+export const inPit = (c, el) => pbot(c, el) === 14 * TILE && ptx(c, el) > 11 && ptx(c, el) < 19;
 
 export function* waterStart(c) {
   yield* until(c, () => gone(c, 'flames'), IN_LEFT, 600, 'the flames to go out');
