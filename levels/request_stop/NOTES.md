@@ -56,6 +56,17 @@ not dead weight: Earth must get off at the first ride after all, to put the ston
 reach her clock, and walk back down to ride again. That is exactly the opposite of what the first
 ride seemed to teach.
 
+**The interlock.** Starting a ride strands the driver from it: Fire is shut out of the first ride
+and Water out of the second, so neither light player can go up on a clock they started. And
+setting the stone costs Earth his seat: he has to give up the ride he is on, do the one job only
+he can do upstairs, and walk all the way back down the back stairs before the second ride can
+carry anyone.
+
+**The forced order, and why it is not on the wall.** Water first, then Fire, and Earth in the
+middle both times. Nothing on the map says so. It follows from where the two clocks stand (one
+below, one above, each over its owner's liquid) and from something nobody sees until they try
+it: a light rider without Earth floats past the door.
+
 ## Likely failures and how players recover
 
 - **Water rides Air alone.** She floats a tile above the stop and can only watch the door. When

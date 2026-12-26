@@ -12190,6 +12190,45 @@
   ]
  },
  {
+  "id": "request_stop",
+  "name": "Request Stop",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "motor",
+  "core": "light-passengers-float-past-the-stop-unless-earth-rides-under-them",
+  "ideas": [
+   "ballast-stops-the-bus",
+   "ballast-walks-back-down",
+   "thermal-stop-serves-only-the-top",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 494,
+  "line": "the warm air stops a tower level with the door only while Earth is in it, so Earth is the ballast every light passenger needs, and the ballast has to come back for the second one.",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:hang-time",
+   "opt:heavy-plate",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "return_current",
   "name": "Return Current",
   "source": "mine",
