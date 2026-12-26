@@ -6,10 +6,10 @@ A ram (a one-tile lift running sideways, looping for ever along the hall at body
 Measured (probes in scratchpad): the ram shoves one body or the stone along its row; when that thing meets a second body it stalls and waits indefinitely; a body that hops onto the ram rides it and the ram resumes.
 
 ## What passes
-Nothing built yet.
+level.json validates (`node kit.mjs show push_rod`). Generator: scratchpad push_rod/gen.mjs (not in repo).
 
 ## What fails
 Nothing built yet.
 
 ## Next
-Write the generator, the first level.json, run show/check.
+Write solution.mjs (companions), run check.
