@@ -1,0 +1,131 @@
+{
+  "id": "mud_barge",
+  "name": "Mud Barge",
+  "order": 497,
+  "description": "Only Earth can wade the mud, and only Earth can push the stone. Fire rides.",
+  "supports": [
+    [
+      "fire",
+      "earth"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "The stone rests on the mud, and Earth can push it while he wades. Fire can ride it.",
+    "Fire can only get onto the walkway by jumping from the stone while Earth holds the plate on the bank.",
+    "The stone on the berth blocks the tunnel. Earth can only push it away from himself: park it from the side of his home."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#....................#=................#",
+    "#...=====....########..................#",
+    "####.........########..........####S####",
+    "####\\........................./#########",
+    "#####MMMMMMMMMMMMMMMMMMMMMMMMM##########",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      2,
+      15
+    ],
+    "fire": [
+      3,
+      15
+    ]
+  },
+  "entities": [
+    {
+      "id": "barge",
+      "type": "boulder",
+      "x": 7,
+      "y": 17,
+      "rolls": true
+    },
+    {
+      "id": "dais",
+      "type": "plate",
+      "x": 1,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 13,
+      "y": 11,
+      "h": 4
+    },
+    {
+      "id": "berth",
+      "type": "plate",
+      "x": 18,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "home"
+      ]
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 32,
+      "y": 13,
+      "targets": [
+        "home"
+      ]
+    },
+    {
+      "id": "home",
+      "type": "door",
+      "x": 35,
+      "y": 11,
+      "h": 5,
+      "required": 2
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 17,
+      "y": 12
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 25,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 32,
+      "y": 14
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 37,
+      "y": 14
+    }
+  ]
+}

@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 403 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 404 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (137)
+## 2 players — this repo (138)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -575,6 +575,10 @@ Totals: 79 campaign levels, 403 in this repo, of which 11 now ship in the campai
   - idea: a drawbridge that carries what stands on it only while it shuts. Opening, it is eaten back from its free end and leaves its load where it is; shutting, it slides back out at 4 px a tick and takes its load along. So a stone nobody here can push (there is no Earth) walks out along the bridge one stroke at a time, each stroke as long as the bridge was held open, never back; and a stroke longer than the stone's distance from the tip runs the tip under it and drops it where it stands.
   - ideas: drawbridge-carries-only-as-it-shuts, the-stroke-that-moves-the-load-drops-the-catcher, two-is-not-heavy, crate-worn-as-a-hat
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:turbine-timed opt:wide-door tile:lava tile:one-way
+- **Mud Barge** `mud_barge` (2p: fire+earth) core=`the-mud-barge-is-ladder-boat-and-key-and-only-moves-away-from-its-bargee` challenge=mind par=3000
+  - idea: a stone on Earth's mud is a barge. Earth is the only one who may stand in mud and the only one who can push a stone, so mud is the one liquid where a floating stone moves at all, and it moves only away from its bargee: it has to be left as Fire's ladder while Earth holds the gate, carry Fire again, and at last be parked on its berth from the far side.
+  - ideas: barge-moves-only-in-mud, holder-corks-the-other-road, twist-backwards
+  - features: ent:boulder ent:door ent:plate ent:torch opt:heavy-plate opt:required:2 opt:rolling-boulder tile:mud tile:one-way tile:slope tile:sludge
 
 ## 2 players — campaign (34)
 
