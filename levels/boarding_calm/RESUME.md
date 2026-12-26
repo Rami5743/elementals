@@ -11,11 +11,11 @@ holds the loft gate (sludge under it), then stills the wind to call Air back dow
 Group: Air + Water + Earth. Motor off. Order 491.
 
 ## What passes
-Design only (no JSON yet).
+First build (stone in the corridor) passes check in 20.9 s: rides, calm plate, pool, sludge hop all work.
 
 ## What fails
-Nothing built yet.
+Too short (20.9 s < 30 s target). No gems, no shortcuts, no NOTES yet.
 
 ## Next
-Probe: Air carrying Water / Earth in a 1.54 one-wide thermal (height reached), Earth stepping off a ledge plate onto
-Air's head as the wind starts, Earth pushing a boulder floating in a frozen pool. Then the generator.
+Move the stone up to the loft beside a hole that drops it into the corridor: Earth rides up, pushes it down, falls back
+down the wind (only Earth can), and rides again. Generator: scratchpad/boarding_calm/gen.mjs.
