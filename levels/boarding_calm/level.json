@@ -1,0 +1,163 @@
+{
+  "id": "boarding_calm",
+  "name": "Boarding Calm",
+  "order": 491,
+  "description": "Nobody can be carried into the wind. Climb aboard while it is still.",
+  "supports": [
+    [
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 4200,
+  "hints": [
+    "Nobody fits through the low doorways with a friend on their head. Where can anyone climb onto Air?",
+    "The plate beside the shaft stills the wind while Earth stands on it, and the wind starts the moment he steps off.",
+    "Water rides first, to the freeze pad. Earth gets on last, stepping straight off the plate onto Air, and he has to follow the stone down the hole."
+  ],
+  "tiles": [
+    "########################################",
+    "##################......#####..........#",
+    "##################......#####..........#",
+    "##################......#####..........#",
+    "##################.....................#",
+    "####################..####WW##.#########",
+    "####################..########.#########",
+    "####################..########.#########",
+    "####################..########.#########",
+    "####################..########.#########",
+    "####################..########.#########",
+    "####################..########.#########",
+    "####################..########.#########",
+    "####################..########.#########",
+    "####################..########.#########",
+    "#.................##..########.#########",
+    "#.................##..#######..#########",
+    "#......................................#",
+    "####################..##################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      15,
+      17
+    ],
+    "air": [
+      12,
+      17
+    ],
+    "water": [
+      9,
+      17
+    ]
+  },
+  "entities": [
+    {
+      "id": "wind",
+      "type": "fan",
+      "x": 20,
+      "y": 1,
+      "w": 2,
+      "h": 18,
+      "strength": 1.54,
+      "invert": true
+    },
+    {
+      "id": "calm",
+      "type": "plate",
+      "x": 22,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "wind"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 25,
+      "y": 4
+    },
+    {
+      "id": "pool",
+      "type": "pool",
+      "x": 26,
+      "y": 5,
+      "w": 2,
+      "duration": 99999
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 18,
+      "y": 4,
+      "targets": [
+        "pool"
+      ]
+    },
+    {
+      "id": "key",
+      "type": "plate",
+      "x": 38,
+      "y": 17,
+      "weight": "heavy",
+      "targets": [
+        "gate",
+        "hatch"
+      ]
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 24,
+      "y": 17,
+      "h": 1
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 35,
+      "y": 1,
+      "h": 4
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 17,
+      "y": 15
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 34,
+      "y": 2
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 38,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 36,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
+      "y": 3
+    }
+  ]
+}
