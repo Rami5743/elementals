@@ -100,7 +100,7 @@
       "x": 34,
       "y": 3,
       "mode": "timed",
-      "duration": 480,
+      "duration": 600,
       "targets": [
         "thermal"
       ]

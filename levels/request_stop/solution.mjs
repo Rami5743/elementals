@@ -161,6 +161,71 @@ export function* fireUp(c) {
   yield* toGallery(c, HOME.fire);
 }
 
+// ---- Shortcuts that must fail ------------------------------------------------------------------
+// a cheat leaning on the stop for as long as the wind blows
+function* leanWhileItBlows(c, what) {
+  const through = () => upstairs(c, c.me.element);
+  yield* until(c, () => through() || !windOn(c), IN_RIGHT, 1500, what);
+  if (!through()) throw new Error(`${what}: the wind died with ${c.me.element} still on the bus`);
+}
+// 1. Water rides Air alone on Fire's clock, leaning on the stop all the way up and while parked.
+const sc1 = {
+  air: function* (c) {
+    yield* go(c, BAY, { tol: 3 });
+    c.flag('air-in-bay');
+    yield* until(c, () => onHead(c, 'water', 'air'), 0, 900, 'Water aboard');
+    c.flag('stack1');
+    yield* until(c, () => windOn(c), 0, 600, 'the wind');
+    yield* go(c, FOOT, { tol: 2 });
+    yield* wait(c, 900);
+  },
+  water: function* (c) {
+    yield* until(c, () => c.has('air-in-bay'), 0, 900);
+    yield* mount(c, 'air', -1);
+    yield* until(c, () => feet(c, 'air') < 17, 0, 900, 'the bus going up');
+    yield* leanWhileItBlows(c, 'Water through the stop without Earth under her');
+    yield* go(c, 34, { tol: 3 });
+  },
+  earth: function* (c) { yield* go(c, 24, { tol: 3 }); },   // out of the way, along the back corridor
+  fire: fireDrive,
+};
+// 2. The first ride goes as intended, but Earth stays upstairs, so Fire rides Air alone on
+//    Water's clock, leaning on the stop all the way.
+const sc2 = {
+  air: function* (c) {
+    yield* airFirstRide(c);
+    yield* until(c, () => onHead(c, 'fire', 'air'), 0, 1200, 'Fire aboard');
+    yield* go(c, BAY, { tol: 3 });
+    c.flag('stack2');
+    yield* until(c, () => windOn(c), 0, 900, 'the wind');
+    yield* go(c, FOOT, { tol: 2 });
+    yield* wait(c, 1200);
+  },
+  earth: function* (c) {
+    yield* earthBoard(c);
+    yield* until(c, () => upstairs(c, 'water'), 0, 900, 'Water off');
+    yield* alight(c);
+    yield* go(c, 31, { tol: 3 });
+    yield* until(c, () => c.ent('stone').s.x >= 35 * TILE - 1, IN_RIGHT, 600, 'the stone onto the scale');
+    yield* go(c, 29, { tol: 3 });                       // and stays up
+  },
+  water: function* (c) {
+    yield* waterBoard(c);
+    yield* waterToAlcove(c);
+    yield* until(c, () => c.has('stack2'), 0, FOREVER, 'Fire on Air');
+    yield* interact(c);
+    yield* until(c, () => false, 0, FOREVER);              // and keeps her post
+  },
+  fire: function* (c) {
+    yield* fireDrive(c);
+    yield* go(c, 13, { tol: 3 });
+    yield* until(c, () => c.has('air-waiting'), 0, 1500, 'Air back in the bay');
+    yield* mount(c, 'air', -1);
+    yield* until(c, () => feet(c, 'air') < 17, 0, 1200, 'the bus going up');
+    yield* leanWhileItBlows(c, 'Fire through the stop without Earth under him');
+  },
+};
+
 const air = function* (c) { yield* airFirstRide(c); yield* airSecondRide(c); };
 const earth = function* (c) { yield* earthBoard(c); yield* earthSetsTheStone(c); yield* earthBoardAgain(c); yield* earthHome(c); };
 const water = function* (c) { yield* waterBoard(c); yield* waterToAlcove(c); yield* waterDrives(c); };
@@ -171,7 +236,10 @@ export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Water rides Air alone, leaning on the stop all the way', scripts: sc1, maxTicks: 2400 },
+      { name: 'Earth stays upstairs and Fire rides Air alone, leaning on the stop', scripts: sc2, maxTicks: 3600 },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {
