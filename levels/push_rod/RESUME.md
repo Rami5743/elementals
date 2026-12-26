@@ -6,10 +6,10 @@ A ram (a one-tile lift running sideways, looping for ever along the hall at body
 Measured (probes in scratchpad): the ram shoves one body or the stone along its row; when that thing meets a second body it stalls and waits indefinitely; a body that hops onto the ram rides it and the ram resumes.
 
 ## What passes
-level.json validates (`node kit.mjs show push_rod`). Generator: scratchpad push_rod/gen.mjs (not in repo).
+`node kit.mjs check push_rod`: no problems, solved in ~37 s, no gems yet, no NOTES yet. Low roof over the start of the line blocks the rider-steps-off-the-front shortcut.
 
 ## What fails
-Nothing built yet.
+Nothing in check. Missing: gems, shortcuts list, recovery.mjs, NOTES.md, meta.json, novelty, build/catalog.
 
 ## Next
-Write solution.mjs (companions), run check.
+gem-spots, shortcut scripts (outrun the stone; ride the stone), recovery.mjs, NOTES, meta + ideas.mjs, novelty, build, catalog.

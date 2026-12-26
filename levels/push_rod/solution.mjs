@@ -5,7 +5,7 @@ const F = 6000;
 const at = (c, id) => c.ent(id).s;
 const stoneX = (c) => at(c, 'stone').x / TILE;
 const ramX = (c) => at(c, 'ram').x / TILE;
-const signalOpen = (c) => at(c, 'signal').open >= 90;
+const signalOpen = (c) => at(c, 'signal').open >= 30;
 const stoneAtEnd = (c) => Math.abs(stoneX(c) - 26) < 0.1;
 const stoneOnB = (c) => Math.abs(stoneX(c) - 19) < 0.45 && at(c, 'markB').on === 1;
 /** True once the stone has sat still on the middle mark for 20 ticks (it also crosses the mark on its runs). */
