@@ -22431,3 +22431,52 @@ Entities:
   X  exit_18      exit       at (21,7)  earth
   X  exit_19      exit       at (37,7)  air
 ```
+
+## Tare (`tare`) — 3p, core `riders-are-not-weighed-so-the-heavy-one-rides-out-on-water`
+
+```
+Tare (tare) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  #...........D....#####...........D.....#
+12  #...........D....#####...........D.....#
+13  #...........D**..#####...........D....*#
+14  #...........D...t#####...........D.....#
+15  #...........D..X.#####..X.X......D.....#
+16  #.@.@.@.ppppD..X........X.X......D...f.#
+17  ############S####WWWWW###########S######
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (2,16)  fire (4,16)  water (6,16)
+Entities:
+  p  keyLight     plate      at (8,16)  4x1  -> gateLight
+  p  keyHeavy     plate      at (8,16)  4x1  -> gateHeavy, store  weight heavy
+  D  gateLight    door       at (12,11)  1x6  <- keyLight, torch
+  D  gateHeavy    door       at (12,11)  1x6  <- keyHeavy  invert
+  t  torch        torch      at (16,14)  -> gateLight
+  D  store        door       at (33,11)  1x6  <- keyHeavy
+  f  pad          freezepad  at (37,16)  -> pool
+  W  pool         pool       at (17,17)  5x1  <- pad  duration 480
+  "  sign_8       sign       at (2,12)  "The scale weighs only feet."
+  *  gemFire      gem        at (13,13)  fire
+  *  gemEarth     gem        at (14,13)  earth
+  *  gemWater     gem        at (38,13)  water
+  X  exit_12      exit       at (15,15)  earth
+  X  exit_13      exit       at (24,15)  fire
+  X  exit_14      exit       at (26,15)  water
+```
