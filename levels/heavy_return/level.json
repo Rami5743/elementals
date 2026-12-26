@@ -11,7 +11,7 @@
    "air"
   ]
  ],
- "parTicks": 4000,
+ "parTicks": 3000,
  "tiles": [
   "########################################",
   "########################################",
@@ -141,6 +141,34 @@
    "h": 1,
    "required": 2,
    "latch": true
+  },
+  {
+   "id": "g_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "id": "g_water",
+   "type": "gem",
+   "element": "water",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "id": "g_earth",
+   "type": "gem",
+   "element": "earth",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "id": "g_air",
+   "type": "gem",
+   "element": "air",
+   "x": 15,
+   "y": 10
   },
   {
    "id": "x_water",
