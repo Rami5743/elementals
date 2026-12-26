@@ -1,0 +1,323 @@
+{
+  "id": "stowaway",
+  "name": "Stowaway",
+  "order": 490,
+  "description": "Every way down opens only for something heavy with Fire on top.",
+  "supports": [
+    [
+      "fire",
+      "earth"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "A trapdoor with two plates wants something heavy on the floor and someone standing on top of it. A stone is heavy.",
+    "Fire is the only one who can stand on top, and the only one the wind lifts: he always goes down first and comes back up.",
+    "Fire rides each stone down, flies back up and rides Earth down. Upstairs the lever must stay on until Earth is down; then Fire flies up once more to turn it off."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "###.........................############",
+    "###.........................############",
+    "###.........................############",
+    "###.........................############",
+    "###.####.LLLL#######.###################",
+    "###.####.###########.###################",
+    "###.####.##########..###################",
+    "###............####........#############",
+    "###............####........#############",
+    "###........................#############",
+    "###.####.######....#.#####.#############",
+    "###.####.######....#######.#############",
+    "###.####.######....#######.#############",
+    "###.####.######....#######.#############",
+    "###.####...................#############",
+    "###.###..###############################",
+    "###................#####################",
+    "###................#####################",
+    "###................#####################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      27,
+      5
+    ],
+    "fire": [
+      17,
+      5
+    ]
+  },
+  "entities": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 7,
+      "y": 5,
+      "on": true,
+      "targets": [
+        "hatch",
+        "lid",
+        "shutter"
+      ]
+    },
+    {
+      "id": "stoneA",
+      "type": "boulder",
+      "x": 20,
+      "y": 7
+    },
+    {
+      "id": "feet",
+      "type": "plate",
+      "x": 20,
+      "y": 7,
+      "weight": "heavy",
+      "targets": [
+        "hatch",
+        "lid",
+        "cell"
+      ]
+    },
+    {
+      "id": "head",
+      "type": "plate",
+      "x": 20,
+      "y": 6,
+      "targets": [
+        "hatch",
+        "lid"
+      ]
+    },
+    {
+      "id": "cell",
+      "type": "door",
+      "x": 25,
+      "y": 2,
+      "w": 1,
+      "h": 4,
+      "invert": true
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 19,
+      "y": 8,
+      "w": 2,
+      "h": 1,
+      "required": 3
+    },
+    {
+      "id": "lid",
+      "type": "door",
+      "x": 20,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "required": 3,
+      "invert": true
+    },
+    {
+      "id": "key1",
+      "type": "plate",
+      "x": 15,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "drop1"
+      ]
+    },
+    {
+      "id": "key2",
+      "type": "plate",
+      "x": 16,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "drop2"
+      ]
+    },
+    {
+      "id": "key3",
+      "type": "plate",
+      "x": 17,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "drop3"
+      ]
+    },
+    {
+      "id": "key4",
+      "type": "plate",
+      "x": 18,
+      "y": 11,
+      "weight": "heavy",
+      "targets": [
+        "drop4"
+      ]
+    },
+    {
+      "id": "drop1",
+      "type": "door",
+      "x": 15,
+      "y": 12,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "drop2",
+      "type": "door",
+      "x": 16,
+      "y": 12,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "drop3",
+      "type": "door",
+      "x": 17,
+      "y": 12,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "drop4",
+      "type": "door",
+      "x": 18,
+      "y": 12,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "tunnelGale",
+      "type": "fan",
+      "x": 26,
+      "y": 12,
+      "w": 1,
+      "h": 5,
+      "strength": 2
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 13,
+      "y": 16
+    },
+    {
+      "id": "pitGale",
+      "type": "fan",
+      "x": 8,
+      "y": 2,
+      "w": 1,
+      "h": 11,
+      "strength": 2,
+      "invert": true
+    },
+    {
+      "id": "shutter",
+      "type": "door",
+      "x": 8,
+      "y": 13,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "cap",
+      "type": "door",
+      "x": 8,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "pitFeet",
+      "type": "plate",
+      "x": 8,
+      "y": 16,
+      "weight": "heavy",
+      "targets": [
+        "pitGale",
+        "trap",
+        "cap",
+        "mouth"
+      ]
+    },
+    {
+      "id": "pitHead",
+      "type": "plate",
+      "x": 8,
+      "y": 15,
+      "targets": [
+        "trap",
+        "cap"
+      ]
+    },
+    {
+      "id": "mouth",
+      "type": "door",
+      "x": 9,
+      "y": 16,
+      "w": 1,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "trap",
+      "type": "door",
+      "x": 7,
+      "y": 17,
+      "w": 2,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "id": "upGale",
+      "type": "fan",
+      "x": 3,
+      "y": 2,
+      "w": 1,
+      "h": 19,
+      "strength": 2
+    },
+    {
+      "id": "sign",
+      "type": "sign",
+      "x": 13,
+      "y": 2,
+      "text": "Something heavy, and someone on top."
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 4,
+      "y": 5
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 19,
+      "y": 16
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 16,
+      "y": 19
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 17,
+      "y": 19
+    }
+  ]
+}

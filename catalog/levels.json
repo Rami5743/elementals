@@ -14477,6 +14477,45 @@
   ]
  },
  {
+  "id": "stowaway",
+  "name": "Stowaway",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "fire-rides-each-stone-down-first-and-flies-back-for-earth",
+  "ideas": [
+   "trapdoor-opens-only-under-a-loaded-earth",
+   "lid-shuts-as-far-as-the-trap-opens",
+   "stilt-trapdoor-leaves-the-rider-behind",
+   "key-rides-every-load-down-first",
+   "twist-order"
+  ],
+  "order": 490,
+  "line": "a trapdoor whose lid over the rider's head is wired to the same two plates, so the lid is always exactly as shut as the trapdoor is open, and the rider can never hop clear and send the load down alone: whoever rides a load down goes with it.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:lever",
+   "ent:plate",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:invert:fan",
+   "opt:required:2",
+   "opt:required:3",
+   "opt:wide-door",
+   "tile:lava"
+  ]
+ },
+ {
   "id": "straddle",
   "name": "Straddle",
   "source": "mine",
