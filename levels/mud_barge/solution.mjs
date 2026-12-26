@@ -2,12 +2,12 @@
 import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 
 const T = (x) => x * TILE;
-const barge = (c) => c.ent('barge').s;
+export const barge = (c) => c.ent('barge').s;
 const open = (c, id) => c.ent(id).s.open >= 60;
-const onBarge = (c) => c.me.grounded === 1 && Math.abs(c.bottom - barge(c).y) < 2;
+export const onBarge = (c) => c.me.grounded === 1 && Math.abs(c.bottom - barge(c).y) < 2;
 
 // ---------- Fire's phases ----------
-function* fireBoards(c) {
+export function* fireBoards(c) {
   yield* go(c, 3.5);
   yield* jump(c, 1, { steerUntil: 5 });                // up onto the quay
   yield* go(c, 7.5);                                   // on the quay, over the stone
@@ -15,13 +15,15 @@ function* fireBoards(c) {
   yield* until(c, () => onBarge(c), IN_DOWN, 120, 'drop onto the stone');
   c.flag('aboard');
 }
-function* fireClimbsToTheWalkway(c) {
+export function* fireClimbsToTheWalkway(c) {
   yield* waitFlag(c, 'at-mouth');
   yield* until(c, () => open(c, 'gate'), 0, 3000, 'the gate');
   yield* jump(c, 1, { steerUntil: 14.6 });             // from the stone up onto the walkway
   c.flag('up');
 }
-function* fireIsFerriedEast(c) {
+export function* fireIsFerriedEast(c) {
+  yield* go(c, 17.5);
+  yield* jump(c, 0);                                   // the gem over the walkway
   yield* go(c, 19.5);
   yield* jump(c, 1, { steerUntil: 22.3 });             // step up onto the gallery's drop
   yield* go(c, 22.5);
@@ -36,7 +38,7 @@ function* fireIsFerriedEast(c) {
   yield* until(c, () => c.me.grounded === 1, 0, 60, 'land');
   c.flag('lit');
 }
-function* fireGoesHome(c) {
+export function* fireGoesHome(c) {
   yield* go(c, 32.4);
   yield* until(c, () => c.me.inDoor === 1, 0, 60, 'stand in the door');
 }
@@ -50,10 +52,10 @@ const fire = function* (c) {
 };
 
 // ---------- Earth's phases ----------
-function* earthIntoTheCanal(c) {
+export function* earthIntoTheCanal(c) {
   yield* until(c, () => c.bottom >= T(18) && c.me.grounded === 1, IN_RIGHT, 200, 'walk down into the canal');
 }
-function* earthFerriesToTheMouth(c) {
+export function* earthFerriesToTheMouth(c) {
   yield* earthIntoTheCanal(c);
   yield* go(c, 5.5);
   c.flag('earth-in-canal');
@@ -61,13 +63,13 @@ function* earthFerriesToTheMouth(c) {
   yield* until(c, () => barge(c).x >= T(12), IN_RIGHT, 900, 'push the stone to the tunnel mouth');
   c.flag('at-mouth');
 }
-function* earthHoldsTheDais(c) {
+export function* earthHoldsTheDais(c) {
   yield* go(c, 4.3);
   yield* jump(c, -1, { steerUntil: 3 });               // from the slope up onto the bank
   yield* go(c, 1.5);
   yield* waitFlag(c, 'up');
 }
-function* earthFerriesEast(c) {
+export function* earthFerriesEast(c) {
   yield* earthIntoTheCanal(c);
   yield* go(c, 11);
   yield* until(c, () => barge(c).x >= T(22), IN_RIGHT, 1200, 'push the stone through the tunnel, under the drop');
@@ -76,13 +78,15 @@ function* earthFerriesEast(c) {
   yield* until(c, () => barge(c).x >= T(29), IN_RIGHT, 900, 'ferry Fire east');
   c.flag('ferried');
   yield* waitFlag(c, 'ashore');
-  yield* wait(c, 30);
+  yield* go(c, 25.5);
+  yield* jump(c, 0);                                   // the gem over the canal
+  yield* go(c, 28.2);
 }
-function* earthParksFromTheEast(c) {
+export function* earthParksFromTheEast(c) {
   yield* jump(c, 1, { steerUntil: 30.3 });             // hop over the stone
   yield* until(c, () => c.ent('berth').s.on === 1, IN_LEFT, 1200, 'park the stone on the berth from the east');
 }
-function* earthGoesHome(c) {
+export function* earthGoesHome(c) {
   yield* go(c, 29.5);
   yield* jump(c, 1, { steerUntil: 31.5 });             // up onto the east bank
   yield* go(c, 33.6);                                  // over Fire, who stands in his door
