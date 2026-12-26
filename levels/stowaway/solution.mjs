@@ -1,10 +1,27 @@
 // Stowaway: Fire rides Earth down through the hatch, flies back up the gale to throw the lever
 // that opens the gate below, and is let down again when Earth stands on the plate that stills it.
-import { IN_LEFT, IN_RIGHT, TILE, climbOnto, go, interact, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, interact, until, wait, waitFlag } from '../../kit.mjs';
 
 const T = TILE;
 const galeOn = (c) => c.ent('gale').s.on === 1;
 const gateOpen = (c) => c.ent('gate').s.open >= 3 * T - 2;
+
+/** Climb onto a partner from their right: jump straight up, steer left once above their head. */
+function* climbFromRight(c, who) {
+  const p = () => c.player(who);
+  yield* go(c, (p().x + 26) / T + 0.45, { tol: 3 });
+  for (let t = 0; t < 120; t++) {
+    const above = c.bottom < p().y - 2;
+    const onHead = c.me.grounded === 1 && Math.abs(c.bottom - p().y) < 3;
+    if (t > 5 && onHead) break;
+    const cx = p().x + 13;
+    let bits = t < 14 ? IN_JUMP : 0;
+    if (above && c.cx > cx + 2) bits |= IN_LEFT;
+    yield bits;
+  }
+  if (!(Math.abs(c.bottom - p().y) < 3)) throw new Error(`${c.me.element} failed to climb onto ${who}`);
+  for (let t = 0; t < 20 && Math.abs(c.cx - (p().x + 13)) > 2; t++) yield c.cx > p().x + 13 ? IN_LEFT : IN_RIGHT;
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
@@ -12,7 +29,7 @@ const fire = function* (c) {
   yield* interact(c); // lever ON: the hatch can open, the gate below shuts
   c.flag('armed');
   yield* waitFlag(c, 'earthReady');
-  yield* climbOnto(c, 'earth');
+  yield* climbFromRight(c, 'earth');
   c.flag('aboard');
   // ride Earth into the chamber and down the hatch
   yield* until(c, () => c.me.y > 16 * T && c.me.grounded === 1, 0, 900, 'Fire to land below');
@@ -35,7 +52,7 @@ const fire = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
   yield* waitFlag(c, 'armed');
-  yield* go(c, 8);
+  yield* go(c, 10);
   c.flag('earthReady');
   yield* waitFlag(c, 'aboard');
   yield* wait(c, 10);
