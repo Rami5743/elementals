@@ -11,11 +11,12 @@ holds the loft gate (sludge under it), then stills the wind to call Air back dow
 Group: Air + Water + Earth. Motor off. Order 491.
 
 ## What passes
-First build (stone in the corridor) passes check in 20.9 s: rides, calm plate, pool, sludge hop all work.
+Two-phase build (stone starts upstairs beside a hole into the corridor) passes check in 31.1 s, no problems.
 
 ## What fails
-Too short (20.9 s < 30 s target). No gems, no shortcuts, no NOTES yet.
+Nothing in check. Still to do: shortcut scripts, gems (gem-spots), par/hints, NOTES.md, meta.json, recovery.mjs,
+ideas.mjs key, novelty, build + catalog.
 
 ## Next
-Move the stone up to the loft beside a hole that drops it into the corridor: Earth rides up, pushes it down, falls back
-down the wind (only Earth can), and rides again. Generator: scratchpad/boarding_calm/gen.mjs.
+Shortcuts: Earth holds the key plate himself; head-hold of the loft gate; Water boards outside the calm; Earth rides
+in on Air's head through a doorway.
