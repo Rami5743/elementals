@@ -42,6 +42,11 @@ export function* climbOnto(c, who) {
 }
 
 // ---- Fire ----
+export function* fireArms(c) {
+  yield* go(c, 7);
+  yield* interact(c); // lever ON: the upper hatch can open, the shutter in the pit column shuts
+  c.flag('armed');
+}
 export function* fireBoards(c) {
   yield* waitFlag(c, 'earthReady');
   yield* climbOnto(c, 'earth');
@@ -59,7 +64,7 @@ export function* fireFliesUp(c) {
   if (!(landed(c, 4) && c.me.y < 7 * T)) throw new Error('Fire did not step off upstairs');
 }
 export function* fireThrowsLever(c) {
-  yield* go(c, 5);
+  yield* go(c, 7);
   yield* interact(c); // lever OFF: the shutter in the pit column opens (and the upper hatch is disarmed)
   c.flag('leverOff');
   yield* go(c, 7);
@@ -76,6 +81,7 @@ export function* fireFliesBack(c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const fire = function* (c) {
+  yield* fireArms(c);
   yield* fireBoards(c);
   yield* fireFliesUp(c);
   yield* fireThrowsLever(c);
@@ -92,6 +98,7 @@ const fire = function* (c) {
 
 // ---- Earth ----
 export function* earthRides(c) {
+  yield* waitFlag(c, 'armed');
   yield* go(c, 19);
   c.flag('earthReady');
   yield* waitFlag(c, 'aboard');

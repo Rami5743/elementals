@@ -53,9 +53,8 @@
     {
       "id": "lever",
       "type": "lever",
-      "x": 5,
+      "x": 7,
       "y": 6,
-      "on": true,
       "targets": [
         "hatch",
         "lock",
