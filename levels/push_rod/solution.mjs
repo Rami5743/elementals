@@ -59,6 +59,8 @@ const fire = function* (c) {
   yield* waitFlag(c, 'waterUp');
   yield* climb(c, 2, 3.5);
   c.flag('fireUp');
+  yield* go(c, 4);
+  yield* jump(c, 0); // his gem over the landing
   yield* overSill(c, 5, 7, 'gateB');
   yield* go(c, 12);
   yield* until(c, () => frozen(c), 0, F, 'the pool to freeze');
@@ -72,7 +74,9 @@ const water = function* (c) {
   yield* climb(c, 2, 3.5);
   c.flag('waterUp');
   yield* overSill(c, 5, 7, 'gateB');
-  yield* go(c, 17); // over her own water to the pad
+  yield* go(c, 15); // out onto her own water
+  yield* jump(c, 0); // her gem over the pool
+  yield* go(c, 17); // the pad
   yield* until(c, () => home(c, 'fire') && home(c, 'earth'), 0, F, 'fire and earth home');
   yield* go(c, 19);
 };
@@ -96,6 +100,8 @@ const earth = function* (c) {
   yield* waitFlag(c, 'fireUp');
   yield* climb(c, 2, 3.5);
   yield* overSill(c, 5, 7, 'gateB');
+  yield* go(c, 11);
+  yield* jump(c, 0); // his gem
   yield* go(c, 12);
   yield* until(c, () => frozen(c), 0, F, 'the pool to freeze');
   yield* go(c, 21);
@@ -117,10 +123,97 @@ const air = function* (c) {
   yield* go(c, 28);
   yield* until(c, () => stoneAtEnd(c), 0, F, 'the stone back at the end');
   yield* climb(c, 29, 31);
+  yield* go(c, 32);
+  yield* jump(c, 0); // her gem, a jump only she has
   yield* overSill(c, 33, 35, 'gateE');
   yield* go(c, 37);
 };
 
-export const solutions = {
-  sets: [{ elements: ['fire', 'water', 'earth', 'air'], scripts: { fire, water, earth, air } }],
+// ---- shortcuts that must fail -------------------------------------------------------------------
+
+/** Fire lights the torch and waits. */
+const fireLights = function* (c) {
+  yield* go(c, 3);
+  yield* until(c, () => at(c, 'torch').on === 1, 0, 60, 'the torch');
+  c.flag('lit');
+  yield* go(c, 5);
+  yield* waitFlag(c, 'parked');
 };
+
+/** Cheat 1: Air spins the turbine and races the stone to the middle mark, to stop it there on its first run. */
+const airRaces = function* (c) {
+  yield* waitFlag(c, 'lit');
+  yield* go(c, 7);
+  yield* jump(c, 0, { hold: 12 });
+  yield* until(c, () => signalOpen(c), 0, 200, 'the signal');
+  yield* go(c, 20, { max: 400 });
+  yield* until(c, () => parkedOnB(c), 0, 600, 'the stone stopped on the middle mark by a runner ahead of it');
+  c.flag('parked');
+};
+const earthWaitsForPark = function* (c) {
+  yield* until(c, () => c.has('parked') || stoneAtEnd(c) && at(c, 'ram').x < 20 * TILE, 0, F, 'the stone');
+  if (!c.has('parked')) throw new Error('the stone ran past the runner to the end of the line');
+  yield* waitFlag(c, 'never');
+};
+const idle = function* (c) { yield* waitFlag(c, 'never'); };
+
+/** Cheat 2: Earth holds the middle mark with his own weight while Fire and Water go home, then follows them. */
+const earthHoldsTheMark = function* (c) {
+  yield* until(c, () => signalOpen(c) && stoneAtEnd(c), 0, F, 'the stone at the end');
+  yield* go(c, 19);
+  yield* until(c, () => c.player('air').x > 20 * TILE && Math.abs(c.player('air').x / TILE - 20.3) < 0.6, 0, F, 'air beside him');
+  c.flag('parked');
+  yield* until(c, () => home(c, 'fire') && home(c, 'water'), 0, F, 'fire and water home');
+  yield* go(c, 4);
+  yield* climb(c, 2, 3.5);
+  yield* overSill(c, 5, 7, 'gateB');
+  yield* go(c, 21);
+};
+const fireUpWhenParked = function* (c) {
+  yield* go(c, 3);
+  yield* until(c, () => at(c, 'torch').on === 1, 0, 60, 'the torch');
+  c.flag('lit');
+  yield* go(c, 5);
+  yield* waitFlag(c, 'parked');
+  yield* until(c, () => at(c, 'gateB').open >= 120, 0, F, 'gate B open');
+  yield* waitFlag(c, 'waterUp');
+  yield* climb(c, 2, 3.5);
+  yield* overSill(c, 5, 7, 'gateB');
+  yield* go(c, 12);
+  yield* until(c, () => frozen(c), 0, F, 'the pool to freeze');
+  yield* go(c, 20);
+};
+const waterUpWhenParked = function* (c) {
+  yield* go(c, 6);
+  yield* waitFlag(c, 'parked');
+  yield* until(c, () => at(c, 'gateB').open >= 120, 0, F, 'gate B open');
+  yield* climb(c, 2, 3.5);
+  c.flag('waterUp');
+  yield* overSill(c, 5, 7, 'gateB');
+  yield* go(c, 17);
+  yield* until(c, () => home(c, 'fire'), 0, F, 'fire home');
+  yield* go(c, 19);
+};
+/** Air braces Earth on the mark from the east, so the ram coming back cannot sweep him off it. */
+const airBracesEarth = function* (c) {
+  yield* waitFlag(c, 'lit');
+  yield* go(c, 7);
+  yield* jump(c, 0, { hold: 12 });
+  yield* until(c, () => signalOpen(c), 0, 200, 'the signal');
+  yield* until(c, () => stoneAtEnd(c), 0, F, 'the stone at the end');
+  yield* go(c, 20.3);
+  yield* idle(c);
+};
+
+export const solutions = {
+  sets: [{
+    elements: ['fire', 'water', 'earth', 'air'],
+    scripts: { fire, water, earth, air },
+    shortcuts: [
+      { name: 'Air races the stone to the middle mark to stop it on its first run', scripts: { fire: fireLights, water: idle, earth: earthWaitsForPark, air: airRaces }, maxTicks: 3000 },
+      { name: 'Earth holds the middle mark himself while Fire and Water go home, then follows', scripts: { fire: fireUpWhenParked, water: waterUpWhenParked, earth: earthHoldsTheMark, air: airBracesEarth } },
+    ],
+  }],
+};
+
+export const parts = { F, at, stoneX, ramX, signalOpen, stoneAtEnd, stoneOnB, parkedOnB, frozen, home, climb, overSill, overTheParkedRam, scripts: { fire, water, earth, air } };
