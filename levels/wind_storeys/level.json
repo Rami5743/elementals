@@ -11,7 +11,11 @@
     ]
   ],
   "parTicks": 3600,
-  "hints": [],
+  "hints": [
+    "Ride the shaft once and watch where each of you stops: each wind lifts somebody different.",
+    "While the winds blow nobody but Earth can come down, and he comes down by a ground pound. Something heavy on the plate at the foot stills all three winds and drops whoever is hanging in the shaft.",
+    "Fire can reach the crawl only standing on Air, so he has to go up first and Air under him. Earth holds the gate to Fire's clock from his storey, and dives onto the calm plate once Fire is out."
+  ],
   "tiles": [
     "########################################",
     "###################.........############",
@@ -175,6 +179,12 @@
       "y": 17,
       "w": 1,
       "h": 3
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 17,
+      "text": "Something heavy here stills every wind."
     },
     {
       "type": "gem",
