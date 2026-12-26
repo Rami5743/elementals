@@ -1,0 +1,162 @@
+{
+ "id": "firebreak",
+ "name": "Firebreak",
+ "order": 496,
+ "description": "Flames across the lift shaft stop everyone but Water, and Water puts them out.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth"
+  ]
+ ],
+ "parTicks": 4500,
+ "hints": [
+  "Ride the lift into the flames and watch where it leaves you.",
+  "The flames stop every rider but Water: going up you stop under them, coming down you are left on top of them. Water puts them out the moment she meets them.",
+  "Fire rides down first, Earth rides up second, and Water rides last of all."
+ ],
+ "tiles": [
+  "########################################",
+  "#......................................#",
+  "#......................................#",
+  "#......................................#",
+  "####################.###################",
+  "####################.###################",
+  "####################.###################",
+  "####################.###################",
+  "####################........############",
+  "####################........############",
+  "####################........############",
+  "##############.......###################",
+  "##############.......###################",
+  "##############.#####.###################",
+  "##############.#####.###################",
+  "##############.#####.###################",
+  "#....................###################",
+  "#....................###################",
+  "#....................###################",
+  "####################.###################",
+  "####################.###################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   10,
+   3
+  ],
+  "water": [
+   2,
+   3
+  ],
+  "earth": [
+   2,
+   18
+  ]
+ },
+ "entities": [
+  {
+   "id": "lift",
+   "type": "elevator",
+   "x": 20,
+   "y": 19,
+   "path": [
+    [
+     20,
+     19
+    ],
+    [
+     20,
+     4
+    ]
+   ],
+   "mode": "loop",
+   "pause": 75,
+   "speed": 4
+  },
+  {
+   "id": "flames",
+   "type": "firewall",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "id": "cellgate",
+   "type": "door",
+   "x": 4,
+   "y": 1,
+   "h": 3
+  },
+  {
+   "id": "earthgate",
+   "type": "door",
+   "x": 5,
+   "y": 16,
+   "h": 3
+  },
+  {
+   "id": "loftdoor",
+   "type": "door",
+   "x": 21,
+   "y": 8,
+   "h": 3,
+   "invert": true
+  },
+  {
+   "id": "lever",
+   "type": "lever",
+   "x": 26,
+   "y": 10,
+   "targets": [
+    "earthgate",
+    "loftdoor"
+   ]
+  },
+  {
+   "id": "post",
+   "type": "plate",
+   "x": 17,
+   "y": 12,
+   "weight": "heavy",
+   "targets": [
+    "cellgate"
+   ]
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 27,
+   "y": 8
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 36,
+   "y": 2
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 30,
+   "y": 2
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 33,
+   "y": 2
+  }
+ ]
+}

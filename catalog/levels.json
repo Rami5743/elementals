@@ -7198,6 +7198,39 @@
   ]
  },
  {
+  "id": "firebreak",
+  "name": "Firebreak",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "mind",
+  "core": "flames-in-the-lift-shaft-stop-everyone-but-the-one-who-ends-them",
+  "ideas": [
+   "flames-are-a-lift-stop-only-water-ends",
+   "door-in-the-shaft-sieves-the-lift",
+   "twist-order",
+   "twist-undo"
+  ],
+  "order": 496,
+  "line": "a block of flames across a lift shaft is a stop for everybody but Water. The loop lift only ever stops at the top and the bottom, but its empty platform runs straight through the flames while a loaded one cannot: going up, a rider stalls with their head under the flames and the lift waits beneath them until they step off sideways; coming down, a rider is set on top of the flames while the platform goes on without them (measured, see the probe in the design notes). So the flames give the shaft its only two middle landings, the **cellar** under them (reachable only from below) and the **loft** on them (reachable only from above). Water puts the flames out the moment the lift carries her into them, so the one player who can clear the shaft is the one whose ride takes away the stops the other two still need: she has to ride last.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:firewall",
+   "ent:lever",
+   "ent:plate",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "opt:invert:door"
+  ]
+ },
+ {
   "id": "first_frost",
   "name": "First Frost",
   "source": "mine",

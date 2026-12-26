@@ -22286,3 +22286,50 @@ Entities:
   *  gem_9        gem        at (14,8)  air
   "  sign_10      sign       at (10,8)  "The bridge carries what is on it only while it shuts."
 ```
+
+## Firebreak (`firebreak`) — 3p, core `flames-in-the-lift-shaft-stop-everyone-but-the-one-who-ends-them`
+
+```
+Firebreak (firebreak) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #...D..................................#
+ 2  #...D.........................X..X..X..#
+ 3  #.@.D.....@...................X..X..X..#
+ 4  ####################.###################
+ 5  ####################.###################
+ 6  ####################.###################
+ 7  ####################.###################
+ 8  ####################.D.....*############
+ 9  ####################.D......############
+10  ####################.D....l.############
+11  ##############.*....F###################
+12  ##############...p...###################
+13  ##############.#####.###################
+14  ##############.#####.###################
+15  ##############.#####.###################
+16  #....D..*............###################
+17  #....D...............###################
+18  #.@..D...............###################
+19  ####################E###################
+20  ####################.###################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (10,3)  water (2,3)  earth (2,18)
+Entities:
+  E  lift         elevator   at (20,19)  mode loop  speed 4  pause 75  path (20,19)-(20,4)
+  F  flames       firewall   at (20,11)
+  D  cellgate     door       at (4,1)  1x3  <- post
+  D  earthgate    door       at (5,16)  1x3  <- lever
+  D  loftdoor     door       at (21,8)  1x3  <- lever  invert
+  l  lever        lever      at (26,10)  -> earthgate, loftdoor
+  p  post         plate      at (17,12)  -> cellgate  weight heavy
+  *  gem_7        gem        at (27,8)  fire
+  *  gem_8        gem        at (15,11)  earth
+  *  gem_9        gem        at (8,16)  water
+  X  exit_10      exit       at (36,2)  fire
+  X  exit_11      exit       at (30,2)  water
+  X  exit_12      exit       at (33,2)  earth
+```
