@@ -156,6 +156,8 @@ together. `twist-undo`×54, `twist-order`×30, `twist-backwards`×25, `machine-s
 - `stone-rounds-back-onto-its-own-lock` — The one stone starts lying on the lock it has to end on (a heavy plate on a grating at the foot of a hill), and that lock is what keeps the road to the brakes' posts open, so taking the key out of the lock is what shuts the way to the people the key will need. Both brakes must already be standing at their posts before Air lifts the stone off (from underneath: it rides on her head), carries it up her lift and lets a lintel scrape it off for Earth at the top; Earth rolls it down a hill split by liquid sills into zones only one brake can reach, it stops on each brake in turn (each berth opens only while the stone lies there AND its brake stands on the post below it, so a stone that merely rolls past opens nothing), and when the last brake steps aside it rolls home onto the lock it came from, which reopens the road for whoever still has to walk it. The obvious first move, fetching the stone that is lying right there, is the one that strands a brake; and a lost round always ends with the stone back on its lock, so it can be tried again.
 - `lift-waits-under-each-hatch-for-its-owner-on-top` — A one-wide loop lift climbs a shaft shut by hatches, and a loaded lift waits under a shut hatch for as long as it stays shut (an empty one runs straight through it, measured). Beside each hatch, level only with the TOP of the tower that waits under it, a ledge holds a one-tile pocket of one element's own liquid with a plate over it, and the hatch latches open only when that owner steps off the top of the tower into the pocket; anyone else can step off onto a dry ledge opposite and nothing opens. The tower's middle can never step off (the rock beside it is two pixels into its head, measured: a body is 30 px in a 32 px row), so each ride is a tower dealt from the top in the order of the hatches, and whoever opens a hatch is left below it: the lift goes on without them.
 - `the-melter-is-needed-first-and-last` — Above the last hatch the shaft is stopped by a block of ice, which melts only for Fire's head meeting it from the top of the tower, and Fire also owns the lowest hatch. He has to be the first one dealt off the tower and the one on top of the next ride, so the first ride can never be the last: it is Air, Water, Fire from the bottom (Fire off at the first hatch, Water at the second, Air at the third, and the empty lift runs on through the ice), and only then a second ride with Fire on top.
+- `board-only-in-the-calm` — Air is the only lift (a 1.54 thermal in a two-wide shaft that carries her and one rider and nobody else) and the shaft's only doorways are one tile high, so nobody can be carried into it: a rider can climb onto her only inside the shaft, which is possible only while the wind is stilled by something heavy on the calm plate at its foot (wired inverted). Earth is that weight, so every boarding needs Earth on the plate, and Earth stepping off it is what launches the ride. The keeper of the calm is therefore the last rider, and he boards by stepping off his own plate onto Air's head: the step that puts him aboard is the step that starts the wind.
+- `follow-the-stone-down` — The stone goes down a hole into a corridor sealed by a door that only the stone itself opens, from the key plate at the corridor's far end, so the only way to the side of the stone you push from is down the hole after it: the pusher has to jump into the place he cannot get out of until the job is done.
 
 ## Pairings not yet seen at this count
 
@@ -166,13 +168,13 @@ target.
 - invert-door + tower-presses-a-column
 - far-bank-clocks-send-the-crossers-head-on + head-stack
 - lock-per-element + pad-is-a-points-switch
+- follow-the-stone-down + glide-dismount
 - lock-per-element + throw-off-a-jumping-partner
 - freed-freezer-waits-at-the-open-door + head-stack
 - doorstep-owner-is-the-only-wedge + head-stack
 - belt-cargo + lock-per-element
 - lock-per-element + low-roof-no-jump
 - boost-strands-the-springboard + lock-per-element
-- lock-per-element + stone-held-from-below
 
 ## This repo's 2-player levels
 

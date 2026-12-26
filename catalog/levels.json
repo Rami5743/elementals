@@ -3391,6 +3391,42 @@
   ]
  },
  {
+  "id": "boarding_calm",
+  "name": "Boarding Calm",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 4200,
+  "dark": false,
+  "challenge": "mind",
+  "core": "climb-aboard-only-in-the-calm",
+  "ideas": [
+   "board-only-in-the-calm",
+   "follow-the-stone-down",
+   "wind-off-enables-descent",
+   "twist-order"
+  ],
+  "order": 491,
+  "line": "a wind nobody can be carried into. The only way up is a thermal (1.54) in a two-wide shaft that lifts Air and one rider on her head, and never Water or Earth alone. Its only doorways are one tile high, so a rider is scraped off at the door: a passenger can climb onto Air only *inside* the shaft, and that is possible only while the wind is stilled by Earth standing on the calm plate at its foot. Earth stepping off the plate is what launches every ride, so Earth, who keeps the calm, has to board last, by stepping off his own plate onto Air's head.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:fan:hang-time",
+   "opt:heavy-plate",
+   "opt:invert:fan",
+   "opt:pool-timed",
+   "tile:water"
+  ]
+ },
+ {
   "id": "borrowed_ice",
   "name": "Borrowed Ice",
   "source": "mine",

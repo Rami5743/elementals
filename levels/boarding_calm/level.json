@@ -11,7 +11,11 @@
     ]
   ],
   "parTicks": 4200,
-  "hints": [],
+  "hints": [
+    "Nobody fits through the low doorways with a friend on their head. Where can anyone climb onto Air?",
+    "The plate beside the shaft stills the wind while Earth stands on it, and the wind starts the moment he steps off.",
+    "Water rides first, to the freeze pad. Earth gets on last, stepping straight off the plate onto Air, and he has to follow the stone down the hole."
+  ],
   "tiles": [
     "########################################",
     "##################......#####..........#",
@@ -115,7 +119,7 @@
     {
       "id": "gate",
       "type": "door",
-      "x": 33,
+      "x": 35,
       "y": 1,
       "h": 4
     },
@@ -140,19 +144,19 @@
     {
       "type": "exit",
       "element": "air",
-      "x": 35,
-      "y": 3
-    },
-    {
-      "type": "exit",
-      "element": "water",
       "x": 36,
       "y": 3
     },
     {
       "type": "exit",
-      "element": "earth",
+      "element": "water",
       "x": 37,
+      "y": 3
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 38,
       "y": 3
     }
   ]

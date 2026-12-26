@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 396 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 397 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (135)
@@ -709,7 +709,7 @@ Totals: 79 campaign levels, 396 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (135)
+## 3 players — this repo (136)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1248,6 +1248,10 @@ Totals: 79 campaign levels, 396 in this repo, of which 11 now ship in the campai
   - idea: a lift that waits under each hatch for its owner to step off the top of the tower. The only way up is a one-wide loop lift. While anyone rides it, it stops under every shut hatch, and only whoever is on top of the tower is then level with the ledge beside it. Each hatch latches open when its owner steps off there into a pocket of their own element. Fire owns the lowest hatch and is also the only head the ice at the very top melts for, so he has to be dealt off first and ride on top last: the first ride can never be the last. (New idea keys: `lift-waits-under-each-hatch-for-its-owner-on-top`, `the-melter-is-needed-first-and-last`.)
   - ideas: lift-waits-under-each-hatch-for-its-owner-on-top, the-melter-is-needed-first-and-last, head-stack, twist-order
   - features: ent:door ent:elevator ent:ice ent:plate opt:elevator:loop opt:latch tile:lava tile:mist tile:water
+- **Boarding Calm** `boarding_calm` (3p: water+earth+air) core=`climb-aboard-only-in-the-calm` challenge=mind par=4200
+  - idea: a wind nobody can be carried into. The only way up is a thermal (1.54) in a two-wide shaft that lifts Air and one rider on her head, and never Water or Earth alone. Its only doorways are one tile high, so a rider is scraped off at the door: a passenger can climb onto Air only *inside* the shaft, and that is possible only while the wind is stilled by Earth standing on the calm plate at its foot. Earth stepping off the plate is what launches every ride, so Earth, who keeps the calm, has to board last, by stepping off his own plate onto Air's head.
+  - ideas: board-only-in-the-calm, follow-the-stone-down, wind-off-enables-descent, twist-order
+  - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:hang-time opt:heavy-plate opt:invert:fan opt:pool-timed tile:water
 
 ## 3 players — campaign (30)
 

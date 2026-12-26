@@ -91,8 +91,7 @@ export function* earthHome(c) {
   yield* until(c, () => c.tx >= 23.4, IN_RIGHT, 200, 'off Air');
   yield* hopOver(c, HOLE, 31, 29.5);
   yield* go(c, 38);
-  yield* hop(c);                                     // Earth's gem, up in the corner
-  yield* go(c, 37);
+  yield* hop(c);                                     // Earth's gem, over his own door
 }
 
 /** Air's walk home once Earth is off. */
@@ -102,7 +101,7 @@ export function* airHome(c) {
   yield* hopOver(c, HOLE, 31, 29.5);
   yield* go(c, 34);
   yield* hop(c);                                     // Air's gem, over the loft floor
-  yield* go(c, 35);
+  yield* go(c, 36);
 }
 
 /** Water: from the boarding ledge onto Air's head in the foot, ride up, step off onto the pad. */
@@ -130,7 +129,7 @@ export function* waterHome(c) {
   if (c.tx < 21.9) throw new Error(`water fell into the shaft (${c.tx.toFixed(2)})`);
   yield* go(c, 28);
   yield* hopOver(c, HOLE, 31, 29.5);
-  yield* go(c, 36);
+  yield* go(c, 37);
 }
 
 /** Air: from the start hall down into the left tile of the shaft foot (the calm has to be on). */

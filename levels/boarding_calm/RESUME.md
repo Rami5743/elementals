@@ -9,11 +9,11 @@ down a hole into a sealed corridor, follows it, pushes it onto the key plate (op
 gate), walks back to the calm and rides up again.
 
 ## What passes
-check: no problems, 33.2 s, 3/3 gems, both shortcut scripts fail for the right reason.
+check: no problems, no warnings, 33.7 s, 3/3 gems, both shortcut scripts fail for the right reason.
+recovery.mjs: four cases, all win. novelty: PASS (invented). audit --fast: ok.
 
 ## What fails
-Nothing. Warnings: three false "can jump over gate" (the runner falls down the hole into the corridor below),
-NOTES.md missing; ? notes for hatch and gate (both opened only by the stone, which never leaves the key plate).
+Nothing.
 
 ## Next
-recovery.mjs, NOTES.md, meta.json, hints, ideas.mjs key, novelty, build + catalog.
+Finished; only build.mjs + catalog.mjs regeneration and the final commit remain if this note is stale.
