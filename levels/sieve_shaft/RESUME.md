@@ -1,7 +1,7 @@
 # RESUME — sieve_shaft (3p, motor OFF, order 496)
 
 ## Design
-Provisional (19:36 UTC): a one-wide lift shaft with a shut door across it acts as a sieve (empty platform passes, loads stop under it or are set down on it); Fire, Water and Earth must use the door's two "stops" to deliver the stone and themselves. Design being refined before any JSON.
+Paper design in DESIGN.md: flames across a lift shaft stop every rider but Water, who puts them out by riding into them; Fire (down) and Earth (up) must each use the flames as a stop to free the next player before Water rides.
 
 ## What passes
 Nothing yet (scaffold only).
