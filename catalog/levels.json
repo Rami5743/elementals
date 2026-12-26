@@ -10830,6 +10830,41 @@
   ]
  },
  {
+  "id": "mud_barge",
+  "name": "Mud Barge",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-mud-barge-is-ladder-boat-and-key-and-only-moves-away-from-its-bargee",
+  "ideas": [
+   "barge-moves-only-in-mud",
+   "holder-corks-the-other-road",
+   "twist-backwards"
+  ],
+  "order": 497,
+  "line": "a stone on Earth's mud is a barge. Earth is the only one who may stand in mud and the only one who can push a stone, so mud is the one liquid where a floating stone moves at all, and it moves only away from its bargee: it has to be left as Fire's ladder while Earth holds the gate, carry Fire again, and at last be parked on its berth from the far side.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:plate",
+   "ent:torch",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "opt:rolling-boulder",
+   "tile:mud",
+   "tile:one-way",
+   "tile:slope",
+   "tile:sludge"
+  ]
+ },
+ {
   "id": "oarlock",
   "name": "Oarlock",
   "source": "mine",

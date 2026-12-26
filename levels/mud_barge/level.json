@@ -11,9 +11,9 @@
   ],
   "parTicks": 3000,
   "hints": [
-    "The stone floats on the mud, and Earth can push it while he wades.",
-    "The stone can wait under the walkway while Earth goes to the plate.",
-    "Earth can only push the stone away from himself."
+    "The stone rests on the mud, and Earth can push it while he wades. Fire can ride it.",
+    "Fire can only get onto the walkway by jumping from the stone while Earth holds the plate on the bank.",
+    "The stone on the berth blocks the tunnel. Earth can only push it away from himself: park it from the side of his home."
   ],
   "tiles": [
     "########################################",
