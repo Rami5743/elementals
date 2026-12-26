@@ -14834,6 +14834,41 @@
   ]
  },
  {
+  "id": "tare",
+  "name": "Tare",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "riders-are-not-weighed-so-the-heavy-one-rides-out-on-water",
+  "ideas": [
+   "scale-weighs-only-feet",
+   "light-key-left-behind-for-the-carrier",
+   "twist-backwards",
+   "freeze-bridge"
+  ],
+  "order": 499,
+  "line": "a scale that weighs only feet. A light plate and a heavy plate lie on the same four tiles in front of a gate over a sludge sill. The light plate opens the gate. The heavy plate vetoes it (a second door in the same doorway, wired inverted) and opens the store door far across. So the gate opens for anyone light and slams in Earth's face. The store, where Water's freeze pad is, is open exactly when the gate is shut. Earth gets through only riding a light partner's head, and whoever keeps the store open from the scale is left behind alone, until someone comes back for him.",
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "thaw",
   "name": "Thaw",
   "source": "mine",

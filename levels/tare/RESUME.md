@@ -1,13 +1,13 @@
 # Tare — resume notes
 
 ## Design
-A scale (a light plate and a heavy plate on the same four tiles) lies before a gate over a sludge sill: the gate opens on a light reading and is vetoed by a heavy one, and the same heavy reading opens the store door far across, where Water's freeze pad is; so Earth (heavy) can pass the gate only riding a light partner's head, and whoever holds the store open cannot leave. Fire crosses the roofed pool on Water's ice and must light the torch over there (a permanent light input to the gate), because only then can Water come back through the gate for Earth.
+A scale (a light plate and a heavy plate on the same four tiles) lies before a gate over a sludge sill: light feet open the gate, a heavy reading vetoes it and opens the store, where Water's freeze pad is; so Earth passes only riding Water's head, and as the store's only key he is stranded in the hall until Water comes back for him. She can come back only because Fire lit the torch, a light key left on the gate for her.
 
 ## What passes
-`node kit.mjs check tare`: no problems, solved in 23.8 s, 3/3 gems. Gate and halls now six tall so a pair always clears the closing gate. Four shortcuts fail for the right reasons (Earth on the torch-held gate; Water propping the gate at the sill; Earth leaping off a tower of three over the scale; Water ferrying Fire under the pool roof).
+Everything: `node kit.mjs check tare` no problems (23.9 s, par 50 s, 3/3 gems, four shortcuts blocked for the right reasons); `node levels/tare/recovery.mjs` three mistakes recovered with no deaths; `node tools/novelty.mjs tare` PASS (invented); audit ok; build.mjs and catalog.mjs run.
 
 ## What fails
-Nothing. recovery.mjs: three mistakes all recover with no death (early ride; Fire carries Earth while Water is shut in; Fire forgets the torch). Still to do: NOTES.md, review checklist, audit, build + catalog.
+Nothing.
 
 ## Next
-NOTES.md, then tools/audit.mjs --fast, build.mjs, catalog.mjs.
+Finished. Under 30 s: NOTES.md "Length" names the phases tried (boulder on the scale, crate stand-in, lava crawl) and why none was puzzle.
