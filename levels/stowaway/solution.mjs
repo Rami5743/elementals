@@ -1,6 +1,6 @@
 // Stowaway: Fire rides Earth down through the hatch, flies back up the gale to throw the lever
 // that opens the gate below, and is let down again when Earth stands on the plate that stills it.
-import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, interact, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, interact, jump, until, wait, waitFlag } from '../../kit.mjs';
 
 const T = TILE;
 export const pitHeld = (c) => c.ent('pitFeet').s.on === 1;
@@ -64,6 +64,7 @@ export function* fireFliesUp(c) {
   if (!(landed(c, 3) && c.me.y < 6 * T)) throw new Error('Fire did not step off upstairs');
 }
 export function* fireThrowsLever(c) {
+  yield* go(c, 4);                   // Fire's gem, at the end of the upper hall
   yield* go(c, 7);
   yield* interact(c); // lever OFF: the shutter in the pit column opens (and the upper trap is disarmed)
   c.flag('leverOff');
@@ -107,6 +108,8 @@ export function* earthRides(c) {
 }
 /** Down through the stilt hatch, then push the stone along the tunnel into the pit. */
 export function* earthLoadsThePit(c) {
+  yield* go(c, 21);
+  yield* jump(c, 0, { hold: 14 });   // Earth's gem, under the middle hall's roof
   yield* until(c, () => landed(c, 15), IN_LEFT, 600, 'Earth to drop through the floor into the tunnel');
   yield* waitFlag(c, 'fireUp');
   yield* until(c, () => stone(c).x <= 8 * T + 1, IN_LEFT, 900, 'the stone into the pit');
