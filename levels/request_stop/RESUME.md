@@ -2,16 +2,19 @@
 
 ## Design
 In a 1.54 thermal a tower with Earth in it parks its top rider exactly level with the one stop
-(a tunnel with a slow wide door keyed by a plate at the column top); light riders float past it,
-so Earth rides as ballast under every light passenger. Fire drives the first ride from a lava
-alcove below, Water the second from a water alcove above, so Water goes first and Earth rides twice.
+(a tunnel holding a slow wide door keyed by a plate at the column top); light riders float past,
+so Earth rides as ballast under every light passenger. Fire's clock (lava alcove, below) runs the
+first ride, Water's (water alcove upstairs, behind a gate the stone on the scale opens) the second,
+so Earth gets off at the first ride, pushes the stone onto the scale, takes the back stairs down
+and rides again under Fire.
 
 ## What passes
-check passes: solved in 20.1 s, no gems yet, co-op idle tests pass.
-the stop even holding Right through the rise; every ballasted top rider can.
+check: solved in 26.2 s, no deaths, co-op idle tests pass. One ? note (alcove gate holdable: skips
+nothing, the stone opens it for good).
 
 ## What fails
-Too short (20.1 s; aim 30 with a real extra phase). No gems, no shortcuts, no recovery.mjs yet.
+Nothing in check. Missing: gems (one each), par (2x), shortcuts, recovery.mjs, NOTES, meta, hints.
 
 ## Next
-Design the extra phase; gems via tools/gem-spots.mjs; shortcut scripts; recovery.mjs.
+gem-spots for gems; shortcut scripts (light rider alone holding Right; no ballast); timing windows;
+recovery.mjs; NOTES.md; meta.json; novelty; build + catalog.

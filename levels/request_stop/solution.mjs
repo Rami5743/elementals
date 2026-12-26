@@ -12,12 +12,12 @@
 // Fire's clock) and Fire second (on Water's), and both times Earth rides in the middle as ballast.
 //
 // Phases are exported so that recovery.mjs can play a mistake and finish with the same pieces.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, interact, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, drop, go, interact, jump, until, wait } from '../../kit.mjs';
 
-export const FOOT = 20;             // the thermal's column
-export const BAY = 19;              // where Air waits beside the foot
+export const FOOT = 19.5;           // the middle of the thermal's two-tile column
+export const BAY = 18;              // where Air waits beside the foot
 export const HALL = 28.6;           // past the stop's tunnel, in the upper hall
-export const HOME = { fire: 29, earth: 31, air: 33, water: 35 };
+export const HOME = { fire: 23, earth: 24, air: 25, water: 26 };
 const HALF = { air: 10, fire: 11, water: 11, earth: 13 };
 export const feet = (c, who) => (c.player(who).y + (who === 'air' ? 28 : 30)) / TILE;
 export const onHead = (c, who, below) => {
@@ -26,7 +26,29 @@ export const onHead = (c, who, below) => {
 };
 export const windOn = (c) => c.ent('thermal').s.on === 1;
 export const parked = (c, who) => Math.abs(feet(c, who) - 6) < 0.05;   // level with the stop
-export const upstairs = (c, who) => c.player(who).x / TILE >= 28 && c.player(who).y < 7 * TILE;
+export const upstairs = (c, who) => c.player(who).x >= 21 * TILE && c.player(who).y < 6 * TILE;   // off the bus, through the stop
+
+// onto a partner's head: from beside them, a full jump steered onto their centre; checked, retried
+export function* mount(c, partner, side = -1) {
+  const me = c.me.element;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (onHead(c, me, partner)) return;
+    const p = c.player(partner);
+    const px = (p.x + HALF[partner]) / TILE - 0.5;       // partner's centre, as a go() target
+    yield* go(c, px + side * 0.95, { tol: 3, noHop: true });
+    yield* wait(c, 2);
+    let held = 0;
+    for (let t = 0; t < 120; t++) {
+      const q = c.player(partner);
+      const dx = q.x + HALF[partner] - c.cx;
+      const up = c.me.vy < 0;
+      const steer = (!up || c.bottom < q.y + 4) ? (dx > 2 ? IN_RIGHT : dx < -2 ? IN_LEFT : 0) : 0;
+      yield (held++ < 26 ? IN_JUMP : 0) | steer;
+      if (t > 4 && c.me.grounded === 1) break;
+    }
+  }
+  if (!onHead(c, me, partner)) throw new Error(`${me} could not get onto ${partner}`);
+}
 
 // a rider parked at the top walks through the stop as soon as its mouth is open
 export function* alight(c, max = 600) {
@@ -44,21 +66,31 @@ export function* airRide(c, top, flag) {
   yield* until(c, () => onHead(c, top, 'earth') && onHead(c, 'earth', 'air'), 0, FOREVER, 'the stack aboard');
   c.flag(flag);
   yield* until(c, () => windOn(c), 0, FOREVER, 'the wind');
-  yield* until(c, () => c.tx >= FOOT, IN_RIGHT, 120, 'into the column');
+  yield* go(c, FOOT, { tol: 2 });                       // into the column, centred
 }
 export function* airFirstRide(c) {
   yield* airToBay(c);
   yield* airRide(c, 'water', 'stack1');
-  yield* until(c, () => upstairs(c, 'water'), 0, 900, 'Water off at the stop');
-  // Earth stays aboard: when Fire's clock runs out the wind dies and the two of them sink home
+  yield* until(c, () => upstairs(c, 'water') && upstairs(c, 'earth'), 0, 900, 'Water and Earth off at the stop');
+  // the bus is empty: when Fire's clock runs out the wind dies and Air sinks to the foot
   yield* until(c, () => !windOn(c) && c.me.grounded === 1 && feet(c, 'air') > 19.9, 0, FOREVER, 'back at the foot');
+  yield* go(c, 16, { tol: 3 });
+  c.flag('air-waiting');
 }
 export function* airSecondRide(c) {
-  yield* until(c, () => onHead(c, 'fire', 'earth') && onHead(c, 'earth', 'air'), 0, FOREVER, 'Fire aboard');
-  c.flag('stack2');
-  yield* until(c, () => upstairs(c, 'fire') && upstairs(c, 'earth'), 0, 1200, 'Fire and Earth off');
-  yield* alight(c);
-  yield* go(c, HOME.air, { tol: 3 });
+  yield* until(c, () => onHead(c, 'fire', 'earth') && onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth and Fire aboard');
+  yield* go(c, BAY, { tol: 3 });
+  yield* airRide(c, 'fire', 'stack2');
+  yield* until(c, () => upstairs(c, 'fire') && c.player('earth').x >= 22 * TILE, 0, 1200, 'Fire and Earth off');
+  yield* until(c, () => c.tx >= HALL, IN_RIGHT, 300, 'Air through the stop');   // alone, she bobs level with it
+  yield* toGallery(c, HOME.air);
+}
+
+// from the landing, up into the gallery and along to the door at x
+export function* toGallery(c, x) {
+  yield* go(c, 28, { tol: 3 });
+  yield* jump(c, -1, { hold: 30, steerUntil: 26.6 });
+  yield* go(c, x, { tol: 3 });
 }
 
 // ---- Earth: the ballast ------------------------------------------------------------------------
@@ -66,10 +98,24 @@ export function* earthBoard(c) {
   yield* until(c, () => c.has('air-in-bay'), 0, FOREVER);
   yield* climbOnto(c, 'air');
 }
+// off after Water, the stone onto the scale, and down the back stairs
+export function* earthSetsTheStone(c) {
+  yield* until(c, () => upstairs(c, 'water'), 0, FOREVER, 'Water off at the stop');
+  yield* alight(c);
+  yield* go(c, 31, { tol: 3 });
+  yield* until(c, () => c.ent('stone').s.x >= 35 * TILE - 1, IN_RIGHT, 600, 'the stone onto the scale');
+  yield* go(c, 28, { tol: 3 });
+  yield* drop(c);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= 20 * TILE - 1, 0, 300, 'down the back stairs');
+}
+export function* earthBoardAgain(c) {
+  yield* until(c, () => c.has('air-waiting'), 0, FOREVER, 'Air waiting in the bay');
+  yield* mount(c, 'air', 1);                           // from the right, the side he comes in by
+}
 export function* earthHome(c) {
   yield* until(c, () => upstairs(c, 'fire'), 0, FOREVER, 'Fire off at the stop');
   yield* alight(c);
-  yield* go(c, HOME.earth, { tol: 3 });
+  yield* toGallery(c, HOME.earth);
 }
 
 // ---- Water: first up, then the driver upstairs ------------------------------------------------
@@ -77,13 +123,19 @@ export function* waterBoard(c) {
   yield* until(c, () => onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth on Air');
   yield* climbOnto(c, 'earth');
 }
-export function* waterUpAndDrive(c) {
+export function* waterToAlcove(c) {
   yield* alight(c);
-  yield* go(c, 37, { tol: 3 });                         // into her alcove, over the button
-  yield* until(c, () => c.has('stack2'), 0, FOREVER, 'Fire, Earth and Air ready below');
+  yield* go(c, 30, { tol: 3 });
+  yield* jump(c, 1, { hold: 30, steerUntil: 31.5 });   // up onto the ledge, out of Earth's way
+  yield* until(c, () => c.ent('alcove_gate').s.open >= 30, 0, FOREVER, 'the stone on the scale');
+  yield* go(c, 34, { tol: 3 });                        // into her alcove, over her clock
+}
+export function* waterDrives(c) {
+  yield* until(c, () => c.has('stack2'), 0, FOREVER, 'the stone on the scale and the bus loaded');
   yield* interact(c);
   yield* until(c, () => upstairs(c, 'air'), 0, 1500, 'everyone up');
-  yield* go(c, HOME.water, { tol: 3 });
+  yield* go(c, 30, { tol: 3 });
+  yield* toGallery(c, HOME.water);
 }
 
 // ---- Fire: the driver below, then last passenger -------------------------------------------------
@@ -93,18 +145,18 @@ export function* fireDrive(c) {
   yield* interact(c);
 }
 export function* fireBoard(c) {
-  yield* go(c, 18, { tol: 4 });
-  yield* until(c, () => c.has('air-back') || (!windOn(c) && c.player('air').grounded === 1 && feet(c, 'air') > 19.9 && onHead(c, 'earth', 'air')), 0, FOREVER, 'the bus back at the foot');
-  yield* climbOnto(c, 'earth');
+  yield* go(c, 14, { tol: 4 });
+  yield* until(c, () => c.player('air').x < 17 * TILE && onHead(c, 'earth', 'air'), 0, FOREVER, 'Earth on Air in the bay');
+  yield* mount(c, 'earth', -1);
 }
 export function* fireUp(c) {
   yield* alight(c);
-  yield* go(c, HOME.fire, { tol: 3 });
+  yield* toGallery(c, HOME.fire);
 }
 
 const air = function* (c) { yield* airFirstRide(c); yield* airSecondRide(c); };
-const earth = function* (c) { yield* earthBoard(c); yield* earthHome(c); };
-const water = function* (c) { yield* waterBoard(c); yield* waterUpAndDrive(c); };
+const earth = function* (c) { yield* earthBoard(c); yield* earthSetsTheStone(c); yield* earthBoardAgain(c); yield* earthHome(c); };
+const water = function* (c) { yield* waterBoard(c); yield* waterToAlcove(c); yield* waterDrives(c); };
 const fire = function* (c) { yield* fireDrive(c); yield* fireBoard(c); yield* fireUp(c); };
 
 /** @type {import('../../kit.mjs').Solutions} */
