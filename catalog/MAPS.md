@@ -22136,3 +22136,57 @@ Entities:
   "  sign_23      sign       at (1,8)  "It bears a tower, never a crowd."
   "  sign_24      sign       at (3,14)  "Only Air rises in the draught, and she can carry one."
 ```
+
+## Wind Storeys (`wind_storeys`) — 3p, core `three-winds-three-storeys-only-earth-comes-down`
+
+```
+Wind Storeys (wind_storeys) for fire+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ###################^.T.D..b.############
+ 2  ###################^#####LL#############
+ 3  ###################^####################
+ 4  ###################^####################
+ 5  ###################^####################
+ 6  ###################^...*.###############
+ 7  ###################^.....###############
+ 8  ###################^...*.###############
+ 9  ###################^####################
+10  ###################^####################
+11  ###################^####################
+12  ############...*.D.^####################
+13  ############.X...D.^####################
+14  ############.X.p.D.^####################
+15  ###################^####################
+16  ###################^####################
+17  ###....D...........^.D............######
+18  ###....D...........^.D...X..X.....######
+19  ###.t..D..@..@..@.p^.D...X..X..b..######
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (10,19)  air (16,19)  earth (13,19)
+Entities:
+  ^  galeA        fan        at (19,14)  1x6  <- calm  strength 4  invert
+  ^  galeB        fan        at (19,8)  1x6  <- calm  strength 2  invert
+  ^  galeC        fan        at (19,1)  1x7  <- calm  strength 0.9  invert
+  p  calm         plate      at (18,19)  -> galeA, galeB, galeC  weight heavy
+  p  post         plate      at (15,14)  -> niche_gate  weight heavy
+  D  post_gate    door       at (17,12)  1x3  <- torch
+  T  turbine      turbine    at (21,1)  -> kiln_door
+  D  kiln_door    door       at (7,17)  1x3  <- turbine  latch
+  t  torch        torch      at (4,19)  -> post_gate
+  D  niche_gate   door       at (23,1)  <- post
+  b  clock        button     at (26,1)  -> vault_door  mode timed  duration 400
+  b  inside       button     at (31,19)  -> vault_door  mode timed  duration 240
+  D  vault_door   door       at (21,17)  1x3  <- clock, inside
+  "  sign_13      sign       at (8,17)  "Something heavy here stills every wind."
+  *  gem_14       gem        at (23,8)  fire
+  *  gem_15       gem        at (23,6)  air
+  *  gem_16       gem        at (15,12)  earth
+  X  exit_17      exit       at (13,13)  earth
+  X  exit_18      exit       at (25,18)  fire
+  X  exit_19      exit       at (28,18)  air
+```

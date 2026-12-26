@@ -16503,6 +16503,47 @@
   ]
  },
  {
+  "id": "wind_storeys",
+  "name": "Wind Storeys",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "motor",
+  "core": "three-winds-three-storeys-only-earth-comes-down",
+  "ideas": [
+   "winds-stacked-by-weight",
+   "the-diver-is-the-calm",
+   "pound-dives-through-the-gale",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 493,
+  "line": "one shaft with three winds stacked in it (4.0 at the foot, 2.0 above, the 0.9 breeze at the top). One ride sorts the party by weight onto three storeys, and nobody but Earth can come back down while it blows. Earth comes down with a ground-pound dive, and the light players only in a calm, which is Earth himself on the heavy plate at the foot.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:lifts-air",
+   "opt:fan:lifts-all",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:fan",
+   "opt:latch",
+   "tile:lava"
+  ]
+ },
+ {
   "id": "windage",
   "name": "Windage",
   "source": "mine",

@@ -1,0 +1,226 @@
+{
+  "id": "wind_storeys",
+  "name": "Wind Storeys",
+  "order": 493,
+  "description": "Three winds in one shaft: each of you goes up as far as your wind, and only Earth comes down.",
+  "supports": [
+    [
+      "fire",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "Ride the shaft once and watch where each of you stops: each wind lifts somebody different.",
+    "While the winds blow nobody but Earth can come down, and he comes down by a ground pound. Something heavy on the plate at the foot stills all three winds and drops whoever is hanging in the shaft.",
+    "Fire can reach the crawl only standing on Air, so he has to go up first and Air under him. Earth holds the gate to Fire's clock from his storey, and dives onto the calm plate once Fire is out."
+  ],
+  "tiles": [
+    "########################################",
+    "###################.........############",
+    "###################.#####LL#############",
+    "###################.####################",
+    "###################.####################",
+    "###################.####################",
+    "###################......###############",
+    "###################......###############",
+    "###################......###############",
+    "###################.####################",
+    "###################.####################",
+    "###################.####################",
+    "############........####################",
+    "############........####################",
+    "############........####################",
+    "###################.####################",
+    "###################.####################",
+    "###...............................######",
+    "###...............................######",
+    "###...............................######",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      10,
+      19
+    ],
+    "air": [
+      16,
+      19
+    ],
+    "earth": [
+      13,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "galeA",
+      "type": "fan",
+      "x": 19,
+      "y": 14,
+      "w": 1,
+      "h": 6,
+      "strength": 4,
+      "invert": true
+    },
+    {
+      "id": "galeB",
+      "type": "fan",
+      "x": 19,
+      "y": 8,
+      "w": 1,
+      "h": 6,
+      "strength": 2,
+      "invert": true
+    },
+    {
+      "id": "galeC",
+      "type": "fan",
+      "x": 19,
+      "y": 1,
+      "w": 1,
+      "h": 7,
+      "strength": 0.9,
+      "invert": true
+    },
+    {
+      "id": "calm",
+      "type": "plate",
+      "x": 18,
+      "y": 19,
+      "weight": "heavy",
+      "targets": [
+        "galeA",
+        "galeB",
+        "galeC"
+      ]
+    },
+    {
+      "id": "post",
+      "type": "plate",
+      "x": 15,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "niche_gate"
+      ]
+    },
+    {
+      "id": "post_gate",
+      "type": "door",
+      "x": 17,
+      "y": 12,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "turbine",
+      "type": "turbine",
+      "x": 21,
+      "y": 1,
+      "targets": [
+        "kiln_door"
+      ]
+    },
+    {
+      "id": "kiln_door",
+      "type": "door",
+      "x": 7,
+      "y": 17,
+      "w": 1,
+      "h": 3,
+      "latch": true
+    },
+    {
+      "id": "torch",
+      "type": "torch",
+      "x": 4,
+      "y": 19,
+      "targets": [
+        "post_gate"
+      ]
+    },
+    {
+      "id": "niche_gate",
+      "type": "door",
+      "x": 23,
+      "y": 1,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "clock",
+      "type": "button",
+      "x": 26,
+      "y": 1,
+      "mode": "timed",
+      "duration": 400,
+      "targets": [
+        "vault_door"
+      ]
+    },
+    {
+      "id": "inside",
+      "type": "button",
+      "x": 31,
+      "y": 19,
+      "mode": "timed",
+      "duration": 240,
+      "targets": [
+        "vault_door"
+      ]
+    },
+    {
+      "id": "vault_door",
+      "type": "door",
+      "x": 21,
+      "y": 17,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 17,
+      "text": "Something heavy here stills every wind."
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 23,
+      "y": 8
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 23,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 15,
+      "y": 12
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 13,
+      "y": 13
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 25,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 28,
+      "y": 18
+    }
+  ]
+}
