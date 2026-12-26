@@ -171,7 +171,9 @@ const earthDropsPastThePlate = {
   air: function* (c) { yield* airStart(c); yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down'); yield* fly(c, 1); yield* go(c, 7); yield* until(c, () => hatchOpen(c), 0, 3000, 'the hatch'); },
   earth: function* (c) {
     yield* earthStart(c);
-    yield* go(c, 27); // over Earth's own (raised) pan to the stone shaft, and down it onto the stone
+    yield* go(c, 25);
+    yield* jump(c, 1, { steerUntil: 27.6 }); // over the far gale's shaft (no wind yet)
+    yield* go(c, 33); // over Earth's own (raised) pan to the stone shaft, and down it onto the stone
     yield* until(c, () => hatchOpen(c), 0, 1200, 'the hatch to open from Earth falling through the plate');
   },
 };
