@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 406 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 407 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (138)
@@ -721,7 +721,7 @@ Totals: 79 campaign levels, 406 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (139)
+## 3 players — this repo (140)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1276,6 +1276,10 @@ Totals: 79 campaign levels, 406 in this repo, of which 11 now ship in the campai
   - idea: a scale that weighs only feet. A light plate and a heavy plate lie on the same four tiles in front of a gate over a sludge sill. The light plate opens the gate. The heavy plate vetoes it (a second door in the same doorway, wired inverted) and opens the store door far across. So the gate opens for anyone light and slams in Earth's face. The store, where Water's freeze pad is, is open exactly when the gate is shut. Earth gets through only riding a light partner's head, and whoever keeps the store open from the scale is left behind alone, until someone comes back for him.
   - ideas: scale-weighs-only-feet, light-key-left-behind-for-the-carrier, twist-backwards, freeze-bridge
   - features: ent:door ent:freezepad ent:plate ent:pool ent:torch opt:heavy-plate opt:invert:door opt:pool-timed tile:sludge tile:water
+- **Minute Hand** `minute_hand` (3p: fire+water+air) core=`air-stops-the-hand-for-two-crossings-and-comes-down-on-the-next-mark` challenge=motor par=3600
+  - idea: a gate on a dial mark that opens for a sweep of the hand, which is long enough for one crossing and never for two in a row; here two crossings have to happen one after the other, so the turner has to stop the hand on the mark rather than sweep past it, and his own way down is on the next mark.
+  - ideas: sweep-serves-one-stop-serves-two, dial-stops-where-you-let-go, freeze-bridge, machine-strands-operator
+  - features: ent:box ent:button ent:door ent:elevator ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:button:hold opt:elevator:loop opt:fan:lifts-air opt:pool-timed opt:required:2 tile:water
 
 ## 3 players — campaign (30)
 

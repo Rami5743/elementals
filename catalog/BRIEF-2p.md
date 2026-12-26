@@ -165,6 +165,7 @@ together. `twist-undo`×54, `twist-order`×31, `twist-backwards`×26, `machine-s
 - `the-relief-is-whoever-goes-home-at-the-end-of-the-line` — Whoever holds the stone on the middle mark can never go through the gate it opens, because stepping away lets the ram drive the stone on; so the relief has to be the one whose home opens when the stone reaches the end of the line (Air), and she must not go home the first time that gate opens, though it is open and her home is right there. Water, who looks free, is the one player who cannot be the relief: beyond the middle gate is a pool only she can freeze for the others.
 - `scale-weighs-only-feet` — A scale before a gate, built as a light plate and a heavy plate on the same tiles over the only approach to a sludge sill: the light plate opens the gate and the heavy plate vetoes it (a second door in the same doorway, wired inverted), and the same heavy plate opens a store door far away. The gate therefore opens for any light walker and slams in front of Earth, and the store is open exactly when the gate is shut. A plate reads only the feet on it, so Earth passes the gate riding a light partner's head, and that partner has to be on the scale side to carry him: whoever keeps the store open from the scale is left behind, alone and too heavy to open the gate, until somebody comes back for him.
 - `light-key-left-behind-for-the-carrier` — The carrier who will fetch the heavy one is on the far side of a gate that only a light reading of the scale opens, and the heavy one left on the scale can never read light, so before the carrier can come back somebody light has to leave a light input to the gate behind (a torch only Fire can light, which holds the gate open for anyone the scale does not veto). The stand-in is not for the one who leaves it, nor for the one stranded: it is for the partner who must come back.
+- `sweep-serves-one-stop-serves-two` — A gate on a dial's middle mark opens for about two seconds whenever the hand sweeps past, which is enough for one crossing, never for two that have to happen one after the other. Here the second crossing can only begin once the first is over: the lake before the gate is frozen from a pad beyond it, so the wader has to go through first and freeze it, and only then can the walker cross the ice and reach the gate. So the turner, alone in a loft only the breeze reaches, has to let go ON the mark instead of sweeping on, and his own way down is on the next mark, which shuts the gate: he turns the hand onward only once everyone is through, and comes down last. A missed stop is not fatal, only slow: the hand runs to the end and sweeps back, and the walker, already at the gate, takes the sweep.
 
 ## Pairings not yet seen at this count
 
@@ -173,6 +174,7 @@ target.
 - lock-per-element + twist-self-block
 - lock-per-element + roof-reads-the-load-height
 - invert-door + slow-legs-ride-at-the-carriers-pace
+- head-stack + sweep-serves-one-stop-serves-two
 - drawbridge-eaten-back-to-the-mark + head-stack
 - gale-is-one-way-by-weight + glide-dismount
 - brake-lets-the-loader-ride + lock-per-element
@@ -181,7 +183,6 @@ target.
 - fence-opens-under-the-escort + lock-per-element
 - feed-the-engine-mid-ride + lock-per-element
 - convergent-belt-seam + lock-per-element
-- head-stack + siding-is-a-stack
 
 ## This repo's 2-player levels
 
