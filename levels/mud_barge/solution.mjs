@@ -29,13 +29,9 @@ const fire = function* (c) {
   c.flag('ashore');
   yield* go(c, 32.5);
   yield* until(c, () => c.ent('torch').s.on === 1, IN_JUMP, 60, 'light the torch');
-  yield* wait(c, 20);
-  yield* go(c, 33.9);
-  yield* jump(c, 1, { steerUntil: 35.5 });             // up onto the shelf
-  yield* go(c, 35.5);
-  c.flag('on-shelf');
-  yield* until(c, () => open(c, 'lock'), 0, 4000, 'the lock');
-  yield* go(c, 37.4);
+  yield* until(c, () => c.me.grounded === 1, 0, 60, 'land');
+  yield* go(c, 32.4);
+  yield* until(c, () => c.me.inDoor === 1, 0, 60, 'stand in the door');
 };
 
 /** Earth: the bargee. */
@@ -65,17 +61,39 @@ const earth = function* (c) {
   yield* until(c, () => c.ent('berth').s.on === 1, IN_LEFT, 1200, 'park the stone on the berth from the east');
   yield* go(c, 29.5);
   yield* jump(c, 1, { steerUntil: 31.5 });             // up onto the east bank
-  yield* waitFlag(c, 'on-shelf');
+  yield* go(c, 33.6);                                  // over Fire, who stands in his door
+  yield* until(c, () => c.ent('home').s.open >= 150, 0, 600, 'the home door');
+  yield* jump(c, 1, { steerUntil: 36.5 });             // over the sludge under the door
   yield* until(c, () => c.me.inDoor === 1, IN_RIGHT, 300, 'walk into the door');
 };
 
-const fireIdle = function* (c) { yield* wait(c, 10); };
+// Shortcut: Fire stays on the stone and Earth pushes him straight through the tunnel.
+const fireRidesThrough = function* (c) {
+  yield* go(c, 3.5);
+  yield* jump(c, 1, { steerUntil: 5 });
+  yield* go(c, 7.5);
+  yield* waitFlag(c, 'earth-in-canal');
+  yield* until(c, () => onBarge(c), IN_DOWN, 120, 'drop onto the stone');
+  c.flag('aboard');
+  yield* wait(c, 3000);
+};
+const earthPushesThrough = function* (c) {
+  yield* until(c, () => c.bottom >= T(18) && c.me.grounded === 1, IN_RIGHT, 200, 'walk down into the canal');
+  yield* go(c, 5.5);
+  c.flag('earth-in-canal');
+  yield* waitFlag(c, 'aboard');
+  yield* until(c, () => barge(c).x >= T(29), IN_RIGHT, 1500, 'push Fire through the tunnel');
+  yield* wait(c, 600);
+};
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
     elements: ['fire', 'earth'],
     scripts: { fire, earth },
+    shortcuts: [
+      { name: 'Earth pushes Fire through the tunnel on the stone', scripts: { fire: fireRidesThrough, earth: earthPushesThrough }, maxTicks: 2500 },
+    ],
   }],
   roles: {
     'fire,earth': {
