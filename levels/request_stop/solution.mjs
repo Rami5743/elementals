@@ -35,7 +35,14 @@ export function* mount(c, partner, side = -1) {
     if (onHead(c, me, partner)) return;
     const p = c.player(partner);
     const px = (p.x + HALF[partner]) / TILE - 0.5;       // partner's centre, as a go() target
-    yield* go(c, px + side * 0.95, { tol: 3, noHop: true });
+    const goal = (px + side * 0.95 + 0.5) * TILE;          // approach: stop when close, or when blocked
+    for (let t = 0, last = c.cx, still = 0; t < 400; t++) {
+      const dx = goal - c.cx;
+      if (Math.abs(dx) < 5 || still > 8) break;
+      yield dx > 0 ? IN_RIGHT : IN_LEFT;
+      still = Math.abs(c.cx - last) < 0.5 ? still + 1 : 0;
+      last = c.cx;
+    }
     yield* wait(c, 2);
     let held = 0;
     for (let t = 0; t < 120; t++) {
