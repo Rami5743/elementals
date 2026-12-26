@@ -13,79 +13,67 @@ const ptx = (c, el) => {
 };
 const pbot = (c, el) => P(c, el).y + (el === 'air' ? 28 : 30);
 
-/** Ride the gale from the yard to the loft and step off on side `dir` (-1 left, 1 right). */
-function* fly(c, dir) {
-  const fromLeft = c.tx < 16.5;
-  yield* until(c, () => (fromLeft ? c.tx >= 16.35 : c.tx <= 16.65), fromLeft ? IN_RIGHT : IN_LEFT, 900, 'into the gale');
+const G = 5.5; // centre of the gale shaft
+/** Ride the gale from the yard to the loft and step off on side `dir` (-1 left, 1 right),
+ *  hovering at the top until `ready()` says the landing is clear. */
+function* fly(c, dir, ready = () => true) {
+  const fromLeft = c.tx < G;
+  yield* until(c, () => (fromLeft ? c.tx >= G - 0.15 : c.tx <= G + 0.15), fromLeft ? IN_RIGHT : IN_LEFT, 900, 'into the gale');
   yield* until(c, () => c.bottom <= 10.6 * TILE, 0, 600, 'rise up the gale');
-  yield* until(c, () => c.me.grounded === 1 && c.bottom >= LOFT - 2 && c.bottom <= LOFT + 40 && (dir < 0 ? c.tx < 15.9 : c.tx > 17.1), dir < 0 ? IN_LEFT : IN_RIGHT, 300, 'step off the gale');
+  yield* until(c, ready, 0, 4000, 'the landing to clear');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= LOFT - 2 && c.bottom <= LOFT + 40 && (dir < 0 ? c.tx < G - 0.6 : c.tx > G + 0.6), dir < 0 ? IN_LEFT : IN_RIGHT, 300, 'step off the gale');
 }
 
-const gateLatched = (c) => c.ent('gate').s.open >= 3 * TILE;
-const bUp = (c) => c.ent('rope_e').s && pbot(c, 'earth') !== undefined && c.has('b_up');
+const hatchOpen = (c) => c.ent('hatch').s.open >= 8 * TILE - 8;
+const inPit = (c, el) => pbot(c, el) === 14 * TILE && ptx(c, el) > 11 && ptx(c, el) < 19;
 
 function* water(c) {
-  yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
+  yield* until(c, () => gone(c, 'flames'), IN_LEFT, 600, 'the flames to go out');
   yield* until(c, () => c.ent('lamp').s.on === 1, 0, 900, 'Fire to light the lamp');
   yield* fly(c, -1);
-  yield* go(c, 12); // far end of the counterweight pan
-  // ride 1 takes us down; step off the pan so it can come back up empty
+  yield* go(c, 1); // far end of Earth's counterweight pan
   yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down');
-  yield* until(c, () => ptx(c, 'air') > 15 && pbot(c, 'air') < 17 * TILE, 0, 900, 'Air to leave');
-  yield* go(c, 9);
-  // wait until Earth has crossed back over the bridge pan, then fly home
-  yield* until(c, () => c.has('earth_home_side') && pbot(c, 'fire') <= LOFT && ptx(c, 'fire') < 9, 0, 4000, 'Fire home');
-  yield* fly(c, -1);
-  yield* go(c, 6);
+  yield* until(c, () => inPit(c, 'fire'), 0, 5000, 'Fire home');
+  yield* fly(c, 1);
+  yield* go(c, 12);
 }
 
 function* fire(c) {
-  yield* go(c, 6); // the lamp starts the gale
+  yield* go(c, 13); // the lamp starts the gale
   yield* until(c, () => gone(c, 'flames') && pbot(c, 'water') < 12 * TILE, 0, 900, 'Water up the gale');
   yield* fly(c, -1);
-  yield* go(c, 13);
+  yield* go(c, 2);
   yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down');
   yield* until(c, () => pbot(c, 'air') < 12 * TILE, 0, 900, 'Air up the gale');
   yield* fly(c, 1);
-  yield* go(c, 18); // onto the stone rope's pan beside Air and Earth
-  yield* until(c, () => c.bottom === YARD && gateLatched(c), 0, 900, 'ride down and the gate');
-  // step off: the stone takes Earth and Air back up
-  yield* go(c, 22); // off to the right, out of everyone's way
-  yield* until(c, () => c.has('earth_home_side') && ptx(c, 'earth') < 5, 0, 3000, 'Earth across the bridge pan');
-  yield* fly(c, -1);
-  yield* go(c, 4);
+  yield* go(c, 7); // onto the stone rope's pan beside Air and Earth
+  yield* until(c, () => c.bottom === YARD && hatchOpen(c), 0, 900, 'ride down and the hatch');
+  // step off into the gale: without me the stone takes Earth and Air back up
+  yield* fly(c, 1, () => inPit(c, 'air') && inPit(c, 'earth'));
+  yield* go(c, 14);
 }
 
 function* air(c) {
-  yield* until(c, () => pbot(c, 'fire') < 12 * TILE && ptx(c, 'fire') < 16, 0, 1200, 'Fire up the gale');
+  yield* until(c, () => pbot(c, 'fire') < 12 * TILE && ptx(c, 'fire') < 6, 0, 1200, 'Fire up the gale');
   yield* fly(c, -1);
-  yield* go(c, 14);
+  yield* go(c, 3);
   yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down');
   yield* fly(c, 1);
-  yield* go(c, 19);
-  yield* until(c, () => gateLatched(c), 0, 1200, 'the gate');
-  yield* until(c, () => c.bottom < 14 * TILE, 0, 1200, 'the pan to start back up');
-  yield* until(c, () => c.bottom === LOFT && P(c, 'earth').y + 30 === LOFT, 0, 600, 'back at the loft');
-  // ride Earth's empty pan down alone: the bridge pan comes up
-  yield* go(c, 24);
-  yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down');
-  c.flag('b_up');
-  yield* until(c, () => c.has('earth_home_side') && pbot(c, 'water') <= LOFT && ptx(c, 'water') < 8, 0, 4000, 'Water home');
-  yield* fly(c, -1);
   yield* go(c, 8);
+  yield* until(c, () => hatchOpen(c), 0, 1200, 'the hatch');
+  yield* until(c, () => c.bottom < 14 * TILE, 0, 1200, 'the pan to start back up');
+  yield* until(c, () => c.bottom === LOFT && c.me.grounded === 1, 0, 600, 'back at the loft');
+  yield* until(c, () => inPit(c, 'earth') && ptx(c, 'earth') > 17, 0, 900, 'Earth ahead');
+  yield* go(c, 16);
 }
 
 function* earth(c) {
-  yield* go(c, 24); // onto his pan in the yard
+  yield* go(c, 22); // onto his pan in the yard
   yield* until(c, () => c.bottom === LOFT, 0, 1500, 'the lights to pull me up');
-  yield* go(c, 20); // onto the stone rope's pan, far end
+  yield* go(c, 9); // over the shut hatch onto the stone rope's pan, far end
   yield* until(c, () => c.bottom === YARD, 0, 1500, 'ride down with the stone going up');
   yield* until(c, () => c.bottom === LOFT, 0, 1500, 'the stone to bring me back');
-  yield* until(c, () => c.has('b_up'), 0, 2000, 'the bridge pan');
-  yield* go(c, 17);
-  yield* jump(c, -1, { steerUntil: 15.5 });
-  c.flag('earth_home_side');
-  yield* go(c, 2);
+  yield* go(c, 18);
 }
 
 /** @type {import('../../kit.mjs').Solutions} */

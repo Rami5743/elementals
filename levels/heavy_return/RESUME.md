@@ -1,13 +1,13 @@
 # Heavy Return — resume notes
 
 ## Design
-A gale (strength 2) lifts Fire, Water and Air to the loft but never Earth, and the only other way up is two ropes; the stone that must hold the loft's heavy gate pulls 3, more than all three light players together (2.5), so the only counterweight that can send it up is Earth standing in the loft. Earth therefore rides up on the lights' weight, rides back DOWN as the stone's counterweight (with two lights), and is pulled up a second time — after loading the stone onto the stone rope's bottom pan before he first leaves the yard (nobody else can push it).
+A gale lifts Fire, Water and Air to the loft but never Earth, and the stone pulls 3 on its rope, more than all three lights together (2.5): so Earth must first ride up on rope 1 on the lights' weight, then ride rope 2's pan back DOWN with two lights as the stone's counterweight. The hatch over the exit pit latches only when the stone is at the top of its shaft AND Earth is at the foot of the other one; stepping a light off at the foot lets the stone pull Earth back up.
 
 ## What passes
-level.json validates (yard, loft, gale, two ropes, latched gate).
+`node kit.mjs check heavy_return`: no problems, solved in 28.0 s, no gems yet.
 
 ## What fails
-Nothing built yet.
+Nothing in check. Still to do: gems (one per player), par, shortcut scripts, NOTES.md, meta.json, recovery.mjs, novelty, build + catalog.
 
 ## Next
-Write the generator (scratchpad/tower/gen.mjs), level.json with yard, loft, gale shaft (one tile wide, entered by a one-tile crawl so nobody rides in on a head), rope P1 (Earth's lift) and rope P2 (stone's lift), heavy plate holding the exit gate.
+Gems via tools/gem-spots.mjs; shortcuts: three lights on rope 2, Earth riding up the gale on Air, Earth dropping through the stone shaft past top_pad.
