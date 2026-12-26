@@ -2,7 +2,7 @@
   "id": "cold_storage",
   "name": "Cold Storage",
   "order": 500,
-  "description": "The stone props Water's cell open. Taking it shuts her in.",
+  "description": "Whatever is heavy on a plate props Water's cells open. Taking it away shuts her in.",
   "supports": [
     [
       "water",
@@ -11,9 +11,9 @@
   ],
   "parTicks": 3600,
   "hints": [
-    "Earth cannot cross the lake unless it is ice, and only Water standing on her pad makes ice.",
-    "The stone holds Water's cell open. When it leaves Earth's doorway, her door shuts with her inside, on her pad.",
-    "Water goes into her cell first. Earth takes the stone over her ice into the keel, then walks home over the same ice and stands in his own doorway to let her out."
+    "Earth crosses a lake only while it is ice, and only Water standing on that lake's pad makes ice. Her pads are in cells.",
+    "The cell doors stand open while something heavy is on a plate: the stone, or Earth. Take it away and she is shut in, on her pad, and the ice holds.",
+    "Stone onto the island plate, Water to the far cell, stone into the keel. Then Earth stands on the island plate while Water moves back to the near cell, and walks home over her ice to let her out."
   ],
   "tiles": [
     "########################################",
@@ -27,12 +27,12 @@
     "########################################",
     "########################################",
     "########################################",
-    "########################################",
-    "#....################.........##########",
-    "#....################.........##########",
-    "#...........................############",
-    "###########WWWWWWWWWW#.#################",
-    "######################S#################",
+    "##########################..#####..#####",
+    "#....##################.....#####.....##",
+    "#....######################.#####.######",
+    "#...................................####",
+    "##########WWWWWWWWWWW####WWWWWWWW##.####",
+    "###################################S####",
     "########################################",
     "########################################",
     "########################################",
@@ -57,13 +57,24 @@
       "y": 14
     },
     {
-      "id": "doorway",
+      "id": "home_plate",
       "type": "plate",
       "x": 7,
       "y": 14,
       "weight": "heavy",
       "targets": [
-        "cell"
+        "door_a"
+      ]
+    },
+    {
+      "id": "island_plate",
+      "type": "plate",
+      "x": 22,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "door_a",
+        "door_b"
       ]
     },
     {
@@ -74,13 +85,6 @@
       "element": "earth"
     },
     {
-      "id": "gate",
-      "type": "door",
-      "x": 5,
-      "y": 14,
-      "h": 1
-    },
-    {
       "id": "exit_water",
       "type": "exit",
       "x": 3,
@@ -88,45 +92,71 @@
       "element": "water"
     },
     {
-      "id": "lake",
+      "id": "gate",
+      "type": "door",
+      "x": 5,
+      "y": 14,
+      "h": 1
+    },
+    {
+      "id": "lake_1",
       "type": "pool",
-      "x": 11,
+      "x": 10,
       "y": 15,
-      "w": 10,
-      "duration": 150
+      "w": 11,
+      "duration": 300
+    },
+    {
+      "id": "lake_2",
+      "type": "pool",
+      "x": 25,
+      "y": 15,
+      "w": 8,
+      "duration": 300
+    },
+    {
+      "id": "door_a",
+      "type": "door",
+      "x": 24,
+      "y": 12,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "pad_a",
+      "type": "freezepad",
+      "x": 23,
+      "y": 12,
+      "targets": [
+        "lake_1"
+      ]
+    },
+    {
+      "id": "door_b",
+      "type": "door",
+      "x": 35,
+      "y": 12,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "pad_b",
+      "type": "freezepad",
+      "x": 37,
+      "y": 12,
+      "targets": [
+        "lake_2"
+      ]
     },
     {
       "id": "keel",
       "type": "plate",
-      "x": 22,
+      "x": 35,
       "y": 15,
       "weight": "heavy",
       "targets": [
         "gate"
       ]
-    },
-    {
-      "id": "cell",
-      "type": "door",
-      "x": 28,
-      "y": 12,
-      "h": 2
-    },
-    {
-      "id": "pad",
-      "type": "freezepad",
-      "x": 29,
-      "y": 13,
-      "targets": [
-        "lake"
-      ]
-    },
-    {
-      "id": "sign1",
-      "type": "sign",
-      "x": 21,
-      "y": 12,
-      "text": "Water's pad makes the lake ice."
     }
   ]
 }

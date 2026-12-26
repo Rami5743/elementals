@@ -1,13 +1,13 @@
 # RESUME — cold_storage
 
 ## Design
-Earth + Water: the stone sits on a heavy plate in Earth's own doorway and props open Water's cell on the far bank, whose floor is her freeze pad; Earth (spawned on the far bank) comes home on her ice, pushes the stone over the one-tile-high lake into a sludge keel by the far shore (opens Water's home gate), shutting her in on her pad, then walks home over her ice and stands in his doorway to let her out.
+Earth + Water: two lakes in a one-tile tunnel, each ice only while Water stands on its pad in a cell; both cell doors stand open only while something heavy (the stone, or Earth) is on a plate (home plate opens cell A, island plate opens A and B). Earth takes the stone home plate -> island plate -> keel, shutting Water in each time, then stands in for the stone on the island and home plates so she can move from cell B to cell A and finally out.
 
 ## Passes
-check: no problems, 16.3 s; layout rebuilt so Earth starts behind the stone in a one-tile corridor (no soft-lock pushing it the wrong way); both shortcuts fail.
+check: no problems, solved in 30.8 s, both co-op tests pass.
 
 ## Fails
-check passes at 16.3 s (too short; needs a second phase). Still to do: gems, recovery.mjs, par, NOTES, meta, novelty, build/catalog.
+Nothing in check yet. To do: shortcut scripts, gems (tools/gem-spots.mjs), recovery.mjs, par 2x, NOTES, meta, novelty, build + catalog.
 
 ## Next
-Add a second phase that is puzzle (target 30 s); then gems, recovery.mjs.
+Shortcuts (Earth wades; stone overshoots the island plate), gems, recovery.mjs.
