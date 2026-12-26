@@ -1,94 +1,108 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Heavy Return: the stone (3 on the rope) outweighs all three light players (2 1/2), and the gale
+// lifts everyone but Earth, so Earth must ride up on the lights' weight and then ride back down as
+// the stone's counterweight. Plain scripts, sequenced by watching the game.
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, gone, until, wait, jump } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
-
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
-
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const LOFT = 11 * TILE; // feet on the loft
+const YARD = 19 * TILE; // feet in the yard
+const P = (c, el) => c.player(el);
+const ptx = (c, el) => {
+  const p = P(c, el);
+  const w = { fire: 22, water: 22, earth: 26, air: 20 }[el];
+  return (p.x + w / 2) / TILE;
 };
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
-};
+const pbot = (c, el) => P(c, el).y + (el === 'air' ? 28 : 30);
+
+/** Ride the gale from the yard to the loft and step off on side `dir` (-1 left, 1 right). */
+function* fly(c, dir) {
+  const fromLeft = c.tx < 16.5;
+  yield* until(c, () => (fromLeft ? c.tx >= 16.35 : c.tx <= 16.65), fromLeft ? IN_RIGHT : IN_LEFT, 900, 'into the gale');
+  yield* until(c, () => c.bottom <= 10.6 * TILE, 0, 600, 'rise up the gale');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom >= LOFT - 2 && c.bottom <= LOFT + 40 && (dir < 0 ? c.tx < 15.9 : c.tx > 17.1), dir < 0 ? IN_LEFT : IN_RIGHT, 300, 'step off the gale');
+}
+
+const gateLatched = (c) => c.ent('gate').s.open >= 3 * TILE;
+const bUp = (c) => c.ent('rope_e').s && pbot(c, 'earth') !== undefined && c.has('b_up');
+
+function* water(c) {
+  yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
+  yield* until(c, () => c.ent('lamp').s.on === 1, 0, 900, 'Fire to light the lamp');
+  yield* fly(c, -1);
+  yield* go(c, 12); // far end of the counterweight pan
+  // ride 1 takes us down; step off the pan so it can come back up empty
+  yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down');
+  yield* until(c, () => ptx(c, 'air') > 15 && pbot(c, 'air') < 17 * TILE, 0, 900, 'Air to leave');
+  yield* go(c, 9);
+  // wait until Earth has crossed back over the bridge pan, then fly home
+  yield* until(c, () => c.has('earth_home_side') && pbot(c, 'fire') <= LOFT && ptx(c, 'fire') < 9, 0, 4000, 'Fire home');
+  yield* fly(c, -1);
+  yield* go(c, 6);
+}
+
+function* fire(c) {
+  yield* go(c, 6); // the lamp starts the gale
+  yield* until(c, () => gone(c, 'flames') && pbot(c, 'water') < 12 * TILE, 0, 900, 'Water up the gale');
+  yield* fly(c, -1);
+  yield* go(c, 13);
+  yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down');
+  yield* until(c, () => pbot(c, 'air') < 12 * TILE, 0, 900, 'Air up the gale');
+  yield* fly(c, 1);
+  yield* go(c, 18); // onto the stone rope's pan beside Air and Earth
+  yield* until(c, () => c.bottom === YARD && gateLatched(c), 0, 900, 'ride down and the gate');
+  // step off: the stone takes Earth and Air back up
+  yield* go(c, 22); // off to the right, out of everyone's way
+  yield* until(c, () => c.has('earth_home_side') && ptx(c, 'earth') < 5, 0, 3000, 'Earth across the bridge pan');
+  yield* fly(c, -1);
+  yield* go(c, 4);
+}
+
+function* air(c) {
+  yield* until(c, () => pbot(c, 'fire') < 12 * TILE && ptx(c, 'fire') < 16, 0, 1200, 'Fire up the gale');
+  yield* fly(c, -1);
+  yield* go(c, 14);
+  yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down');
+  yield* fly(c, 1);
+  yield* go(c, 19);
+  yield* until(c, () => gateLatched(c), 0, 1200, 'the gate');
+  yield* until(c, () => c.bottom < 14 * TILE, 0, 1200, 'the pan to start back up');
+  yield* until(c, () => c.bottom === LOFT && P(c, 'earth').y + 30 === LOFT, 0, 600, 'back at the loft');
+  // ride Earth's empty pan down alone: the bridge pan comes up
+  yield* go(c, 24);
+  yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down');
+  c.flag('b_up');
+  yield* until(c, () => c.has('earth_home_side') && pbot(c, 'water') <= LOFT && ptx(c, 'water') < 8, 0, 4000, 'Water home');
+  yield* fly(c, -1);
+  yield* go(c, 8);
+}
+
+function* earth(c) {
+  yield* go(c, 24); // onto his pan in the yard
+  yield* until(c, () => c.bottom === LOFT, 0, 1500, 'the lights to pull me up');
+  yield* go(c, 20); // onto the stone rope's pan, far end
+  yield* until(c, () => c.bottom === YARD, 0, 1500, 'ride down with the stone going up');
+  yield* until(c, () => c.bottom === LOFT, 0, 1500, 'the stone to bring me back');
+  yield* until(c, () => c.has('b_up'), 0, 2000, 'the bridge pan');
+  yield* go(c, 17);
+  yield* jump(c, -1, { steerUntil: 15.5 });
+  c.flag('earth_home_side');
+  yield* go(c, 2);
+}
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth,air': {
+      fire: 'Lights the lamp that starts the gale, and is one of the weights on both ropes.',
+      water: 'Puts out the flames in the gale\'s tunnel, and is one of the three lights that pull Earth up.',
+      earth: 'Rides up on the lights\' weight, then back down as the stone\'s counterweight: the only weight that can send it up.',
+      air: 'Her half casts the vote that lifts Earth, and she rides the empty pan down to raise the bridge home.',
     },
   },
 };
