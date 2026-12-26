@@ -26,11 +26,11 @@ then dive down inside the clock to make the calm that drops them home.
   run-down, and Earth's dive + the fall inside the clock.
 
 ## What passes
-Nothing yet (design only).
+level.json validates; the solution runs and check reports no problems (18.3 s, par 60 s, no gems yet).
 
 ## What fails
-No level.json yet.
+Too short (18.3 s, under the 20 s floor and the 30 s aim). No gems, NOTES, meta, shortcuts, recovery.
 
 ## Next
-Probe the stacked bands (does each element top out at its band's top, can they step out sideways),
-then write the generator.
+Add a real second phase (candidate: the stone as a second calm), gems via tools/gem-spots.mjs,
+shortcuts (Earth waits on the calm; Air holds the niche gate; Fire rides alone), then NOTES/meta.
