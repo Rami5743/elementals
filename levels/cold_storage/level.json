@@ -41,11 +41,11 @@
   ],
   "spawns": {
     "earth": [
-      5,
+      25,
       14
     ],
     "water": [
-      9,
+      6,
       14
     ]
   },
@@ -126,7 +126,7 @@
       "type": "sign",
       "x": 5,
       "y": 12,
-      "text": "Ice only while Water stands on her pad."
+      "text": "Water's pad makes the lake ice."
     }
   ]
 }

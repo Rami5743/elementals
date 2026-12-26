@@ -1,13 +1,13 @@
 # RESUME — cold_storage
 
 ## Design
-Earth + Water: Water keeps a one-tile-high lake frozen from a cell whose door is held open by the stone; Earth takes the stone (locking her in on her pad) over the ice to a sludge keel at home, which opens the exits and lets her out.
+Earth + Water: the stone sits on a heavy plate in Earth's own doorway and props open Water's cell on the far bank, whose floor is her freeze pad; Earth (spawned on the far bank) comes home on her ice, pushes the stone over the one-tile-high lake into a sludge keel by the far shore (opens Water's home gate), shutting her in on her pad, then walks home over her ice and stands in his doorway to let her out.
 
 ## Passes
-Design written; level.json is still the kit scaffold.
+`node kit.mjs check cold_storage`: no problems, solved in 21.7 s, both co-op tests pass.
 
 ## Fails
-Nothing built yet.
+Nothing in check. Still to do: gems, shortcuts (doorstop on the cell door), recovery.mjs, par, NOTES, meta, novelty, build/catalog.
 
 ## Next
-Write the generator in the scratchpad, build level.json, test whether a plate can drive a pool.
+Add the doorstop shortcut script; gems via tools/gem-spots.mjs; recovery.mjs.
