@@ -12,7 +12,11 @@
     ]
   ],
   "parTicks": 3600,
-  "hints": [],
+  "hints": [
+    "Send Water up on Air by herself first, and watch where the warm air leaves her.",
+    "Only a tower with Earth in it stops level with the door, so Earth rides in the middle, under whoever has to get off.",
+    "Fire's clock sends Water and Earth up; Earth puts the stone on the scale and comes back down the drop; Water's clock sends Fire and Earth up."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -128,6 +132,13 @@
       "type": "boulder",
       "x": 32,
       "y": 5
+    },
+    {
+      "id": "sign_bus",
+      "type": "sign",
+      "x": 14,
+      "y": 14,
+      "text": "Light riders float on by"
     },
     {
       "id": "gem_fire",
