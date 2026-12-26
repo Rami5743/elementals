@@ -1,94 +1,66 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Stowaway: Fire rides Earth down through the hatch, flies back up the gale to throw the lever
+// that opens the gate below, and is let down again when Earth stands on the plate that stills it.
+import { IN_LEFT, IN_RIGHT, TILE, climbOnto, go, interact, until, wait, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const T = TILE;
+const galeOn = (c) => c.ent('gale').s.on === 1;
+const gateOpen = (c) => c.ent('gate').s.open >= 3 * T - 2;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
-
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const fire = function* (c) {
+  yield* go(c, 13);
+  yield* interact(c); // lever ON: the hatch can open, the gate below shuts
+  c.flag('armed');
+  yield* waitFlag(c, 'earthReady');
+  yield* climbOnto(c, 'earth');
+  c.flag('aboard');
+  // ride Earth into the chamber and down the hatch
+  yield* until(c, () => c.me.y > 16 * T && c.me.grounded === 1, 0, 900, 'Fire to land below');
+  yield* wait(c, 10);
+  // off Earth's head, along the hall and the crawl into the gale
+  yield* go(c, 20, { max: 900 });
+  yield* until(c, () => c.me.y < 7 * T, 0, 600, 'the gale to lift Fire');
+  yield* until(c, () => c.me.grounded === 1 && c.me.y < 10 * T, IN_LEFT, 300, 'Fire to step out at the top');
+  yield* go(c, 13);
+  yield* interact(c); // lever OFF: the gate below opens
+  yield* go(c, 19);
+  c.flag('atMouth');
+  yield* until(c, () => !galeOn(c), 0, 1200, 'Earth to still the gale');
+  yield* until(c, () => c.me.y > 17 * T && c.me.grounded === 1, IN_RIGHT, 600, 'Fire to drop down the shaft');
+  yield* go(c, 18);
+  c.flag('fireOut');
+  yield* go(c, 3, { max: 1200 });
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const earth = function* (c) {
+  yield* waitFlag(c, 'armed');
+  yield* go(c, 8);
+  c.flag('earthReady');
+  yield* waitFlag(c, 'aboard');
+  yield* wait(c, 10);
+  yield* until(c, () => c.me.y > 16 * T, IN_LEFT, 900, 'Earth to go through the hatch');
+  yield* until(c, () => c.me.grounded === 1, 0, 300, 'Earth to land');
+  yield* waitFlag(c, 'atMouth');
+  yield* go(c, 10); // the plate: the gale stops
+  yield* waitFlag(c, 'fireOut');
+  yield* until(c, () => gateOpen(c), 0, 300, 'the gate');
+  yield* go(c, 1, { max: 900 });
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'earth'],
+      scripts: { fire, earth },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,earth': {
+      fire: 'Rides Earth down as the key to the hatch, flies back up the gale to throw the lever.',
+      earth: 'The only heavy body: opens the hatch with Fire on his head, and stills the gale to let Fire down.',
     },
   },
 };
