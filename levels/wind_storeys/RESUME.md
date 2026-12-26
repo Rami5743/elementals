@@ -28,10 +28,10 @@ then dive down inside the clock to make the calm that drops them home.
 ## What passes
 Two rounds now: round 1 Air goes up alone to spin the turbine that opens the kiln (Fire lights the
 torch that opens Earth's post room) and Earth's first calm brings her back down; round 2 is the core.
-check: no problems, 24.4 s, no gems yet.
+check: no problems, 28.2 s, 3/3 gems, 4 shortcuts fail for the right reasons. Dive window 2.25 s from the worst waiting spot (clock 400).
 
 ## What fails
-No gems, NOTES, meta, shortcuts, recovery yet. Under 30 s.
+No NOTES, meta, recovery yet. 28.2 s (under 30: NOTES needs the length line).
 
 ## Next
-Gems via node tools/gem-spots.mjs wind_storeys; shortcuts; measure the dive window; NOTES/meta.
+recovery.mjs, NOTES.md, meta.json, idea key in tools/ideas.mjs, novelty, audit, build, catalog.

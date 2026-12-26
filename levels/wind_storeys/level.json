@@ -152,7 +152,7 @@
       "x": 26,
       "y": 1,
       "mode": "timed",
-      "duration": 360,
+      "duration": 400,
       "targets": [
         "vault_door"
       ]
