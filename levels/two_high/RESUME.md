@@ -4,10 +4,10 @@
 A pit bridge that stands only under a tower (one body on another's head), so nobody crosses alone; Earth must drop into the pit hall to hold the gate key, and Air, the only one an updraft lifts (with Earth on her head), must be the one who stays behind while Fire carries Water over lava to drop the stone that takes Earth's place. Full design in NOTES.md.
 
 ## What passes
-Design written. No level.json yet.
+level.json validates; solution runs and wins in 19.3 s, no deaths; all four needed (co-op checks pass). No gems, no shortcuts scripted yet.
 
 ## What fails
-Nothing built yet.
+Too short (19.3 s < 20, aim 30): needs a further puzzle phase, not walking. No gems yet.
 
 ## Next
-Generator in the scratchpad (two_high/gen.mjs), probe: tower-bridge build, fan lift of Air+Earth.
+Add a second phase (idea: the stone's drop or the way home costs something), then gems (tools/gem-spots.mjs), shortcuts, recovery.mjs.
