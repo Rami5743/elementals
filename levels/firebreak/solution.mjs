@@ -1,4 +1,4 @@
-// Sieve Shaft: flames across the lift shaft stop every rider but Water, and Water puts them out.
+// Firebreak: flames across the lift shaft stop every rider but Water, and Water puts them out.
 import { IN_LEFT, IN_RIGHT, TILE, go, until, interact, wait, jump } from '../../kit.mjs';
 
 const gemTaken = (c, el) => c.world.ents.some((e, i) => e.type === 'gem' && e.def.element === el && c.state.ents[i].gone === 1);

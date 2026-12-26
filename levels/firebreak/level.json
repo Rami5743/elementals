@@ -1,6 +1,6 @@
 {
- "id": "sieve_shaft",
- "name": "Sieve Shaft",
+ "id": "firebreak",
+ "name": "Firebreak",
  "order": 496,
  "description": "Flames across the lift shaft stop everyone but Water, and Water puts them out.",
  "supports": [

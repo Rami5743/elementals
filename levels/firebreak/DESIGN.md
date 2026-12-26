@@ -1,4 +1,4 @@
-# Sieve Shaft — paper design (3p Fire + Water + Earth, motor OFF)
+# Firebreak — paper design (3p Fire + Water + Earth, motor OFF)
 
 **Core:** a block of flames across a lift shaft is a stop for everybody but Water: a loaded platform
 stalls under it from below and leaves its rider on top of it from above, while the empty platform runs
