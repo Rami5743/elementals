@@ -7,7 +7,7 @@ A scale (a light plate and a heavy plate on the same four tiles) lies before a g
 `node kit.mjs check tare`: no problems, solved in 23.8 s, 3/3 gems. Gate and halls now six tall so a pair always clears the closing gate. Four shortcuts fail for the right reasons (Earth on the torch-held gate; Water propping the gate at the sill; Earth leaping off a tower of three over the scale; Water ferrying Fire under the pool roof).
 
 ## What fails
-Nothing; still to do: gems (one per player, tools/gem-spots.mjs), hints/sign/par, NOTES.md, meta.json, recovery.mjs, novelty (coin key in tools/ideas.mjs), build + catalog.
+Nothing. recovery.mjs: three mistakes all recover with no death (early ride; Fire carries Earth while Water is shut in; Fire forgets the torch). Still to do: NOTES.md, review checklist, audit, build + catalog.
 
 ## Next
-Gems with gem-spots, then NOTES/meta/novelty.
+NOTES.md, then tools/audit.mjs --fast, build.mjs, catalog.mjs.

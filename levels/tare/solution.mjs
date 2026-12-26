@@ -29,7 +29,7 @@ export function* waterToPad(c) {
   yield* hopSill(c, 1);
   c.flag('wThrough');
   yield* go(c, 32);
-  yield* until(c, () => open(c, 'store', 100), 0, 1200, 'the store door');
+  yield* until(c, () => open(c, 'store', 160), 0, 1200, 'the store door');
   yield* hopStore(c, 1);
   yield* go(c, 37);                                         // on the freeze pad: ice
   c.flag('wOnPad');
@@ -41,7 +41,7 @@ export function* waterOut(c) {
     yield* go(c, 38);
     yield* jump(c, 0, { hold: 20 });
   }
-  yield* until(c, () => open(c, 'store', 100), 0, 3000, 'the store door again');
+  yield* until(c, () => open(c, 'store', 160), 0, 3000, 'the store door again');
   yield* hopStore(c, -1);
   c.flag('wOut');
 }
