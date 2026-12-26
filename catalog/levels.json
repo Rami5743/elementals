@@ -10859,6 +10859,46 @@
   ]
  },
  {
+  "id": "minute_hand",
+  "name": "Minute Hand",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "motor",
+  "core": "air-stops-the-hand-for-two-crossings-and-comes-down-on-the-next-mark",
+  "ideas": [
+   "sweep-serves-one-stop-serves-two",
+   "dial-stops-where-you-let-go",
+   "freeze-bridge",
+   "machine-strands-operator"
+  ],
+  "order": 502,
+  "line": "a gate on a dial mark that opens for a sweep of the hand, which is long enough for one crossing and never for two in a row; here two crossings have to happen one after the other, so the turner has to stop the hand on the mark rather than sweep past it, and his own way down is on the next mark.",
+  "tokens": [
+   "ent:box",
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "opt:button:hold",
+   "opt:elevator:loop",
+   "opt:fan:lifts-air",
+   "opt:pool-timed",
+   "opt:required:2",
+   "tile:water"
+  ]
+ },
+ {
   "id": "moorings",
   "name": "Moorings",
   "source": "mine",

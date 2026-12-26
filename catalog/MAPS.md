@@ -22582,3 +22582,56 @@ Entities:
   X  x_air        exit       at (16,12)  air
   X  x_earth      exit       at (18,12)  earth
 ```
+
+## Minute Hand (`minute_hand`) — 3p, core `air-stops-the-hand-for-two-crossings-and-comes-down-on-the-next-mark`
+
+```
+Minute Hand (minute_hand) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ####p.......pp........x#################
+ 2  ####..................E#################
+ 3  ########################################
+ 4  ##^^................*................^^#
+ 5  ##^^.................................^^#
+ 6  ##^^....b............................^^#
+ 7  ##^^########################D########^^#
+ 8  ##^^########################.########^^#
+ 9  #.^^.........#########D..t..*......*.^^#
+10  #.^^.........#########D.......XXX....^^#
+11  #.^^@.@.@.............D.......XXX...f^^#
+12  ##############WWWWWW####################
+13  ########################################
+14  ########################################
+15  ########################################
+16  ########################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,11)  water (8,11)  air (4,11)
+Entities:
+  E  dial         elevator   at (22,2)  <- crank  mode loop  speed 0.5  pause 60  path (22,2)-(4,2)
+  x  hand         box        at (22,1)
+  p  markA        plate      at (4,1)  -> hatch
+  p  markB        plate      at (12,1)  2x1  -> gate
+  b  crank        button     at (8,6)  -> dial  mode hold
+  ^  breeze       fan        at (2,4)  2x8  strength 0.9
+  ^  backdraught  fan        at (37,4)  2x8  strength 0.9
+  D  hatch        door       at (28,7)  <- markA, torch (needs 2)
+  D  gate         door       at (22,9)  1x3  <- markB
+  W  lake         pool       at (14,12)  6x1  <- pad  duration 360000
+  f  pad          freezepad  at (36,11)  -> lake
+  t  torch        torch      at (25,9)  -> hatch
+  "  sign_12      sign       at (5,9)  "Hold the crank: the hand turns."
+  *  gemA         gem        at (20,4)  air
+  *  gemW         gem        at (35,9)  water
+  *  gemF         gem        at (28,9)  fire
+  X  exitF        exit       at (31,10)  fire
+  X  exitW        exit       at (32,10)  water
+  X  exitA        exit       at (30,10)  air
+```

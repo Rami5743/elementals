@@ -1,0 +1,222 @@
+{
+  "id": "minute_hand",
+  "name": "Minute Hand",
+  "order": 502,
+  "supports": [
+    [
+      "fire",
+      "water",
+      "air"
+    ]
+  ],
+  "description": "The hand moves only while Air holds the crank, and it stops where he lets go.",
+  "hints": [
+    "Look at the dial along the top: the middle mark opens the gate past the lake, the left end opens the hatch in the loft.",
+    "The freeze pad is on the far side of the gate, so Water has to wade through first, and only then can Fire walk the ice.",
+    "Air: let go while the hand is on the middle mark and keep it there until Fire is through and has lit the torch; then turn it on to the left end and come down last."
+  ],
+  "tiles": [
+    "########################################",
+    "####...................#################",
+    "####...................#################",
+    "########################################",
+    "##.....................................#",
+    "##.....................................#",
+    "##.....................................#",
+    "##..########################.########..#",
+    "##..########################.########..#",
+    "#............#########.................#",
+    "#............#########.................#",
+    "#......................................#",
+    "##############WWWWWW####################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      11
+    ],
+    "water": [
+      8,
+      11
+    ],
+    "air": [
+      4,
+      11
+    ]
+  },
+  "parTicks": 3600,
+  "entities": [
+    {
+      "type": "elevator",
+      "id": "dial",
+      "x": 22,
+      "y": 2,
+      "path": [
+        [
+          22,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "mode": "loop",
+      "speed": 0.5,
+      "pause": 60
+    },
+    {
+      "type": "box",
+      "id": "hand",
+      "x": 22,
+      "y": 1
+    },
+    {
+      "type": "plate",
+      "id": "markA",
+      "x": 4,
+      "y": 1,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "type": "plate",
+      "id": "markB",
+      "x": 12,
+      "y": 1,
+      "w": 2,
+      "targets": [
+        "gate"
+      ]
+    },
+    {
+      "type": "button",
+      "id": "crank",
+      "x": 8,
+      "y": 6,
+      "mode": "hold",
+      "targets": [
+        "dial"
+      ]
+    },
+    {
+      "type": "fan",
+      "id": "breeze",
+      "x": 2,
+      "y": 4,
+      "w": 2,
+      "h": 8,
+      "strength": 0.9
+    },
+    {
+      "type": "fan",
+      "id": "backdraught",
+      "x": 37,
+      "y": 4,
+      "w": 2,
+      "h": 8,
+      "strength": 0.9
+    },
+    {
+      "type": "door",
+      "id": "hatch",
+      "x": 28,
+      "y": 7,
+      "w": 1,
+      "h": 1,
+      "required": 2
+    },
+    {
+      "type": "door",
+      "id": "gate",
+      "x": 22,
+      "y": 9,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "pool",
+      "id": "lake",
+      "x": 14,
+      "y": 12,
+      "w": 6,
+      "duration": 360000
+    },
+    {
+      "type": "freezepad",
+      "id": "pad",
+      "x": 36,
+      "y": 11,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "type": "torch",
+      "id": "torch",
+      "x": 25,
+      "y": 9,
+      "targets": [
+        "hatch"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 9,
+      "text": "Hold the crank: the hand turns."
+    },
+    {
+      "type": "gem",
+      "id": "gemA",
+      "x": 20,
+      "y": 4,
+      "element": "air"
+    },
+    {
+      "type": "gem",
+      "id": "gemW",
+      "x": 35,
+      "y": 9,
+      "element": "water"
+    },
+    {
+      "type": "gem",
+      "id": "gemF",
+      "x": 28,
+      "y": 9,
+      "element": "fire"
+    },
+    {
+      "type": "exit",
+      "id": "exitF",
+      "x": 31,
+      "y": 10,
+      "element": "fire"
+    },
+    {
+      "type": "exit",
+      "id": "exitW",
+      "x": 32,
+      "y": 10,
+      "element": "water"
+    },
+    {
+      "type": "exit",
+      "id": "exitA",
+      "x": 30,
+      "y": 10,
+      "element": "air"
+    }
+  ]
+}
