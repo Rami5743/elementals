@@ -11987,6 +11987,46 @@
   ]
  },
  {
+  "id": "push_rod",
+  "name": "Push Rod",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 5100,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-ram-parks-the-stone-against-whoever-stands-past-the-mark",
+  "ideas": [
+   "ram-runs-the-stone-to-the-first-body",
+   "the-relief-is-whoever-goes-home-at-the-end-of-the-line",
+   "twist-backwards"
+  ],
+  "order": 498,
+  "line": "a ram. It is a one-tile lift laid sideways along the floor, looping for ever, and it shoves the one thing in front of it. It stalls the moment that thing meets a second one and waits for as long as the second stays. So the stone runs on until it meets somebody, parks against them, and follows whoever walks away ahead of it. Nobody can outrun it. Only Earth can push it back, and only while the ram is away at the far end. (`ram-runs-the-stone-to-the-first-body` and `the-relief-is-whoever-goes-home-at-the-end-of-the-line`, both coined here. Novelty: PASS, invented.)",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:pool-timed",
+   "opt:required:2",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "quartet",
   "name": "Quartet",
   "source": "mine",

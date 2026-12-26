@@ -1,0 +1,222 @@
+{
+ "id": "push_rod",
+ "name": "Push Rod",
+ "order": 498,
+ "description": "A ram drives the stone on until it meets somebody. Only Earth can push it back.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 5100,
+ "hints": [
+  "Watch where the ram leaves the stone, and which gate the stone opens on each mark.",
+  "The ram only ever drives the stone east, and stops it only against somebody standing in its way. Nobody can outrun it, but Earth can push the stone back west while the ram is away at the far end.",
+  "Let the stone run to the end. Earth pushes it back a little past the middle mark; Air steps in just past the mark and stays while the others go home through gate B. Then she walks away, the stone follows her to the end, and her own gate opens."
+ ],
+ "tiles": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "#......................####............#",
+  "#......................####............#",
+  "#......................####............#",
+  "#......................####............#",
+  "#..###S#=#####WWW#####=#####...###S###=#",
+  "#==#####.#############.#####==.#######.#",
+  "#..#####.#############.#####...#######.#",
+  "#==#####.#############.#####.==#######.#",
+  "#..#####.#############.#####...#######.#",
+  "#==#####.#############.#####==.#######.#",
+  "#........####..........................#",
+  "#==......####................==........#",
+  "#......................................#",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "earth": [
+   4,
+   17
+  ],
+  "fire": [
+   5,
+   17
+  ],
+  "water": [
+   6,
+   17
+  ],
+  "air": [
+   7,
+   17
+  ]
+ },
+ "entities": [
+  {
+   "id": "ram",
+   "type": "elevator",
+   "x": 9,
+   "y": 17,
+   "w": 1,
+   "mode": "loop",
+   "speed": 4,
+   "pause": 420,
+   "path": [
+    [
+     9,
+     17
+    ],
+    [
+     25,
+     17
+    ]
+   ]
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "id": "torch",
+   "type": "torch",
+   "x": 3,
+   "y": 17,
+   "targets": [
+    "signal"
+   ]
+  },
+  {
+   "id": "turbine",
+   "type": "turbine",
+   "x": 7,
+   "y": 15,
+   "targets": [
+    "signal"
+   ]
+  },
+  {
+   "id": "signal",
+   "type": "door",
+   "x": 12,
+   "y": 17,
+   "h": 1,
+   "required": 2,
+   "latch": true
+  },
+  {
+   "id": "markB",
+   "type": "plate",
+   "x": 19,
+   "y": 17,
+   "weight": "heavy",
+   "targets": [
+    "gateB"
+   ]
+  },
+  {
+   "id": "markE",
+   "type": "plate",
+   "x": 26,
+   "y": 17,
+   "weight": "heavy",
+   "targets": [
+    "gateE"
+   ]
+  },
+  {
+   "id": "gateB",
+   "type": "door",
+   "x": 6,
+   "y": 5,
+   "h": 4
+  },
+  {
+   "id": "gateE",
+   "type": "door",
+   "x": 34,
+   "y": 5,
+   "h": 4
+  },
+  {
+   "id": "pad",
+   "type": "freezepad",
+   "x": 17,
+   "y": 8,
+   "targets": [
+    "pool"
+   ]
+  },
+  {
+   "id": "pool",
+   "type": "pool",
+   "x": 14,
+   "y": 9,
+   "w": 3,
+   "duration": 3600
+  },
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "The ram drives the stone on until it meets somebody."
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 32,
+   "y": 5
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 37,
+   "y": 7
+  }
+ ]
+}

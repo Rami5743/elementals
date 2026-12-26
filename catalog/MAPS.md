@@ -22377,3 +22377,57 @@ Entities:
   X  exit_8       exit       at (32,14)  fire
   X  exit_9       exit       at (37,14)  earth
 ```
+
+## Push Rod (`push_rod`) — 4p, core `a-ram-parks-the-stone-against-whoever-stands-past-the-mark`
+
+```
+Push Rod (push_rod) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  #...*.D................####.....*.D....#
+ 6  #.....D....*...*.......####.......D....#
+ 7  #.....D............XXX.####.......D..X.#
+ 8  #.....D..........f.XXX.####.......D..X.#
+ 9  #..###S#=#####WWW#####=#####...###S###=#
+10  #==#####.#############.#####==.#######.#
+11  #..#####.#############.#####...#######.#
+12  #==#####.#############.#####.==#######.#
+13  #..#####.#############.#####...#######.#
+14  #==#####.#############.#####==.#######.#
+15  #......T.####..........................#
+16  #==......####................==........#
+17  #..t@@@@.EO.D......p......p............#
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (4,17)  fire (5,17)  water (6,17)  air (7,17)
+Entities:
+  E  ram          elevator   at (9,17)  mode loop  speed 4  pause 420  path (9,17)-(25,17)
+  O  stone        boulder    at (10,17)
+  t  torch        torch      at (3,17)  -> signal
+  T  turbine      turbine    at (7,15)  -> signal
+  D  signal       door       at (12,17)  <- torch, turbine (needs 2)  latch
+  p  markB        plate      at (19,17)  -> gateB  weight heavy
+  p  markE        plate      at (26,17)  -> gateE  weight heavy
+  D  gateB        door       at (6,5)  1x4  <- markB
+  D  gateE        door       at (34,5)  1x4  <- markE
+  f  pad          freezepad  at (17,8)  -> pool
+  W  pool         pool       at (14,9)  3x1  <- pad  duration 3600
+  "  sign_11      sign       at (14,15)  "The ram drives the stone on until it meets somebody."
+  *  gem_12       gem        at (4,5)  fire
+  *  gem_13       gem        at (15,6)  water
+  *  gem_14       gem        at (11,6)  earth
+  *  gem_15       gem        at (32,5)  air
+  X  exit_16      exit       at (19,7)  water
+  X  exit_17      exit       at (20,7)  fire
+  X  exit_18      exit       at (21,7)  earth
+  X  exit_19      exit       at (37,7)  air
+```
