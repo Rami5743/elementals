@@ -21965,3 +21965,67 @@ Entities:
   X  exitA        exit       at (3,3)  air
   X  exitE        exit       at (38,1)  earth
 ```
+
+## Stowaway (`stowaway`) — 2p, core `fire-rides-each-stone-down-first-and-flies-back-for-earth`
+
+```
+Stowaway (stowaway) for fire+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ###^....^................D..############
+ 3  ###^....^................D..############
+ 4  ###^....^................D..############
+ 5  ###^*..l^........@..D....D.@############
+ 6  ###^####^LLLL#######p###################
+ 7  ###^####^###########p###################
+ 8  ###^####^##########DD###################
+ 9  ###^....^......####........#############
+10  ###^....^......####........#############
+11  ###^....^......pppp........#############
+12  ###^####^######DDDD#.#####^#############
+13  ###^####D######....#######^#############
+14  ###^####D######....#######^#############
+15  ###^####p######....#######^#############
+16  ###^####pD...O.....*......^#############
+17  ###^###DD###############################
+18  ###^...............#####################
+19  ###^............XX.#####################
+20  ###^............XX.#####################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (27,5)  fire (17,5)
+Entities:
+  l  lever        lever      at (7,5)  -> hatch, lid, shutter  on
+  O  stoneA       boulder    at (20,7)
+  p  feet         plate      at (20,7)  -> hatch, lid, cell  weight heavy
+  p  head         plate      at (20,6)  -> hatch, lid
+  D  cell         door       at (25,2)  1x4  <- feet  invert
+  D  hatch        door       at (19,8)  2x1  <- lever, feet, head (needs 3)
+  D  lid          door       at (20,5)  <- lever, feet, head (needs 3)  invert
+  p  key1         plate      at (15,11)  -> drop1  weight heavy
+  p  key2         plate      at (16,11)  -> drop2  weight heavy
+  p  key3         plate      at (17,11)  -> drop3  weight heavy
+  p  key4         plate      at (18,11)  -> drop4  weight heavy
+  D  drop1        door       at (15,12)  <- key1
+  D  drop2        door       at (16,12)  <- key2
+  D  drop3        door       at (17,12)  <- key3
+  D  drop4        door       at (18,12)  <- key4
+  ^  tunnelGale   fan        at (26,12)  1x5  strength 2
+  O  stone        boulder    at (13,16)
+  ^  pitGale      fan        at (8,2)  1x11  <- pitFeet  strength 2  invert
+  D  shutter      door       at (8,13)  <- lever  invert
+  D  cap          door       at (8,14)  <- pitFeet, pitHead (needs 2)  invert
+  p  pitFeet      plate      at (8,16)  -> pitGale, trap, cap, mouth  weight heavy
+  p  pitHead      plate      at (8,15)  -> trap, cap
+  D  mouth        door       at (9,16)  <- pitFeet  invert
+  D  trap         door       at (7,17)  2x1  <- pitFeet, pitHead (needs 2)
+  ^  upGale       fan        at (3,2)  1x19  strength 2
+  "  sign         sign       at (13,2)  "Something heavy, and someone on top."
+  *  gem_fire     gem        at (4,5)  fire
+  *  gem_earth    gem        at (19,16)  earth
+  X  exit_fire    exit       at (16,19)  fire
+  X  exit_earth   exit       at (17,19)  earth
+```

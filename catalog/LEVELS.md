@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 396 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 397 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (135)
+## 2 players — this repo (136)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -567,6 +567,10 @@ Totals: 79 campaign levels, 396 in this repo, of which 11 now ship in the campai
   - idea: a door you are carried to but cannot land in. Air's exit stands at the top of the thermal that is her only way up to it, and the level is won only by feet on the ground, so she can be home only once somebody below stops the wind, and whoever stops it is then downstairs with no way up. That somebody is fetched by a lift that Air's own door holds DOWN: once home, Air has to step out of her door to send it up. (New idea keys: `home-in-the-wind`, `leave-home-to-send-the-lift`.)
   - ideas: home-in-the-wind, leave-home-to-send-the-lift, fan-passenger, twist-undo
   - features: ent:belt ent:box ent:door ent:elevator ent:fan ent:plate opt:belt:walkable opt:fan:hang-time opt:fan:lifts-air opt:latch
+- **Stowaway** `stowaway` (2p: fire+earth) core=`fire-rides-each-stone-down-first-and-flies-back-for-earth` challenge=mind par=3000
+  - idea: a trapdoor whose lid over the rider's head is wired to the same two plates, so the lid is always exactly as shut as the trapdoor is open, and the rider can never hop clear and send the load down alone: whoever rides a load down goes with it.
+  - ideas: trapdoor-opens-only-under-a-loaded-earth, lid-shuts-as-far-as-the-trap-opens, stilt-trapdoor-leaves-the-rider-behind, key-rides-every-load-down-first, twist-order
+  - features: ent:boulder ent:door ent:fan ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:invert:fan opt:required:2 opt:required:3 opt:wide-door tile:lava
 
 ## 2 players — campaign (34)
 
