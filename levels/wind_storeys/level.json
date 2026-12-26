@@ -177,6 +177,24 @@
       "h": 3
     },
     {
+      "type": "gem",
+      "element": "fire",
+      "x": 23,
+      "y": 8
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 23,
+      "y": 6
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 15,
+      "y": 12
+    },
+    {
       "type": "exit",
       "element": "earth",
       "x": 13,

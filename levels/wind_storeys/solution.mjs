@@ -29,6 +29,12 @@ export function* dropDownShaft(c, what) {
   yield* until(c, () => c.bottom / T >= 19.9 && c.me.grounded === 1, 0, 300, what);
 }
 
+/** Jump straight up for the gem overhead. */
+export function* jumpFor(c, el, what) {
+  yield* wait(c, 14, IN_JUMP);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, what);
+}
+
 export const fire = function* (c) {
   // Round 1: the kiln opens only once Air has spun the turbine up in the crawl.
   yield* until(c, () => c.ent('kiln_door').s.open >= 64, 0, 1200, 'the kiln door');
@@ -39,6 +45,10 @@ export const fire = function* (c) {
   yield* until(c, () => !calmOn(c), 0, 600, 'the wind back');
   // Round 2: up first, so that Air can come up under him.
   yield* rideTo(c, 8.2, 'fire to the top of the middle wind');
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 20.2, IN_RIGHT, 120, 'fire onto his storey');
+  yield* go(c, 23, { noHop: true });                   // his gem, on his own storey
+  yield* go(c, 19, { tol: 3, noHop: true });
+  yield* until(c, () => c.bottom / T <= 8.2, 0, 300, 'fire back at the top of the middle wind');
   c.flag('fire_waiting');
   yield* until(c, () => c.bottom / T <= 2.0, 0, 600, 'Air to carry fire up');
   yield* until(c, () => c.tx >= 20.6, IN_RIGHT, 120, 'fire off Air into the crawl');
@@ -55,7 +65,12 @@ export const fire = function* (c) {
 
 export const air = function* (c) {
   // Round 1: up alone, spin the turbine for the kiln, back into the shaft, down in Earth's calm.
-  yield* rideTo(c, 2.0, 'air up the shaft');
+  yield* rideTo(c, 9.6, 'air up past the strong wind');
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 20.2, IN_RIGHT, 120, 'air onto the middle storey');
+  yield* go(c, 22.6, { noHop: true });
+  yield* jumpFor(c, 'air', 'her gem');
+  yield* go(c, 19, { tol: 3, noHop: true });
+  yield* until(c, () => c.bottom / T <= 2.0, 0, 300, 'air up the shaft');
   yield* until(c, () => c.ent('turbine').s.on === 1, IN_RIGHT, 120, 'the turbine');
   yield* until(c, () => inShaft(c, 'air'), IN_LEFT, 120, 'air back into the shaft');
   c.flag('air_top1');
@@ -86,6 +101,8 @@ export const earth = function* (c) {
   yield* until(c, () => c.player('fire').inDoor && c.player('air').inDoor, 0, 900, 'both home');
   yield* rideTo(c, 14.2, 'earth back up');
   yield* until(c, () => c.me.grounded === 1 && c.tx < 18.5, IN_LEFT, 200, 'earth onto his storey');
+  yield* go(c, 15, { noHop: true });
+  yield* jumpFor(c, 'earth', 'his gem');
   yield* go(c, 13, { noHop: true });
 };
 
