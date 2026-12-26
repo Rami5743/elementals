@@ -1,94 +1,78 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Sieve Shaft: flames across the lift shaft stop every rider but Water, and Water puts them out.
+import { IN_LEFT, IN_RIGHT, TILE, go, until, interact, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const TOP = 4 * TILE;      // lift platform y at the top stop
+const BOT = 19 * TILE;     // lift platform y at the bottom stop
+const liftY = (c) => c.ent('lift').s.y;
+const open = (c, id) => c.ent(id).s.open >= 90;
+const flamesGone = (c) => c.ent('flames').s.gone === 1;
+const W = 1800;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** board the lift from the left when it stands at a stop, then stand still on it */
+function* board(c, stopY, what) {
+  yield* until(c, () => Math.abs(liftY(c) - stopY) < 1, 0, 3000, `the lift at ${what}`);
+  yield* until(c, () => Math.abs(c.cx - (20 * TILE + 16)) < 4, IN_RIGHT, 120, 'onto the lift');
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
-/** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
-};
-/** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const fire = function* (c) {
+  yield* go(c, 18);
+  yield* board(c, TOP, 'the top');
+  // ride down: the flames take Fire off the platform
+  yield* until(c, () => c.bottom === 11 * TILE && c.me.grounded === 1 && liftY(c) > 12 * TILE, 0, 600, 'set down on the flames');
+  yield* go(c, 26);                                  // into the loft, at the lever
+  yield* interact(c);                                // Earth's door opens, the loft door shuts
+  yield* until(c, () => c.player('earth').x > 7 * TILE, 0, W, 'Earth out of his cell');
+  yield* interact(c);                                // loft door opens again (Earth's door shuts)
+  yield* go(c, 20);                                  // back onto the flames
+  yield* until(c, () => c.bottom === TOP && c.me.grounded === 1, 0, W, 'carried up to the top');
+  yield* go(c, 36);
 };
 
-/** @type {import('../../kit.mjs').Solutions} */
+const earth = function* (c) {
+  yield* until(c, () => open(c, 'earthgate'), 0, W, 'his cell door');
+  yield* go(c, 18);
+  yield* board(c, BOT, 'the bottom');
+  // ride up: the flames stop the platform under them
+  yield* until(c, () => c.me.grounded === 1 && Math.abs(c.bottom - (13 * TILE - 2)) < 3, 0, 600, 'stopped under the flames');
+  yield* go(c, 17);                                  // on the post: Water's cell opens
+  yield* until(c, () => c.player('water').x > 6 * TILE, 0, W, 'Water out of her cell');
+  yield* until(c, () => c.tx < 14.6, IN_LEFT, 200, 'into the chute');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 19 * TILE, 0, 200, 'down the chute');
+  yield* until(c, () => flamesGone(c), 0, W, 'the flames out');
+  yield* go(c, 18);
+  yield* until(c, () => c.player('water').x < 19 * TILE && c.player('water').grounded === 1, 0, W, 'Water off the lift');
+  yield* board(c, BOT, 'the bottom');
+  yield* until(c, () => c.bottom === TOP && c.me.grounded === 1, 0, W, 'up to the top');
+  yield* go(c, 33);
+};
+
+const water = function* (c) {
+  yield* until(c, () => open(c, 'cellgate'), 0, W, 'her cell door');
+  yield* go(c, 18);
+  yield* until(c, () => (c.player('fire').y + 30) !== TOP || c.player('fire').x > 21 * TILE, 0, W, 'Fire clear');
+  yield* board(c, TOP, 'the top');
+  yield* until(c, () => c.bottom === BOT && c.me.grounded === 1, 0, 900, 'down to the bottom');
+  yield* go(c, 16);
+  yield* until(c, () => c.player('earth').y < 10 * TILE, 0, W, 'Earth on his way up');
+  yield* go(c, 18);
+  yield* board(c, BOT, 'the bottom');
+  yield* until(c, () => c.bottom === TOP && c.me.grounded === 1, 0, W, 'up to the top');
+  yield* go(c, 30);
+};
+
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth'],
+      scripts: { fire, water, earth },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth': {
+      fire: 'Rides down onto the flames to the loft lever that frees Earth.',
+      earth: 'Rides up until the flames stop him at the post that frees Water.',
+      water: 'Rides last, and puts the flames out on the way down.',
     },
   },
 };
