@@ -163,6 +163,13 @@
       "element": "water"
     },
     {
+      "id": "sign1",
+      "type": "sign",
+      "x": 11,
+      "y": 14,
+      "text": "Ice only while Water is on its pad."
+    },
+    {
       "id": "keel",
       "type": "plate",
       "x": 35,
