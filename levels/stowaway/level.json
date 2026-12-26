@@ -2,7 +2,7 @@
   "id": "stowaway",
   "name": "Stowaway",
   "order": 490,
-  "description": "The hatches open only for something heavy with Fire on top.",
+  "description": "The hatches open only for something heavy with someone on top.",
   "supports": [
     [
       "fire",
@@ -12,26 +12,26 @@
   "parTicks": 3600,
   "hints": [
     "A hatch with two plates wants something heavy on the floor and someone standing on top of it.",
-    "The stone is heavy too, and Fire can ride it.",
-    "Earth pushes the stone into the pit and Fire rides it down; then Fire flies back up the gale to ride Earth down."
+    "The stone is heavy too. Fire can ride it, but only once the shutter in its shaft is open.",
+    "Ride Earth down; Fire flies up to throw the lever while Earth pushes the stone into the pit; Fire rides the stone down, flies back to the middle, and rides Earth down."
   ],
   "tiles": [
     "########################################",
     "########################################",
     "########################################",
-    "###########################.......######",
-    "###########################.......######",
-    "#########################.........######",
-    "#########################.........######",
-    "########################..##############",
+    "###..................###################",
+    "###..................###################",
+    "###....................#################",
+    "###....................#################",
+    "###.####.LLLL########..#################",
     "###............................#########",
     "###............................#########",
     "###............................#########",
-    "###.####.##LLLL#####.###################",
-    "###.####.###########.###################",
-    "###.####.###########.###################",
-    "###.####.###########.###################",
-    "###.####.............###################",
+    "###.####.##LLLL##########.##############",
+    "###.####.################.##############",
+    "###.####.################.##############",
+    "###.####.################.##############",
+    "###.####..................##############",
     "###.###..###############################",
     "###................#####################",
     "###................#####################",
@@ -40,20 +40,32 @@
     "########################################"
   ],
   "spawns": {
-    "fire": [
-      31,
+    "earth": [
+      15,
       6
     ],
-    "earth": [
-      29,
+    "fire": [
+      17,
       6
     ]
   },
   "entities": [
     {
+      "id": "lever",
+      "type": "lever",
+      "x": 5,
+      "y": 6,
+      "on": true,
+      "targets": [
+        "hatch",
+        "lock",
+        "shutter"
+      ]
+    },
+    {
       "id": "feet",
       "type": "plate",
-      "x": 25,
+      "x": 22,
       "y": 6,
       "weight": "heavy",
       "targets": [
@@ -64,7 +76,7 @@
     {
       "id": "head",
       "type": "plate",
-      "x": 25,
+      "x": 22,
       "y": 5,
       "targets": [
         "hatch",
@@ -74,26 +86,26 @@
     {
       "id": "hatch",
       "type": "door",
-      "x": 24,
+      "x": 21,
       "y": 7,
       "w": 2,
       "h": 1,
-      "required": 2
+      "required": 3
     },
     {
       "id": "lock",
       "type": "door",
-      "x": 26,
+      "x": 21,
       "y": 5,
       "w": 1,
       "h": 2,
-      "required": 2,
+      "required": 3,
       "invert": true
     },
     {
       "id": "dropKey",
       "type": "plate",
-      "x": 20,
+      "x": 25,
       "y": 10,
       "weight": "heavy",
       "targets": [
@@ -103,7 +115,7 @@
     {
       "id": "drop",
       "type": "door",
-      "x": 20,
+      "x": 25,
       "y": 11,
       "w": 1,
       "h": 1
@@ -118,10 +130,19 @@
       "id": "pitGale",
       "type": "fan",
       "x": 8,
-      "y": 8,
+      "y": 3,
       "w": 1,
-      "h": 6,
+      "h": 10,
       "strength": 2,
+      "invert": true
+    },
+    {
+      "id": "shutter",
+      "type": "door",
+      "x": 8,
+      "y": 13,
+      "w": 1,
+      "h": 1,
       "invert": true
     },
     {
@@ -167,9 +188,9 @@
       "id": "upGale",
       "type": "fan",
       "x": 3,
-      "y": 8,
+      "y": 3,
       "w": 1,
-      "h": 12,
+      "h": 17,
       "strength": 2
     },
     {
