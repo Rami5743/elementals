@@ -9079,6 +9079,42 @@
   ]
  },
  {
+  "id": "inchworm",
+  "name": "Inchworm",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 4500,
+  "dark": false,
+  "challenge": "motor",
+  "core": "drawbridge-ratchet-inches-the-load-out-stroke-by-stroke",
+  "ideas": [
+   "drawbridge-carries-only-as-it-shuts",
+   "the-stroke-that-moves-the-load-drops-the-catcher",
+   "two-is-not-heavy",
+   "crate-worn-as-a-hat"
+  ],
+  "order": 495,
+  "line": "a drawbridge that carries what stands on it only while it shuts. Opening, it is eaten back from its free end and leaves its load where it is; shutting, it slides back out at 4 px a tick and takes its load along. So a stone nobody here can push (there is no Earth) walks out along the bridge one stroke at a time, each stroke as long as the bridge was held open, never back; and a stroke longer than the stone's distance from the tip runs the tip under it and drops it where it stands.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "ent:turbine",
+   "opt:elevator:loop",
+   "opt:heavy-plate",
+   "opt:turbine-timed",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "intermediate_stop",
   "name": "Intermediate Stop",
   "source": "mine",
