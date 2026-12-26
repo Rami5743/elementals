@@ -1,0 +1,196 @@
+{
+  "id": "request_stop",
+  "name": "Request Stop",
+  "order": 494,
+  "description": "One thermal, one bus, and the light ones float straight past the stop.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3600,
+  "hints": [
+    "Send Water up on Air by herself first, and watch where the warm air leaves her.",
+    "Only a tower with Earth in it stops level with the door, so Earth rides in the middle, under whoever has to get off.",
+    "Fire's clock sends Water and Earth up; Earth puts the stone on the scale and comes back down the drop; Water's clock sends Fire and Earth up."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "######################..........########",
+    "######################..............####",
+    "###################..#######...##WWW####",
+    "###################.................####",
+    "###################..#######=###########",
+    "###################..#######.###########",
+    "###################..#######.###########",
+    "###################..#######.###########",
+    "###################..#######.###########",
+    "###################..#######.###########",
+    "###################..#######.###########",
+    "###################..#######.###########",
+    "##############.......#######.###########",
+    "##############.......#######.###########",
+    "##############.......#######.###########",
+    "##############.......#######.###########",
+    "####.................#.......###########",
+    "#............................###########",
+    "#LLL####################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      19
+    ],
+    "water": [
+      8,
+      19
+    ],
+    "earth": [
+      10,
+      19
+    ],
+    "air": [
+      12,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "thermal",
+      "type": "fan",
+      "x": 19,
+      "y": 6,
+      "w": 2,
+      "h": 14,
+      "strength": 1.54
+    },
+    {
+      "id": "stop_plate",
+      "type": "plate",
+      "x": 19,
+      "y": 5,
+      "w": 2,
+      "targets": [
+        "stop_door"
+      ]
+    },
+    {
+      "id": "stop_door",
+      "type": "door",
+      "x": 21,
+      "y": 5,
+      "w": 7,
+      "h": 1
+    },
+    {
+      "id": "fire_clock",
+      "type": "button",
+      "x": 2,
+      "y": 19,
+      "mode": "timed",
+      "duration": 420,
+      "targets": [
+        "thermal"
+      ]
+    },
+    {
+      "id": "water_clock",
+      "type": "button",
+      "x": 34,
+      "y": 3,
+      "mode": "timed",
+      "duration": 600,
+      "targets": [
+        "thermal"
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "plate",
+      "x": 35,
+      "y": 5,
+      "weight": "heavy",
+      "targets": [
+        "alcove_gate"
+      ]
+    },
+    {
+      "id": "alcove_gate",
+      "type": "door",
+      "x": 32,
+      "y": 3,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 32,
+      "y": 5
+    },
+    {
+      "id": "sign_bus",
+      "type": "sign",
+      "x": 14,
+      "y": 14,
+      "text": "Light riders float on by"
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 4
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 29,
+      "y": 2
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 30,
+      "y": 3
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 16,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 23,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 24,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 25,
+      "y": 2
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 26,
+      "y": 2
+    }
+  ]
+}

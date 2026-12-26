@@ -1,0 +1,12 @@
+{
+  "order": 494,
+  "challenge": "motor",
+  "core": "light-passengers-float-past-the-stop-unless-earth-rides-under-them",
+  "ideas": [
+    "ballast-stops-the-bus",
+    "ballast-walks-back-down",
+    "thermal-stop-serves-only-the-top",
+    "timed-window",
+    "twist-order"
+  ]
+}

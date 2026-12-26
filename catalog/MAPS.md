@@ -22190,3 +22190,54 @@ Entities:
   X  exit_18      exit       at (25,18)  fire
   X  exit_19      exit       at (28,18)  air
 ```
+
+## Request Stop (`request_stop`) — 4p, core `light-passengers-float-past-the-stop-unless-earth-rides-under-them`
+
+```
+Request Stop (request_stop) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ######################.XXXX..*..########
+ 3  ######################.XXXX...*.D.b.####
+ 4  ###################.*#######...##WWW####
+ 5  ###################ppDDDDDDD....O..p####
+ 6  ###################^^#######=###########
+ 7  ###################^^#######.###########
+ 8  ###################^^#######.###########
+ 9  ###################^^#######.###########
+10  ###################^^#######.###########
+11  ###################^^#######.###########
+12  ###################^^#######.###########
+13  ###################^^#######.###########
+14  ##############.....^^#######.###########
+15  ##############..*..^^#######.###########
+16  ##############.....^^#######.###########
+17  ##############.....^^#######.###########
+18  ####...............^^#.......###########
+19  #.b...@.@.@.@......^^........###########
+20  #LLL####################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,19)  water (8,19)  earth (10,19)  air (12,19)
+Entities:
+  ^  thermal      fan        at (19,6)  2x14  <- fire_clock, water_clock  strength 1.54
+  p  stop_plate   plate      at (19,5)  2x1  -> stop_door
+  D  stop_door    door       at (21,5)  7x1  <- stop_plate
+  b  fire_clock   button     at (2,19)  -> thermal  mode timed  duration 420
+  b  water_clock  button     at (34,3)  -> thermal  mode timed  duration 600
+  p  scale        plate      at (35,5)  -> alcove_gate  weight heavy
+  D  alcove_gate  door       at (32,3)  <- scale
+  O  stone        boulder    at (32,5)
+  "  sign_bus     sign       at (14,14)  "Light riders float on by"
+  *  gem_fire     gem        at (20,4)  fire
+  *  gem_water    gem        at (29,2)  water
+  *  gem_earth    gem        at (30,3)  earth
+  *  gem_air      gem        at (16,15)  air
+  X  exit_13      exit       at (23,2)  fire
+  X  exit_14      exit       at (24,2)  earth
+  X  exit_15      exit       at (25,2)  air
+  X  exit_16      exit       at (26,2)  water
+```
