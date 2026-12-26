@@ -1,15 +1,17 @@
 # Resume: request_stop (4p, motor on, order 494)
 
 ## Design
-A 1.54 thermal lifts Air with up to two riders and parks the tower with its top rider's feet at the
-top of the warm air, so the more riders Air carries the lower she hangs: the number aboard decides
-which side door Air (and only Air) is level with, and only the top rider can step off at the top.
+In a 1.54 thermal a tower with Earth in it parks its top rider exactly level with the one stop
+(a tunnel with a slow wide door keyed by a plate at the column top); light riders float past it,
+so Earth rides as ballast under every light passenger. Fire drives the first ride from a lava
+alcove below, Water the second from a water alcove above, so Water goes first and Earth rides twice.
 
 ## What passes
-Design draft only (no level.json yet beyond the kit's starter).
+level.json validates; spawns safe. Probes (scratchpad) confirm: a lone light rider cannot enter
+the stop even holding Right through the rise; every ballasted top rider can.
 
 ## What fails
-Nothing built yet.
+`check`: solution.mjs has no scripts for this group (starter solution still in place).
 
 ## Next
-Probe tower parking heights (0/1/2 riders) in a 1.54 thermal, then generate level.json.
+Write solution.mjs (companions or scripts), then shortcuts: light rider alone, Fire boards his own ride.
