@@ -163,6 +163,8 @@ together. `twist-undo`×54, `twist-order`×31, `twist-backwards`×26, `machine-s
 - `flames-are-a-lift-stop-only-water-ends` — A block of flames across a one-wide loop-lift shaft is a stop that answers to everybody but Water (measured): the empty platform runs straight through it, a loaded one stalls with its rider's head under the flames and waits there until the rider steps off sideways, and a rider coming down is set on top of the flames while the platform goes on without them (and is picked up again by the platform's next pass upward). So the flames give the shaft two landings, one under them reachable only from below and one on them reachable only from above, and Water ends both the moment the lift carries her into the flames. The one player who can clear the shaft is the one whose ride takes away the stops everybody else still needs, so she has to ride last: in Firebreak Fire rides down onto the flames to the lever that lets Earth out, Earth rides up until the flames stop him at the post that lets Water out, and only then does Water ride down and put them out, which is what at last lets Fire and Earth go all the way up.
 - `ram-runs-the-stone-to-the-first-body` — A one-tile lift running sideways along the floor on a loop is a ram: it shoves the one thing in front of it (the stone, or a lone body) and stalls the moment that thing meets a second, and waits there for as long as the second stays (measured: a stone driven into Earth on a heavy plate stopped against him and held the gate open for as long as he stood; a body that hops up onto the ram rides it, and the ram goes on). So the stone runs on until it meets a body or a shut door, parks against it, and follows whoever walks away in front of it; the ram (4 px a tick) outruns everybody, so nobody can get ahead of a stone in motion, and a stone that is let go always ends at the end of the line. Only Earth can take it back, and only while the ram is away at the far end; a mark in mid-line is held only by somebody standing just past it, and the brace changes hands only if Earth first pushes the stone a little PAST the mark, so the relief can step in where he stood and the ram drives the stone forward onto the mark against her.
 - `the-relief-is-whoever-goes-home-at-the-end-of-the-line` — Whoever holds the stone on the middle mark can never go through the gate it opens, because stepping away lets the ram drive the stone on; so the relief has to be the one whose home opens when the stone reaches the end of the line (Air), and she must not go home the first time that gate opens, though it is open and her home is right there. Water, who looks free, is the one player who cannot be the relief: beyond the middle gate is a pool only she can freeze for the others.
+- `passenger-turns-counterweight-for-the-stone` — The lights can lift Earth on a rope (2 1/2 against his 2) but never the stone (3), and nothing else can stand at the top to outweigh it, so the passenger they just pulled up is the only counterweight for the cargo: Earth rides up only to ride straight back down on the stone rope's pan with two lights, and once one light steps off at the foot, what is left (Earth and a half) is lighter than the stone, which pulls him back up. The cargo he sent up is his lift home.
+- `latch-reads-both-ends-of-the-rope` — The latch wants a heavy plate at the TOP of the cargo's shaft and a heavy plate at the FOOT of the counterweight's shaft at once, so it reads the rope's state rather than a body: only 'stone up, Earth down' opens it, and Earth riding up or dropping down the cargo shaft past its plate (a plate senses mid-air bodies) never does, since the foot plate is then empty.
 
 ## Pairings not yet seen at this count
 
@@ -171,7 +173,6 @@ target.
 - lock-per-element + twist-self-block
 - lock-per-element + roof-reads-the-load-height
 - invert-door + slow-legs-ride-at-the-carriers-pace
-- freezer-cannot-let-herself-in + invert-door
 - drawbridge-eaten-back-to-the-mark + head-stack
 - gale-is-one-way-by-weight + glide-dismount
 - brake-lets-the-loader-ride + lock-per-element
@@ -180,6 +181,7 @@ target.
 - fence-opens-under-the-escort + lock-per-element
 - feed-the-engine-mid-ride + lock-per-element
 - convergent-belt-seam + lock-per-element
+- head-stack + siding-is-a-stack
 
 ## This repo's 2-player levels
 

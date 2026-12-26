@@ -8519,6 +8519,45 @@
   ]
  },
  {
+  "id": "heavy_return",
+  "name": "Heavy Return",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "earth-rides-up-to-ride-down-as-the-stones-counterweight",
+  "ideas": [
+   "passenger-turns-counterweight-for-the-stone",
+   "latch-reads-both-ends-of-the-rope",
+   "climb-up-to-ride-down",
+   "twist-undo"
+  ],
+  "order": 501,
+  "line": "the passenger turned counterweight. The three light players can pull Earth up a rope but can never pull the stone (it pulls 3, they pull 2 1/2 together), so the Earth they have just lifted is the only weight that can send the stone up: he rides up only to ride straight back down, and the stone he sends up is what brings him home.",
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:firewall",
+   "ent:plate",
+   "ent:pulley",
+   "ent:torch",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:required:2",
+   "opt:seesaw-range",
+   "opt:wide-door",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "heavy_shadow",
   "name": "Heavy Shadow",
   "source": "mine",

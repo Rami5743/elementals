@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 405 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 406 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (138)
@@ -1397,7 +1397,7 @@ Totals: 79 campaign levels, 405 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (129)
+## 4 players — this repo (130)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1908,6 +1908,10 @@ Totals: 79 campaign levels, 405 in this repo, of which 11 now ship in the campai
   - idea: a ram. It is a one-tile lift laid sideways along the floor, looping for ever, and it shoves the one thing in front of it. It stalls the moment that thing meets a second one and waits for as long as the second stays. So the stone runs on until it meets somebody, parks against them, and follows whoever walks away ahead of it. Nobody can outrun it. Only Earth can push it back, and only while the ram is away at the far end. (`ram-runs-the-stone-to-the-first-body` and `the-relief-is-whoever-goes-home-at-the-end-of-the-line`, both coined here. Novelty: PASS, invented.)
   - ideas: ram-runs-the-stone-to-the-first-body, the-relief-is-whoever-goes-home-at-the-end-of-the-line, twist-backwards
   - features: ent:boulder ent:door ent:elevator ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:elevator:loop opt:heavy-plate opt:latch opt:pool-timed opt:required:2 tile:one-way tile:sludge tile:water
+- **Heavy Return** `heavy_return` (4p: fire+water+earth+air) core=`earth-rides-up-to-ride-down-as-the-stones-counterweight` challenge=mind par=3000
+  - idea: the passenger turned counterweight. The three light players can pull Earth up a rope but can never pull the stone (it pulls 3, they pull 2 1/2 together), so the Earth they have just lifted is the only weight that can send the stone up: he rides up only to ride straight back down, and the stone he sends up is what brings him home.
+  - ideas: passenger-turns-counterweight-for-the-stone, latch-reads-both-ends-of-the-rope, climb-up-to-ride-down, twist-undo
+  - features: ent:boulder ent:door ent:fan ent:firewall ent:plate ent:pulley ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:required:2 opt:seesaw-range opt:wide-door tile:one-way
 
 ## 4 players — campaign (23)
 

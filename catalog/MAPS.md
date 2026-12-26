@@ -22431,3 +22431,55 @@ Entities:
   X  exit_18      exit       at (21,7)  earth
   X  exit_19      exit       at (37,7)  air
 ```
+
+## Heavy Return (`heavy_return`) — 4p, core `earth-rides-up-to-ride-down-as-the-stones-counterweight`
+
+```
+Heavy Return (heavy_return) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  #............*......................####
+ 9  #...................................####
+10  #....^.........*....^............p..####
+11  #uuu#^#uuu#DDDDDDDD#^#...########.######
+12  #...#^#...#.X.X.X.X#^#...########.######
+13  #...#^#...#.X.X.X.X#^#...########.######
+14  #...#^#...##########^#...########.######
+15  #..*#^#...##########^#...########.######
+16  #...#^#..*.........#^#.................#
+17  #...#^#.@..@..@....#^#.@...............#
+18  #.....Fppp...t..................#O#....#
+19  #===###===############uuu########u######
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (11,17)  water (8,17)  earth (23,17)  air (14,17)
+Entities:
+  t  lamp         torch      at (13,18)  -> gale
+  ^  gale         fan        at (5,10)  1x8  <- lamp  strength 2
+  F  flames       firewall   at (6,18)
+  ^  gale2        fan        at (20,10)  1x8  <- top_pad, foot_pad (needs 2)  strength 2  latch
+  u  rope_e       pulley     at (1,11)  3x1  range 8  second platform at (22,19)
+  u  rope_s       pulley     at (7,11)  3x1  range 8  second platform at (33,19)
+  O  stone        boulder    at (33,18)
+  p  top_pad      plate      at (33,10)  -> hatch, gale2  weight heavy
+  p  foot_pad     plate      at (7,18)  3x1  -> hatch, gale2  weight heavy
+  D  hatch        door       at (11,11)  8x1  <- top_pad, foot_pad (needs 2)  latch
+  *  g_fire       gem        at (9,16)  fire
+  *  g_water      gem        at (3,15)  water
+  *  g_earth      gem        at (13,8)  earth
+  *  g_air        gem        at (15,10)  air
+  X  x_water      exit       at (12,12)  water
+  X  x_fire       exit       at (14,12)  fire
+  X  x_air        exit       at (16,12)  air
+  X  x_earth      exit       at (18,12)  earth
+```
