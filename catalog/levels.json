@@ -15517,6 +15517,44 @@
   ]
  },
  {
+  "id": "two_by_two",
+  "name": "Two by Two",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "a-bridge-that-bears-only-a-tower-so-nobody-crosses-alone",
+  "ideas": [
+   "bridge-bears-a-tower-never-a-crowd",
+   "fan-passenger",
+   "twist-stranding"
+  ],
+  "order": 492,
+  "line": "a bridge that stands only under a tower: one of you on another's head. A lone walker drops through it, and so do two walking one behind the other, so nobody ever crosses alone.",
+  "tokens": [
+   "ent:boulder",
+   "ent:button",
+   "ent:door",
+   "ent:fan",
+   "ent:firewall",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:fan:hang-time",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:wide-door",
+   "tile:lava"
+  ]
+ },
+ {
   "id": "two_deposits",
   "name": "Two Deposits",
   "source": "mine",

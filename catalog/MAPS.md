@@ -21965,3 +21965,62 @@ Entities:
   X  exitA        exit       at (3,3)  air
   X  exitE        exit       at (38,1)  earth
 ```
+
+## Two by Two (`two_by_two`) — 4p, core `a-bridge-that-bears-only-a-tower-so-nobody-crosses-alone`
+
+```
+Two by Two (two_by_two) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  #^..####################################
+ 7  #^..####################################
+ 8  #^.....#########*.###..####F.*.####....#
+ 9  #^........pppp....###!...*.F...ppppXXXX#
+10  #^.@.@@@..pppp.....D.!.....Fb.OppppXXXX#
+11  #^########DDDD#########LLLL###DDDDD#####
+12  #^########....################p....#####
+13  #^########....#################....#####
+14  #^.....................................#
+15  #^......................*..............#
+16  #^.....................................#
+17  #^.................p...................#
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (3,10)  water (5,10)  fire (6,10)  earth (7,10)
+Entities:
+  D  bridge       door       at (10,11)  4x1  <- low, high (needs 2)  invert
+  p  low          plate      at (10,10)  4x1  -> bridge
+  p  high         plate      at (10,9)  4x1  -> bridge
+  D  bridge2      door       at (31,11)  4x1  <- low2, high2 (needs 2)  invert
+  p  low2         plate      at (31,10)  4x1  -> bridge2
+  p  high2        plate      at (31,9)  4x1  -> bridge2
+  ^  draught      fan        at (1,6)  1x12  strength 1.54
+  D  gate         door       at (19,10)  <- post, seat
+  p  post         plate      at (19,17)  -> gate  weight heavy
+  p  seat         plate      at (30,12)  -> gate  weight heavy
+  F  flames       firewall   at (27,8)  1x3
+  b  drop         button     at (28,10)  -> trapdoor  mode timed  duration 120
+  D  trapdoor     door       at (30,11)  <- drop
+  O  stone        boulder    at (30,10)
+  X  exit_earth   exit       at (37,9)  earth
+  X  exit_air     exit       at (35,9)  air
+  X  exit_fire    exit       at (36,9)  fire
+  X  exit_water   exit       at (38,9)  water
+  *  gem_earth    gem        at (24,15)  earth
+  *  gem_air      gem        at (16,8)  air
+  *  gem_fire     gem        at (25,9)  fire
+  *  gem_water    gem        at (29,8)  water
+  !  checkpoint   checkpoint at (21,9)
+  "  sign_23      sign       at (1,8)  "It bears a tower, never a crowd."
+  "  sign_24      sign       at (3,14)  "Only Air rises in the draught, and she can carry one."
+```

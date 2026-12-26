@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 396 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 397 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (135)
@@ -1373,7 +1373,7 @@ Totals: 79 campaign levels, 396 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (126)
+## 4 players — this repo (127)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1872,6 +1872,10 @@ Totals: 79 campaign levels, 396 in this repo, of which 11 now ship in the campai
   - idea: a stone that starts lying on the lock it has to end on. The lock holds the road to the brakes' posts open, so taking the key out of the lock is what shuts out the people it will need: both brakes have to be at their posts before Air lifts it, and its one roll down the hill, stopping on each brake in turn, carries it home onto that same lock.
   - ideas: stone-rounds-back-onto-its-own-lock, stone-held-from-below, crate-worn-as-a-hat, twist-order, twist-undo
   - features: ent:boulder ent:button ent:door ent:elevator ent:plate ent:turbine opt:button-timed opt:button:timed opt:elevator:powered opt:heavy-plate opt:required:2 opt:rolling-boulder opt:turbine-timed tile:lava tile:mist tile:one-way tile:slope tile:water
+- **Two by Two** `two_by_two` (4p: fire+water+earth+air) core=`a-bridge-that-bears-only-a-tower-so-nobody-crosses-alone` challenge=mind par=2700
+  - idea: a bridge that stands only under a tower: one of you on another's head. A lone walker drops through it, and so do two walking one behind the other, so nobody ever crosses alone.
+  - ideas: bridge-bears-a-tower-never-a-crowd, fan-passenger, twist-stranding
+  - features: ent:boulder ent:button ent:door ent:fan ent:firewall ent:plate opt:button-timed opt:button:timed opt:fan:hang-time opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:lava
 
 ## 4 players — campaign (23)
 

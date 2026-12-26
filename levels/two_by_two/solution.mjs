@@ -1,4 +1,4 @@
-// Two High: plain scripts per player (see docs/SOLUTIONS.md), sequenced with flags.
+// Two by Two: plain scripts per player (see docs/SOLUTIONS.md), sequenced with flags.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, until, wait, waitFlag, interact } from '../../kit.mjs';
 
 const HALF = { fire: 11, water: 11, earth: 13, air: 10 };

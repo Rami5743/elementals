@@ -1,8 +1,8 @@
 {
-  "id": "two_high",
-  "name": "Two High",
+  "id": "two_by_two",
+  "name": "Two by Two",
   "order": 492,
-  "description": "The bridge bears a tower, never a crowd.",
+  "description": "Both bridges bear a tower, never a crowd: nobody crosses alone.",
   "supports": [
     [
       "fire",
@@ -11,8 +11,12 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
-  "hints": [],
+  "parTicks": 2700,
+  "hints": [
+    "Each pit has two rows of plates over it: one a body high, one two bodies high.",
+    "A bridge stands only while both rows are pressed, so only somebody carrying a partner on their head crosses. The gate opens from the heavy plate down in the pit hall, or from the stone once it falls.",
+    "Earth drops into the pit hall and holds the gate. Fire carries Water over; Air waits behind, then fetches Earth up the draught. At the lava, Fire ferries everyone over before anybody takes the second bridge."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -253,6 +257,12 @@
       "x": 1,
       "y": 8,
       "text": "It bears a tower, never a crowd."
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 14,
+      "text": "Only Air rises in the draught, and she can carry one."
     }
   ]
 }

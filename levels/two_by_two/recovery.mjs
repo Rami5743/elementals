@@ -1,4 +1,4 @@
-// Recovery proofs for Two High: `node levels/two_high/recovery.mjs` from the kit folder.
+// Recovery proofs for Two by Two: `node levels/two_by_two/recovery.mjs` from the kit folder.
 // Each case plays a plausible mistake, recovers from it in place, and must still win with nobody
 // dead. Nothing in the level can be used up: anyone who falls into the pit hall lands unhurt, Air can
 // always carry one partner up the draught to the start, the gate reopens for Earth on the post, and
