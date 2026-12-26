@@ -1,0 +1,183 @@
+{
+  "id": "cold_storage",
+  "name": "Cold Storage",
+  "order": 500,
+  "description": "Whatever is heavy on a plate props Water's cells open. Taking it away shuts her in.",
+  "supports": [
+    [
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3900,
+  "hints": [
+    "Earth crosses a lake only while it is ice, and only Water standing on that lake's pad makes ice. Her pads are in cells.",
+    "The cell doors stand open while something heavy is on a plate: the stone, or Earth. Take it away and she is shut in, on her pad, and the ice holds.",
+    "Stone onto the island plate, Water to the far cell, stone into the keel. Then Earth stands on the island plate while Water moves back to the near cell, and walks home over her ice to let her out."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "##########################..#####..#####",
+    "#....##################.....#####.....##",
+    "#....######################.#####.######",
+    "#...................................####",
+    "##########WWWWWWWWWWW####WWWWWWWW##.####",
+    "###################################S####",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      6,
+      14
+    ],
+    "water": [
+      9,
+      14
+    ]
+  },
+  "entities": [
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 7,
+      "y": 14
+    },
+    {
+      "id": "home_plate",
+      "type": "plate",
+      "x": 7,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "door_a"
+      ]
+    },
+    {
+      "id": "island_plate",
+      "type": "plate",
+      "x": 22,
+      "y": 14,
+      "weight": "heavy",
+      "targets": [
+        "door_a",
+        "door_b"
+      ]
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "x": 2,
+      "y": 13,
+      "element": "earth"
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "x": 3,
+      "y": 13,
+      "element": "water"
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 5,
+      "y": 14,
+      "h": 1
+    },
+    {
+      "id": "lake_1",
+      "type": "pool",
+      "x": 10,
+      "y": 15,
+      "w": 11,
+      "duration": 300
+    },
+    {
+      "id": "lake_2",
+      "type": "pool",
+      "x": 25,
+      "y": 15,
+      "w": 8,
+      "duration": 300
+    },
+    {
+      "id": "door_a",
+      "type": "door",
+      "x": 24,
+      "y": 12,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "pad_a",
+      "type": "freezepad",
+      "x": 23,
+      "y": 12,
+      "targets": [
+        "lake_1"
+      ]
+    },
+    {
+      "id": "door_b",
+      "type": "door",
+      "x": 35,
+      "y": 12,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "pad_b",
+      "type": "freezepad",
+      "x": 37,
+      "y": 12,
+      "targets": [
+        "lake_2"
+      ]
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "x": 1,
+      "y": 12,
+      "element": "earth"
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "x": 4,
+      "y": 12,
+      "element": "water"
+    },
+    {
+      "id": "sign1",
+      "type": "sign",
+      "x": 11,
+      "y": 14,
+      "text": "Ice only while Water is on its pad."
+    },
+    {
+      "id": "keel",
+      "type": "plate",
+      "x": 35,
+      "y": 15,
+      "weight": "heavy",
+      "targets": [
+        "gate"
+      ]
+    }
+  ]
+}

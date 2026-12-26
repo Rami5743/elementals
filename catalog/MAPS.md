@@ -22480,3 +22480,53 @@ Entities:
   X  exit_13      exit       at (24,15)  fire
   X  exit_14      exit       at (26,15)  water
 ```
+
+## Cold Storage (`cold_storage`) — 2p, core `one-freezer-two-lakes-she-changes-cells-only-while-the-island-plate-is-weighted`
+
+```
+Cold Storage (cold_storage) for water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ##########################..#####..#####
+12  #*..*##################fDD..#####..DDf##
+13  #.XX.######################.#####.######
+14  #.XX.D@p.@............p.............####
+15  ##########WWWWWWWWWWW####WWWWWWWW##p####
+16  ###################################S####
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (6,14)  water (9,14)
+Entities:
+  O  stone        boulder    at (7,14)
+  p  home_plate   plate      at (7,14)  -> door_a  weight heavy
+  p  island_plate plate      at (22,14)  -> door_a, door_b  weight heavy
+  X  exit_earth   exit       at (2,13)  earth
+  X  exit_water   exit       at (3,13)  water
+  D  gate         door       at (5,14)  <- keel
+  W  lake_1       pool       at (10,15)  11x1  <- pad_a  duration 300
+  W  lake_2       pool       at (25,15)  8x1  <- pad_b  duration 300
+  D  door_a       door       at (24,12)  2x1  <- home_plate, island_plate
+  f  pad_a        freezepad  at (23,12)  -> lake_1
+  D  door_b       door       at (35,12)  2x1  <- island_plate
+  f  pad_b        freezepad  at (37,12)  -> lake_2
+  *  gem_earth    gem        at (1,12)  earth
+  *  gem_water    gem        at (4,12)  water
+  "  sign1        sign       at (11,14)  "Ice only while Water is on its pad."
+  p  keel         plate      at (35,15)  -> gate  weight heavy
+```

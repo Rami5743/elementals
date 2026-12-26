@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 406 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 407 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (138)
+## 2 players — this repo (139)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -579,6 +579,10 @@ Totals: 79 campaign levels, 406 in this repo, of which 11 now ship in the campai
   - idea: a stone on Earth's mud is a barge. Earth is the only one who may stand in mud and the only one who can push a stone, so mud is the one liquid where a floating stone moves at all, and it moves only away from its bargee: it has to be left as Fire's ladder while Earth holds the gate, carry Fire again, and at last be parked on its berth from the far side.
   - ideas: barge-moves-only-in-mud, holder-corks-the-other-road, twist-backwards
   - features: ent:boulder ent:door ent:plate ent:torch opt:heavy-plate opt:required:2 opt:rolling-boulder tile:mud tile:one-way tile:slope tile:sludge
+- **Cold Storage** `cold_storage` (2p: water+earth) core=`one-freezer-two-lakes-she-changes-cells-only-while-the-island-plate-is-weighted` challenge=mind par=3900
+  - idea: one freezer for two lakes, who can change from one lake's cell to the other only while something heavy stands on the plate between them.
+  - ideas: freezer-changes-cells-only-on-the-middle-weight, freeing-the-stone-shuts-in-the-freezer, keel-only-a-float-can-press
+  - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:pool-timed opt:wide-door tile:sludge tile:water
 
 ## 2 players — campaign (34)
 
