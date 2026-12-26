@@ -9,7 +9,12 @@
       "air"
     ]
   ],
-  "description": "The dial moves only while Air holds the button, and each mark opens one way.",
+  "description": "The hand moves only while Air holds the crank, and it stops where he lets go.",
+  "hints": [
+    "Look at the dial along the top: the middle mark opens the gate past the lake, the left end opens the hatch in the loft.",
+    "The freeze pad is on the far side of the gate, so Water has to wade through first, and only then can Fire walk the ice.",
+    "Air: let go while the hand is on the middle mark and keep it there until Fire is through and has lit the torch; then turn it on to the left end and come down last."
+  ],
   "tiles": [
     "########################################",
     "####...................#################",
@@ -164,6 +169,12 @@
       "targets": [
         "hatch"
       ]
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 9,
+      "text": "Hold the crank: the hand turns."
     },
     {
       "type": "gem",
