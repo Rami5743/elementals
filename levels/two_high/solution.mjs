@@ -90,7 +90,7 @@ const earth = function* (c) {
 };
 
 // ---- Air: stay behind for the first tower, then fetch Earth ----
-const air = function* (c) {
+const air = function* (c, alone = false) {
   yield* waitFlag(c, 'towerOver');
   yield* go(c, 12, { max: 300 });                       // alone: drops through
   yield* until(c, () => below(c), 0, 200, 'down into the pit hall');
@@ -110,12 +110,18 @@ const air = function* (c) {
   yield* until(c, () => c.has('fireBack2'), 0, 2000, 'Fire back for her');
   yield* mount(c, 'fire', -1);
   c.flag('airOnFire');
+  if (alone) {
+    yield* until(c, () => c.player('fire').x > 27.5 * TILE && c.player('fire').vx === 0, 0, 900, 'over the lava');
+    yield* go(c, 29.8);                                 // off his head, into the stone room
+    yield* leapAlone(c, 29.8, 'the second pit', 35, 12, 0.5);
+    return;
+  }
   yield* until(c, () => c.player('fire').x > 35.5 * TILE && c.player('fire').vx === 0, 0, 1500, 'over the second bridge');
   yield* go(c, 35);                                     // off his head, home
 };
 
 // ---- Fire: carry Water over the bridge and the lava, then ferry the others ----
-const fire = function* (c) {
+const fire = function* (c, alone = false) {
   yield* waitFlag(c, 'waterUp');
   yield* go(c, 15.4);                                   // the first tower builds the bridge under itself
   c.flag('towerOver');
@@ -144,6 +150,7 @@ const fire = function* (c) {
   yield* waitFlag(c, 'airOnFire');
   yield* go(c, 28.5);                                   // Air over
   yield* until(c, () => c.player('earth').inDoor === 1, 0, 1500, 'the third tower home');
+  if (alone) { yield* until(c, () => c.player('air').y > 11 * TILE, 0, 900, 'Air to try first'); yield* go(c, 30); yield* goUp(c, 36, 'over the second bridge alone'); return; }
   yield* go(c, 36);                                     // the fourth tower, over the second bridge
 };
 
@@ -174,11 +181,69 @@ const water = function* (c) {
   c.flag('waterAcross');
 };
 
+// ---- shortcuts that must fail ----
+/** Run from the bank and leap out over a pit with the jump held, then insist on standing on the far bank. */
+function* leapAlone(c, from, what, far, hold = 12, run = 1.2) {
+  yield* go(c, from, { noHop: true });
+  let jumped = false, t0 = 0;
+  for (let t = 0; t < 300; t++) {
+    if (!jumped && c.cx / TILE >= from + run) { jumped = true; t0 = t; }
+    yield IN_RIGHT | (jumped && t - t0 < hold ? IN_JUMP : 0);
+    if (jumped && t - t0 > 5 && c.me.grounded) break;
+  }
+  if (!up(c) || c.tx < far) throw new Error(`${c.me.element} did not get over ${what} (landed at ${c.tx.toFixed(1)},${(c.bottom / TILE).toFixed(1)})`);
+}
+/** Walk to x on the upper floor, failing if the floor is not there. */
+function* goUp(c, x, what) {
+  yield* go(c, x, { max: 600 });
+  if (!up(c)) throw new Error(`${c.me.element} fell through: ${what} (at ${c.tx.toFixed(1)},${(c.bottom / TILE).toFixed(1)})`);
+}
+const idle = function* () {};
+const sc = {
+  noStone: {
+    // Fire and Water go through while Earth holds the post, then never touch the flames; Air fetches Earth at once
+    water: function* (c) { yield* mount(c, 'fire', -1); c.flag('waterUp'); yield* until(c, () => c.has('towerOver'), 0, 900); yield* go(c, 17.5); yield* until(c, () => open(c, 'gate'), 0, 1200); yield* sill(c, 21); yield* go(c, 22); c.flag('waterOff'); },
+    fire: function* (c) { yield* waitFlag(c, 'waterUp'); yield* go(c, 15.4); c.flag('towerOver'); yield* waitFlag(c, 'waterOff'); yield* sill(c, 20); c.flag('fireThrough'); },
+    earth: function* (c) {
+      yield* go(c, 12, { max: 300 }); yield* until(c, () => below(c), 0, 200); yield* go(c, 19); yield* waitFlag(c, 'fireThrough');
+      yield* until(c, () => c.has('airBelow'), 0, 900); yield* mount(c, 'air', 1); c.flag('earthOnAir'); yield* waitFlag(c, 'tower2Over'); yield* go(c, 17.5);
+      yield* until(c, () => open(c, 'gate'), 0, 1200, 'the gate, with nobody on the post and no stone on its seat');
+    },
+    air: function* (c) { yield* waitFlag(c, 'towerOver'); yield* go(c, 12, { max: 300 }); yield* until(c, () => below(c), 0, 200); yield* go(c, 17.5); c.flag('airBelow'); yield* waitFlag(c, 'earthOnAir'); yield* rideUp(c); yield* go(c, 15.4); c.flag('tower2Over'); },
+  },
+  airLeapsP1: {
+    // the others drop into the pit hall first, out of her way
+    earth: function* (c) { yield* go(c, 12, { max: 300 }); yield* go(c, 30); },
+    fire: function* (c) { yield* go(c, 12, { max: 300 }); yield* go(c, 28); },
+    water: function* (c) { yield* go(c, 12, { max: 300 }); yield* go(c, 26); },
+    air: function* (c) { yield* until(c, () => c.player('water').y > 14 * TILE, 0, 600, 'the others out of the way'); yield* go(c, 2, { noHop: true }); yield* leapAlone(c, 7.3, 'the first pit', 14); },
+  },
+  crowd: {
+    earth: function* (c) { yield* go(c, 8.5); },
+    fire: function* (c) { yield* until(c, () => c.player('earth').x > 8 * TILE, 0, 300, 'Earth ahead'); yield* goUp(c, 16, 'side by side, the bridge is not there'); },
+    water: function* (c) { yield* until(c, () => c.player('earth').x > 8 * TILE, 0, 300, 'Earth ahead'); yield* go(c, 6.6, { noHop: true }); yield* goUp(c, 16, 'side by side, the bridge is not there'); },
+    air: idle,
+  },
+  headLeap: {
+    water: function* (c) { yield* mount(c, 'fire', -1); c.flag('up'); yield* waitFlag(c, 'lip'); for (let t = 0; t < 120; t++) { yield IN_RIGHT | (t < 30 ? IN_JUMP : 0); if (t > 5 && c.me.grounded) break; } if (!up(c) || c.tx < 14) throw new Error(`water did not get over the first pit from Fire's head (at ${c.tx.toFixed(1)},${(c.bottom / TILE).toFixed(1)})`); },
+    fire: function* (c) { yield* waitFlag(c, 'up'); yield* go(c, 9.2); c.flag('lip'); },
+    earth: function* (c) { yield* go(c, 12); },
+  },
+  airJumpsLava: { air: function* (c) { yield* go(c, 12, { max: 300 }); yield* until(c, () => below(c), 0, 200, 'down'); yield* go(c, 1.5); yield* rideUp(c); yield* go(c, 15.4); } },
+  earthRidesAlone: { earth: function* (c) { yield* go(c, 12, { max: 300 }); yield* until(c, () => below(c), 0, 200, 'down'); yield* until(c, () => c.tx <= 1.6, IN_LEFT, 600, 'into the draught'); for (let t = 0; t < 600; t++) { yield t % 30 < 15 ? IN_JUMP : 0; if (c.bottom < 12 * TILE) break; } if (c.bottom > 12 * TILE) throw new Error('the draught never lifted Earth out of the pit hall'); } },
+};
 export const solutions = {
   sets: [{
     elements: ['fire', 'water', 'earth', 'air'],
     scripts: { fire, water, earth, air },
-    shortcuts: [],
+    shortcuts: [
+      { name: 'Air leaps the first pit alone', scripts: sc.airLeapsP1, maxTicks: 1200 },
+      { name: 'Fire and Water walk out over the first pit one behind the other (a crowd, not a tower)', scripts: sc.crowd, maxTicks: 1200 },
+      { name: 'Water jumps over the first pit from Fire\'s head', scripts: sc.headLeap, maxTicks: 1200 },
+      { name: 'Earth tries to ride the draught alone', scripts: sc.earthRidesAlone, maxTicks: 1500 },
+      { name: 'Air fetches Earth before the stone has fallen', scripts: sc.noStone, maxTicks: 3000 },
+      { name: 'Nobody crosses the second bridge alone: Air leaps it, then Fire walks it', scripts: { water, earth, air: (c) => air(c, true), fire: (c) => fire(c, true) } },
+    ],
   }],
   roles: {
     'fire,water,earth,air': {
