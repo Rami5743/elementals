@@ -15,35 +15,35 @@ function* wearIt(c, gratingRow) {
   for (let t = 0; t < 14; t++) yield IN_JUMP;
   yield* until(c, () => c.me.grounded === 1 && c.bottom === gratingRow * T, 0, 120, 'back up on the grating');
   const s = stone(c);
-  if (Math.abs(s.y + 32 - c.me.y) > 3) throw new Error(`fire is not wearing the stone (stone y=${s.y}, fire y=${c.me.y})`);
+  if (Math.abs(s.y + 30 - c.me.y) > 4) throw new Error(`fire is not wearing the stone (stone y=${s.y}, fire y=${c.me.y})`);
 }
 
 /** Fire: fetch the stone, load it onto the bridge, ride the first stroke down, carry the stone home. */
 const fire = function* (c) {
   // 1. into the near trench by the lift shaft
   yield* go(c, 1.5);
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 17 * T, IN_LEFT, 600, 'down the lift shaft');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 18 * T, IN_LEFT, 600, 'down the lift shaft');
   yield* go(c, 10);
   yield* dropIn(c, 20);
   yield* go(c, 12.5);
-  yield* wearIt(c, 17);
+  yield* wearIt(c, 18);
   // 2. back up on the lift with the stone, and onto the bridge under the lintel, which scrapes it off
-  yield* go(c, 2.5);
-  yield* until(c, () => c.ent('lift').s.y === 17 * T, 0, 600, 'the lift to come down');
-  yield* go(c, 1.5);
+  yield* go(c, 4.5);
+  yield* until(c, () => c.ent('lift').s.y === 18 * T, 0, 600, 'the lift to come down');
+  yield* go(c, 2);
   yield* until(c, () => c.ent('lift').s.y === 11 * T, 0, 600, 'the lift to go up');
   yield* go(c, 26);
   if (stone(c).x > 8 * T) throw new Error('the stone was not left at the root of the bridge');
   c.flag('out');
   // 3. Air's first stroke drops Fire into the far trench
-  yield* until(c, () => c.me.grounded === 1 && c.bottom === 14 * T, 0, 600, 'the stroke to drop fire');
+  yield* until(c, () => c.me.grounded === 1 && c.bottom === 15 * T, 0, 600, 'the stroke to drop fire');
   // 4. the second stroke drops the stone onto the grating
-  yield* until(c, () => stone(c).y === 13 * T && bridgeOpen(c) === 0, 0, 900, 'the stone on the far grating');
+  yield* until(c, () => stone(c).y > 13.5 * T && stone(c).y < 15 * T && stone(c).vy === 0, 0, 900, 'the stone on the far grating');
   const sx = stone(c).x / T + 0.5;
   yield* go(c, sx > 24 ? sx - 2 : sx + 2);
   yield* dropIn(c, 17);
   yield* go(c, sx);
-  yield* wearIt(c, 14);
+  yield* wearIt(c, 15);
   yield* go(c, 36);
 };
 
@@ -57,12 +57,13 @@ const air = function* (c) {
   yield* until(c, () => bridgeOpen(c) === 0, 0, 600, 'the bridge to shut');
   if (stone(c).x < 16 * T) throw new Error(`stroke 1 left the stone at ${stone(c).x / T}`);
   // stroke 2: keep touching until the stone falls
-  while (stone(c).y < 12 * T) {
+  while (stone(c).y < 10.5 * T) {
     for (let t = 0; t < 12; t++) yield IN_JUMP;
     yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
     yield 0;
   }
-  yield* go(c, 3);
+  yield* until(c, () => c.ent('gate').s.open >= 90, 0, 3000, 'the end door to open');
+  yield* go(c, 32);
 };
 
 export const solutions = {
