@@ -18,7 +18,8 @@ const G = 5.5; // centre of the gale shaft
  *  hovering at the top until `ready()` says the landing is clear. */
 function* fly(c, dir, ready = () => true) {
   const fromLeft = c.tx < G;
-  yield* until(c, () => (fromLeft ? c.tx >= G - 0.15 : c.tx <= G + 0.15), fromLeft ? IN_RIGHT : IN_LEFT, 900, 'into the gale');
+  yield* until(c, () => (fromLeft ? c.tx >= G - 0.15 : c.tx <= G + 0.15), fromLeft ? IN_RIGHT : IN_LEFT, 900, 'into the tunnel under the gale');
+  yield* until(c, () => c.bottom < 17 * TILE, IN_JUMP, 60, 'jump up into the wind');
   yield* until(c, () => c.bottom <= 10.6 * TILE, 0, 600, 'rise up the gale');
   yield* until(c, ready, 0, 4000, 'the landing to clear');
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= LOFT - 2 && c.bottom <= LOFT + 40 && (dir < 0 ? c.tx < G - 0.6 : c.tx > G + 0.6), dir < 0 ? IN_LEFT : IN_RIGHT, 300, 'step off the gale');
@@ -85,10 +86,12 @@ export function* airRest(c) {
 function* air(c) { yield* airStart(c); yield* airRest(c); }
 
 export function* earthStart(c) {
-  yield* go(c, 22); // onto his pan in the yard
+  yield* go(c, 23); // onto his pan in the yard
   yield* until(c, () => c.bottom === LOFT, 0, 1500, 'the lights to pull me up');
 }
 export function* earthRest(c) {
+  yield* go(c, 21);
+  yield* jump(c, -1, { steerUntil: 19.4 }); // over the far gale's shaft
   yield* go(c, 13);
   yield* jump(c, 0); // Earth's gem over the shut hatch
   yield* go(c, 9); // over the shut hatch onto the stone rope's pan, far end
@@ -149,6 +152,7 @@ const earthRidesTheGale = {
     c.flag('air_ready');
     yield* until(c, () => c.has('earth_on_air'), 0, 2000, 'Earth on her head');
     yield* until(c, () => c.tx <= 5.6, IN_LEFT, 300, 'into the tunnel');
+    yield* until(c, () => c.bottom < 17 * TILE, IN_JUMP, 60, 'jump into the wind');
     yield* until(c, () => c.bottom <= 10.6 * TILE, 0, 600, 'rise');
     yield* go(c, 16);
   },
@@ -157,7 +161,7 @@ const earthRidesTheGale = {
     yield* climbOnto(c, 'air', 1);
     c.flag('earth_on_air');
     yield* until(c, () => c.tx <= 6.5, IN_LEFT, 300, 'riding Air in');
-    yield* until(c, () => c.tx <= 5.6, IN_LEFT, 300, 'into the gale myself');
+    yield* until(c, () => c.tx <= 5.7 && c.tx >= 5.3, IN_LEFT, 300, 'into the gale myself');
     for (let i = 0; i < 4; i++) yield* jump(c, 0);
     yield* until(c, () => c.bottom <= LOFT, 0, 300, 'Earth to reach the loft by the gale');
   },
@@ -171,8 +175,6 @@ const earthDropsPastThePlate = {
   air: function* (c) { yield* airStart(c); yield* until(c, () => c.bottom === YARD, 0, 900, 'ride down'); yield* fly(c, 1); yield* go(c, 7); yield* until(c, () => hatchOpen(c), 0, 3000, 'the hatch'); },
   earth: function* (c) {
     yield* earthStart(c);
-    yield* go(c, 25);
-    yield* jump(c, 1, { steerUntil: 27.6 }); // over the far gale's shaft (no wind yet)
     yield* go(c, 33); // over Earth's own (raised) pan to the stone shaft, and down it onto the stone
     yield* until(c, () => hatchOpen(c), 0, 1200, 'the hatch to open from Earth falling through the plate');
   },
