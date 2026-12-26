@@ -1,15 +1,15 @@
 # RESUME — mud_barge
 
 ## Design
-A boulder floating in a mud canal is a barge: Earth is the only one who can stand in mud and the only
-one who can push a stone, so mud is the one liquid where a float moves at all (probed). Fire rides
-the barge across the mud he cannot touch, and the same stone is also the only weight for a heavy plate.
+A stone floating on mud is a barge that only Earth, wading behind it, can push, and only away from
+himself; Fire rides it. It must wait as Fire's ladder at the tunnel mouth while Earth holds the gate,
+ferry Fire again, and finally be parked on its berth in the tunnel from the far side (see DESIGN.md).
 
 ## Passes
-Probe: Earth wading in mud pushes a floating boulder along at walking pace.
+level.json validates (generator: scratchpad mud_barge/gen.mjs, copy below in the commit history).
 
 ## Fails
-No level.json yet (only the kit's starter).
+solution.mjs is still a physics probe: "earth timed out waiting for push east".
 
 ## Next
-Finish the paper design in DESIGN.md, then write the generator and the first level.json.
+Write the real solution scripts and run check.
