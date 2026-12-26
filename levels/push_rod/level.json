@@ -11,7 +11,12 @@
    "air"
   ]
  ],
- "parTicks": 4800,
+ "parTicks": 5100,
+ "hints": [
+  "Watch where the ram leaves the stone, and which gate the stone opens on each mark.",
+  "The ram only ever drives the stone east, and stops it only against somebody standing in its way. Nobody can outrun it, but Earth can push the stone back west while the ram is away at the far end.",
+  "Let the stone run to the end. Earth pushes it back a little past the middle mark; Air steps in just past the mark and stays while the others go home through gate B. Then she walks away, the stone follows her to the end, and her own gate opens."
+ ],
  "tiles": [
   "########################################",
   "########################################",
@@ -158,6 +163,12 @@
    "y": 9,
    "w": 3,
    "duration": 3600
+  },
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 15,
+   "text": "The ram drives the stone on until it meets somebody."
   },
   {
    "type": "gem",
