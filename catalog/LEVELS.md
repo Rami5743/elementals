@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 413 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 414 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (140)
+## 2 players — this repo (141)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -587,6 +587,10 @@ Totals: 79 campaign levels, 413 in this repo, of which 11 now ship in the campai
   - idea: each player's slow fall holds the other one's key, and the one wind that makes Fire's fall slow forbids Air's. Air gliding straight down sinks through a column of plates that holds Fire's door; Fire walking off a bank into a thermal drifts through a plate that latches the hatch over Air's home. One turbine runs the thermal *and* a wind up Air's shaft, so the two slow falls can never share a clock.
   - ideas: slow-fall-is-the-partners-key, warm-air-forbids-the-glide, hover-is-the-sand-glass, timed-window, twist-order
   - features: ent:door ent:fan ent:plate ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:latch opt:required:2 opt:turbine-timed tile:lava tile:one-way
+- **Toll Gate** `toll_gate` (2p: earth+air) core=`the-toll-on-the-far-pan-lets-through-only-the-heavier` challenge=mind par=3000
+  - idea: a seesaw used as a gate. One half is the floor of a one-tile crawl and the other half lies out in the open as a pan, the toll. Whenever the toll is heavier than whatever stands on the crawl half, that half rises and fills the crawl. You get through only by outweighing the far pan, a rider on your head and a partner at the far end both count, and the gate shuts again as soon as you step off.
+  - ideas: plank-gate-tolls-the-walker-by-its-far-pan, key-is-your-own-toll, mass-adds-on-the-beam, twist-order
+  - features: ent:boulder ent:box ent:door ent:fan ent:plate ent:seesaw opt:heavy-plate opt:rolling-boulder opt:seesaw-range opt:wide-door tile:slope
 
 ## 2 players — campaign (34)
 
