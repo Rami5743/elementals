@@ -158,6 +158,18 @@
       "y": 17
     },
     {
+      "type": "sign",
+      "x": 1,
+      "y": 3,
+      "text": "The seat opens the far trapdoor, shuts the box."
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 17,
+      "text": "This plate works like the seat."
+    },
+    {
       "type": "exit",
       "element": "earth",
       "x": 31,
