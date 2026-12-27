@@ -36,7 +36,7 @@ const water = function* (c) {
   yield* go(c, 12); // the front seat
   c.flag('waterAboard');
   yield* until(c, () => atFar(c) && gateOpen(c), 0, 1500, 'the far stop and the open gate');
-  yield* go(c, 36); // through the gate and home
+  yield* go(c, 33); // through the gate and home
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -44,8 +44,8 @@ const fire = function* (c) {
   yield* go(c, 12); // the front seat
   c.flag('fireAboard');
   yield* until(c, () => atFar(c) && gateOpen(c), 0, 1500, 'the far stop and the open gate');
-  yield* go(c, 32);
-  yield* jump(c, 1, { steerUntil: 33.6 }); // onto the step
+  yield* go(c, 33);
+  yield* jump(c, 1, { steerUntil: 34.5 }); // onto the step
   yield* jump(c, -1, { steerUntil: 32 }); // onto the shelf
   yield* go(c, 30, { tol: 6 }); // into his lava pocket
   yield* until(c, () => c.has('boardedT2'), 0, 2000, 'Water and Earth aboard');
