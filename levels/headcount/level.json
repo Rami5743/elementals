@@ -119,7 +119,7 @@
       "id": "torch_fire",
       "type": "torch",
       "x": 33,
-      "y": 13,
+      "y": 12,
       "targets": [
         "g3_low",
         "g3_high"
