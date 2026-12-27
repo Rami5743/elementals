@@ -11,14 +11,19 @@ function* rideUp(c) {
   yield* until(c, () => c.me.grounded === 1, IN_JUMP, 600, 'Air to land on the gallery');
 }
 
+/** Walk into the shaft at x=11 and sink down it gliding with no direction. */
+function* glideDown(c) {
+  yield* go(c, 9.5, { noHop: true });
+  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 60, 'Air into the shaft');
+  yield* wait(c, 9);               // past coyote time, or the press is a jump
+  yield* until(c, () => c.me.grounded === 1, IN_JUMP, 900, 'Air to sink to the foot');
+}
+
 /** Air: down the glide shaft for Fire, up again, spin, through her door. */
 const air = function* (c) {
   yield* rideUp(c);
   yield* until(c, () => c.flag && c.player('fire').x > 11.5 * TILE, 0, 2000, 'Fire beside his door');
-  yield* go(c, 10);
-  // step into the shaft and glide straight down, no direction
-  yield* until(c, () => c.me.grounded === 0, IN_RIGHT, 60, 'Air into the shaft');
-  yield* until(c, () => c.me.grounded === 1, IN_JUMP, 900, 'Air to sink to the foot');
+  yield* glideDown(c);
   yield* go(c, 4);
   yield* rideUp(c);
   yield* go(c, 9);
