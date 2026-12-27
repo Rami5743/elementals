@@ -5,7 +5,7 @@ import { TILE, go, drop, interact, jump, until, waitFlag } from '../../kit.mjs';
 const G = { g1: 8, g2: 16, hush: 24, g4: 30 };
 const isOpen = (c, id) => c.ent(id).s.open >= 92;
 
-/** Wait for the gate to be open, then hop its sludge sill. */
+/** Wait for the gate to be open, then hop the hole under it. */
 function* cross(c, id, dir = 1, what = id) {
   const gx = G[id];
   yield* go(c, gx - dir);
@@ -80,7 +80,7 @@ function* earth(c) {
 /** @type {import('../../kit.mjs').Script} */
 function* fire(c) {
   yield* waitFlag(c, 'e_r1');
-  yield* go(c, 2);
+  yield* go(c, 3);
   yield* interact(c); // the lever off: G1 shuts with Fire inside
   c.flag('lever_off');
   yield* waitFlag(c, 'w_seat');
