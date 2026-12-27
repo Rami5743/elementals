@@ -8,12 +8,12 @@ together, Earth then sets the same stone as the toll (and key) of the second gat
 on breezes to make up his weight from the far end.
 
 ## What passes
-`node kit.mjs check toll_gate`: no problems, solved in 14.1 s, both players needed.
+`node kit.mjs check toll_gate`: no problems, solved in 19.9 s, both players needed. Beats: gate A paid by a stack; stone moved to toll B (key + toll); Earth re-weights toll A to power Air's breeze; Air pays gate B from the far end; Earth enters Air's cell first to pay gate C (2 crates) for her.
 Facts learned: seesaw planks pass through rock (only bodies stop them); validation needs the plank's
 row open, so crawl-pan rows are plugged with input-less doors (no tunnel under a raised pan).
 
 ## What fails
-Too short: 14.1 s (< 20 s floor). No NOTES.md, no shortcuts, no gems, no recovery.mjs yet.
+Still 19.9 s (just under 20). No NOTES.md, no shortcuts, no gems, no recovery.mjs yet.
 
 ## Next
-Add a real extra phase (not walking), then shortcuts, gems, NOTES.md, recovery.mjs, novelty.
+Gems (tools/gem-spots.mjs), shortcuts, NOTES.md, recovery.mjs, novelty, par = 2x.
