@@ -1,4 +1,4 @@
-import { IN_RIGHT, IN_JUMP, TILE, go, jump, leap, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, leap, until, wait, waitFlag, climbOnto } from '../../kit.mjs';
 
 // Every gate here is a seesaw: its crawl half fills the crawl whenever the pan on the other side
 // (the toll) is heavier than whatever stands on the crawl half. d === 0 means the plank is level.
@@ -30,7 +30,7 @@ export function* earthPowersTheBreeze(c) {
   yield* until(c, () => px(c, 'air') > 17.6, 0, 1500, 'Air through gate A and off toll A');
   yield* leap(c, 15);
   c.flag('breezeOn');
-  yield* until(c, () => c.player('air').y < 3.6 * TILE && px(c, 'air') > 20.5, 0, 900, 'Air along the corridor');
+  yield* until(c, () => c.player('air').y < 2.6 * TILE && px(c, 'air') > 20.5, 0, 900, 'Air along the corridor');
   yield* go(c, 17.5);
 }
 /** Gate B: the stone is its toll and its key. Earth crosses only with Air on the far end. */
@@ -85,9 +85,9 @@ export function* airGateA(c) {
 export function* airFlies(c) {
   yield* until(c, () => c.ent('breezeM').s.on === 1, 0, 3000, 'the breeze to start');
   yield* go(c, 19);
-  yield* until(c, () => c.me.y < 3.6 * TILE, 0, 600, 'the breeze to lift Air to the corridor');
+  yield* until(c, () => c.me.y < 2.6 * TILE, 0, 600, 'the breeze to lift Air to the corridor');
   yield* go(c, 22);
-  yield* until(c, () => c.me.grounded === 1 && c.tx > 23.5, IN_RIGHT | IN_JUMP, 600, 'the glide over the gap');
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 25.5, IN_RIGHT | IN_JUMP, 600, 'the glide over the gap');
   yield* go(c, 27);
   yield* until(c, () => c.me.grounded === 1 && c.me.y > 13 * TILE, 0, 600, 'Air landing on gate B');
 }
@@ -195,6 +195,55 @@ const airAloneIntoHerCell = function* (c) {
   yield* go(c, 37, { noHop: true, max: 1500 });
 };
 
+
+/** Both into the toll room with the stone still on toll A (Earth pays for Air from the inside end of
+ *  gate A), so the stone keeps the breeze blowing; then Earth rides up it on Air's head, hopping, and
+ *  walks the corridor towards gate B's far end. The gap at the end of the corridor takes only a glide. */
+const earthRidesTheBreeze = function* (c) {
+  yield* earthGateA(c);
+  yield* leap(c, 12);                                  // back onto the inside end of gate A
+  c.flag('earthPaysFromInside');
+  yield* until(c, () => px(c, 'air') > 10.7, 0, 900, 'Air into crawl A');
+  yield* go(c, 14.2);                                  // off the end so she can come out
+  yield* until(c, () => px(c, 'air') > 13.5 && c.player('air').grounded === 1, 0, 900, 'Air in the toll room');
+  yield* go(c, 18.6);
+  c.flag('earthReadyToRide');
+  yield* waitFlag(c, 'airAtShaft');
+  yield* climbOnto(c, 'air', 1);
+  c.flag('earthAboard');
+  yield* waitFlag(c, 'airInShaft');
+  for (let t = 0; t < 1500 && c.me.y > 2.4 * TILE; t++) {
+    const off = c.cx - 19.5 * TILE;                    // keep the stack centred in the shaft
+    yield ((t % 10 < 4) ? IN_JUMP : 0) | (off < -2 ? IN_RIGHT : off > 2 ? IN_LEFT : 0);
+  }
+  c.flag('earthAtTop');
+  yield* go(c, 27, { max: 600 });                      // along the corridor and on, if he could
+  yield* until(c, () => c.me.grounded === 1 && c.me.y > 13 * TILE && c.tx > 26.5, 0, 600, 'Earth over the gap to gate B');
+};
+const airCarriesEarth = function* (c) {
+  yield* go(c, 6);
+  yield* waitFlag(c, 'earthOnPan');
+  yield* climbOnto(c, 'earth');
+  yield* until(c, () => px(c, 'earth') > 10.5, 0, 900, 'Earth into the crawl');
+  yield* waitFlag(c, 'earthPaysFromInside');
+  yield* until(c, () => d(c, 'gateA') === 0, 0, 600, 'gate A level');
+  yield* go(c, 11.6, { noHop: true });
+  yield* until(c, () => px(c, 'earth') > 13.6, 0, 600, 'Earth off the inside end');
+  yield* go(c, 14.5, { noHop: true });
+  yield* waitFlag(c, 'earthReadyToRide');
+  yield* go(c, 17.4);
+  c.flag('airAtShaft');
+  yield* waitFlag(c, 'earthAboard');
+  yield* until(c, () => c.tx > 18.9, IN_RIGHT, 300, 'into the breeze with Earth aboard');
+  yield* until(c, () => Math.abs(c.tx - 19) < 0.15, c.tx < 19 ? IN_RIGHT : 0, 60, 'centred in the shaft');
+  c.flag('airInShaft');
+  for (let t = 0; t < 1500 && !c.has('earthAtTop'); t++) {
+    const off = c.cx - 19.5 * TILE;
+    yield off < -2 ? IN_RIGHT : off > 2 ? IN_LEFT : 0;
+  }
+  yield* wait(c, 900);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [{
@@ -204,6 +253,7 @@ export const solutions = {
       { name: 'Earth goes through gate A alone', scripts: { earth: earthAloneAtA, air: idle } },
       { name: 'Earth crosses gate B before the stone is on its pan', scripts: { earth: earthLeavesTheStoneShort, air: airFliesForAShortStone } },
       { name: 'Air rides on Earth into gate B instead of flying round', scripts: { earth: earthWaitsForARider, air: airTriesToRide } },
+      { name: 'Earth rides Air up the breeze and walks the corridor to gate B', scripts: { earth: earthRidesTheBreeze, air: airCarriesEarth } },
       { name: 'Air walks into her cell without Earth holding the far end', scripts: { earth: earthGoesHome, air: airAloneIntoHerCell } },
     ],
   }],
