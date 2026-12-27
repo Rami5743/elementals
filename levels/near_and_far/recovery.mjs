@@ -21,6 +21,9 @@
 //    high. She steps down into the pool and it rolls down onto the plate against her.
 // 6. Earth drops through the hatch after the first throw and finds himself in the hall: he rides the
 //    loop lift back up to the quarry.
+// 8. Water walks up the far slope towards the top: the gale over its top two cells lifts her off
+//    it, so she can never stand where the stone lands (it would land on her head) or on the top
+//    cell (it would park on flat ground above her). She drifts back down into her pool.
 // 7. Water hops short over the drop and falls in: the belt carries her to the shelf, she goes round
 //    through gate 1 and up her steps again.
 import fs from 'node:fs';
@@ -192,6 +195,22 @@ const traps = {
       yield* wait(c, 30);
       yield* go(c, 25);                     // down into the pool: it follows her onto the plate
       yield* until(c, () => gateOpen(c, 'gate2'), 0, 300, 'gate 2');
+      yield* waterHome(c);
+    },
+  },
+  'Water walks up the far slope into the gale': {
+    ...N,
+    water: function* (c) {
+      yield* waterRoad(c);
+      yield* hop(c, 14, toward(25, 0));
+      yield* go(c, 25);
+      // the mistake: up the slope towards the top, where the stone lands
+      yield* until(c, () => c.tx < 22.3 || c.bottom < 11 * TILE, IN_LEFT, 200, 'up the slope');
+      yield* wait(c, 90);                   // the gale has her: she cannot stand up there
+      if (c.me.grounded === 1 && c.tx < 23) throw new Error('Water is standing in the gale');
+      yield* until(c, () => c.me.grounded === 1 && c.tx > 24.5, IN_RIGHT, 600, 'back down into the pool');
+      yield* go(c, 25);
+      c.flag('catching');
       yield* waterHome(c);
     },
   },
