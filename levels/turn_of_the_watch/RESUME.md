@@ -4,10 +4,10 @@
 Every gate is held by whoever stands in a pit three tiles deep (deeper than Fire or Water jump), and the only way out of a pit is over the head of the one who drops in to take the post, so posts change hands and never empty. Fire, Water and Air plus one crate: Air alone jumps out by herself (dropping the post), a pit floored with Water's water takes only Water as keeper and only the floating crate as her relief.
 
 ## What passes
-level.json validates (Air's exit on mist accepted). Abstract model (scratchpad search) finds an 18-move solution with no dead states.
+check: solved in 25.8 s, no deaths, each player necessary, no problems (no gems yet, no shortcuts yet).
 
 ## What fails
-solution: fire timed out waiting for Fire to land in the lava cell (at 33.44) - probably `grounded` reads 0 on a liquid surface.
+Nothing; but under 30 s, no gems, no shortcut scripts, NOTES.md still a draft.
 
 ## Next
-Trace Fire in the lava cell; fix the inCell test; get the first full run.
+Look for a further phase (Water's home holds no post yet); gems via tools/gem-spots.mjs; shortcuts (gate held by a head, Water in the exit cell, Air carrying a rider out); recovery.mjs.

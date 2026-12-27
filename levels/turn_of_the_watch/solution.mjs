@@ -2,12 +2,12 @@
 // but Air jumps out of a pit alone. You leave a pit only by climbing onto the head of whoever
 // drops in beside you, and they keep the post. So each home is first kept by the wrong player
 // and handed over to its owner coming home.
-import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait } from '../../kit.mjs';
 
 const P = (c, el) => c.player(el);
-const tileOf = (p) => (p.x + p.w / 2) / TILE;
-const inPit = (p, x0, x1) => p.y >= 14.5 * TILE && tileOf(p) > x0 && tileOf(p) < x1 + 1;
-const inCell = (p, x) => p.y >= 14.5 * TILE && Math.floor(tileOf(p)) === x && p.grounded === 1;
+const SIZE = { fire: [22, 30], water: [22, 30], air: [20, 28], earth: [26, 30] };
+const tileOf = (p) => (p.x + SIZE[p.element][0] / 2) / TILE;
+const inCell = (p, x) => p.y + SIZE[p.element][1] >= 17 * TILE - 1 && Math.floor(tileOf(p)) === x && Math.abs(p.vy) < 0.01;
 const open = (c, id) => c.ent(id).s.open >= 120;
 
 /** Hop a door's sludge sill (the door must be open). */
@@ -19,7 +19,21 @@ function* sill(c, x, dir) {
 
 /** Climb onto the partner in the pit and jump out towards dir, landing on the rim at x. */
 function* climbOut(c, partner, dir, x) {
-  yield* climbOnto(c, partner);
+  const p = () => P(c, partner);
+  const top = () => p().y;                       // the partner's head
+  const px = () => (p().x + SIZE[p().element][0] / 2);
+  yield 0; yield 0;
+  // straight up, then over the head once above it
+  let t = 0;
+  for (; t < 90; t++) {
+    const above = c.bottom < top() - 2;
+    const d = px() - c.cx;
+    const bits = (t < 30 ? IN_JUMP : 0) | (above && Math.abs(d) > 2 ? (d > 0 ? IN_RIGHT : IN_LEFT) : 0);
+    yield bits;
+    if (t > 5 && c.me.grounded === 1) break;
+  }
+  if (Math.abs(c.bottom - top()) > 3) throw new Error(`${c.me.element} did not get onto ${partner}'s head (bottom ${c.bottom}, head ${top()})`);
+  yield 0; yield 0;
   yield* jump(c, dir, { steerUntil: x });
 }
 
@@ -76,7 +90,7 @@ const water = function* (c) {
   yield* climbOut(c, 'fire', 1, 7);
   yield* sill(c, 13, 1);
   yield* go(c, 17);
-  yield* until(c, () => inCell(c.me, 17), 0, 300, 'Water home');
+  yield* until(c, () => inCell(c.me, 17), IN_DOWN, 300, 'Water home');
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
