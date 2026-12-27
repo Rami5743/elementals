@@ -20,6 +20,13 @@ function* bound(c, x, hold = 14, max = 900) {
   throw new Error(`${c.me.element} could not bound to ${x} (at ${c.tx.toFixed(1)})`);
 }
 
+/** Release, then a full jump to the right, steering until past tile x. */
+function* hopOver(c, x, dir = 1) {
+  yield* wait(c, 3);
+  for (let t = 0; t < 24; t++) yield IN_JUMP | (dir > 0 ? IN_RIGHT : IN_LEFT);
+  yield* until(c, () => c.me.grounded === 1 && (dir > 0 ? c.tx >= x : c.tx <= x), dir > 0 ? IN_RIGHT : IN_LEFT, 200, `hop past ${x}`);
+}
+
 /** Into the exit at x: over the stone and the sludge sill of the exit gate. */
 function* home(c, x) {
   yield* bound(c, 32);
@@ -41,10 +48,9 @@ const earth = function* (c) {
   yield* go(c, 3.4, { noHop: true });
   yield* until(c, () => gatesUp(c) && c.player('air').x < px(1.6), 0, FOREVER, 'Air on the plate');
   // 3. Push the crate over the ice into the first gateway.
-  yield* until(c, () => c.tx >= 13.0, IN_RIGHT, 900, 'crate into gate1');
+  yield* until(c, () => at(c, 'crate').x >= px(14) - 1, IN_RIGHT, 900, 'crate into gate1');
   // 4. Hop over the crate and stand in the second gateway.
-  yield* wait(c, 4);
-  yield* jump(c, 1, { steerUntil: 16 });
+  yield* hopOver(c, 15.6);
   yield* go(c, 20, { noHop: true });
   c.flag('earthInGate2');
   // 5. When the crate is pressed up behind, walk on and push the stone onto the heavy plate.

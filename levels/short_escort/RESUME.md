@@ -7,10 +7,11 @@ frozen from a pad Fire unseals; the crate must be gate 1's doorstop with Air las
 2's, and the stone and crate end on the sludge-sill exit gate's two plates.
 
 ## Passes
-level.json validates; solution runs through Fire's melt, Water's pad, the plate handover, the crate push.
+`node kit.mjs check short_escort`: no problems, solved in 31.3 s (no gems yet, no shortcuts yet).
 
 ## Fails
-`earth timed out waiting for the stone onto the heavy plate at tick 2310 (at 21.75)`
+Nothing in check. Open design issue: the two ? notes (a player can hold the plate while another is the
+doorstop, then walk over and follow) mean the crate/Air escort may not be forced.
 
 ## Next
-Trace the gate-2 train (--trace 10 --ents gate2,crate,stone) and fix the hand-off.
+Close the hold-and-walk-over route, add gems, shortcuts, recovery.mjs, NOTES.md, meta.json.
