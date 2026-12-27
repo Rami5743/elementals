@@ -1,13 +1,13 @@
 # RESUME — turnout
 ## Design
-Water's one freeze pad is a set of points (one pool ice, the other water). The far trapdoor (gate)
-and the trapdoor out of Water's box are on the same two keys, one inverted: Fire's lava seat at
-home and Earth's heavy plate below the gate. Earth relieves Fire, then lets go / holds on for each
-body that drops out of the box / through the gate. An updraft (2.7) is the way home for Fire and
-Water after a mistake.
+An airlock whose two doors are trapdoors a pool apart, on one key (the box's hatch inverted): Fire's
+lava seat at home holds the key until Earth, through the box before Fire sat and through the gate
+while he sits, takes it over on the heavy plate below the gate and then lets go for the box and
+holds for the gate. Water freezes the pool from inside the box and comes out last.
 ## Passes
-check: No problems, 23.2 s. Two ? notes (s1, s2 held by a head).
+check: No problems, 23.4 s, 3/3 gems, both shortcuts fail for the right reasons; recovery.mjs 5/5;
+novelty PASS (invented); audit ok. NOTES.md written.
 ## Fails
-Nothing failing. Not done: shortcuts, gems, NOTES.md, recovery.mjs, meta.json, novelty, build.
+Nothing.
 ## Next
-Probe the updraft return; shortcut scripts; gem-spots; recovery.mjs; NOTES; meta; novelty; build.
+tools/build.mjs and tools/catalog.mjs, commit, push.
