@@ -48,6 +48,8 @@ const fire = function* (c) {
   yield* climbOut(c, 'air', -1, 31.5);
   // 5. home: the east door is held by Water in his water cell, the west one by Air at home
   yield* sill(c, 25, -1);
+  yield* go(c, 20);
+  yield* jump(c, 0); // his gem, over the crawl's grating
   yield* sill(c, 13, -1);
   yield* go(c, 5);
   yield* until(c, () => inCell(c.me, 5), 0, 300, 'Fire to land in his exit cell');
@@ -64,6 +66,8 @@ const air = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom <= 14 * TILE + 1, 0, 120, 'Air back on the floor');
   // 3. keep Fire's home from its exit cell (Fire is keeping hers, so the west door is open)
   yield* sill(c, 13, -1);
+  yield* go(c, 8);
+  yield* jump(c, 0); // her gem
   yield* go(c, 5);
   yield* until(c, () => inCell(c.me, 5), 0, 300, 'Air to land in Fire\'s exit cell');
   // Water takes the water cell beside her: then Air jumps out alone, Water keeps the post
@@ -88,6 +92,8 @@ const water = function* (c) {
   // 6. Fire comes home beside her: climb out over him and go home
   yield* until(c, () => inCell(P(c, 'fire'), 5), 0, FOREVER, 'Fire to come home');
   yield* climbOut(c, 'fire', 1, 7);
+  yield* go(c, 10);
+  yield* jump(c, 0); // her gem
   yield* sill(c, 13, 1);
   yield* go(c, 17);
   yield* until(c, () => inCell(c.me, 17), IN_DOWN, 300, 'Water home');

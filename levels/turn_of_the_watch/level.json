@@ -111,6 +111,27 @@
       "y": 15
     },
     {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 20,
+      "y": 10
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 10,
+      "y": 10
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 8,
+      "y": 10
+    },
+    {
       "type": "sign",
       "x": 28,
       "y": 10,
