@@ -7,7 +7,7 @@ what players can already see. On 2026-12-05 the extraction below was checked aga
 for all 90 released levels -- names, groups, par, hint counts and every mechanism count agreed --
 so there is nothing to gain from switching, and something to leak.
 
-The game is at https://elementals-8iap.onrender.com/ ; its index.html names one bundle under
+The game is at https://play.elementalsgame.workers.dev/ ; its index.html names one bundle under
 assets/, which carries every campaign level as a JS object literal. This reads that bundle with a
 scanner and regexes only — it never imports or executes it — and writes the fingerprint of each
 level: id, name, order, supports, par, description, hints, tile palette, entity counts and the
@@ -19,8 +19,8 @@ level once, under this repo, instead of twice. Levels of ours that were edited b
 tagged by hand with `"map_differs": true` as well.
 
     cd <repo> && mkdir -p /tmp/g && cd /tmp/g
-    curl -sS -o index.html https://elementals-8iap.onrender.com/
-    curl -sS -o app.js "https://elementals-8iap.onrender.com/$(grep -o 'assets/[^"]*\.js' index.html)"
+    curl -sS -o index.html https://play.elementalsgame.workers.dev/
+    curl -sS -o app.js "https://play.elementalsgame.workers.dev/$(grep -o 'assets/[^"]*\.js' index.html)"
     cd <repo> && python3 -I tools/extract-campaign.py /tmp/g/app.js catalog/campaign.json levels
     node tools/catalog.mjs
 
