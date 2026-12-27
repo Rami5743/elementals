@@ -23008,3 +23008,52 @@ Entities:
   X  exit_11      exit       at (33,10)  water
   X  exit_12      exit       at (38,10)  fire
 ```
+
+## Night Shift (`night_shift`) — 3p, core `cross-in-the-hush`
+
+```
+Night Shift (night_shift) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ########################################
+13  ########################################
+14  #....*...D....*..D.......D..*..D.......#
+15  #........D.......D.......D.....DXX....X#
+16  #...l@@@.D..p....D.......D.....DXX....X#
+17  #\==####.#######.###=###.#####.#####=###
+18  ##\..###.#######.###p###.#####.#####p###
+19  ###\..##.#######.###W###.#####.#####L###
+20  ####\..........................#########
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (6,16)  earth (5,16)  water (7,16)
+Entities:
+  l  lever        lever      at (4,16)  -> g1, hush  on
+  p  earth_plate  plate      at (12,16)  -> g2, g4, hush  weight heavy
+  p  water_seat   plate      at (20,18)  -> g1, hush
+  p  fire_seat    plate      at (36,18)  -> g2, g4, hush
+  D  g1           door       at (9,14)  1x3  <- lever, water_seat
+  D  g2           door       at (17,14)  1x3  <- earth_plate, fire_seat
+  D  hush         door       at (25,14)  1x3  <- lever, earth_plate, water_seat, fire_seat  invert
+  D  g4           door       at (31,14)  1x3  <- earth_plate, fire_seat
+  X  exit_8       exit       at (32,15)  earth
+  X  exit_9       exit       at (33,15)  water
+  X  exit_10      exit       at (38,15)  fire
+  *  gem_fire     gem        at (5,14)  fire
+  *  gem_earth    gem        at (14,14)  earth
+  *  gem_water    gem        at (28,14)  water
+  "  sign_14      sign       at (18,14)  "Hush: opens only when nothing is held"
+```

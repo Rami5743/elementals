@@ -11162,6 +11162,40 @@
   ]
  },
  {
+  "id": "night_shift",
+  "name": "Night Shift",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "cross-in-the-hush",
+  "ideas": [
+   "hush-gate-counts-every-keeper",
+   "lever-left-on-is-a-keeper",
+   "twist-undo",
+   "machine-strands-operator"
+  ],
+  "order": 512,
+  "line": "a hush gate: one gate wired inverted to every key in the level at once, so it opens only in a moment when nothing anywhere is held, and the party has to cross the middle between shifts.",
+  "tokens": [
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "oarlock",
   "name": "Oarlock",
   "source": "mine",
