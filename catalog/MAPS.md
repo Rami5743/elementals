@@ -22642,3 +22642,49 @@ Entities:
   X  exitW        exit       at (32,10)  water
   X  exitA        exit       at (30,10)  air
 ```
+
+## Turn of the Watch (`turn_of_the_watch`) — 3p, core `keep-the-wrong-home-until-its-owner-comes-to-relieve-you`
+
+```
+Turn of the Watch (turn_of_the_watch) for fire+water+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  #.......*.*..D......*....D.............#
+11  #............D...........D.............#
+12  #............D...........D.............#
+13  #............D...........D..@.@.....@..#
+14  #..##########S###==##=###S#=#####..#####
+15  #.X##############X.##.#####.#####X.#####
+16  #pX##############X.##.......#####Xp#####
+17  #W###################VVVVVVV#####VL#####
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (36,13)  water (30,13)  air (28,13)
+Entities:
+  p  post_fire    plate      at (1,16)  2x1  -> gate_east
+  p  post_air     plate      at (33,16)  2x1  -> gate_west
+  D  gate_west    door       at (13,10)  1x4  <- post_air
+  D  gate_east    door       at (25,10)  1x4  <- post_fire
+  X  exit_fire    exit       at (2,15)  fire
+  X  exit_water   exit       at (17,15)  water
+  X  exit_air     exit       at (33,15)  air
+  *  gem_fire     gem        at (20,10)  fire
+  *  gem_water    gem        at (10,10)  water
+  *  gem_air      gem        at (8,10)  air
+  "  sign_10      sign       at (28,10)  "Every home is a post."
+  "  sign_11      sign       at (28,11)  "You get out only over whoever comes in."
+```

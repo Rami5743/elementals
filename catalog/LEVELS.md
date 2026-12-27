@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 409 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 410 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (139)
@@ -725,7 +725,7 @@ Totals: 79 campaign levels, 409 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (140)
+## 3 players — this repo (141)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1284,6 +1284,10 @@ Totals: 79 campaign levels, 409 in this repo, of which 11 now ship in the campai
   - idea: a gate on a dial mark that opens for a sweep of the hand, which is long enough for one crossing and never for two in a row; here two crossings have to happen one after the other, so the turner has to stop the hand on the mark rather than sweep past it, and his own way down is on the next mark.
   - ideas: sweep-serves-one-stop-serves-two, dial-stops-where-you-let-go, freeze-bridge, machine-strands-operator
   - features: ent:box ent:button ent:door ent:elevator ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:button:hold opt:elevator:loop opt:fan:lifts-air opt:pool-timed opt:required:2 tile:water
+- **Turn of the Watch** `turn_of_the_watch` (3p: fire+water+air) core=`keep-the-wrong-home-until-its-owner-comes-to-relieve-you` challenge=mind par=3600
+  - idea: homes you can only be relieved from. Every home is a pit three tiles deep with the owner's exit at the bottom, and two of them carry a plate that holds somebody else's gate. Nobody but Air jumps out of a pit alone: you leave one only by climbing onto the head of whoever drops in beside you, and they keep the post. So the last keeper of every home is its owner, and the party has to begin by sitting in the wrong homes, each stand-in waiting for the owner to come home.
+  - ideas: every-relief-is-a-homecoming, keeper-climbs-out-over-the-relief, twist-order
+  - features: ent:door ent:plate tile:lava tile:mist tile:one-way tile:sludge tile:water
 
 ## 3 players — campaign (30)
 

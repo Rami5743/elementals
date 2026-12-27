@@ -136,6 +136,12 @@
       "x": 28,
       "y": 10,
       "text": "Every home is a post."
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 11,
+      "text": "You get out only over whoever comes in."
     }
   ]
 }

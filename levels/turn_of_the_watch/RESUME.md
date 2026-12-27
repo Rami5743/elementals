@@ -1,13 +1,13 @@
-# RESUME: Turn of the Watch (3p, motor OFF, order 504)
+# RESUME: Turn of the Watch (3p fire+water+air, motor OFF, order 504)
 
 ## Design
-Every gate is held by whoever stands in a pit three tiles deep (deeper than Fire or Water jump), and the only way out of a pit is over the head of the one who drops in to take the post, so posts change hands and never empty. Fire, Water and Air plus one crate: Air alone jumps out by herself (dropping the post), a pit floored with Water's water takes only Water as keeper and only the floating crate as her relief.
+Every home is a pit three tiles deep whose plate holds somebody else's gate, and nobody but Air jumps out alone, so you leave a pit only over whoever drops in beside you. Fire keeps Air's home (lava cell), Air crawls ahead under the east gate on mist and keeps Fire's home, Water relieves her from Fire's water cell, and each stand-in is relieved by the owner coming home.
 
 ## What passes
-check: solved in 30.0 s, 3/3 gems, companions (all partner tests pass), three shortcut scripts fail for the right reasons. recovery.mjs: three mistakes recovered and won.
+Everything: check (30.0 s, 1798 ticks, par 3600, 3/3 gems, all partner tests), three shortcut scripts fail for the right reasons, recovery.mjs (three mistakes) wins, novelty PASS (invented: every-relief-is-a-homecoming), audit ok, build.mjs and catalog.mjs run.
 
 ## What fails
-Nothing in check. Still to do: NOTES.md (final), meta.json, tools/ideas.mjs key, novelty, review checklist, par, build + catalog.
+Nothing.
 
 ## Next
-Write NOTES.md and meta.json; coin the idea key; run novelty, build.mjs, catalog.mjs.
+Done. Optional: playtest feedback.
