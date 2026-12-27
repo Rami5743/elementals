@@ -1,11 +1,11 @@
-// Lock Keeper: each lift comes down onto whoever holds its door open.
+// Lock Keeper: each lift comes down onto whoever holds the other one's hatch open.
 //
-// Round 1: Earth holds the heavy plate that opens door 1, Water hops the sludge into the garden
-// and throws lever 1. Lift 1 comes down onto Earth's head and stops there (a lift never crushes);
-// Earth steps off, which shuts door 1 behind Water, the lift lands, he rides it up and drops down
-// the chute beside door 2. Round 2, the other way round: Water stands in her pool on the plate
-// that opens door 2, Earth goes through to lever 2, lift 2 comes down onto Water's head, she
-// steps off (door 2 shuts behind Earth), it lands, and she rides it up to her door.
+// Round 1: Earth holds the heavy plate that opens hatch 1, Water drops through it into the garden
+// below and throws lever 1. Lift 1 comes down onto Earth's head and stops there (a lift never
+// crushes); Earth steps off, which shuts the hatch over Water, the lift lands, he rides it up and
+// drops down the chute into the pool room. Round 2, the other way round: Water stands in her pool
+// on the plate that opens hatch 2, Earth drops through it to lever 2, lift 2 comes down onto
+// Water's head, she steps off (the hatch shuts over Earth), it lands, and she rides it up.
 //
 // Written as each player's steps: every step waits for the game, never for the other script.
 import {
@@ -18,7 +18,7 @@ export const feet = (p) => p.y + 30;
 const width = (p) => (p.element === 'earth' ? 26 : 22);
 export const lift = (c, id) => c.ent(id).s;
 export const leverOn = (c, id) => c.ent(id).s.on === 1;
-export const doorOpen = (c, id) => c.ent(id).s.open >= 3 * T - 2;
+export const hatchOpen = (c, id) => c.ent(id).s.open >= 2 * T - 2;
 
 export const L1_TOP = 4 * T, L1_LAND = 13 * T, L2_TOP = 4 * T, L2_LAND = 16 * T;
 /** Standing on lift `id`, whose shaft is column `x`. */
@@ -34,8 +34,10 @@ export const stalled = (c, id, top, land) => {
 export const onTopFloor = (p) => p.grounded === 1 && feet(p) <= 4 * T + 1;
 export const downSouth = (p) => feet(p) >= 17 * T - 1; // garden 1, the pool room or garden 2
 export const inGarden2 = (p) => p.grounded === 1 && feet(p) >= 20 * T - 1;
+export const inGarden1 = (p) => p.grounded === 1 && feet(p) >= 17 * T - 1 && p.x < 21 * T;
 /** Earth has been up lift 1 (he is on the top floor, or already down the chute). */
-export const earthUp = (c) => onTopFloor(P(c, 'earth')) || downSouth(P(c, 'earth'));
+// (written from where Earth is, not whether he stands: a partner's jump must not undo a step)
+export const earthUp = (c) => onTopFloor(P(c, 'earth')) || P(c, 'earth').x >= 20 * T;
 export const waterUp = (c) => onTopFloor(P(c, 'water'));
 
 /** A hopping walk, for the one-tile step up onto a lift. */
@@ -53,16 +55,16 @@ export function* bound(c, x, max = 600) {
 
 const earthOnLift1 = (c) => onLift(c, P(c, 'earth'), 'lift1', 8);
 const waterOnLift2 = (c) => onLift(c, P(c, 'water'), 'lift2', 26);
-const waterPast1 = (c) => downSouth(P(c, 'water')) || waterUp(c);
+const waterPast1 = (c) => feet(P(c, 'water')) > 14 * T + 4 || waterUp(c);
 
 /** @type {import('../../kit.mjs').Companion} */
 export const earthSteps = [
   {
-    say: 'Holding door 1 open on the heavy plate',
+    say: 'Holding hatch 1 open on the heavy plate',
     done: (c) => waterPast1(c) || earthUp(c),
     *run(c) {
       yield* go(c, 8);
-      yield* until(c, () => waterPast1(c), 0, FOREVER, 'Water to get through door 1');
+      yield* until(c, () => waterPast1(c), 0, FOREVER, 'Water to drop through hatch 1');
     },
   },
   {
@@ -71,10 +73,10 @@ export const earthSteps = [
     undoable: true,
     *run(c) {
       if (c.tx > 7.4 && c.tx < 9.6 && !landed(c, 'lift1', L1_LAND)) {
-        // stay on the plate until the lift is down on my head: then the door is no longer needed
+        // stay on the plate until the lift is down on my head: then the hatch is no longer needed
         yield* until(c, () => stalled(c, 'lift1', L1_TOP, L1_LAND) || landed(c, 'lift1', L1_LAND), 0, FOREVER, 'lift 1 to come down');
       }
-      yield* go(c, 6.5); // off the plate: door 1 shuts, the lift lands
+      yield* go(c, 6.5); // off the plate: hatch 1 shuts, the lift lands
       yield* until(c, () => landed(c, 'lift1', L1_LAND), 0, FOREVER, 'lift 1 to land');
       yield* bound(c, 8);
     },
@@ -92,7 +94,7 @@ export const earthSteps = [
     *run(c) { yield* go(c, 3); },
   },
   {
-    say: 'Dropping down the chute beside door 2',
+    say: 'Dropping down the chute into the pool room',
     done: (c) => downSouth(P(c, 'earth')),
     *run(c) {
       yield* go(c, 29);
@@ -100,12 +102,11 @@ export const earthSteps = [
     },
   },
   {
-    say: 'Waiting for you to open door 2',
+    say: 'Waiting on hatch 2 for you to open it',
     done: (c) => inGarden2(P(c, 'earth')),
     *run(c) {
-      yield* go(c, 30);
-      yield* until(c, () => doorOpen(c, 'door2'), 0, FOREVER, 'door 2 to open');
-      yield* go(c, 34); // through, and down into the garden
+      yield* go(c, 33.3, { noHop: true }); // the end of the hatch that opens first
+      yield* until(c, () => inGarden2(c.me), 0, FOREVER, 'hatch 2 to open under me');
     },
   },
   {
@@ -133,19 +134,18 @@ export const earthSteps = [
 /** @type {import('../../kit.mjs').Companion} */
 export const waterSteps = [
   {
-    say: 'Over the sludge and down into the garden',
+    say: 'Waiting on hatch 1 for you to open it',
     done: (c) => waterPast1(c),
     *run(c) {
-      yield* until(c, () => doorOpen(c, 'door1'), 0, FOREVER, 'door 1 to open');
-      yield* go(c, 12, { noHop: true });
-      yield* jump(c, 1, { steerUntil: 15.5 });
+      yield* go(c, 14.4, { noHop: true }); // the end of the hatch that opens first
+      yield* until(c, () => inGarden1(c.me), 0, FOREVER, 'hatch 1 to open under me');
     },
   },
   {
     say: 'Taking the gem',
     done: (c) => gone(c, 'gem_water') || earthUp(c),
     *run(c) {
-      yield* go(c, 17);
+      yield* go(c, 19);
       yield* jump(c, 0);
     },
   },
@@ -169,19 +169,19 @@ export const waterSteps = [
     },
   },
   {
-    say: 'Waiting for you by door 2',
-    done: (c) => (downSouth(P(c, 'earth')) && P(c, 'earth').x >= 29.5 * T) || waterUp(c),
+    say: 'Waiting for you in the pool room',
+    done: (c) => (P(c, 'earth').x >= 27 * T && feet(P(c, 'earth')) > 14 * T + 4) || waterUp(c),
     *run(c) {
       yield* go(c, 22);
-      yield* until(c, () => downSouth(P(c, 'earth')) && P(c, 'earth').grounded === 1 && P(c, 'earth').x >= 29.5 * T, 0, FOREVER, 'Earth by door 2');
+      yield* until(c, () => downSouth(P(c, 'earth')) && P(c, 'earth').grounded === 1 && P(c, 'earth').x >= 29.5 * T, 0, FOREVER, 'Earth by hatch 2');
     },
   },
   {
-    say: 'Holding door 2 open, standing in my pool',
+    say: 'Holding hatch 2 open, standing in my pool',
     done: (c) => inGarden2(P(c, 'earth')) || waterUp(c),
     *run(c) {
       yield* go(c, 26);
-      yield* until(c, () => inGarden2(P(c, 'earth')), 0, FOREVER, 'Earth to get through door 2');
+      yield* until(c, () => inGarden2(P(c, 'earth')), 0, FOREVER, 'Earth to drop through hatch 2');
     },
   },
   {
@@ -192,7 +192,7 @@ export const waterSteps = [
       if (c.tx > 25.4 && c.tx < 26.6) {
         yield* until(c, () => stalled(c, 'lift2', L2_TOP, L2_LAND) || landed(c, 'lift2', L2_LAND), 0, FOREVER, 'lift 2 to come down');
       }
-      yield* go(c, 24.6); // off the plate: door 2 shuts, the lift lands
+      yield* go(c, 24.6); // off the plate: hatch 2 shuts, the lift lands
       yield* until(c, () => landed(c, 'lift2', L2_LAND), 0, FOREVER, 'lift 2 to land');
     },
   },
@@ -209,22 +209,18 @@ export const waterSteps = [
 
 // ---- shortcuts that must fail ------------------------------------------------------------------
 
-/** Water stands at the edge of the sludge under door 1, so the door closes onto her head. */
-function* waterPropsDoor1(c) {
-  yield* until(c, () => doorOpen(c, 'door1'), 0, 600, 'door 1 to open');
-  yield* until(c, () => c.me.x + 22 >= 13 * T - 10, IN_RIGHT, 300, 'near the sludge');
-  yield* wait(c, 20);
-  // inch out until she overhangs the sludge by 3 px: the door now closes onto her head
-  for (let i = 0; i < 200 && c.me.x + 22 < 13 * T + 3; i++) { yield IN_RIGHT; yield* wait(c, 8); }
+/** Water drops through hatch 1 and Earth lets go and runs for it before it shuts. */
+function* waterDropsAhead(c) {
+  yield* go(c, 14.4, { noHop: true });
+  yield* until(c, () => inGarden1(c.me), 0, 900, 'hatch 1 to open');
+  yield* go(c, 17);
   yield* wait(c, 3000);
 }
-/** ...and Earth lets go of the plate and tries to follow her through. */
-function* earthFollowsUnderTheDoor(c) {
+function* earthRunsForTheHatch(c) {
   yield* go(c, 8);
-  yield* until(c, () => P(c, 'water').x + 22 >= 13 * T + 3 && P(c, 'water').vx === 0, 0, 900, 'Water at the door');
-  yield* go(c, 6);
-  yield* wait(c, 60);
-  yield* go(c, 16); // she holds the door on her head, but nobody gets past her
+  yield* until(c, () => feet(P(c, 'water')) > 14 * T + 4, 0, 900, 'Water to drop');
+  yield* go(c, 13.5); // the hatch shuts four times faster than Earth runs
+  yield* until(c, () => feet(c.me) >= 17 * T - 1, 0, 600, 'Earth to drop into garden 1 after her');
 }
 
 /** Earth keeps standing on plate 1 and waits for the lift to land there. */
@@ -234,18 +230,17 @@ function* earthWaitsForTheLift(c) {
   yield* bound(c, 8);
 }
 function* waterCallsTheLift(c) {
-  yield* until(c, () => doorOpen(c, 'door1'), 0, 600, 'door 1 to open');
-  yield* go(c, 12, { noHop: true });
-  yield* jump(c, 1, { steerUntil: 15.5 });
+  yield* go(c, 14.4, { noHop: true });
+  yield* until(c, () => inGarden1(c.me), 0, 900, 'hatch 1 to open');
   yield* go(c, 17);
   yield* interact(c);
   yield* wait(c, 5000);
 }
 
-/** Earth goes for door 2 alone, without Water on the plate in her pool. */
+/** Earth rides up, comes down the chute and waits on hatch 2 with nobody in the pool. */
 function* earthGoesAlone(c) {
   yield* go(c, 8);
-  yield* until(c, () => downSouth(P(c, 'water')), 0, 900, 'Water in the garden');
+  yield* until(c, () => feet(P(c, 'water')) > 14 * T + 4, 0, 900, 'Water in the garden');
   yield* until(c, () => stalled(c, 'lift1', L1_TOP, L1_LAND), 0, 900, 'lift 1 on my head');
   yield* go(c, 6.5);
   yield* until(c, () => landed(c, 'lift1', L1_LAND), 0, 300, 'lift 1 to land');
@@ -253,12 +248,12 @@ function* earthGoesAlone(c) {
   yield* until(c, () => onTopFloor(c.me), 0, 900, 'the top');
   yield* go(c, 29);
   yield* until(c, () => c.me.grounded === 1 && downSouth(c.me), 0, 600, 'the pool room');
-  yield* go(c, 35); // door 2 is shut: nobody holds its plate
+  yield* until(c, () => c.tx >= 33.1, IN_RIGHT, 300, 'onto hatch 2');
+  yield* until(c, () => inGarden2(c.me), 0, 3000, 'hatch 2 to open with nobody on its plate');
 }
 function* waterStaysInTheGarden(c) {
-  yield* until(c, () => doorOpen(c, 'door1'), 0, 600, 'door 1 to open');
-  yield* go(c, 12, { noHop: true });
-  yield* jump(c, 1, { steerUntil: 15.5 });
+  yield* go(c, 14.4, { noHop: true });
+  yield* until(c, () => inGarden1(c.me), 0, 900, 'hatch 1 to open');
   yield* go(c, 17);
   yield* interact(c);
   yield* until(c, () => earthOnLift1(c) && landed(c, 'lift1', L1_LAND), 0, 900, 'Earth aboard');
@@ -274,15 +269,15 @@ export const solutions = {
       elements: ['earth', 'water'],
       companions: { earth: earthSteps, water: waterSteps },
       shortcuts: [
-        { name: 'Water props door 1 on her head at the sludge so Earth can follow', scripts: { earth: earthFollowsUnderTheDoor, water: waterPropsDoor1 } },
+        { name: 'Earth lets go of plate 1 and runs to follow Water down hatch 1', scripts: { earth: earthRunsForTheHatch, water: waterDropsAhead } },
         { name: 'Earth stays on plate 1 and waits for lift 1 to land', scripts: { earth: earthWaitsForTheLift, water: waterCallsTheLift } },
-        { name: 'Earth goes through door 2 without Water on its plate', scripts: { earth: earthGoesAlone, water: waterStaysInTheGarden } },
+        { name: 'Earth waits on hatch 2 with nobody on its plate', scripts: { earth: earthGoesAlone, water: waterStaysInTheGarden } },
       ],
     },
   ],
   roles: {
     'earth,water': {
-      earth: 'Holds the heavy plate under lift 1, then goes through door 2 to work lift 2.',
+      earth: 'Holds the heavy plate under lift 1, then drops through hatch 2 to work lift 2.',
       water: 'Works lift 1 from the garden, then holds the plate in her pool under lift 2.',
     },
   },
