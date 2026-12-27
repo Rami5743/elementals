@@ -130,7 +130,8 @@
    "x": 11,
    "y": 16,
    "h": 1,
-   "latch": true
+   "latch": true,
+   "required": 2
   },
   {
    "id": "breeze",
@@ -150,7 +151,8 @@
    "targets": [
     "thermal",
     "thermal2",
-    "shaftwind"
+    "shaftwind",
+    "hatch"
    ]
   },
   {
@@ -181,145 +183,11 @@
    "strength": 1.54
   },
   {
-   "id": "key26_13",
+   "id": "keys",
    "type": "plate",
    "x": 26,
    "y": 13,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key27_13",
-   "type": "plate",
-   "x": 27,
-   "y": 13,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key28_13",
-   "type": "plate",
-   "x": 28,
-   "y": 13,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key29_13",
-   "type": "plate",
-   "x": 29,
-   "y": 13,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key30_13",
-   "type": "plate",
-   "x": 30,
-   "y": 13,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key31_13",
-   "type": "plate",
-   "x": 31,
-   "y": 13,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key32_13",
-   "type": "plate",
-   "x": 32,
-   "y": 13,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key33_13",
-   "type": "plate",
-   "x": 33,
-   "y": 13,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key26_14",
-   "type": "plate",
-   "x": 26,
-   "y": 14,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key27_14",
-   "type": "plate",
-   "x": 27,
-   "y": 14,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key28_14",
-   "type": "plate",
-   "x": 28,
-   "y": 14,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key29_14",
-   "type": "plate",
-   "x": 29,
-   "y": 14,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key30_14",
-   "type": "plate",
-   "x": 30,
-   "y": 14,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key31_14",
-   "type": "plate",
-   "x": 31,
-   "y": 14,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key32_14",
-   "type": "plate",
-   "x": 32,
-   "y": 14,
-   "targets": [
-    "hatch"
-   ]
-  },
-  {
-   "id": "key33_14",
-   "type": "plate",
-   "x": 33,
-   "y": 14,
+   "w": 8,
    "targets": [
     "hatch"
    ]
