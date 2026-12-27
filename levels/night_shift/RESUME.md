@@ -1,13 +1,13 @@
-# RESUME — night_shift (3 players, motor off)
+# RESUME — night_shift (3 players: Fire, Water, Earth; motor off)
 
 ## Design
-Being settled: a 3-player (Fire, Water, Earth) thinking level built around keepers whose posts strand them; full design follows in DESIGN.md.
+Five rooms in a row; the middle "hush" gate is wired inverted to every key in the level (a lever left ON in the first room, Earth's heavy plate, Water's water seat, Fire's lava seat), so it opens only while nothing is held. Someone must throw the lever off and be let out by Water's seat, and Fire must slip through the hush alone to keep the far gate from his seat for the others.
 
 ## What passes
-Nothing yet: only the kit scaffold.
+`node kit.mjs check night_shift`: no problems, solved in 23.4 s, no deaths, co-op checks pass.
 
 ## What fails
-Not built yet.
+Nothing yet. Missing: gems, shortcuts, recovery.mjs, NOTES.md, meta.json, hints, par, length (23.4 s < 30 s target).
 
 ## Next
-Write DESIGN.md, then level.json via a generator in the scratchpad.
+Gems via tools/gem-spots.mjs; shortcut scripts; recovery.mjs; consider a further phase for length.
