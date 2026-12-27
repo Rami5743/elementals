@@ -7,7 +7,7 @@ Four rooms in a row joined by three exact-count gates (an ordinary door at k key
 Abstract solver (scratchpad countlock/search.mjs): best solution 23 steps, no dead states, each element's key necessary.
 
 ## What fails
-No level.json yet (scaffold only).
+level.json validates (4 rooms, 3 exact-count gates over 1-deep pits). Solution is still the starter: "solution.mjs has no scripts for this group".
 
 ## Next
-Write the generator, build level.json, then the solution.
+Write the plain-scripts solution following the solver path (generator: scratchpad headcount/gen.mjs).
