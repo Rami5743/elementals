@@ -15815,6 +15815,43 @@
   ]
  },
  {
+  "id": "turnout",
+  "name": "Turnout",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "two-trapdoors-on-one-key-a-pool-apart",
+  "ideas": [
+   "airlock-doors-a-pool-apart",
+   "freeze-bridge",
+   "twist-order"
+  ],
+  "order": 506,
+  "line": "an airlock whose two doors are trapdoors a whole journey apart, on one key, one of them inverted. Everyone has to drop out of Water's box (open only while nobody holds the key) and later through the far gate (open only while somebody does). The key starts with Fire at home and has to be handed to Earth, below the far gate.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "turnover",
   "name": "Turnover",
   "source": "mine",

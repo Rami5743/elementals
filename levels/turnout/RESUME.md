@@ -6,8 +6,8 @@ while he sits, takes it over on the heavy plate below the gate and then lets go 
 holds for the gate. Water freezes the pool from inside the box and comes out last.
 ## Passes
 check: No problems, 23.4 s, 3/3 gems, both shortcuts fail for the right reasons; recovery.mjs 5/5;
-novelty PASS (invented); audit ok. NOTES.md written.
+novelty PASS (invented); audit ok. NOTES.md written. build.mjs and catalog.mjs run.
 ## Fails
 Nothing.
 ## Next
-tools/build.mjs and tools/catalog.mjs, commit, push.
+Done. Built and catalogued.
