@@ -1,12 +1,12 @@
-# RESUME — tally
+# RESUME — turnout
 ## Design
-Earth (2) on a seesaw lifts each light (1) to the loft in turn; two lights only tie him, so Earth
-himself goes up last, when Fire in the loft's lava seat and Earth on the pit's heavy seat together
-drop the stone (3) onto the far pan. Water walks the flooded one-tile tunnel first and freezes it
-for the others.
+Water's one freeze pad is a set of points (one pool ice, the other water); the far gate opens from
+home (Fire's lava seat) or the far side (Earth's heavy plate), so Fire holds it while Earth goes
+over and Water throws the points to fetch Fire. See DESIGN.md.
 ## Passes
-Design written (DESIGN.md). No JSON yet.
+level.json validates; solution runs; check: No problems, 16.9 s.
 ## Fails
-Nothing built yet.
+Too short (16.9 s < 20). Three ? notes (s1, s2, gate held by a head) not yet answered.
 ## Next
-Generator in scratchpad/tally/gen.mjs, then level.json, then validate with show.
+Flip polarity: near pool starts as water, Water goes first alone via a private crawl into the pad
+alcove; four throws of the points. Then shortcuts, gems, NOTES, recovery.
