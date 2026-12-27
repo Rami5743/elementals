@@ -18,8 +18,8 @@ export function* dropTo(c, x, floor, what) {
   yield* until(c, () => landed(c, c.me.element, floor), 0, 300, what);
 }
 
-/** Earth: over the near pool (ice from the start) and straight through the open box, over the far
- * pool while Fire holds the gate from home, down through it onto the heavy plate; then the keeper
+/** Earth: through the tunnel and straight through the open box, over the far pool while Fire holds
+ * the gate from home, down through it onto the heavy plate; then the keeper
  * of both trapdoors: off the plate whenever somebody must drop out of the box, on whenever
  * somebody must drop through the gate. */
 function* earthFromHub(c) {
@@ -59,16 +59,13 @@ export const earth = Object.assign(function* (c) {
   rest: function* (c) { yield* earthFromHub(c); yield* waitFlag(c, 'fireInBox'); yield* earthFromRelease(c); },
 });
 
-/** Water: over the near pool behind Earth, into the box, and the signalman from then on. */
+/** Water: through the tunnel behind Earth into the box, where her pad freezes the far pool. */
 function* waterAtPad(c) {
   yield* waitFlag(c, 'earthAtS1');
   yield* waitFlag(c, 'fireSeated');
-  yield* go(c, 13);                                                        // ON: P1 ice, S1 open; P2 thaws
-  yield* waitFlag(c, 'earthHp');
-  yield* go(c, 14);                                                        // OFF: P2 ice again for Fire
-  yield* waitFlag(c, 'fireAtS1');
-  yield* go(c, 13);                                                        // ON: P1 ice for Fire
-  yield* until(c, () => landed(c, 'fire', 20), 0, 3000, 'fire through the gate');
+  yield* go(c, 13);                                                        // on the pad: P1 ice, S1 open
+  yield* until(c, () => landed(c, 'fire', 16), 0, 3000, 'fire over the ice');
+  yield* go(c, 14);                                                        // off the pad: the ice thaws behind Fire
   yield* go(c, 16.5);                                                      // onto the shut hatch
   c.flag('waterOnHatch');
   yield* until(c, () => landed(c, 'water', 13), 0, 3000, 'the hatch to open under her');
@@ -96,7 +93,6 @@ export const fire = function* (c) {
   yield* go(c, 2);                                                         // the seat: the gate opens, the hatch shuts
   c.flag('fireSeated');
   yield* waitFlag(c, 'earthHp');                                           // Earth has the gate now
-  yield* until(c, () => open(c, 's2') && frozen(c, 'p2'), 0, 1200, 'S2 and ice on P2');
   yield* dropTo(c, 15, 9, 'the box');
   yield* go(c, 16.5);                                                      // onto the shut hatch
   c.flag('fireInBox');

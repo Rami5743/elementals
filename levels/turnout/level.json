@@ -2,7 +2,7 @@
   "id": "turnout",
   "name": "Turnout",
   "order": 506,
-  "description": "One freeze pad, two pools: whichever one is ice, the other isn't.",
+  "description": "Two trapdoors, one key: whenever one of them can open, the other can't.",
   "supports": [
     [
       "fire",
@@ -10,11 +10,11 @@
       "earth"
     ]
   ],
-  "parTicks": 3300,
+  "parTicks": 3000,
   "hints": [
-    "Watch both pools while Water stands on her pad, and again when she steps off.",
-    "The far trapdoor opens from home as well as from below. The one in the box under the first pool opens only while nobody holds either.",
-    "Fire stays home on his seat until Earth is down on the plate. After that Earth lets go whenever someone has to drop out of the box, and holds on whenever someone has to drop through the gate."
+    "Watch the trapdoor in the box while Fire sits on his seat, and the one in the far hall.",
+    "Both trapdoors answer to Fire's seat and to the heavy plate under the far one. Whenever either is held, the far one is open and the box is shut.",
+    "Earth goes through the box before Fire sits, and through the far trapdoor while he sits. After that Earth lets go for whoever is waiting in the box and holds on for whoever is waiting on the far trapdoor."
   ],
   "tiles": [
     "########################################",
@@ -23,7 +23,7 @@
     "#..........########.####################",
     "#..........########.####################",
     "#...............###.####################",
-    "##L#########WWW.###.####################",
+    "##L############.###.####################",
     "#############.....#.####################",
     "#############.....#.####################",
     "#############W##..#.####################",
@@ -61,8 +61,7 @@
       "x": 13,
       "y": 8,
       "targets": [
-        "p1",
-        "p2"
+        "p1"
       ]
     },
     {
@@ -71,18 +70,8 @@
       "x": 13,
       "y": 8,
       "targets": [
-        "s1",
-        "s2"
+        "s1"
       ]
-    },
-    {
-      "id": "p2",
-      "type": "pool",
-      "x": 12,
-      "y": 6,
-      "w": 3,
-      "duration": 120,
-      "invert": true
     },
     {
       "id": "p1",
@@ -91,15 +80,6 @@
       "y": 13,
       "w": 3,
       "duration": 120
-    },
-    {
-      "id": "s2",
-      "type": "door",
-      "x": 11,
-      "y": 5,
-      "w": 1,
-      "h": 1,
-      "invert": true
     },
     {
       "id": "s1",

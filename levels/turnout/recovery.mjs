@@ -4,12 +4,12 @@
 // hub: it lifts Fire and Water (never Earth) to the roof corridor, which drops them home.
 // Exits non-zero if any case fails.
 //
-// 1. "Everyone goes": Fire follows the others over the first pool instead of sitting down, and
+// 1. "Everyone goes": Fire follows the others through the tunnel instead of sitting down, and
 //    falls through the open box into the hub. Nobody can open the gate. He rides the updraft home
 //    and sits; the rest is the solution.
 // 2. Water walks out over the open hatch with Earth and lands in the hub, with nobody left at the
-//    pad. She rides the updraft home, comes back over the first pool (still ice: she is off the
-//    pad) into the box, and takes up the pad.
+//    pad. She rides the updraft home, comes back through the tunnel into the box, and takes up
+//    the pad.
 // 3. Fire sits down before Earth is through the box: Earth lands on a shut hatch. Fire stands up,
 //    Earth drops through, Fire sits again.
 // 4. Fire gets up too soon, while Earth is still above the gate: it shuts in front of Earth. Fire
@@ -36,7 +36,6 @@ function* draughtHome(c) {
 function* fireFromSeat(c) {
   c.flag('fireSeated');
   yield* waitFlag(c, 'earthHp');
-  yield* until(c, () => open(c, 's2') && frozen(c, 'p2'), 0, 1200, 'S2 and ice on P2');
   yield* dropTo(c, 15, 9, 'the box');
   yield* go(c, 16.5);
   c.flag('fireInBox');
@@ -72,7 +71,6 @@ const cases = {
       yield* until(c, () => tileY(c, 'earth') > 10, 0, 600, 'earth through the hatch');
       yield* dropTo(c, 16.5, 13, 'the hub');                    // the mistake: nobody left at the pad
       yield* draughtHome(c);
-      yield* until(c, () => open(c, 's2') && frozen(c, 'p2'), 0, 600, 'S2 and ice on P2');
       yield* dropTo(c, 15, 9, 'the box again');
       yield* go(c, 14);
       yield* water.rest(c);
