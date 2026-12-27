@@ -8413,6 +8413,40 @@
   ]
  },
  {
+  "id": "headcount",
+  "name": "Headcount",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "count-keys-per-element-through-exact-gates",
+  "ideas": [
+   "exact-count-gate",
+   "middle-room-counts-for-both-gates",
+   "twist-undo"
+  ],
+  "order": 508,
+  "line": "gates that count only the keys in the two rooms beside them, for a party that has to carry its own count from room to room, where every element holds a different kind of key and the last gate is kept by the one key nobody has to stand on.",
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:required:3",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
   "id": "headlong",
   "name": "Headlong",
   "source": "mine",

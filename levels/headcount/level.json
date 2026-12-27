@@ -12,7 +12,11 @@
     ]
   ],
   "parTicks": 3300,
-  "hints": [],
+  "hints": [
+    "Each gate counts only the keys in the two rooms beside it: the cellar seat, the turbine, the plates and the torch.",
+    "One key too many shuts a gate as surely as one too few, so stepping off a key is often what opens the way.",
+    "Water sits first and somebody takes plate 1 so she can stand up; Fire must reach the last room early, because his torch is the one key nobody has to stand on."
+  ],
   "tiles": [
     "########################################",
     "########################################",
@@ -173,6 +177,13 @@
       "h": 3,
       "required": 2,
       "invert": true
+    },
+    {
+      "id": "sign_0",
+      "type": "sign",
+      "x": 1,
+      "y": 12,
+      "text": "counts the rooms on each side"
     },
     {
       "id": "sign_1",

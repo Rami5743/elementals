@@ -22799,3 +22799,61 @@ Entities:
   X  exit_18      exit       at (4,18)  earth
   X  exit_19      exit       at (3,18)  air
 ```
+
+## Headcount (`headcount`) — 4p, core `count-keys-per-element-through-exact-gates`
+
+```
+Headcount (headcount) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  #*......D.*..*....D.*.......D..........#
+12  #.......D.........D.........D....t.XXXX#
+13  #.@@@..@D..T...p..D..p...p..D......XXXX#
+14  ######=#.#########.#########.###########
+15  ######p#################################
+16  ######W#################################
+17  ########################################
+18  ########################################
+19  ########################################
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (2,13)  earth (3,13)  water (4,13)  fire (7,13)
+Entities:
+  p  seat_water   plate      at (6,15)  -> g1_low, g1_high
+  T  turbine_air  turbine    at (11,13)  -> g1_low, g1_high, g2_low, g2_high
+  p  plate_1      plate      at (15,13)  -> g1_low, g1_high, g2_low, g2_high
+  p  plate_earth  plate      at (21,13)  -> g2_low, g2_high, g3_low, g3_high  weight heavy
+  p  plate_2      plate      at (25,13)  -> g2_low, g2_high, g3_low, g3_high
+  t  torch_fire   torch      at (33,12)  -> g3_low, g3_high
+  D  g1_low       door       at (8,11)  1x3  <- seat_water, turbine_air, plate_1
+  D  g1_high      door       at (8,11)  1x3  <- seat_water, turbine_air, plate_1 (needs 2)  invert
+  D  g2_low       door       at (18,11)  1x3  <- turbine_air, plate_1, plate_earth, plate_2 (needs 2)
+  D  g2_high      door       at (18,11)  1x3  <- turbine_air, plate_1, plate_earth, plate_2 (needs 3)  invert
+  D  g3_low       door       at (28,11)  1x3  <- plate_earth, plate_2, torch_fire
+  D  g3_high      door       at (28,11)  1x3  <- plate_earth, plate_2, torch_fire (needs 2)  invert
+  "  sign_0       sign       at (1,12)  "counts the rooms on each side"
+  "  sign_1       sign       at (1,11)  "exactly one"
+  "  sign_2       sign       at (14,11)  "exactly two"
+  "  sign_3       sign       at (24,11)  "exactly one"
+  *  gem_fire     gem        at (10,11)  fire
+  *  gem_water    gem        at (20,11)  water
+  *  gem_earth    gem        at (13,11)  earth
+  *  gem_air      gem        at (1,11)  air
+  X  exit_air     exit       at (35,12)  air
+  X  exit_earth   exit       at (36,12)  earth
+  X  exit_water   exit       at (37,12)  water
+  X  exit_fire    exit       at (38,12)  fire
+```

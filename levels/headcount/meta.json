@@ -1,0 +1,6 @@
+{
+  "order": 508,
+  "challenge": "mind",
+  "core": "count-keys-per-element-through-exact-gates",
+  "ideas": ["exact-count-gate", "middle-room-counts-for-both-gates", "twist-undo"]
+}
