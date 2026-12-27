@@ -1,94 +1,125 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Headcount: four rooms, three exact-count gates (exactly 1, exactly 2, exactly 1), each counting
+// the keys in the two rooms beside it. Water's key is a seat in her cellar (room 0), Air's the
+// turbine (room 1), Earth's the heavy plate (room 2), Fire's the torch (room 3, never goes out),
+// and a light plate in rooms 1 and 2 that anybody holds.
+import { IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const GATES = [8, 18, 28];
+const open = (c, i) => c.ent(`g${i + 1}_low`).s.open >= 90 && c.ent(`g${i + 1}_high`).s.open >= 90;
+const shut = (c, i) => c.ent(`g${i + 1}_low`).s.open <= 4 || c.ent(`g${i + 1}_high`).s.open <= 4;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Hop the pit under gate i, going in direction dir, once it stands open. */
+function* cross(c, i, dir = 1) {
+  const gx = GATES[i];
+  yield* go(c, gx - dir);
+  yield* until(c, () => open(c, i), 0, 4000, `gate ${i + 1} to open`);
+  yield* jump(c, dir, { hold: 12, steerUntil: gx + dir * 1.6 });
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing');
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/** Water drops through the grating into her cellar. */
+function* intoCellar(c) {
+  yield* go(c, 6);
+  yield* until(c, () => c.bottom >= 16 * TILE, IN_DOWN, 120, 'the cellar');
+  yield* wait(c, 4);
+}
+/** ...and jumps back up through it. */
+function* outOfCellar(c) {
+  yield* until(c, () => c.bottom <= 14 * TILE && c.me.grounded === 1, IN_JUMP, 120, 'out of the cellar');
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const water = function* (c) {
+  yield* intoCellar(c);                 // seat: gate 1 reads 1
+  c.flag('w_seated');
+  yield* waitFlag(c, 'f_on_p1');         // Fire on plate 1: gate 1 reads 2, shut
+  yield* outOfCellar(c);                 // seat let go: gate 1 reads 1 again
+  yield* cross(c, 0);
+  yield* go(c, 17);                      // over Fire, to the second gate
+  c.flag('w_r1');
+  yield* waitFlag(c, 'a_on_t');          // Air on the turbine: gate 2 reads 2
+  yield* cross(c, 1);
+  c.flag('w_r2');
+  yield* waitFlag(c, 'f_off_p1');        // gate 2 reads 1 (the turbine)
+  yield* go(c, 25);                      // plate 2: gate 2 reads 2, gate 3 reads 1
+  c.flag('w_on_p2');
+  yield* waitFlag(c, 'a_r2');            // Earth on the heavy plate, Air through
+  yield* go(c, 27);                      // off plate 2
+  c.flag('w_off_p2');
+  yield* waitFlag(c, 'e_off_h');         // gate 3 reads 1: the torch alone
+  yield* cross(c, 2);
+  yield* go(c, 37);
+  c.flag('w_home');
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const fire = function* (c) {
+  yield* waitFlag(c, 'w_seated');
+  yield* cross(c, 0);
+  yield* go(c, 15);                      // plate 1
+  c.flag('f_on_p1');
+  yield* waitFlag(c, 'w_r2');
+  yield* go(c, 17);                      // off plate 1
+  c.flag('f_off_p1');
+  yield* waitFlag(c, 'w_on_p2');         // gate 2 reads 2, gate 3 reads 1
+  yield* cross(c, 1);
+  yield* go(c, 27);                      // over Water
+  yield* cross(c, 2);
+  yield* go(c, 31);                      // the torch: gate 3 has a key for good
+  yield* until(c, () => c.ent('torch_fire').s.on === 1, IN_RIGHT, 60, 'the torch');
+  c.flag('torch');
+  yield* go(c, 38);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* waitFlag(c, 'w_r1');            // Water through gate 1 first
+  yield* cross(c, 0);
+  yield* go(c, 13);
+  c.flag('e_r1');
+  yield* waitFlag(c, 'torch');
+  yield* cross(c, 1);                    // turbine + plate 2: gate 2 reads 2
+  yield* go(c, 21);                      // the heavy plate: gate 2 reads 3
+  c.flag('e_on_h');
+  yield* waitFlag(c, 'w_off_p2');
+  yield* go(c, 23);                      // off: gate 3 reads 1 (the torch)
+  c.flag('e_off_h');
+  yield* waitFlag(c, 'w_home');
+  yield* cross(c, 2);
+  yield* go(c, 36);
+  c.flag('e_home');
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const air = function* (c) {
+  yield* waitFlag(c, 'e_r1');
+  yield* cross(c, 0);
+  yield* go(c, 11);                      // the turbine: gate 2 reads 2
+  c.flag('a_on_t');
+  yield* waitFlag(c, 'e_on_h');          // heavy + plate 2 hold gate 2 at... 3 while I stay
+  yield* go(c, 16);                      // off the turbine: gate 2 reads 2
+  yield* cross(c, 1);
+  c.flag('a_r2');
+  yield* waitFlag(c, 'e_home');
+  yield* cross(c, 2);
+  yield* go(c, 35);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth', 'air'],
+      scripts: { fire, water, earth, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth,air': {
+      fire: 'Goes first, keeps plate 1 for the others, then lights the torch that lets the last ones home.',
+      water: 'Sits in her cellar to open the first gate, then keeps plate 2 for the second half.',
+      earth: 'The heavy plate: the second key that lets Air leave the turbine.',
+      air: 'The turbine: the second key at gate 2 while Water and Fire go through.',
     },
   },
 };
