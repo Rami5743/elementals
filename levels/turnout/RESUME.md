@@ -1,12 +1,13 @@
 # RESUME — turnout
 ## Design
-Water's one freeze pad is a set of points (one pool ice, the other water); the far gate opens from
-home (Fire's lava seat) or the far side (Earth's heavy plate), so Fire holds it while Earth goes
-over and Water throws the points to fetch Fire. See DESIGN.md.
+Water's one freeze pad is a set of points (one pool ice, the other water). The far trapdoor (gate)
+and the trapdoor out of Water's box are on the same two keys, one inverted: Fire's lava seat at
+home and Earth's heavy plate below the gate. Earth relieves Fire, then lets go / holds on for each
+body that drops out of the box / through the gate. An updraft (2.7) is the way home for Fire and
+Water after a mistake.
 ## Passes
-level.json validates; solution runs; check: No problems, 16.9 s.
+check: No problems, 23.2 s. Two ? notes (s1, s2 held by a head).
 ## Fails
-Too short (16.9 s < 20). Three ? notes (s1, s2, gate held by a head) not yet answered.
+Nothing failing. Not done: shortcuts, gems, NOTES.md, recovery.mjs, meta.json, novelty, build.
 ## Next
-Flip polarity: near pool starts as water, Water goes first alone via a private crawl into the pad
-alcove; four throws of the points. Then shortcuts, gems, NOTES, recovery.
+Probe the updraft return; shortcut scripts; gem-spots; recovery.mjs; NOTES; meta; novelty; build.
