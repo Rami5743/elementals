@@ -9,7 +9,7 @@
       "water"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 2700,
   "hints": [
     "Watch where each lift comes down.",
     "A lift never crushes anyone: it stops on the head of whoever is under it.",
@@ -160,8 +160,8 @@
       "id": "gem_water",
       "type": "gem",
       "element": "water",
-      "x": 15,
-      "y": 15
+      "x": 17,
+      "y": 13
     }
   ]
 }
