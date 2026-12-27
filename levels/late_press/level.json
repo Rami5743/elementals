@@ -11,6 +11,11 @@
     ]
   ],
   "parTicks": 3900,
+  "hints": [
+    "Watch where the ferry turns back, and what the pocket door does to whoever presses while the clock runs.",
+    "Pressing again only works once the clock has run out and the ferry has turned back. The far gate opens only while something heavy waits on the ferry at the far stop.",
+    "Earth never gets off. Fire takes the front seat with Earth behind him, and Water presses again as soon as her door opens. Then Earth steps off at home so that Water can board first, and Fire winds them over."
+  ],
   "tiles": [
     "########################################",
     "########################################",

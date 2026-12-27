@@ -9806,6 +9806,44 @@
   ]
  },
  {
+  "id": "late_press",
+  "name": "Late Press",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 3900,
+  "dark": false,
+  "challenge": "motor",
+  "core": "earth-rides-every-crossing-as-the-far-gates-key",
+  "ideas": [
+   "key-rides-out-and-home-and-never-lands",
+   "clock-sweeps-its-presser-out",
+   "timed-window",
+   "no-overtaking",
+   "twist-order"
+  ],
+  "order": 509,
+  "line": "a ferry whose far gate opens only on the weight of a passenger who can never get off. Earth rides every crossing out and home again as the key, so the two people who have to cross are carried one at a time, each wound over by the other's clock.",
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "opt:button-timed",
+   "opt:button:timed",
+   "opt:elevator:powered",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:wide-door",
+   "tile:lava",
+   "tile:water"
+  ]
+ },
+ {
   "id": "lean_in",
   "name": "Lean In",
   "source": "mine",

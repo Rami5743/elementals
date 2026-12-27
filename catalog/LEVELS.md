@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 413 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 414 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (140)
@@ -729,7 +729,7 @@ Totals: 79 campaign levels, 413 in this repo, of which 11 now ship in the campai
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
 
-## 3 players — this repo (142)
+## 3 players — this repo (143)
 
 - **The Crossing** `the_crossing` (3p: fire+water+earth) core=`shuttle-whose-path-turns-a-corner` challenge=mind par=3600
   - idea: a shuttle whose path turns a corner. It runs along the floor of the hall, out over the sludge, and only then climbs — so it is the bridge and the lift at the same time, and the berth it waits at is the one tile of floor past which there is nothing.
@@ -1296,6 +1296,10 @@ Totals: 79 campaign levels, 413 in this repo, of which 11 now ship in the campai
   - idea: an airlock whose two doors are trapdoors a whole journey apart, on one key, one of them inverted. Everyone has to drop out of Water's box (open only while nobody holds the key) and later through the far gate (open only while somebody does). The key starts with Fire at home and has to be handed to Earth, below the far gate.
   - ideas: airlock-doors-a-pool-apart, freeze-bridge, twist-order
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-all opt:heavy-plate opt:invert:door opt:pool-timed opt:wide-door tile:lava tile:one-way tile:water
+- **Late Press** `late_press` (3p: fire+water+earth) core=`earth-rides-every-crossing-as-the-far-gates-key` challenge=motor par=3900
+  - idea: a ferry whose far gate opens only on the weight of a passenger who can never get off. Earth rides every crossing out and home again as the key, so the two people who have to cross are carried one at a time, each wound over by the other's clock.
+  - ideas: key-rides-out-and-home-and-never-lands, clock-sweeps-its-presser-out, timed-window, no-overtaking, twist-order
+  - features: ent:button ent:door ent:elevator ent:plate opt:button-timed opt:button:timed opt:elevator:powered opt:heavy-plate opt:invert:door opt:wide-door tile:lava tile:water
 
 ## 3 players — campaign (30)
 
