@@ -1,94 +1,91 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Late Press: a two-seat ferry on timed buttons turns back wherever its clock runs out, about
+// four fifths of the way over the pit. Each button sits in a pocket whose wide door shuts while
+// its own clock runs and shoves the presser out, so the clock can only be started again once it
+// has run out: the ferry gets to the far stop only on a prompt second press, made after it has
+// given up and turned back. The far station's door opens only on a heavy plate over the ferry,
+// so Earth rides every trip as the key and never gets off.
+import { IN_INTERACT, IN_LEFT, IN_RIGHT, TILE, go, interact, jump, leap, until, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const ferryX = (c) => c.ent('ferry').s.x / TILE;
+const atFar = (c) => ferryX(c) >= 23.95;
+const atHome = (c) => ferryX(c) <= 11.05;
+const on = (c, id) => c.ent(id).s.on === 1;
+const gateOpen = (c) => c.ent('gate').s.open >= 30;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Press a pocket's button, get shoved out, wait for the clock to run down, press again. */
+function* wind(c, button, door, pocketX, outX) {
+  yield* go(c, pocketX, { tol: 6 });
+  yield* interact(c);
+  yield* until(c, () => on(c, button), 0, 30, 'the clock to start');
+  yield* until(c, () => !on(c, button), 0, 400, 'the clock to run out');
+  yield* until(c, () => Math.abs(c.cx - (pocketX * TILE + 16)) < 8 || false, pocketX < outX ? IN_LEFT : IN_RIGHT, 120, 'to get back to the button');
+  yield* interact(c);
+  yield* until(c, () => on(c, button), 0, 30, 'the second press to take');
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
-
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const water = function* (c) {
+  yield* leap(c, 4); // over the hole in the hall floor
+  yield* go(c, 3, { tol: 6 }); // onto her own water, at the button
+  yield* until(c, () => c.has('boardedT1'), 0, 1200, 'Fire and Earth aboard');
+  yield* wind(c, 'nl', 'w1', 3, 4.5);
+  // the ferry delivers Fire and comes home with Earth
+  yield* until(c, () => c.has('earthOff'), 0, 1500, 'Earth to step off at home');
+  yield* go(c, 4.5);
+  yield* leap(c, 7);
+  yield* go(c, 12); // the front seat
+  c.flag('waterAboard');
+  yield* until(c, () => atFar(c) && gateOpen(c), 0, 1500, 'the far stop and the open gate');
+  yield* go(c, 36); // through the gate and home
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const fire = function* (c) {
+  yield* go(c, 12); // the front seat
+  c.flag('fireAboard');
+  yield* until(c, () => atFar(c) && gateOpen(c), 0, 1500, 'the far stop and the open gate');
+  yield* go(c, 32);
+  yield* jump(c, 1, { steerUntil: 33.6 }); // onto the step
+  yield* jump(c, -1, { steerUntil: 32 }); // onto the shelf
+  yield* go(c, 30, { tol: 6 }); // into his lava pocket
+  yield* until(c, () => c.has('boardedT2'), 0, 2000, 'Water and Earth aboard');
+  yield* wind(c, 'nr', 'w2', 30, 31.5);
+  yield* until(c, () => c.player('water').x > 31 * TILE, 0, 1500, 'Water through the gate');
+  yield* go(c, 32);
+  yield* go(c, 38);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  yield* until(c, () => c.has('fireAboard'), 0, 600, 'Fire aboard');
+  yield* go(c, 11); // the back seat
+  c.flag('boardedT1');
+  yield* until(c, () => atFar(c), 0, 1500, 'the far stop');
+  yield* until(c, () => atHome(c), 0, 1500, 'home again');
+  yield* go(c, 9); // step off so that Water can take the front seat
+  c.flag('earthOff');
+  yield* until(c, () => c.has('waterAboard'), 0, 1200, 'Water aboard');
+  yield* go(c, 11);
+  c.flag('boardedT2');
+  yield* until(c, () => atFar(c), 0, 2000, 'the far stop');
+  yield* until(c, () => atHome(c) && c.player('water').x > 31 * TILE, 0, 1500, 'home again');
+  yield* go(c, 8);
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'earth'],
+      scripts: { fire, water, earth },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,earth': {
+      water: 'Winds the ferry from her water pocket for Fire and Earth.',
+      fire: 'Crosses first and winds the ferry from his lava pocket for Water.',
+      earth: 'Rides every trip as the weight that opens the far gate, and never gets off.',
     },
   },
 };
