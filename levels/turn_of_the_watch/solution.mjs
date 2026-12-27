@@ -1,94 +1,98 @@
-// The solution, written as each player's steps (see docs/SOLUTIONS.md). The same steps record
-// the replay that `node kit.mjs check <level>` tests, and play as computer partners for a
-// player alone: `check` also tests them with a slow or absent-minded partner. A step says what
-// it is doing, how to tell from the game that it is done, and how to do it.
-import { FOREVER, IN_LEFT, IN_RIGHT, TILE, go, gone, goHome, jump, runJump, until } from '../../kit.mjs';
+// Turn of the Watch: every home is a pit three tiles deep whose plate holds a gate, and nobody
+// but Air jumps out of a pit alone. You leave a pit only by climbing onto the head of whoever
+// drops in beside you, and they keep the post. So each home is first kept by the wrong player
+// and handed over to its owner coming home.
+import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, until, wait } from '../../kit.mjs';
 
-const gems = (c) => Object.values(c.state.gems).reduce((a, b) => a + b, 0);
+const P = (c, el) => c.player(el);
+const tileOf = (p) => (p.x + p.w / 2) / TILE;
+const inPit = (p, x0, x1) => p.y >= 14.5 * TILE && tileOf(p) > x0 && tileOf(p) < x1 + 1;
+const inCell = (p, x) => p.y >= 14.5 * TILE && Math.floor(tileOf(p)) === x && p.grounded === 1;
+const open = (c, id) => c.ent(id).s.open >= 120;
 
-/** @type {import('../../kit.mjs').Companion} */
-const fire = [
-  {
-    say: 'Taking the gem',
-    done: (c) => gems(c) >= 1,
-    *run(c) {
-      yield* go(c, 20); // under the gem
-      yield* jump(c, 0); // straight up through it
-    },
-  },
-  {
-    say: 'Melting the ice in front of your door',
-    done: (c) => gone(c, 'ice'),
-    *run(c) {
-      // lean on the ice until it melts (Fire melts it by touching it)
-      yield* until(c, () => gone(c, 'ice'), IN_LEFT, 600, 'the ice to melt');
-    },
-  },
-  goHome(37), // through the lava (safe for Fire), over Water and into the door
-];
+/** Hop a door's sludge sill (the door must be open). */
+function* sill(c, x, dir) {
+  yield* until(c, () => open(c, x === 13 ? 'gate_west' : 'gate_east'), 0, FOREVER, 'the door at ' + x);
+  yield* go(c, x - dir * 1.2, { tol: 4 });
+  yield* jump(c, dir, { hold: 14, steerUntil: x + dir * 1.6 });
+}
 
-/** @type {import('../../kit.mjs').Companion} */
-const water = [
-  {
-    say: 'Jumping the lava',
-    done: (c) => c.tx >= 26 || gone(c, 'flames'),
-    *run(c) {
-      yield* runJump(c, 23, 25, 29); // a running jump over the lava
-    },
-  },
-  {
-    say: 'Putting out the flames in front of your door',
-    done: (c) => gone(c, 'flames'),
-    *run(c) {
-      // walk into the flames: Water puts them out
-      yield* until(c, () => gone(c, 'flames'), IN_RIGHT, 600, 'the flames to go out');
-    },
-  },
-  {
-    say: 'Letting you by',
-    done: (c) => c.player('fire').inDoor === 1,
-    *run(c) {
-      // stand still while Fire hops over (two players walking into each other both hop, and get stuck)
-      yield* go(c, 30);
-      yield* until(c, () => c.player('fire').inDoor === 1, 0, FOREVER, 'Fire to get home');
-    },
-  },
-  {
-    say: 'Going home',
-    done: (c) => c.me.inDoor === 1,
-    *run(c) {
-      if (c.tx > 26) yield* runJump(c, 31, 28, 24); // back over the lava
-      yield* go(c, 2);
-    },
-  },
-];
+/** Climb onto the partner in the pit and jump out towards dir, landing on the rim at x. */
+function* climbOut(c, partner, dir, x) {
+  yield* climbOnto(c, partner);
+  yield* jump(c, dir, { steerUntil: x });
+}
 
-// Shortcuts: ways to cheat that must NOT work. `check` runs each one and reports a problem if it
-// finishes the level. Write one for every shortcut you blocked, and make it try as hard as it can.
 /** @type {import('../../kit.mjs').Script} */
-const fireStraightHome = function* (c) {
-  yield* go(c, 37); // the flames are in the way
+const fire = function* (c) {
+  // 1. keep Air's home from its lava cell: it is the only cell of that pit Fire can stand in
+  yield* go(c, 33);
+  yield* until(c, () => inCell(c.me, 33), 0, 300, 'Fire to land in the lava cell');
+  c.flag('fireKeepsAir');
+  // 4. Air comes home beside him: climb out over her
+  yield* until(c, () => inCell(P(c, 'air'), 34), 0, FOREVER, 'Air to come home');
+  yield* climbOut(c, 'air', -1, 31.5);
+  // 5. home: the east door is held by Water in his water cell, the west one by Air at home
+  yield* sill(c, 25, -1);
+  yield* sill(c, 13, -1);
+  yield* go(c, 5);
+  yield* until(c, () => inCell(c.me, 5), 0, 300, 'Fire to land in his exit cell');
 };
+
 /** @type {import('../../kit.mjs').Script} */
-const waterStraightHome = function* (c) {
-  // let Fire hop past first, so they don't block each other: the shortcut must fail at the ice, not here
-  yield* until(c, () => c.player('fire').x > c.me.x + 2 * TILE, 0, 600, 'Fire to go past');
-  yield* go(c, 2); // the ice is in the way
+const air = function* (c) {
+  // 2. the crawl under the east door: mist is Air's own floor
+  yield* go(c, 27);
+  yield* until(c, () => c.me.y > 15 * TILE, IN_DOWN, 60, 'Air to drop through the grating');
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Air to land on the mist');
+  yield* go(c, 21);
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1 && c.bottom <= 14 * TILE + 1, 0, 120, 'Air back on the floor');
+  // 3. keep Fire's home from its exit cell (Fire is keeping hers, so the west door is open)
+  yield* sill(c, 13, -1);
+  yield* go(c, 5);
+  yield* until(c, () => inCell(c.me, 5), 0, 300, 'Air to land in Fire\'s exit cell');
+  // Water takes the water cell beside her: then Air jumps out alone, Water keeps the post
+  yield* until(c, () => inCell(P(c, 'water'), 4), 0, FOREVER, 'Water in the water cell');
+  yield* wait(c, 10);
+  yield* jump(c, 1, { steerUntil: 7 });
+  // home, over Fire's head in the lava cell
+  yield* sill(c, 13, 1);
+  yield* sill(c, 25, 1);
+  yield* go(c, 34);
+  yield* until(c, () => inCell(c.me, 34), 0, 300, 'Air home on the mist');
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const water = function* (c) {
+  // 3. relieve Air in Fire's home, from the water cell, leaving the exit cell free for Fire
+  yield* until(c, () => inCell(P(c, 'air'), 5), 0, FOREVER, 'Air to keep Fire\'s home');
+  yield* sill(c, 25, -1);
+  yield* sill(c, 13, -1);
+  yield* go(c, 4);
+  yield* until(c, () => inCell(c.me, 4), 0, 300, 'Water in the water cell');
+  // 6. Fire comes home beside her: climb out over him and go home
+  yield* until(c, () => inCell(P(c, 'fire'), 5), 0, FOREVER, 'Fire to come home');
+  yield* climbOut(c, 'fire', 1, 7);
+  yield* sill(c, 13, 1);
+  yield* go(c, 17);
+  yield* until(c, () => inCell(c.me, 17), 0, 300, 'Water home');
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
-      elements: ['fire', 'water'],
-      companions: { fire, water },
-      shortcuts: [{ name: 'each walks straight home without helping', scripts: { fire: fireStraightHome, water: waterStraightHome }, maxTicks: 1200 }],
+      elements: ['fire', 'water', 'air'],
+      scripts: { fire, water, air },
+      shortcuts: [],
     },
   ],
   roles: {
-    'fire,water': {
-      fire: 'Melts the ice in front of Water\'s door.',
-      water: 'Jumps the lava and puts out the flames in front of Fire\'s door.',
+    'fire,water,air': {
+      fire: "Keeps Air's home from its lava cell, the only cell of it anyone but Air survives in.",
+      water: "Relieves Air in Fire's home from its water cell, so the exit cell stays free for Fire.",
+      air: "Takes the mist crawl ahead, keeps Fire's home, and jumps out alone when Water takes over.",
     },
   },
 };
