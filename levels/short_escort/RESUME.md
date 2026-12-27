@@ -1,18 +1,16 @@
 # Short Escort — resume
 
 ## Design
-Two gates that each come down onto whoever stands under them and stop at that height: Fire, Water,
-Earth and the stone are 30 px, Air and the crate 28 px, so nothing taller may follow Air or the crate.
-At the first gate (light plate) the only stand-in is the crate, so Air must push it through last;
-at the second (heavy plate) the stand-in is the stone, which needs a 30-px doorstop, so Air (the
-natural doorstop after gate 1) must NOT hold it; both objects are then needed together on the
-exit door's two plates.
+Two gates on one light plate come down onto whoever stands under them and stop at that height (30 px
+for Fire/Water/Earth/stone, 28 for Air/crate), so only the no-taller may follow. Water holds the lake
+frozen from a pad Fire unseals; the crate must be gate 1's doorstop with Air last behind it, Earth gate
+2's, and the stone and crate end on the sludge-sill exit gate's two plates.
 
 ## Passes
-Nothing yet: design only (level.json is still the scaffold).
+level.json validates; solution runs through Fire's melt, Water's pad, the plate handover, the crate push.
 
 ## Fails
-No level built yet.
+`earth timed out waiting for the stone onto the heavy plate at tick 2310 (at 21.75)`
 
 ## Next
-Write the generator in the scratchpad, build halls A/B/C, then the solution script.
+Trace the gate-2 train (--trace 10 --ents gate2,crate,stone) and fix the hand-off.
