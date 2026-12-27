@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 6000,
+  "parTicks": 3300,
   "hints": [],
   "tiles": [
     "########################################",
@@ -118,7 +118,7 @@
     {
       "id": "torch_fire",
       "type": "torch",
-      "x": 31,
+      "x": 33,
       "y": 13,
       "targets": [
         "g3_low",
@@ -194,6 +194,34 @@
       "x": 24,
       "y": 11,
       "text": "exactly one"
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 10,
+      "y": 11
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 20,
+      "y": 11
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 13,
+      "y": 11
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 1,
+      "y": 11
     },
     {
       "id": "exit_air",

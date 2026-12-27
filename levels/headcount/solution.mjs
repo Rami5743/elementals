@@ -40,6 +40,8 @@ const water = function* (c) {
   yield* waitFlag(c, 'a_on_t');          // Air on the turbine: gate 2 reads 2
   yield* cross(c, 1);
   c.flag('w_r2');
+  yield* go(c, 20);
+  yield* jump(c, 0);                     // the gem
   yield* waitFlag(c, 'f_off_p1');        // gate 2 reads 1 (the turbine)
   yield* go(c, 25);                      // plate 2: gate 2 reads 2, gate 3 reads 1
   c.flag('w_on_p2');
@@ -56,6 +58,8 @@ const water = function* (c) {
 const fire = function* (c) {
   yield* waitFlag(c, 'w_seated');
   yield* cross(c, 0);
+  yield* go(c, 10);
+  yield* jump(c, 0);                     // the gem
   yield* go(c, 15);                      // plate 1
   c.flag('f_on_p1');
   yield* waitFlag(c, 'w_r2');
@@ -65,7 +69,7 @@ const fire = function* (c) {
   yield* cross(c, 1);
   yield* go(c, 27);                      // over Water
   yield* cross(c, 2);
-  yield* go(c, 31);                      // the torch: gate 3 has a key for good
+  yield* go(c, 33);                      // the torch: gate 3 has a key for good
   yield* until(c, () => c.ent('torch_fire').s.on === 1, IN_RIGHT, 60, 'the torch');
   c.flag('torch');
   yield* go(c, 38);
@@ -76,6 +80,7 @@ const earth = function* (c) {
   yield* waitFlag(c, 'w_r1');            // Water through gate 1 first
   yield* cross(c, 0);
   yield* go(c, 13);
+  yield* jump(c, 0);                     // the gem
   c.flag('e_r1');
   yield* waitFlag(c, 'torch');
   yield* cross(c, 1);                    // turbine + plate 2: gate 2 reads 2
@@ -92,6 +97,9 @@ const earth = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
+  yield* go(c, 1);
+  yield* jump(c, 0);                     // the gem
+  yield* go(c, 2);
   yield* waitFlag(c, 'e_r1');
   yield* cross(c, 0);
   yield* go(c, 11);                      // the turbine: gate 2 reads 2
