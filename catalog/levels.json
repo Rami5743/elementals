@@ -13511,6 +13511,42 @@
   ]
  },
  {
+  "id": "short_escort",
+  "name": "Short Escort",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3300,
+  "dark": false,
+  "challenge": "mind",
+  "core": "one-tall-doorstop-for-two-gates-so-the-crate-holds-the-near-one",
+  "ideas": [
+   "crate-holds-the-near-gate-for-the-last-holder",
+   "door-sinks-to-the-shortest",
+   "twist-order"
+  ],
+  "order": 511,
+  "line": "one plate holds two gates, and when it is let go each gate comes down onto whatever stands under it and stops at that height (Fire, Water, Earth and the stone 30 px; Air and the crate 28 px), so nothing taller than a gate's doorstop can follow it through. With only one tall body free, the crate has to be the near gate's doorstop, and Air, the only one who can follow a crate, has to be the last to let go.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:pool-timed",
+   "opt:required:2",
+   "tile:lava",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "shortstop",
   "name": "Shortstop",
   "source": "mine",

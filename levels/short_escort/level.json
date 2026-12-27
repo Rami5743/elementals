@@ -1,0 +1,217 @@
+{
+  "id": "short_escort",
+  "name": "Short Escort",
+  "order": 511,
+  "description": "A gate let go comes down on whoever stands under it, and nobody taller may follow.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "When the plate is let go, both of its gates come down onto whatever is standing under them, and wait there.",
+    "A gate resting on Air or the crate is lower than a gate resting on anyone else: after Air or the crate, only Air or the crate fits under.",
+    "Water and Fire must stay at their posts, so Earth is the only tall doorstop: the crate in gate 1, Earth in gate 2, and Air lets go of the plate last."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#.....#####............................#",
+    "#.....#####............................#",
+    "#......................................#",
+    "######WWWWW##########.......##L###S#####",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      1,
+      18
+    ],
+    "earth": [
+      2,
+      18
+    ],
+    "water": [
+      5,
+      18
+    ],
+    "fire": [
+      25,
+      19
+    ]
+  },
+  "entities": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "x": 2,
+      "y": 18,
+      "targets": [
+        "gate1",
+        "gate2"
+      ]
+    },
+    {
+      "id": "crate",
+      "type": "box",
+      "x": 3,
+      "y": 18
+    },
+    {
+      "id": "back",
+      "type": "plate",
+      "x": 14,
+      "y": 18,
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
+      "id": "gate1",
+      "type": "door",
+      "x": 12,
+      "y": 16,
+      "h": 3
+    },
+    {
+      "id": "gate2",
+      "type": "door",
+      "x": 16,
+      "y": 16,
+      "h": 3
+    },
+    {
+      "id": "gate3",
+      "type": "door",
+      "x": 20,
+      "y": 16,
+      "h": 3
+    },
+    {
+      "id": "lake",
+      "type": "pool",
+      "x": 6,
+      "y": 19,
+      "w": 5,
+      "duration": 120
+    },
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 28,
+      "y": 18,
+      "targets": [
+        "lake"
+      ]
+    },
+    {
+      "id": "seat",
+      "type": "plate",
+      "x": 30,
+      "y": 18,
+      "targets": [
+        "gate3"
+      ]
+    },
+    {
+      "id": "stone",
+      "type": "boulder",
+      "x": 24,
+      "y": 19
+    },
+    {
+      "id": "light",
+      "type": "plate",
+      "x": 21,
+      "y": 19,
+      "targets": [
+        "exitgate"
+      ]
+    },
+    {
+      "id": "heavy",
+      "type": "plate",
+      "x": 27,
+      "y": 19,
+      "weight": "heavy",
+      "targets": [
+        "exitgate"
+      ]
+    },
+    {
+      "id": "exitgate",
+      "type": "door",
+      "x": 34,
+      "y": 16,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 1,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 25,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 19,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 36,
+      "y": 16
+    },
+    {
+      "type": "exit",
+      "element": "air",
+      "x": 35,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 36,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 17
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 38,
+      "y": 17
+    }
+  ]
+}

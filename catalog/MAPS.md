@@ -23008,3 +23008,58 @@ Entities:
   X  exit_11      exit       at (33,10)  water
   X  exit_12      exit       at (38,10)  fire
 ```
+
+## Short Escort (`short_escort`) — 4p, core `one-tall-doorstop-for-two-gates-so-the-crate-holds-the-near-one`
+
+```
+Short Escort (short_escort) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ########################################
+ 3  ########################################
+ 4  ########################################
+ 5  ########################################
+ 6  ########################################
+ 7  ########################################
+ 8  ########################################
+ 9  ########################################
+10  ########################################
+11  ########################################
+12  ########################################
+13  ########################################
+14  ########################################
+15  ########################################
+16  #*....#####.D...D..*D.............D.*..#
+17  #.....#####.D...D...D....*........DXXXX#
+18  #@@x.@......D.p.D...D.......f.p...DXXXX#
+19  ######WWWWW##########p..O@.p##L###S#####
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): air (1,18)  earth (2,18)  water (5,18)  fire (25,19)
+Entities:
+  p  plate        plate      at (2,18)  -> gate1, gate2
+  x  crate        box        at (3,18)
+  p  back         plate      at (14,18)  -> gate1
+  D  gate1        door       at (12,16)  1x3  <- plate, back
+  D  gate2        door       at (16,16)  1x3  <- plate
+  D  gate3        door       at (20,16)  1x3  <- seat
+  W  lake         pool       at (6,19)  5x1  <- pad  duration 120
+  f  pad          freezepad  at (28,18)  -> lake
+  p  seat         plate      at (30,18)  -> gate3
+  O  stone        boulder    at (24,19)
+  p  light        plate      at (21,19)  -> exitgate
+  p  heavy        plate      at (27,19)  -> exitgate  weight heavy
+  D  exitgate     door       at (34,16)  1x3  <- light, heavy (needs 2)
+  *  gem_13       gem        at (1,16)  air
+  *  gem_14       gem        at (25,17)  fire
+  *  gem_15       gem        at (19,16)  water
+  *  gem_16       gem        at (36,16)  earth
+  X  exit_17      exit       at (35,17)  air
+  X  exit_18      exit       at (36,17)  earth
+  X  exit_19      exit       at (37,17)  water
+  X  exit_20      exit       at (38,17)  fire
+```
