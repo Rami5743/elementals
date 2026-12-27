@@ -1,0 +1,181 @@
+{
+  "id": "night_shift",
+  "name": "Night Shift",
+  "order": 512,
+  "description": "The middle gate opens only while nobody is keeping anything.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "The middle gate is wired to every lever, plate and seat in the level, the lever by the start included: it opens only while none of them is held.",
+    "Somebody has to throw the lever off, and it shuts them in. Only Water's seat opens that gate from the far side, and Water reaches her seat only through a gate Earth's plate holds. So who stays behind?",
+    "Fire throws the lever. Later, Fire goes through the middle gate alone the moment Water stands up and Earth steps off, and sits in his seat past the last gate to hold it for the others. He stands up again to let Earth through the middle."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "#\\==####.#######.###=###.#####.#####=###",
+    "##\\..###.#######.###.###.#####.#####.###",
+    "###\\..##.#######.###W###.#####.#####L###",
+    "####\\..........................#########",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      6,
+      16
+    ],
+    "earth": [
+      5,
+      16
+    ],
+    "water": [
+      7,
+      16
+    ]
+  },
+  "entities": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "x": 4,
+      "y": 16,
+      "on": true,
+      "targets": [
+        "g1",
+        "hush"
+      ]
+    },
+    {
+      "id": "earth_plate",
+      "type": "plate",
+      "x": 12,
+      "y": 16,
+      "weight": "heavy",
+      "targets": [
+        "g2",
+        "g4",
+        "hush"
+      ]
+    },
+    {
+      "id": "water_seat",
+      "type": "plate",
+      "x": 20,
+      "y": 18,
+      "targets": [
+        "g1",
+        "hush"
+      ]
+    },
+    {
+      "id": "fire_seat",
+      "type": "plate",
+      "x": 36,
+      "y": 18,
+      "targets": [
+        "g2",
+        "g4",
+        "hush"
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "door",
+      "x": 9,
+      "y": 14,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "g2",
+      "type": "door",
+      "x": 17,
+      "y": 14,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "hush",
+      "type": "door",
+      "x": 25,
+      "y": 14,
+      "w": 1,
+      "h": 3,
+      "invert": true
+    },
+    {
+      "id": "g4",
+      "type": "door",
+      "x": 31,
+      "y": 14,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 32,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 33,
+      "y": 15
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 38,
+      "y": 15
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 5,
+      "y": 14
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 14,
+      "y": 14
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 28,
+      "y": 14
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 14,
+      "text": "Hush: opens only when nothing is held"
+    }
+  ]
+}
