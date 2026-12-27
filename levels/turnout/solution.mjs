@@ -10,9 +10,10 @@ const tileX = (c, who) => c.player(who).x / TILE;
 const open = (c, id) => c.ent(id).s.open > 0 && c.ent(id).s.open >= c.ent(id).def.h - 2;
 const frozen = (c, id) => c.ent(id).s.on === 1;
 
-/** Earth: over the near pool behind... no, in front of Water, waits at the far pool, goes over it
- * while Fire holds the gate from home, and takes the gate over on the heavy plate. */
+/** Earth: over the near pool once Water has frozen it, waits at the far pool, goes over it while
+ * Fire holds the gate from home, and takes the gate over on the heavy plate. */
 export const earth = function* (c) {
+  yield* until(c, () => open(c, 's2') && frozen(c, 'p2'), 0, 1200, 'S2 and ice on P2');
   yield* go(c, 16);                                                        // over P2, drop into the hub
   yield* go(c, 27);                                                        // wait in front of S1
   c.flag('earthAtS1');
@@ -23,24 +24,20 @@ export const earth = function* (c) {
   yield* go(c, 37);                                                        // home last: the gate shuts behind nobody
 };
 
-/** Water: over the near pool behind Earth, into the alcove, and the signalman from then on. */
+/** Water: alone through her own crawl to the pad, and the signalman from then on. */
 export const water = function* (c) {
-  yield* until(c, () => tileX(c, 'earth') > 12, 0, 600, 'earth into the tunnel');
-  yield* go(c, 16);                                                        // over P2 behind Earth
-  yield* go(c, 14);                                                        // into the alcove, beside the pad
+  yield* go(c, 10);                                                        // onto the grating at home
+  yield* until(c, () => c.me.y / TILE > 9, IN_DOWN, 120, 'the grating');   // down into her crawl
+  yield* go(c, 13);                                                        // ON: P2 ice, S2 open; P1 thaws
   yield* waitFlag(c, 'earthAtS1');
   yield* waitFlag(c, 'fireSeated');
-  yield* go(c, 13);                                                        // ON: P1 ice, S1 open; P2 thaws
+  yield* go(c, 14);                                                        // OFF: P1 ice, S1 open
   yield* waitFlag(c, 'earthHp');
-  yield* go(c, 14);                                                        // OFF: P2 ice again, S2 open
-  c.flag('pointsBack');
+  yield* go(c, 13);                                                        // ON: P2 ice again for Fire
   yield* until(c, () => tileX(c, 'fire') > 18 && c.player('fire').grounded === 1, 0, 3000, 'fire into the hub');
-  yield* go(c, 13);                                                        // ON again: P1 ice for Fire
-  c.flag('pointsForward');
+  yield* go(c, 14);                                                        // OFF: P1 ice for Fire
   yield* until(c, () => tileX(c, 'fire') > 33.5, 0, 3000, 'fire through the gate');
-  yield* go(c, 14);
-  yield* until(c, () => c.me.y / TILE > 11, IN_DOWN, 120, 'the grating');  // down into her crawl
-  yield* go(c, 34);                                                        // along the crawl, through the gate, home
+  yield* go(c, 34);                                                        // out of the alcove, over P1, home
   c.flag('waterHome');
 };
 
@@ -49,8 +46,7 @@ export const fire = function* (c) {
   yield* go(c, 2);                                                         // the seat: the gate opens
   c.flag('fireSeated');
   yield* waitFlag(c, 'earthHp');                                           // Earth has the gate now
-  yield* waitFlag(c, 'pointsBack');
-  yield* until(c, () => open(c, 's2') && frozen(c, 'p2'), 0, 600, 'S2 and ice on P2');
+  yield* until(c, () => open(c, 's2') && frozen(c, 'p2'), 0, 1200, 'S2 and ice on P2');
   yield* go(c, 16);                                                        // over P2, drop into the hub
   yield* go(c, 27);
   yield* until(c, () => open(c, 's1') && frozen(c, 'p1'), 0, 3000, 'S1 and ice on P1');
