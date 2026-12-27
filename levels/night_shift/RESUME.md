@@ -7,7 +7,7 @@ Five rooms in a row; the middle "hush" gate is wired inverted to every key in th
 `node kit.mjs check night_shift`: no problems, solved in 23.3 s, no deaths, co-op checks pass, no gate-hold notes (dry holes under the gates, chutes to a crawl back to the first room — no sludge anywhere).
 
 ## What fails
-Nothing yet. Missing: gems, shortcuts, recovery.mjs, NOTES.md, meta.json, hints, par, length (23.4 s < 30 s target).
+Nothing. check: no problems (23.9 s, 3/3 gems, 4 shortcuts fail as intended); recovery.mjs: 4/4 cases win. Six '!' jump-over warnings and two '?' hold notes are false positives from the crawl under the gates (proved by shortcuts B-D). Missing: NOTES.md, meta.json, hints, par, ideas keys, novelty, build, catalog.
 
 ## Next
-Gems via tools/gem-spots.mjs; shortcut scripts; recovery.mjs; consider a further phase for length.
+ideas.mjs keys + meta.json, NOTES.md (with the length line), hints and par, novelty, review checklist, build + catalog.

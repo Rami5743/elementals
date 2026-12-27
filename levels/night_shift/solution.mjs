@@ -2,31 +2,32 @@
 // first room, not Earth's plate, not Water's seat, not Fire's seat. Plain scripts, sequenced with flags.
 import { TILE, IN_RIGHT, IN_LEFT, go, drop, interact, jump, until, waitFlag } from '../../kit.mjs';
 
-const G = { g1: 8, g2: 16, hush: 24, g4: 30 }; // the hole under each gate; the gate hangs one column east of it
-const isOpen = (c, id) => c.ent(id).s.open >= 92;
+export const G = { g1: 8, g2: 16, hush: 24, g4: 30 }; // the hole under each gate; the gate hangs one column east of it
+export const isOpen = (c, id) => c.ent(id).s.open >= 92;
 
 /** Wait for the gate to be open, then hop the hole under it. */
-function* cross(c, id, dir = 1, what = id) {
+export function* cross(c, id, dir = 1, what = id) {
   const gx = G[id];
+  if (dir > 0 ? c.tx > gx + 1 : c.tx < gx) return; // already through (lets a script resume mid-level)
   yield* go(c, gx - dir);
   yield* until(c, () => isOpen(c, id), 0, 3000, `${what} to open`);
   yield* jump(c, dir, { hold: 12, steerUntil: gx + dir });
   yield* go(c, gx + 2 * dir);
 }
 /** Into a seat: stand on its grating and drop. */
-function* sit(c, x) {
+export function* sit(c, x) {
   yield* go(c, x);
   yield* drop(c);
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, 0, 120, 'to land in the seat');
 }
 /** Out of a seat: jump up through the grating. */
-function* stand(c) {
+export function* stand(c) {
   yield* jump(c, 0);
   yield* until(c, () => c.me.grounded === 1 && c.bottom <= 17 * TILE + 1, 0, 120, 'to stand on the grating');
 }
 
 /** @type {import('../../kit.mjs').Script} */
-function* water(c) {
+export function* water(c) {
   yield* cross(c, 'g1', 1, 'the lever gate');
   yield* go(c, 15);
   c.flag('w_r1');
@@ -51,7 +52,7 @@ function* water(c) {
 }
 
 /** @type {import('../../kit.mjs').Script} */
-function* earth(c) {
+export function* earth(c) {
   yield* waitFlag(c, 'w_r1');
   yield* cross(c, 'g1', 1, 'the lever gate');
   yield* go(c, 14);
@@ -81,11 +82,11 @@ function* earth(c) {
 }
 
 /** @type {import('../../kit.mjs').Script} */
-function* fire(c) {
+export function* fire(c) {
   yield* waitFlag(c, 'e_r1');
   yield* go(c, 5);
   yield* jump(c, 0); // the gem over the first room
-  yield* go(c, 3);
+  yield* go(c, 4);
   yield* interact(c); // the lever off: G1 shuts with Fire inside
   c.flag('lever_off');
   yield* waitFlag(c, 'w_seat');
@@ -127,7 +128,7 @@ const holdG1 = {
   water: function* (c) { yield* cross(c, 'g1'); yield* go(c, 9); c.flag('b_w'); yield* waitFlag(c, 'b_f'); yield* go(c, 11); yield* forever(c); },
   earth: function* (c) { yield* waitFlag(c, 'b_w'); yield* go(c, 7); yield* jump(c, 1, { hold: 12, steerUntil: 10 }); yield* go(c, 14); c.flag('b_e'); yield* forever(c); },
   fire: function* (c) {
-    yield* waitFlag(c, 'b_e'); yield* go(c, 3); yield* interact(c);
+    yield* waitFlag(c, 'b_e'); yield* go(c, 4); yield* interact(c);
     yield* go(c, 7); yield* until(c, () => c.ent('g1').s.open < 90, 0, 300, 'G1 to fall on Water');
     c.flag('b_f'); yield* jump(c, 1, { hold: 12, steerUntil: 10 }); yield* go(c, 13); yield* forever(c);
   },
@@ -150,7 +151,7 @@ const holdHush = {
     yield* go(c, 14); yield* waitFlag(c, 'c_hold'); yield* go(c, 12); yield* forever(c);
   },
   fire: function* (c) {
-    yield* waitFlag(c, 'e_r1'); yield* go(c, 3); yield* interact(c); c.flag('lever_off'); yield* waitFlag(c, 'w_seat');
+    yield* waitFlag(c, 'e_r1'); yield* go(c, 4); yield* interact(c); c.flag('lever_off'); yield* waitFlag(c, 'w_seat');
     yield* cross(c, 'g1'); yield* cross(c, 'g2'); yield* go(c, 22); c.flag('f_r2');
     yield* waitFlag(c, 'c_hold'); yield* until(c, () => c.ent('hush').s.open < 90, 0, 300, 'the hush to fall on Water');
     yield* go(c, 23); c.flag('c_f'); yield* jump(c, 1, { hold: 12, steerUntil: 26 }); yield* go(c, 28); yield* forever(c);
