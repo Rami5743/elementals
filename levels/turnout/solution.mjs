@@ -3,7 +3,7 @@
 // water; off it, the other way round. The far gate opens from home (Fire's lava seat) or from the
 // far side (Earth's heavy plate), so Fire holds it from home while Earth goes over, and Water
 // throws the points back to fetch Fire and forward again to send him on.
-import { IN_DOWN, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_DOWN, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 
 export const tileX = (c, who) => c.player(who).x / TILE;
 export const tileY = (c, who) => c.player(who).y / TILE;
@@ -46,6 +46,7 @@ function* earthFromRelease(c) {
 function* earthToPlate(c) {
   yield* dropTo(c, 15, 9, 'the box');
   yield* dropTo(c, 16.5, 13, 'the hub, through the open hatch');
+  yield* go(c, 13);                                                        // his gem, at the dead end of the hub
   yield* earthFromHub(c);
 }
 export const earth = Object.assign(function* (c) {
@@ -75,6 +76,7 @@ function* waterAtPad(c) {
   yield* until(c, () => c.me.y / TILE > 13.2, IN_DOWN, 120, 'the grating');
   yield* until(c, () => landed(c, 'water', 16), 0, 120, 'the crawl');
   yield* dropTo(c, 32, 16, 'the far hall');
+  yield* go(c, 38);                                                        // her gem, past the gate
   yield* go(c, 35.5);                                                      // onto the shut gate
   c.flag('waterOnGate');
   yield* until(c, () => landed(c, 'water', 20), 0, 600, 'the gate to open under her');
@@ -106,6 +108,8 @@ export const fire = function* (c) {
   yield* go(c, 35.5);                                                      // onto the shut gate
   c.flag('fireOnGate');
   yield* until(c, () => landed(c, 'fire', 20), 0, 600, 'the gate to open under him');
+  yield* go(c, 38);
+  yield* jump(c, 0);                                                       // his gem, up in the corner
   yield* go(c, 37);
 };
 

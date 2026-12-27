@@ -10,7 +10,7 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3300,
   "hints": [
     "Watch both pools while Water stands on her pad, and again when she steps off.",
     "The far trapdoor opens from home as well as from below. The one in the box under the first pool opens only while nobody holds either.",
@@ -155,6 +155,27 @@
       "w": 1,
       "h": 10,
       "strength": 2.7
+    },
+    {
+      "id": "gemEarth",
+      "type": "gem",
+      "element": "earth",
+      "x": 13,
+      "y": 12
+    },
+    {
+      "id": "gemWater",
+      "type": "gem",
+      "element": "water",
+      "x": 38,
+      "y": 15
+    },
+    {
+      "id": "gemFire",
+      "type": "gem",
+      "element": "fire",
+      "x": 38,
+      "y": 17
     },
     {
       "type": "exit",
