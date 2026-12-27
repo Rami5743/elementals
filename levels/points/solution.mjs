@@ -1,5 +1,7 @@
-// Points: one freezepad, a normal pool east and an inverted pool west.
-import { IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, waitFlag } from '../../kit.mjs';
+// Points: one freezepad, a normal pool east and an inverted pool west. The pad lies at the far end
+// of a signal box, a crawl one tile high whose floor is lined with pads wired to the west pool only,
+// so the west pool thaws as Water walks in and the east pool freezes only when she reaches the end.
+import { IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, leap, until, wait, waitFlag } from '../../kit.mjs';
 
 const frozen = (c, id) => c.ent(id).s.on === 1;
 
@@ -54,7 +56,7 @@ const waterSteps = function* (c) {
   yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
   yield* waterToPad(c);
   yield* waitFlag(c, 'airBackFromEast');
-  yield* go(c, 21); // off the pad: the west pool is ice again
+  yield* go(c, 18); // off the pad and out of the signal box: the west pool is ice again
 };
 
 /** @type {import('../../kit.mjs').Script} */
@@ -63,16 +65,21 @@ const waterToPad = function* (c) {
   yield* jump(c, 0); // up through the ledge
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'Water on the ledge');
   yield* leap(c, 17); // onto the platform
-  yield* go(c, 23); // through the door, the gem, the pad
+  yield* go(c, 27); // through the door and along the signal box to the pad at its end
 };
 
 /** @type {import('../../kit.mjs').Script} */
 const water = function* (c) {
   yield* waterSteps(c);
   yield* waitFlag(c, 'airBackFromWest');
-  yield* go(c, 23); // back onto the pad she just left: the east pool freezes once more
+  yield* go(c, 27); // back along the box onto the pad she just left: the east pool freezes once more
   yield* until(c, () => c.player('air').x > 30 * TILE, 0, 1200, 'Air across the east pool');
-  yield* go(c, 17); // out through the pad door, which the crate still holds
+  yield* waterGoesHome(c);
+};
+
+/** @type {import('../../kit.mjs').Script} */
+const waterGoesHome = function* (c) {
+  yield* go(c, 17); // out of the box through the pad door, which the crate still holds
   yield* go(c, 14); // down onto the ledge
   yield* go(c, 36); // off it, east through her own pool to her gem behind the east door
   yield* go(c, 37);
@@ -97,7 +104,7 @@ const airWaitsForWestDoor = function* (c) {
 /** @type {import('../../kit.mjs').Script} */
 const waterStaysHome = function* (c) {
   yield* waterSteps(c);
-  yield* go(c, 24);
+  yield* go(c, 14); // down to the hall, and never back into the box
 };
 
 // --- shortcuts that must fail ---
@@ -123,7 +130,7 @@ const waterLetsGoEarly = function* (c) {
   yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
   yield* waterToPad(c);
   yield* waitFlag(c, 'airEast');
-  yield* go(c, 24);
+  yield* go(c, 18);
 };
 // Water takes the pad while Air is still west of the west pool after setting the crate.
 /** @type {import('../../kit.mjs').Script} */
@@ -140,6 +147,52 @@ const waterRushes = function* (c) {
   yield* waterToPad(c);
 };
 
+// Water throws the points back and forth as fast as she can, hopping too, hoping to keep both pools
+// ice, while Air runs its whole route without waiting for anybody. Under the box's one-tile roof a
+// hop lifts her feet 2 px and the pad stays pressed; the west pool thaws while she is anywhere on the
+// box floor and the east pool freezes only at its far end, and the walk between (70 ticks) is longer
+// than a pool holds (60), so the two are never ice together.
+/** @type {(edge: number) => import('../../kit.mjs').Script} */
+const waterDithers = edge => function* (c) {
+  yield* waitFlag(c, 'airHome');
+  yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
+  yield* go(c, 14);
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Water on the ledge');
+  yield* leap(c, 17);
+  yield* go(c, edge);
+  c.flag('waterThrowing');
+  // straddle the edge of the pad's sensing strip (2 px in from the tile's west side), a pixel or two
+  // either way every tick, hopping all the while
+  const edgePx = edge * TILE + 2;
+  for (let t = 0; c.player('air').x < 37 * TILE; t++) yield (c.cx + 11 > edgePx ? IN_LEFT : IN_RIGHT) | (t % 6 === 0 ? IN_JUMP : 0);
+  yield* waterGoesHome(c);
+};
+/** @type {import('../../kit.mjs').Script} */
+const waterLaps = function* (c) {
+  yield* waitFlag(c, 'airHome');
+  yield* until(c, () => c.ent('pad_door').s.open >= 60, 0, 600, 'the pad door');
+  yield* go(c, 14);
+  yield* jump(c, 0);
+  yield* until(c, () => c.me.grounded === 1, 0, 120, 'Water on the ledge');
+  yield* leap(c, 17);
+  c.flag('waterThrowing');
+  while (c.player('air').x < 37 * TILE) { yield* go(c, 27); yield* go(c, 18); } // in to the pad and straight out
+  yield* waterGoesHome(c);
+};
+/** @type {import('../../kit.mjs').Script} */
+const airIgnoresThePoints = function* (c) {
+  yield* toLoftAndBack(c);
+  yield* waitFlag(c, 'waterThrowing');
+  yield* wait(c, 60); // give her a second of throwing first
+  yield* go(c, 32);
+  yield* jump(c, 0);
+  yield* go(c, 34);
+  yield* go(c, 18);
+  yield* westShelf(c);
+  yield* go(c, 38);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
@@ -152,12 +205,15 @@ export const solutions = {
         { name: 'Water takes the pad before Air is home from the loft', scripts: { water: waterRushes, air: airStaysWest }, maxTicks: 4000 },
         { name: 'Water jumps for the east plate herself', scripts: { water: waterJumpsForEastPlate, air: airWaitsForWestDoor }, maxTicks: 2500 },
         { name: 'Water stays off the pad after Air comes back from the west', scripts: { water: waterStaysHome, air }, maxTicks: 6000 },
+        { name: 'Water dithers and hops on the edge of the pad while Air ignores the points', scripts: { water: waterDithers(27), air: airIgnoresThePoints }, maxTicks: 6000 },
+        { name: 'Water dithers and hops at the mouth of the signal box while Air ignores the points', scripts: { water: waterDithers(20), air: airIgnoresThePoints }, maxTicks: 6000 },
+        { name: 'Water runs in and out of the signal box while Air ignores the points', scripts: { water: waterLaps, air: airIgnoresThePoints }, maxTicks: 6000 },
       ],
     },
   ],
   roles: {
     'water,air': {
-      water: 'Throws the points three times: onto the freezepad once Air is home from the loft (east pool ice), off it once Air is back from the east (west pool ice), and onto it again once Air is back from the west; then out past the crate-held door and east through her own pool to her gem and door.',
+      water: 'Throws the points three times: along the signal box onto the freezepad once Air is home from the loft (east pool ice), out of the box once Air is back from the east (west pool ice), and back onto the pad once Air is back from the west; then out past the crate-held door and east through her own pool to her gem and door.',
       air: 'Sets the crate on the loft plate and comes home, jumps for the east plate (it opens the west door), goes back west up the breeze to the shelf plate (it opens the east door), and crosses east a last time to its door.',
     },
   },
