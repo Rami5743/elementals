@@ -3,12 +3,12 @@
 // Air or the crate under a gate. Plain scripts, sequenced with flags.
 import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, wait } from '../../kit.mjs';
 
-const at = (c, id) => c.ent(id).s;
-const px = (x) => x * TILE;
-const FOREVER = 20000;
+export const at = (c, id) => c.ent(id).s;
+export const px = (x) => x * TILE;
+export const FOREVER = 20000;
 
 /** A hopping walk: jumps whenever grounded, so it clears crates, stones and partners. */
-function* bound(c, x, hold = 14, max = 900) {
+export function* bound(c, x, hold = 14, max = 900) {
   const goal = x * TILE + TILE / 2;
   let h = 0;
   for (let t = 0; t < max; t++) {
@@ -21,19 +21,19 @@ function* bound(c, x, hold = 14, max = 900) {
 }
 
 /** Release, then a full jump to the right, steering until past tile x. */
-function* hopOver(c, x, dir = 1) {
+export function* hopOver(c, x, dir = 1) {
   yield* wait(c, 3);
   for (let t = 0; t < 24; t++) yield IN_JUMP | (dir > 0 ? IN_RIGHT : IN_LEFT);
   yield* until(c, () => c.me.grounded === 1 && (dir > 0 ? c.tx >= x : c.tx <= x), dir > 0 ? IN_RIGHT : IN_LEFT, 200, `hop past ${x}`);
 }
 
 // Map columns.
-const G1 = 12, G2 = 16, G3 = 20; // the three gates
-const LIGHT = 21, HEAVY = 27; // the exit gate's plates, in the lower far room
-const PAD = 28, SEAT = 30; // Water's freeze pad and Fire's lava seat, on the ledge
+export const G1 = 12, G2 = 16, G3 = 20; // the three gates
+export const LIGHT = 21, HEAVY = 27; // the exit gate's plates, in the lower far room
+export const PAD = 28, SEAT = 30; // Water's freeze pad and Fire's lava seat, on the ledge
 
 /** From the far room up onto the ledge, over Fire's lava seat, and over the sludge sill home. */
-function* home(c, x) {
+export function* home(c, x) {
   if (c.tx < PAD - 0.5) { yield* go(c, HEAVY - 1, { noHop: true }); yield* jump(c, 1, { steerUntil: PAD + 0.2 }); }
   if (c.tx < SEAT + 1) { yield* go(c, SEAT - 0.8, { noHop: true, tol: 3 }); yield* jump(c, 1, { steerUntil: SEAT + 1.7 }); }
   yield* go(c, 33, { noHop: true });
@@ -42,21 +42,24 @@ function* home(c, x) {
   yield* go(c, x);
 }
 
-const lakeFrozen = (c) => at(c, 'lake').on === 1;
-const gatesUp = (c) => at(c, 'gate1').open >= 90 && at(c, 'gate2').open >= 90;
-const crateBehind = (c) => at(c, 'crate').x + 28 >= c.me.x - 3;
+export const lakeFrozen = (c) => at(c, 'lake').on === 1;
+export const gatesUp = (c) => at(c, 'gate1').open >= 90 && at(c, 'gate2').open >= 90;
+export const crateBehind = (c) => at(c, 'crate').x + 28 >= c.me.x - 3;
 
 /** Fire: onto the ledge and into his lava seat, which holds gate 3 up. */
-function* fireSits(c) {
+export function* fireSits(c) {
+  if (!c.has('fireGem')) { yield* jump(c, 0); c.flag('fireGem'); } // the gem over his start
   yield* go(c, HEAVY - 1, { noHop: true });
   yield* jump(c, 1, { steerUntil: PAD + 0.6 });
   yield* go(c, SEAT, { noHop: true });
   c.flag('fireSeated');
 }
 /** Water: over the lake and through all three gates to her pad. */
-function* waterToPad(c) {
+export function* waterToPad(c) {
   yield* until(c, () => c.has('fireSeated') && gatesUp(c), 0, FOREVER, 'the gates up');
   yield* go(c, G1 - 1);
+  yield* go(c, G3 - 1, { noHop: true });
+  if (!c.has('waterGem')) { yield* jump(c, 0); c.flag('waterGem'); } // the gem in room 2
   yield* go(c, LIGHT + 1, { noHop: true });
   yield* bound(c, HEAVY - 1);
   yield* go(c, HEAVY - 1, { noHop: true });
@@ -65,14 +68,15 @@ function* waterToPad(c) {
   c.flag('waterOnPad');
 }
 /** Earth hands the plate to Air (stepping right off it), then pushes the crate into gateway `gx`. */
-function* earthHandsOver(c, gx) {
+export function* earthHandsOver(c, gx) {
   yield* until(c, () => c.has('waterOnPad') && lakeFrozen(c), 0, FOREVER, 'the lake frozen');
   yield* go(c, 2.6, { noHop: true });
   yield* until(c, () => gatesUp(c) && c.player('air').x < px(2.4) && c.player('air').x > px(1.6), 0, FOREVER, 'Air on the plate');
   yield* until(c, () => at(c, 'crate').x >= px(gx) - 1, IN_RIGHT, 1200, `the crate into gateway ${gx}`);
 }
 /** Air takes the plate as Earth steps off it. */
-function* airTakesPlate(c) {
+export function* airTakesPlate(c) {
+  if (!c.has('airGem')) { yield* jump(c, 0); c.flag('airGem'); } // the gem over her start
   yield* until(c, () => c.player('earth').x > px(2.25) && c.player('earth').grounded === 1, 0, FOREVER, 'Earth off the plate');
   yield* go(c, 2, { noHop: true });
 }
@@ -105,25 +109,36 @@ const earth = function* (c) {
   yield* hopOver(c, G1 + 1.6);
   yield* go(c, G2, { noHop: true });
   c.flag('earthInGate2');
-  // When the crate is pressed up behind, walk on, drop into the far room and push the stone home.
+  yield* earthFromGate2(c);
+};
+
+/** Earth in gateway 2: when the crate is pressed up behind, walk on, drop into the far room, push the stone home. */
+export function* earthFromGate2(c) {
   yield* until(c, () => crateBehind(c), 0, FOREVER, 'the crate behind me');
   yield* until(c, () => at(c, 'stone').x >= px(HEAVY) - 1, IN_RIGHT, 1500, 'the stone onto the heavy plate');
   c.flag('stoneSet');
   yield* until(c, () => c.has('waterHome'), 0, FOREVER, 'Water home');
   yield* home(c, 36);
+  yield* jump(c, 0); // the gem over his door
   c.flag('earthHome');
-};
+}
 
 /** @type {import('../../kit.mjs').Script} */
 const air = function* (c) {
   yield* airTakesPlate(c);
   yield* until(c, () => c.has('earthInGate2'), 0, FOREVER, 'Earth in gate 2');
-  // Let go: gate 1 comes down on the crate, gate 2 on Earth. Escort the crate through all three.
+  yield* airEscorts(c);
+};
+
+/** Air lets go of the plate: gate 1 comes down on the crate, gate 2 on Earth. Escort the crate through all three. */
+export function* airEscorts(c) {
+  yield* go(c, 4.4, { noHop: true });
+  yield* until(c, () => lakeFrozen(c) && at(c, 'pad').on === 1, 0, FOREVER, 'the lake frozen, Water on her pad');
   yield* go(c, G1 - 1.4, { noHop: true });
   yield* until(c, () => at(c, 'crate').x >= px(LIGHT) - 1 && at(c, 'crate').y >= px(19) - 1, IN_RIGHT, 1500, 'the crate onto the light plate');
   yield* until(c, () => c.has('earthHome'), 0, FOREVER, 'Earth home');
   yield* home(c, 35);
-};
+}
 
 // ---------------------------------------------------------------- shortcuts that must fail
 
@@ -140,16 +155,22 @@ const earthPushesCrate = function* (c) {
 
 /** Earth keeps the plate to the last and Air holds gate 1 for him: Air is too short for Earth. */
 const earthKeepsPlate = function* (c) {
+  yield* earthHandsOver(c, G2 + 2); // the crate on into room 2
+  yield* go(c, 3, { noHop: true }); // back over the ice to the plate
+  c.flag('earthBack');
+  yield* until(c, () => c.player('air').x < px(1.3), 0, FOREVER, 'Air off the plate');
+  yield* go(c, 2, { noHop: true });
+  c.flag('earthOnPlate');
   yield* until(c, () => c.has('airInGate1'), 0, FOREVER, 'Air in gate 1');
-  yield* go(c, G1 - 1.4, { noHop: true });
   yield* until(c, () => c.tx >= G1 + 2, IN_RIGHT, 900, 'Earth under gate 1 behind Air');
   yield* home(c, 36);
 };
 const airHoldsGate1 = function* (c) {
-  yield* until(c, () => c.has('waterOnPad') && lakeFrozen(c), 0, FOREVER, 'the lake frozen');
-  yield* hopOver(c, 2.2, -1);
-  yield* go(c, 2.2, { noHop: true });
-  yield* until(c, () => at(c, 'crate').x >= px(G2 + 2) - 1, IN_RIGHT, 1500, 'the crate on to room 2');
+  yield* airTakesPlate(c);
+  yield* until(c, () => c.has('earthBack'), 0, FOREVER, 'Earth back');
+  yield* go(c, 1, { noHop: true });
+  yield* until(c, () => c.has('earthOnPlate'), 0, FOREVER, 'Earth on the plate');
+  yield* hopOver(c, 3.4);
   yield* go(c, G1, { noHop: true });
   c.flag('airInGate1');
   yield* until(c, () => c.player('earth').x + 30 >= c.me.x, 0, FOREVER, 'Earth behind');

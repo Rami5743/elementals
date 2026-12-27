@@ -11,7 +11,7 @@
       "air"
     ]
   ],
-  "parTicks": 4200,
+  "parTicks": 3300,
   "hints": [],
   "tiles": [
     "########################################",
@@ -73,6 +73,15 @@
       "y": 18
     },
     {
+      "id": "back",
+      "type": "plate",
+      "x": 14,
+      "y": 18,
+      "targets": [
+        "gate1"
+      ]
+    },
+    {
       "id": "gate1",
       "type": "door",
       "x": 12,
@@ -99,7 +108,7 @@
       "x": 6,
       "y": 19,
       "w": 5,
-      "duration": 60
+      "duration": 120
     },
     {
       "id": "pad",
@@ -151,6 +160,30 @@
       "y": 16,
       "h": 3,
       "required": 2
+    },
+    {
+      "type": "gem",
+      "element": "air",
+      "x": 1,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "fire",
+      "x": 25,
+      "y": 17
+    },
+    {
+      "type": "gem",
+      "element": "water",
+      "x": 19,
+      "y": 16
+    },
+    {
+      "type": "gem",
+      "element": "earth",
+      "x": 36,
+      "y": 16
     },
     {
       "type": "exit",

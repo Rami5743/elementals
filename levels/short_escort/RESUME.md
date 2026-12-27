@@ -7,10 +7,10 @@ and Fire in his lava seat (the only key of gate 3), Earth is the only tall body 
 be gate 1's doorstop, Air must be the one who lets go, and Earth holds gate 2.
 
 ## Passes
-check: no problems, 24.8 s; shortcuts 1, 3, 4 fail for the right reason.
+check: no problems, 26.4 s, 4/4 gems, all four shortcuts fail for the right reason; recovery.mjs 4/4.
 
 ## Fails
-Shortcut 2 fails for the wrong reason (`air could not reach x=2.2`): script bug. No gems yet.
+Nothing. Still to write: NOTES.md, meta.json, hints, novelty, build + catalog.
 
 ## Next
-Gems, par 3000, fix shortcut 2, NOTES.md, meta.json, recovery.mjs, novelty, build + catalog.
+NOTES.md + meta.json + hints, then novelty, build, catalog, final push.
