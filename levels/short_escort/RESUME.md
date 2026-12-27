@@ -1,17 +1,16 @@
 # Short Escort — resume
 
 ## Design
-Two gates on one light plate come down onto whoever stands under them and stop at that height (30 px
-for Fire/Water/Earth/stone, 28 for Air/crate), so only the no-taller may follow. Water holds the lake
-frozen from a pad Fire unseals; the crate must be gate 1's doorstop with Air last behind it, Earth gate
-2's, and the stone and crate end on the sludge-sill exit gate's two plates.
+When the plate is let go both gates on it come down onto whoever stands under them, and nothing taller
+than that doorstop may follow (Air and the crate 28 px, everyone else 30). With Water pinned on her pad
+and Fire in his lava seat (the only key of gate 3), Earth is the only tall body free, so the crate must
+be gate 1's doorstop, Air must be the one who lets go, and Earth holds gate 2.
 
 ## Passes
-`node kit.mjs check short_escort`: no problems, solved in 32.8 s; plate off the wall, pad and exit gate on a step so objects cannot be lost (no gems or shortcuts yet).
+check: no problems, 24.8 s; shortcuts 1, 3, 4 fail for the right reason.
 
 ## Fails
-Nothing in check. Open design issue: the two ? notes (a player can hold the plate while another is the
-doorstop, then walk over and follow) mean the crate/Air escort may not be forced.
+Shortcut 2 fails for the wrong reason (`air could not reach x=2.2`): script bug. No gems yet.
 
 ## Next
-Close the hold-and-walk-over route, add gems, shortcuts, recovery.mjs, NOTES.md, meta.json.
+Gems, par 3000, fix shortcut 2, NOTES.md, meta.json, recovery.mjs, novelty, build + catalog.
