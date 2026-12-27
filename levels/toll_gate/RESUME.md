@@ -1,15 +1,19 @@
 # RESUME — toll_gate
 
 ## Design
-A seesaw whose right half lies in a one-tile crawl and whose left half can only sink is a gate that
-lets a walker through only if the right pan outweighs (or ties) the toll on the left pan. Earth + Air
-move a stone and their own weights between toll pans so that each can pay the other's toll.
+A seesaw lying across a one-tile crawl is a gate: its crawl half rises and fills the crawl whenever
+the pan on the other side (the toll) is heavier than what stands on the crawl half, so you pass only
+by outweighing the toll, with your partner's weight added. Earth + Air pay a stone's toll of 3
+together, Earth then sets the same stone as the toll (and key) of the second gate, and Air flies round
+on breezes to make up his weight from the far end.
 
 ## What passes
-Design written (DESIGN.md). level.json validates (kit show: no problems). Planks pass through rock and only bodies stop them (kit source), so the design uses full 32 px travel.
+`node kit.mjs check toll_gate`: no problems, solved in 14.1 s, both players needed.
+Facts learned: seesaw planks pass through rock (only bodies stop them); validation needs the plank's
+row open, so crawl-pan rows are plugged with input-less doors (no tunnel under a raised pan).
 
 ## What fails
-Nothing built yet.
+Too short: 14.1 s (< 20 s floor). No NOTES.md, no shortcuts, no gems, no recovery.mjs yet.
 
 ## Next
-Write solution.mjs: stack Earth+Air on crawl A's outer tile, Earth pushes stone off toll A, Air follows, Air rides breeze to crawl B outer tile, Earth crosses gate B.
+Add a real extra phase (not walking), then shortcuts, gems, NOTES.md, recovery.mjs, novelty.
