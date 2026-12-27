@@ -1,4 +1,4 @@
-import { IN_RIGHT, TILE, go, leap, until, waitFlag, climbOnto } from '../../kit.mjs';
+import { IN_RIGHT, IN_JUMP, TILE, go, jump, leap, until, waitFlag, climbOnto } from '../../kit.mjs';
 
 const d = (c, id) => c.ent(id).s.d;          // seesaw tip: 0 = level
 const stoneX = (c) => c.ent('stone').s.x / TILE;
@@ -6,6 +6,8 @@ const px = (c, el) => c.player(el).x / TILE;
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
+  yield* go(c, 1);                                     // gem: a jump into the corner of the start room
+  yield* jump(c, 0);
   // Gate A: the stone on the far pan weighs 3. Earth (2) needs Air (1) on the near pan with him.
   yield* go(c, 8);
   yield* leap(c, 9);                                   // up onto the raised near end of the pan
@@ -21,7 +23,7 @@ const earth = function* (c) {
   yield* until(c, () => px(c, 'air') > 17.6, 0, 1200, 'Air through gate A and off toll A');
   yield* leap(c, 15);
   c.flag('breezeOn');
-  yield* until(c, () => c.player('air').y < 5.6 * TILE && px(c, 'air') > 20.5, 0, 900, 'Air along the corridor');
+  yield* until(c, () => c.player('air').y < 3.6 * TILE && px(c, 'air') > 20.5, 0, 900, 'Air along the corridor');
   yield* go(c, 17.5);
   yield* until(c, () => stoneX(c) >= 20 && Math.abs(c.ent('stone').s.vx ?? 0) < 0.01, 0, 900, 'stone to settle on toll B');
   // Gate B: the stone is now its toll (and the key that opens its crawl). Earth needs Air at the far end.
@@ -60,12 +62,17 @@ const air = function* (c) {
   yield* climbOnto(c, 'earth');
   yield* until(c, () => px(c, 'earth') > 10.5, 0, 900, 'Earth into the crawl');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'Air landing on the pan');
+  yield* go(c, 3);                                     // gem: high over the start room, while Earth works
+  yield* jump(c, 0);
   yield* waitFlag(c, 'tollAClear');
   yield* go(c, 18);
   yield* waitFlag(c, 'breezeOn');
   yield* until(c, () => c.ent('breezeM').s.on === 1, 0, 300, 'the breeze to start');
   yield* go(c, 19);
-  yield* until(c, () => c.me.y < 5.6 * TILE, 0, 600, 'the breeze to lift Air to the corridor');
+  yield* until(c, () => c.me.y < 3.6 * TILE, 0, 600, 'the breeze to lift Air to the corridor');
+  yield* go(c, 22);
+  // off the end of the corridor and glide over the gap to the column above gate B
+  yield* until(c, () => c.me.grounded === 1 && c.tx > 23.5, IN_RIGHT | IN_JUMP, 600, 'the glide over the gap');
   yield* go(c, 27);
   yield* until(c, () => c.me.grounded === 1 && c.me.y > 13 * TILE, 0, 600, 'Air landing on gate B');
   yield* waitFlag(c, 'earthInCrawlB');
