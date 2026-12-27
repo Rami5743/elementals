@@ -117,12 +117,12 @@ const air = [
   },
   {
     say: "Keeping Fire's home from its exit cell",
-    done: (c) => inCell(c.me, 2) || inCell(P(c, 'water'), 1) || inCell(P(c, 'fire'), 2) || inCell(c.me, 33),
+    done: (c) => inCell(c.me, 2) || inFireHome(P(c, 'water')) || inCell(P(c, 'fire'), 2) || inCell(c.me, 33),
     *run(c) { yield* dropInto(c, 2); },
   },
   {
     say: 'Waiting for Water to take the water cell, then jumping out alone',
-    done: (c) => ((inCell(P(c, 'water'), 1) || inCell(P(c, 'fire'), 2)) && !inFireHome(c.me)) || inCell(c.me, 33),
+    done: (c) => ((inFireHome(P(c, 'water')) || inCell(P(c, 'fire'), 2)) && !inFireHome(c.me)) || inCell(c.me, 33),
     *run(c) {
       yield* until(c, () => inCell(P(c, 'water'), 1), 0, FOREVER, 'Water in the water cell');
       yield* wait(c, 10);
@@ -142,6 +142,10 @@ const water = [
     say: "Relieving Air in Fire's home, from its water cell",
     done: (c) => inCell(c.me, 1) || inCell(P(c, 'fire'), 2),
     *run(c) {
+      if (inFireHome(c.me)) { // already in the pit (in the exit cell): step over into the water cell
+        yield* until(c, () => inCell(c.me, 1), IN_LEFT, 300, 'Water over into the water cell');
+        return;
+      }
       yield* until(c, () => inCell(P(c, 'air'), 2), 0, FOREVER, "Air to keep Fire's home");
       yield* dropInto(c, 1);
     },
