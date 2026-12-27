@@ -19,14 +19,10 @@ Five rooms in a row, R0 (start) to R4 (exits), joined by four gates over sludge 
 - Somebody (Fire, in the intended run) stays in R0 and throws the lever off.
 
 ## Forced order (checked by an abstract BFS solver: 22 moves, no dead state)
-1. Water and Earth go through G1 (the lever holds it). 2. Fire throws the lever OFF: G1 shuts with him inside.
-3. Earth stands on his plate (G2 opens). 4. Water goes to R2 and sits: G1 opens, Fire comes to R2.
-5. Water stands up and Earth steps off: now nothing is held and the hush opens — Fire alone goes through.
-6. Earth steps back on: G2 and G4 open (hush shuts); Fire goes into R4 and Water into R3? No: Water cannot (hush shut) —
-   Fire goes on into R4 and sits: G4 and G2 are held from the far side.
-7. Earth steps off; Fire's seat still keeps the hush shut, so Fire stands up: silence again; Water and Earth cross the hush.
-8. Fire sits again: G4 opens; Water and Earth go into R4. Fire stands, everyone home.
-(The exact order of 5–8 is what the solver prints; the script will follow it.)
+Water and Earth through G1; Fire throws the lever off (shut in); Earth on his plate; Water sits (G1 opens, Fire
+comes through to R2); Water stands and Earth steps off (silence): Fire and Water through the hush; Earth back on
+(G4): Fire into R4 and sits, Water home; Earth off and through G2 (Fire's seat holds it); Fire stands (silence):
+Earth through the hush; Fire sits (G4): Earth home; Fire stands and goes home. The built level follows this; see NOTES.md.
 
 ## Twist
 The lever that opened the way in is what keeps the hush shut: it has to be thrown OFF, by somebody who shuts

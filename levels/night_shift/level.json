@@ -10,7 +10,12 @@
       "earth"
     ]
   ],
-  "parTicks": 3600,
+  "parTicks": 3000,
+  "hints": [
+    "The middle gate is wired to every lever, plate and seat in the level, the lever by the start included: it opens only while none of them is held.",
+    "Somebody has to throw the lever off, and it shuts them in. Only Water's seat opens that gate from the far side, and Water reaches her seat only through a gate Earth's plate holds. So who stays behind?",
+    "Fire throws the lever. Later, Fire goes through the middle gate alone the moment Water stands up and Earth steps off, and sits in his seat past the last gate to hold it for the others. He stands up again to let Earth through the middle."
+  ],
   "tiles": [
     "########################################",
     "########################################",
