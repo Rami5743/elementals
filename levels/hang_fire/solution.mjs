@@ -14,7 +14,7 @@ function* rideUp(c) {
 /** Air: step into the shaft at x=11 from beside it and sink straight down, gliding with no direction. */
 function* glideDown(c, from) {
   const dir = from < 11 ? IN_RIGHT : IN_LEFT;
-  yield* go(c, from, { noHop: true });
+  if (Math.abs(c.tx - from) > 0.3) yield* go(c, from, { noHop: true });
   yield* until(c, () => c.me.grounded === 0, dir, 60, 'Air into the shaft');
   yield* wait(c, 9);               // past coyote time, or the press is a jump
   yield* until(c, () => c.me.grounded === 1, IN_JUMP, 1200, 'Air to sink down the shaft');
@@ -37,11 +37,14 @@ const air = function* (c) {
   // 2. back up, over the hole to the turbine: the thermal for Fire, and wind in the shaft
   yield* go(c, 3);
   yield* rideUp(c);
-  yield* until(c, () => c.flag && c.has('fireOnBank'), 0, 3000, 'Fire on the bank');
+  yield* go(c, 8);
+  yield* jump(c, 0, { hold: 30 });   // gem high in the gallery
+  yield* until(c, () => c.has('fireOnBank'), 0, 3000, 'Fire on the bank');
   yield* go(c, 9.5);
   yield* jump(c, 1, { hold: 12, steerUntil: 12.5 });
   yield* go(c, 13);
-  yield* go(c, 12.2, { noHop: true, tol: 3 });
+  yield* until(c, () => c.tx <= 12.2, IN_LEFT, 120, 'Air off the turbine');
+  yield* wait(c, 4);
   // 3. wait for the wind in the shaft to drop and for Fire to be home at his door, then down again
   yield* until(c, () => !on(c, 'shaftwind') && open(c, 'hatch') > 30 && c.has('fireBack'), 0, 3000, 'calm, hatch, Fire');
   yield* glideDown(c, 12.2);
@@ -57,6 +60,8 @@ const fire = function* (c) {
   // 2. when the thermal blows, walk (don't jump) off the bank and drift across the keys
   yield* until(c, () => on(c, 'thermal'), 0, 3000, 'the thermal');
   yield* until(c, () => c.me.grounded === 1 && c.tx > 35, IN_RIGHT, 600, 'Fire across the pit');
+  yield* go(c, 37);
+  yield* jump(c, 0, { hold: 30 });   // gem over the far bank
   // 3. home along the lava, under the bank, to the far side of his door
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, IN_LEFT, 300, 'Fire into the lava');
   yield* go(c, 17);
