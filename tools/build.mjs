@@ -8,6 +8,13 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const LEVELS = path.join(ROOT, 'levels');
 const fast = process.argv.includes('--fast');
 
+// The page dates every level from git history. In a shallow clone that history is cut off, and
+// every level would be dated by the oldest commit the clone holds, so refuse to build there.
+if (execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8' }).trim() === 'true') {
+  console.error('build.mjs: this clone is shallow, so level dates would be wrong. Run `git fetch --unshallow origin` first.');
+  process.exit(1);
+}
+
 const ELEMENT_ICON = { fire: '🔥', water: '💧', earth: '🪨', air: '🌬️' };
 const CHALLENGE = {
   mind: { label: 'Puzzle', note: 'Thinking, not reflexes: the moves are comfortable.' },
