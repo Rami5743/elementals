@@ -8,7 +8,7 @@ and LONG again with Water in her pool, so it parks on the plate holding the oute
 carries the stone from the shelf up the one-way crags to the two-tile hatch on the crest twice.
 
 ## What passes
-check: solved in 28.0 s, all four essential, no deaths.
+check: solved in 27.6 s, all four essential, no deaths. Far run is all slope with a gale over its top two cells (nobody can park the stone on flat ground there).
 
 ## What fails
 No gems yet; par not set (needs 3600); no shortcuts, recovery.mjs, NOTES, meta yet.

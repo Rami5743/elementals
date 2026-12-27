@@ -120,14 +120,13 @@ const water = function* (c) {
   yield* go(c, 34.2, { tol: 3 });
   yield* hop(c, 30, toward(32, 6));
   yield* go(c, 27.3, { tol: 3 });
-  yield* hop(c, 14, toward(25, 0));               // over the drop
-  yield* go(c, 24);                               // into the pool: the long throw parks against her
+  yield* hop(c, 14, toward(25, 0));               // over the drop, down into the pool
+  yield* go(c, 25);                               // the long throw parks against her, on the last slope cell
   c.flag('catching');
   const home = (e) => c.player(e).inDoor === 1;
   yield* until(c, () => home('fire') && home('earth') && home('air'), 0, FOREVER, 'the others home');
-  yield* go(c, 25.3, { tol: 3 });
-  yield* hop(c, 14, toward(27, 0));               // back over the drop
-  yield* go(c, 28);                               // her own door on the deck
+  yield* hop(c, 20, toward(27.4, 0));             // back over the drop onto the deck
+  yield* go(c, 29);                               // her own door
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
