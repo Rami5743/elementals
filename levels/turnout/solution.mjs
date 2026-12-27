@@ -5,15 +5,15 @@
 // throws the points back to fetch Fire and forward again to send him on.
 import { IN_DOWN, TILE, go, until, wait, waitFlag } from '../../kit.mjs';
 
-const tileX = (c, who) => c.player(who).x / TILE;
-const tileY = (c, who) => c.player(who).y / TILE;
-const landed = (c, who, row) => c.player(who).grounded === 1 && Math.abs(c.player(who).y + 30 - row * TILE) < 2;
-const open = (c, id) => { const e = c.ent(id); return e.s.open >= Math.max(e.def.w, e.def.h) - 2; };
-const shut = (c, id) => c.ent(id).s.open === 0;
-const frozen = (c, id) => c.ent(id).s.on === 1;
+export const tileX = (c, who) => c.player(who).x / TILE;
+export const tileY = (c, who) => c.player(who).y / TILE;
+export const landed = (c, who, row) => c.player(who).grounded === 1 && Math.abs(c.player(who).y + 30 - row * TILE) < 2;
+export const open = (c, id) => { const e = c.ent(id); return e.s.open >= Math.max(e.def.w, e.def.h) - 2; };
+export const shut = (c, id) => c.ent(id).s.open === 0;
+export const frozen = (c, id) => c.ent(id).s.on === 1;
 
 /** Walk to x and fall through whatever hole is there, until standing on row `floor`. */
-function* dropTo(c, x, floor, what) {
+export function* dropTo(c, x, floor, what) {
   yield* go(c, x);
   yield* until(c, () => landed(c, c.me.element, floor), 0, 300, what);
 }
@@ -22,9 +22,7 @@ function* dropTo(c, x, floor, what) {
  * pool while Fire holds the gate from home, down through it onto the heavy plate; then the keeper
  * of both trapdoors: off the plate whenever somebody must drop out of the box, on whenever
  * somebody must drop through the gate. */
-export const earth = function* (c) {
-  yield* dropTo(c, 15, 9, 'the box');
-  yield* dropTo(c, 16.5, 13, 'the hub, through the open hatch');
+function* earthFromHub(c) {
   yield* go(c, 27);                                                        // wait in front of S1
   c.flag('earthAtS1');
   yield* until(c, () => open(c, 's1') && frozen(c, 'p1') && open(c, 'gate'), 0, 3000, 'S1, ice on P1 and the gate');
@@ -32,7 +30,8 @@ export const earth = function* (c) {
   yield* dropTo(c, 35.5, 20, 'the exit room, through the gate');
   yield* go(c, 30);                                                        // the heavy plate
   c.flag('earthHp');
-  yield* waitFlag(c, 'fireInBox');
+}
+function* earthFromRelease(c) {
   yield* go(c, 31);                                                        // let go: the hatch opens under Fire
   yield* waitFlag(c, 'fireOnGate');
   yield* go(c, 30);                                                        // hold: the gate opens under Fire
@@ -43,13 +42,24 @@ export const earth = function* (c) {
   yield* go(c, 30);                                                        // hold: the gate opens under Water
   yield* waitFlag(c, 'waterHome');
   yield* go(c, 31);                                                        // home
-};
+}
+function* earthToPlate(c) {
+  yield* dropTo(c, 15, 9, 'the box');
+  yield* dropTo(c, 16.5, 13, 'the hub, through the open hatch');
+  yield* earthFromHub(c);
+}
+export const earth = Object.assign(function* (c) {
+  yield* earthToPlate(c);
+  yield* waitFlag(c, 'fireInBox');
+  yield* earthFromRelease(c);
+}, {
+  toPlate: earthToPlate,
+  fromRelease: earthFromRelease,
+  rest: function* (c) { yield* earthFromHub(c); yield* waitFlag(c, 'fireInBox'); yield* earthFromRelease(c); },
+});
 
 /** Water: over the near pool behind Earth, into the box, and the signalman from then on. */
-export const water = function* (c) {
-  yield* until(c, () => tileX(c, 'earth') > 11.5, 0, 600, 'earth into the tunnel');
-  yield* dropTo(c, 15, 9, 'the box');
-  yield* go(c, 14);                                                        // beside the pad (OFF)
+function* waterAtPad(c) {
   yield* waitFlag(c, 'earthAtS1');
   yield* waitFlag(c, 'fireSeated');
   yield* go(c, 13);                                                        // ON: P1 ice, S1 open; P2 thaws
@@ -70,7 +80,13 @@ export const water = function* (c) {
   yield* until(c, () => landed(c, 'water', 20), 0, 600, 'the gate to open under her');
   yield* go(c, 33);
   c.flag('waterHome');
-};
+}
+export const water = Object.assign(function* (c) {
+  yield* until(c, () => tileX(c, 'earth') > 11.5, 0, 600, 'earth into the tunnel');
+  yield* dropTo(c, 15, 9, 'the box');
+  yield* go(c, 14);                                                        // beside the pad (OFF)
+  yield* waterAtPad(c);
+}, { rest: waterAtPad });
 
 /** Fire: home on the lava seat while Earth goes over, then into the box, out of it, and over. */
 export const fire = function* (c) {
