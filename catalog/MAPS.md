@@ -22799,3 +22799,54 @@ Entities:
   X  exit_18      exit       at (4,18)  earth
   X  exit_19      exit       at (3,18)  air
 ```
+
+## Turnout (`turnout`) — 3p, core `two-trapdoors-on-one-key-a-pool-apart`
+
+```
+Turnout (turnout) for fire+water+earth
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########...........^####################
+ 2  ########.##########^####################
+ 3  #..........########^####################
+ 4  #..........########^####################
+ 5  #.p..@.@.@......###^####################
+ 6  ##L############.###^####################
+ 7  #############.....#^####################
+ 8  #############p....#^####################
+ 9  #############W##DD#^####################
+10  #############......^........############
+11  #############...............############
+12  #############*..............D....#######
+13  #########################=###WWW.......#
+14  #########################.######.......#
+15  #########################.............*#
+16  #########################WWWWWWW###DD###
+17  #############################.........*#
+18  #############################..X.X...X.#
+19  #############################.pX.X...X.#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (5,5)  water (7,5)  earth (9,5)
+Entities:
+  f  pad          freezepad  at (13,8)  -> p1
+  p  sig          plate      at (13,8)  -> s1
+  W  p1           pool       at (29,13)  3x1  <- pad  duration 120
+  D  s1           door       at (28,12)  <- sig
+  p  seat         plate      at (2,5)  -> gate, hatch
+  p  hp           plate      at (30,19)  -> gate, hatch  weight heavy
+  D  gate         door       at (35,16)  2x1  <- seat, hp
+  D  hatch        door       at (16,9)  2x1  <- seat, hp  invert
+  ^  draught      fan        at (19,1)  1x10  strength 2.7
+  *  gemEarth     gem        at (13,12)  earth
+  *  gemWater     gem        at (38,15)  water
+  *  gemFire      gem        at (38,17)  fire
+  "  sign_12      sign       at (1,3)  "The seat opens the far trapdoor, shuts the box."
+  "  sign_13      sign       at (30,17)  "This plate works like the seat."
+  X  exit_14      exit       at (31,18)  earth
+  X  exit_15      exit       at (33,18)  water
+  X  exit_16      exit       at (37,18)  fire
+```

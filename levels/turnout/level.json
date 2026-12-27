@@ -1,0 +1,191 @@
+{
+  "id": "turnout",
+  "name": "Turnout",
+  "order": 506,
+  "description": "Two trapdoors, one key: whenever one of them can open, the other can't.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth"
+    ]
+  ],
+  "parTicks": 3000,
+  "hints": [
+    "Watch the trapdoor in the box while Fire sits on his seat, and the one in the far hall.",
+    "Both trapdoors answer to Fire's seat and to the heavy plate under the far one. Whenever either is held, the far one is open and the box is shut.",
+    "Earth goes through the box before Fire sits, and through the far trapdoor while he sits. After that Earth lets go for whoever is waiting in the box and holds on for whoever is waiting on the far trapdoor."
+  ],
+  "tiles": [
+    "########################################",
+    "########............####################",
+    "########.##########.####################",
+    "#..........########.####################",
+    "#..........########.####################",
+    "#...............###.####################",
+    "##L############.###.####################",
+    "#############.....#.####################",
+    "#############.....#.####################",
+    "#############W##..#.####################",
+    "#############...............############",
+    "#############...............############",
+    "#############....................#######",
+    "#########################=###WWW.......#",
+    "#########################.######.......#",
+    "#########################..............#",
+    "#########################WWWWWWW###..###",
+    "#############################..........#",
+    "#############################..........#",
+    "#############################..........#",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "fire": [
+      5,
+      5
+    ],
+    "water": [
+      7,
+      5
+    ],
+    "earth": [
+      9,
+      5
+    ]
+  },
+  "entities": [
+    {
+      "id": "pad",
+      "type": "freezepad",
+      "x": 13,
+      "y": 8,
+      "targets": [
+        "p1"
+      ]
+    },
+    {
+      "id": "sig",
+      "type": "plate",
+      "x": 13,
+      "y": 8,
+      "targets": [
+        "s1"
+      ]
+    },
+    {
+      "id": "p1",
+      "type": "pool",
+      "x": 29,
+      "y": 13,
+      "w": 3,
+      "duration": 120
+    },
+    {
+      "id": "s1",
+      "type": "door",
+      "x": 28,
+      "y": 12,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "seat",
+      "type": "plate",
+      "x": 2,
+      "y": 5,
+      "targets": [
+        "gate",
+        "hatch"
+      ]
+    },
+    {
+      "id": "hp",
+      "type": "plate",
+      "x": 30,
+      "y": 19,
+      "weight": "heavy",
+      "targets": [
+        "gate",
+        "hatch"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "door",
+      "x": 35,
+      "y": 16,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "hatch",
+      "type": "door",
+      "x": 16,
+      "y": 9,
+      "w": 2,
+      "h": 1,
+      "invert": true
+    },
+    {
+      "id": "draught",
+      "type": "fan",
+      "x": 19,
+      "y": 1,
+      "w": 1,
+      "h": 10,
+      "strength": 2.7
+    },
+    {
+      "id": "gemEarth",
+      "type": "gem",
+      "element": "earth",
+      "x": 13,
+      "y": 12
+    },
+    {
+      "id": "gemWater",
+      "type": "gem",
+      "element": "water",
+      "x": 38,
+      "y": 15
+    },
+    {
+      "id": "gemFire",
+      "type": "gem",
+      "element": "fire",
+      "x": 38,
+      "y": 17
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 3,
+      "text": "The seat opens the far trapdoor, shuts the box."
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 17,
+      "text": "This plate works like the seat."
+    },
+    {
+      "type": "exit",
+      "element": "earth",
+      "x": 31,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "water",
+      "x": 33,
+      "y": 18
+    },
+    {
+      "type": "exit",
+      "element": "fire",
+      "x": 37,
+      "y": 18
+    }
+  ]
+}
