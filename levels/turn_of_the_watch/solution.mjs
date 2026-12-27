@@ -10,7 +10,7 @@
 //
 // Written as each player's steps (companions): every step reads the game, so the same steps play
 // as computer partners and pick up after any mistake (recovery.mjs uses that).
-import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, go, jump, until, wait } from '../../kit.mjs';
+import { FOREVER, IN_DOWN, IN_JUMP, IN_LEFT, IN_RIGHT, TILE, climbOnto, go, jump, runJump, until, wait } from '../../kit.mjs';
 
 const SIZE = { fire: [22, 30], water: [22, 30], air: [20, 28], earth: [26, 30] };
 export const P = (c, el) => c.player(el);
@@ -168,13 +168,94 @@ const water = [
 
 export const companions = { fire, water, air };
 
+// ---- shortcuts that must fail -----------------------------------------------------------------
+const idle = function* (c) { for (;;) yield 0; };
+/** The crawl, either way (Air only). */
+export function* crawl(c, dir) {
+  const [from, to] = dir < 0 ? [27, 21] : [21, 27];
+  yield* go(c, from);
+  yield* until(c, () => feet(c.me) > 15 * TILE, IN_DOWN, 60, 'Air to drop through the grating');
+  yield* until(c, () => Math.abs(c.me.vy) < 0.01 && feet(c.me) >= 17 * TILE - 1, 0, 120, 'Air on the mist');
+  yield* go(c, to);
+  yield* jump(c, 0);
+  yield* until(c, () => onFloor(c.me), 0, 120, 'Air back on the floor');
+}
+/** Try to get past a door whether or not it is fully open, and give up after a while. */
+function* barge(c, x, dir, max = 900) {
+  const id = DOORS.find((d) => d[0] === x)[1];
+  yield* go(c, x - dir * 1.2, { tol: 4 });
+  yield* until(c, () => c.ent(id).s.open >= 20, 0, max, 'the door at ' + x + ' to open at all');
+  yield* jump(c, dir, { hold: 14, steerUntil: x + dir * 1.6 });
+  if ((c.tx - x) * dir < 0.5) throw new Error(`${c.me.element} could not get past the door at ${x}`);
+}
+
+// 1. Air keeps Fire's home only long enough to let nobody through, and comes home by the crawl
+//    without waiting for Water: then nobody holds the east gate when Fire wants to go west.
+const airSkipsTheHandover = function* (c) {
+  yield* crawl(c, -1);
+  yield* dropInto(c, 2);
+  yield* wait(c, 30);
+  yield* jump(c, 1, { steerUntil: 4 });
+  yield* travel(c, 21); // the west gate is open: Fire keeps Air's home
+  yield* crawl(c, 1);
+  yield* dropInto(c, 33);
+};
+const fireGoesHomeAnyway = function* (c) {
+  yield* dropInto(c, 34);
+  yield* until(c, () => inCell(P(c, 'air'), 33), 0, 3000, 'Air to come home');
+  yield* climbOut(c, 'air', -1, 31.5);
+  yield* barge(c, 25, -1);
+  yield* travel(c, 2);
+};
+const waterFollowsFire = function* (c) {
+  yield* until(c, () => onFloor(P(c, 'fire')) && P(c, 'fire').x < 32 * TILE, 0, 4000, 'Fire out of the pit');
+  yield* barge(c, 25, -1, 1500);
+  yield* travel(c, 17);
+};
+
+// 2. Water does not keep Fire's home: she holds the east gate up on her head at the edge of its
+//    sludge, so that Fire can come through it later without anyone in his home.
+const waterHoldsTheGate = function* (c) {
+  yield* until(c, () => inCell(P(c, 'air'), 2), 0, 3000, "Air to keep Fire's home");
+  // from the east side: her left edge 4 px over the sludge, under the door
+  yield* go(c, 26.6, { tol: 2 });
+  for (let i = 0; i < 200 && c.me.x > 26 * TILE - 4; i++) { yield IN_LEFT; for (let k = 0; k < 8; k++) yield 0; }
+  yield* idle(c);
+};
+const airLeavesForTheCrawl = function* (c) {
+  yield* crawl(c, -1);
+  yield* dropInto(c, 2);
+  yield* until(c, () => P(c, 'water').x <= 26 * TILE - 3 && P(c, 'water').grounded === 1 && Math.abs(P(c, 'water').vx) < 0.01, 0, 3000, 'Water under the gate');
+  yield* jump(c, 1, { steerUntil: 4 });
+  yield* travel(c, 21);
+  yield* crawl(c, 1);
+  yield* dropInto(c, 33);
+};
+
+// 3. Fire rides on Air's head down the crawl.
+const fireRidesAir = function* (c) {
+  yield* runJump(c, 37, 35.3, 31.5); // over Air's home
+  yield* go(c, 30);
+  yield* climbOnto(c, 'air');
+  yield* idle(c);
+};
+const airCarriesFire = function* (c) {
+  yield* until(c, () => Math.abs(P(c, 'fire').y + 30 - c.me.y) < 3, 0, 900, 'Fire on her head');
+  yield* crawl(c, -1);
+  yield* idle(c);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'air'],
       companions,
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Air leaves Fire\'s home before Water takes over, and comes home by the crawl', scripts: { fire: fireGoesHomeAnyway, water: waterFollowsFire, air: airSkipsTheHandover } },
+        { name: 'Water holds the east gate on her head instead of keeping Fire\'s home', scripts: { fire: fireGoesHomeAnyway, water: waterHoldsTheGate, air: airLeavesForTheCrawl } },
+        { name: 'Fire rides on Air\'s head through the mist crawl', scripts: { fire: fireRidesAir, water: idle, air: airCarriesFire }, maxTicks: 1500 },
+      ],
     },
   ],
   roles: {
