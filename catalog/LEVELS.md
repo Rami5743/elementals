@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 409 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 410 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (139)
+## 2 players — this repo (140)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -583,6 +583,10 @@ Totals: 79 campaign levels, 409 in this repo, of which 11 now ship in the campai
   - idea: one freezer for two lakes, who can change from one lake's cell to the other only while something heavy stands on the plate between them.
   - ideas: freezer-changes-cells-only-on-the-middle-weight, freeing-the-stone-shuts-in-the-freezer, keel-only-a-float-can-press
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:pool-timed opt:wide-door tile:sludge tile:water
+- **Hang Fire** `hang_fire` (2p: fire+air) core=`slow-falls-keyed-crosswise-and-one-wind-allows-one-at-a-time` challenge=motor par=3600
+  - idea: each player's slow fall holds the other one's key, and the one wind that makes Fire's fall slow forbids Air's. Air gliding straight down sinks through a column of plates that holds Fire's door; Fire walking off a bank into a thermal drifts through a plate that latches the hatch over Air's home. One turbine runs the thermal *and* a wind up Air's shaft, so the two slow falls can never share a clock.
+  - ideas: slow-fall-is-the-partners-key, warm-air-forbids-the-glide, hover-is-the-sand-glass, timed-window, twist-order
+  - features: ent:door ent:fan ent:plate ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:latch opt:required:2 opt:turbine-timed tile:lava tile:one-way
 
 ## 2 players — campaign (34)
 

@@ -8271,6 +8271,43 @@
   ]
  },
  {
+  "id": "hang_fire",
+  "name": "Hang Fire",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "motor",
+  "core": "slow-falls-keyed-crosswise-and-one-wind-allows-one-at-a-time",
+  "ideas": [
+   "slow-fall-is-the-partners-key",
+   "warm-air-forbids-the-glide",
+   "hover-is-the-sand-glass",
+   "timed-window",
+   "twist-order"
+  ],
+  "order": 503,
+  "line": "each player's slow fall holds the other one's key, and the one wind that makes Fire's fall slow forbids Air's. Air gliding straight down sinks through a column of plates that holds Fire's door; Fire walking off a bank into a thermal drifts through a plate that latches the hatch over Air's home. One turbine runs the thermal *and* a wind up Air's shaft, so the two slow falls can never share a clock.",
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:hang-time",
+   "opt:fan:lifts-air",
+   "opt:latch",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:one-way"
+  ]
+ },
+ {
   "id": "hard_hat",
   "name": "Hard Hat",
   "source": "mine",

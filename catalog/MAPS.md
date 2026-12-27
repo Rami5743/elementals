@@ -22642,3 +22642,60 @@ Entities:
   X  exitW        exit       at (32,10)  water
   X  exitA        exit       at (30,10)  air
 ```
+
+## Hang Fire (`hang_fire`) — 2p, core `slow-falls-keyed-crosswise-and-one-wind-allows-one-at-a-time`
+
+```
+Hang Fire (hang_fire) for fire+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #^......*......#########################
+ 2  #^.............#########################
+ 3  #^...........T.#########################
+ 4  #^#########^############################
+ 5  #^#########^############################
+ 6  #^#########^############################
+ 7  #^#########^############################
+ 8  #^#########^############################
+ 9  #^#########^###.......^^^^^^^^^^^^^....#
+10  #^#########^###.......^^^^^^^^^^^^^....#
+11  #^#########^###.......^^^^^^^^^^^^^....#
+12  #^#########^###.......^^^^^^^^^^^^^....#
+13  #^#########^#X#.......^^^^pppppppp^..*.#
+14  #^........#^#X#.......###^^^^^^^^^^....#
+15  #^........#^#=#.....#####^^^^^^^^^^....#
+16  #^.@...@...^.D......#####^^^^^^^^^^#####
+17  #####X##########..#######^^^^^^^^^^#####
+18  #####X##########.........^^^^^^^^^^#####
+19  #########################LLLLLLLLLL#####
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): fire (7,16)  air (3,16)
+Entities:
+  p  band4        plate      at (11,4)  -> fdoor
+  p  band5        plate      at (11,5)  -> fdoor
+  p  band6        plate      at (11,6)  -> fdoor
+  p  band7        plate      at (11,7)  -> fdoor
+  p  band8        plate      at (11,8)  -> fdoor
+  p  band9        plate      at (11,9)  -> fdoor
+  p  band10       plate      at (11,10)  -> fdoor
+  p  band11       plate      at (11,11)  -> fdoor
+  p  band12       plate      at (11,12)  -> fdoor
+  D  fdoor        door       at (13,16)  <- band4, band5, band6, band7, band8, band9, band10, band11, band12
+  D  hatch        door       at (5,17)  <- turbine, keys (needs 2)  latch
+  ^  breeze       fan        at (1,1)  1x16  strength 0.9
+  T  turbine      turbine    at (13,3)  -> thermal, thermal2, shaftwind, hatch  duration 420
+  ^  shaftwind    fan        at (11,4)  1x13  <- turbine  strength 1.54
+  ^  thermal      fan        at (22,9)  13x5  <- turbine  strength 1.54
+  ^  thermal2     fan        at (25,14)  10x5  <- turbine  strength 1.54
+  p  keys         plate      at (26,13)  8x1  -> hatch
+  *  gem_air      gem        at (8,1)  air
+  *  gem_fire     gem        at (37,13)  fire
+  X  exit_19      exit       at (5,17)  air
+  X  exit_20      exit       at (13,13)  fire
+  "  sign_21      sign       at (3,2)  "The turbine blows up this shaft too."
+  "  sign_22      sign       at (15,10)  "Warm air holds you at the height you left from."
+```
