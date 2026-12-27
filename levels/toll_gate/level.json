@@ -11,9 +11,9 @@
   ],
   "parTicks": 3000,
   "hints": [
-    "A gate pan rises into its crawl whenever the pan on the other side is heavier.",
-    "Everything on one pan adds up: a rider counts, and so does a partner standing at the far end.",
-    "The second gate opens only for a heavy weight on its other pan."
+    "Watch the plank under each crawl: when the pan on its other side is heavier, it rises and fills the crawl.",
+    "Everything on the crawl side adds up: a partner on your head, or a partner standing at the far end of the crawl.",
+    "The stone has to end on the second gate's pan, which also unlocks that crawl. Air flies round to its far end while Earth weighs down the first pan, and at the last gate Earth goes in first."
   ],
   "tiles": [
     "########################################",
