@@ -7,7 +7,7 @@ frozen from a pad Fire unseals; the crate must be gate 1's doorstop with Air las
 2's, and the stone and crate end on the sludge-sill exit gate's two plates.
 
 ## Passes
-`node kit.mjs check short_escort`: no problems, solved in 31.3 s (no gems yet, no shortcuts yet).
+`node kit.mjs check short_escort`: no problems, solved in 32.8 s; plate off the wall, pad and exit gate on a step so objects cannot be lost (no gems or shortcuts yet).
 
 ## Fails
 Nothing in check. Open design issue: the two ? notes (a player can hold the plate while another is the
