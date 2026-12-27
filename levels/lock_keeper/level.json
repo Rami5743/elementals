@@ -1,0 +1,176 @@
+{
+  "id": "lock_keeper",
+  "name": "Lock Keeper",
+  "order": 510,
+  "description": "Each lift comes down onto whoever holds the other one's trapdoor open.",
+  "supports": [
+    [
+      "earth",
+      "water"
+    ]
+  ],
+  "parTicks": 2700,
+  "hints": [
+    "Watch where each lift comes down.",
+    "A lift never crushes anyone: it stops on the head of whoever stands where it lands.",
+    "Whoever holds a hatch open has to let go before their lift can land, so the other one must already be down the hatch."
+  ],
+  "tiles": [
+    "########################################",
+    "#..............................#########",
+    "#..............................#########",
+    "#..............................#########",
+    "########.#################.##.##########",
+    "########.#################.##.##########",
+    "########.#################.##.##########",
+    "########.#################.##.##########",
+    "########.#################.##.##########",
+    "########.#################.##.##########",
+    "########.#################.##.##########",
+    "#..............###########.##.##########",
+    "#..............###########.##.##########",
+    "#..............###########.##.##########",
+    "#############..######......#......######",
+    "###########................#......######",
+    "###########................#......######",
+    "##########################W#####..######",
+    "################################.......#",
+    "################################.......#",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "earth": [
+      5,
+      13
+    ],
+    "water": [
+      11,
+      13
+    ]
+  },
+  "entities": [
+    {
+      "id": "lift1",
+      "type": "elevator",
+      "x": 8,
+      "y": 4,
+      "path": [
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          13
+        ]
+      ],
+      "speed": 3
+    },
+    {
+      "id": "plate1",
+      "type": "plate",
+      "x": 8,
+      "y": 13,
+      "weight": "heavy",
+      "targets": [
+        "door1"
+      ]
+    },
+    {
+      "id": "door1",
+      "type": "door",
+      "x": 13,
+      "y": 14,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "lever1",
+      "type": "lever",
+      "x": 17,
+      "y": 16,
+      "targets": [
+        "lift1"
+      ]
+    },
+    {
+      "id": "lift2",
+      "type": "elevator",
+      "x": 26,
+      "y": 4,
+      "path": [
+        [
+          26,
+          4
+        ],
+        [
+          26,
+          16
+        ]
+      ],
+      "speed": 3
+    },
+    {
+      "id": "plate2",
+      "type": "plate",
+      "x": 26,
+      "y": 16,
+      "targets": [
+        "door2"
+      ]
+    },
+    {
+      "id": "door2",
+      "type": "door",
+      "x": 32,
+      "y": 17,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "lever2",
+      "type": "lever",
+      "x": 35,
+      "y": 19,
+      "targets": [
+        "lift2"
+      ]
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 37,
+      "y": 18
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 24,
+      "y": 2
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 19,
+      "y": 15
+    },
+    {
+      "id": "sign_lift",
+      "type": "sign",
+      "x": 1,
+      "y": 11,
+      "text": "A lift never crushes: it stops on your head."
+    }
+  ]
+}

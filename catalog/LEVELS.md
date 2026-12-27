@@ -25,10 +25,10 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 417 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 418 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
-## 2 players — this repo (141)
+## 2 players — this repo (142)
 
 - **Dismount** `dismount` (2p: fire+air) core=`one-lever-that-must-be-thrown-twice-to-get-anyone-out` challenge=motor par=3600
   - idea: a jump taken from a partner's head in mid-flight, a lava channel only Fire can wade, and one lever that has to be thrown *and then thrown back*, because it drives two things that are never both useful at once.
@@ -591,6 +591,10 @@ Totals: 79 campaign levels, 417 in this repo, of which 11 now ship in the campai
   - idea: a seesaw used as a gate. One half is the floor of a one-tile crawl and the other half lies out in the open as a pan, the toll. Whenever the toll is heavier than whatever stands on the crawl half, that half rises and fills the crawl. You get through only by outweighing the far pan, a rider on your head and a partner at the far end both count, and the gate shuts again as soon as you step off.
   - ideas: plank-gate-tolls-the-walker-by-its-far-pan, key-is-your-own-toll, mass-adds-on-the-beam, twist-order
   - features: ent:boulder ent:box ent:door ent:fan ent:plate ent:seesaw opt:heavy-plate opt:rolling-boulder opt:seesaw-range opt:wide-door tile:slope
+- **Lock Keeper** `lock_keeper` (2p: earth+water) core=`each-lift-lands-on-the-one-holding-the-door-for-the-other` challenge=mind par=2700
+  - idea: at two players, a lift that comes down onto the one holding the partner's trapdoor open, so the keeper has to let the trapdoor shut before the lift will take them; then the same lock again with the roles turned round.
+  - ideas: scale-under-the-landing, twist-order, twist-undo
+  - features: ent:door ent:elevator ent:lever ent:plate opt:heavy-plate opt:wide-door tile:water
 
 ## 2 players — campaign (34)
 
