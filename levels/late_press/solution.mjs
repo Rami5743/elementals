@@ -13,10 +13,12 @@ const on = (c, id) => c.ent(id).s.on === 1;
 const gateOpen = (c) => c.ent('gate').s.open >= 30;
 
 /** Press a pocket's button, get shoved out, wait for the clock to run down, press again. */
-function* wind(c, button, door, pocketX, outX) {
+function* wind(c, button, door, pocketX, outX, whileWaiting = null) {
   yield* go(c, pocketX, { tol: 6 });
   yield* interact(c);
   yield* until(c, () => on(c, button), 0, 30, 'the clock to start');
+  yield* until(c, () => Math.abs(c.cx - (pocketX * TILE + 16)) > 24 && c.me.grounded === 1, 0, 60, 'the pocket door to shove me out');
+  if (whileWaiting) yield* whileWaiting(c);
   yield* until(c, () => !on(c, button), 0, 400, 'the clock to run out');
   yield* until(c, () => Math.abs(c.cx - (pocketX * TILE + 16)) < 8 || false, pocketX < outX ? IN_LEFT : IN_RIGHT, 120, 'to get back to the button');
   yield* interact(c);
@@ -28,7 +30,7 @@ const water = function* (c) {
   yield* leap(c, 4); // over the hole in the hall floor
   yield* go(c, 3, { tol: 6 }); // onto her own water, at the button
   yield* until(c, () => c.has('boardedT1'), 0, 1200, 'Fire and Earth aboard');
-  yield* wind(c, 'nl', 'w1', 3, 4.5);
+  yield* wind(c, 'nl', 'w1', 3, 4.5, function* (c) { yield* jump(c, 0); }); // her gem, over the pocket mouth
   // the ferry delivers Fire and comes home with Earth
   yield* until(c, () => c.has('earthOff'), 0, 1500, 'Earth to step off at home');
   yield* go(c, 4.5);
@@ -47,6 +49,7 @@ const fire = function* (c) {
   yield* go(c, 33);
   yield* jump(c, 1, { steerUntil: 34.5 }); // onto the step
   yield* jump(c, -1, { steerUntil: 32 }); // onto the shelf
+  yield* jump(c, 0); // his gem, under the roof
   yield* go(c, 30, { tol: 6 }); // into his lava pocket
   yield* until(c, () => c.has('boardedT2'), 0, 2000, 'Water and Earth aboard');
   yield* wind(c, 'nr', 'w2', 30, 31.5);
@@ -57,6 +60,8 @@ const fire = function* (c) {
 
 /** @type {import('../../kit.mjs').Script} */
 const earth = function* (c) {
+  yield* go(c, 9);
+  yield* jump(c, 0); // his gem
   yield* until(c, () => c.has('fireAboard'), 0, 600, 'Fire aboard');
   yield* go(c, 11); // the back seat
   c.flag('boardedT1');
