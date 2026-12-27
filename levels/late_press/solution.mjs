@@ -77,13 +77,66 @@ const earth = function* (c) {
   yield* go(c, 8);
 };
 
+// ---- shortcuts that must fail ----
+
+/** Water rides the second trip alone; Earth stays at home. */
+/** @type {import('../../kit.mjs').Script} */
+const waterAlone = function* (c) {
+  yield* leap(c, 4);
+  yield* go(c, 3, { tol: 6 });
+  yield* until(c, () => c.has('boardedT1'), 0, 1200, 'Fire and Earth aboard');
+  yield* wind(c, 'nl', 'w1', 3, 4.5);
+  yield* until(c, () => c.has('earthOff'), 0, 1500, 'Earth to step off at home');
+  yield* go(c, 4.5);
+  yield* leap(c, 7);
+  yield* go(c, 12);
+  c.flag('waterAboard');
+  c.flag('boardedT2');
+  yield* until(c, () => atFar(c), 0, 1500, 'the far stop');
+  yield* go(c, 33); // the gate does not open for her
+};
+/** @type {import('../../kit.mjs').Script} */
+const earthStaysHome = function* (c) {
+  yield* until(c, () => c.has('fireAboard'), 0, 600, 'Fire aboard');
+  yield* go(c, 11);
+  c.flag('boardedT1');
+  yield* until(c, () => atFar(c), 0, 1500, 'the far stop');
+  yield* until(c, () => atHome(c), 0, 1500, 'home again');
+  yield* go(c, 8); // home, and stays there
+  c.flag('earthOff');
+};
+
+/** Fire and Earth jump into the pit and try to climb the far wall from Earth's head. */
+/** @type {import('../../kit.mjs').Script} */
+const fireClimbsOut = function* (c) {
+  yield* until(c, () => c.bottom >= 21 * TILE - 2 && c.me.grounded === 1, IN_RIGHT, 300, 'to land in the pit');
+  yield* go(c, 22);
+  c.flag('fireInPit');
+  yield* until(c, () => c.has('earthInPit'), 0, 600, 'Earth in the pit');
+  yield* go(c, 23.5);
+  yield* jump(c, 1, { steerUntil: 25 }); // onto Earth's head
+  yield* jump(c, 1, { steerUntil: 27 }); // and at the far wall
+  yield* go(c, 38);
+};
+/** @type {import('../../kit.mjs').Script} */
+const earthIsTheLadder = function* (c) {
+  yield* until(c, () => c.has('fireInPit'), 0, 600, 'Fire in the pit');
+  yield* until(c, () => c.bottom >= 21 * TILE - 2 && c.me.grounded === 1, IN_RIGHT, 300, 'to land in the pit');
+  yield* go(c, 25);
+  c.flag('earthInPit');
+  yield* wait(c, 900);
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Water rides the second trip without Earth', scripts: { fire, water: waterAlone, earth: earthStaysHome }, maxTicks: 4000 },
+        { name: 'Fire climbs out of the pit onto the far side from Earth\'s head', scripts: { fire: fireClimbsOut, water: function* (c) { yield* wait(c, 1990); }, earth: earthIsTheLadder }, maxTicks: 2000 },
+      ],
     },
   ],
   roles: {
