@@ -22961,3 +22961,50 @@ Entities:
   X  exit_water   exit       at (37,12)  water
   X  exit_fire    exit       at (38,12)  fire
 ```
+
+## Lock Keeper (`lock_keeper`) — 2p, core `each-lift-lands-on-the-one-holding-the-door-for-the-other`
+
+```
+Lock Keeper (lock_keeper) for earth+water
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #..............................#########
+ 2  #.......................X......#########
+ 3  #..*....................X......#########
+ 4  ########E#################E##.##########
+ 5  ########.#################.##.##########
+ 6  ########.#################.##.##########
+ 7  ########.#################.##.##########
+ 8  ########.#################.##.##########
+ 9  ########.#################.##.##########
+10  ########.#################.##.##########
+11  #..............###########.##.##########
+12  #..............###########.##.##########
+13  #....@..p..@...###########.##.##########
+14  #############DD######......#......######
+15  ###########........*.......#......######
+16  ###########......l........p#......######
+17  ##########################W#####DD######
+18  ################################.....X.#
+19  ################################...l.X.#
+20  ########################################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (5,13)  water (11,13)
+Entities:
+  E  lift1        elevator   at (8,4)  <- lever1  speed 3  path (8,4)-(8,13)
+  p  plate1       plate      at (8,13)  -> door1  weight heavy
+  D  door1        door       at (13,14)  2x1  <- plate1
+  l  lever1       lever      at (17,16)  -> lift1
+  E  lift2        elevator   at (26,4)  <- lever2  speed 3  path (26,4)-(26,16)
+  p  plate2       plate      at (26,16)  -> door2
+  D  door2        door       at (32,17)  2x1  <- plate2
+  l  lever2       lever      at (35,19)  -> lift2
+  X  exit_earth   exit       at (37,18)  earth
+  X  exit_water   exit       at (24,2)  water
+  *  gem_earth    gem        at (3,3)  earth
+  *  gem_water    gem        at (19,15)  water
+  "  sign_lift    sign       at (1,11)  "A lift never crushes: it stops on your head."
+```

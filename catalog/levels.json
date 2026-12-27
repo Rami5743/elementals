@@ -10345,6 +10345,37 @@
   ]
  },
  {
+  "id": "lock_keeper",
+  "name": "Lock Keeper",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+water"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "challenge": "mind",
+  "core": "each-lift-lands-on-the-one-holding-the-door-for-the-other",
+  "ideas": [
+   "scale-under-the-landing",
+   "twist-order",
+   "twist-undo"
+  ],
+  "order": 510,
+  "line": "at two players, a lift that comes down onto the one holding the partner's trapdoor open, so the keeper has to let the trapdoor shut before the lift will take them; then the same lock again with the roles turned round.",
+  "tokens": [
+   "ent:door",
+   "ent:elevator",
+   "ent:lever",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:wide-door",
+   "tile:water"
+  ]
+ },
+ {
   "id": "lock_train",
   "name": "Lock Train",
   "source": "mine",

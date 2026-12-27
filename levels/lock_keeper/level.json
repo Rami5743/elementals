@@ -12,8 +12,8 @@
   "parTicks": 2700,
   "hints": [
     "Watch where each lift comes down.",
-    "A lift never crushes anyone: it stops on the head of whoever is under it.",
-    "Whoever holds a door has to let go before the lift can land, so the other one must be through first."
+    "A lift never crushes anyone: it stops on the head of whoever stands where it lands.",
+    "Whoever holds a hatch open has to let go before their lift can land, so the other one must already be down the hatch."
   ],
   "tiles": [
     "########################################",
@@ -30,9 +30,9 @@
     "#..............###########.##.##########",
     "#..............###########.##.##########",
     "#..............###########.##.##########",
-    "#############..######.............######",
-    "###########.......................######",
-    "###########.......................######",
+    "#############..######......#......######",
+    "###########................#......######",
+    "###########................#......######",
     "##########################W#####..######",
     "################################.......#",
     "################################.......#",
@@ -164,6 +164,13 @@
       "element": "water",
       "x": 19,
       "y": 15
+    },
+    {
+      "id": "sign_lift",
+      "type": "sign",
+      "x": 1,
+      "y": 11,
+      "text": "A lift never crushes: it stops on your head."
     }
   ]
 }
