@@ -109,13 +109,56 @@ export const fire = function* (c) {
   yield* go(c, 37);
 };
 
+// ---- Shortcuts that must fail ----
+
+/** Nobody stays home: Fire follows the others over, and everyone waits at the gate for good. */
+const fireComesAlong = function* (c) {
+  yield* until(c, () => landed(c, 'water', 9), 0, 1200, 'water into the box');
+  yield* dropTo(c, 15, 9, 'the box');
+  yield* dropTo(c, 16.5, 13, 'the hub');
+  yield* go(c, 26);
+  yield* until(c, () => open(c, 's1') && frozen(c, 'p1') && tileY(c, 'earth') > 14, 0, 3000, 'S1, after Earth');
+  yield* dropTo(c, 32, 16, 'the far hall');
+  yield* go(c, 34);
+  yield* until(c, () => landed(c, 'fire', 20), 0, 3000, 'the gate to open by itself');
+  yield* go(c, 37);
+};
+const earthWaitsAtTheGate = function* (c) {
+  yield* dropTo(c, 15, 9, 'the box');
+  yield* dropTo(c, 16.5, 13, 'the hub');
+  yield* go(c, 27);
+  c.flag('earthAtS1');
+  yield* until(c, () => open(c, 's1') && frozen(c, 'p1'), 0, 3000, 'S1 and ice on P1');
+  yield* dropTo(c, 32, 16, 'the far hall');
+  yield* go(c, 35.5);
+  yield* until(c, () => landed(c, 'earth', 20), 0, 3000, 'the gate to open under him');
+  yield* go(c, 31);
+};
+const waterSignals = function* (c) {
+  yield* until(c, () => tileX(c, 'earth') > 11.5, 0, 600, 'earth into the tunnel');
+  yield* dropTo(c, 15, 9, 'the box');
+  yield* go(c, 14);
+  yield* until(c, () => landed(c, 'fire', 13) && landed(c, 'earth', 13), 0, 1200, 'both in the hub');
+  yield* go(c, 13);                                                        // ON and stays: P1 ice for everyone
+  yield* until(c, () => landed(c, 'earth', 20), 0, 3000, 'earth through the gate');
+};
+
+/** Earth never lets go of the plate: the hatch stays shut under Fire, and Water is boxed in. */
+const earthNeverLetsGo = function* (c) {
+  yield* earth.toPlate(c);
+  yield* until(c, () => false, 0, 6000, 'ever letting go');
+};
+
 /** @type {import('../../kit.mjs').Solutions} */
 export const solutions = {
   sets: [
     {
       elements: ['fire', 'water', 'earth'],
       scripts: { fire, water, earth },
-      shortcuts: [],
+      shortcuts: [
+        { name: 'Nobody stays home: Fire comes along and the gate is waited for', scripts: { fire: fireComesAlong, water: waterSignals, earth: earthWaitsAtTheGate } },
+        { name: 'Earth keeps the plate down and never lets the hatch open', scripts: { fire, water, earth: earthNeverLetsGo } },
+      ],
     },
   ],
   roles: {
