@@ -22745,3 +22745,56 @@ Entities:
   "  sign_10      sign       at (28,10)  "Every home is a post."
   "  sign_11      sign       at (28,11)  "You get out only over whoever comes in."
 ```
+
+## Toll Gate (`toll_gate`) — 2p, core `the-toll-on-the-far-pan-lets-through-only-the-heavier`
+
+```
+Toll Gate (toll_gate) for earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  ########################################
+ 2  ###################^........############
+ 3  ###################^###.....############
+ 4  ###################^###.....############
+ 5  ###################^###...#.############
+ 6  ###################^###...#.############
+ 7  ###################^###...#.############
+ 8  ###################^###...#.############
+ 9  ###################^###...#.############
+10  #..*......##.......^......#.############
+11  #*........##.......^......#.############
+12  #.........##.......^......#.############
+13  #..@.@..........O..^....#.#.############
+14  #########DDDDpppp..^.....##..###########
+15  ##################\^ppp#.D...^.....#...#
+16  ####################pppDDDDD#^..X..#...#
+17  #############################^..X..#...#
+18  #############################^.###.#.X.#
+19  #############################^#xx#...X.#
+20  ###############################zzzDDD###
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (3,13)  air (5,13)
+Entities:
+  *  gemEarth     gem        at (1,11)  earth
+  *  gemAir       gem        at (3,10)  air
+  z  gateA        seesaw     at (9,14)  8x1  range 2
+  O  stone        boulder    at (16,13)
+  z  gateB        seesaw     at (20,16)  8x1  range 2
+  p  keyHigh      plate      at (20,15)  3x1  -> keydoor  weight heavy
+  p  keyLow       plate      at (20,16)  4x1  -> keydoor  weight heavy
+  D  keydoor      door       at (25,15)  1x2  <- keyHigh, keyLow
+  D  plugA        door       at (9,14)  4x1
+  D  plugB        door       at (23,16)  5x1
+  p  liftPlate    plate      at (13,14)  4x1  -> breezeM  weight heavy
+  ^  breezeM      fan        at (19,2)  1x14  <- liftPlate
+  ^  breezeF      fan        at (29,15)  1x5
+  z  gateC        seesaw     at (31,20)  6x1  range 2
+  x  ballast1     box        at (31,19)
+  x  ballast2     box        at (32,19)
+  D  plugC        door       at (34,20)  3x1
+  X  exit_17      exit       at (37,18)  air
+  X  exit_18      exit       at (32,16)  earth
+```

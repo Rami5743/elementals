@@ -15440,6 +15440,42 @@
   ]
  },
  {
+  "id": "toll_gate",
+  "name": "Toll Gate",
+  "source": "mine",
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 3000,
+  "dark": false,
+  "challenge": "mind",
+  "core": "the-toll-on-the-far-pan-lets-through-only-the-heavier",
+  "ideas": [
+   "plank-gate-tolls-the-walker-by-its-far-pan",
+   "key-is-your-own-toll",
+   "mass-adds-on-the-beam",
+   "twist-order"
+  ],
+  "order": 507,
+  "line": "a seesaw used as a gate. One half is the floor of a one-tile crawl and the other half lies out in the open as a pan, the toll. Whenever the toll is heavier than whatever stands on the crawl half, that half rises and fills the crawl. You get through only by outweighing the far pan, a rider on your head and a partner at the far end both count, and the gate shuts again as soon as you step off.",
+  "tokens": [
+   "ent:boulder",
+   "ent:box",
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:seesaw",
+   "opt:heavy-plate",
+   "opt:rolling-boulder",
+   "opt:seesaw-range",
+   "opt:wide-door",
+   "tile:slope"
+  ]
+ },
+ {
   "id": "toll_road",
   "name": "Toll Road",
   "source": "mine",
