@@ -75,7 +75,7 @@
       "x": 3,
       "y": 11,
       "mode": "timed",
-      "duration": 240,
+      "duration": 255,
       "targets": [
         "ferry",
         "w1"
@@ -96,7 +96,7 @@
       "x": 30,
       "y": 8,
       "mode": "timed",
-      "duration": 240,
+      "duration": 255,
       "targets": [
         "ferry",
         "w2"
