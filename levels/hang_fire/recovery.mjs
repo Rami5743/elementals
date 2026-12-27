@@ -27,9 +27,9 @@ const fireX = (c) => c.player('fire').x / T + 0.34;
 // ---- shared pieces ---------------------------------------------------------------------------
 /** Air at the foot of her shaft (on the hatch, or in her home under it) back to the breeze. */
 function* airBackToTheHall(c) {
-  if (c.bottom > 17 * T) {                       // in her home: jump out and step into the tunnel
+  if (c.bottom > 18 * T) {                       // in her home: jump out and step into the tunnel
     yield* wait(c, 3);                           // let go of Jump first: jumps are edge-triggered
-    yield* until(c, () => c.bottom < 16 * T - 2, 16, 40, 'Air up out of her home');
+    yield* until(c, () => c.bottom < 17 * T - 2, 16, 40, 'Air up out of her home');
     yield* until(c, () => c.me.grounded === 1 && c.tx < 10.6, IN_LEFT | 16, 60, 'Air into the tunnel');
   }
   yield* go(c, 3);
@@ -48,7 +48,6 @@ function* fireCrossesAndComesBack(c) {
 function* fireHomeAlongTheLava(c) {
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * T - 1, IN_LEFT, 300, 'Fire into the lava');
   yield* go(c, 17);
-  yield* jump(c, -1, { hold: 8, steerUntil: 16 });
   yield* jump(c, -1, { hold: 14, steerUntil: 14.6 });
   yield* go(c, 14.6);
 }
@@ -120,7 +119,7 @@ function* airGlidesTooEarly(c) {
   yield* until(c, () => !on(c, 'shaftwind') && open(c, 'hatch') > 30, 0, 4000, 'calm and the hatch');
   if (c.has('fireBack')) throw new Error('Fire was already back: no mistake to make');
   yield* glideDown(c, 12.2);                         // the mistake: Fire is still on his way home
-  if (c.bottom < 18 * T) throw new Error('Air did not reach her home');
+  if (c.bottom < 19 * T) throw new Error('Air did not reach her home');
   yield* airBackToTheHall(c);
   yield* rideUp(c);
   yield* go(c, 9.5);
@@ -139,7 +138,7 @@ function* fireLingersAcross(c) {
   yield* until(c, () => on(c, 'thermal'), 0, 4000, 'the thermal');
   yield* until(c, () => c.me.grounded === 1 && c.tx > 35, IN_RIGHT, 600, 'Fire across the pit');
   yield* go(c, 37);
-  yield* until(c, () => c.player('air').y > 17 * T, 0, 2000, 'Air to glide home without him');
+  yield* until(c, () => c.player('air').y > 18 * T, 0, 2000, 'Air to glide home without him');
   yield* fireHomeAlongTheLava(c);
   c.flag('fireBack');
   yield* fireIntoHome(c);
@@ -177,16 +176,13 @@ function* fireFallsIntoAirsHome(c) {
   yield* fireCrossesAndComesBack(c);
   c.flag('fireBack');
   yield* until(c, () => open(c, 'fdoor') >= 31, 0, 4000, "Fire's door, going home");
-  yield* until(c, () => c.bottom > 18 * T, IN_LEFT, 120, 'Fire to fall into the hole'); // the mistake
+  yield* until(c, () => c.bottom > 19 * T, IN_LEFT, 120, 'Fire to fall into the hole'); // the mistake
   c.flag('fireFell');
   yield* until(c, () => c.player('air').x / T < 10.8 || c.player('air').y < 14 * T, 0, 600, 'Air off his head');
-  for (let i = 0; i < 4 && c.tx < 12.2; i++) {     // jump right, and slide into the tunnel on the way down
-    yield* wait(c, 3);
-    for (let t = 0; t < 50 && c.tx < 12.2; t++) yield IN_RIGHT | (t < 12 ? 16 : 0);
-  }
-  yield* until(c, () => c.tx >= 16.5, IN_RIGHT, 300, 'Fire out along the bottom tunnel');
+  yield* until(c, () => c.tx >= 16.45, IN_RIGHT, 300, 'Fire out along the bottom tunnel into the dip');
+  yield* wait(c, 3);
+  yield* jump(c, 1, { hold: 14, steerUntil: 17.2 }); // out of the dip
   yield* go(c, 17);
-  yield* jump(c, -1, { hold: 8, steerUntil: 16 });
   yield* jump(c, -1, { hold: 14, steerUntil: 14.6 });
   yield* go(c, 14.6);
   yield* fireIntoHome(c);

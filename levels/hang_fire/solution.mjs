@@ -22,6 +22,8 @@ export function* glideDown(c, from) {
 
 /** Fire: from the floor beyond his door up the two steps to the bank. */
 export function* climbToBank(c) {
+  if (c.bottom <= 17 * TILE) { yield* go(c, 15.2); yield* jump(c, 1, { hold: 6, steerUntil: 17 }); }
+  if (c.tx < 16.6) { yield* until(c, () => c.tx >= 16.45, IN_RIGHT, 60, 'Fire into the dip'); yield* wait(c, 3); yield* jump(c, 1, { hold: 14, steerUntil: 17.2 }); } // out of the dip
   yield* go(c, 17);
   yield* jump(c, 1, { hold: 14, steerUntil: 19 });
   yield* jump(c, 1, { hold: 14, steerUntil: 21 });
@@ -65,7 +67,6 @@ const fire = function* (c) {
   // 3. home along the lava, under the bank, to the far side of his door
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, IN_LEFT, 300, 'Fire into the lava');
   yield* go(c, 17);
-  yield* jump(c, -1, { hold: 8, steerUntil: 16 });
   yield* jump(c, -1, { hold: 14, steerUntil: 14.6 });
   yield* go(c, 14.6);
   c.flag('fireBack');
@@ -118,7 +119,6 @@ const fireJumpsOff = function* (c) {
   yield* until(c, () => c.me.grounded === 1 && c.tx > 35, IN_RIGHT, 600, 'Fire across the pit');
   yield* until(c, () => c.me.grounded === 1 && c.bottom >= 19 * TILE - 1, IN_LEFT, 300, 'Fire into the lava');
   yield* go(c, 17);
-  yield* jump(c, -1, { hold: 8, steerUntil: 16 });
   yield* jump(c, -1, { hold: 14, steerUntil: 14.6 });
   yield* go(c, 14.6);
   c.flag('fireBack');
