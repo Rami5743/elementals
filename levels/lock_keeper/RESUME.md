@@ -10,4 +10,4 @@ check: no problems, 20.4 s, both gems, 3 shortcuts fail for the right reason, pa
 Nothing.
 
 ## Next
-Run tools/build.mjs and tools/catalog.mjs, commit with the level, push.
+Finished: build.mjs and catalog.mjs run and committed with the level (e98a91ac). Nothing left to do.
