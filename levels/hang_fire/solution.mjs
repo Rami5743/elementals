@@ -86,7 +86,7 @@ export function* spin(c) {
 }
 
 /** Air keeps trying to get down the shaft until she is at its foot. */
-function* glideUntilDown(c) {
+export function* glideUntilDown(c) {
   for (let i = 0; i < 12 && c.me.y < 14 * TILE; i++) yield* glideDown(c, 12.2);
 }
 
@@ -205,7 +205,7 @@ export const solutions = {
       { name: 'Fire jumps into the thermal instead of walking off the bank', scripts: { fire: fireJumpsOff, air } },
       { name: 'Fire jumps for the keys from his lava, thermal blowing', scripts: { fire: fireHopsFromTheLava, air } },
       { name: "Fire jumps for the shaft's keys from its foot", scripts: { fire: fireJumpsInTheShaft, air: airStaysPut } },
-      { name: 'Fire drops through the keys while the pit is cold', scripts: { fire: fireFallsThroughTheKeysCold, air: airStaysPut } },
+      { name: 'Fire drops through the keys while the pit is cold', scripts: { fire: fireFallsThroughTheKeysCold, air } },
       { name: 'Air hangs in the shaft wind over the keys while Fire goes out on the same spin', scripts: { fire: fireWaitsForTheWindKeys, air: airHangsInTheWind } },
     ],
   }],
