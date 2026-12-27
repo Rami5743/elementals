@@ -1,0 +1,248 @@
+{
+ "id": "hang_fire",
+ "name": "Hang Fire",
+ "order": 503,
+ "description": "Each of you falls slowly through the other one's key.",
+ "supports": [
+  [
+   "fire",
+   "air"
+  ]
+ ],
+ "parTicks": 3600,
+ "hints": [
+  "Look at what hangs in Air's shaft and over Fire's lava: plates, held by whoever is passing through them.",
+  "Air sinks slowly when she glides with no direction. In the warm air Fire drifts on at the height he left from: walk off the bank, a jump carries him over the plate. The turbine warms the pit, and blows up the shaft.",
+  "Air glides down first while Fire waits at his door. Then she spins the turbine and Fire walks off the bank. When the wind in her shaft has dropped and Fire is back at his door along the lava, Air glides home."
+ ],
+ "tiles": [
+  "########################################",
+  "#..............#########################",
+  "#..............#########################",
+  "#..............#########################",
+  "#.#########.############################",
+  "#.#########.############################",
+  "#.#########.############################",
+  "#.#########.############################",
+  "#.#########.############################",
+  "#.#########.###........................#",
+  "#.#########.###........................#",
+  "#.#########.###........................#",
+  "#.#########.###........................#",
+  "#.#########.#.#........................#",
+  "#.........#.#.#.......###..............#",
+  "#.........#.#=#.....#####..............#",
+  "#...................#####..........#####",
+  "#####.##########..#######..........#####",
+  "#####.##########...................#####",
+  "#########################LLLLLLLLLL#####",
+  "########################################",
+  "########################################"
+ ],
+ "spawns": {
+  "fire": [
+   7,
+   16
+  ],
+  "air": [
+   3,
+   16
+  ]
+ },
+ "entities": [
+  {
+   "id": "band4",
+   "type": "plate",
+   "x": 11,
+   "y": 4,
+   "targets": [
+    "fdoor"
+   ]
+  },
+  {
+   "id": "band5",
+   "type": "plate",
+   "x": 11,
+   "y": 5,
+   "targets": [
+    "fdoor"
+   ]
+  },
+  {
+   "id": "band6",
+   "type": "plate",
+   "x": 11,
+   "y": 6,
+   "targets": [
+    "fdoor"
+   ]
+  },
+  {
+   "id": "band7",
+   "type": "plate",
+   "x": 11,
+   "y": 7,
+   "targets": [
+    "fdoor"
+   ]
+  },
+  {
+   "id": "band8",
+   "type": "plate",
+   "x": 11,
+   "y": 8,
+   "targets": [
+    "fdoor"
+   ]
+  },
+  {
+   "id": "band9",
+   "type": "plate",
+   "x": 11,
+   "y": 9,
+   "targets": [
+    "fdoor"
+   ]
+  },
+  {
+   "id": "band10",
+   "type": "plate",
+   "x": 11,
+   "y": 10,
+   "targets": [
+    "fdoor"
+   ]
+  },
+  {
+   "id": "band11",
+   "type": "plate",
+   "x": 11,
+   "y": 11,
+   "targets": [
+    "fdoor"
+   ]
+  },
+  {
+   "id": "band12",
+   "type": "plate",
+   "x": 11,
+   "y": 12,
+   "targets": [
+    "fdoor"
+   ]
+  },
+  {
+   "id": "fdoor",
+   "type": "door",
+   "x": 13,
+   "y": 16,
+   "h": 1
+  },
+  {
+   "id": "hatch",
+   "type": "door",
+   "x": 5,
+   "y": 17,
+   "h": 1,
+   "latch": true,
+   "required": 2
+  },
+  {
+   "id": "breeze",
+   "type": "fan",
+   "x": 1,
+   "y": 1,
+   "w": 1,
+   "h": 16,
+   "strength": 0.9
+  },
+  {
+   "id": "turbine",
+   "type": "turbine",
+   "x": 13,
+   "y": 3,
+   "duration": 420,
+   "targets": [
+    "thermal",
+    "thermal2",
+    "shaftwind",
+    "hatch"
+   ]
+  },
+  {
+   "id": "shaftwind",
+   "type": "fan",
+   "x": 11,
+   "y": 4,
+   "w": 1,
+   "h": 13,
+   "strength": 1.54
+  },
+  {
+   "id": "thermal",
+   "type": "fan",
+   "x": 22,
+   "y": 9,
+   "w": 13,
+   "h": 5,
+   "strength": 1.54
+  },
+  {
+   "id": "thermal2",
+   "type": "fan",
+   "x": 25,
+   "y": 14,
+   "w": 10,
+   "h": 5,
+   "strength": 1.54
+  },
+  {
+   "id": "keys",
+   "type": "plate",
+   "x": 26,
+   "y": 13,
+   "w": 8,
+   "targets": [
+    "hatch"
+   ]
+  },
+  {
+   "id": "gem_air",
+   "type": "gem",
+   "element": "air",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "id": "gem_fire",
+   "type": "gem",
+   "element": "fire",
+   "x": 37,
+   "y": 13
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "sign",
+   "x": 3,
+   "y": 2,
+   "text": "The turbine blows up this shaft too."
+  },
+  {
+   "type": "sign",
+   "x": 15,
+   "y": 10,
+   "text": "Warm air holds you at the height you left from."
+  }
+ ]
+}
