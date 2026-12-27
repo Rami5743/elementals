@@ -1,13 +1,13 @@
 # Hang Fire — resume notes
 
 ## Design
-Fire + Air. Air's slow glide down a column of hanging plates holds Fire's door open, and Fire's long hang in a thermal over his lava holds Air's door open; the one turbine that warms Fire's pit also blows up Air's glide shaft, so Air must come all the way down first and only then ride up again to spin it.
+Fire + Air. Air's slow glide down a column of plates opens Fire's door (out, and later home); Fire walking off the bank into a thermal drifts across plates that latch the hatch over Air's home; the one turbine that makes the thermal also blows up Air's shaft, so she must glide first, spin second, and glide again only when it has died down.
 
 ## What passes
-level.json valid; solution.mjs solves in 19.6 s; both co-op tests pass.
+check: no problems, 27.4 s, both co-op tests. Layout v3 (generator in scratchpad p503/gen.mjs; Fire's home is a pocket above his door on a one-way ledge).
 
 ## What fails
-fdoor warning: open only 0.6 s (expected ~1.9 s from a 1.6 px/tick glide through 6 plates). Solve 19.6 s, under 30.
+Nothing; one warning (fdoor 0.7 s) is check idling Air, who then stops gliding: real window ~2.0 s, explain in NOTES.
 
 ## Next
-Trace Air's glide in the shaft; add a phase for length; gems; shortcuts; recovery.mjs.
+Gems (gem-spots), par 2x, hints, shortcuts (spin first; Fire jumps instead of walking off; Air in the band while the wind blows), recovery.mjs, NOTES.md, meta.json, ideas key, novelty, build, catalog.
