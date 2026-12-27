@@ -20,8 +20,12 @@ export const earth = function* (c) {
   yield* until(c, () => open(c, 's1') && frozen(c, 'p1') && open(c, 'gate'), 0, 3000, 'S1, ice on P1 and the gate');
   yield* go(c, 38);                                                        // over P1, drop into E, through the gate, onto the plate
   c.flag('earthHp');
+  yield* until(c, () => tileX(c, 'fire') > 35.5 && c.has('waterReady'), 0, 3000, 'fire through, water ready');
+  yield* go(c, 37);                                                        // let go of the gate: Water's box opens
+  yield* waitFlag(c, 'waterAtGate');
+  yield* go(c, 38);                                                        // take it back: the gate opens for her
   yield* waitFlag(c, 'waterHome');
-  yield* go(c, 37);                                                        // home last: the gate shuts behind nobody
+  yield* go(c, 37);                                                        // home last
 };
 
 /** Water: alone through her own crawl to the pad, and the signalman from then on. */
@@ -36,8 +40,13 @@ export const water = function* (c) {
   yield* go(c, 13);                                                        // ON: P2 ice again for Fire
   yield* until(c, () => tileX(c, 'fire') > 18 && c.player('fire').grounded === 1, 0, 3000, 'fire into the hub');
   yield* go(c, 14);                                                        // OFF: P1 ice for Fire
-  yield* until(c, () => tileX(c, 'fire') > 33.5, 0, 3000, 'fire through the gate');
-  yield* go(c, 34);                                                        // out of the alcove, over P1, home
+  c.flag('waterReady');
+  yield* until(c, () => open(c, 'box'), 0, 3000, 'Earth to let go of the gate');
+  yield* go(c, 31.6);                                                      // out of the box, over P1 (ice while she is off)
+  yield* go(c, 32);
+  c.flag('waterAtGate');
+  yield* until(c, () => open(c, 'gate'), 0, 3000, 'the gate');
+  yield* go(c, 35);                                                        // through the gate, home
   c.flag('waterHome');
 };
 
@@ -50,7 +59,7 @@ export const fire = function* (c) {
   yield* go(c, 16);                                                        // over P2, drop into the hub
   yield* go(c, 27);
   yield* until(c, () => open(c, 's1') && frozen(c, 'p1'), 0, 3000, 'S1 and ice on P1');
-  yield* go(c, 35);                                                        // over P1, through the gate, home
+  yield* go(c, 36);                                                        // over P1, through the gate, home
 };
 
 /** @type {import('../../kit.mjs').Solutions} */
