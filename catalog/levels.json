@@ -15784,6 +15784,37 @@
   ]
  },
  {
+  "id": "turn_of_the_watch",
+  "name": "Turn of the Watch",
+  "source": "mine",
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "mind",
+  "core": "keep-the-wrong-home-until-its-owner-comes-to-relieve-you",
+  "ideas": [
+   "every-relief-is-a-homecoming",
+   "keeper-climbs-out-over-the-relief",
+   "twist-order"
+  ],
+  "order": 504,
+  "line": "homes you can only be relieved from. Every home is a pit three tiles deep with the owner's exit at the bottom, and two of them carry a plate that holds somebody else's gate. Nobody but Air jumps out of a pit alone: you leave one only by climbing onto the head of whoever drops in beside you, and they keep the post. So the last keeper of every home is its owner, and the party has to begin by sitting in the wrong homes, each stand-in waiting for the owner to come home.",
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "tile:lava",
+   "tile:mist",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
   "id": "turnover",
   "name": "Turnover",
   "source": "mine",
