@@ -6,8 +6,8 @@ const sx = (c) => stone(c).x / TILE; // stone's left edge, in tiles
 const sy = (c) => stone(c).y / TILE; // stone's top, in tiles
 const onHead = (c) => Math.abs(stone(c).y + 30 - c.me.y) < 3 && Math.abs(stone(c).x + 15 - (c.me.x + 10)) < 16;
 const gateOpen = (c, id) => c.ent(id).s.open >= 60;
-const stoneOnShelf = (c) => sy(c) > 15.9 && sy(c) < 16.2 && sx(c) > 17.8 && stone(c).vy === 0;
-const stoneOnHatch = (c) => sy(c) > 1.9 && sy(c) < 2.2 && sx(c) > 12.9 && sx(c) < 13.2 && stone(c).vy === 0;
+const stoneOnShelf = (c) => sy(c) > 15.9 && sy(c) < 16.2 && sx(c) > 17.8 && sx(c) < 20.3 && stone(c).vy === 0 && stone(c).vx === 0;
+const stoneOnHatch = (c) => sy(c) > 1.9 && sy(c) < 2.2 && sx(c) > 11.8 && sx(c) < 13.3 && stone(c).vy === 0;
 
 /** Jump holding `hold` ticks; each tick, steer = steer(c, t) gives -1, 0 or 1. Returns on landing. */
 function* hop(c, hold, steer, max = 200) {
@@ -37,19 +37,25 @@ function* waitAt(c, x, pred, what) {
   yield* until(c, pred, 0, FOREVER, what);
 }
 
-/** @type {import('../../kit.mjs').Script} */
-const earth = function* (c) {
-  // 1. the short throw: wait for Fire on the lip, then push the stone over the crest
-  yield* until(c, () => c.has('braking'), 0, FOREVER, 'Fire on the lip');
+/** Earth: push the stone from wherever it waits on the plateau over the crest, then step back. */
+function* throwIt(c) {
   yield* until(c, () => sx(c) > 14.3 || c.tx >= 13.7, IN_RIGHT, 600, 'pushing the stone over the crest');
   yield* go(c, 11.5, { noHop: true });
-  // 2. wait beside the hatch for Air to bring the stone back up
-  yield* until(c, () => stoneOnHatch(c) && c.has('unloaded') && c.has('catching'), 0, FOREVER, 'the stone on the hatch and Water in her pool');
-  // 3. the long throw: nobody on the lip now
-  yield* until(c, () => sx(c) > 14.3 || c.tx >= 13.7, IN_RIGHT, 600, 'pushing the stone over again');
-  yield* go(c, 12.5, { noHop: true });
-  yield* until(c, () => gateOpen(c, 'gate2'), 0, FOREVER, 'gate 2');
-  // home: down through the hatch, then left through the alcove
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const earth = function* (c) {
+  // 1. the short throw: Fire stands on the lava lip, the stone drops through the slot's plate
+  yield* until(c, () => c.has('braking'), 0, FOREVER, 'Fire on the lip');
+  yield* throwIt(c);
+  // 2. the long throw nobody stops: it rolls over the plate on the far slope (Water's road)
+  yield* until(c, () => stoneOnHatch(c) && c.has('unloaded1') && c.has('fireOff'), 0, FOREVER, 'the stone back, the lip empty');
+  yield* throwIt(c);
+  // 3. the long throw again, with Water in her pool to stop it on the last plate
+  yield* until(c, () => stoneOnHatch(c) && c.has('unloaded2') && c.has('catching'), 0, FOREVER, 'the stone back, Water in her pool');
+  yield* throwIt(c);
+  yield* until(c, () => gateOpen(c, 'gate2') && gateOpen(c, 'gate3'), 0, FOREVER, 'the exit gates');
+  // home: down through the hatch and the crag ledges, then left through the alcove
   yield* go(c, 13);
   yield* toFloor(c);
   yield* go(c, 4);
@@ -59,25 +65,25 @@ const earth = function* (c) {
 const fire = function* (c) {
   yield* go(c, 17); // down the slope onto the lava lip
   c.flag('braking');
-  yield* until(c, () => sx(c) > 15.5 && stone(c).vx === 0, 0, 900, 'the stone to stop against Fire');
+  yield* until(c, () => sx(c) > 15.5 && sx(c) < 17 && stone(c).vx === 0, 0, FOREVER, 'the stone to stop against Fire');
   yield* wait(c, 20);
   // step off forward: the stone, released from rest on the last slope tile, crosses the lip slowly
   yield* until(c, () => c.tx > 18.4, IN_RIGHT, 60, 'stepping off the lip');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the slot');
+  c.flag('fireOff');
   // along the walkway and down through the bottom ledge of the crags, out of Air's way
   yield* go(c, 12.5, { tol: 3 });
   yield* toFloor(c);
-  yield* waitAt(c, 17, () => gateOpen(c, 'gate2'), 'gate 2');
+  yield* waitAt(c, 17, () => gateOpen(c, 'gate2') && gateOpen(c, 'gate3'), 'the exit gates');
   yield* go(c, 5);
 };
 
-/** @type {import('../../kit.mjs').Script} */
-const air = function* (c) {
+/** Air: take the stone off the shelf, carry it up the crags, leave it on the hatch on the crest. */
+function* carry(c, n) {
   yield* waitAt(c, 16, () => stoneOnShelf(c), 'the stone on the shelf');
   yield* go(c, sx(c) + 0.47 - 0.5, { tol: 2 }); // right under the stone's centre
   yield* hop(c, 30, () => 0); // straight up through the shelf: the stone is on her head
   if (!onHead(c)) throw new Error(`air did not pick up the stone (stone ${sx(c).toFixed(2)},${sy(c).toFixed(2)})`);
-  c.flag('carrying');
   // along the walkway to the bottom ledge of the crags, then up the one-way ledges
   yield* go(c, 12.5, { tol: 2 });
   yield* hop(c, 30, toward(10.5, 6));  // L2 (x 10-11, row 14)
@@ -87,13 +93,19 @@ const air = function* (c) {
   yield* hop(c, 30, toward(10.5, 6));  // L4 (x 10-11, row 8)
   yield* go(c, 10.6, { tol: 2 });
   yield* hop(c, 30, toward(12.5, 4));  // L5 (x 12-13, row 6)
-  yield* go(c, 13, { tol: 2 });
+  yield* go(c, 12.9, { tol: 3 });
   yield* hop(c, 30, () => 0);          // straight up through the hatch on the crest
-  if (!onHead(c)) throw new Error(`air lost the stone on the crags (stone ${sx(c).toFixed(2)},${sy(c).toFixed(2)})`);
+  if (!onHead(c) || c.bottom > 3.2 * TILE) throw new Error(`air did not get the stone onto the hatch (stone ${sx(c).toFixed(2)},${sy(c).toFixed(2)})`);
   yield* until(c, () => c.bottom > 4 * TILE, IN_DOWN, 120, 'dropping back through the hatch');
-  c.flag('unloaded');
+  c.flag('unloaded' + n);
   yield* toFloor(c);
-  yield* waitAt(c, 15, () => gateOpen(c, 'gate2'), 'gate 2');
+}
+
+/** @type {import('../../kit.mjs').Script} */
+const air = function* (c) {
+  yield* carry(c, 1);
+  yield* carry(c, 2);
+  yield* waitAt(c, 15, () => gateOpen(c, 'gate2') && gateOpen(c, 'gate3'), 'the exit gates');
   yield* go(c, 3);
 };
 
