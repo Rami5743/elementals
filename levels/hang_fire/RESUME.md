@@ -4,10 +4,10 @@
 Fire + Air. Air's slow glide down a column of hanging plates holds Fire's door open, and Fire's long hang in a thermal over his lava holds Air's door open; the one turbine that warms Fire's pit also blows up Air's glide shaft, so Air must come all the way down first and only then ride up again to spin it.
 
 ## What passes
-Design written. level.json validates (layout v2: walk-off hang, 1-tall tunnel under the glide shaft, 6-tall door for Air).
+level.json valid; solution.mjs solves in 19.6 s; both co-op tests pass.
 
 ## What fails
-No solution yet.
+fdoor warning: open only 0.6 s (expected ~1.9 s from a 1.6 px/tick glide through 6 plates). Solve 19.6 s, under 30.
 
 ## Next
-Probe Fire walking off the bank into the 1.54 thermal; place the key plates on his drift; write solution.mjs.
+Trace Air's glide in the shaft; add a phase for length; gems; shortcuts; recovery.mjs.

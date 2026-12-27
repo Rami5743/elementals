@@ -118,8 +118,8 @@
   {
    "id": "turbine",
    "type": "turbine",
-   "x": 12,
-   "y": 5,
+   "x": 13,
+   "y": 6,
    "duration": 420,
    "targets": [
     "thermal",
@@ -301,7 +301,7 @@
   {
    "id": "adoor",
    "type": "door",
-   "x": 17,
+   "x": 18,
    "y": 1,
    "h": 6
   },
