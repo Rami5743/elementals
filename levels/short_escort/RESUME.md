@@ -7,10 +7,11 @@ and Fire in his lava seat (the only key of gate 3), Earth is the only tall body 
 be gate 1's doorstop, Air must be the one who lets go, and Earth holds gate 2.
 
 ## Passes
-check: no problems, 26.4 s, 4/4 gems, all four shortcuts fail for the right reason; recovery.mjs 4/4.
+check: no problems, 26.4 s (par 55 s), 4/4 gems, all four shortcuts fail for the right reason;
+recovery.mjs 4/4; novelty PASS (invented); audit --fast ok; build.mjs and catalog.mjs run.
 
 ## Fails
-Nothing. Still to write: NOTES.md, meta.json, hints, novelty, build + catalog.
+Nothing.
 
 ## Next
-NOTES.md + meta.json + hints, then novelty, build, catalog, final push.
+Finished. Under 30 s: NOTES.md "Length" names the two further phases tried and why neither was puzzle.

@@ -12,7 +12,11 @@
     ]
   ],
   "parTicks": 3300,
-  "hints": [],
+  "hints": [
+    "When the plate is let go, both of its gates come down onto whatever is standing under them, and wait there.",
+    "A gate resting on Air or the crate is lower than a gate resting on anyone else: after Air or the crate, only Air or the crate fits under.",
+    "Water and Fire must stay at their posts, so Earth is the only tall doorstop: the crate in gate 1, Earth in gate 2, and Air lets go of the plate last."
+  ],
   "tiles": [
     "########################################",
     "########################################",
