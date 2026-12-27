@@ -1,12 +1,212 @@
-# Hang Fire — design draft (written before any JSON)
+# Hang Fire
 
-**Introduces:** each player's slow fall is the other one's open door, and the wind that makes Fire's fall slow forbids Air's.
+**Introduces:** each player's slow fall holds the other one's key, and the one wind that makes
+Fire's fall slow forbids Air's. Air gliding straight down sinks through a column of plates that
+holds Fire's door; Fire walking off a bank into a thermal drifts through a plate that latches the
+hatch over Air's home. One turbine runs the thermal *and* a wind up Air's shaft, so the two slow
+falls can never share a clock.
 
-## Plan on paper
-- Core: Air sinks slowly down a column of plates to hold Fire's door; Fire hangs in a thermal over a row of plates to hold Air's; the turbine that makes the thermal also blows in Air's glide shaft.
-- Air: rides a breeze up (only Air rises in a breeze), glides with no direction to sink 1.6 px/tick through the plate column (only Air glides), spins the turbine (only Air).
-- Fire: falls into his own lava when he misses (only Fire survives the pit), and hangs at takeoff height in the 1.54 thermal (Air would climb out of it, not hang across the plates).
-- Forced order: Air down first (Fire through his door), then Air up again to the turbine, then Fire's hang, then Air through her door at the top. Not readable: the turbine sits right beside Air at the top on her first climb.
-- Twist: the obvious first move at the top (spin the turbine that is right there) makes Air's way down a climb: the shaft blows her back up until the clock runs out.
-- Wrong plan 1: Air spins first -> cannot sink, waits out the clock. Wrong plan 2: Fire jumps into the cold pit -> lands in lava, walks out the stair.
-- Motor: two moments. Fire through his door during Air's sink through the column (~2 s). Air through her door during Fire's hang (~2 s).
+Fire + Air (a thin pair). Motor: on, two precision moments, both the same kind (Fire through his
+door while Air's glide holds it).
+
+The map: both start in a low hall. A breeze (0.9, Air only) runs up the west wall to a gallery.
+From the gallery a one-wide **glide shaft** drops to the floor of the start area; nine plates hang
+down its upper part (rows 4–12) and hold **Fire's door**, a one-tile door at the end of a one-tile
+tunnel that leads east past the foot of the shaft. The foot of the shaft is a one-tile **hatch**;
+under it is **Air's home**. The **turbine** stands on the gallery just past the shaft's mouth, and
+drives three fans: a thermal (1.54) over the bank and the lava pit, the same thermal down in the
+pit, and a 1.54 wind up the glide shaft. **Fire's home** is a pocket right above his door, on a
+one-way ledge: he walks under it on the way out and jumps up into it from the doorway on the way
+back. East of the door: a step, a dip, stairs up to the **bank**, ten tiles of **lava**, and a low
+**far bank**. A wide plate (the **keys**) hangs over the lava at bank height; the hatch opens
+(latched) only while the keys are pressed *and* the turbine is running. A tunnel at lava level
+runs back west under the bank and the stairs, and a tunnel at the very bottom leads out of Air's
+home to the dip. Two signs: "The turbine blows up this shaft too." and "Warm air holds you at the
+height you left from."
+
+## The intended solution
+
+1. **Fire** walks through the tunnel to his door and waits beside it.
+2. **Air** rides the breeze up, walks along the gallery and steps into the glide shaft. She glides
+   with no direction: she sinks one steady 1.6 px a tick through the nine plates, and Fire's door is
+   held for 3.0 s. **Fire** goes through. Air lands on the shut hatch and walks back to the breeze.
+3. **Fire** climbs the stairs to the bank and waits.
+4. **Air** rides up again, hops over the shaft's mouth and **spins the turbine**. The thermal comes
+   up over the pit, and the wind in her shaft comes up too, for seven seconds.
+5. **Fire walks off the bank** (he does not jump). In the warm air he drifts out at the height he
+   left from, through the keys: the turbine is running, so the hatch over Air's home latches open.
+   He lands on the far bank.
+6. **Fire** drops into his lava and walks home west along the lava tunnel under the bank, out by
+   the stairs, and up the step beside his door. Meanwhile the turbine's clock runs out, and Air's
+   shaft is calm again.
+7. **Air** glides down the shaft a second time: through the plates (Fire's door is held again,
+   and Fire goes through and jumps up into his home) and on through the open hatch into hers.
+
+## Why each player is needed
+
+- **Air** is the only one who rises in the breeze, the only one who glides, and the only one who
+  turns the turbine. Nothing else can sink slowly through the plates in her shaft: Fire falling down
+  it would hold his door for a fraction of a second, and he cannot get up there anyway.
+- **Fire** is the only one who survives the lava pit, so he is the only one who can be over the keys
+  at all, and the only one with a way home (the lava tunnel) after the crossing. Air in the thermal
+  would climb, not drift.
+- Air cannot reach the keys (they are on Fire's side of his door), and Fire cannot reach the plates
+  in the shaft (from the foot of the shaft his jump stops 12 px short; the tunnels are one tile
+  high, so nobody stands on anybody there). `check`'s co-op tests confirm both.
+
+## The insight
+
+The turbine is one resource with three claims on it, and they disagree: Fire's crossing needs it
+**on**, and both of Air's glides need it **off**. So Air must glide *first*, although the turbine is
+the thing standing right beside her the first time she reaches the top; then climb again to spin it;
+and then she must wait for the wind it raised to die before she can glide home, which is just the
+time Fire needs to come back along his lava. The second insight is Fire's: the plate is at the
+height of the bank, and in warm air you stay at the height you leave from. A jump carries him to
+his apex first, and he sails over the keys without touching them; stepping off the edge is the way
+to fall slowly *through* them.
+
+Order of the map, three states: before the first glide (Fire shut in the west), between the glides
+(Fire east, hatch shut, turbine unspent), after the crossing (hatch open, Fire east again, wind
+dying).
+
+## Likely failures and how players recover
+
+All five are played out in `recovery.mjs` (`node levels/hang_fire/recovery.mjs`): each makes the
+mistake, carries on, and wins with no death.
+
+1. **Air spins the turbine first.** Her shaft blows her back up out of its mouth for seven seconds.
+   Once it is calm she glides down for Fire; but by then the thermal is gone, so she climbs again and
+   spins a second time once Fire is on the bank. Costs about 8 s.
+2. **Fire jumps into the thermal.** He sails over the keys and lands on the far bank with the hatch
+   still shut. He drops into the lava, walks home under the bank, climbs back to the bank, and Air
+   (who is still at the top, beside the turbine) spins again. Costs about 9 s.
+3. **Air glides home too early**, while Fire is still on the far bank or in the lava tunnel. She
+   lands in her home and his door opens for nobody. She jumps out of her home (it is shallow enough
+   for her), rides the breeze up and glides again when he is at his door. Costs about 11 s.
+4. **Fire is not at his door the first time.** Air walks back, rides up and glides again. Costs
+   about 11 s.
+5. **Fire walks past the doorway into the open hatch** on his way home and falls into Air's home.
+   The bottom tunnel walks him out to the dip, and from there to the step; Air jumps out of her home
+   and glides once more. Costs about 13 s.
+
+Nothing can be lost: the breeze always runs, the turbine can be spun any number of times, the lava
+tunnel always leads Fire home under the bank, the bottom tunnel leads out of Air's home, and the only
+latched thing (the hatch) only ever helps. Nothing in the level kills except a wrong liquid, and
+Air never reaches the lava side.
+
+## Timed windows
+
+Measured from the replay and with `win.mjs`-style probes (travel time from each spot to through the
+door, set against how long one glide holds the door):
+
+- **Fire's door, on the way out.** One glide holds the plates for 178 ticks (2.97 s). Waiting beside
+  the door Fire has 2.58 s to set off and still get through; from the mouth of the hall, 2.08 s. (From
+  the far end of the hall, 1.25 s; but that is nowhere anyone waits for a door they can see.)
+- **Fire's door, on the way home.** Same opening. Waiting on the step beside the door, 2.53 s; from
+  the floor below the step, where he comes out of the lava tunnel, 1.95 s. (From down in the dip,
+  1.23 s; nobody waits in a pit.)
+- **Synchronisation.** There is none to hit: Fire stands still at his door and Air glides when she
+  is ready; the window above is all there is.
+- **The thermal** runs 420 ticks after Air leaves the turbine; Fire's drift takes about 100, so he
+  has about 5 s to step off. Not a precision moment.
+- `check` warned, in an earlier draft, that the door "stays open only 0.7 s, even with everyone else
+  waiting": its test idles every other player from the moment Fire steps into the doorway, and an
+  idle Air stops gliding and drops. With the nine-plate column the warning no longer appears.
+
+At most two precision moments: the two door passes above. Both are retried in place, in the default
+mode: a miss costs one more breeze ride and one more glide.
+
+## Shortcuts that were closed
+
+Each is a script in `solution.mjs`'s `shortcuts`, and `check` reports why it fails:
+
+- **One spin for both** (Air spins on her first trip, glides when the wind drops, Fire goes out):
+  fails with Fire waiting for a thermal that has already gone. The wind in the shaft is what forbids
+  it.
+- **Fire jumps into the thermal** instead of walking off: he sails over the keys; the hatch stays
+  shut and Air can never get home.
+- **Fire jumps for the keys from his lava**, thermal blowing: from the lava his head stops 12 px
+  under the plate.
+- **Fire drops through the keys while the pit is cold** (a running jump off the bank into the pit, a
+  walk off it): the hatch needs the turbine as its second input (`required: 2`), so a cold fall
+  through the plate does nothing. This was a real hole in an earlier draft, where the latch took any
+  touch.
+- **Fire jumps for the shaft's plates from its foot**: his head stops 12 px under the lowest plate.
+  The tunnels on both sides of the foot are one tile high, so nobody can climb on anybody there.
+- **Air hangs in the shaft's wind over the plates** (one spin, she bobs at the top of the wind
+  while Fire waits): the wind starts at the shaft's mouth and the top plate is a tile lower, so the
+  door stays shut.
+
+`check`'s **? note**: Fire's door can be held open by whoever stands under it as it closes. It
+skips nothing: whoever props it is in the doorway, so cannot also be crossing the pit, spinning
+the turbine or gliding; and Fire's home is entered by jumping *up* from the doorway, which a door
+resting on his head forbids. Air's hatch is latched, so it is never held.
+
+## Kinship with the campaign
+
+- **Thermals** (`l36_thermals`): "This updraft could never lift Fire. But jump into it, and you come
+  down much later." The same physics, used the other way round: here the jump is the *mistake*. A
+  jump carries Fire over his key; he has to step off the edge to drift at the height of the plate.
+  And the drift is a key for the partner, not a crossing for himself.
+- **Slow Fall** (`l87_slow_fall`): "In this draught you sink slowly, and while you sink, your partner
+  has a bridge." The nearest in spirit: a slow sink holds something for the partner. Here it runs
+  both ways, with two different kinds of slow fall (Air's glide down a shaft, Fire's drift across a
+  pit), and the level is about the conflict between them: the turbine that gives Fire his drift
+  takes Air's glide away, so the order of spin and glides is the puzzle.
+- **Keep It Spinning** (`l88_keep_it_spinning`) has a turbine clock powering a ride; here the clock is
+  something to *wait out*, not to keep alive.
+
+## Novelty
+
+`node tools/novelty.mjs hang_fire`: **PASS (invented)**, with two new keys:
+`slow-fall-is-the-partners-key` and `warm-air-forbids-the-glide`, plus `hover-is-the-sand-glass`
+(unused at two players), `timed-window` and `twist-order`. The tool's nearest two-player levels by
+ingredients are Handover, Crosswind Hoist and Selective Draught. The core-tag word warnings of the
+first draft pointed at Ember Kite ("two kites each hang to open the other's door"), which is the
+closest idea in this repository: there two kites hang *together* in two winds that one turbine
+keeps, and Fire runs an errand while Air's clock lasts. Here nobody hangs still and nobody is held
+up: both keys are held by falling, the two falls are of different kinds and happen at different
+times, and the one turbine *forbids* Air's fall while it enables Fire's. Played straight after Ember
+Kite, the question is a different one: not "how long does the wind last" but "which fall first, and
+when may the wind be raised".
+
+## Length
+
+29.3 s, just under the 30 s aim. The return phase (Fire's crossing opens Air's home, and her second
+glide lets him into his) was added for length and is all puzzle. Two further phases were tried and
+dropped:
+
+- **Air's home across the pit, reached by riding the thermal.** Not real: from the bank Air glides
+  to the far bank without any thermal, and boosting off Fire reaches any perch above it, so the ride
+  was optional travel; and an Air left on the lava side with the wind gone would have had no way back
+  up to the turbine.
+- **A second crossing for Fire by a jumping drift**, to a home that only a high drift reaches (so he
+  would need both ways of falling). The landing that the walk-off needs puts any such perch within
+  reach of a cold jump from the far bank, and it was the same pit crossed again with a different
+  button held: travel, not a decision.
+
+## Review checklist
+
+1. Campaign idea? Nearest are Thermals and Slow Fall (above); what a player does here (choose the
+   order of glide, spin, glide; step off rather than jump) is in neither.
+2. One barrier per element? No element barriers at all: every lock is a plate held by a fall.
+3. Order forced? Spin before the first glide fails (shortcut 1); glide-home before Fire's return
+   strands nobody but costs a loop (recovery 3); the hatch cannot be opened cold (shortcut 6).
+4. Hidden rule? The two signs name the two rules (the turbine's wind in the shaft; warm air holds
+   your height); the shaft's wind is visible as a fan.
+5. A quirk as the level? The quirks (glide sink speed, the thermal's level drift) are tools; the
+   puzzle is the turbine's three claims.
+6. Interchangeable roles? No: breeze, glide and turbine are Air's; lava and the drift over it are
+   Fire's.
+7. Bookkeeping? Three switches, all visible from where they matter.
+8. Padding? The two breeze rides are each followed by a decision; the walk home along the lava is
+   the time the wind needs to die.
+9. Demanding ending with no retry? The last beat (Fire through his door during the second glide)
+   is retried by another breeze ride and glide.
+10. A gem each: Air's high in the gallery (one jump), Fire's above the far bank (one jump).
+11. Name: no campaign level is called Hang Fire.
+12. Gate held with a head: answered above.
+13. Rider on a head: the tunnels are one tile high; nobody rides anybody into the shaft.
+14. Plates on one-way ledges: none.
+15. Length 29.3 s, every phase puzzle.
+16. Wrong plans exist: spin first; jump off the bank.

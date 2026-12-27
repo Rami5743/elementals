@@ -1,4 +1,4 @@
-import { IN_LEFT, IN_RIGHT, IN_JUMP, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
+import { IN_LEFT, IN_RIGHT, IN_JUMP, IN_DOWN, TILE, go, jump, until, wait, waitFlag } from '../../kit.mjs';
 
 export const on = (c, id) => c.ent(id).s.on === 1;
 export const open = (c, id) => c.ent(id).s.open;
@@ -50,7 +50,13 @@ const air = function* (c) {
   // 3. wait for the wind in the shaft to drop and for Fire to be home at his door, then down again
   yield* until(c, () => !on(c, 'shaftwind') && open(c, 'hatch') > 30 && c.has('fireBack'), 0, 3000, 'calm, hatch, Fire');
   yield* glideDown(c, 12.2);
+  yield* dropHome(c);
 };
+
+/** Air, from the foot of her shaft: west along the tunnel and into her home under the open hatch. */
+export function* dropHome(c) {
+  yield* until(c, () => c.bottom >= 19 * TILE - 1 && c.me.grounded === 1, IN_LEFT, 300, 'Air into her home');
+}
 
 const fire = function* (c) {
   // 1. through his door while Air sinks past its keys
