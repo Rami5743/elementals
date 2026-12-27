@@ -14,4 +14,4 @@ recovery.mjs: 8/8 cases win with nobody dead. novelty: PASS (invented). audit --
 Nothing known.
 
 ## Next
-build.mjs + catalog.mjs, commit and push (done in the final commit if this file says so).
+Done: build.mjs and catalog.mjs run, everything committed and pushed. Nothing further planned.

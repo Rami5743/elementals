@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 409 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 410 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (139)
@@ -1409,7 +1409,7 @@ Totals: 79 campaign levels, 409 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (130)
+## 4 players — this repo (131)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1924,6 +1924,10 @@ Totals: 79 campaign levels, 409 in this repo, of which 11 now ship in the campai
   - idea: the passenger turned counterweight. The three light players can pull Earth up a rope but can never pull the stone (it pulls 3, they pull 2 1/2 together), so the Earth they have just lifted is the only weight that can send the stone up: he rides up only to ride straight back down, and the stone he sends up is what brings him home.
   - ideas: passenger-turns-counterweight-for-the-stone, latch-reads-both-ends-of-the-rope, climb-up-to-ride-down, twist-undo
   - features: ent:boulder ent:door ent:fan ent:firewall ent:plate ent:pulley ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:required:2 opt:seesaw-range opt:wide-door tile:one-way
+- **Near and Far** `near_and_far` (4p: fire+water+earth+air) core=`stop-it-short-let-it-fly-then-catch-it` challenge=motor par=3600
+  - idea: one stone, one slope and three keys, each of which only one kind of throw can reach. Earth pushes the stone off the quarry. With Fire standing on the one-tile lava lip at the foot of the slope it stops against him and, when he steps off, drops *short* through the key hung in the slot. With nobody on the lip it flies *long* over the slot, onto the far slope, over the key there and on down the drop. And only Water, standing in the pool at the foot of the far slope, can stop a long throw on the last key. The key on the far slope is Water's own road to that pool, so the first long throw is the one nobody can catch: the stone has to go short, then long and be let go, then long again into Water's keeping. Air brings it back up the crags between throws.
+  - ideas: each-throw-reaches-only-its-own-key, brake-sets-the-throw, owner-parks-the-runaway, crate-worn-as-a-hat, twist-order
+  - features: ent:belt ent:boulder ent:door ent:elevator ent:fan ent:plate opt:belt:blocks-all opt:elevator:loop opt:fan:lifts-all opt:heavy-plate opt:latch opt:rolling-boulder tile:lava tile:one-way tile:slope tile:water
 
 ## 4 players — campaign (23)
 

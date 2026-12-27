@@ -167,12 +167,14 @@ together. `twist-undo`×54, `twist-order`×31, `twist-backwards`×26, `machine-s
 - `passenger-turns-counterweight-for-the-stone` — The lights can lift Earth on a rope (2 1/2 against his 2) but never the stone (3), and nothing else can stand at the top to outweigh it, so the passenger they just pulled up is the only counterweight for the cargo: Earth rides up only to ride straight back down on the stone rope's pan with two lights, and once one light steps off at the foot, what is left (Earth and a half) is lighter than the stone, which pulls him back up. The cargo he sent up is his lift home.
 - `latch-reads-both-ends-of-the-rope` — The latch wants a heavy plate at the TOP of the cargo's shaft and a heavy plate at the FOOT of the counterweight's shaft at once, so it reads the rope's state rather than a body: only 'stone up, Earth down' opens it, and Earth riding up or dropping down the cargo shaft past its plate (a plate senses mid-air bodies) never does, since the foot plate is then empty.
 - `sweep-serves-one-stop-serves-two` — A gate on a dial's middle mark opens for about two seconds whenever the hand sweeps past, which is enough for one crossing, never for two that have to happen one after the other. Here the second crossing can only begin once the first is over: the lake before the gate is frozen from a pad beyond it, so the wader has to go through first and freeze it, and only then can the walker cross the ice and reach the gate. So the turner, alone in a loft only the breeze reaches, has to let go ON the mark instead of sweeping on, and his own way down is on the next mark, which shuts the gate: he turns the hand onward only once everyone is through, and comes down last. A missed stop is not fatal, only slow: the hand runs to the end and sweeps back, and the walker, already at the gate, takes the sweep.
+- `each-throw-reaches-only-its-own-key` — One rolling stone and one slope, but three keys, and each key is visited by a different throw: Fire standing on the one-tile lava lip at the slope's foot makes it stop against him and, when he steps off, drop short through a heavy plate hung in the slot below the lip; with nobody on the lip it flies long over the slot, rolls across a plate on the far slope and on over the empty pool into a drop (a belt brings it back to the hall); and only Water standing in that pool parks the long throw on the last plate. The far-slope plate opens Water's own road to the pool, so the first long throw is the one nobody may stop: it can only ever go by uncaught, and the catch has to wait for a second long throw. Short, long, long: three pushes of the same stone, and who stands where is the whole difference.
 
 ## Pairings not yet seen at this count
 
 Candidates only, and a rolled sample — inventing something the vocabulary cannot name is still the
 target. 
 - hatches-cross-the-liquids + lock-per-element
+- each-throw-reaches-only-its-own-key + head-stack
 - invert-door + keeper-is-wound-across-by-the-first-over
 - counterweight-is-the-passenger + lock-per-element
 - chock-under-the-geared-pan + glide-dismount
@@ -183,7 +185,6 @@ target.
 - heaviest-rider-lets-his-own-stone-go + invert-door
 - head-stack + pit-pair-is-the-owners-double-key
 - lock-per-element + wader-is-the-ladder
-- head-stack + press-cascade-strands-a-keeper-per-floor
 
 ## This repo's 2-player levels
 
