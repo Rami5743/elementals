@@ -2,16 +2,16 @@
 
 ## Design
 One rolling stone, three throws off the same quarry slope: SHORT (Fire on the lava lip; it drops
-through the slot plate, latching the inner exit gate), LONG with nobody to stop it (it rolls over the
-far-slope plate that latches Water's road, then down the drop and the belt back to the hall shelf),
-and LONG again with Water in her pool, so it parks on the plate holding the outer exit gate. Air
-carries the stone from the shelf up the one-way crags to the two-tile hatch on the crest twice.
+through the slot plate, latching gate 3), LONG with nobody to stop it (over the far-slope plate that
+latches gate 1, Water's road, then down the drop and back by belt), and LONG again with Water in her
+pool so it parks on the plate holding gate 2. Air carries the stone up the one-way crags between throws.
 
 ## What passes
-check: solved in 27.6 s, all four essential, no deaths. Far run is all slope with a gale over its top two cells (nobody can park the stone on flat ground there).
+check: no problems, 28.8 s, par 60 s, 4/4 gems, all essential, 3 shortcuts fail for the right reason.
+recovery.mjs: 8/8 cases win with nobody dead. novelty: PASS (invented). audit --fast: ok.
 
 ## What fails
-No gems yet; par not set (needs 3600); no shortcuts, recovery.mjs, NOTES, meta yet.
+Nothing known.
 
 ## Next
-Gems (tools/gem-spots.mjs), par 3600, shortcut scripts, recovery.mjs, NOTES/meta, novelty, build/catalog.
+build.mjs + catalog.mjs, commit and push (done in the final commit if this file says so).
