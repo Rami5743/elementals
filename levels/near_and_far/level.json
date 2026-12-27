@@ -1,0 +1,229 @@
+{
+ "id": "near_and_far",
+ "name": "Near and Far",
+ "order": 505,
+ "description": "Stop it short, then let it fly.",
+ "supports": [
+  [
+   "fire",
+   "water",
+   "earth",
+   "air"
+  ]
+ ],
+ "parTicks": 3600,
+ "tiles": [
+  "########################################",
+  "#######........#########################",
+  "#######.........########################",
+  "########.###==\\..#######################",
+  "########.#....#\\......................##",
+  "########.#....##\\.....................##",
+  "########.#..==###L....................##",
+  "########.#....####....................##",
+  "########.#==..####....................##",
+  "########.#....####....................##",
+  "########.#....####....................##",
+  "########.#..==####...\\................##",
+  "########.#....####...#\\...............##",
+  "########.#....####...##\\.............###",
+  "########.#==..####...###\\..#####W....###",
+  "########.#...........####W.#####.....###",
+  "########.#.................#####..W..###",
+  "###......#====####===......#####.....###",
+  "###......#..........................W###",
+  "###..................................###",
+  "########==##############################",
+  "########################################"
+ ],
+ "spawns": {
+  "earth": [
+   9,
+   2
+  ],
+  "fire": [
+   12,
+   2
+  ],
+  "air": [
+   16,
+   19
+  ],
+  "water": [
+   23,
+   19
+  ]
+ },
+ "entities": [
+  {
+   "id": "stone",
+   "type": "boulder",
+   "x": 10,
+   "y": 2,
+   "rolls": true
+  },
+  {
+   "id": "key_long",
+   "type": "plate",
+   "weight": "heavy",
+   "x": 23,
+   "y": 12,
+   "targets": [
+    "gate1"
+   ]
+  },
+  {
+   "id": "updraft",
+   "type": "fan",
+   "x": 21,
+   "y": 4,
+   "w": 1,
+   "h": 7,
+   "strength": 2.7
+  },
+  {
+   "id": "updraft2",
+   "type": "fan",
+   "x": 22,
+   "y": 4,
+   "w": 1,
+   "h": 8,
+   "strength": 2.7
+  },
+  {
+   "id": "key_short",
+   "type": "plate",
+   "weight": "heavy",
+   "x": 19,
+   "y": 11,
+   "w": 2,
+   "targets": [
+    "gate3"
+   ]
+  },
+  {
+   "id": "key_catch",
+   "type": "plate",
+   "weight": "heavy",
+   "x": 24,
+   "y": 13,
+   "targets": [
+    "gate2"
+   ]
+  },
+  {
+   "id": "gate1",
+   "type": "door",
+   "x": 30,
+   "y": 18,
+   "h": 2,
+   "latch": true
+  },
+  {
+   "id": "gate2",
+   "type": "door",
+   "x": 7,
+   "y": 17,
+   "h": 3
+  },
+  {
+   "id": "gate3",
+   "type": "door",
+   "x": 6,
+   "y": 17,
+   "h": 3,
+   "latch": true
+  },
+  {
+   "id": "belt",
+   "type": "belt",
+   "x": 21,
+   "y": 17,
+   "w": 6,
+   "speed": -4
+  },
+  {
+   "id": "lift",
+   "type": "elevator",
+   "x": 9,
+   "y": 20,
+   "w": 1,
+   "path": [
+    [
+     9,
+     20
+    ],
+    [
+     8,
+     20
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   "mode": "loop",
+   "pause": 90,
+   "speed": 2
+  },
+  {
+   "type": "gem",
+   "element": "air",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 32,
+   "y": 12
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "sign",
+   "x": 14,
+   "y": 18,
+   "text": "Someone on the lava lip: it drops. Nobody: it flies."
+  },
+  {
+   "type": "exit",
+   "element": "water",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "type": "exit",
+   "element": "fire",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "element": "earth",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "exit",
+   "element": "air",
+   "x": 3,
+   "y": 18
+  }
+ ],
+ "hints": [
+  "Look at where each plate is: one in the slot under the lip, one on the far slope, one at the foot of that slope.",
+  "Only Fire can stand on the lava lip. With him there the stone drops short into the slot; with nobody there it flies over the slot to the far slope.",
+  "Short first (Fire on the lip), then long with nobody stopping it (it opens Water's road), then long again with Water standing in her pool. Air brings the stone back up the crags each time."
+ ]
+}

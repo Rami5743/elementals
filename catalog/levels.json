@@ -11048,6 +11048,48 @@
   ]
  },
  {
+  "id": "near_and_far",
+  "name": "Near and Far",
+  "source": "mine",
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "challenge": "motor",
+  "core": "stop-it-short-let-it-fly-then-catch-it",
+  "ideas": [
+   "each-throw-reaches-only-its-own-key",
+   "brake-sets-the-throw",
+   "owner-parks-the-runaway",
+   "crate-worn-as-a-hat",
+   "twist-order"
+  ],
+  "order": 505,
+  "line": "one stone, one slope and three keys, each of which only one kind of throw can reach. Earth pushes the stone off the quarry. With Fire standing on the one-tile lava lip at the foot of the slope it stops against him and, when he steps off, drops *short* through the key hung in the slot. With nobody on the lip it flies *long* over the slot, onto the far slope, over the key there and on down the drop. And only Water, standing in the pool at the foot of the far slope, can stop a long throw on the last key. The key on the far slope is Water's own road to that pool, so the first long throw is the one nobody can catch: the stone has to go short, then long and be let go, then long again into Water's keeping. Air brings it back up the crags between throws.",
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:elevator",
+   "ent:fan",
+   "ent:plate",
+   "opt:belt:blocks-all",
+   "opt:elevator:loop",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:rolling-boulder",
+   "tile:lava",
+   "tile:one-way",
+   "tile:slope",
+   "tile:water"
+  ]
+ },
+ {
   "id": "oarlock",
   "name": "Oarlock",
   "source": "mine",

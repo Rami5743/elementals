@@ -22745,3 +22745,57 @@ Entities:
   "  sign_10      sign       at (28,10)  "Every home is a post."
   "  sign_11      sign       at (28,11)  "You get out only over whoever comes in."
 ```
+
+## Near and Far (`near_and_far`) — 4p, core `stop-it-short-let-it-fly-then-catch-it`
+
+```
+Near and Far (near_and_far) for fire+water+earth+air
+    0         1         2         3         
+    0123456789012345678901234567890123456789
+ 0  ########################################
+ 1  #######........#########################
+ 2  #######..@O.@...########################
+ 3  ########.###==\..#######################
+ 4  ########.#....#\.....^^...............##
+ 5  ########.#*...##\....^^...............##
+ 6  ########.#..==###L...^^...............##
+ 7  ########.#....####...^^...............##
+ 8  ########.#==..####...^^...............##
+ 9  ########.#....####...^^...............##
+10  ########.#....####...^^...............##
+11  ########.#..==####.pp\^...............##
+12  ########.#....####...#\p.....X..*.....##
+13  ########.#....####...##\p....X.......###
+14  ########.#==..####...###\..#####W....###
+15  ########.#...........####W.#####.....###
+16  ########.#.................#####..W..###
+17  ###...DD*#====####===<<<<<<#####.....###
+18  ###XXXDD.#...........*........D.....W###
+19  ###XXXDD........@......@......D......###
+20  ########=E##############################
+21  ########################################
+
+Tiles: # rock  / \ slopes  = one-way ledge  L lava  W water  M mud  V mist  S sludge  . air   (40x22, x right, y down)
+Spawns (@): earth (9,2)  fire (12,2)  air (16,19)  water (23,19)
+Entities:
+  O  stone        boulder    at (10,2)
+  p  key_long     plate      at (23,12)  -> gate1  weight heavy
+  ^  updraft      fan        at (21,4)  1x7  strength 2.7
+  ^  updraft2     fan        at (22,4)  1x8  strength 2.7
+  p  key_short    plate      at (19,11)  2x1  -> gate3  weight heavy
+  p  key_catch    plate      at (24,13)  -> gate2  weight heavy
+  D  gate1        door       at (30,18)  1x2  <- key_long  latch
+  D  gate2        door       at (7,17)  1x3  <- key_catch
+  D  gate3        door       at (6,17)  1x3  <- key_short  latch
+  >  belt         belt       at (21,17)  6x1  speed -4
+  E  lift         elevator   at (9,20)  mode loop  speed 2  pause 90  path (9,20)-(8,20)-(8,3)
+  *  gem_11       gem        at (10,5)  air
+  *  gem_12       gem        at (32,12)  water
+  *  gem_13       gem        at (21,18)  fire
+  *  gem_14       gem        at (8,17)  earth
+  "  sign_15      sign       at (14,18)  "Someone on the lava lip: it drops. Nobody: it flies."
+  X  exit_16      exit       at (29,12)  water
+  X  exit_17      exit       at (5,18)  fire
+  X  exit_18      exit       at (4,18)  earth
+  X  exit_19      exit       at (3,18)  air
+```
