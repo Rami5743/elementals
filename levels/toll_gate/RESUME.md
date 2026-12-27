@@ -6,10 +6,10 @@ lets a walker through only if the right pan outweighs (or ties) the toll on the 
 move a stone and their own weights between toll pans so that each can pay the other's toll.
 
 ## What passes
-Design written (DESIGN.md). No JSON yet.
+Design written (DESIGN.md). level.json validates (kit show: no problems). Planks pass through rock and only bodies stop them (kit source), so the design uses full 32 px travel.
 
 ## What fails
 Nothing built yet.
 
 ## Next
-Probe the plank-gate physics (crawl sealed when tipped, flush when level), then build level.json.
+Write solution.mjs: stack Earth+Air on crawl A's outer tile, Earth pushes stone off toll A, Air follows, Air rides breeze to crawl B outer tile, Earth crosses gate B.
