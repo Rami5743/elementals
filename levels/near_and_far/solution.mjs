@@ -58,6 +58,8 @@ const earth = function* (c) {
   // home: down through the hatch and the crag ledges, then left through the alcove
   yield* go(c, 13);
   yield* toFloor(c);
+  yield* go(c, 8);
+  yield* hop(c, 30, () => 0);  // the gem up in the lift shaft
   yield* go(c, 4);
 };
 
@@ -69,11 +71,14 @@ const fire = function* (c) {
   yield* wait(c, 20);
   // step off forward: the stone, released from rest on the last slope tile, crosses the lip slowly
   yield* until(c, () => c.tx > 18.4, IN_RIGHT, 60, 'stepping off the lip');
+  yield* until(c, () => c.me.grounded === 0, 0, 30, 'off the edge');
   yield* until(c, () => c.me.grounded === 1, 0, 120, 'landing in the slot');
   c.flag('fireOff');
   // along the walkway and down through the bottom ledge of the crags, out of Air's way
   yield* go(c, 12.5, { tol: 3 });
   yield* toFloor(c);
+  yield* go(c, 21);
+  yield* hop(c, 30, () => 0); // his gem under the belt
   yield* waitAt(c, 17, () => gateOpen(c, 'gate2') && gateOpen(c, 'gate3'), 'the exit gates');
   yield* go(c, 5);
 };
@@ -92,6 +97,11 @@ function* carry(c, n) {
   yield* go(c, 12.4, { tol: 2 });
   yield* hop(c, 30, toward(10.5, 6));  // L4 (x 10-11, row 8)
   yield* go(c, 10.6, { tol: 2 });
+  if (n === 1) { // straight up for the gem over L4, and back down
+    yield* go(c, 10, { tol: 2 });
+    yield* hop(c, 30, () => 0);
+    yield* go(c, 10.6, { tol: 2 });
+  }
   yield* hop(c, 30, toward(12.5, 4));  // L5 (x 12-13, row 6)
   yield* go(c, 12.9, { tol: 3 });
   yield* hop(c, 30, () => 0);          // straight up through the hatch on the crest
@@ -119,6 +129,8 @@ const water = function* (c) {
   yield* hop(c, 30, toward(34, 6));               // up her own water, two tiles a step
   yield* go(c, 34.2, { tol: 3 });
   yield* hop(c, 30, toward(32, 6));
+  yield* go(c, 32, { tol: 2 });
+  yield* hop(c, 30, () => 0);                     // straight up from the top step for the gem
   yield* go(c, 27.3, { tol: 3 });
   yield* hop(c, 14, toward(25, 0));               // over the drop, down into the pool
   yield* go(c, 25);                               // the long throw parks against her, on the last slope cell

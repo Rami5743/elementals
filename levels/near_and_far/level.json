@@ -11,7 +11,7 @@
    "air"
   ]
  ],
- "parTicks": 1800,
+ "parTicks": 3600,
  "tiles": [
   "########################################",
   "#######........#########################",
@@ -167,6 +167,30 @@
    "speed": 2
   },
   {
+   "type": "gem",
+   "element": "air",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "gem",
+   "element": "water",
+   "x": 32,
+   "y": 12
+  },
+  {
+   "type": "gem",
+   "element": "fire",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "gem",
+   "element": "earth",
+   "x": 8,
+   "y": 17
+  },
+  {
    "type": "exit",
    "element": "water",
    "x": 29,
@@ -190,5 +214,10 @@
    "x": 3,
    "y": 18
   }
+ ],
+ "hints": [
+  "Look at where each plate is: one in the slot under the lip, one on the far slope, one at the foot of that slope.",
+  "Only Fire can stand on the lava lip. With him there the stone drops short into the slot; with nobody there it flies over the slot to the far slope.",
+  "Short first (Fire on the lip), then long with nobody stopping it (it opens Water's road), then long again with Water standing in her pool. Air brings the stone back up the crags each time."
  ]
 }
