@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 414 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 79 campaign levels, 415 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (141)
@@ -1425,7 +1425,7 @@ Totals: 79 campaign levels, 414 in this repo, of which 11 now ship in the campai
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
 
-## 4 players — this repo (131)
+## 4 players — this repo (132)
 
 - **Quartet** `quartet` (4p: fire+water+earth+air) core=`one-lock-per-element` challenge=motor par=3600
   - idea: four locks and one tower. Each element opens exactly one of the four, and the one that is not an ability is a three-player boost.
@@ -1944,6 +1944,10 @@ Totals: 79 campaign levels, 414 in this repo, of which 11 now ship in the campai
   - idea: one stone, one slope and three keys, each of which only one kind of throw can reach. Earth pushes the stone off the quarry. With Fire standing on the one-tile lava lip at the foot of the slope it stops against him and, when he steps off, drops *short* through the key hung in the slot. With nobody on the lip it flies *long* over the slot, onto the far slope, over the key there and on down the drop. And only Water, standing in the pool at the foot of the far slope, can stop a long throw on the last key. The key on the far slope is Water's own road to that pool, so the first long throw is the one nobody can catch: the stone has to go short, then long and be let go, then long again into Water's keeping. Air brings it back up the crags between throws.
   - ideas: each-throw-reaches-only-its-own-key, brake-sets-the-throw, owner-parks-the-runaway, crate-worn-as-a-hat, twist-order
   - features: ent:belt ent:boulder ent:door ent:elevator ent:fan ent:plate opt:belt:blocks-all opt:elevator:loop opt:fan:lifts-all opt:heavy-plate opt:latch opt:rolling-boulder tile:lava tile:one-way tile:slope tile:water
+- **Headcount** `headcount` (4p: fire+water+earth+air) core=`count-keys-per-element-through-exact-gates` challenge=mind par=3300
+  - idea: gates that count only the keys in the two rooms beside them, for a party that has to carry its own count from room to room, where every element holds a different kind of key and the last gate is kept by the one key nobody has to stand on.
+  - ideas: exact-count-gate, middle-room-counts-for-both-gates, twist-undo
+  - features: ent:door ent:plate ent:torch ent:turbine opt:heavy-plate opt:invert:door opt:required:2 opt:required:3 tile:one-way tile:water
 
 ## 4 players — campaign (23)
 

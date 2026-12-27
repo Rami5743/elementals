@@ -1,0 +1,266 @@
+{
+  "id": "headcount",
+  "name": "Headcount",
+  "order": 508,
+  "description": "Every gate wants exactly its number of keys: one too many shuts it as surely as one too few.",
+  "supports": [
+    [
+      "fire",
+      "water",
+      "earth",
+      "air"
+    ]
+  ],
+  "parTicks": 3300,
+  "hints": [
+    "Each gate counts only the keys in the two rooms beside it: the cellar seat, the turbine, the plates and the torch.",
+    "One key too many shuts a gate as surely as one too few, so stepping off a key is often what opens the way.",
+    "Water sits first and somebody takes plate 1 so she can stand up; Fire must reach the last room early, because his torch is the one key nobody has to stand on."
+  ],
+  "tiles": [
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "#......................................#",
+    "#......................................#",
+    "#......................................#",
+    "######=#.#########.#########.###########",
+    "######.#################################",
+    "######W#################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################",
+    "########################################"
+  ],
+  "spawns": {
+    "air": [
+      2,
+      13
+    ],
+    "earth": [
+      3,
+      13
+    ],
+    "water": [
+      4,
+      13
+    ],
+    "fire": [
+      7,
+      13
+    ]
+  },
+  "entities": [
+    {
+      "id": "seat_water",
+      "type": "plate",
+      "x": 6,
+      "y": 15,
+      "targets": [
+        "g1_low",
+        "g1_high"
+      ]
+    },
+    {
+      "id": "turbine_air",
+      "type": "turbine",
+      "x": 11,
+      "y": 13,
+      "targets": [
+        "g1_low",
+        "g1_high",
+        "g2_low",
+        "g2_high"
+      ]
+    },
+    {
+      "id": "plate_1",
+      "type": "plate",
+      "x": 15,
+      "y": 13,
+      "targets": [
+        "g1_low",
+        "g1_high",
+        "g2_low",
+        "g2_high"
+      ]
+    },
+    {
+      "id": "plate_earth",
+      "type": "plate",
+      "x": 21,
+      "y": 13,
+      "targets": [
+        "g2_low",
+        "g2_high",
+        "g3_low",
+        "g3_high"
+      ],
+      "weight": "heavy"
+    },
+    {
+      "id": "plate_2",
+      "type": "plate",
+      "x": 25,
+      "y": 13,
+      "targets": [
+        "g2_low",
+        "g2_high",
+        "g3_low",
+        "g3_high"
+      ]
+    },
+    {
+      "id": "torch_fire",
+      "type": "torch",
+      "x": 33,
+      "y": 12,
+      "targets": [
+        "g3_low",
+        "g3_high"
+      ]
+    },
+    {
+      "id": "g1_low",
+      "type": "door",
+      "x": 8,
+      "y": 11,
+      "h": 3
+    },
+    {
+      "id": "g1_high",
+      "type": "door",
+      "x": 8,
+      "y": 11,
+      "h": 3,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "g2_low",
+      "type": "door",
+      "x": 18,
+      "y": 11,
+      "h": 3,
+      "required": 2
+    },
+    {
+      "id": "g2_high",
+      "type": "door",
+      "x": 18,
+      "y": 11,
+      "h": 3,
+      "required": 3,
+      "invert": true
+    },
+    {
+      "id": "g3_low",
+      "type": "door",
+      "x": 28,
+      "y": 11,
+      "h": 3
+    },
+    {
+      "id": "g3_high",
+      "type": "door",
+      "x": 28,
+      "y": 11,
+      "h": 3,
+      "required": 2,
+      "invert": true
+    },
+    {
+      "id": "sign_0",
+      "type": "sign",
+      "x": 1,
+      "y": 12,
+      "text": "counts the rooms on each side"
+    },
+    {
+      "id": "sign_1",
+      "type": "sign",
+      "x": 1,
+      "y": 11,
+      "text": "exactly one"
+    },
+    {
+      "id": "sign_2",
+      "type": "sign",
+      "x": 14,
+      "y": 11,
+      "text": "exactly two"
+    },
+    {
+      "id": "sign_3",
+      "type": "sign",
+      "x": 24,
+      "y": 11,
+      "text": "exactly one"
+    },
+    {
+      "id": "gem_fire",
+      "type": "gem",
+      "element": "fire",
+      "x": 10,
+      "y": 11
+    },
+    {
+      "id": "gem_water",
+      "type": "gem",
+      "element": "water",
+      "x": 20,
+      "y": 11
+    },
+    {
+      "id": "gem_earth",
+      "type": "gem",
+      "element": "earth",
+      "x": 13,
+      "y": 11
+    },
+    {
+      "id": "gem_air",
+      "type": "gem",
+      "element": "air",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "id": "exit_air",
+      "type": "exit",
+      "element": "air",
+      "x": 35,
+      "y": 12
+    },
+    {
+      "id": "exit_earth",
+      "type": "exit",
+      "element": "earth",
+      "x": 36,
+      "y": 12
+    },
+    {
+      "id": "exit_water",
+      "type": "exit",
+      "element": "water",
+      "x": 37,
+      "y": 12
+    },
+    {
+      "id": "exit_fire",
+      "type": "exit",
+      "element": "fire",
+      "x": 38,
+      "y": 12
+    }
+  ]
+}
