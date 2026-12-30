@@ -106,7 +106,8 @@ export declare class Director {
      * holding plates and waiting in doors, but don't keep walking or hovering). The turn passes to
      * the next character, in the order of the group, when the script has pressed nothing for
      * TURN_IDLE ticks (it is waiting for someone) or has finished, after SOLO_SWITCH_TICKS with
-     * nobody moving (the time to switch). The replay is solo-shaped by construction.
+     * nobody moving (the time to switch). A script that must pass the turn at once, in mid-air for
+     * example, calls `c.flag('switch')` before a yield. The replay is solo-shaped by construction.
      */
     runTurns(scripts: Partial<Record<Element, Script>>, opts?: {
         maxTicks?: number;

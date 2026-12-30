@@ -202,7 +202,9 @@ tests, on a finished level, whether one player switching between the characters 
 group; `--write` records the groups that pass in level.json's `"solo"` so the game's Solo mode can
 offer them. It is optional: a level with no `"solo"` is co-op only, which is the default and never
 a flaw. Never change a level to make it pass, and never write `"solo"` by hand — `check` fails a
-listed group that does not pass. Solutions may now also be written as `companions` (each player's
+listed group that does not pass. The solo test hands the turn on after 30 idle ticks; a script
+that cannot wait that long (someone mid-air, or about to sink) passes it at once with
+`c.flag('switch'); yield 0;` (kit of 2026-12-30). Solutions may now also be written as `companions` (each player's
 steps, which double as computer partners; "Computer partners" in `docs/SOLUTIONS.md`). Plain
 `scripts`, which every level here uses, remain valid.
 
