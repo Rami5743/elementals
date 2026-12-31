@@ -2414,7 +2414,7 @@
   "id": "l72_hoist",
   "name": "Hoist",
   "source": "campaign",
-  "order": 79,
+  "order": 80,
   "sizes": [
    3
   ],
@@ -2446,7 +2446,7 @@
   "id": "l73_flash",
   "name": "Flash",
   "source": "campaign",
-  "order": 80,
+  "order": 81,
   "sizes": [
    3
   ],
@@ -2477,7 +2477,7 @@
   "id": "l74_convoy",
   "name": "Convoy",
   "source": "campaign",
-  "order": 82,
+  "order": 85,
   "sizes": [
    4
   ],
@@ -2508,7 +2508,7 @@
   "id": "l75_avalanche",
   "name": "Avalanche",
   "source": "campaign",
-  "order": 83,
+  "order": 86,
   "sizes": [
    4
   ],
@@ -2549,7 +2549,7 @@
   "id": "l87_slow_fall",
   "name": "Slow Fall",
   "source": "campaign",
-  "order": 87,
+  "order": 90,
   "sizes": [
    2
   ],
@@ -2585,7 +2585,7 @@
   "id": "l88_keep_it_spinning",
   "name": "Keep It Spinning",
   "source": "campaign",
-  "order": 88,
+  "order": 91,
   "sizes": [
    2
   ],
@@ -2619,7 +2619,7 @@
   "id": "l89_totem",
   "name": "Totem",
   "source": "campaign",
-  "order": 89,
+  "order": 92,
   "sizes": [
    3
   ],
@@ -2653,7 +2653,7 @@
   "id": "l90_weighbridge",
   "name": "Weighbridge",
   "source": "campaign",
-  "order": 90,
+  "order": 93,
   "sizes": [
    4
   ],
@@ -2686,6 +2686,1002 @@
    "opt:invert:elevator",
    "opt:required:2",
    "tile:one-way"
+  ]
+ },
+ {
+  "id": "l94_well_rope",
+  "name": "Well Rope",
+  "source": "campaign",
+  "order": 94,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+earth"
+  ],
+  "parTicks": 1500,
+  "dark": false,
+  "line": "Two platforms on one rope: the heavier side sinks, and the other rises.",
+  "hints": [
+   "The two wooden platforms hang from the same rope. Whichever side is heavier goes down, and the other comes up.",
+   "Earth weighs twice as much as Fire. Fire stands on the platform by the shaft first, then Earth steps onto the one over the pit.",
+   "Fire, step off at the top before Earth steps off at the bottom, or Fire's side is the heavier one and goes back down."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "twist-order"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:lever",
+   "ent:pulley",
+   "tile:one-way"
+  ]
+ },
+ {
+  "id": "l95_snatch_block",
+  "name": "Snatch Block",
+  "source": "campaign",
+  "order": 95,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+earth"
+  ],
+  "parTicks": 1800,
+  "dark": false,
+  "line": "A snatch block halves the pull of the boulder's side, so Earth can hoist it.",
+  "hints": [
+   "The boulder (3) outweighs Earth (2), and Earth with Water on its head (3) only balances it, and balanced it doesn't move.",
+   "The lever in the pool puts the snatch block in: then the boulder pulls with half its weight. Only Water can wade in to it.",
+   "With the block in, Earth's platform sinks and the boulder rises half as far, onto the heavy plate that opens Water's gate. Earth waits at the bottom until Water is through."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "snatch-block-halves",
+   "object-as-permanent-switch",
+   "liquid-lane"
+  ],
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "ent:pulley",
+   "opt:heavy-plate",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l102_ice_box",
+  "name": "Ice Box",
+  "source": "campaign",
+  "order": 96,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 2100,
+  "dark": false,
+  "line": "Fire alone only balances Water: the crate frozen behind the ice tips it.",
+  "hints": [
+   "Water's platform weighs half a Fire itself, so Fire on the hall platform only balances Water on hers.",
+   "Fire melts the ice, jumps over the crate and pushes it onto the hall platform, then stands beside it. Water should be on her platform first.",
+   "Fire is safe in the lava at the bottom. Up top, Water puts out the fire wall and pulls the lever that opens Fire's door."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "object-as-counterweight"
+  ],
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:firewall",
+   "ent:ice",
+   "ent:lever",
+   "ent:pulley",
+   "tile:lava"
+  ]
+ },
+ {
+  "id": "l103_torchlight_hoist",
+  "name": "Torchlight Hoist",
+  "source": "campaign",
+  "order": 97,
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 1200,
+  "dark": false,
+  "line": "A torch, a rope and a fire wall: each of you opens the way for another.",
+  "hints": [
+   "The torch opens the door to the shaft. Only Fire lights it.",
+   "Earth outweighs Water and her platform. Water stands on the shaft platform first, then Earth steps onto the hall platform.",
+   "Up top, Water puts out the fire wall and pulls the lever that opens the tunnel gate. Fire jumps down the pit after Earth."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "trigger-from-above"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:firewall",
+   "ent:lever",
+   "ent:pulley",
+   "ent:torch"
+  ]
+ },
+ {
+  "id": "l96_deadweight",
+  "name": "Deadweight",
+  "source": "campaign",
+  "order": 98,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+air"
+  ],
+  "parTicks": 2400,
+  "dark": false,
+  "line": "Air is too light to lift Fire: the crate on the shelf is the ballast that tips it.",
+  "hints": [
+   "On a rope, Air weighs half as much as Fire, so Air alone can't lift it. The crate alone weighs as much as Fire: balanced, nothing moves.",
+   "The crate on the high shelf is ballast. Air can jump up there, push it off, and push it onto the platform over the pit.",
+   "Fire waits on the platform at the foot of the shaft while Air and the crate sink. At the bottom, step off only once Fire is off at the top."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "object-as-counterweight",
+   "air-casts-the-deciding-half"
+  ],
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:lever",
+   "ent:pulley",
+   "tile:one-way"
+  ]
+ },
+ {
+  "id": "l111_turn_about",
+  "name": "Turn About",
+  "source": "campaign",
+  "order": 99,
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 2100,
+  "dark": false,
+  "line": "Two ropes, one weight: Earth lifts Fire, climbs back out, and lifts Air.",
+  "hints": [
+   "Each rider waits alone in its corner. Only Earth outweighs a rider and its platform.",
+   "Earth lifts Fire first: up in its room, Fire melts the ice and pulls the lever that opens the door to Air's rope. Earth climbs the stair out of the pit.",
+   "Then Earth lifts Air. Air glides over the sludge to the lever that opens Earth's door down below."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "trigger-from-above",
+   "twist-order"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:ice",
+   "ent:lever",
+   "ent:pulley",
+   "tile:one-way",
+   "tile:sludge"
+  ]
+ },
+ {
+  "id": "l104_relay_lift",
+  "name": "Relay Lift",
+  "source": "campaign",
+  "order": 100,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 1800,
+  "dark": false,
+  "line": "A turbine, a rope, ice and a frozen pool: four keys, one for each of you.",
+  "hints": [
+   "The turbine opens Earth's room, for a few seconds after Air leaves it.",
+   "Earth outweighs Fire and its platform. Fire stands on the shaft platform first; up top it melts the ice to the lever that opens the tunnel gate.",
+   "Earth can't cross the pool in the tunnel: Water jumps down the pit after Earth and stands on the freeze pad."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "lock-per-element",
+   "turbine-self-timer",
+   "freeze-bridge"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:ice",
+   "ent:lever",
+   "ent:pool",
+   "ent:pulley",
+   "ent:turbine",
+   "opt:pool-timed",
+   "opt:turbine-timed",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l105_belt_drive",
+  "name": "Belt Drive",
+  "source": "campaign",
+  "order": 101,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 1500,
+  "dark": false,
+  "line": "Only the boulder outweighs Earth, and only the belt can bring it while Earth rides.",
+  "hints": [
+   "Only the boulder (3) outweighs Earth and its platform (2½). Earth can't push it onto the hall platform and ride the other one too.",
+   "Earth stands on the shaft platform. Air spins the turbine: the belt carries the boulder onto the hall platform.",
+   "Up top, Earth stands on the heavy plate: it opens Air's door, as long as Earth stays on it."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "object-as-counterweight",
+   "belt-cargo",
+   "hold-switch"
+  ],
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:plate",
+   "ent:pulley",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:heavy-plate"
+  ]
+ },
+ {
+  "id": "l106_rockfall_lift",
+  "name": "Rockfall Lift",
+  "source": "campaign",
+  "order": 102,
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 1200,
+  "dark": false,
+  "line": "Light the torch, and the boulder rolls down onto the rope's far end.",
+  "hints": [
+   "Only the boulder (3) outweighs Earth and its platform. The torch opens the door holding it at the top of the slope.",
+   "Earth stands on its shaft platform first: once the boulder has rolled onto the hall platform, it stays there.",
+   "Up top, Earth's heavy plate latches the gate to the sludge room. Only Air can glide across to the lever for Earth's door."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "object-as-counterweight",
+   "twist-order"
+  ],
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:lever",
+   "ent:plate",
+   "ent:pulley",
+   "ent:torch",
+   "opt:heavy-plate",
+   "opt:latch",
+   "tile:slope",
+   "tile:sludge"
+  ]
+ },
+ {
+  "id": "l112_weigh_in",
+  "name": "Weigh In",
+  "source": "campaign",
+  "order": 103,
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 1800,
+  "dark": false,
+  "line": "Water and Air outweigh Earth only together, and only with the snatch block in.",
+  "hints": [
+   "Earth waits alone on its platform. Earth and the platform weigh 2½: more than Water and Air together (1½).",
+   "With the snatch block in, Earth's side pulls half. Its lever is behind the fire wall: only Water gets past.",
+   "Water and Air both stand on the hall platform. Up top, Earth's heavy plate latches the gate to their doors in the tunnel."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "snatch-block-halves"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:firewall",
+   "ent:lever",
+   "ent:plate",
+   "ent:pulley",
+   "opt:heavy-plate",
+   "opt:latch",
+   "tile:one-way"
+  ]
+ },
+ {
+  "id": "l99_two_ropes",
+  "name": "Two Ropes",
+  "source": "campaign",
+  "order": 104,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 1800,
+  "dark": false,
+  "line": "Two pulleys, one with a snatch block: who weighs whom up, at the same time?",
+  "hints": [
+   "The tunnel gate opens only while both plates up in the rooms are held: Fire's behind the ice, Water's behind the fire wall.",
+   "Each shaft platform weighs half a Fire, and on a rope Air weighs half as much as Fire. On the left, only Earth outweighs Fire and the platform. On the right the block halves Water: Air outweighs it with the crate from the shelf on its head.",
+   "Riders step onto their platforms first, then the weights step on. Earth and Air end up in the tunnel, right where their doors are."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "snatch-block-halves",
+   "quorum",
+   "air-wears-her-weight"
+  ],
+  "tokens": [
+   "ent:box",
+   "ent:door",
+   "ent:firewall",
+   "ent:ice",
+   "ent:plate",
+   "ent:pulley",
+   "opt:required:2",
+   "tile:one-way"
+  ]
+ },
+ {
+  "id": "l107_crane_yard",
+  "name": "Crane Yard",
+  "source": "campaign",
+  "order": 105,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 1500,
+  "dark": false,
+  "line": "Hoist the boulder with Earth alone: the snatch block's lever is up the fan shaft.",
+  "hints": [
+   "The boulder on the plate opens the hatch in the floor, while it stays up there. Earth has to stay on the platform to hold it, so Earth has to do it alone.",
+   "Alone, Earth (2) only outweighs the boulder (3) with the snatch block in. Its lever is up the fan shaft, behind a fire wall. The turbine drives the fan.",
+   "Fire melts the ice in front of Earth's platform. The others drop through the hatch to their doors; Earth's is down beside its platform."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "snatch-block-halves",
+   "object-as-permanent-switch",
+   "machine-strands-operator"
+  ],
+  "tokens": [
+   "ent:boulder",
+   "ent:door",
+   "ent:fan",
+   "ent:firewall",
+   "ent:ice",
+   "ent:lever",
+   "ent:plate",
+   "ent:pulley",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:heavy-plate"
+  ]
+ },
+ {
+  "id": "l101_ratchet",
+  "name": "Ratchet",
+  "source": "campaign",
+  "order": 106,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 3600,
+  "dark": false,
+  "line": "With your partner as the weight, the platform climbs while you're off it and holds while you're on.",
+  "hints": [
+   "Each tower's platform weighs as much as you. To balance you and it, your partner needs a crate on their head: jump up under the wooden shelf it sits on.",
+   "Fire stands on its platform, then Water, crate and all, on the one in the hall floor. Fire steps off: Water sinks, Fire's platform rises. Step back on before it's out of reach, and jump to the ledge. Then again.",
+   "Missed it? The weight steps off at the bottom of their room, the empty platform sinks back, and they climb back up. At the top, Fire takes the other crate and is Water's weight; the low passage takes Water's crate off first."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "ratchet-climb",
+   "crate-worn-as-a-hat"
+  ],
+  "tokens": [
+   "ent:box",
+   "ent:pulley",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l108_freeze_frame",
+  "name": "Freeze Frame",
+  "source": "campaign",
+  "order": 107,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "water+earth"
+  ],
+  "parTicks": 1500,
+  "dark": false,
+  "line": "Water climbs her tower against Earth's weight, then freezes the pool Earth has to cross.",
+  "hints": [
+   "Water's tower platform weighs as much as a Fire. With Water on it, she and it balance Earth on the platform in Earth's hall.",
+   "Water steps off onto the floor beside her platform: Earth sinks, her platform rises. Hop back on before it's out of reach, and on up to the ledge. Then again.",
+   "At the top, Water stands on the freeze pad: the pool in Earth's room freezes, and Earth crosses to the lever for Water's door. Missed a hop? Earth steps off, the platform comes back, and Earth climbs back up."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "ratchet-climb",
+   "freeze-bridge"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:pool",
+   "ent:pulley",
+   "opt:pool-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l109_lock_step",
+  "name": "Lock Step",
+  "source": "campaign",
+  "order": 108,
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "water+earth+air"
+  ],
+  "parTicks": 1500,
+  "dark": false,
+  "line": "A rope, a fan and a frozen pool: each one waits on the one before.",
+  "hints": [
+   "Earth outweighs Air and its platform. Air stands on the platform in its shaft first; Earth's goes down to the tunnel.",
+   "The turbine up in Air's room drives the fan in the shaft on the left, strong enough to carry Water up to the freeze pad. It blows only while Air spins the turbine.",
+   "Earth can't cross the pool in the tunnel: it waits for Water on the freeze pad. Fell back down? A stair leads from the tunnel to the hall."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "hold-switch",
+   "freeze-bridge"
+  ],
+  "tokens": [
+   "ent:fan",
+   "ent:freezepad",
+   "ent:pool",
+   "ent:pulley",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:pool-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l110_hand_over_hand",
+  "name": "Hand Over Hand",
+  "source": "campaign",
+  "order": 109,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 2400,
+  "dark": false,
+  "line": "Fire climbs against Earth's weight, and opens the way for the fan, the frozen pool and the gate.",
+  "hints": [
+   "Fire's tower platform weighs as much as a Fire: with Fire on it, it balances Earth on the platform in Earth's room. Fire steps off and back on to climb, as in Ratchet.",
+   "Up top, Fire lights the torch: it opens the door to the turbine. The turbine drives the fan that carries Water up to the freeze pad, which freezes the pool in Earth's room.",
+   "Air keeps the turbine turning until Water is on the pad. Earth crosses the frozen pool to the lever for the gate up top."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "ratchet-climb",
+   "freeze-bridge",
+   "hold-switch"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:freezepad",
+   "ent:lever",
+   "ent:pool",
+   "ent:pulley",
+   "ent:torch",
+   "ent:turbine",
+   "opt:fan:lifts-all",
+   "opt:pool-timed",
+   "opt:turbine-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l113_grand_hoist",
+  "name": "Grand Hoist",
+  "source": "campaign",
+  "order": 110,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "line": "Clear the belt, lift Air to the turbine, and let the belt bring the boulder that lifts Earth.",
+  "hints": [
+   "The ice and the fire wall stand on the belt: Fire and Water clear them. Air and Earth each wait alone in their corners.",
+   "Fire and Water together outweigh Air and its platform: stand on the left hall platform. Up top, Air's turbine runs the belt.",
+   "Only the boulder outweighs Earth and its platform, and only the belt can bring it. Up top, Earth's heavy plate latches the gate to Fire's and Water's doors."
+  ],
+  "ideas": [
+   "rope-counterweight",
+   "belt-cargo",
+   "object-as-counterweight",
+   "twist-order"
+  ],
+  "tokens": [
+   "ent:belt",
+   "ent:boulder",
+   "ent:door",
+   "ent:firewall",
+   "ent:ice",
+   "ent:plate",
+   "ent:pulley",
+   "ent:turbine",
+   "opt:belt:walkable",
+   "opt:heavy-plate",
+   "opt:latch",
+   "tile:one-way"
+  ]
+ },
+ {
+  "id": "l128_piggyback",
+  "name": "Piggyback",
+  "source": "campaign",
+  "order": 125,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "earth+air"
+  ],
+  "parTicks": 1800,
+  "dark": false,
+  "line": "The breeze can't lift Air with Earth on her head. A jumping Earth weighs nothing.",
+  "hints": [
+   "Earth stands on Air's head, and Air walks into the breeze. Nothing happens, until Earth jumps.",
+   "Keep hopping and you climb together. Stop, and you both sink slowly.",
+   "The top loft's plate opens Earth's gate for good. The middle loft's plate only holds Air's gate open: press it last."
+  ],
+  "ideas": [
+   "rider-hops-to-climb-and-sits-to-sink"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "opt:heavy-plate",
+   "opt:latch"
+  ]
+ },
+ {
+  "id": "l129_head_height",
+  "name": "Head Height",
+  "source": "campaign",
+  "order": 126,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 1800,
+  "dark": false,
+  "line": "The lift stops where its load meets the beam. Make the load taller and it stops lower.",
+  "hints": [
+   "Alone, the lift stops a tile too high for Fire's tunnel: the beam stops your head, and the lift waits under you.",
+   "With Water standing on Fire's head the pair are a tile taller, so the lift stops a tile lower.",
+   "Fire steps off first. Then Water, on her own, rises to her ledge. The plate in Fire's room opens Water's gate."
+  ],
+  "ideas": [
+   "roof-reads-the-load-height",
+   "low-door-takes-whoever-carries-two"
+  ],
+  "tokens": [
+   "ent:button",
+   "ent:door",
+   "ent:elevator",
+   "ent:plate",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l130_two_winds",
+  "name": "Two Winds",
+  "source": "campaign",
+  "order": 127,
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+air"
+  ],
+  "parTicks": 2400,
+  "dark": false,
+  "line": "A gale for everyone and a breeze for Air, in one shaft. Only one of them stops.",
+  "hints": [
+   "Air's turbine starts the gale, and it blows for a few seconds after Air lets go. It carries Fire and Water to the top.",
+   "When the gale dies, Fire and Water fall onto the wooden ledge. Air is still held up by the breeze.",
+   "Water's room opens only while the gale is still: it is reached from the ledge. Fire's plate holds Air's gate, Water's holds Fire's."
+  ],
+  "ideas": [
+   "fan-band",
+   "turbine-self-timer",
+   "invert-door"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:turbine",
+   "opt:fan:lifts-fire-water",
+   "opt:invert:door",
+   "opt:turbine-timed",
+   "tile:lava",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l131_earths_tower",
+  "name": "Earth's Tower",
+  "source": "campaign",
+  "order": 128,
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+earth+air"
+  ],
+  "parTicks": 1800,
+  "dark": false,
+  "line": "Air can carry the two of you up the breeze, but only in one trip, and only if Earth hops.",
+  "hints": [
+   "Air can't come back down the breeze, so whoever she doesn't carry up stays down.",
+   "Make a tower: Earth on Air, Fire on Earth, from the block. Then Earth hops, not Fire.",
+   "Fire gets off at the middle loft to light the torch; Earth and Air go on to the top, where Earth's plate opens Fire's gate."
+  ],
+  "ideas": [
+   "rider-hops-to-climb-and-sits-to-sink",
+   "head-stack",
+   "twist-order"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "opt:heavy-plate"
+  ]
+ },
+ {
+  "id": "l132_two_beams",
+  "name": "Two Beams",
+  "source": "campaign",
+  "order": 129,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 1800,
+  "dark": false,
+  "line": "Two lifts that each stop a body lower for a pair. Neither can be called by the ones riding it.",
+  "hints": [
+   "As in Head Height, a lift stops a body lower when one of you rides on the other's head: that is the only way into the tunnels.",
+   "The lava tunnel needs Fire at the bottom of a pair, the mud tunnel Earth. The tops go on to their own ledges once the bottoms are off.",
+   "The left lift runs while Earth stands on the plate in the hall; the right one while someone stands on the plate in Fire's room."
+  ],
+  "ideas": [
+   "roof-reads-the-load-height",
+   "low-door-takes-whoever-carries-two",
+   "hold-switch"
+  ],
+  "tokens": [
+   "ent:elevator",
+   "ent:plate",
+   "opt:heavy-plate",
+   "tile:lava",
+   "tile:mist",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l133_updraught",
+  "name": "Updraught",
+  "source": "campaign",
+  "order": 130,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 2700,
+  "dark": false,
+  "line": "A gale for Fire and Water, a breeze for Air, and Earth hopping on someone's head.",
+  "hints": [
+   "The gale can't lift Fire with Earth on its head, unless Earth hops, as it did on Air in the breeze.",
+   "Air's turbine starts the gale, and it blows for five seconds after she lets go. When it dies, whoever is still in the shaft drops onto the wooden ledge: Air doesn't.",
+   "Fire's torch and Earth's plate together open Air's gate. Water's plate, in the room off the ledge, opens the gate to Fire's and Earth's doors."
+  ],
+  "ideas": [
+   "rider-hops-to-climb-and-sits-to-sink",
+   "fan-band",
+   "turbine-self-timer",
+   "invert-door"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:fan",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:fan:lifts-fire-water",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:2",
+   "opt:turbine-timed",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l220_three_fords",
+  "name": "Three Fords",
+  "source": "campaign",
+  "order": 216,
+  "sizes": [
+   3
+  ],
+  "groups": [
+   "fire+water+earth"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "line": "Whoever stands in their own liquid is the one underneath. Home wants all three of you at once, and one of you up over her own pool.",
+  "hints": [
+   "Stand in your own liquid and you sink to your shoulders. Whoever rides on your head can step up onto the shelf above.",
+   "Each shelf can only be reached from one player’s head.",
+   "Nobody can stand in Water’s pool under her. Unless it is not water any more."
+  ],
+  "ideas": [
+   "wader-is-the-ladder",
+   "head-stack",
+   "quorum"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "opt:heavy-plate",
+   "opt:latch",
+   "opt:pool-timed",
+   "opt:required:3",
+   "tile:lava",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l221_night_watch",
+  "name": "Night Watch",
+  "source": "campaign",
+  "order": 217,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "line": "Two posts hold every gate, and the torch behind it relieves them both. Nobody stays on watch for long.",
+  "hints": [
+   "Each gate opens on two posts, or on its torch. A lit torch never goes out.",
+   "Fire can only reach a torch from somebody’s head. Who is not on a post this time?",
+   "Once a torch is lit, its two posts are free for the next gate."
+  ],
+  "ideas": [
+   "torch-relieves-the-post",
+   "head-stack",
+   "quorum"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "ent:torch",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:required:2",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l222_turnstile",
+  "name": "Turnstile",
+  "source": "campaign",
+  "order": 218,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "line": "The gate turns only for Earth, one rider at a time, and Earth's way back needs all three of you.",
+  "hints": [
+   "The gate turns only for Earth, with one rider on its head, and only eastward.",
+   "Earth comes back by the low road. What on that road needs somebody on the near side?",
+   "Fire’s torch is on the far side, Air’s turbine on the near side. Water has a pad on both."
+  ],
+  "ideas": [
+   "kissing-gate-passes-only-what-earth-carries",
+   "carrier-home-needs-a-hand-on-each-bank"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:freezepad",
+   "ent:plate",
+   "ent:pool",
+   "ent:torch",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:pool-timed",
+   "tile:mud",
+   "tile:one-way",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l223_pilot_light",
+  "name": "Pilot Light",
+  "source": "campaign",
+  "order": 219,
+  "sizes": [
+   2
+  ],
+  "groups": [
+   "fire+water"
+  ],
+  "parTicks": 7200,
+  "dark": false,
+  "line": "Five gates open for one, two, one, two and one held plates. A lit torch counts as a plate that nobody can step off.",
+  "hints": [
+   "Each gate opens only on its own count: not one fewer, and not one more. A lit torch counts, for good.",
+   "Somebody has to hold a plate at the foot while the other climbs. Who holds it once both of you are up?",
+   "Fire goes up to light the torch, and then comes back down."
+  ],
+  "ideas": [
+   "exact-count-gate",
+   "torch-relieves-the-post"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "ent:torch",
+   "opt:invert:door",
+   "opt:required:1",
+   "opt:required:2",
+   "opt:required:3",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
+  ]
+ },
+ {
+  "id": "l224_sluice_keeper",
+  "name": "Sluice Keeper",
+  "source": "campaign",
+  "order": 220,
+  "sizes": [
+   4
+  ],
+  "groups": [
+   "fire+water+earth+air"
+  ],
+  "parTicks": 9000,
+  "dark": false,
+  "line": "Four gates open for three, one, three and one held plates. One more shuts them. Somebody keeps the lock from below.",
+  "hints": [
+   "Each gate opens only on its own count of held plates: not one fewer, and not one more.",
+   "Three of you hold the three plates at the foot. Who can hold none of them?",
+   "The gates marked one want one plate: two of you have to step OFF to open them.",
+   "The first one up is not the first one home. Somebody keeps the lock from the pit."
+  ],
+  "ideas": [
+   "exact-count-gate",
+   "quorum",
+   "twist-order"
+  ],
+  "tokens": [
+   "ent:door",
+   "ent:plate",
+   "ent:turbine",
+   "opt:heavy-plate",
+   "opt:invert:door",
+   "opt:required:1",
+   "opt:required:2",
+   "opt:required:3",
+   "opt:required:4",
+   "tile:lava",
+   "tile:one-way",
+   "tile:sludge",
+   "tile:water"
   ]
  },
  {
@@ -2792,7 +3788,12 @@
    "opt:required:1",
    "opt:required:3",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l161_air_freight",
+   "order": 151,
+   "differs": false
+  }
  },
  {
   "id": "airborne_escrow",
@@ -2901,7 +3902,12 @@
    "opt:heavy-plate",
    "tile:one-way",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l147_airdrop",
+   "order": 141,
+   "differs": false
+  }
  },
  {
   "id": "anchorage",
@@ -2939,7 +3945,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l216_anchorage",
+   "order": 212,
+   "differs": false
+  }
  },
  {
   "id": "aqueduct",
@@ -3075,7 +4086,12 @@
    "opt:fan:hang-time",
    "opt:heavy-plate",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l295_back_draught",
+   "order": 291,
+   "differs": false
+  }
  },
  {
   "id": "back_of_the_queue",
@@ -3106,7 +4122,12 @@
    "opt:required:2",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l247_back_of_the_queue",
+   "order": 243,
+   "differs": false
+  }
  },
  {
   "id": "back_room",
@@ -3188,7 +4209,12 @@
    "opt:required:2",
    "tile:mist",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l92_backshunt",
+   "order": 82,
+   "differs": false
+  }
  },
  {
   "id": "backstop",
@@ -3225,7 +4251,12 @@
    "opt:elevator:loop",
    "opt:fan:lifts-fire-water",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l144_backstop",
+   "order": 155,
+   "differs": false
+  }
  },
  {
   "id": "ballast",
@@ -3388,7 +4419,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l275_blink",
+   "order": 271,
+   "differs": false
+  }
  },
  {
   "id": "boarding_calm",
@@ -3458,7 +4494,12 @@
    "opt:invert:door",
    "opt:pool-timed",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l317_borrowed_ice",
+   "order": 313,
+   "differs": false
+  }
  },
  {
   "id": "borrowed_wind",
@@ -3532,7 +4573,12 @@
    "tile:slope",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l201_both_banks",
+   "order": 197,
+   "differs": true
+  }
  },
  {
   "id": "both_ends",
@@ -3571,7 +4617,12 @@
    "tile:lava",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l271_both_ends",
+   "order": 267,
+   "differs": false
+  }
  },
  {
   "id": "brake_council",
@@ -3652,7 +4703,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l314_brake_line",
+   "order": 310,
+   "differs": true
+  }
  },
  {
   "id": "breakwater",
@@ -3765,7 +4821,12 @@
    "opt:turbine-timed",
    "opt:wide-door",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l143_brim",
+   "order": 152,
+   "differs": true
+  }
  },
  {
   "id": "buffer_stop",
@@ -3799,7 +4860,12 @@
    "opt:belt:walkable",
    "opt:heavy-plate",
    "opt:required:2"
-  ]
+  ],
+  "shipped": {
+   "id": "l193_buffer_stop",
+   "order": 189,
+   "differs": false
+  }
  },
  {
   "id": "burning_bridges",
@@ -3903,7 +4969,7 @@
   ],
   "shipped": {
    "id": "l86_cargo",
-   "order": 81,
+   "order": 83,
    "differs": false
   }
  },
@@ -3976,7 +5042,12 @@
    "opt:wide-door",
    "tile:lava",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l260_carry_me_home",
+   "order": 256,
+   "differs": false
+  }
  },
  {
   "id": "caryatid",
@@ -4009,7 +5080,12 @@
    "opt:required:2",
    "tile:one-way",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l126_caryatid",
+   "order": 121,
+   "differs": false
+  }
  },
  {
   "id": "cascade_quorum",
@@ -4141,7 +5217,12 @@
    "opt:required:2",
    "opt:seesaw-range",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l214_casting_vote",
+   "order": 210,
+   "differs": false
+  }
  },
  {
   "id": "cataract",
@@ -4215,7 +5296,12 @@
    "tile:slope",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l252_catch_basin",
+   "order": 248,
+   "differs": true
+  }
  },
  {
   "id": "catchment",
@@ -4255,7 +5341,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l287_catchment",
+   "order": 283,
+   "differs": false
+  }
  },
  {
   "id": "causeway",
@@ -4423,7 +5514,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l268_change_of_carrier",
+   "order": 264,
+   "differs": false
+  }
  },
  {
   "id": "change_of_hats",
@@ -4455,7 +5551,12 @@
    "opt:invert:fan",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l245_change_of_hats",
+   "order": 241,
+   "differs": false
+  }
  },
  {
   "id": "changing_of_the_guard",
@@ -4487,7 +5588,12 @@
    "opt:fan:lifts-air",
    "opt:heavy-plate",
    "tile:mist"
-  ]
+  ],
+  "shipped": {
+   "id": "l178_changing_of_the_guard",
+   "order": 174,
+   "differs": true
+  }
  },
  {
   "id": "chock_and_block",
@@ -4558,7 +5664,12 @@
    "opt:required:3",
    "opt:rolling-boulder",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l122_chockstone",
+   "order": 120,
+   "differs": true
+  }
  },
  {
   "id": "chute_council",
@@ -4744,7 +5855,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l279_cloakroom",
+   "order": 275,
+   "differs": false
+  }
  },
  {
   "id": "clock_handover",
@@ -4855,7 +5971,12 @@
    "tile:lava",
    "tile:mud",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l303_clockwork_ferry",
+   "order": 299,
+   "differs": false
+  }
  },
  {
   "id": "cold_convoy",
@@ -4887,7 +6008,12 @@
    "opt:heavy-plate",
    "opt:invert:door",
    "opt:wide-door"
-  ]
+  ],
+  "shipped": {
+   "id": "l184_cold_convoy",
+   "order": 180,
+   "differs": false
+  }
  },
  {
   "id": "cold_front",
@@ -4962,7 +6088,12 @@
    "opt:turbine-timed",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l286_cold_siding",
+   "order": 282,
+   "differs": false
+  }
  },
  {
   "id": "cold_storage",
@@ -5281,7 +6412,7 @@
   ],
   "shipped": {
    "id": "l78_counterweight",
-   "order": 85,
+   "order": 88,
    "differs": false
   }
  },
@@ -5324,7 +6455,12 @@
    "opt:wide-door",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l123_crawlspace",
+   "order": 123,
+   "differs": false
+  }
  },
  {
   "id": "cross_purposes",
@@ -5367,7 +6503,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l284_cross_purposes",
+   "order": 280,
+   "differs": false
+  }
  },
  {
   "id": "crossed_hatches",
@@ -5404,7 +6545,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l208_crossed_hatches",
+   "order": 204,
+   "differs": false
+  }
  },
  {
   "id": "crossed_lids",
@@ -5441,7 +6587,12 @@
    "tile:slope",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l231_crossed_lids",
+   "order": 227,
+   "differs": true
+  }
  },
  {
   "id": "crossed_signals",
@@ -5539,7 +6690,7 @@
   ],
   "shipped": {
    "id": "l76_crosswire",
-   "order": 86,
+   "order": 89,
    "differs": false
   }
  },
@@ -5574,7 +6725,12 @@
    "opt:fan:lifts-air",
    "opt:required:2",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l187_curtain_call",
+   "order": 183,
+   "differs": false
+  }
  },
  {
   "id": "dead_even",
@@ -5643,7 +6799,12 @@
    "tile:mud",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l206_dead_letter",
+   "order": 202,
+   "differs": false
+  }
  },
  {
   "id": "deadman_dock",
@@ -5718,7 +6879,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l263_deadweight",
+   "order": 259,
+   "differs": true
+  }
  },
  {
   "id": "deposit_custodian",
@@ -6002,7 +7168,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l242_doldrums",
+   "order": 238,
+   "differs": false
+  }
  },
  {
   "id": "doormat",
@@ -6035,7 +7206,12 @@
    "opt:invert:door",
    "opt:required:2",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l169_doormat",
+   "order": 165,
+   "differs": true
+  }
  },
  {
   "id": "doorsteps",
@@ -6072,7 +7248,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l238_doorsteps",
+   "order": 234,
+   "differs": false
+  }
  },
  {
   "id": "doorstop",
@@ -6107,7 +7288,12 @@
    "tile:mist",
    "tile:mud",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l120_doorstop",
+   "order": 117,
+   "differs": false
+  }
  },
  {
   "id": "double_deck",
@@ -6236,7 +7422,12 @@
    "ent:plate",
    "opt:fan:lifts-fire-water",
    "opt:heavy-plate"
-  ]
+  ],
+  "shipped": {
+   "id": "l219_down_by_the_door",
+   "order": 215,
+   "differs": false
+  }
  },
  {
   "id": "drag_shoe",
@@ -6277,7 +7468,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l296_drag_shoe",
+   "order": 292,
+   "differs": true
+  }
  },
  {
   "id": "draught",
@@ -6451,7 +7647,12 @@
    "opt:fan:hang-time",
    "opt:fan:lifts-air",
    "opt:latch"
-  ]
+  ],
+  "shipped": {
+   "id": "l290_draughty_doors",
+   "order": 286,
+   "differs": false
+  }
  },
  {
   "id": "drawbridge",
@@ -6488,7 +7689,12 @@
    "opt:wide-door",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l121_drawbridge",
+   "order": 119,
+   "differs": false
+  }
  },
  {
   "id": "drill",
@@ -6591,7 +7797,12 @@
    "tile:mud",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l179_drop_zone",
+   "order": 175,
+   "differs": false
+  }
  },
  {
   "id": "dual_embargo",
@@ -6691,7 +7902,12 @@
    "ent:plate",
    "opt:rolling-boulder",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l146_either_road",
+   "order": 136,
+   "differs": true
+  }
  },
  {
   "id": "elbow_recall",
@@ -6884,7 +8100,12 @@
    "opt:required:3",
    "tile:lava",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l145_escapement",
+   "order": 158,
+   "differs": false
+  }
  },
  {
   "id": "escort",
@@ -6915,7 +8136,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l140_escort",
+   "order": 145,
+   "differs": false
+  }
  },
  {
   "id": "expiration_quartet",
@@ -7094,7 +8320,12 @@
    "opt:required:2",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l236_falsework",
+   "order": 232,
+   "differs": false
+  }
  },
  {
   "id": "far_bank",
@@ -7125,7 +8356,12 @@
    "opt:invert:door",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l246_far_bank",
+   "order": 242,
+   "differs": false
+  }
  },
  {
   "id": "featherweight",
@@ -7229,7 +8465,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l265_fire_escape",
+   "order": 261,
+   "differs": false
+  }
  },
  {
   "id": "firebreak",
@@ -7298,7 +8539,12 @@
    "opt:pool-timed",
    "tile:mist",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l264_first_frost",
+   "order": 260,
+   "differs": false
+  }
  },
  {
   "id": "flight_inspector",
@@ -7369,7 +8615,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l259_fling",
+   "order": 255,
+   "differs": false
+  }
  },
  {
   "id": "floorboards",
@@ -7406,7 +8657,12 @@
    "opt:required:2",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l210_floorboards",
+   "order": 206,
+   "differs": false
+  }
  },
  {
   "id": "fly_ball",
@@ -7451,7 +8707,12 @@
    "opt:rolling-boulder",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l229_fly_ball",
+   "order": 225,
+   "differs": false
+  }
  },
  {
   "id": "flyover",
@@ -7488,7 +8749,12 @@
    "opt:required:2",
    "opt:required:3",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l118_flyover",
+   "order": 115,
+   "differs": false
+  }
  },
  {
   "id": "foot_of_the_gale",
@@ -7523,7 +8789,12 @@
    "tile:lava",
    "tile:mist",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l207_foot_of_the_gale",
+   "order": 203,
+   "differs": false
+  }
  },
  {
   "id": "foothold",
@@ -7554,7 +8825,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l291_foothold",
+   "order": 287,
+   "differs": false
+  }
  },
  {
   "id": "footloose",
@@ -7588,7 +8864,12 @@
    "opt:invert:elevator",
    "opt:required:2",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l148_footloose",
+   "order": 133,
+   "differs": false
+  }
  },
  {
   "id": "footprint_ledger",
@@ -7654,7 +8935,12 @@
    "tile:mud",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l138_ford",
+   "order": 140,
+   "differs": true
+  }
  },
  {
   "id": "four_stage_ram",
@@ -7869,7 +9155,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l257_fuse_box",
+   "order": 253,
+   "differs": false
+  }
  },
  {
   "id": "gale_diver",
@@ -7901,7 +9192,12 @@
    "opt:fan:lifts-all",
    "opt:heavy-plate",
    "opt:latch"
-  ]
+  ],
+  "shipped": {
+   "id": "l233_gale_diver",
+   "order": 229,
+   "differs": false
+  }
  },
  {
   "id": "gangway",
@@ -8042,7 +9338,12 @@
    "tile:lava",
    "tile:mud",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l241_ground_crew",
+   "order": 237,
+   "differs": false
+  }
  },
  {
   "id": "half_measure",
@@ -8190,7 +9491,12 @@
    "tile:slope",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l209_halfpipe",
+   "order": 205,
+   "differs": true
+  }
  },
  {
   "id": "handbrake",
@@ -8227,7 +9533,12 @@
    "opt:turbine-timed",
    "opt:wide-door",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l155_handbrake",
+   "order": 153,
+   "differs": false
+  }
  },
  {
   "id": "handover",
@@ -8268,7 +9579,12 @@
    "tile:lava",
    "tile:mist",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l280_handover",
+   "order": 276,
+   "differs": false
+  }
  },
  {
   "id": "hang_fire",
@@ -8305,7 +9621,12 @@
    "opt:turbine-timed",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l309_hang_fire",
+   "order": 305,
+   "differs": false
+  }
  },
  {
   "id": "hard_hat",
@@ -8371,7 +9692,12 @@
    "opt:required:2",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l213_hatted_scale",
+   "order": 209,
+   "differs": false
+  }
  },
  {
   "id": "head_on",
@@ -8410,7 +9736,12 @@
    "opt:heavy-plate",
    "opt:latch",
    "opt:required:2"
-  ]
+  ],
+  "shipped": {
+   "id": "l218_head_on",
+   "order": 214,
+   "differs": false
+  }
  },
  {
   "id": "headcount",
@@ -8444,7 +9775,12 @@
    "opt:required:3",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l304_headcount",
+   "order": 300,
+   "differs": false
+  }
  },
  {
   "id": "headlong",
@@ -8482,7 +9818,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l117_headlong",
+   "order": 114,
+   "differs": true
+  }
  },
  {
   "id": "headroom",
@@ -8587,7 +9928,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l283_hearthrug",
+   "order": 279,
+   "differs": false
+  }
  },
  {
   "id": "heavy_hat",
@@ -8621,7 +9967,12 @@
    "opt:seesaw-range",
    "tile:one-way",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l199_heavy_hat",
+   "order": 195,
+   "differs": false
+  }
  },
  {
   "id": "heavy_return",
@@ -8660,7 +10011,12 @@
    "opt:seesaw-range",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l297_heavy_return",
+   "order": 293,
+   "differs": false
+  }
  },
  {
   "id": "heavy_shadow",
@@ -8694,7 +10050,12 @@
    "opt:required:2",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l232_heavy_shadow",
+   "order": 228,
+   "differs": false
+  }
  },
  {
   "id": "held_aloft",
@@ -8736,7 +10097,12 @@
    "opt:turbine-timed",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l240_held_aloft",
+   "order": 236,
+   "differs": false
+  }
  },
  {
   "id": "hillside_hoist",
@@ -8776,7 +10142,12 @@
    "tile:slope",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l258_hillside_hoist",
+   "order": 254,
+   "differs": true
+  }
  },
  {
   "id": "hitchhikers",
@@ -8816,7 +10187,12 @@
    "opt:turbine-timed",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l234_hitchhikers",
+   "order": 230,
+   "differs": false
+  }
  },
  {
   "id": "hoistway",
@@ -8888,7 +10264,12 @@
    "opt:heavy-plate",
    "opt:required:2",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l156_holdfast",
+   "order": 134,
+   "differs": false
+  }
  },
  {
   "id": "home_current",
@@ -8995,7 +10376,12 @@
    "tile:mud",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l157_homecoming",
+   "order": 138,
+   "differs": false
+  }
  },
  {
   "id": "homeward",
@@ -9032,7 +10418,12 @@
    "tile:lava",
    "tile:mud",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l289_homeward",
+   "order": 285,
+   "differs": false
+  }
  },
  {
   "id": "hop_scotch",
@@ -9106,7 +10497,12 @@
    "tile:mud",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l228_hop_to_it",
+   "order": 224,
+   "differs": false
+  }
  },
  {
   "id": "hot_foot",
@@ -9147,7 +10543,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l150_hot_foot",
+   "order": 147,
+   "differs": false
+  }
  },
  {
   "id": "hourglass_well",
@@ -9184,7 +10585,12 @@
    "opt:fan:hang-time",
    "opt:heavy-plate",
    "opt:required:3"
-  ]
+  ],
+  "shipped": {
+   "id": "l253_hourglass_well",
+   "order": 249,
+   "differs": false
+  }
  },
  {
   "id": "house_of_cards",
@@ -9223,7 +10629,12 @@
    "opt:pool-timed",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l160_house_of_cards",
+   "order": 148,
+   "differs": false
+  }
  },
  {
   "id": "ice_lid",
@@ -9253,7 +10664,12 @@
    "ent:plate",
    "opt:elevator:loop",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l215_ice_lid",
+   "order": 211,
+   "differs": false
+  }
  },
  {
   "id": "inchworm",
@@ -9289,7 +10705,12 @@
    "opt:wide-door",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l313_inchworm",
+   "order": 309,
+   "differs": false
+  }
  },
  {
   "id": "intermediate_stop",
@@ -9469,7 +10890,12 @@
    "tile:lava",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l230_key_in_the_car",
+   "order": 226,
+   "differs": true
+  }
  },
  {
   "id": "kicked_upstairs",
@@ -9543,7 +10969,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l168_kissing_gate",
+   "order": 164,
+   "differs": true
+  }
  },
  {
   "id": "kite_bridge",
@@ -9586,7 +11017,12 @@
    "tile:slope",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l248_kite_bridge",
+   "order": 244,
+   "differs": true
+  }
  },
  {
   "id": "kite_line",
@@ -9620,7 +11056,12 @@
    "opt:heavy-plate",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l244_kite_line",
+   "order": 240,
+   "differs": false
+  }
  },
  {
   "id": "laid_from_home",
@@ -9690,7 +11131,12 @@
    "opt:heavy-plate",
    "opt:wide-door",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l276_lamplighters",
+   "order": 272,
+   "differs": false
+  }
  },
  {
   "id": "landing_party",
@@ -9724,7 +11170,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l249_landing_party",
+   "order": 245,
+   "differs": false
+  }
  },
  {
   "id": "lantern",
@@ -9837,7 +11288,12 @@
    "tile:mud",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l195_last_in_first_out",
+   "order": 191,
+   "differs": false
+  }
  },
  {
   "id": "late_press",
@@ -9907,7 +11363,12 @@
    "tile:lava",
    "tile:mist",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l235_lean_in",
+   "order": 231,
+   "differs": false
+  }
  },
  {
   "id": "leapfrog",
@@ -9942,7 +11403,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l134_leapfrog",
+   "order": 131,
+   "differs": false
+  }
  },
  {
   "id": "leapfrog_ford",
@@ -9977,7 +11443,12 @@
    "tile:mist",
    "tile:mud",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l176_leapfrog_ford",
+   "order": 172,
+   "differs": false
+  }
  },
  {
   "id": "left_afloat",
@@ -10013,7 +11484,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l266_left_afloat",
+   "order": 262,
+   "differs": false
+  }
  },
  {
   "id": "leg_up",
@@ -10045,7 +11521,12 @@
    "opt:button:hold",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l197_leg_up",
+   "order": 193,
+   "differs": false
+  }
  },
  {
   "id": "letterbox",
@@ -10115,7 +11596,12 @@
    "opt:pool-timed",
    "opt:seesaw-range",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l281_light_on_the_rope",
+   "order": 277,
+   "differs": false
+  }
  },
  {
   "id": "light_porter",
@@ -10148,7 +11634,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l205_light_porter",
+   "order": 201,
+   "differs": false
+  }
  },
  {
   "id": "linked_rings",
@@ -10308,7 +11799,12 @@
    "opt:invert:door",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l175_load_bearing",
+   "order": 171,
+   "differs": false
+  }
  },
  {
   "id": "loading_inspector",
@@ -10411,7 +11907,12 @@
    "opt:heavy-plate",
    "opt:wide-door",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l294_lock_keeper",
+   "order": 290,
+   "differs": false
+  }
  },
  {
   "id": "lock_train",
@@ -10599,7 +12100,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l153_long_drop",
+   "order": 157,
+   "differs": true
+  }
  },
  {
   "id": "long_fuse",
@@ -10640,7 +12146,12 @@
    "opt:pool-timed",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l285_long_fuse",
+   "order": 281,
+   "differs": false
+  }
  },
  {
   "id": "low_lintel",
@@ -10675,7 +12186,12 @@
    "opt:required:2",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l171_low_lintel",
+   "order": 167,
+   "differs": false
+  }
  },
  {
   "id": "makeweight",
@@ -10709,7 +12225,12 @@
    "opt:required:2",
    "opt:seesaw-range",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l116_makeweight",
+   "order": 113,
+   "differs": false
+  }
  },
  {
   "id": "manhole",
@@ -10895,7 +12416,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l203_metronome",
+   "order": 199,
+   "differs": true
+  }
  },
  {
   "id": "mezzanine",
@@ -11036,7 +12562,12 @@
    "opt:pool-timed",
    "opt:required:2",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l306_minute_hand",
+   "order": 302,
+   "differs": false
+  }
  },
  {
   "id": "moorings",
@@ -11076,7 +12607,12 @@
    "opt:wide-door",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l254_moorings",
+   "order": 250,
+   "differs": false
+  }
  },
  {
   "id": "mud_and_moat",
@@ -11148,7 +12684,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l298_mud_barge",
+   "order": 294,
+   "differs": true
+  }
  },
  {
   "id": "near_and_far",
@@ -11224,7 +12765,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l300_night_shift",
+   "order": 296,
+   "differs": true
+  }
  },
  {
   "id": "oarlock",
@@ -11258,7 +12804,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l227_oarlock",
+   "order": 223,
+   "differs": false
+  }
  },
  {
   "id": "one_plank_each",
@@ -11285,7 +12836,12 @@
    "tile:mist",
    "tile:mud",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l172_one_plank_each",
+   "order": 168,
+   "differs": false
+  }
  },
  {
   "id": "one_through",
@@ -11464,7 +13020,12 @@
    "opt:required:2",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l278_overleap",
+   "order": 274,
+   "differs": false
+  }
  },
  {
   "id": "pantograph",
@@ -11493,7 +13054,12 @@
    "ent:plate",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l139_pantograph",
+   "order": 142,
+   "differs": true
+  }
  },
  {
   "id": "parallel_flight",
@@ -11563,7 +13129,12 @@
    "opt:seesaw-range",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l211_parole",
+   "order": 207,
+   "differs": false
+  }
  },
  {
   "id": "pass_the_torch",
@@ -11629,7 +13200,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l256_passing_loop",
+   "order": 252,
+   "differs": false
+  }
  },
  {
   "id": "passing_permit",
@@ -11699,7 +13275,12 @@
    "opt:heavy-plate",
    "opt:invert:door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l91_passing_place",
+   "order": 79,
+   "differs": false
+  }
  },
  {
   "id": "pawl",
@@ -11732,7 +13313,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l226_pawl",
+   "order": 222,
+   "differs": false
+  }
  },
  {
   "id": "pecking_order",
@@ -11766,7 +13352,12 @@
    "tile:lava",
    "tile:mist",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l312_pecking_order",
+   "order": 308,
+   "differs": false
+  }
  },
  {
   "id": "phase_canon",
@@ -11910,7 +13501,12 @@
    "opt:invert:door",
    "opt:required:2",
    "opt:wide-door"
-  ]
+  ],
+  "shipped": {
+   "id": "l192_slowcoach",
+   "order": 188,
+   "differs": false
+  }
  },
  {
   "id": "pillars",
@@ -11975,7 +13571,12 @@
    "opt:required:2",
    "opt:turbine-timed",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l273_plate_spinner",
+   "order": 269,
+   "differs": false
+  }
  },
  {
   "id": "plucked",
@@ -12021,7 +13622,12 @@
    "tile:slope",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l251_plucked",
+   "order": 247,
+   "differs": true
+  }
  },
  {
   "id": "plumb_line",
@@ -12055,7 +13661,12 @@
    "opt:seesaw-range",
    "tile:mud",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l189_plumb_line",
+   "order": 185,
+   "differs": false
+  }
  },
  {
   "id": "points",
@@ -12091,7 +13702,12 @@
    "opt:pool-timed",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l167_points",
+   "order": 163,
+   "differs": false
+  }
  },
  {
   "id": "pontoon",
@@ -12128,7 +13744,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l149_pontoon",
+   "order": 143,
+   "differs": false
+  }
  },
  {
   "id": "portcullis",
@@ -12163,7 +13784,12 @@
    "tile:mud",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l165_changeover",
+   "order": 161,
+   "differs": false
+  }
  },
  {
   "id": "porter",
@@ -12202,7 +13828,12 @@
    "opt:wide-door",
    "tile:one-way",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l136_porter",
+   "order": 132,
+   "differs": true
+  }
  },
  {
   "id": "pulse_exchange",
@@ -12353,7 +13984,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l316_push_rod",
+   "order": 312,
+   "differs": false
+  }
  },
  {
   "id": "quartet",
@@ -12699,7 +14335,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l307_request_stop",
+   "order": 303,
+   "differs": false
+  }
  },
  {
   "id": "return_current",
@@ -12764,7 +14405,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l183_return_fare",
+   "order": 179,
+   "differs": false
+  }
  },
  {
   "id": "return_stroke",
@@ -12907,7 +14553,12 @@
    "opt:turbine-timed",
    "tile:lava",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l250_rewind",
+   "order": 246,
+   "differs": false
+  }
  },
  {
   "id": "ring_out",
@@ -12940,7 +14591,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l262_ring_out",
+   "order": 258,
+   "differs": false
+  }
  },
  {
   "id": "rockfall",
@@ -12980,7 +14636,12 @@
    "opt:seesaw-range",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l151_rockfall",
+   "order": 149,
+   "differs": false
+  }
  },
  {
   "id": "roof_embargo",
@@ -13052,7 +14713,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l311_root_cellar",
+   "order": 307,
+   "differs": false
+  }
  },
  {
   "id": "rope_palindrome",
@@ -13164,7 +14830,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l194_round_robin",
+   "order": 190,
+   "differs": false
+  }
  },
  {
   "id": "sand_kite",
@@ -13200,7 +14871,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l269_sand_kite",
+   "order": 265,
+   "differs": false
+  }
  },
  {
   "id": "sand_rope",
@@ -13262,7 +14938,12 @@
    "ent:pulley",
    "opt:seesaw-range",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l125_sash_weights",
+   "order": 118,
+   "differs": false
+  }
  },
  {
   "id": "scale_interlock",
@@ -13367,7 +15048,12 @@
    "tile:lava",
    "tile:mud",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l191_seat_warmer",
+   "order": 187,
+   "differs": true
+  }
  },
  {
   "id": "selective_draught",
@@ -13440,7 +15126,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l277_send_and_fetch",
+   "order": 273,
+   "differs": false
+  }
  },
  {
   "id": "sent_up",
@@ -13474,7 +15165,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l202_sent_up",
+   "order": 198,
+   "differs": false
+  }
  },
  {
   "id": "sentry_box",
@@ -13509,7 +15205,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l198_sentry_box",
+   "order": 194,
+   "differs": false
+  }
  },
  {
   "id": "service_lift",
@@ -13573,7 +15274,12 @@
    "opt:required:2",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l204_shift_change",
+   "order": 200,
+   "differs": false
+  }
  },
  {
   "id": "short_escort",
@@ -13609,7 +15315,12 @@
    "tile:lava",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l305_short_escort",
+   "order": 301,
+   "differs": false
+  }
  },
  {
   "id": "shortstop",
@@ -13647,7 +15358,12 @@
    "opt:turbine-timed",
    "tile:one-way",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l318_shortstop",
+   "order": 314,
+   "differs": true
+  }
  },
  {
   "id": "shoulder_dispatch",
@@ -13943,7 +15659,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l200_sieve",
+   "order": 196,
+   "differs": false
+  }
  },
  {
   "id": "signal_box",
@@ -13983,7 +15704,12 @@
    "tile:mist",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l243_signal_box",
+   "order": 239,
+   "differs": false
+  }
  },
  {
   "id": "signal_fire",
@@ -14170,7 +15896,12 @@
    "opt:latch",
    "opt:required:2",
    "opt:turbine-timed"
-  ]
+  ],
+  "shipped": {
+   "id": "l93_single_file",
+   "order": 84,
+   "differs": false
+  }
  },
  {
   "id": "sky_key",
@@ -14209,7 +15940,12 @@
    "opt:turbine-timed",
    "tile:one-way",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l217_sky_key",
+   "order": 213,
+   "differs": false
+  }
  },
  {
   "id": "slingshot",
@@ -14278,7 +16014,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l166_slipway",
+   "order": 162,
+   "differs": true
+  }
  },
  {
   "id": "slow_match",
@@ -14313,7 +16054,12 @@
    "opt:pool-timed",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l173_slow_match",
+   "order": 169,
+   "differs": false
+  }
  },
  {
   "id": "sluicegate",
@@ -14380,7 +16126,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l292_snuffer",
+   "order": 288,
+   "differs": false
+  }
  },
  {
   "id": "sounding",
@@ -14412,7 +16163,12 @@
    "opt:seesaw-range",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l239_sounding",
+   "order": 235,
+   "differs": false
+  }
  },
  {
   "id": "split_shaft",
@@ -14445,7 +16201,12 @@
    "opt:elevator:loop",
    "opt:invert:door",
    "tile:lava"
-  ]
+  ],
+  "shipped": {
+   "id": "l288_split_shaft",
+   "order": 284,
+   "differs": false
+  }
  },
  {
   "id": "springboard",
@@ -14483,7 +16244,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l135_springboard",
+   "order": 137,
+   "differs": false
+  }
  },
  {
   "id": "staggered_start",
@@ -14520,7 +16286,12 @@
    "opt:turbine-timed",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l282_staggered_start",
+   "order": 278,
+   "differs": false
+  }
  },
  {
   "id": "stair_switch",
@@ -14588,7 +16359,12 @@
    "opt:rolling-boulder",
    "tile:one-way",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l141_stand_ins",
+   "order": 146,
+   "differs": true
+  }
  },
  {
   "id": "standing_water",
@@ -14659,7 +16435,12 @@
    "opt:latch",
    "opt:required:3",
    "opt:seesaw-range"
-  ]
+  ],
+  "shipped": {
+   "id": "l114_steelyard",
+   "order": 111,
+   "differs": false
+  }
  },
  {
   "id": "step_council",
@@ -14810,7 +16591,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l185_still_air",
+   "order": 181,
+   "differs": false
+  }
  },
  {
   "id": "stilts",
@@ -14842,7 +16628,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l174_stilts",
+   "order": 170,
+   "differs": false
+  }
  },
  {
   "id": "stone_causeway",
@@ -14915,7 +16706,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l124_stone_ferry",
+   "order": 124,
+   "differs": true
+  }
  },
  {
   "id": "stopwatch",
@@ -14949,7 +16745,12 @@
    "opt:button:hold",
    "opt:elevator:loop",
    "opt:fan:lifts-all"
-  ]
+  ],
+  "shipped": {
+   "id": "l181_stopwatch",
+   "order": 177,
+   "differs": false
+  }
  },
  {
   "id": "storeys",
@@ -14987,7 +16788,12 @@
    "opt:required:2",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l267_storeys",
+   "order": 263,
+   "differs": false
+  }
  },
  {
   "id": "stovepipe",
@@ -15022,7 +16828,12 @@
    "opt:invert:fan",
    "tile:one-way",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l261_stovepipe",
+   "order": 257,
+   "differs": false
+  }
  },
  {
   "id": "stowaway",
@@ -15061,7 +16872,12 @@
    "opt:required:3",
    "opt:wide-door",
    "tile:lava"
-  ]
+  ],
+  "shipped": {
+   "id": "l299_stowaway",
+   "order": 295,
+   "differs": false
+  }
  },
  {
   "id": "straddle",
@@ -15092,7 +16908,12 @@
    "opt:latch",
    "opt:required:2",
    "opt:required:4"
-  ]
+  ],
+  "shipped": {
+   "id": "l127_straddle",
+   "order": 122,
+   "differs": false
+  }
  },
  {
   "id": "strip_and_reload",
@@ -15479,7 +17300,12 @@
    "opt:wide-door",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l158_no_passing",
+   "order": 139,
+   "differs": false
+  }
  },
  {
   "id": "three_key_dock",
@@ -15652,7 +17478,12 @@
    "opt:required:2",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l115_threshold",
+   "order": 112,
+   "differs": false
+  }
  },
  {
   "id": "toll_gate",
@@ -15688,7 +17519,12 @@
    "opt:seesaw-range",
    "opt:wide-door",
    "tile:slope"
-  ]
+  ],
+  "shipped": {
+   "id": "l301_toll_gate",
+   "order": 297,
+   "differs": true
+  }
  },
  {
   "id": "toll_road",
@@ -15722,7 +17558,12 @@
    "tile:lava",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l315_toll_road",
+   "order": 311,
+   "differs": true
+  }
  },
  {
   "id": "top_hat",
@@ -15754,7 +17595,12 @@
    "opt:fan:lifts-fire-water",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l170_top_hat",
+   "order": 166,
+   "differs": true
+  }
  },
  {
   "id": "touch_and_go",
@@ -15862,7 +17708,12 @@
    "opt:required:1",
    "opt:required:2",
    "opt:required:3"
-  ]
+  ],
+  "shipped": {
+   "id": "l188_trapdoor_row",
+   "order": 184,
+   "differs": false
+  }
  },
  {
   "id": "trapeze",
@@ -15898,7 +17749,12 @@
    "opt:seesaw-range",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l237_trapeze",
+   "order": 233,
+   "differs": false
+  }
  },
  {
   "id": "travelling_jack",
@@ -16069,7 +17925,12 @@
    "opt:invert:door",
    "opt:required:1",
    "opt:required:2"
-  ]
+  ],
+  "shipped": {
+   "id": "l190_tug_of_war",
+   "order": 186,
+   "differs": false
+  }
  },
  {
   "id": "turn_of_the_watch",
@@ -16100,7 +17961,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l310_turn_of_the_watch",
+   "order": 306,
+   "differs": false
+  }
  },
  {
   "id": "turnout",
@@ -16137,7 +18003,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l302_turnout",
+   "order": 298,
+   "differs": false
+  }
  },
  {
   "id": "turnover",
@@ -16177,7 +18048,12 @@
    "tile:mist",
    "tile:mud",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l137_turnover",
+   "order": 135,
+   "differs": false
+  }
  },
  {
   "id": "twin_pits",
@@ -16208,7 +18084,12 @@
    "opt:elevator:loop",
    "opt:seesaw-range",
    "tile:lava"
-  ]
+  ],
+  "shipped": {
+   "id": "l180_twin_pits",
+   "order": 176,
+   "differs": false
+  }
  },
  {
   "id": "twin_scales",
@@ -16243,7 +18124,12 @@
    "opt:required:2",
    "opt:seesaw-range",
    "opt:wide-door"
-  ]
+  ],
+  "shipped": {
+   "id": "l182_twin_scales",
+   "order": 178,
+   "differs": false
+  }
  },
  {
   "id": "two_baths",
@@ -16314,7 +18200,12 @@
    "opt:required:2",
    "opt:wide-door",
    "tile:lava"
-  ]
+  ],
+  "shipped": {
+   "id": "l293_two_by_two",
+   "order": 289,
+   "differs": false
+  }
  },
  {
   "id": "two_deposits",
@@ -16421,7 +18312,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l225_two_wells",
+   "order": 221,
+   "differs": false
+  }
  },
  {
   "id": "under_the_ice",
@@ -16457,7 +18353,12 @@
    "opt:pool-timed",
    "opt:turbine-timed",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l159_under_the_ice",
+   "order": 144,
+   "differs": true
+  }
  },
  {
   "id": "underfoot",
@@ -16487,7 +18388,12 @@
    "tile:mud",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l255_underfoot",
+   "order": 251,
+   "differs": false
+  }
  },
  {
   "id": "undermine",
@@ -16549,7 +18455,12 @@
    "opt:heavy-plate",
    "tile:mud",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l196_underpin",
+   "order": 192,
+   "differs": false
+  }
  },
  {
   "id": "understudy",
@@ -16582,7 +18493,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l186_understudy",
+   "order": 182,
+   "differs": false
+  }
  },
  {
   "id": "updraft_duet",
@@ -16621,7 +18537,7 @@
   ],
   "shipped": {
    "id": "l77_updraft_duet",
-   "order": 84,
+   "order": 87,
    "differs": true
   }
  },
@@ -16656,7 +18572,12 @@
    "tile:lava",
    "tile:mist",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l162_updraft_relay",
+   "order": 154,
+   "differs": false
+  }
  },
  {
   "id": "upper_hand",
@@ -16689,7 +18610,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l164_upper_hand",
+   "order": 159,
+   "differs": false
+  }
  },
  {
   "id": "upstream",
@@ -16901,7 +18827,12 @@
    "tile:one-way",
    "tile:sludge",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l270_wading_home",
+   "order": 266,
+   "differs": false
+  }
  },
  {
   "id": "weighbridge",
@@ -16939,7 +18870,12 @@
    "opt:seesaw-range",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l163_carried_across",
+   "order": 156,
+   "differs": false
+  }
  },
  {
   "id": "weight_of_two",
@@ -17011,7 +18947,12 @@
    "tile:lava",
    "tile:one-way",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l272_weight_upstairs",
+   "order": 268,
+   "differs": false
+  }
  },
  {
   "id": "well_buckets",
@@ -17086,7 +19027,12 @@
    "tile:one-way",
    "tile:slope",
    "tile:water"
-  ]
+  ],
+  "shipped": {
+   "id": "l212_well_keeper",
+   "order": 208,
+   "differs": false
+  }
  },
  {
   "id": "wellspring",
@@ -17152,7 +19098,12 @@
    "opt:fan:lifts-all",
    "opt:turbine-timed",
    "tile:sludge"
-  ]
+  ],
+  "shipped": {
+   "id": "l177_wick",
+   "order": 173,
+   "differs": false
+  }
  },
  {
   "id": "wind_cap",
@@ -17187,7 +19138,12 @@
    "opt:invert:fan",
    "opt:latch",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l142_wind_cap",
+   "order": 150,
+   "differs": false
+  }
  },
  {
   "id": "wind_storeys",
@@ -17228,7 +19184,12 @@
    "opt:invert:fan",
    "opt:latch",
    "tile:lava"
-  ]
+  ],
+  "shipped": {
+   "id": "l308_wind_storeys",
+   "order": 304,
+   "differs": false
+  }
  },
  {
   "id": "windage",
@@ -17266,7 +19227,12 @@
    "opt:seesaw-range",
    "opt:wide-door",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l154_windage",
+   "order": 160,
+   "differs": false
+  }
  },
  {
   "id": "windfall_quartet",
@@ -17447,7 +19413,12 @@
    "opt:latch",
    "opt:required:2",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l119_winnow",
+   "order": 116,
+   "differs": false
+  }
  },
  {
   "id": "winter_relay",
@@ -17554,6 +19525,11 @@
    "opt:turbine-timed",
    "tile:lava",
    "tile:one-way"
-  ]
+  ],
+  "shipped": {
+   "id": "l274_wrong_floor",
+   "order": 270,
+   "differs": false
+  }
  }
 ]

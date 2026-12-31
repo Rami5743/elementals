@@ -25,7 +25,7 @@ against every level that already exists. Read it before designing anything.
   `catalog/MAPS.md`.
 - Entity counts ignore gems, exits, signs and checkpoints — every level has those.
 
-Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campaign too (listed once, under this repo, with their campaign id).
+Totals: 107 campaign levels, 419 in this repo, of which 207 now ship in the campaign too (listed once, under this repo, with their campaign id).
 
 
 ## 2 players — this repo (142)
@@ -50,7 +50,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: two pools fed by one pad, one of them inverted, so they are never ice at the same time — and an errand at the far end that has to be run and then *undone*, because the way out is back where you started.
   - ideas: freeze-bridge, freeze-invert, invert-door, hold-switch, twist-order, twist-undo
   - features: ent:door ent:freezepad ent:plate ent:pool ent:torch opt:invert:pool opt:latch opt:pool-timed opt:required:2 tile:water
-- **Updraft Duet** `updraft_duet` (2p: water+air) core=`the-landing-melts-from-the-moment-you-leave-the-pad` challenge=motor shipped in the campaign as `l77_updraft_duet` (#84, map edited there) par=5400
+- **Updraft Duet** `updraft_duet` (2p: water+air) core=`the-landing-melts-from-the-moment-you-leave-the-pad` challenge=motor shipped in the campaign as `l77_updraft_duet` (#87, map edited there) par=5400
   - idea: a landing made of ice that starts melting the moment you leave the pad that froze it. The draught carries a pair, but slowly, and the whole climb is spent inside a countdown that you started yourself.
   - ideas: fan-passenger, freeze-bridge, twist-sacrifice
   - features: ent:box ent:door ent:fan ent:firewall ent:freezepad ent:lever ent:plate ent:pool opt:invert:fan opt:latch opt:pool-timed tile:water
@@ -70,19 +70,19 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: an airlock whose two gates are never open together, a turbine you can only reach from the wrong side of it, and a boulder that has to be inside the lock with you *and* is the only thing that will hold the last gate open for two.
   - ideas: stock-before-it-seals, shared-switch-two-gates, invert-door, timed-window, object-as-permanent-switch, twist-setup
   - features: ent:boulder ent:door ent:plate ent:turbine opt:invert:door opt:turbine-timed tile:mud
-- **Counterweight** `counterweight` (2p: water+earth) core=`the-weight-holding-the-gate-is-the-weight-you-need` challenge=mind shipped in the campaign as `l78_counterweight` (#85) par=5400
+- **Counterweight** `counterweight` (2p: water+earth) core=`the-weight-holding-the-gate-is-the-weight-you-need` challenge=mind shipped in the campaign as `l78_counterweight` (#88) par=5400
   - idea: a gate held open by the weight of the one thing the rest of the level needs. Taking the stone off the plate is both the only way forward and the thing that cuts the hall in two with your partner on the far side.
   - ideas: counterweight-you-must-remove, twist-stranding, one-way-press
   - features: ent:boulder ent:door ent:firewall ent:lever ent:plate opt:heavy-plate opt:invert:door opt:latch tile:one-way
-- **Crosswire** `crosswire` (2p: fire+air) core=`the-far-end-of-the-crossing-is-built-while-you-fly` challenge=motor shipped in the campaign as `l76_crosswire` (#86) par=5400
+- **Crosswire** `crosswire` (2p: fire+air) core=`the-far-end-of-the-crossing-is-built-while-you-fly` challenge=motor shipped in the campaign as `l76_crosswire` (#89) par=5400
   - idea: a crossing whose far end does not exist when you set off. One lever drives two doors the opposite way round, and it has to be thrown twice — both times while Fire is in mid-air and can no longer do anything about it.
   - ideas: partner-builds-your-landing, twist-stranding
   - features: ent:door ent:fan ent:lever ent:turbine opt:fan:hang-time opt:invert:door opt:latch opt:wide-door tile:sludge
-- **Passing Place** `passing_place` (2p: water+earth) core=`the-one-high-spot-is-the-passing-place-and-the-switch` challenge=mind par=6900
+- **Passing Place** `passing_place` (2p: water+earth) core=`the-one-high-spot-is-the-passing-place-and-the-switch` challenge=mind shipped in the campaign as `l91_passing_place` (#79) par=6900
   - idea: a crawlway one tile high with a stone in it. The stone is an absolute wall that only Earth can move and only ever forwards, the one stretch of raised roof is the only place anybody can get past it — and that same raised place is the plate that holds the far hatch open, so standing aside and opening the way are the same act, and whoever does it cannot be the one who goes.
   - ideas: single-file-stone, stand-aside-is-the-switch, hold-switch, machine-strands-operator, shared-switch-two-gates, invert-door
   - features: ent:boulder ent:door ent:firewall ent:lever ent:plate opt:heavy-plate opt:invert:door tile:one-way
-- **Steelyard** `steelyard` (2p: fire+earth) core=`the-stone-must-be-aboard-to-raise-their-pan-and-gone-to-raise-yours` challenge=mind par=7200
+- **Steelyard** `steelyard` (2p: fire+earth) core=`the-stone-must-be-aboard-to-raise-their-pan-and-gone-to-raise-yours` challenge=mind shipped in the campaign as `l114_steelyard` (#111) par=7200
   - idea: a weighing beam used as the only route between three storeys, where **you rise by what is taken off your pan, never by what is added** — the stone has to be loaded onto your own pan to send the far one up to the storey where it can be loaded at all, and shed off again before your pan will carry you anywhere.
   - ideas: unload-the-pan-you-ride, mass-adds-on-the-beam, quorum, twist-undo, object-as-permanent-switch, machine-strands-operator
   - features: ent:boulder ent:box ent:door ent:plate ent:seesaw opt:heavy-plate opt:latch opt:required:3 opt:seesaw-range
@@ -251,43 +251,43 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: boulder-carry as a courier credential, rather than as a final exit key. The swimmer deposits the stone using a low ceiling, then the pusher gains access to a clock above the river. Two distinct timed deliveries are required, with a round-trip authorization between them.
   - ideas: boulder-carry, timed-window, twist-order
   - features: ent:boulder ent:button ent:door ent:elevator ent:lever ent:plate opt:button-timed opt:button:timed opt:elevator:loop opt:heavy-plate opt:latch opt:required:2 tile:water
-- **Doorstop** `doorstop` (2p: earth+air) core=`shut-the-outer-door-on-your-wedge` challenge=mind par=4200
+- **Doorstop** `doorstop` (2p: earth+air) core=`shut-the-outer-door-on-your-wedge` challenge=mind shipped in the campaign as `l120_doorstop` (#117) par=4200
   - idea: an airlock with no room in it. Each home is behind two doors back to back: the outer one is open only while your lever is off, the inner one only while both levers are on, so the two are never open together and nobody can stand between them. The only way through is to shut the outer door on purpose on something lying in its doorway, and push that thing home ahead of you. A door that shuts on something stops at its height: the stone (30 px) lets Earth under it, the crate (28 px) only Air.
   - ideas: airlock-with-no-room, twist-undo, twist-order
   - features: ent:boulder ent:box ent:door ent:fan ent:lever opt:invert:door opt:required:2 opt:rolling-boulder tile:mist tile:mud tile:slope
-- **Sash Weights** `sash_weights` (2p: fire+water) core=`two-riders-lift-the-crate-one-steps-off-so-the-higher-grating-catches-it` challenge=mind par=6000
+- **Sash Weights** `sash_weights` (2p: fire+water) core=`two-riders-lift-the-crate-one-steps-off-so-the-higher-grating-catches-it` challenge=mind shipped in the campaign as `l125_sash_weights` (#118) par=6000
   - idea: a counterweight that drops its load on the first grating it meets. The two-seat lift on the right hangs on one rope against a counterweight running in a sealed one-tile shaft on the left, through two one-way gratings. Whatever rides the counterweight down is put off on the first grating it passes, and the crate standing on a grating stops the rising counterweight — so the lift opposite stops at the matching floor. Nobody can ever touch the crate: the only way to move it is to out-weigh it.
   - ideas: first-grating-catches-the-counterweight, twist-backwards, twist-order
   - features: ent:box ent:pulley opt:seesaw-range tile:one-way
-- **Springboard** `springboard` (2p: fire+water) core=`the-liquid-at-the-foot-of-the-shaft-picks-who-is-thrown` challenge=motor par=5400
+- **Springboard** `springboard` (2p: fire+water) core=`the-liquid-at-the-foot-of-the-shaft-picks-who-is-thrown` challenge=motor shipped in the campaign as `l135_springboard` (#137) par=5400
   - idea: the boost as the only ladder. Every way up in this level is a one-wide shaft whose lip is exactly four tiles above its foot. Nobody jumps four tiles, and a jump off a partner who is standing still tops out at 3.63, so the only way up is a *boost*: the one underneath jumps, and the rider jumps off their head a moment later (anything from 1 to 24 ticks after the springboard leaves the ground, measured in this shaft; together or earlier is a plain head-jump and falls short). The springboard always stays behind. And the foot of each shaft is a liquid, so only that liquid's element can stand there and be the springboard: **the shaft decides who goes up**.
   - ideas: boost-strands-the-springboard, freeze-bridge, twist-stranding, twist-backwards
   - features: ent:button ent:fan ent:freezepad ent:lever ent:pool opt:button-timed opt:button:timed opt:fan:lifts-all opt:pool-timed tile:lava tile:one-way tile:sludge tile:water
-- **Backstop** `backstop` (2p: fire+water) core=`a-crate-jammed-on-the-shut-door-holds-the-belts-own-plate` challenge=mind par=7200
+- **Backstop** `backstop` (2p: fire+water) core=`a-crate-jammed-on-the-shut-door-holds-the-belts-own-plate` challenge=mind shipped in the campaign as `l144_backstop` (#155) par=7200
   - idea: a belt that runs only while a plate on its own surface is pressed, so it carries off whatever presses it. The plate holds only against something jammed on the shut little door at the belt's end, and opening that door is what lets the jam through.
   - ideas: belt-plate-held-only-by-a-jam, twist-undo, machine-strands-operator
   - features: ent:belt ent:box ent:door ent:elevator ent:fan ent:firewall ent:lever ent:plate opt:belt:blocks-fire-water opt:belt:walkable opt:elevator:loop opt:fan:lifts-fire-water tile:one-way
-- **Wind Cap** `wind_cap` (2p: earth+air) core=`whoever-stands-in-the-cap-decides-whether-air-goes-up-or-down` challenge=mind par=6000
+- **Wind Cap** `wind_cap` (2p: earth+air) core=`whoever-stands-in-the-cap-decides-whether-air-goes-up-or-down` challenge=mind shipped in the campaign as `l142_wind_cap` (#150) par=6000
   - idea: a plate hung in an updraft's own column and wired to it inverted. A rider is lifted only until its head reaches the plate, so nobody ever rides out of the shaft. And whoever *stands* in the plate stills every draught in the level for as long as they stay. That one spot decides whether Air may go up or down, never both at once, and the player standing in it has to give it up and take it back in turn.
   - ideas: cap-plate-stills-its-own-draught, wind-off-enables-descent, twist-undo, machine-strands-operator
   - features: ent:door ent:fan ent:plate ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:heavy-plate opt:invert:fan opt:latch tile:one-way
-- **Porter** `porter` (2p: fire+air) core=`fire-parks-the-stone-air-picks-it-up` challenge=motor par=6000
+- **Porter** `porter` (2p: fire+air) core=`fire-parks-the-stone-air-picks-it-up` challenge=motor shipped in the campaign as `l136_porter` (#132, map edited there) par=6000
   - idea: without Earth, the stone only goes uphill on Air's head, and Air can only take it by being the brake: a rolling stone stops over Air's shoulder and leaves with Air's next jump, while the same stone stopped by Fire stays exactly where it stopped.
   - ideas: brake-is-the-pickup, stone-held-from-below, timed-window, twist-order
   - features: ent:boulder ent:button ent:door ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:heavy-plate opt:rolling-boulder opt:wide-door tile:one-way tile:slope
-- **Ford** `ford` (2p: water+earth) core=`freeze-your-own-pool-so-the-partner-can-stand-in-it-and-lift-you` challenge=mind par=7200
+- **Ford** `ford` (2p: water+earth) core=`freeze-your-own-pool-so-the-partner-can-stand-in-it-and-lift-you` challenge=mind shipped in the campaign as `l138_ford` (#140, map edited there) par=7200
   - idea: whoever stands in their own liquid is always the one underneath a stack, so the liquid under a shelf decides who can be lifted onto it, and the owner of a pool can only be lifted out of it once the pool is frozen and the partner can stand there as the ladder.
   - ideas: wader-is-the-ladder, head-stack, twist-backwards
   - features: ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:latch opt:pool-timed opt:required:2 tile:mud tile:one-way tile:water
-- **Brim** `brim` (2p: earth+air) core=`be-the-counterweight-first-then-brake-the-rope-and-ride-the-stone` challenge=mind par=7200
+- **Brim** `brim` (2p: earth+air) core=`be-the-counterweight-first-then-brake-the-rope-and-ride-the-stone` challenge=mind shipped in the campaign as `l143_brim` (#152, map edited there) par=7200
   - idea: a brake on a rope, for two players. A door is laid across the counterweight pan's own row; platforms pass through doors but whatever rides on them cannot, so with the brake shut anything loaded on that pan is standing on the door and the rope waits however unequal the loads are. The one heavy player can load the one heavy stone, walk across, board the other pan, and have somebody upstairs let go. And before that, the heavy player has to spend itself, not the stone, as the counterweight that puts the releaser upstairs.
   - ideas: brake-lets-the-loader-ride, machine-strands-operator, twist-order
   - features: ent:boulder ent:door ent:elevator ent:lever ent:pulley ent:turbine opt:elevator:loop opt:rolling-boulder opt:seesaw-range opt:turbine-timed opt:wide-door tile:slope
-- **Turnover** `turnover` (2p: earth+air) core=`stand-on-earth-to-start-the-clock-carry-earth-to-beat-it` challenge=motor par=4500
+- **Turnover** `turnover` (2p: earth+air) core=`stand-on-earth-to-start-the-clock-carry-earth-to-beat-it` challenge=motor shipped in the campaign as `l137_turnover` (#135) par=4500
   - idea: the stack has to turn over against the clock. Air reaches the clock turbine only from Earth's head, and the gate the clock opens is across a pit Earth crosses only on Air's head, so every crossing starts with Air on top and has to end with Earth on top before the clock runs down.
   - ideas: ladder-then-passenger, turbine-self-timer, twist-order, glide-passenger
   - features: ent:boulder ent:button ent:door ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:heavy-plate opt:required:2 opt:turbine-timed tile:mist tile:mud tile:one-way
-- **Pantograph** `pantograph` (2p: fire+water) core=`the-crate-is-a-hat-that-changes-heads` challenge=mind par=6000
+- **Pantograph** `pantograph` (2p: fire+water) core=`the-crate-is-a-hat-that-changes-heads` challenge=mind shipped in the campaign as `l139_pantograph` (#142, map edited there) par=6000
   - idea: a crate worn as a hat. A crate lying on a grating (a one-way ledge) is lifted onto the head of whoever jumps up under it, and from then on it fills the tile above its wearer's head. The plates in the upper gallery hang at exactly that height. Nobody can hold one with their own body. A jump only taps it, and standing on your partner's head ties up both of you. Only the wearer of the crate can stand under one and keep it pressed. The hat comes off only by dropping through a grating, where it stays lying, and it goes on only from directly underneath a grating. So handing it to your partner means dropping through the floor and letting them climb in under it.
   - ideas: crate-worn-as-a-hat, machine-strands-operator, twist-order
   - features: ent:box ent:door ent:plate tile:lava tile:one-way
@@ -295,7 +295,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a lift that reads the height of its load. The lift in the shaft has no floors to stop at. While its lever is on it climbs until the top of whatever it carries touches the roof of the shaft, and it waits there for as long as the load stays. (Measured: the platform itself runs through rock; only what stands on it collides.) So the load's height decides where it parks. A crate alone parks one storey higher than a crate with somebody standing on it. Three plates hang in the shaft, and a parked load holds the rows it fills. The low plate needs the *tall* load, which is backwards from how a lift looks. Two hatches in the shaft lower the roof one notch each. After each notch, the same load parks a row lower.
   - ideas: roof-reads-the-load-height, liquid-lane, machine-strands-operator, twist-backwards
   - features: ent:box ent:door ent:elevator ent:lever ent:plate opt:elevator:powered opt:invert:door opt:required:2 opt:required:3 tile:lava tile:one-way tile:water
-- **Escort** `escort` (2p: fire+water) core=`the-gap-in-the-fence-travels-with-the-escort` challenge=motor par=4000
+- **Escort** `escort` (2p: fire+water) core=`the-gap-in-the-fence-travels-with-the-escort` challenge=motor shipped in the campaign as `l140_escort` (#145) par=4000
   - idea: a fence that opens only where your partner says. Every door in a fenced corridor is wired to a plate in a parallel lane that only the partner can walk, so at any moment the one gap in the fence is the one the partner's position names. The escort carries the hole along, and the walker can only be where the escort lets them. The level plays that idea three ways: wired straight, wired as a mirror on a belt, and wired both ways at once.
   - ideas: fence-opens-under-the-escort, liquid-lane, twist-backwards
   - features: ent:belt ent:door ent:plate opt:belt:blocks-earth tile:lava tile:one-way tile:water
@@ -303,11 +303,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: the Chinese rings puzzle (baguenaudier) as a lock. Four levers, and each one can be reached only while the lever before it is ON and every lever before that is OFF. Lever 1 is always in reach, and lever 4 opens the way home, so the only route is the Gray-code sequence **1, 2, 1, 3, 1, 2, 1, 4**: eight throws, and lever 1 alone is thrown four times, twice back off.
   - ideas: chinese-rings-lock, liquid-lane, twist-undo
   - features: ent:door ent:lever opt:invert:door tile:lava tile:one-way tile:water
-- **Escapement** `escapement` (2p: fire+water) core=`a-gate-cannot-cut-the-train-only-the-seam-can` challenge=mind par=6000
+- **Escapement** `escapement` (2p: fire+water) core=`a-gate-cannot-cut-the-train-only-the-seam-can` challenge=mind shipped in the campaign as `l145_escapement` (#158) par=6000
   - idea: a train of stones that no gate can cut. Stones on a belt run nose to tail, and a gate shut on a moving train rests on the stone under it and lets the whole train through. The only knife is the seam between two belts: shut the gate one stone past the seam, run the train into it, then turn the near belt back, and exactly one stone stays behind in the pocket.
   - ideas: train-cut-only-at-the-seam, no-hands-for-cargo, liquid-lane, twist-undo
   - features: ent:belt ent:boulder ent:door ent:lever ent:plate opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:invert:door opt:latch opt:required:3 tile:lava tile:water
-- **Leapfrog** `leapfrog` (2p: fire+water) core=`jump-off-a-partner-at-the-top-of-their-jump` challenge=motor par=6000
+- **Leapfrog** `leapfrog` (2p: fire+water) core=`jump-off-a-partner-at-the-top-of-their-jump` challenge=motor shipped in the campaign as `l134_leapfrog` (#131) par=6000
   - idea: the throw. Stand on your partner's head while they jump, and jump off near the top of their jump: you go far higher than anyone can jump, or climb from a partner who is standing still. Measured for Fire and Water: alone 2.69 tiles; off a standing partner 3.63; off a partner who jumped 6-26 ticks before you, 5 tiles or more (best 6.31, at about 16 ticks). Every shelf in this level is four or five tiles up, so only a pair jumping together ever reaches one, and the one who threw always stays on the ground.
   - ideas: throw-off-a-jumping-partner, twist-undo, hold-switch
   - features: ent:door ent:elevator ent:lever ent:plate opt:elevator:powered opt:invert:door opt:latch opt:required:2 tile:lava tile:one-way tile:water
@@ -315,11 +315,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: flames as a floor. A firewall is solid to Fire as well as everyone else, so a block of flames set into a floor holds Fire (and a crate) up, while Water puts it out the moment she touches it, from above (it goes out under her feet and she drops through) or from below (she jumps into it from the room underneath). The same block is Fire's footing and Water's door.
   - ideas: firewall-is-fires-floor, twist-backwards, twist-stranding
   - features: ent:box ent:door ent:firewall ent:plate tile:lava tile:one-way
-- **Stand-Ins** `stand_ins` (2p: fire+earth) core=`the-well-reads-its-keys-by-storey-so-the-stack-must-be-turned-over` challenge=mind par=4800
+- **Stand-Ins** `stand_ins` (2p: fire+earth) core=`the-well-reads-its-keys-by-storey-so-the-stack-must-be-turned-over` challenge=mind shipped in the campaign as `l141_stand_ins` (#146, map edited there) par=4800
   - idea: a well that reads its keys by storey. The well is one tile wide and two storeys deep, and a heavy plate hangs at each storey (plates sense in mid-air). Whatever is dropped in lands on whatever was dropped before it, so each object presses the plate its place in the stack puts it at. The first thing in is the bottom key and the last thing in is the top key: the order of dropping is the combination. The **bottom** key opens the store that holds the crate. The **top** key opens the way home. The boulder is the only heavy object, so it has to go in first to open the store and has to end up on top to open the exit. The stack has to be turned over.
   - ideas: well-reads-the-stack-by-storey, object-as-permanent-switch, twist-undo, twist-order
   - features: ent:boulder ent:box ent:door ent:elevator ent:ice ent:lever ent:plate opt:heavy-plate opt:rolling-boulder tile:one-way tile:slope
-- **Slow Match** `slow_match` (2p: fire+water) core=`the-ice-goes-out-like-a-fuse-so-each-lake-is-one-way` challenge=motor par=5400
+- **Slow Match** `slow_match` (2p: fire+water) core=`the-ice-goes-out-like-a-fuse-so-each-lake-is-one-way` challenge=motor shipped in the campaign as `l173_slow_match` (#169) par=5400
   - idea: a lake made of short pools on one freeze pad, with thaw times that step up along it, so the ice goes out from one end like a burning fuse and the lake can be crossed only in the direction it burns (`thaw-runs-like-a-fuse`, coined here).
   - ideas: thaw-runs-like-a-fuse, switch-in-mid-flight, invert-door, twist-undo
   - features: ent:door ent:freezepad ent:lever ent:pool ent:torch opt:invert:door opt:latch opt:pool-timed tile:one-way tile:water
@@ -331,23 +331,23 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: two exact-count gates in a row, each counting only the plates in the two rooms beside it, so the plates of the middle room count for both gates at once.
   - ideas: middle-room-counts-for-both-gates, exact-count-gate, seam-is-two-keys, twist-backwards
   - features: ent:box ent:door ent:plate opt:heavy-plate opt:invert:door opt:required:2 opt:required:3 tile:sludge
-- **Stopwatch** `stopwatch` (2p: fire+water) core=`the-dial-is-set-from-the-bottom-of-a-well` challenge=motor par=6000
+- **Stopwatch** `stopwatch` (2p: fire+water) core=`the-dial-is-set-from-the-bottom-of-a-well` challenge=motor shipped in the campaign as `l181_stopwatch` (#177) par=6000
   - idea: a dial — a crate riding a slow shuttle past three hanging plates — that runs only while somebody holds a button, so the dial is set by letting go on a mark; and both buttons are at the bottom of wells that open only when the hand points at them.
   - ideas: dial-stops-where-you-let-go, machine-strands-operator, hold-switch, twist-stranding
   - features: ent:box ent:button ent:door ent:elevator ent:fan ent:plate opt:button:hold opt:elevator:loop opt:fan:lifts-all
-- **Buffer Stop** `buffer_stop` (2p: fire+water) core=`the-stone-parks-one-body-short-of-whoever-stands-at-the-end` challenge=mind par=9000
+- **Buffer Stop** `buffer_stop` (2p: fire+water) core=`the-stone-parks-one-body-short-of-whoever-stands-at-the-end` challenge=mind shipped in the campaign as `l193_buffer_stop` (#189) par=9000
   - idea: a stone on a reversing belt in a one-tile tunnel parks one body short of whoever stands at the end of the line, and only that parked position is a key; so to be the key you must first have the stone driven away from where it is wanted, and at a dead end the key is then shut in.
   - ideas: body-is-the-buffer-stop, machine-strands-operator, twist-backwards, twist-stranding
   - features: ent:belt ent:boulder ent:elevator ent:lever ent:plate opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:required:2
-- **Top Hat** `top_hat` (2p: fire+water) core=`the-crate-on-your-head-keeps-the-wind-from-taking-you` challenge=mind par=7200
+- **Top Hat** `top_hat` (2p: fire+water) core=`the-crate-on-your-head-keeps-the-wind-from-taking-you` challenge=mind shipped in the campaign as `l170_top_hat` (#166, map edited there) par=7200
   - idea: the crate worn as a hat grounds its wearer in the wind. Measured, Fire and Water climb a strength-2 updraft bareheaded and do not rise at all wearing the crate (not even at 2.7), so a windwell is a lift for the bareheaded, a floor only the wearer can stand on, and, walked into from the top in the hat, the way down.
   - ideas: hat-grounds-the-wearer, crate-worn-as-a-hat, twist-stranding, twist-order
   - features: ent:box ent:door ent:fan ent:plate opt:fan:lifts-fire-water tile:one-way tile:water
-- **Slipway** `slipway` (2p: fire+earth) core=`the-brake-lets-go-to-launch-the-ferry` challenge=motor par=4000
+- **Slipway** `slipway` (2p: fire+earth) core=`the-brake-lets-go-to-launch-the-ferry` challenge=motor shipped in the campaign as `l166_slipway` (#162, map edited there) par=4000
   - idea: the brake fires the ferry. A rolling stone only carries someone who is already aboard when it starts, and a stone held on a slope only starts when the body in its way moves, so the one who lets go is the one who launches the rider.
   - ideas: brake-fires-the-ferry, stone-ferry, twist-stranding, twist-backwards
   - features: ent:boulder ent:door ent:fan ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate opt:rolling-boulder tile:one-way tile:slope tile:sludge
-- **Load-Bearing** `load_bearing` (2p: fire+water) core=`bridge-held-up-by-what-rests-on-it` challenge=mind par=6000
+- **Load-Bearing** `load_bearing` (2p: fire+water) core=`bridge-held-up-by-what-rests-on-it` challenge=mind shipped in the campaign as `l175_load_bearing` (#171) par=6000
   - idea: a bridge that is there only while something rests on it. It builds itself under whoever leaps out over the pit from the west, and is never there for someone stepping off its east lip.
   - ideas: bridge-there-only-under-a-load, object-as-permanent-switch, twist-backwards
   - features: ent:box ent:door ent:fan ent:plate opt:fan:lifts-all opt:invert:door opt:wide-door tile:one-way
@@ -355,19 +355,19 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: two rides powered crosswise: Air's turbine runs Earth's lift, and the load Earth's lift carries up runs Air's wind.
   - ideas: rides-powered-crosswise, machine-strands-operator, twist-order
   - features: ent:boulder ent:door ent:elevator ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:turbine-timed
-- **Wick** `wick` (2p: fire+air) core=`torch-lit-by-a-passenger-on-the-glide-home` challenge=motor par=4800
+- **Wick** `wick` (2p: fire+air) core=`torch-lit-by-a-passenger-on-the-glide-home` challenge=motor shipped in the campaign as `l177_wick` (#173) par=4800
   - idea: a torch only a passenger can light: Fire rides Air's head through a glide, and the only glide that passes high enough is the one flown home from the top of the far bank.
   - ideas: wick-is-the-passenger, glide-passenger, turbine-self-timer
   - features: ent:door ent:fan ent:plate ent:torch ent:turbine opt:fan:lifts-all opt:turbine-timed tile:sludge
-- **Tug of War** `tug_of_war` (2p: fire+earth) core=`send-the-crate-never-fetch-it` challenge=mind par=9000
+- **Tug of War** `tug_of_war` (2p: fire+earth) core=`send-the-crate-never-fetch-it` challenge=mind shipped in the campaign as `l190_tug_of_war` (#186) par=9000
   - idea: a crate sealed in a one-tile pipe between two rooms that never meet can be pushed but never pulled or passed, so each player can only ever *send* it towards the other, never fetch it back; every placement is a turn handed to your partner, and undoing it is always their move.
   - ideas: crate-only-goes-toward-the-partner, invert-door, twist-undo, machine-strands-operator
   - features: ent:box ent:door ent:elevator ent:plate opt:elevator:powered opt:heavy-plate opt:invert:door opt:required:1 opt:required:2
-- **Points** `points` (2p: water+air) core=`one-pad-two-pools-in-opposite-phase` challenge=mind par=6000
+- **Points** `points` (2p: water+air) core=`one-pad-two-pools-in-opposite-phase` challenge=mind shipped in the campaign as `l167_points` (#163) par=6000
   - idea: one freezepad wired to a normal pool and an inverted pool, so the pad is a set of railway points: wherever Water stands, at most one of the two pools is ice, and Air (who needs the ice) can never have both.
   - ideas: pad-is-a-points-switch, object-as-permanent-switch, twist-order
   - features: ent:box ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-air opt:invert:pool opt:latch opt:pool-timed tile:one-way tile:water
-- **Curtain Call** `curtain_call` (2p: fire+air) core=`wind-on-fire-goes-under-wind-off-air-goes-under` challenge=motor par=4200
+- **Curtain Call** `curtain_call` (2p: fire+air) core=`wind-on-fire-goes-under-wind-off-air-goes-under` challenge=motor shipped in the campaign as `l187_curtain_call` (#183) par=4200
   - idea: a span whose wind is a passport that is on for one player and off for the other. A rock curtain hangs into each sludge span from its roof to the level of the near bank, under a 1.54 thermal. Wind on, Fire floats under the curtain and Air is blown up behind it; wind off, Air glides under and Fire falls. Fire + Air, motor on.
   - ideas: curtain-sorts-by-the-wind, timed-window, twist-order
   - features: ent:button ent:fan ent:torch opt:button-timed opt:button:timed opt:fan:hang-time opt:fan:lifts-air opt:required:2 tile:sludge
@@ -383,19 +383,19 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a lift that climbs only while a timed button runs, wound lap after lap by a partner riding a little loop lift that only they can board, so the one who winds the clock never rides it.
   - ideas: winder-rides-the-loop, lift-loop, twist-undo, twist-order
   - features: ent:button ent:elevator ent:freezepad ent:pool opt:button-timed opt:button:timed opt:elevator:loop opt:pool-timed tile:lava tile:water
-- **Cold Convoy** `cold_convoy` (2p: earth+air) core=`earth-and-the-stone-are-the-only-weights-and-trade-floor-and-key-between-crossings` challenge=mind par=5100
+- **Cold Convoy** `cold_convoy` (2p: earth+air) core=`earth-and-the-stone-are-the-only-weights-and-trade-floor-and-key-between-crossings` challenge=mind shipped in the campaign as `l184_cold_convoy` (#180) par=5100
   - idea: two heavy things and two posts at every crossing. A bridge that stands only under something heavy, and a door at its far end that opens only under something heavy. Earth and the stone have to trade the jobs of floor and key between the first crossing and the last.
   - ideas: two-weights-trade-posts, wide-door, invert-door, twist-undo
   - features: ent:boulder ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door
-- **Leg Up** `leg_up` (2p: water+air) core=`the-shorter-partner-props-the-gate-from-a-stilt` challenge=mind par=4200
+- **Leg Up** `leg_up` (2p: water+air) core=`the-shorter-partner-props-the-gate-from-a-stilt` challenge=mind shipped in the campaign as `l197_leg_up` (#193) par=4200
   - idea: a closing gate rests on whoever is under it, at their height, and Air is two pixels too short to hold one for Water — unless Air stands on the crate or wears it, which makes Air the tall one, so the crate decides who can hold a gate for whom.
   - ideas: hat-raises-the-doorstop, door-sinks-to-the-shortest, crate-worn-as-a-hat, twist-undo
   - features: ent:box ent:button ent:door ent:plate opt:button:hold tile:one-way tile:water
-- **Underpin** `underpin` (2p: fire+earth) core=`fire-fells-the-pillar-under-earths-post-from-its-foot` challenge=motor par=3900
+- **Underpin** `underpin` (2p: fire+earth) core=`fire-fells-the-pillar-under-earths-post-from-its-foot` challenge=motor shipped in the campaign as `l196_underpin` (#192) par=3900
   - idea: an ice pillar is one block however tall, and Fire melts all of it by touching it anywhere, so whatever stands on top comes down with it: the partner Fire let through can take the ground from under Earth's post from a storey below, and Earth rides his post down onto the next one.
   - ideas: post-rides-the-felled-pillar, timed-window, machine-strands-operator
   - features: ent:button ent:door ent:ice ent:plate opt:button-timed opt:button:timed opt:heavy-plate tile:mud tile:one-way
-- **Heavy Hat** `heavy_hat` (2p: fire+air) core=`air-puts-on-the-crate-to-outweigh-fire` challenge=mind par=3900
+- **Heavy Hat** `heavy_hat` (2p: fire+air) core=`air-puts-on-the-crate-to-outweigh-fire` challenge=mind shipped in the campaign as `l199_heavy_hat` (#195) par=3900
   - idea: a crate worn on the head weighs on a rope with its wearer, so Air, who pulls with only half a body, becomes heavier than Fire by putting the crate on (idea `air-wears-her-weight`).
   - ideas: air-wears-her-weight, hat-grounds-the-wearer, machine-strands-operator
   - features: ent:box ent:door ent:fan ent:plate ent:pulley opt:fan:lifts-air opt:latch opt:seesaw-range tile:one-way tile:sludge
@@ -407,11 +407,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a buffer stop that hangs in the air. Earth's rolling stone has to come to rest on the last tile of a lake, right at the lip of a drop, and the only place to stand in its way there is mid-air over the drop, where a timed updraft holds Water at the stone's height and Earth falls straight through. A stone that stops on open water can never be moved again, so it is one shot.
   - ideas: buffer-hangs-in-the-draught, twist-sacrifice, lift-loop, timed-window
   - features: ent:belt ent:boulder ent:button ent:door ent:elevator ent:fan ent:lever ent:plate opt:belt:walkable opt:button-timed opt:button:timed opt:elevator:powered opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:rolling-boulder tile:mud tile:one-way tile:slope tile:water
-- **Sent Up** `sent_up` (2p: fire+water) core=`the-seat-keeper-gets-up-to-send-up-the-partner-who-brings-his-stand-in` challenge=mind par=4200
+- **Sent Up** `sent_up` (2p: fire+water) core=`the-seat-keeper-gets-up-to-send-up-the-partner-who-brings-his-stand-in` challenge=mind shipped in the campaign as `l202_sent_up` (#198) par=4200
   - idea: the one who sits on the lift's seat has to get up again, so that the lift carries his relief up to him.
   - ideas: seat-keeper-stands-up-to-send-his-relief-up, machine-strands-operator, twist-undo
   - features: ent:box ent:door ent:elevator ent:fan ent:plate opt:elevator:powered opt:fan:lifts-fire-water tile:lava tile:one-way tile:water
-- **Ice Lid** `ice_lid` (2p: fire+air) core=`each-notch-the-rider-is-held-at-opens-the-melters-next-gate` challenge=mind par=4200
+- **Ice Lid** `ice_lid` (2p: fire+air) core=`each-notch-the-rider-is-held-at-opens-the-melters-next-gate` challenge=mind shipped in the campaign as `l215_ice_lid` (#211) par=4200
   - idea: a lift that stops under whatever is shut over its rider. Loaded, it waits for good the moment the top of its load meets a shut lid or a block of ice in its shaft; empty, it runs straight through both. Fire, who never rides it, opens the lid from a plate beside the shaft and melts the ice from a pocket on the far side, and each release lets the rider up one notch.
   - ideas: ice-over-the-rider-is-a-ratchet-fire-releases, machine-strands-operator, lift-as-floor
   - features: ent:door ent:elevator ent:ice ent:plate opt:elevator:loop tile:one-way
@@ -419,27 +419,27 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: one touch as a press *and* a release, used both ways round. Air flies past the turbine (a press) and it runs down two and a half seconds later with nobody there (a release); on a line of changeover gates whose phases alternate, that one touch lets Fire through a raised gate at once and a lowered gate further on when it runs down, and Fire has to hop a westward belt to get there in time. Then the roles swap: Fire's timed button is Air's clock, and she runs the same race. Last, the same gates are read a second time, from a passage that crosses them high up, where only the tall portcullis is in the way: there a gate is a plain door, and the press and the run-down open them in the opposite order.
   - ideas: one-touch-is-a-press-then-a-release, changeover-gate-read-at-two-heights, slow-door-outlives-its-signal, turbine-self-timer, hop-beats-belt
   - features: ent:belt ent:button ent:door ent:fan ent:plate ent:turbine opt:belt:walkable opt:button-timed opt:button:timed opt:fan:lifts-air opt:invert:door opt:turbine-timed tile:lava
-- **Parole** `parole` (2p: water+air) core=`the-cell-key-is-on-the-ice-its-prisoner-makes` challenge=mind par=4200
+- **Parole** `parole` (2p: water+air) core=`the-cell-key-is-on-the-ice-its-prisoner-makes` challenge=mind shipped in the campaign as `l211_parole` (#207) par=4200
   - idea: the key to the bridge-maker's cell lies on her bridge, so every release starts the thaw under the one who turns it, and which bank they run for decides who is stranded next.
   - ideas: key-on-the-bridge-starts-the-thaw, bridge-maker-stranded-below, twist-stranding
   - features: ent:door ent:freezepad ent:plate ent:pool ent:pulley ent:turbine opt:latch opt:pool-timed opt:required:2 opt:seesaw-range tile:one-way tile:water
-- **Hatted Scale** `hatted_scale` (2p: water+earth) core=`the-stone-takes-the-riders-seat-on-the-scale` challenge=mind par=3600
+- **Hatted Scale** `hatted_scale` (2p: water+earth) core=`the-stone-takes-the-riders-seat-on-the-scale` challenge=mind shipped in the campaign as `l213_hatted_scale` (#209) par=3600
   - idea: the stone takes the rider's seat, and then gives it back. A heavy plate hangs one body above a trapdoor that drops anything heavy, so only a heavy rider on Water's head can weigh it. Earth on her head is the obvious rider, and at the first scale it opens the gate with nobody free to use it; the stone, worn as a hat, is the rider that lets Earth walk. Once the stone has gone onto the post, a second scale (whose door latches) wants a rider again, and Earth is the only weight left: the stack that was wrong at the first scale is the answer at the second, and it carries Earth home over the first trapdoor as well.
   - ideas: stone-hat-relieves-the-rider, stone-on-the-post-leaves-earth-the-rider, weighbridge-weighs-only-the-feet, head-stack, twist-sacrifice
   - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:latch opt:required:2 opt:wide-door tile:one-way
-- **Fly Ball** `fly_ball` (2p: fire+earth) core=`outrun-the-stone-to-the-drop` challenge=motor par=3900
+- **Fly Ball** `fly_ball` (2p: fire+earth) core=`outrun-the-stone-to-the-drop` challenge=motor shipped in the campaign as `l229_fly_ball` (#225) par=3900
   - idea: a stone that falls off the end of a belt lands on whoever stands under the drop, so Fire has to start the belt himself and then outrun the stone to the bottom of the drop.
   - ideas: outrun-the-cargo-to-the-drop, the-cargo-loop-carries-the-courier-home, belt-reverse, boulder-carry, timed-window
   - features: ent:belt ent:boulder ent:button ent:door ent:elevator ent:fan ent:lever ent:plate opt:belt:blocks-earth opt:belt:reverse opt:button-timed opt:button:timed opt:elevator:powered opt:fan:lifts-all opt:heavy-plate opt:invert:elevator opt:rolling-boulder tile:lava tile:one-way
-- **Two Wells** `two_wells` (2p: fire+water) core=`each-well-lifts-what-can-stand-on-it` challenge=mind par=4500
+- **Two Wells** `two_wells` (2p: fire+water) core=`each-well-lifts-what-can-stand-on-it` challenge=mind shipped in the campaign as `l225_two_wells` (#221) par=4500
   - idea: a lift parked under a one-tile well, which carries up only what can stand on the well's surface: Water's well takes Fire only on her ice, Fire's lava well takes Water only on a floating crate.
   - ideas: well-lifts-what-can-stand-on-it, twist-undo, freeze-bridge, hold-switch
   - features: ent:box ent:elevator ent:freezepad ent:lever ent:plate ent:pool opt:elevator:powered opt:pool-timed tile:lava tile:one-way tile:water
-- **Gale Diver** `gale_diver` (2p: earth+air) core=`flier-stranded-atop-the-gale-until-earth-dives-to-still-it` challenge=mind par=4500
+- **Gale Diver** `gale_diver` (2p: earth+air) core=`flier-stranded-atop-the-gale-until-earth-dives-to-still-it` challenge=mind shipped in the campaign as `l233_gale_diver` (#229) par=4500
   - idea: a gale strong enough to lift Earth, which Air can only ever go up and Earth can dive straight back down (`pound-dives-through-the-gale`).
   - ideas: pound-dives-through-the-gale, object-as-permanent-switch, twist-undo
   - features: ent:boulder ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-all opt:heavy-plate opt:latch
-- **Trapeze** `trapeze` (2p: fire+air) core=`fire-walks-off-his-counterweight-pan-into-airs-glide` challenge=motor par=3600
+- **Trapeze** `trapeze` (2p: fire+air) core=`fire-walks-off-his-counterweight-pan-into-airs-glide` challenge=motor shipped in the campaign as `l237_trapeze` (#233) par=3600
   - idea: the counterweight is the passenger. Air glides on unchanged with whoever lands on her head, even a partner who drops onto her in mid-flight. The only weight that can send her up the rope to her launch height is Fire on the other pan, and that pan lowers him into mid-air over the chasm. So the two can never board together. Fire crosses by walking off his hanging pan into Air's glide as she sinks beneath him: a trapeze catch.
   - ideas: counterweight-is-the-passenger, glide-passenger, machine-strands-operator, twist-order
   - features: ent:door ent:elevator ent:fan ent:pulley ent:torch ent:turbine opt:elevator:powered opt:fan:lifts-air opt:seesaw-range tile:lava tile:one-way
@@ -459,7 +459,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: the last one home holds the bridge for the other, and walks home from the bottom of the pit. Both bridges to the island are the two platforms of one rope, so a bridge holds a walker only while somebody stands on the other one, down at the bottom of its pit. The only road from a pit bottom to the island is Fire's lava, and the only road between the two pit bottoms is Water's flooded tunnel. Those two roads fix who has to do what.
   - ideas: counterweight-walks-out-of-its-own-pit, bridges-hang-from-one-rope, twist-backwards
   - features: ent:pulley opt:seesaw-range tile:lava tile:one-way tile:water
-- **Sounding** `sounding` (2p: fire+air) core=`the-deeper-fire-stands-in-his-lava-the-higher-airs-cage-stops` challenge=mind par=2700
+- **Sounding** `sounding` (2p: fire+air) core=`the-deeper-fire-stands-in-his-lava-the-higher-airs-cage-stops` challenge=mind shipped in the campaign as `l239_sounding` (#235) par=2700
   - idea: the deeper Fire stands, the higher the cage stops. Fire's pan and Air's cage hang on one rope, and Fire's pan sinks into a well with two lava steps in it, a shallow one under its left half and a deep one under its right. His own lava catches Fire on the way down and the rope stops there, so the cage opposite stops at a height equal to his depth: four up when he stands on the shallow step, ten up when he stands on the deep one. That is how the two crates get into their slots, and the slot that looks far has to come first.
   - ideas: deeper-catch-stops-the-cage-higher, own-liquid-floats-the-rope, twist-order
   - features: ent:box ent:door ent:plate ent:pulley opt:required:2 opt:seesaw-range tile:lava tile:one-way
@@ -467,11 +467,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: two kites that hold each other's doors. Whoever hangs pinned under the roof of a draught has their feet in a plate and holds a door below, hands-free, for exactly as long as the wind blows. Fire hangs in a gale out of his own lava and holds Air's gate; Air hangs in her own breeze and holds the hatch out of Fire's shaft. Both winds run on clocks that Air starts: the near turbine (only she turns it) and a timed button on the far side, where only she ever is.
   - ideas: kites-hold-each-others-door, kite-holds-the-gate-while-the-wind-is-kept, timed-window, machine-strands-operator, twist-order
   - features: ent:button ent:door ent:fan ent:plate ent:torch ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:fan:lifts-all opt:turbine-timed opt:wide-door tile:lava
-- **Doldrums** `doldrums` (2p: water+air) core=`each-crosses-the-wind-only-while-the-other-holds-its-foot` challenge=mind par=3900
+- **Doldrums** `doldrums` (2p: water+air) core=`each-crosses-the-wind-only-while-the-other-holds-its-foot` challenge=mind shipped in the campaign as `l242_doldrums` (#238) par=3900
   - idea: a wind that each of you can cross only while the other stands at its foot. Air climbs the gale only over ice that Water makes below. Water comes down it only while Air, below, stands on the plate that stills it. Air's home is upstairs, and the work upstairs is split so that each climb unlocks the next. So Air has to leave the finished upper hall, go down her own mist chute to still the wind for Water, and climb a second time.
   - ideas: whoever-stills-the-wind-decides-who-may-land, home-above-goes-down-to-hold-the-foot, twist-backwards, twist-order
   - features: ent:door ent:fan ent:freezepad ent:lever ent:plate ent:pool ent:turbine opt:fan:lifts-all opt:invert:fan opt:latch opt:pool-timed tile:mist tile:one-way tile:water
-- **Change of Hats** `change_of_hats` (2p: fire+air) core=`the-crate-goes-up-the-wind-on-air-and-down-it-on-fire` challenge=mind par=3300
+- **Change of Hats** `change_of_hats` (2p: fire+air) core=`the-crate-goes-up-the-wind-on-air-and-down-it-on-fire` challenge=mind shipped in the campaign as `l245_change_of_hats` (#241) par=3300
   - idea: the wind treats the crate differently on each of your heads. Fire wearing it sinks through a 2.7 gale; Air wearing it still flies. So the one crate goes up the wind only on Air and down it only on Fire, and has to change heads at the top.
   - ideas: hat-rises-on-air-sinks-on-fire, crate-worn-as-a-hat, hat-grounds-the-wearer, twist-backwards
   - features: ent:box ent:fan ent:plate opt:fan:lifts-all opt:invert:fan tile:lava tile:one-way
@@ -483,7 +483,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a rope where the light player has to go up first, as the heavy one's passenger, to throw down the crate that, with her own half on top, is the only thing that can send him up.
   - ideas: light-one-climbs-first-to-fetch-the-makeweight, air-casts-the-deciding-half, outweighed-holds-the-key, twist-order
   - features: ent:box ent:door ent:elevator ent:plate ent:pulley ent:torch opt:elevator:loop opt:required:2 opt:seesaw-range tile:one-way
-- **Oarlock** `oarlock` (2p: water+air) core=`shutters-row-the-float-and-the-rower-keeps-the-wicket` challenge=mind par=2700
+- **Oarlock** `oarlock` (2p: water+air) core=`shutters-row-the-float-and-the-rower-keeps-the-wicket` challenge=mind shipped in the campaign as `l227_oarlock` (#223) par=2700
   - idea: a stone floating in a tunnel one tile high, which no body can push, rowed by shutters: each element rows it over its own liquid from a seat beyond it, and while one rows, the other gets through.
   - ideas: float-rowed-by-the-shutter, rowers-hold-each-others-wicket, liquid-lane, twist-order
   - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:mist tile:one-way tile:water
@@ -491,23 +491,23 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a gate whose only key is a stone lying on its plate can never let that stone through, because pushing the stone toward it is what shuts it. The way through is a head: Fire stands in the gateway, the gate comes down on him as the stone leaves its plate, and he steps out only once the stone has nosed in under the edge, so the gate settles on the stone and then on Earth behind it.
   - ideas: the-key-cannot-pass-its-own-gate, held-swing-keeps-the-fuse-lit, pendulum-stone-is-a-fuse, timed-window
   - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:invert:door opt:latch opt:rolling-boulder tile:lava tile:one-way tile:slope
-- **Crossed Lids** `crossed_lids` (2p: fire+water) core=`each-well-plate-shuts-the-other-lid-and-only-a-crate-on-the-seam-shuts-both` challenge=mind par=2700
+- **Crossed Lids** `crossed_lids` (2p: fire+water) core=`each-well-plate-shuts-the-other-lid-and-only-a-crate-on-the-seam-shuts-both` challenge=mind shipped in the campaign as `l231_crossed_lids` (#227, map edited there) par=2700
   - idea: two wells whose lids are wired crosswise: the plate at the bottom of your own well shuts your partner's lid, never yours, so taking turns can never swap two players' banks, and the only thing that holds both lids is a crate floated onto the strip of sludge between the two plates.
   - ideas: each-pier-bridges-the-other-well, seam-is-two-keys, quorum, float-moves-only-for-its-wader, twist-stranding
   - features: ent:box ent:door ent:plate opt:invert:door opt:required:2 opt:wide-door tile:lava tile:one-way tile:slope tile:sludge tile:water
-- **Stovepipe** `stovepipe` (2p: fire+air) core=`the-cap-opens-only-under-fire-on-air-and-the-calm-keeper-rides-last` challenge=mind par=3300
+- **Stovepipe** `stovepipe` (2p: fire+air) core=`the-cap-opens-only-under-fire-on-air-and-the-calm-keeper-rides-last` challenge=mind shipped in the campaign as `l261_stovepipe` (#257) par=3300
   - idea: a thermal capped with ice that only opens under a tower with Fire on top, and a lift that carries one load at a time, so whoever stills the wind for Air's descents is carried up last.
   - ideas: crown-melts-the-cap, calm-keeper-rides-last, crate-worn-as-a-hat, wind-off-enables-descent, twist-backwards
   - features: ent:box ent:door ent:fan ent:ice ent:plate opt:fan:hang-time opt:invert:fan tile:one-way tile:sludge
-- **Ring Out** `ring_out` (2p: fire+air) core=`the-passenger-crosses-when-the-clock-the-flier-wound-runs-out-under-them` challenge=motor par=3300
+- **Ring Out** `ring_out` (2p: fire+air) core=`the-passenger-crosses-when-the-clock-the-flier-wound-runs-out-under-them` challenge=motor shipped in the campaign as `l262_ring_out` (#258) par=3300
   - idea: a crossing where the keyholder has to come along. One key opens the launch gate and takes the landing away, so the only way over is to be in the air while it changes. The first time, Fire stands on the key and lets go while Air glides. The second time Fire has to cross himself, so nobody is left behind to let go. Air winds a turbine clock on the far bank to be the key instead, comes home the long way, and launches with Fire on her head so that the clock runs out under them in mid-glide.
   - ideas: flight-spans-the-changeover, clock-runs-out-under-the-glider, turbine-self-timer, glide-passenger, twist-stranding
   - features: ent:door ent:plate ent:turbine opt:turbine-timed tile:lava tile:one-way tile:sludge
-- **Left Afloat** `left_afloat` (2p: fire+water) core=`fire-rows-water-out-to-the-pad-and-leaves-her-there` challenge=mind par=3600
+- **Left Afloat** `left_afloat` (2p: fire+water) core=`fire-rows-water-out-to-the-pad-and-leaves-her-there` challenge=mind shipped in the campaign as `l266_left_afloat` (#262) par=3600
   - idea: a crate floating in Fire's lava is a raft that only Fire can push, and only away from himself, and Water standing on it stays wherever he leaves it, so he can moor her under a freeze pad hung over the lava and walk off across the ice she makes. (Idea keys `raft-moors-the-freezer` and `near-pad-freezes-the-far-pool`, both new.)
   - ideas: raft-moors-the-freezer, near-pad-freezes-the-far-pool, twist-stranding
   - features: ent:box ent:door ent:elevator ent:freezepad ent:lever ent:pool ent:torch opt:elevator:powered opt:pool-timed tile:lava tile:one-way tile:water
-- **Carry Me Home** `carry_me_home` (2p: fire+water) core=`ferry-calls-at-his-own-home` challenge=mind par=3000
+- **Carry Me Home** `carry_me_home` (2p: fire+water) core=`ferry-calls-at-his-own-home` challenge=mind shipped in the campaign as `l260_carry_me_home` (#256) par=3000
   - idea: each player's home stands in the other's liquid, so each can only be carried home by the other, and the key to the first one's way lies at the last one's home: the ferry has to be carried home first, light his lamp, and be fetched straight back out (idea `ferry-calls-at-his-own-home`, coined for this level).
   - ideas: ferry-calls-at-his-own-home, carriers-in-a-circle, hatches-cross-the-liquids, twist-undo
   - features: ent:door ent:firewall ent:freezepad ent:pool ent:torch opt:pool-timed opt:wide-door tile:lava tile:water
@@ -519,7 +519,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: the crate that relieves the keeper is borrowed from the keeper's own front door, so the move that frees her locks her out of home, and her partner has to sit in for it at the end.
   - ideas: stand-in-borrowed-from-the-keepers-door, stand-in-carried-back-to-the-doorman, float-moves-only-for-its-wader, twist-backwards
   - features: ent:belt ent:box ent:door ent:elevator ent:plate opt:belt:walkable opt:elevator:powered tile:lava tile:one-way tile:water
-- **First Frost** `first_frost` (2p: water+air) core=`only-the-rider-gets-off-at-the-top-and-up-there-she-can-hold-the-ice-or-the-key` challenge=mind par=3300
+- **First Frost** `first_frost` (2p: water+air) core=`only-the-rider-gets-off-at-the-top-and-up-there-she-can-hold-the-ice-or-the-key` challenge=mind shipped in the campaign as `l264_first_frost` (#260) par=3300
   - idea: the breeze lifts only Air, but at its top only her rider can step off, so Water climbs higher than the flier; and the shelf she reaches holds two of her jobs, the frost pad for Air's road and the key to the turbine room at the end of it, with one pair of feet for both. (Idea key `one-visitor-two-switches`, new; `thermal-stop-serves-only-the-top`, first use at two players.)
   - ideas: thermal-stop-serves-only-the-top, one-visitor-two-switches, freeze-bridge, twist-stranding
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:fan:lifts-air opt:latch opt:pool-timed tile:mist tile:water
@@ -531,51 +531,51 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a draught that stills only for whatever sits in the well at its foot, so the only way down it is onto somebody's head.
   - ideas: sitter-stills-the-wind-it-falls-through, wind-off-enables-descent, twist-backwards, twist-sacrifice
   - features: ent:box ent:fan ent:firewall ent:plate opt:fan:lifts-air opt:invert:fan tile:water
-- **Borrowed Ice** `borrowed_ice` (2p: water+earth) core=`freeing-the-stone-shuts-in-the-freezer-and-the-keeper-must-walk-back-over-her-ice` challenge=mind par=3300
+- **Borrowed Ice** `borrowed_ice` (2p: water+earth) core=`freeing-the-stone-shuts-in-the-freezer-and-the-keeper-must-walk-back-over-her-ice` challenge=mind shipped in the campaign as `l317_borrowed_ice` (#313) par=3300
   - idea: a stone that only moves on ice, made by a freezer who works behind the very door the stone holds open, so freeing the stone shuts her in, and the pusher has to become her key.
   - ideas: freeing-the-stone-shuts-in-the-freezer, thaw-moors-the-stone, twist-stranding, invert-door
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed tile:water
-- **Handover** `handover` (2p: fire+air) core=`the-glider-has-to-land-on-the-passenger-she-just-dropped` challenge=motor par=2700
+- **Handover** `handover` (2p: fire+air) core=`the-glider-has-to-land-on-the-passenger-she-just-dropped` challenge=motor shipped in the campaign as `l280_handover` (#276) par=2700
   - idea: a change of carrier in mid-flight. Air glides Fire over the hole, and beyond it the only floor is Fire's lava, so Fire has to step off early and drop into a one-tile lava notch, and Air, sinking and unable to climb, has to come down on his head. The ferry becomes the passenger inside one flight.
   - ideas: glider-lands-on-the-passenger-she-dropped, glide-passenger, liquid-lane, twist-sacrifice
   - features: ent:button ent:door ent:fan ent:torch ent:turbine opt:button-timed opt:button:timed opt:fan:hang-time opt:fan:lifts-air opt:fan:lifts-fire-water opt:latch opt:required:2 opt:turbine-timed tile:lava tile:mist tile:one-way
-- **Split Shaft** `split_shaft` (2p: fire+air) core=`a-shut-door-cuts-one-lift-into-two-and-the-upper-room-is-reached-only-by-riding-down-onto-it` challenge=mind par=4800
+- **Split Shaft** `split_shaft` (2p: fire+air) core=`a-shut-door-cuts-one-lift-into-two-and-the-upper-room-is-reached-only-by-riding-down-onto-it` challenge=mind shipped in the campaign as `l288_split_shaft` (#284) par=4800
   - idea: a door across a loop lift's shaft that, while it is shut, turns one lift into two: from below the lift carries you up until your head meets the door and waits there; from above it sets you down on the door's top and, on its next way up, collects whoever stands on the door and takes them to the top. Only the empty platform ever crosses the shut door (idea `shut-door-splits-the-loop-lift`, coined for this level, built on `door-in-the-shaft-sieves-the-lift`).
   - ideas: door-in-the-shaft-sieves-the-lift, shut-door-splits-the-loop-lift, twist-undo, twist-order
   - features: ent:door ent:elevator ent:plate ent:torch ent:turbine opt:elevator:loop opt:invert:door tile:lava
-- **Light on the Rope** `light_on_the_rope` (2p: water+air) core=`the-crate-water-and-air-take-turns-as-the-load` challenge=mind par=2700
+- **Light on the Rope** `light_on_the_rope` (2p: water+air) core=`the-crate-water-and-air-take-turns-as-the-load` challenge=mind shipped in the campaign as `l281_light_on_the_rope` (#277) par=2700
   - idea: three balances, one crate, two players, and one rule they disagree on: on a rope Air pulls with half a body, on the plank with a whole one. Each balance has exactly one loading that lifts its load, so the crate, Water and Air take turns as the load, in the one order that works.
   - ideas: each-lift-takes-a-different-pair, air-is-half-on-the-rope-whole-on-the-plank, freeze-bridge, twist-order
   - features: ent:box ent:door ent:freezepad ent:plate ent:pool ent:pulley ent:seesaw ent:turbine opt:invert:door opt:pool-timed opt:seesaw-range tile:water
-- **Staggered Start** `staggered_start` (2p: water+air) core=`stones-spaced-wider-than-their-plates` challenge=motor par=2700
+- **Staggered Start** `staggered_start` (2p: water+air) core=`stones-spaced-wider-than-their-plates` challenge=motor shipped in the campaign as `l282_staggered_start` (#278) par=2700
   - idea: two stones on one belt, each opening a gate while it rides over that gate's plate. The windows come in the order the stones reach their plates, not the order the plates lie in. The gates lie on the road in a different order from their plates along the belt, so the second stone has to be held back until the first is further ahead than the plates are apart. Hold it too long, though, and the third gate is gone.
   - ideas: windows-come-in-stone-order, crate-is-a-fuse, timed-window
   - features: ent:belt ent:boulder ent:box ent:door ent:plate ent:turbine opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:required:2 opt:turbine-timed tile:one-way tile:water
-- **Root Cellar** `root_cellar` (2p: fire+water) core=`the-relief-lights-his-own-road-out-before-taking-the-post` challenge=mind par=3900
+- **Root Cellar** `root_cellar` (2p: fire+water) core=`the-relief-lights-his-own-road-out-before-taking-the-post` challenge=mind shipped in the campaign as `l311_root_cellar` (#307) par=3900
   - idea: a relief who has to open his own way out before he can take over. The bridge over the cellar stands only while somebody stands on the plate down in the cellar, so whoever holds it is always left behind; with two players the first one across has to come back down and take the post, and he can only ever leave it again by a road of his own, which he must first switch on from the far bank.
   - ideas: lid-roofs-its-pier, relief-opens-his-own-road-first, freeze-bridge, twist-backwards
   - features: ent:door ent:elevator ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:elevator:loop opt:fan:lifts-all opt:invert:door opt:pool-timed opt:wide-door tile:lava tile:one-way tile:water
-- **Foothold** `foothold` (2p: fire+water) core=`every-hole-lets-its-owner-down-and-the-other-up-so-the-first-up-comes-back-down` challenge=mind par=2700
+- **Foothold** `foothold` (2p: fire+water) core=`every-hole-lets-its-owner-down-and-the-other-up-so-the-first-up-comes-back-down` challenge=mind shipped in the campaign as `l291_foothold` (#287) par=2700
   - idea: a hole that runs one way for each player. Every hole up is over a one-tile pocket of one element's liquid, so its owner can drop down it but never climb it, and the guest can climb it from the owner's head but never drop down it. Whoever comes down their own hole lands exactly where they are the other's ladder.
   - ideas: own-drop-lands-as-the-ladder, every-ladder-stays-below, twist-backwards
   - features: ent:box ent:door ent:firewall ent:torch tile:lava tile:one-way tile:water
-- **Shortstop** `shortstop` (2p: earth+air) core=`spin-bareheaded-then-catch-the-stone-inside-the-clock` challenge=motor par=3000
+- **Shortstop** `shortstop` (2p: earth+air) core=`spin-bareheaded-then-catch-the-stone-inside-the-clock` challenge=motor shipped in the campaign as `l318_shortstop` (#314, map edited there) par=3000
   - idea: a stone that only Earth can push and only Air can carry, and a wind that will not carry Air while she wears it. She takes the stone by stopping it on the slope and jumping. After that, no wind lifts her, so the ride she needs has to be called *before* the catch, and the catch has to happen inside the clock she started.
   - ideas: brake-is-the-pickup, hat-grounds-the-wearer, turbine-self-timer, twist-order
   - features: ent:boulder ent:door ent:elevator ent:fan ent:plate ent:turbine opt:elevator:powered opt:fan:lifts-air opt:heavy-plate opt:rolling-boulder opt:turbine-timed tile:one-way tile:slope
-- **Draughty Doors** `draughty_doors` (2p: water+air) core=`home-at-the-top-of-the-wind-you-cannot-land-in` challenge=mind par=2700
+- **Draughty Doors** `draughty_doors` (2p: water+air) core=`home-at-the-top-of-the-wind-you-cannot-land-in` challenge=mind shipped in the campaign as `l290_draughty_doors` (#286) par=2700
   - idea: a door you are carried to but cannot land in. Air's exit stands at the top of the thermal that is her only way up to it, and the level is won only by feet on the ground, so she can be home only once somebody below stops the wind, and whoever stops it is then downstairs with no way up. That somebody is fetched by a lift that Air's own door holds DOWN: once home, Air has to step out of her door to send it up. (New idea keys: `home-in-the-wind`, `leave-home-to-send-the-lift`.)
   - ideas: home-in-the-wind, leave-home-to-send-the-lift, fan-passenger, twist-undo
   - features: ent:belt ent:box ent:door ent:elevator ent:fan ent:plate opt:belt:walkable opt:fan:hang-time opt:fan:lifts-air opt:latch
-- **Stowaway** `stowaway` (2p: fire+earth) core=`fire-rides-each-stone-down-first-and-flies-back-for-earth` challenge=mind par=3000
+- **Stowaway** `stowaway` (2p: fire+earth) core=`fire-rides-each-stone-down-first-and-flies-back-for-earth` challenge=mind shipped in the campaign as `l299_stowaway` (#295) par=3000
   - idea: a trapdoor whose lid over the rider's head is wired to the same two plates, so the lid is always exactly as shut as the trapdoor is open, and the rider can never hop clear and send the load down alone: whoever rides a load down goes with it.
   - ideas: trapdoor-opens-only-under-a-loaded-earth, lid-shuts-as-far-as-the-trap-opens, stilt-trapdoor-leaves-the-rider-behind, key-rides-every-load-down-first, twist-order
   - features: ent:boulder ent:door ent:fan ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:invert:fan opt:required:2 opt:required:3 opt:wide-door tile:lava
-- **Inchworm** `inchworm` (2p: fire+air) core=`drawbridge-ratchet-inches-the-load-out-stroke-by-stroke` challenge=motor par=4500
+- **Inchworm** `inchworm` (2p: fire+air) core=`drawbridge-ratchet-inches-the-load-out-stroke-by-stroke` challenge=motor shipped in the campaign as `l313_inchworm` (#309) par=4500
   - idea: a drawbridge that carries what stands on it only while it shuts. Opening, it is eaten back from its free end and leaves its load where it is; shutting, it slides back out at 4 px a tick and takes its load along. So a stone nobody here can push (there is no Earth) walks out along the bridge one stroke at a time, each stroke as long as the bridge was held open, never back; and a stroke longer than the stone's distance from the tip runs the tip under it and drops it where it stands.
   - ideas: drawbridge-carries-only-as-it-shuts, the-stroke-that-moves-the-load-drops-the-catcher, two-is-not-heavy, crate-worn-as-a-hat
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:turbine-timed opt:wide-door tile:lava tile:one-way
-- **Mud Barge** `mud_barge` (2p: fire+earth) core=`the-mud-barge-is-ladder-boat-and-key-and-only-moves-away-from-its-bargee` challenge=mind par=3000
+- **Mud Barge** `mud_barge` (2p: fire+earth) core=`the-mud-barge-is-ladder-boat-and-key-and-only-moves-away-from-its-bargee` challenge=mind shipped in the campaign as `l298_mud_barge` (#294, map edited there) par=3000
   - idea: a stone on Earth's mud is a barge. Earth is the only one who may stand in mud and the only one who can push a stone, so mud is the one liquid where a floating stone moves at all, and it moves only away from its bargee: it has to be left as Fire's ladder while Earth holds the gate, carry Fire again, and at last be parked on its berth from the far side.
   - ideas: barge-moves-only-in-mud, holder-corks-the-other-road, twist-backwards
   - features: ent:boulder ent:door ent:plate ent:torch opt:heavy-plate opt:required:2 opt:rolling-boulder tile:mud tile:one-way tile:slope tile:sludge
@@ -583,20 +583,20 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: one freezer for two lakes, who can change from one lake's cell to the other only while something heavy stands on the plate between them.
   - ideas: freezer-changes-cells-only-on-the-middle-weight, freeing-the-stone-shuts-in-the-freezer, keel-only-a-float-can-press
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:pool-timed opt:wide-door tile:sludge tile:water
-- **Hang Fire** `hang_fire` (2p: fire+air) core=`slow-falls-keyed-crosswise-and-one-wind-allows-one-at-a-time` challenge=motor par=3600
+- **Hang Fire** `hang_fire` (2p: fire+air) core=`slow-falls-keyed-crosswise-and-one-wind-allows-one-at-a-time` challenge=motor shipped in the campaign as `l309_hang_fire` (#305) par=3600
   - idea: each player's slow fall holds the other one's key, and the one wind that makes Fire's fall slow forbids Air's. Air gliding straight down sinks through a column of plates that holds Fire's door; Fire walking off a bank into a thermal drifts through a plate that latches the hatch over Air's home. One turbine runs the thermal *and* a wind up Air's shaft, so the two slow falls can never share a clock.
   - ideas: slow-fall-is-the-partners-key, warm-air-forbids-the-glide, hover-is-the-sand-glass, timed-window, twist-order
   - features: ent:door ent:fan ent:plate ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:latch opt:required:2 opt:turbine-timed tile:lava tile:one-way
-- **Toll Gate** `toll_gate` (2p: earth+air) core=`the-toll-on-the-far-pan-lets-through-only-the-heavier` challenge=mind par=3000
+- **Toll Gate** `toll_gate` (2p: earth+air) core=`the-toll-on-the-far-pan-lets-through-only-the-heavier` challenge=mind shipped in the campaign as `l301_toll_gate` (#297, map edited there) par=3000
   - idea: a seesaw used as a gate. One half is the floor of a one-tile crawl and the other half lies out in the open as a pan, the toll. Whenever the toll is heavier than whatever stands on the crawl half, that half rises and fills the crawl. You get through only by outweighing the far pan, a rider on your head and a partner at the far end both count, and the gate shuts again as soon as you step off.
   - ideas: plank-gate-tolls-the-walker-by-its-far-pan, key-is-your-own-toll, mass-adds-on-the-beam, twist-order
   - features: ent:boulder ent:box ent:door ent:fan ent:plate ent:seesaw opt:heavy-plate opt:rolling-boulder opt:seesaw-range opt:wide-door tile:slope
-- **Lock Keeper** `lock_keeper` (2p: earth+water) core=`each-lift-lands-on-the-one-holding-the-door-for-the-other` challenge=mind par=2700
+- **Lock Keeper** `lock_keeper` (2p: earth+water) core=`each-lift-lands-on-the-one-holding-the-door-for-the-other` challenge=mind shipped in the campaign as `l294_lock_keeper` (#290) par=2700
   - idea: at two players, a lift that comes down onto the one holding the partner's trapdoor open, so the keeper has to let the trapdoor shut before the lift will take them; then the same lock again with the roles turned round.
   - ideas: scale-under-the-landing, twist-order, twist-undo
   - features: ent:door ent:elevator ent:lever ent:plate opt:heavy-plate opt:wide-door tile:water
 
-## 2 players — campaign (34)
+## 2 players — campaign (44)
 
 - **First Steps** `t01_first_steps` (2p: fire+water) par=1500
   - idea: Plates, gates and levers. One holds the door, the other opens the way.
@@ -736,6 +736,56 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - ideas: feed-the-engine-mid-ride, object-as-permanent-switch
   - hints: Each turbine runs the lift for a couple of seconds after Air touches it. When they all stop, the lift sinks back down. / Ride up with Earth. Air jumps off the rising lift to touch the next turbine, and lands back on. Touch each one late, or touch it again: the clock starts from the last touch. / At the top, the gate wants the boulder on the heavy plate, so that Earth is free to go to its door.
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:turbine-timed
+- **Well Rope** `l94_well_rope` (2p: fire+earth) par=1500
+  - idea: Two platforms on one rope: the heavier side sinks, and the other rises.
+  - ideas: rope-counterweight, twist-order
+  - hints: The two wooden platforms hang from the same rope. Whichever side is heavier goes down, and the other comes up. / Earth weighs twice as much as Fire. Fire stands on the platform by the shaft first, then Earth steps onto the one over the pit. / Fire, step off at the top before Earth steps off at the bottom, or Fire's side is the heavier one and goes back down.
+  - features: ent:door ent:lever ent:pulley tile:one-way
+- **Snatch Block** `l95_snatch_block` (2p: water+earth) par=1800
+  - idea: A snatch block halves the pull of the boulder's side, so Earth can hoist it.
+  - ideas: rope-counterweight, snatch-block-halves, object-as-permanent-switch, liquid-lane
+  - hints: The boulder (3) outweighs Earth (2), and Earth with Water on its head (3) only balances it, and balanced it doesn't move. / The lever in the pool puts the snatch block in: then the boulder pulls with half its weight. Only Water can wade in to it. / With the block in, Earth's platform sinks and the boulder rises half as far, onto the heavy plate that opens Water's gate. Earth waits at the bottom until Water is through.
+  - features: ent:boulder ent:door ent:lever ent:plate ent:pulley opt:heavy-plate tile:one-way tile:water
+- **Ice Box** `l102_ice_box` (2p: fire+water) par=2100
+  - idea: Fire alone only balances Water: the crate frozen behind the ice tips it.
+  - ideas: rope-counterweight, object-as-counterweight
+  - hints: Water's platform weighs half a Fire itself, so Fire on the hall platform only balances Water on hers. / Fire melts the ice, jumps over the crate and pushes it onto the hall platform, then stands beside it. Water should be on her platform first. / Fire is safe in the lava at the bottom. Up top, Water puts out the fire wall and pulls the lever that opens Fire's door.
+  - features: ent:box ent:door ent:firewall ent:ice ent:lever ent:pulley tile:lava
+- **Deadweight** `l96_deadweight` (2p: fire+air) par=2400
+  - idea: Air is too light to lift Fire: the crate on the shelf is the ballast that tips it.
+  - ideas: rope-counterweight, object-as-counterweight, air-casts-the-deciding-half
+  - hints: On a rope, Air weighs half as much as Fire, so Air alone can't lift it. The crate alone weighs as much as Fire: balanced, nothing moves. / The crate on the high shelf is ballast. Air can jump up there, push it off, and push it onto the platform over the pit. / Fire waits on the platform at the foot of the shaft while Air and the crate sink. At the bottom, step off only once Fire is off at the top.
+  - features: ent:box ent:door ent:lever ent:pulley tile:one-way
+- **Belt Drive** `l105_belt_drive` (2p: earth+air) par=1500
+  - idea: Only the boulder outweighs Earth, and only the belt can bring it while Earth rides.
+  - ideas: rope-counterweight, object-as-counterweight, belt-cargo, hold-switch
+  - hints: Only the boulder (3) outweighs Earth and its platform (2½). Earth can't push it onto the hall platform and ride the other one too. / Earth stands on the shaft platform. Air spins the turbine: the belt carries the boulder onto the hall platform. / Up top, Earth stands on the heavy plate: it opens Air's door, as long as Earth stays on it.
+  - features: ent:belt ent:boulder ent:door ent:plate ent:pulley ent:turbine opt:belt:walkable opt:heavy-plate
+- **Ratchet** `l101_ratchet` (2p: fire+water) par=3600
+  - idea: With your partner as the weight, the platform climbs while you're off it and holds while you're on.
+  - ideas: rope-counterweight, ratchet-climb, crate-worn-as-a-hat
+  - hints: Each tower's platform weighs as much as you. To balance you and it, your partner needs a crate on their head: jump up under the wooden shelf it sits on. / Fire stands on its platform, then Water, crate and all, on the one in the hall floor. Fire steps off: Water sinks, Fire's platform rises. Step back on before it's out of reach, and jump to the ledge. Then again. / Missed it? The weight steps off at the bottom of their room, the empty platform sinks back, and they climb back up. At the top, Fire takes the other crate and is Water's weight; the low passage takes Water's crate off first.
+  - features: ent:box ent:pulley tile:lava tile:one-way tile:water
+- **Freeze Frame** `l108_freeze_frame` (2p: water+earth) par=1500
+  - idea: Water climbs her tower against Earth's weight, then freezes the pool Earth has to cross.
+  - ideas: rope-counterweight, ratchet-climb, freeze-bridge
+  - hints: Water's tower platform weighs as much as a Fire. With Water on it, she and it balance Earth on the platform in Earth's hall. / Water steps off onto the floor beside her platform: Earth sinks, her platform rises. Hop back on before it's out of reach, and on up to the ledge. Then again. / At the top, Water stands on the freeze pad: the pool in Earth's room freezes, and Earth crosses to the lever for Water's door. Missed a hop? Earth steps off, the platform comes back, and Earth climbs back up.
+  - features: ent:door ent:freezepad ent:lever ent:pool ent:pulley opt:pool-timed tile:one-way tile:water
+- **Piggyback** `l128_piggyback` (2p: earth+air) par=1800
+  - idea: The breeze can't lift Air with Earth on her head. A jumping Earth weighs nothing.
+  - ideas: rider-hops-to-climb-and-sits-to-sink
+  - hints: Earth stands on Air's head, and Air walks into the breeze. Nothing happens, until Earth jumps. / Keep hopping and you climb together. Stop, and you both sink slowly. / The top loft's plate opens Earth's gate for good. The middle loft's plate only holds Air's gate open: press it last.
+  - features: ent:door ent:fan ent:plate opt:heavy-plate opt:latch
+- **Head Height** `l129_head_height` (2p: fire+water) par=1800
+  - idea: The lift stops where its load meets the beam. Make the load taller and it stops lower.
+  - ideas: roof-reads-the-load-height, low-door-takes-whoever-carries-two
+  - hints: Alone, the lift stops a tile too high for Fire's tunnel: the beam stops your head, and the lift waits under you. / With Water standing on Fire's head the pair are a tile taller, so the lift stops a tile lower. / Fire steps off first. Then Water, on her own, rises to her ledge. The plate in Fire's room opens Water's gate.
+  - features: ent:button ent:door ent:elevator ent:plate tile:lava tile:one-way tile:water
+- **Pilot Light** `l223_pilot_light` (2p: fire+water) par=7200
+  - idea: Five gates open for one, two, one, two and one held plates. A lit torch counts as a plate that nobody can step off.
+  - ideas: exact-count-gate, torch-relieves-the-post
+  - hints: Each gate opens only on its own count: not one fewer, and not one more. A lit torch counts, for good. / Somebody has to hold a plate at the foot while the other climbs. Who holds it once both of you are up? / Fire goes up to light the torch, and then comes back down.
+  - features: ent:door ent:plate ent:torch opt:invert:door opt:required:1 opt:required:2 opt:required:3 tile:lava tile:one-way tile:sludge tile:water
 
 ## 3 players — this repo (144)
 
@@ -795,15 +845,15 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a hoist that runs up through a one-way grating, so whatever it carries is scraped off on the grating when it goes back down — it delivers upward and only upward, and people can drop back through after their cargo but the cargo can never follow them down.
   - ideas: hoist-one-way-for-cargo, machine-strands-operator, hold-switch, twist-order
   - features: ent:boulder ent:door ent:elevator ent:plate ent:torch ent:turbine opt:elevator:powered opt:heavy-plate opt:latch tile:one-way
-- **Backshunt** `backshunt` (3p: fire+water+air) core=`one-stone-feeds-one-end-at-a-time` challenge=mind par=7200
+- **Backshunt** `backshunt` (3p: fire+water+air) core=`one-stone-feeds-one-end-at-a-time` challenge=mind shipped in the campaign as `l92_backshunt` (#82) par=7200
   - idea: a conveyor with no off switch, only a direction — the one stone it carries is always pinned against the west buffer or the east buffer and never anywhere between, so the lever does not turn anything on, it decides which end of the level has power.
   - ideas: two-stops-no-middle, no-hands-for-cargo, twist-undo, freeze-bridge
   - features: ent:belt ent:boulder ent:door ent:fan ent:freezepad ent:lever ent:plate ent:pool ent:torch opt:belt:reverse opt:belt:walkable opt:fan:lifts-air opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:required:2 tile:mist tile:water
-- **Headlong** `headlong` (3p: water+earth+air) core=`the-only-way-in-front-of-the-stone-is-to-dive-after-it` challenge=motor par=7200
+- **Headlong** `headlong` (3p: water+earth+air) core=`the-only-way-in-front-of-the-stone-is-to-dive-after-it` challenge=motor shipped in the campaign as `l117_headlong` (#114, map edited there) par=7200
   - idea: a runaway nobody can overtake, and a way down that only opens at the instant it is loosed — so the only way to get in front of the stone is to throw yourself off the catwalk after it.
   - ideas: dive-ahead-of-the-runaway, shared-switch-two-gates, twist-setup, object-as-permanent-switch
   - features: ent:boulder ent:button ent:door ent:elevator ent:plate ent:turbine opt:button:hold opt:elevator:powered opt:heavy-plate opt:rolling-boulder tile:one-way tile:slope tile:water
-- **Threshold** `threshold` (3p: fire+earth+air) core=`standing-in-your-own-door-is-the-switch` challenge=mind par=4800
+- **Threshold** `threshold` (3p: fire+earth+air) core=`standing-in-your-own-door-is-the-switch` challenge=mind shipped in the campaign as `l115_threshold` (#112) par=4800
   - idea: a plate under an exit — standing in your own front door is a switch, so the first player home is not finished but *employed*: the draught that carries everybody else up is powered by a body in a doorway, and that body can never step out again.
   - ideas: threshold-is-a-switch, fan-passenger, hold-switch, machine-strands-operator, twist-order
   - features: ent:button ent:door ent:fan ent:plate ent:torch opt:button:hold opt:fan:hang-time opt:heavy-plate opt:required:2 tile:lava tile:one-way
@@ -918,7 +968,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: Two timed turbine dispatches require a third operator's permission; that same permission blocks their next control until the two travelers are safely through.
   - ideas: turbine-out-of-reach, head-stack, timed-window, twist-undo, invert-door
   - features: ent:door ent:lever ent:turbine opt:invert:door opt:latch opt:turbine-timed opt:wide-door
-- **Chockstone** `chockstone` (3p: fire+water+earth) core=`stone-parked-by-a-body-is-an-unforgeable-key` challenge=mind par=6000
+- **Chockstone** `chockstone` (3p: fire+water+earth) core=`stone-parked-by-a-body-is-an-unforgeable-key` challenge=mind shipped in the campaign as `l122_chockstone` (#120, map edited there) par=6000
   - idea: a runaway boulder that only a body can stop, coming to rest in the cell *uphill* of whoever stands in its path — so a heavy plate hung in that cell, over a walkway, is a key nobody can forge: the person holding the stone there is too light to press it, and the person who pushed the stone can never be the one holding it, because you push from above and hold from below.
   - ideas: stone-held-from-below, twist-stranding, twist-order
   - features: ent:boulder ent:button ent:door ent:plate opt:button:hold opt:heavy-plate opt:latch opt:required:3 opt:rolling-boulder tile:slope
@@ -968,31 +1018,31 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: rope-keeps-the-jumper at three players, with independent revocable permission to energize the draught and a return receipt that requires the operator to revoke it.
   - ideas: rope-keeps-the-jumper, twist-undo, quorum, switch-in-mid-flight
   - features: ent:boulder ent:door ent:fan ent:lever ent:plate ent:pulley opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:latch opt:required:2 opt:seesaw-range
-- **Drawbridge** `drawbridge` (3p: fire+water+earth) core=`weight-on-the-mark-eats-the-bridge-back-from-its-far-end` challenge=motor par=7200
+- **Drawbridge** `drawbridge` (3p: fire+water+earth) core=`weight-on-the-mark-eats-the-bridge-back-from-its-far-end` challenge=motor shipped in the campaign as `l121_drawbridge` (#119) par=7200
   - idea: a drawbridge that is eaten from its far end back towards its hinge, faster than anyone runs, whenever anything heavy is past the mark. So the weight can never cross, everything beyond the mark is thrown into the hall in order of distance, and the bridge then slides back out carrying whoever stands on it.
   - ideas: drawbridge-eaten-back-to-the-mark, twist-order, shared-switch-two-gates
   - features: ent:boulder ent:door ent:elevator ent:freezepad ent:lever ent:plate ent:pool opt:elevator:powered opt:heavy-plate opt:pool-timed opt:wide-door tile:one-way tile:water
-- **Straddle** `straddle` (3p: fire+water+earth) core=`one-body-on-the-join-of-two-plates-is-two-keys` challenge=mind par=6000
+- **Straddle** `straddle` (3p: fire+water+earth) core=`one-body-on-the-join-of-two-plates-is-two-keys` challenge=mind shipped in the campaign as `l127_straddle` (#122) par=6000
   - idea: a plate is pressed by anything that overlaps it, and its sensor stops 2 px short of each edge of its tile, so one body standing on the join of two adjacent plates presses both. A door that counts presses counts feet, not people: here a four-key door is held by two bodies, the stone starts out as two of the keys, and a heavy plate beside a light one is two keys for Earth and one for anybody else.
   - ideas: seam-is-two-keys, counterweight-you-must-remove, quorum
   - features: ent:boulder ent:door ent:plate opt:heavy-plate opt:latch opt:required:2 opt:required:4
-- **Caryatid** `caryatid` (3p: fire+water+earth) core=`the-lift-only-comes-down-onto-a-heavy-load-at-shoulder-height` challenge=mind par=5400
+- **Caryatid** `caryatid` (3p: fire+water+earth) core=`the-lift-only-comes-down-onto-a-heavy-load-at-shoulder-height` challenge=mind shipped in the campaign as `l126_caryatid` (#121) par=5400
   - idea: a lift that comes down only while something heavy is held at shoulder height in its shaft, and that settles on whatever called it. A heavy plate hangs in the shaft one body above the grating at its foot, so nothing standing on the grating reaches it. Something heavy on top of something else does: Earth on a partner's shoulders, Earth standing on the stone, or the stone riding on somebody's head. A lift never crushes, so it stops on that load. The caller is always underneath it and can never be the one who rides.
   - ideas: lift-lands-on-its-caller, boulder-carry, object-as-permanent-switch
   - features: ent:boulder ent:box ent:door ent:elevator ent:plate opt:heavy-plate opt:required:2 tile:one-way tile:sludge
-- **Airdrop** `airdrop` (3p: fire+earth+air) core=`a-roof-knocks-the-stone-off-a-gliding-air` challenge=motor par=4200
+- **Airdrop** `airdrop` (3p: fire+earth+air) core=`a-roof-knocks-the-stone-off-a-gliding-air` challenge=motor shipped in the campaign as `l147_airdrop` (#141) par=4200
   - idea: a boulder flown by Air and taken off its head by a roof. Anything that falls on a player rides on their head, and Air keeps its glide with a boulder up there (no fan will lift it, though). So the one thing only Earth can push can go by air to a place Earth never reaches. What puts it down is a lintel hung across the flight. Meet it in the right height band and the stone hits it and drops straight down while Air passes underneath.
   - ideas: lintel-unloads-the-glider, hold-switch, twist-order
   - features: ent:boulder ent:door ent:elevator ent:fan ent:plate opt:fan:lifts-fire-water opt:heavy-plate tile:one-way tile:sludge
-- **Handbrake** `handbrake` (3p: fire+earth+air) core=`brake-the-rope-so-the-one-who-loads-the-counterweight-can-ride-it` challenge=mind par=7200
+- **Handbrake** `handbrake` (3p: fire+earth+air) core=`brake-the-rope-so-the-one-who-loads-the-counterweight-can-ride-it` challenge=mind shipped in the campaign as `l155_handbrake` (#153) par=7200
   - idea: a brake on a rope. A door is laid across the counterweight pan's own row. Platforms pass through doors, but whatever rides on them cannot. So with the brake shut, anything loaded on that pan is really standing on the door, and the rope waits however unequal the loads are. That breaks the rule every rope in the game obeys: the player who loads the counterweight is never the one it lifts, because the pan leaves before they can reach it. Here the one heavy player can load the one heavy stone, walk across, board, and have somebody upstairs let go.
   - ideas: brake-lets-the-loader-ride, twist-undo, twist-order
   - features: ent:boulder ent:door ent:elevator ent:lever ent:pulley ent:torch ent:turbine opt:elevator:loop opt:rolling-boulder opt:seesaw-range opt:turbine-timed opt:wide-door tile:slope
-- **Pontoon** `pontoon` (3p: fire+water+earth) core=`a-float-moves-only-for-whoever-can-stand-in-the-liquid-beside-it` challenge=mind par=6000
+- **Pontoon** `pontoon` (3p: fire+water+earth) core=`a-float-moves-only-for-whoever-can-stand-in-the-liquid-beside-it` challenge=mind shipped in the campaign as `l149_pontoon` (#143) par=6000
   - idea: a float moves only for whoever can stand in the liquid beside it. A crate or a stone in a one-tile canal floats, and nobody can hop or climb past it, so it is pushed only by somebody standing on the tile next to it. In the lava dock only Fire stands there, in thawed water only Water, and on ice anybody. The stone moves for Earth alone, and so only on ice, and the ice lasts only while Water is away on the freeze pad beyond the upper gate. Who can move a float, and which way, is set by the liquid under the tile beside it, not by the float.
   - ideas: float-moves-only-for-its-wader, twist-undo, shared-switch-two-gates
   - features: ent:boulder ent:box ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed tile:lava tile:one-way tile:sludge tile:water
-- **Long Drop** `long_drop` (3p: fire+water+air) core=`where-the-brake-lets-the-stone-go-decides-how-far-it-flies` challenge=motor par=7200
+- **Long Drop** `long_drop` (3p: fire+water+air) core=`where-the-brake-lets-the-stone-go-decides-how-far-it-flies` challenge=motor shipped in the campaign as `l153_long_drop` (#157, map edited there) par=7200
   - idea: where a rolling stone is let go decides how far it flies. On the launch slope it reaches full speed within two tiles, so let go from anywhere up the slope it flies off the lip and lands far out, on the far plate. Stopped by somebody standing on the one-tile lip at the foot, and let go from there, it crosses the lip slowly and drops short, onto the near plate. One body in one spot is the whole difference between the two.
   - ideas: brake-sets-the-throw, brake-is-the-pickup, twist-order
   - features: ent:belt ent:boulder ent:door ent:fan ent:plate ent:turbine opt:belt:walkable opt:fan:lifts-all opt:heavy-plate opt:rolling-boulder opt:turbine-timed opt:wide-door tile:lava tile:one-way tile:slope
@@ -1000,11 +1050,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a trapdoor on a rope, held by the party. The only floor over each gap is one platform of a pulley, and its partner platform lies flush in the floor of one bank. The trapdoor holds a walker exactly while whoever stands on the partner, plus its ballast, weighs at least as much as the walker plus the trapdoor. Which bank the partner is on decides who holds it. With the partner behind you, it is the people you are leaving. With the partner ahead of you, it is the people already across.
   - ideas: rope-trapdoor-held-by-the-party, twist-backwards, twist-order
   - features: ent:door ent:plate ent:pulley opt:heavy-plate opt:latch opt:seesaw-range tile:one-way
-- **Windage** `windage` (3p: fire+water+earth) core=`the-counterweight-can-only-leave-the-scale-by-the-wind` challenge=mind par=7200
+- **Windage** `windage` (3p: fire+water+earth) core=`the-counterweight-can-only-leave-the-scale-by-the-wind` challenge=mind shipped in the campaign as `l154_windage` (#160) par=7200
   - idea: a counterweight that can leave the scale only by the wind. One platform of a pulley lies at the foot of a gale in a sealed pit; Fire and Water are its counterweight, they can get onto it only by dropping in from above and off it only by being blown out, and Earth, whom no wind lifts, rides the other platform.
   - ideas: counterweight-leaves-only-by-the-wind, twist-backwards, twist-order
   - features: ent:box ent:button ent:door ent:fan ent:plate ent:pulley opt:button-timed opt:button:timed opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:seesaw-range opt:wide-door tile:one-way
-- **Hot Foot** `hot_foot` (3p: fire+water+earth) core=`fire-starts-the-ice-run-before-its-door-opens` challenge=motor par=5400
+- **Hot Foot** `hot_foot` (3p: fire+water+earth) core=`fire-starts-the-ice-run-before-its-door-opens` challenge=motor shipped in the campaign as `l150_hot_foot` (#147) par=5400
   - idea: ice that holds Fire once. Ice counts Fire's touch per block, a third of a second in all, ever, and never forgets it, so a run of one-tile ice blocks over sludge bears Fire across exactly once and never lets him stop. The door at the far end of each run therefore has to open while he is already on the ice.
   - ideas: ice-holds-fire-once, timed-window, twist-stranding
   - features: ent:boulder ent:button ent:door ent:freezepad ent:ice ent:plate ent:pool opt:button-timed opt:button:timed opt:heavy-plate opt:pool-timed opt:required:2 opt:wide-door tile:mud tile:one-way tile:sludge tile:water
@@ -1016,7 +1066,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: Air as the pump of a three-storey seesaw. The draughts lift Air and nobody else, so Air's climbs are the only height anyone gets for free, and the plank weighs Air as a whole body: every climb that ends on the high pan is one more body there.
   - ideas: air-pumps-the-plank, seesaw-balance, twist-undo
   - features: ent:box ent:fan ent:seesaw opt:fan:lifts-air opt:seesaw-range
-- **Rockfall** `rockfall` (3p: fire+water+earth) core=`earth-loads-the-stone-then-beats-it-to-the-scale` challenge=motor par=6000
+- **Rockfall** `rockfall` (3p: fire+water+earth) core=`earth-loads-the-stone-then-beats-it-to-the-scale` challenge=motor shipped in the campaign as `l151_rockfall` (#149) par=6000
   - idea: a seesaw whose only counterweight is a boulder dropped onto it by a machine that takes a fixed time to deliver it. Only Earth can load the stone, so the stone can carry Earth only if Earth loads it, calls it, and then outruns it to the other pan.
   - ideas: outrun-the-counterweight, seesaw-balance, timed-window, twist-order
   - features: ent:boulder ent:button ent:door ent:elevator ent:plate ent:seesaw opt:button-timed opt:button:timed opt:elevator:powered opt:heavy-plate opt:invert:door opt:required:2 opt:seesaw-range tile:lava tile:one-way
@@ -1024,11 +1074,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a lid. A wide door laid flush over a pit is a bridge for everyone walking over it and a roof for whoever is in the pit underneath, and it is shut only while somebody stands on the plate at the bottom of the pit. The one person who can build a bridge is the one person who cannot use it.
   - ideas: lid-roofs-its-pier, machine-strands-operator, twist-undo, twist-order
   - features: ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door
-- **Either Road** `either_road` (3p: fire+water+earth) core=`the-gate-key-corks-the-only-other-road` challenge=mind par=4800
+- **Either Road** `either_road` (3p: fire+water+earth) core=`the-gate-key-corks-the-only-other-road` challenge=mind shipped in the campaign as `l146_either_road` (#136, map edited there) par=4800
   - idea: a cork. The plate that opens the gate lies in the one-tile crawlway, and the crawlway is the only other road between the two halves, so whatever holds the gate open blocks the crawlway. There is never more than one way through, and the last one through the gate needs a stand-in.
   - ideas: holder-corks-the-other-road, twist-backwards, twist-order
   - features: ent:boulder ent:door ent:firewall ent:plate opt:rolling-boulder tile:slope
-- **Footloose** `footloose` (3p: fire+water+earth) core=`ferry-halts-under-standing-feet` challenge=motor par=6000
+- **Footloose** `footloose` (3p: fire+water+earth) core=`ferry-halts-under-standing-feet` challenge=motor shipped in the campaign as `l148_footloose` (#133) par=6000
   - idea: a ferry that halts the instant anybody stands on it. It is wired inverted to a plate hung at rider height along its whole path, so it runs only while every rider is in the air: you cross it by hopping. And because standing still on it is a switch, the parked ferry is also a key, one that strands everyone not yet aboard.
   - ideas: ferry-runs-only-while-you-hop, quorum, twist-order
   - features: ent:belt ent:door ent:elevator ent:plate opt:belt:blocks-all opt:elevator:loop opt:heavy-plate opt:invert:elevator opt:required:2 tile:one-way
@@ -1036,7 +1086,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: doors wired as two-way stair switches, closed into a ring. Every doorway is open exactly while one of its two levers is thrown, so either lever flips it, and every lever is wired to two doorways. Each pull therefore flips two doors, and the number of open doors is always even: the five doors can never all be open at once, and no lever ever opens a door without changing another one somewhere else.
   - ideas: every-lever-flips-two-doors, twist-stranding, twist-undo
   - features: ent:door ent:lever opt:invert:door opt:required:2 tile:lava tile:mist tile:one-way tile:water
-- **Plumb Line** `plumb_line` (3p: fire+water+earth) core=`the-rope-stops-where-the-riders-own-liquid-catches-him` challenge=mind par=4800
+- **Plumb Line** `plumb_line` (3p: fire+water+earth) core=`the-rope-stops-where-the-riders-own-liquid-catches-him` challenge=mind shipped in the campaign as `l189_plumb_line` (#185) par=4800
   - idea: the rope stops where the rider's own liquid catches him. A pulley pan that sinks into Earth's mud sets Earth down on the surface, and a rider standing on the mud no longer weighs on the rope; with half a weight of ballast on the other pan, the rope bobs at that depth, so the far pan (the bridge over the pit) stays up for exactly as long as Earth stands in his well. Earth weighs 2, the bridge 0.5, a light partner 1: the float bears one partner, never two, and never Earth himself.
   - ideas: own-liquid-floats-the-rope, head-stack, twist-undo, twist-order
   - features: ent:boulder ent:door ent:plate ent:pulley opt:heavy-plate opt:required:2 opt:seesaw-range tile:mud tile:one-way
@@ -1052,15 +1102,15 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: the plank forgets a flier, the rope remembers one. A seesaw lets go of a rider the instant their feet leave it; a pulley goes on counting whoever jumped off its pan until they land somewhere else. Both machines stand at the foot of one gale, and which one you take off from decides whether your weight stays behind.
   - ideas: plank-forgets-the-flier, rope-keeps-the-jumper, seesaw-balance, trigger-from-above, twist-order
   - features: ent:box ent:door ent:fan ent:plate ent:pulley ent:seesaw opt:fan:lifts-all opt:heavy-plate opt:required:2 opt:seesaw-range
-- **Stilts** `stilts` (3p: fire+water+earth) core=`a-stilt-holds-its-rider-as-long-as-it-is-tall` challenge=motor par=6000
+- **Stilts** `stilts` (3p: fire+water+earth) core=`a-stilt-holds-its-rider-as-long-as-it-is-tall` challenge=motor shipped in the campaign as `l174_stilts` (#170) par=6000
   - idea: a stilt stands as long as it is tall. Two sludge pits are crossed on stilts: two-wide upright doors standing twelve tiles up out of the sludge. A door opens from the bottom with its top edge fixed, so a stilt that has started down keeps bearing whoever stands on it until it has drawn its whole height up (about 1.5 s), while a stilt that is coming up is a floor the instant its key turns. Alternate stilts are wired straight and inverted to the same keys, so a key never gives you a whole causeway: every switch raises the half you are not on and starts lowering the half you are on, and the crossing is one hop per switch, inside that grace.
   - ideas: stilt-stands-as-long-as-it-is-tall, liquid-lane, twist-stranding
   - features: ent:door ent:plate opt:heavy-plate opt:invert:door tile:lava tile:one-way tile:sludge tile:water
-- **Changing of the Guard** `changing_of_the_guard` (3p: fire+earth+air) core=`holder-ladder-and-lighter-at-every-gate` challenge=mind par=6000
+- **Changing of the Guard** `changing_of_the_guard` (3p: fire+earth+air) core=`holder-ladder-and-lighter-at-every-gate` challenge=mind shipped in the campaign as `l178_changing_of_the_guard` (#174, map edited there) par=6000
   - idea: a torch behind every held gate that relieves the post holding it, so at each gate the holder, the ladder and the lighter must be three different players (`torch-relieves-the-post`, coined here).
   - ideas: torch-relieves-the-post, head-stack, twist-backwards
   - features: ent:door ent:fan ent:plate ent:torch ent:turbine opt:fan:lifts-air opt:heavy-plate tile:mist
-- **Understudy** `understudy` (3p: fire+water+earth) core=`the-last-gate-is-keyed-in-the-first-room-so-the-stand-in-goes-back` challenge=mind par=6600
+- **Understudy** `understudy` (3p: fire+water+earth) core=`the-last-gate-is-keyed-in-the-first-room-so-the-stand-in-goes-back` challenge=mind shipped in the campaign as `l186_understudy` (#182) par=6600
   - idea: the last gate is keyed in the first room. Water's pool, where everybody starts, holds the key to the first gate and to the last one, so Water can only leave by leaving a stand-in on her key, and the only stand-in (a crate that floats) starts at the far end of the level. The whole party has to carry it back, through two gates whose sills are other people's liquids, before anyone can go home.
   - ideas: stand-in-carried-back-to-the-doorman, float-moves-only-for-its-wader, shared-switch-two-gates, twist-order
   - features: ent:box ent:door ent:plate tile:lava tile:mud tile:one-way tile:sludge tile:water
@@ -1072,11 +1122,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a rope lift that only Earth can drive and that only the stone can drive for Earth. The rider pan carries half a body of its own, so Earth on the counterweight pan lifts either light player, but Fire and Water together (1 + 1) never lift Earth (2 + ½). The only thing heavier than Earth is the stone, and only Earth can push it, so it is staged on a shelf above the counterweight pan behind a gate, and the gate opens when Earth steps onto the rider pan himself (a heavy plate on the pan) and both light players stand on the two plates in the loft. The heaviest player lets his own counterweight go by getting aboard.
   - ideas: heaviest-rider-lets-his-own-stone-go, freeze-bridge, twist-order, trigger-from-above
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:pulley opt:heavy-plate opt:pool-timed opt:required:3 opt:rolling-boulder opt:seesaw-range tile:one-way tile:slope tile:water
-- **Twin Pits** `twin_pits` (3p: fire+water+earth) core=`each-bridge-is-held-by-the-other-pit` challenge=mind par=5400
+- **Twin Pits** `twin_pits` (3p: fire+water+earth) core=`each-bridge-is-held-by-the-other-pit` challenge=mind shipped in the campaign as `l180_twin_pits` (#176) par=5400
   - idea: two bridges on one rope. The only two floors over the two pits are the two platforms of one pulley, so whichever bridge is down the other is up, and a bridge carries you only while the other side of the rope (whoever is standing at the bottom of the other pit) weighs at least as much as you. Outweigh it and you do not cross: you ride the bridge down, and that ride is the only thing that ever brings the other bridge up.
   - ideas: bridges-hang-from-one-rope, twist-backwards, twist-sacrifice
   - features: ent:boulder ent:box ent:elevator ent:pulley opt:elevator:loop opt:seesaw-range tile:lava
-- **Slowcoach** `piggyback` (3p: fire+earth+air) core=`slow-one-crosses-as-a-passenger` challenge=motor par=7200
+- **Slowcoach** `piggyback` (3p: fire+earth+air) core=`slow-one-crosses-as-a-passenger` challenge=motor shipped in the campaign as `l192_slowcoach` (#188) par=7200
   - idea: a rider moves at its carrier's pace, so the slowest player beats a clock only as a passenger, on a road that exists only while the clock runs.
   - ideas: slow-legs-ride-at-the-carriers-pace, timed-window, machine-strands-operator
   - features: ent:box ent:door ent:elevator ent:fan ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door
@@ -1084,55 +1134,55 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a frost pad and a wind switch on one tile. Whoever stands on it stills the gale; only Water standing on it also freezes the pool at the gale's foot. So the person on the tile decides whose landing is safe, and the last one upstairs has no way down the shaft at all.
   - ideas: whoever-stills-the-wind-decides-who-may-land, twist-order, twist-stranding, freeze-bridge
   - features: ent:door ent:fan ent:freezepad ent:lever ent:plate ent:pool opt:fan:lifts-all opt:invert:fan tile:lava tile:mist tile:water
-- **Low Lintel** `low_lintel` (3p: water+earth+air) core=`a-held-door-sinks-to-the-shortest-thing-under-it` challenge=mind par=4800
+- **Low Lintel** `low_lintel` (3p: water+earth+air) core=`a-held-door-sinks-to-the-shortest-thing-under-it` challenge=mind shipped in the campaign as `l171_low_lintel` (#167) par=4800
   - idea: a door that comes down onto somebody stays at their height, and only ever comes down. Water, Earth and the stone are 30 px tall; Air and the crate are 28 px. So a doorway held open by a body lets anybody follow a tall doorstop, but nothing taller can follow Air or the crate.
   - ideas: door-sinks-to-the-shortest, twist-undo, twist-order
   - features: ent:boulder ent:box ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:pool-timed opt:required:2 tile:sludge tile:water
-- **Return Fare** `return_fare` (3p: fire+water+air) core=`each-crossing-paid-at-both-banks` challenge=motor par=4500
+- **Return Fare** `return_fare` (3p: fire+water+air) core=`each-crossing-paid-at-both-banks` challenge=motor shipped in the campaign as `l183_return_fare` (#179) par=4500
   - idea: a ferry that only flies downhill. Air is the only way over the chasm, it carries one passenger at a time, and every glide ends at the bottom of the far side, so after each crossing Air has to be *sent home* before it can fetch anyone else. The crossing is paid for at both ends by two different elements: Water holds the landing from the near cliff, Fire sends the ferry back from the far bank. Who flies first and who flies last follows from that, and the last flight is a race against a thaw the passenger starts herself.
   - ideas: ferry-only-flies-downhill, glide-passenger, freeze-bridge, twist-order
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-air opt:invert:door opt:pool-timed tile:lava tile:mist tile:one-way tile:water
-- **Kissing Gate** `kissing_gate` (3p: fire+water+earth) core=`earth-ferries-riders-through-a-one-way-heavy-gate` challenge=mind par=6900
+- **Kissing Gate** `kissing_gate` (3p: fire+water+earth) core=`earth-ferries-riders-through-a-one-way-heavy-gate` challenge=mind shipped in the campaign as `l168_kissing_gate` (#164, map edited there) par=6900
   - idea: a kissing gate: a one-body cell between two doors, floored by a heavy plate, the far door wired to the plate and the near door wired to it inverted. The way on opens only while something heavy is inside, and while it is inside the way in is shut. So nobody can hold it for anyone, a partner gets through only riding on Earth's head, and nothing ever comes back through it.
   - ideas: kissing-gate-passes-only-what-earth-carries, head-stack, freeze-bridge, one-way-drop
   - features: ent:door ent:freezepad ent:ice ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed tile:one-way tile:slope tile:water
-- **Light Porter** `light_porter` (3p: earth+water+air) core=`earth-loads-the-stone-on-both-shores-so-he-crosses-after-it` challenge=mind par=3900
+- **Light Porter** `light_porter` (3p: earth+water+air) core=`earth-loads-the-stone-on-both-shores-so-he-crosses-after-it` challenge=mind shipped in the campaign as `l205_light_porter` (#201) par=3900
   - idea: a stone that changes heads at each shore. Only Earth can push it, nobody can carry it except as a hat (a stone lying on a grating goes onto the head of whoever jumps up under it), and each shore has exactly one carrier: Air over the void mist, Water over the water. Earth is the only one who can move the stone from where one carrier leaves it to where the next picks it up, so he has to be on both shores, and that decides the order of every ferry in the level.
   - ideas: loader-must-cross-after-the-load, crate-worn-as-a-hat, twist-order
   - features: ent:boulder ent:door ent:plate ent:turbine opt:heavy-plate opt:turbine-timed tile:mist tile:one-way tile:water
-- **Dead Letter** `dead_letter` (3p: fire+water+earth) core=`the-gate-posts-whoever-it-shuts-on-so-it-is-opened-from-the-manhole` challenge=motor par=4200
+- **Dead Letter** `dead_letter` (3p: fire+water+earth) core=`the-gate-posts-whoever-it-shuts-on-so-it-is-opened-from-the-manhole` challenge=motor shipped in the campaign as `l206_dead_letter` (#202) par=4200
   - idea: gates that stand on gratings, so nobody can hold one open with their head: a gate that shuts on you posts you down its manhole. Each gate is opened for Earth from below, from a button in one element's own liquid, and whoever presses it races the gate back up a ladder of gratings before it shuts.
   - ideas: manhole-under-the-gate, door-pushes-you-through, timed-window, machine-strands-operator, twist-backwards
   - features: ent:button ent:door ent:plate opt:button-timed opt:button:timed opt:heavy-plate tile:lava tile:mud tile:one-way tile:water
-- **Crossed Hatches** `crossed_hatches` (3p: fire+water+air) core=`the-first-one-down-opens-the-second-hatch-from-underneath` challenge=mind par=3900
+- **Crossed Hatches** `crossed_hatches` (3p: fire+water+air) core=`the-first-one-down-opens-the-second-hatch-from-underneath` challenge=mind shipped in the campaign as `l208_crossed_hatches` (#204) par=3900
   - idea: hatches that cross the liquids. Every way down is a hatch its owner cannot open, and the top of Fire's and of Air's can only be reached through the owner's own liquid, so the partner who has to open it can never do so from above: she must come at it from underneath.
   - ideas: hatches-cross-the-liquids, firewall-is-fires-floor, torch-bridge, twist-backwards
   - features: ent:door ent:fan ent:firewall ent:plate ent:torch opt:fan:lifts-fire-water opt:invert:door opt:required:2 tile:lava tile:mist tile:one-way tile:water
-- **Sieve** `sieve` (3p: fire+earth+air) core=`stone-must-pass-the-shaft-door-to-be-set-down-on-it` challenge=mind par=4200
+- **Sieve** `sieve` (3p: fire+earth+air) core=`stone-must-pass-the-shaft-door-to-be-set-down-on-it` challenge=mind shipped in the campaign as `l200_sieve` (#196) par=4200
   - idea: a door in the shaft that sieves the lift. A shut door across a lift shaft lets the empty platform straight through but stops whatever rides on it: going up, the load stops with its head under the door and the lift waits beneath it; coming down, the load is set down on top of the door and the platform goes on without it. So the door, not the lift's path, decides where a load gets off, and the stone can only be set down on the door by a lift that comes from *above* it.
   - ideas: door-in-the-shaft-sieves-the-lift, twist-backwards, hold-switch
   - features: ent:boulder ent:door ent:elevator ent:fan ent:lever ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate tile:lava tile:one-way tile:sludge
-- **Metronome** `metronome` (3p: water+earth+air) core=`the-gate-is-open-while-the-stone-swings` challenge=motor par=3900
+- **Metronome** `metronome` (3p: water+earth+air) core=`the-gate-is-open-while-the-stone-swings` challenge=motor shipped in the campaign as `l203_metronome` (#199, map edited there) par=3900
   - idea: a rolling stone in a trough is a pendulum. Let go at the top of one flank, it swings down, up the other flank, back again, and only comes to rest after a few swings (here, with a two-tile flat bottom, about 2.5 s). The gate is wired, inverted, to heavy plates under the stone's three resting places (the bottom of the trough, the shelf at the top of the right flank, the rim at the top of the left one), so the gate is open exactly while the stone is anywhere else: while it swings, and while Earth is pushing it up a flank. The swing is a fuse.
   - ideas: pendulum-stone-is-a-fuse, freeze-bridge, head-stack, twist-order
   - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:heavy-plate opt:invert:door opt:pool-timed opt:required:2 opt:rolling-boulder opt:turbine-timed tile:mist tile:mud tile:one-way tile:slope tile:water
-- **Sentry Box** `sentry_box` (3p: fire+water+earth) core=`earth-sends-himself-up-by-pushing-the-stone-out-of-his-own-cage` challenge=mind par=4200
+- **Sentry Box** `sentry_box` (3p: fire+water+earth) core=`earth-sends-himself-up-by-pushing-the-stone-out-of-his-own-cage` challenge=mind shipped in the campaign as `l198_sentry_box` (#194) par=4200
   - idea: a counterweight you push out of your own cage. The rope's cage and its pan hang side by side, flush with one floor, so the heavy player can stand in the cage and push the stone across onto the pan beside it: the moment it leaves his cage, the rope carries him up. Nobody else can ever send Earth up, so he sends himself, last.
   - ideas: push-your-counterweight-off-your-own-cage, old-ballast-hangs-the-cage-out-of-reach
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:pulley opt:pool-timed opt:required:2 opt:seesaw-range tile:lava tile:one-way tile:water
-- **Anchorage** `anchorage` (3p: fire+water+earth) core=`the-seat-that-holds-the-bridge-is-the-only-lift` challenge=mind par=3900
+- **Anchorage** `anchorage` (3p: fire+water+earth) core=`the-seat-that-holds-the-bridge-is-the-only-lift` challenge=mind shipped in the campaign as `l216_anchorage` (#212) par=3900
   - idea: the far-bank seat that holds a rope bridge is also the only lift to the torch and the freeze pad above it, so a crossing that fails on purpose is how anybody goes up.
   - ideas: anchor-seat-is-the-only-lift, freeze-bridge, twist-stranding
   - features: ent:door ent:freezepad ent:plate ent:pool ent:pulley ent:torch opt:heavy-plate opt:invert:door opt:pool-timed opt:seesaw-range tile:mud tile:one-way tile:sludge tile:water
-- **Sky Key** `sky_key` (3p: fire+earth+air) core=`earth-is-the-key-flown-into-the-lock-while-the-wind-starter-runs-the-gate` challenge=motor par=5100
+- **Sky Key** `sky_key` (3p: fire+earth+air) core=`earth-is-the-key-flown-into-the-lock-while-the-wind-starter-runs-the-gate` challenge=motor shipped in the campaign as `l217_sky_key` (#213) par=5100
   - idea: a heavy plate hung at the top of an updraft is a lock only Earth fits, and Earth only gets there standing on a flier's head; while the key hangs in the lock a gate far down the hall is open, and the one who started the wind has to run it.
   - ideas: key-flown-into-the-lock, switch-picks-the-runner, fan-passenger, timed-window
   - features: ent:button ent:door ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:button:toggle opt:fan:hang-time opt:fan:lifts-all opt:heavy-plate opt:turbine-timed tile:one-way tile:sludge
-- **Well Keeper** `well_keeper` (3p: fire+water+earth) core=`water-freezes-the-lake-by-sinking-as-counterweight` challenge=mind par=4200
+- **Well Keeper** `well_keeper` (3p: fire+water+earth) core=`water-freezes-the-lake-by-sinking-as-counterweight` challenge=mind shipped in the campaign as `l212_well_keeper` (#208) par=4200
   - idea: the freezer is the counterweight. The only freeze pad hangs at the bottom of a rope well that nobody can walk into, so the lake upstairs freezes only when Water rides down there as weight, and the rope is geared so that it takes both light players to lift Earth.
   - ideas: freezer-is-the-counterweight, twist-backwards, twist-order
   - features: ent:belt ent:fan ent:freezepad ent:plate ent:pool ent:pulley opt:belt:blocks-all opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:required:2 opt:seesaw-range tile:one-way tile:slope tile:water
-- **Down by the Door** `down_by_the_door` (3p: fire+earth+air) core=`the-door-must-shut-on-you-to-go-down` challenge=mind par=3900
+- **Down by the Door** `down_by_the_door` (3p: fire+earth+air) core=`the-door-must-shut-on-you-to-go-down` challenge=mind shipped in the campaign as `l219_down_by_the_door` (#215) par=3900
   - idea: a gale you cannot go down, and a door that takes you down it. Four one-tile shafts are filled with a strength-2 updraft from two rows below their mouths. Fire and Air hang in it for ever; Earth falls straight through. Each shaft has a portcullis hanging over it, and a shutting door does not rest on a body in mid-air: it drives it down through the wind to the floor below. So the door that is *open* when you ride a shaft up has to be *shut on you* to take you down, and nobody can shut it on themselves.
   - ideas: shut-door-sends-you-down-the-gale, twist-backwards, twist-order
   - features: ent:door ent:fan ent:ice ent:lever ent:plate opt:fan:lifts-fire-water opt:heavy-plate
@@ -1144,11 +1194,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: the pusher has to ride up ahead of his own load. One lift, one tile wide, takes one thing at a time; only Earth can push the stone off it at the top, so Earth must already be upstairs when the stone arrives, and the stone is then put on the lift by a belt only Water can start.
   - ideas: unloader-rides-ahead-of-the-cargo, belt-cargo, lift-sheds-its-load, twist-order
   - features: ent:belt ent:boulder ent:door ent:elevator ent:fan ent:lever ent:plate ent:turbine opt:belt:walkable opt:fan:lifts-air opt:heavy-plate opt:invert:belt opt:invert:door opt:invert:fan opt:turbine-timed opt:wide-door tile:one-way tile:water
-- **Kite Line** `kite_line` (3p: fire+earth+air) core=`the-kite-flies-only-while-somebody-keeps-the-breeze` challenge=mind par=4200
+- **Kite Line** `kite_line` (3p: fire+earth+air) core=`the-kite-flies-only-while-somebody-keeps-the-breeze` challenge=mind shipped in the campaign as `l244_kite_line` (#240) par=4200
   - idea: a gate held by Air hanging at the top of a breeze, so the gate really belongs to whoever keeps the breeze blowing. The keepers (Earth on the scale, Fire in her lava, the stone) must relieve each other without the wind ever stopping. A second kite on a wind only the scale drives takes Air over the roof at the end.
   - ideas: kite-holds-the-gate-while-the-wind-is-kept, second-kite-blows-only-from-the-scale, twist-backwards, twist-stranding
   - features: ent:boulder ent:door ent:fan ent:ice ent:plate opt:fan:lifts-air opt:heavy-plate tile:lava tile:one-way
-- **Landing Party** `landing_party` (3p: fire+earth+air) core=`the-landing-appears-only-when-the-keyholder-lets-go-of-the-launch` challenge=motor par=4200
+- **Landing Party** `landing_party` (3p: fire+earth+air) core=`the-landing-appears-only-when-the-keyholder-lets-go-of-the-launch` challenge=motor shipped in the campaign as `l249_landing_party` (#245) par=4200
   - idea: a launch gate and the landing across the chasm hang on one key in opposite senses (held: gate open, landing open; let go: both shut, the landing shutting into a floor), so the only way over is to be in the air while the key changes, and the key keeps changing hands: whoever is left behind is fetched, and the last key is held from the landing side (`flight-spans-the-changeover`, coined here).
   - ideas: flight-spans-the-changeover, partner-builds-your-landing, glide-passenger, twist-order
   - features: ent:door ent:fan ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:lava tile:one-way tile:sludge
@@ -1156,7 +1206,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: three keys, each hung a body high over a liquid that is not its owner's, so every key is worked by one fixed pair (Water under Earth, Fire under Water, Earth under Fire) and the player each pair leaves free is the one who goes through what it opens; the exits are back at the start, so the ring is walked out one way and home the other (idea `rider-becomes-the-next-carrier`, coined here, with `key-hangs-over-the-other-lake` and `twist-order`).
   - ideas: rider-becomes-the-next-carrier, key-hangs-over-the-other-lake, twist-order
   - features: ent:door ent:freezepad ent:plate ent:pool ent:torch opt:heavy-plate opt:pool-timed tile:lava tile:mud tile:one-way tile:water
-- **Back of the Queue** `back_of_the_queue` (3p: fire+water+earth) core=`drop-through-a-held-trapdoor-to-reach-the-back-of-the-queue` challenge=mind par=3900
+- **Back of the Queue** `back_of_the_queue` (3p: fire+water+earth) core=`drop-through-a-held-trapdoor-to-reach-the-back-of-the-queue` challenge=mind shipped in the campaign as `l247_back_of_the_queue` (#243) par=3900
   - idea: a tunnel where nobody can pass anybody, whose only overtaking lane is to fall through somebody's home and climb round to the back, and the trapdoor you fall through opens only for whoever is standing between the two people holding it.
   - ideas: only-the-middle-falls-through, every-home-costs-a-holder, low-roof-no-jump, twist-order
   - features: ent:door ent:plate opt:heavy-plate opt:required:2 opt:wide-door tile:one-way
@@ -1164,15 +1214,15 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a far clock that can only be wound while the near key lets go. Earth's heavy plate makes the gale over the chasm, and Earth is the one body that gale never lifts. The only other wind is a turbine on the far bank, and its door is shut for as long as Earth stands on his plate. So Air crosses on his wind and he switches it off. She winds the far turbine and flies **back** across on that borrowed wind to fetch him, and the return, the climb aboard and the carry all have to fit inside one run-down.
   - ideas: far-clock-wound-only-while-the-key-lets-go, turbine-self-timer, twist-backwards, hold-switch
   - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:turbine-timed
-- **Ground Crew** `ground_crew` (3p: fire+water+earth) core=`the-mud-launches-everyone-but-its-wader-so-he-rides-up-as-cargo` challenge=mind par=3000
+- **Ground Crew** `ground_crew` (3p: fire+water+earth) core=`the-mud-launches-everyone-but-its-wader-so-he-rides-up-as-cargo` challenge=mind shipped in the campaign as `l241_ground_crew` (#237) par=3000
   - idea: a launch pad in the mud. A gale rises out of the middle of a strip of mud, so the only way into it is on Earth's head, and no wind ever lifts Earth: he wades a partner out, the wind takes them off his head, and he stays where he is. Earth throws people up and can never be thrown, so his own way up has to be somebody else's wind, with him as the cargo.
   - ideas: launch-pad-in-the-mud, moat-picks-the-carrier, twist-backwards
   - features: ent:fan ent:plate ent:torch opt:fan:lifts-all opt:heavy-plate tile:lava tile:mud tile:water
-- **Pawl** `pawl` (3p: fire+water+earth) core=`a-head-under-the-raised-pan-keeps-the-tip-so-the-weight-can-leave` challenge=mind par=3300
+- **Pawl** `pawl` (3p: fire+water+earth) core=`a-head-under-the-raised-pan-keeps-the-tip-so-the-weight-can-leave` challenge=mind shipped in the campaign as `l226_pawl` (#222) par=3300
   - idea: a seesaw that keeps its tip with nobody on the other pan, because the raised pan rests on somebody's head.
   - ideas: pawl-under-the-raised-pan, twist-order, twist-stranding
   - features: ent:door ent:lever ent:plate ent:seesaw opt:heavy-plate opt:seesaw-range tile:lava tile:one-way tile:water
-- **Hitchhikers** `hitchhikers` (3p: water+earth+air) core=`the-tower-comes-apart-from-the-top-at-each-warm-air-stop` challenge=motor par=3300
+- **Hitchhikers** `hitchhikers` (3p: water+earth+air) core=`the-tower-comes-apart-from-the-top-at-each-warm-air-stop` challenge=motor shipped in the campaign as `l234_hitchhikers` (#230) par=3300
   - idea: warm air as a bus stop. In a thermal (strength 1.54) Air rises with whatever stands on her, fast, and the tower settles with its **top rider's feet level with the top of the column**, whoever that is. So at a stop only the top of the tower can step off into the nook beside it, and a passenger can only step on at the top. The tower is a stack, the stops come in a fixed order, and whoever has to get off first has to get on last.
   - ideas: thermal-stop-serves-only-the-top, glide-passenger, twist-order, timed-window
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:pulley ent:turbine opt:fan:hang-time opt:heavy-plate opt:invert:door opt:pool-timed opt:seesaw-range opt:turbine-timed tile:one-way tile:water
@@ -1180,11 +1230,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a cage you can only board while somebody else is already holding it down. The only door to the foot of Earth's rope cage opens while someone stands on the lowered cage and Air turns the turbine upstairs, so the light pair have to ride the cage down together and then split. Water, who weighs exactly what the crate does, stays aboard as the tie, and Air climbs back up the wind for the key.
   - ideas: cage-door-opens-only-on-a-tie, tie-holds-the-cage, air-casts-the-deciding-half
   - features: ent:box ent:door ent:fan ent:plate ent:pulley ent:turbine opt:fan:lifts-fire-water opt:required:2 opt:seesaw-range
-- **Doorsteps** `doorsteps` (3p: fire+water+air) core=`carried-home-over-somebody-elses-doorstep-in-a-circle` challenge=mind par=3600
+- **Doorsteps** `doorsteps` (3p: fire+water+air) core=`carried-home-over-somebody-elses-doorstep-in-a-circle` challenge=mind shipped in the campaign as `l238_doorsteps` (#234) par=3600
   - idea: a doorway that belongs to whoever owns its doorstep. Every home is behind an airlock (two doors back to back on one timed key, never open together), and the floor of each outer doorway is a one-tile strip of somebody else's liquid. The outer door comes down on whoever stands in the doorway and waits on their head while the inner door opens, but only the liquid's owner can stand there, so you get home only riding on that partner's head. The carrying runs in a circle, and the circle has to be cut once, from inside a home.
   - ideas: doorstep-owner-is-the-only-wedge, carriers-in-a-circle, airlock-with-no-room, twist-order
   - features: ent:button ent:door ent:freezepad ent:pool opt:button-timed opt:button:timed opt:invert:door opt:pool-timed tile:lava tile:mist tile:one-way tile:water
-- **Lean In** `lean_in` (3p: fire+earth+air) core=`door-held-from-upstairs-keeps-the-floor-open` challenge=motor par=2700
+- **Lean In** `lean_in` (3p: fire+earth+air) core=`door-held-from-upstairs-keeps-the-floor-open` challenge=motor shipped in the campaign as `l235_lean_in` (#231) par=2700
   - idea: a door held open from upstairs. A closing portcullis stops on the first body in its slot, and that body does not have to be on the floor: a player standing at the very lip of a ledge halfway up, leaning a few pixels out over the slot, takes the door on their head, and every doorway below them stays open for as long as they stand there. The floor can never hold it.
   - ideas: door-held-from-upstairs, machine-strands-operator, twist-order
   - features: ent:door ent:fan ent:plate opt:fan:lifts-air opt:heavy-plate tile:lava tile:mist tile:one-way
@@ -1196,59 +1246,59 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a ferry that frees each passenger only by shutting itself in as the key, and is let out only by the passenger it freed, calling from that passenger's own post. The first caller is the second lock's key, so she is across the pit, out of reach of any call, when the ferry is shut in the second time.
   - ideas: first-caller-becomes-the-second-key, ferryman-is-a-key, twist-stranding, twist-order
   - features: ent:door ent:fan ent:plate opt:fan:lifts-air opt:heavy-plate opt:required:2 tile:one-way tile:water
-- **Plucked** `plucked` (3p: fire+water+earth) core=`the-gale-over-the-ferry-lifts-whoever-rides-light-unless-the-key-holder-lets-go-in-time` challenge=motor par=4500
+- **Plucked** `plucked` (3p: fire+water+earth) core=`the-gale-over-the-ferry-lifts-whoever-rides-light-unless-the-key-holder-lets-go-in-time` challenge=motor shipped in the campaign as `l251_plucked` (#247, map edited there) par=4500
   - idea: a wind that lifts the passenger off a moving ferry. A rolling stone is the only boat over the sludge. A gale stands over the end of its run, and it lifts a light rider straight off the stone into a loft, while the stone rolls on without her. Earth, whom no wind lifts, always rides through. So *where you get off* is decided by whether the wind is blowing at the moment you pass. The wind is stilled by the same scale that opens the gate. So the one who opens the gate is also the one who must let it go again, in the second or two while the stone is between the gate and the wind.
   - ideas: gale-plucks-the-rider-off-the-ferry, stone-ferry, timed-window, twist-undo
   - features: ent:boulder ent:button ent:door ent:elevator ent:fan ent:plate opt:button-timed opt:button:hold opt:button:timed opt:elevator:powered opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan opt:required:2 opt:rolling-boulder tile:lava tile:mud tile:one-way tile:slope tile:sludge tile:water
-- **Key in the Car** `key_in_the_car` (3p: fire+water+earth) core=`the-stone-in-the-car-opens-the-gate-at-whichever-end-it-stops` challenge=mind par=3900
+- **Key in the Car** `key_in_the_car` (3p: fire+water+earth) core=`the-stone-in-the-car-opens-the-gate-at-whichever-end-it-stops` challenge=mind shipped in the campaign as `l230_key_in_the_car` (#226, map edited there) par=3900
   - idea: a lift with a heavy plate under each of its stops, so whatever heavy rides in the car is a key at whichever end it stands. At the bottom it opens the cell of the player who runs the lift; at the top it opens the way home. The one stone that can be that key starts upstairs, and has to be sent *down* the open shaft, away from the gate it is for, before it can come back up as anything.
   - ideas: car-load-is-a-key-at-both-ends, machine-strands-operator, twist-backwards
   - features: ent:boulder ent:button ent:door ent:elevator ent:lever ent:plate opt:button:hold opt:heavy-plate opt:invert:elevator opt:rolling-boulder tile:lava tile:slope tile:water
-- **Underfoot** `underfoot` (3p: fire+water+earth) core=`every-climb-leaves-its-ladder-below-and-the-cage-takes-the-last` challenge=mind par=2700
+- **Underfoot** `underfoot` (3p: fire+water+earth) core=`every-climb-leaves-its-ladder-below-and-the-cage-takes-the-last` challenge=mind shipped in the campaign as `l255_underfoot` (#251) par=2700
   - idea: every way up is a hole over somebody's pool, so whoever is the ladder stays below, and the one machine that takes the last one up decides the whole climbing order — which comes out the other way round one storey higher.
   - ideas: every-ladder-stays-below, wader-is-the-ladder, twist-order
   - features: ent:pulley opt:seesaw-range tile:lava tile:mud tile:one-way tile:water
-- **Fling** `fling` (3p: fire+water+earth) core=`thrown-aboard-onto-the-cargo-to-unload-it` challenge=motor par=3000
+- **Fling** `fling` (3p: fire+water+earth) core=`thrown-aboard-onto-the-cargo-to-unload-it` challenge=motor shipped in the campaign as `l259_fling` (#255) par=3000
   - idea: a ferry with one seat, and the seat is taken by the key. The ferry over the sludge is one tile wide and starts with a stone in it. The stone looks like the thing in everybody's way, but it is the far bank's key: once it lies in its berth over there it keeps the ferry running, and until then the ferry runs only while Fire stands in his lava notch. So the first passenger has to be the only one who can unload the stone, riding on top of it, and Fire is the last to ride.
   - ideas: the-key-rides-in-the-only-seat, object-as-permanent-switch, machine-strands-operator, head-stack
   - features: ent:boulder ent:elevator ent:plate opt:elevator:loop opt:heavy-plate tile:lava tile:one-way tile:sludge tile:water
-- **Storeys** `storeys` (3p: fire+water+earth) core=`the-low-door-is-for-whoever-carries-the-other-two` challenge=mind par=3600
+- **Storeys** `storeys` (3p: fire+water+earth) core=`the-low-door-is-for-whoever-carries-the-other-two` challenge=mind shipped in the campaign as `l267_storeys` (#263) par=3600
   - idea: a lift that sets a stack of players down one storey per body, and a low door that is only for whoever carries the other two.
   - ideas: low-door-takes-whoever-carries-two, roof-reads-the-load-height, wide-door, twist-order, twist-undo
   - features: ent:door ent:elevator ent:firewall ent:lever ent:plate ent:torch opt:elevator:powered opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:one-way
-- **Passing Loop** `passing_loop` (3p: fire+water+air) core=`the-stand-in-is-posted-down-a-chute-and-its-courier-rides-it-into-the-keyholders-pool` challenge=mind par=2700
+- **Passing Loop** `passing_loop` (3p: fire+water+air) core=`the-stand-in-is-posted-down-a-chute-and-its-courier-rides-it-into-the-keyholders-pool` challenge=mind shipped in the campaign as `l256_passing_loop` (#252) par=2700
   - idea: a key that has to be posted, and arrives with its courier standing on it. The only key to the gate is a seat in Water's own pool, so Water can never go through the gate she opens. The one stand-in for her, a crate, can only reach her pool down a chute from a loft on the far side, and whoever pushes it down has no way out but to follow it. So the key arrives with Fire standing on it in the middle of a pool he can't survive, and Water has to carry him out on her head before either of them can use the gate that is now open for good.
   - ideas: courier-rides-the-key-into-the-pool, stand-in-carried-back-to-the-doorman, fan-passenger, twist-stranding
   - features: ent:box ent:door ent:fan ent:ice ent:plate opt:fan:lifts-air tile:one-way tile:sludge tile:water
-- **Fuse Box** `fuse_box` (3p: fire+water+air) core=`the-freezer-cannot-let-herself-in-so-the-runners-fetch-her-against-the-thaw` challenge=motor par=2700
+- **Fuse Box** `fuse_box` (3p: fire+water+air) core=`the-freezer-cannot-let-herself-in-so-the-runners-fetch-her-against-the-thaw` challenge=motor shipped in the campaign as `l257_fuse_box` (#253) par=2700
   - idea: a fuse lake made into an airlock. Water's pad opens the lake's near door and shuts the far one, and the ice goes out like a fuse the moment she steps off it. So Water, whose pad is outside the far door, can never let herself in. Somebody has to hold a second key from inside the lake, and the last crossing is run backwards, into the thaw (`freezer-cannot-let-herself-in`, coined here; `thaw-runs-like-a-fuse` is new at three players).
   - ideas: freezer-cannot-let-herself-in, thaw-runs-like-a-fuse, invert-door, twist-order
   - features: ent:door ent:freezepad ent:ice ent:plate ent:pool opt:invert:door opt:pool-timed opt:wide-door tile:mist tile:one-way tile:water
-- **Weight Upstairs** `weight_upstairs` (3p: fire+water+earth) core=`makeweight-must-ride-up-before-it-can-ride-down` challenge=mind par=4200
+- **Weight Upstairs** `weight_upstairs` (3p: fire+water+earth) core=`makeweight-must-ride-up-before-it-can-ride-down` challenge=mind shipped in the campaign as `l272_weight_upstairs` (#268) par=4200
   - idea: a makeweight that starts on the wrong floor. On the rope Fire and Water together weigh exactly what Earth weighs, so only the crate as well lifts him, and the crate is downstairs with him. The rope is the only thing that can take it up, so the pair's first ride down is spent sending the makeweight *up*, away from the one who needs it, and only their second ride brings it back down beside them as the weight that lifts Earth.
   - ideas: makeweight-rides-up-first, seat-in-the-cage-opens-its-loading-gate, climb-up-to-ride-down, twist-backwards
   - features: ent:box ent:door ent:fan ent:freezepad ent:plate ent:pool ent:pulley opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:seesaw-range tile:lava tile:one-way tile:water
-- **Deadweight** `deadweight` (3p: fire+water+earth) core=`the-stone-is-cocked-by-earth-and-launched-after-him` challenge=mind par=3300
+- **Deadweight** `deadweight` (3p: fire+water+earth) core=`the-stone-is-cocked-by-earth-and-launched-after-him` challenge=mind shipped in the campaign as `l263_deadweight` (#259, map edited there) par=3300
   - idea: a stone that has to be *cocked* by the only player who can push it and then *launched after him*, because the one-seat lift keeps whatever heavy thing it carries to the top (idea key `cocked-before-its-mover-leaves`, coined here).
   - ideas: cocked-before-its-mover-leaves, cargo-seals-its-own-lift, gale-is-one-way-by-weight, twist-order
   - features: ent:boulder ent:door ent:elevator ent:fan ent:lever ent:plate opt:elevator:powered opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:latch opt:required:2 opt:required:3 opt:rolling-boulder tile:lava tile:one-way tile:slope tile:water
-- **Plate Spinner** `plate_spinner` (3p: fire+water+air) core=`air-juggles-two-clocks-under-the-lift` challenge=motor par=4200
+- **Plate Spinner** `plate_spinner` (3p: fire+water+air) core=`air-juggles-two-clocks-under-the-lift` challenge=motor shipped in the campaign as `l273_plate_spinner` (#269) par=4200
   - idea: a juggler: a slow lift that climbs only while two turbine clocks both run, set a hall's length apart, so Air keeps it going by running from one to the other and back, and can never ride it herself.
   - ideas: juggler-keeps-two-clocks-spinning, rides-powered-crosswise, freeze-bridge
   - features: ent:elevator ent:fan ent:freezepad ent:pool ent:torch ent:turbine opt:elevator:powered opt:fan:lifts-air opt:pool-timed opt:required:2 opt:turbine-timed tile:water
-- **Hillside Hoist** `hillside_hoist` (3p: fire+water+earth) core=`one-rolling-stone-sinks-each-end-of-the-rope-in-turn` challenge=mind par=2700
+- **Hillside Hoist** `hillside_hoist` (3p: fire+water+earth) core=`one-rolling-stone-sinks-each-end-of-the-rope-in-turn` challenge=mind shipped in the campaign as `l258_hillside_hoist` (#254, map edited there) par=2700
   - idea: one rolling stone as the counterweight at *both* ends of a rope. It reaches the rope only by rolling down a hill onto whichever pan is raised under that hill's chute. Dropped on pan A, it lifts Fire on pan B. Hauled round to the hill over pan B, its second fall lifts Earth on pan A, the pan he has just emptied.
   - ideas: one-stone-falls-on-both-pans, twist-backwards, twist-order
   - features: ent:boulder ent:door ent:freezepad ent:lever ent:plate ent:pool ent:pulley opt:heavy-plate opt:pool-timed opt:required:2 opt:rolling-boulder opt:seesaw-range tile:mud tile:slope tile:sludge tile:water
-- **Fire Escape** `fire_escape` (3p: fire+water+earth) core=`fire-rides-earth-through-the-trapdoor-and-back-through-the-gate-to-wade-the-freezer-out` challenge=mind par=3300
+- **Fire Escape** `fire_escape` (3p: fire+water+earth) core=`fire-rides-earth-through-the-trapdoor-and-back-through-the-gate-to-wade-the-freezer-out` challenge=mind shipped in the campaign as `l265_fire_escape` (#261) par=3300
   - idea: a trapdoor that opens only for Earth with a rider on his head (a heavy plate on it and a light plate hung a body higher, both required), so the heavy player can never go down without a passenger and the light one never without him.
   - ideas: trapdoor-opens-only-under-a-loaded-earth, bridge-maker-stranded-below, gale-waits-for-the-pit-and-the-key, twist-backwards
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-all opt:heavy-plate opt:invert:fan opt:pool-timed opt:required:2 opt:wide-door tile:lava tile:one-way tile:water
-- **Blink** `blink` (3p: fire+water+air) core=`the-gate-opens-only-as-its-lift-leaves` challenge=motor par=5100
+- **Blink** `blink` (3p: fire+water+air) core=`the-gate-opens-only-as-its-lift-leaves` challenge=motor shipped in the campaign as `l275_blink` (#271) par=5100
   - idea: a gate that is open only while its lift is leaving. Each key here brings a lift and, when it is let go, opens the gate at that lift's foot, and the same letting-go sends the lift away. So you get off a lift, or onto one, in the two seconds after somebody lets go of it, never while it waits for you.
   - ideas: gate-opens-as-its-lift-leaves, slow-door-outlives-its-signal, machine-strands-operator
   - features: ent:door ent:elevator ent:plate ent:turbine opt:invert:door opt:invert:elevator tile:lava tile:one-way tile:water
-- **Hearthrug** `hearthrug` (3p: fire+water+earth) core=`fire-works-the-airlock-from-a-lava-rug-and-is-relieved-only-after-he-lets-go` challenge=mind par=3000
+- **Hearthrug** `hearthrug` (3p: fire+water+earth) core=`fire-works-the-airlock-from-a-lava-rug-and-is-relieved-only-after-he-lets-go` challenge=mind shipped in the campaign as `l283_hearthrug` (#279) par=3000
   - idea: a keeper who works an airlock for everyone else from a rug of his own lava, and whose only relief can fall onto the rug only after he has let it go, which shuts the gate he has to come home by.
   - ideas: relief-falls-only-once-the-keeper-has-let-go, shared-switch-two-gates, quorum, freeze-bridge
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:invert:door opt:pool-timed opt:required:3 tile:lava tile:one-way tile:water
@@ -1256,23 +1306,23 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a key that holds its own gate shut. The stone that opens the exit lies on the gate's doormat, so it has to be lifted off, carried out through the very gate it was keeping shut (on a head, where it weighs nothing on the mat), and sent back to roll home and shut the gate behind everyone.
   - ideas: key-carried-through-its-own-gate, door-shut-by-its-own-doormat, weighbridge-weighs-only-the-feet, twist-backwards
   - features: ent:boulder ent:cracked ent:door ent:plate opt:heavy-plate opt:invert:door opt:rolling-boulder tile:lava tile:one-way tile:slope tile:water
-- **Long Fuse** `long_fuse` (3p: fire+water+air) core=`crate-on-a-belt-is-a-fuse-burned-by-the-wind` challenge=motor par=3600
+- **Long Fuse** `long_fuse` (3p: fire+water+air) core=`crate-on-a-belt-is-a-fuse-burned-by-the-wind` challenge=motor shipped in the campaign as `l285_long_fuse` (#281) par=3600
   - idea: a crate on a slow belt as a fuse. The gate upstairs is open only while something is on a plate lying on the belt, and the crate presses it only while it rides across. So whoever sets the crate going can be the one who goes, if they get round to the gate in time. And the belt runs only while the wind blows, so the wind that lifts you to the gate is what burns the fuse.
   - ideas: crate-is-a-fuse, wind-burns-the-fuse, twist-order, freeze-bridge, timed-window
   - features: ent:belt ent:box ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:belt:blocks-all opt:belt:walkable opt:fan:lifts-all opt:fan:lifts-fire-water opt:pool-timed tile:one-way tile:water
-- **Cold Siding** `cold_siding` (3p: water+earth+air) core=`only-a-clock-can-free-the-freezer-because-her-releaser-still-needs-her-ice` challenge=mind par=3600
+- **Cold Siding** `cold_siding` (3p: water+earth+air) core=`only-a-clock-can-free-the-freezer-because-her-releaser-still-needs-her-ice` challenge=mind shipped in the campaign as `l286_cold_siding` (#282) par=3600
   - idea: a freezer shut in behind a door whose keys are both on the far side of her ice, so the only key that can let her out is one that outlasts the player who turns it: Air's turbine clock, not Earth's post. And when her door opens she has to stay on her pad, because the player who opened it still has to come back over her ice.
   - ideas: release-must-outlast-the-releaser, freed-freezer-waits-at-the-open-door, freeing-the-stone-shuts-in-the-freezer, fan-passenger
   - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:heavy-plate opt:pool-timed opt:turbine-timed tile:sludge tile:water
-- **Toll Road** `toll_road` (3p: fire+water+earth) core=`walkers-wade-round-and-tolls-pass-the-cargo` challenge=mind par=5400
+- **Toll Road** `toll_road` (3p: fire+water+earth) core=`walkers-wade-round-and-tolls-pass-the-cargo` challenge=mind shipped in the campaign as `l315_toll_road` (#311, map edited there) par=5400
   - idea: gates that open only with a key held on each of their banks, in a level where Fire and Water can always walk round by their own liquid roads, so the gates are there only for the two who cannot: Earth and the stone.
   - ideas: walkers-go-round-the-stone-goes-through, gate-held-from-both-banks, twist-backwards
   - features: ent:boulder ent:box ent:door ent:plate opt:required:2 opt:rolling-boulder opt:wide-door tile:lava tile:slope tile:water
-- **Back Draught** `back_draught` (3p: water+earth+air) core=`the-flier-s-own-draught-bars-the-flue-so-she-dives-by-the-hatch` challenge=motor par=3000
+- **Back Draught** `back_draught` (3p: water+earth+air) core=`the-flier-s-own-draught-bars-the-flue-so-she-dives-by-the-hatch` challenge=motor shipped in the campaign as `l295_back_draught` (#291) par=3000
   - idea: the wind you start bars your own way down. The flue to the loft blows on Earth's weight in the hall or on a clock in the loft, and only Air can carry anyone up it. To fetch Earth, the keeper who can never ride his own wind, Air has to start the clock upstairs. That wind then blows her straight back up whenever she tries to come down the flue to him. So she dives down the other way, through a hatch Water holds open, and has to bring Earth up before her own clock runs out. (New idea key: `the-wind-you-wind-bars-your-way-down`.)
   - ideas: the-wind-you-wind-bars-your-way-down, crown-melts-the-cap, timed-window, machine-strands-operator
   - features: ent:button ent:door ent:fan ent:firewall ent:plate opt:button-timed opt:button:timed opt:fan:hang-time opt:heavy-plate tile:one-way
-- **Pecking Order** `pecking_order` (3p: fire+water+air) core=`the-lift-waits-under-each-hatch-until-its-owner-steps-off-the-top-and-fire-is-needed-first-and-last` challenge=mind par=4200
+- **Pecking Order** `pecking_order` (3p: fire+water+air) core=`the-lift-waits-under-each-hatch-until-its-owner-steps-off-the-top-and-fire-is-needed-first-and-last` challenge=mind shipped in the campaign as `l312_pecking_order` (#308) par=4200
   - idea: a lift that waits under each hatch for its owner to step off the top of the tower. The only way up is a one-wide loop lift. While anyone rides it, it stops under every shut hatch, and only whoever is on top of the tower is then level with the ledge beside it. Each hatch latches open when its owner steps off there into a pocket of their own element. Fire owns the lowest hatch and is also the only head the ice at the very top melts for, so he has to be dealt off first and ride on top last: the first ride can never be the last. (New idea keys: `lift-waits-under-each-hatch-for-its-owner-on-top`, `the-melter-is-needed-first-and-last`.)
   - ideas: lift-waits-under-each-hatch-for-its-owner-on-top, the-melter-is-needed-first-and-last, head-stack, twist-order
   - features: ent:door ent:elevator ent:ice ent:plate opt:elevator:loop opt:latch tile:lava tile:mist tile:water
@@ -1280,7 +1330,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a wind nobody can be carried into. The only way up is a thermal (1.54) in a two-wide shaft that lifts Air and one rider on her head, and never Water or Earth alone. Its only doorways are one tile high, so a rider is scraped off at the door: a passenger can climb onto Air only *inside* the shaft, and that is possible only while the wind is stilled by Earth standing on the calm plate at its foot. Earth stepping off the plate is what launches every ride, so Earth, who keeps the calm, has to board last, by stepping off his own plate onto Air's head.
   - ideas: board-only-in-the-calm, follow-the-stone-down, wind-off-enables-descent, twist-order
   - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:hang-time opt:heavy-plate opt:invert:fan opt:pool-timed tile:water
-- **Wind Storeys** `wind_storeys` (3p: fire+earth+air) core=`three-winds-three-storeys-only-earth-comes-down` challenge=motor par=3600
+- **Wind Storeys** `wind_storeys` (3p: fire+earth+air) core=`three-winds-three-storeys-only-earth-comes-down` challenge=motor shipped in the campaign as `l308_wind_storeys` (#304) par=3600
   - idea: one shaft with three winds stacked in it (4.0 at the foot, 2.0 above, the 0.9 breeze at the top). One ride sorts the party by weight onto three storeys, and nobody but Earth can come back down while it blows. Earth comes down with a ground-pound dive, and the light players only in a calm, which is Earth himself on the heavy plate at the foot.
   - ideas: winds-stacked-by-weight, the-diver-is-the-calm, pound-dives-through-the-gale, timed-window, twist-order
   - features: ent:button ent:door ent:fan ent:plate ent:torch ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-air opt:fan:lifts-all opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan opt:latch tile:lava
@@ -1292,15 +1342,15 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a scale that weighs only feet. A light plate and a heavy plate lie on the same four tiles in front of a gate over a sludge sill. The light plate opens the gate. The heavy plate vetoes it (a second door in the same doorway, wired inverted) and opens the store door far across. So the gate opens for anyone light and slams in Earth's face. The store, where Water's freeze pad is, is open exactly when the gate is shut. Earth gets through only riding a light partner's head, and whoever keeps the store open from the scale is left behind alone, until someone comes back for him.
   - ideas: scale-weighs-only-feet, light-key-left-behind-for-the-carrier, twist-backwards, freeze-bridge
   - features: ent:door ent:freezepad ent:plate ent:pool ent:torch opt:heavy-plate opt:invert:door opt:pool-timed tile:sludge tile:water
-- **Minute Hand** `minute_hand` (3p: fire+water+air) core=`air-stops-the-hand-for-two-crossings-and-comes-down-on-the-next-mark` challenge=motor par=3600
+- **Minute Hand** `minute_hand` (3p: fire+water+air) core=`air-stops-the-hand-for-two-crossings-and-comes-down-on-the-next-mark` challenge=motor shipped in the campaign as `l306_minute_hand` (#302) par=3600
   - idea: a gate on a dial mark that opens for a sweep of the hand, which is long enough for one crossing and never for two in a row; here two crossings have to happen one after the other, so the turner has to stop the hand on the mark rather than sweep past it, and his own way down is on the next mark.
   - ideas: sweep-serves-one-stop-serves-two, dial-stops-where-you-let-go, freeze-bridge, machine-strands-operator
   - features: ent:box ent:button ent:door ent:elevator ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:button:hold opt:elevator:loop opt:fan:lifts-air opt:pool-timed opt:required:2 tile:water
-- **Turn of the Watch** `turn_of_the_watch` (3p: fire+water+air) core=`keep-the-wrong-home-until-its-owner-comes-to-relieve-you` challenge=mind par=3600
+- **Turn of the Watch** `turn_of_the_watch` (3p: fire+water+air) core=`keep-the-wrong-home-until-its-owner-comes-to-relieve-you` challenge=mind shipped in the campaign as `l310_turn_of_the_watch` (#306) par=3600
   - idea: homes you can only be relieved from. Every home is a pit three tiles deep with the owner's exit at the bottom, and two of them carry a plate that holds somebody else's gate. Nobody but Air jumps out of a pit alone: you leave one only by climbing onto the head of whoever drops in beside you, and they keep the post. So the last keeper of every home is its owner, and the party has to begin by sitting in the wrong homes, each stand-in waiting for the owner to come home.
   - ideas: every-relief-is-a-homecoming, keeper-climbs-out-over-the-relief, twist-order
   - features: ent:door ent:plate tile:lava tile:mist tile:one-way tile:sludge tile:water
-- **Turnout** `turnout` (3p: fire+water+earth) core=`two-trapdoors-on-one-key-a-pool-apart` challenge=mind par=3000
+- **Turnout** `turnout` (3p: fire+water+earth) core=`two-trapdoors-on-one-key-a-pool-apart` challenge=mind shipped in the campaign as `l302_turnout` (#298) par=3000
   - idea: an airlock whose two doors are trapdoors a whole journey apart, on one key, one of them inverted. Everyone has to drop out of Water's box (open only while nobody holds the key) and later through the far gate (open only while somebody does). The key starts with Fire at home and has to be handed to Earth, below the far gate.
   - ideas: airlock-doors-a-pool-apart, freeze-bridge, twist-order
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool opt:fan:lifts-all opt:heavy-plate opt:invert:door opt:pool-timed opt:wide-door tile:lava tile:one-way tile:water
@@ -1308,12 +1358,12 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a ferry whose far gate opens only on the weight of a passenger who can never get off. Earth rides every crossing out and home again as the key, so the two people who have to cross are carried one at a time, each wound over by the other's clock.
   - ideas: key-rides-out-and-home-and-never-lands, clock-sweeps-its-presser-out, timed-window, no-overtaking, twist-order
   - features: ent:button ent:door ent:elevator ent:plate opt:button-timed opt:button:timed opt:elevator:powered opt:heavy-plate opt:invert:door opt:wide-door tile:lava tile:water
-- **Night Shift** `night_shift` (3p: fire+water+earth) core=`cross-in-the-hush` challenge=mind par=3000
+- **Night Shift** `night_shift` (3p: fire+water+earth) core=`cross-in-the-hush` challenge=mind shipped in the campaign as `l300_night_shift` (#296, map edited there) par=3000
   - idea: a hush gate: one gate wired inverted to every key in the level at once, so it opens only in a moment when nothing anywhere is held, and the party has to cross the middle between shifts.
   - ideas: hush-gate-counts-every-keeper, lever-left-on-is-a-keeper, twist-undo, machine-strands-operator
   - features: ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door tile:lava tile:one-way tile:slope tile:water
 
-## 3 players — campaign (30)
+## 3 players — campaign (38)
 
 - **Hot & Cold** `t02_hot_and_cold` (2/3/4p: fire+water, fire+earth, fire+air, water+earth, water+air, earth+air, fire+water+earth, fire+water+air, fire+earth+air, water+earth+air, fire+water+earth+air) par=1800
   - idea: Each element wades through its own liquid to a lever that opens someone else's door.
@@ -1436,6 +1486,46 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - ideas: tower-presses-a-column, head-stack, quorum, twist-order
   - hints: Each gate wants all three switches in front of it pressed at once: one at the floor, one above it, one above that. Only a tower of all three of you reaches them. / The floor of each gateway is a liquid, so whoever is at the bottom has to be able to stand in it. The heavy switch has to be pressed by Earth. / First Fire carries Water, with Earth on top. Then Water carries Earth, with Fire on top. Walk the tower through as the gate opens.
   - features: ent:door ent:plate opt:heavy-plate opt:required:3 tile:lava tile:water
+- **Torchlight Hoist** `l103_torchlight_hoist` (3p: fire+water+earth) par=1200
+  - idea: A torch, a rope and a fire wall: each of you opens the way for another.
+  - ideas: rope-counterweight, trigger-from-above
+  - hints: The torch opens the door to the shaft. Only Fire lights it. / Earth outweighs Water and her platform. Water stands on the shaft platform first, then Earth steps onto the hall platform. / Up top, Water puts out the fire wall and pulls the lever that opens the tunnel gate. Fire jumps down the pit after Earth.
+  - features: ent:door ent:firewall ent:lever ent:pulley ent:torch
+- **Turn About** `l111_turn_about` (3p: fire+earth+air) par=2100
+  - idea: Two ropes, one weight: Earth lifts Fire, climbs back out, and lifts Air.
+  - ideas: rope-counterweight, trigger-from-above, twist-order
+  - hints: Each rider waits alone in its corner. Only Earth outweighs a rider and its platform. / Earth lifts Fire first: up in its room, Fire melts the ice and pulls the lever that opens the door to Air's rope. Earth climbs the stair out of the pit. / Then Earth lifts Air. Air glides over the sludge to the lever that opens Earth's door down below.
+  - features: ent:door ent:ice ent:lever ent:pulley tile:one-way tile:sludge
+- **Rockfall Lift** `l106_rockfall_lift` (3p: fire+earth+air) par=1200
+  - idea: Light the torch, and the boulder rolls down onto the rope's far end.
+  - ideas: rope-counterweight, object-as-counterweight, twist-order
+  - hints: Only the boulder (3) outweighs Earth and its platform. The torch opens the door holding it at the top of the slope. / Earth stands on its shaft platform first: once the boulder has rolled onto the hall platform, it stays there. / Up top, Earth's heavy plate latches the gate to the sludge room. Only Air can glide across to the lever for Earth's door.
+  - features: ent:boulder ent:door ent:lever ent:plate ent:pulley ent:torch opt:heavy-plate opt:latch tile:slope tile:sludge
+- **Weigh In** `l112_weigh_in` (3p: water+earth+air) par=1800
+  - idea: Water and Air outweigh Earth only together, and only with the snatch block in.
+  - ideas: rope-counterweight, snatch-block-halves
+  - hints: Earth waits alone on its platform. Earth and the platform weigh 2½: more than Water and Air together (1½). / With the snatch block in, Earth's side pulls half. Its lever is behind the fire wall: only Water gets past. / Water and Air both stand on the hall platform. Up top, Earth's heavy plate latches the gate to their doors in the tunnel.
+  - features: ent:door ent:firewall ent:lever ent:plate ent:pulley opt:heavy-plate opt:latch tile:one-way
+- **Lock Step** `l109_lock_step` (3p: water+earth+air) par=1500
+  - idea: A rope, a fan and a frozen pool: each one waits on the one before.
+  - ideas: rope-counterweight, hold-switch, freeze-bridge
+  - hints: Earth outweighs Air and its platform. Air stands on the platform in its shaft first; Earth's goes down to the tunnel. / The turbine up in Air's room drives the fan in the shaft on the left, strong enough to carry Water up to the freeze pad. It blows only while Air spins the turbine. / Earth can't cross the pool in the tunnel: it waits for Water on the freeze pad. Fell back down? A stair leads from the tunnel to the hall.
+  - features: ent:fan ent:freezepad ent:pool ent:pulley ent:turbine opt:fan:lifts-all opt:pool-timed tile:one-way tile:water
+- **Two Winds** `l130_two_winds` (3p: fire+water+air) par=2400
+  - idea: A gale for everyone and a breeze for Air, in one shaft. Only one of them stops.
+  - ideas: fan-band, turbine-self-timer, invert-door
+  - hints: Air's turbine starts the gale, and it blows for a few seconds after Air lets go. It carries Fire and Water to the top. / When the gale dies, Fire and Water fall onto the wooden ledge. Air is still held up by the breeze. / Water's room opens only while the gale is still: it is reached from the ledge. Fire's plate holds Air's gate, Water's holds Fire's.
+  - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-fire-water opt:invert:door opt:turbine-timed tile:lava tile:one-way tile:water
+- **Earth's Tower** `l131_earths_tower` (3p: fire+earth+air) par=1800
+  - idea: Air can carry the two of you up the breeze, but only in one trip, and only if Earth hops.
+  - ideas: rider-hops-to-climb-and-sits-to-sink, head-stack, twist-order
+  - hints: Air can't come back down the breeze, so whoever she doesn't carry up stays down. / Make a tower: Earth on Air, Fire on Earth, from the block. Then Earth hops, not Fire. / Fire gets off at the middle loft to light the torch; Earth and Air go on to the top, where Earth's plate opens Fire's gate.
+  - features: ent:door ent:fan ent:plate ent:torch opt:heavy-plate
+- **Three Fords** `l220_three_fords` (3p: fire+water+earth) par=7200
+  - idea: Whoever stands in their own liquid is the one underneath. Home wants all three of you at once, and one of you up over her own pool.
+  - ideas: wader-is-the-ladder, head-stack, quorum
+  - hints: Stand in your own liquid and you sink to your shoulders. Whoever rides on your head can step up onto the shelf above. / Each shelf can only be reached from one player’s head. / Nobody can stand in Water’s pool under her. Unless it is not water any more.
+  - features: ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:latch opt:pool-timed opt:required:3 tile:lava tile:mud tile:one-way tile:water
 
 ## 4 players — this repo (133)
 
@@ -1479,7 +1569,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: A single boulder is a moving electrical contact: send it to opposite ends to dispatch two relay chains, then jump through the short contact pulse on its return.
   - ideas: cargo-as-clock-contact, belt-cargo, timed-window
   - features: ent:belt ent:boulder ent:button ent:door ent:lever ent:plate opt:belt:reverse opt:belt:walkable opt:button-timed opt:button:timed opt:heavy-plate opt:latch opt:required:2
-- **Cargo** `cargo` (4p: fire+water+earth+air) core=`the-stone-has-to-come-home-before-the-driver-can-leave` challenge=motor shipped in the campaign as `l86_cargo` (#81) par=3000
+- **Cargo** `cargo` (4p: fire+water+earth+air) core=`the-stone-has-to-come-home-before-the-driver-can-leave` challenge=motor shipped in the campaign as `l86_cargo` (#83) par=3000
   - idea: The belt is not a floor you walk on, it is a vehicle you ride — and the one who decides where it takes you is standing still at the other end of the level. The second turn of the screw is that the line carries freight as well as passengers, there is only one piece of freight, and the two plates that want it are at opposite ends. The second half of the insight is that you cannot jump off wherever you like: the roof is one tile high everywhere except at the three hatches, so the only question that matters is *when* you jump.
   - ideas: belt-reverse, low-roof-no-jump, twist-order, twist-undo, machine-strands-operator, lock-per-element
   - features: ent:belt ent:boulder ent:door ent:firewall ent:ice ent:plate ent:turbine opt:belt:blocks-all opt:belt:reverse opt:heavy-plate opt:wide-door
@@ -1495,19 +1585,19 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a switch hanging in a lift shaft. Nothing can stand on it, and the lift itself does not press it — only a rider does, and only for as long as the lift takes to carry them past it.
   - ideas: trip-plate-in-the-shaft, lift-loop
   - features: ent:door ent:elevator ent:firewall ent:ice ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:latch
-- **Winnow** `winnow` (4p: fire+water+earth+air) core=`the-grating-combs-the-load-off-the-cage` challenge=mind par=6600
+- **Winnow** `winnow` (4p: fire+water+earth+air) core=`the-grating-combs-the-load-off-the-cage` challenge=mind shipped in the campaign as `l119_winnow` (#116) par=6600
   - idea: a cage that rises through a one-way grating cannot put anything down while it is still holding it — only the trip back down leaves the load standing on the grating, so the cage delivers upward and never returns anything, while people step off at the top and drop back through at will.
   - ideas: lift-sheds-its-load, hold-switch, machine-strands-operator, trigger-from-above, twist-order
   - features: ent:boulder ent:door ent:elevator ent:lever ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:latch opt:required:2 tile:one-way
-- **Single File** `single_file` (4p: fire+water+earth+air) core=`the-only-one-who-can-open-the-gate-can-never-go-through-it` challenge=mind par=6600
+- **Single File** `single_file` (4p: fire+water+earth+air) core=`the-only-one-who-can-open-the-gate-can-never-go-through-it` challenge=mind shipped in the campaign as `l93_single_file` (#84) par=6600
   - idea: a corridor one tile high is one body wide as well — nobody jumps in it and nobody hops over anybody — so a party inside it is a queue, the switches that open its gate stand *in* it, and the one player heavy enough to work the gate is therefore the one player who can never walk through it.
   - ideas: no-overtaking, quorum, no-hands-for-cargo, hold-switch, machine-strands-operator, twist-order
   - features: ent:belt ent:boulder ent:button ent:door ent:fan ent:plate ent:torch ent:turbine opt:belt:walkable opt:button:hold opt:fan:hang-time opt:heavy-plate opt:latch opt:required:2 opt:turbine-timed
-- **Flyover** `flyover` (4p: fire+water+earth+air) core=`the-door-below-is-open-while-two-of-you-are-flying` challenge=motor par=6000
+- **Flyover** `flyover` (4p: fire+water+earth+air) core=`the-door-below-is-open-while-two-of-you-are-flying` challenge=motor shipped in the campaign as `l118_flyover` (#115) par=6000
   - idea: a lock that counts bodies off the ground. Its two plates hang in the draught five rows apart, where nobody can stand, so each is on only while somebody is in flight inside it — and both the loft above and the gate in the cellar want the pair of them at the same moment. The draught is what makes that fair: in it a jump lasts a second and a half instead of half a second, so "both of us in the air at once" is a window a fourth player can walk through.
   - ideas: two-in-the-air-at-once, switch-in-mid-flight, one-way-press, machine-strands-operator, twist-backwards
   - features: ent:boulder ent:door ent:fan ent:plate ent:turbine opt:fan:hang-time opt:heavy-plate opt:invert:door opt:required:2 opt:required:3 tile:one-way
-- **Makeweight** `makeweight` (4p: fire+water+earth+air) core=`the-plank-sums-what-the-plate-only-maxes` challenge=mind par=4500
+- **Makeweight** `makeweight` (4p: fire+water+earth+air) core=`the-plank-sums-what-the-plate-only-maxes` challenge=mind shipped in the campaign as `l116_makeweight` (#113) par=4500
   - idea: the game's two weighing machines disagree about what a crowd weighs. A heavy plate reads the *heaviest single body* on it, so two of you are worth one of you; the balance plank reads the *sum* of each half, so two of you are worth exactly Earth and three of you outweigh Earth. The same four bodies are therefore interchangeable with the stone on the scales and useless in its place on the lock, and that one arithmetic difference decides which of the two jobs the heavy player has to go and do in person.
   - ideas: plank-sums-plate-maxes, two-is-not-heavy, twist-backwards, twist-order
   - features: ent:boulder ent:door ent:plate ent:seesaw opt:heavy-plate opt:latch opt:required:2 opt:seesaw-range tile:one-way
@@ -1624,7 +1714,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
 - **Phase Dispatch** `phase_dispatch` (4p: fire+water+earth+air) core=`revocable-launch-permit-for-opposite-stroke-inspections` challenge=motor par=8340
   - ideas: direction-qualified-transit-contact, twist-undo, timed-window, quorum
   - features: ent:boulder ent:button ent:door ent:elevator ent:lever ent:plate opt:button-timed opt:button:timed opt:heavy-plate opt:invert:door opt:latch opt:required:2 opt:required:3
-- **Crawlspace** `crawlspace` (4p: fire+water+earth+air) core=`roof-must-go-before-the-floor-can` challenge=mind par=5400
+- **Crawlspace** `crawlspace` (4p: fire+water+earth+air) core=`roof-must-go-before-the-floor-can` challenge=mind shipped in the campaign as `l123_crawlspace` (#123) par=5400
   - idea: a ground pound needs room to get airborne, so a cracked panel in a corridor one tile high cannot be broken at all — the roof has to be taken away first, and the roof is the bridge the rest of the party is standing on.
   - ideas: pound-needs-headroom, counterweight-you-must-remove, one-way-drop, twist-order
   - features: ent:boulder ent:cracked ent:door ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:heavy-plate opt:invert:door opt:latch opt:pool-timed opt:required:2 opt:wide-door tile:one-way tile:water
@@ -1664,23 +1754,23 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: A timed launch that removes the operator's floor, and must be rearmed for a second crossing after the first traveller's receipt changes who is authorized to use that same clock.
   - ideas: twist-self-block, timed-window, twist-undo, quorum
   - features: ent:button ent:door ent:elevator ent:lever opt:button-timed opt:button:timed opt:elevator:loop opt:invert:door opt:latch opt:required:2 opt:wide-door
-- **Stone Ferry** `stone_ferry` (4p: fire+water+earth+air) core=`downhill-one-seat-stone-ferry-air-rows-last` challenge=motor par=7200
+- **Stone Ferry** `stone_ferry` (4p: fire+water+earth+air) core=`downhill-one-seat-stone-ferry-air-rows-last` challenge=motor shipped in the campaign as `l124_stone_ferry` (#124, map edited there) par=7200
   - idea: a rolling boulder as a one-seat boat over sludge (`stone-ferry`), and a turbine's run-down as the self-timer that lets the last operator also be the passenger (`turbine-self-timer`).
   - ideas: stone-ferry, turbine-self-timer, machine-strands-operator
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:heavy-plate opt:invert:door opt:latch opt:required:2 opt:rolling-boulder opt:turbine-timed tile:mud tile:one-way tile:slope tile:sludge
-- **Air Freight** `air_freight` (4p: fire+water+earth+air) core=`the-ferryman-parks-as-the-third-key` challenge=mind par=7200
+- **Air Freight** `air_freight` (4p: fire+water+earth+air) core=`the-ferryman-parks-as-the-third-key` challenge=mind shipped in the campaign as `l161_air_freight` (#151) par=7200
   - idea: the ferryman is a key: Air is the only way down, and the lock that frees the last passenger needs three bodies on the lower floor before that passenger can go, so Air has to park itself down there as the third key, and the passenger it was freeing has to call it home again.
   - ideas: ferryman-is-a-key, glide-passenger, object-as-permanent-switch
   - features: ent:boulder ent:door ent:fan ent:plate opt:fan:lifts-air opt:heavy-plate opt:latch opt:required:1 opt:required:3 tile:sludge
-- **Updraft Relay** `updraft_relay` (4p: fire+water+earth+air) core=`the-one-no-wind-lifts-has-to-go-up-first` challenge=mind par=6000
+- **Updraft Relay** `updraft_relay` (4p: fire+water+earth+air) core=`the-one-no-wind-lifts-has-to-go-up-first` challenge=mind shipped in the campaign as `l162_updraft_relay` (#154) par=6000
   - idea: the moat picks the carrier. An updraft whose foot is a pool of one element's own liquid can only be stood in by that element, and whoever rides on its head is safe above the pool; the wind decides who may ride along. Nothing lifts Earth from below, so Earth only ever goes up as a passenger, and here it has to go first, because it is the only weight that can hold the plate that switches on the shaft everybody else needs.
   - ideas: fan-passenger, moat-picks-the-carrier, hold-switch, twist-order
   - features: ent:fan ent:plate opt:fan:hang-time opt:fan:lifts-all opt:heavy-plate tile:lava tile:mist tile:one-way
-- **No Passing** `thin_ice` (4p: fire+water+earth+air) core=`the-ice-holds-only-while-the-way-off-is-shut` challenge=motor par=5400
+- **No Passing** `thin_ice` (4p: fire+water+earth+air) core=`the-ice-holds-only-while-the-way-off-is-shut` challenge=motor shipped in the campaign as `l158_no_passing` (#139) par=5400
   - idea: the ice that holds only while the way off it is shut. Each pool's freeze pad and the door off its far shore stand in the same nook, wired inverted. Water can freeze the pool, but while she stands there to keep it frozen the door at the far shore is shut, so she can never hold a crossing open for anybody. The party walks out onto the ice and queues at the shut door. Then Water steps aside off the pad, the door opens, and the ice starts to thaw under the queue.
   - ideas: ice-while-the-way-off-is-shut, stand-aside-is-the-switch, no-overtaking, freeze-bridge, twist-order
   - features: ent:door ent:freezepad ent:ice ent:plate ent:pool ent:turbine opt:heavy-plate opt:invert:door opt:pool-timed opt:wide-door tile:one-way tile:water
-- **Holdfast** `holdfast` (4p: fire+water+earth+air) core=`whatever-a-lift-carries-up-holds-it-there` challenge=mind par=4800
+- **Holdfast** `holdfast` (4p: fire+water+earth+air) core=`whatever-a-lift-carries-up-holds-it-there` challenge=mind shipped in the campaign as `l156_holdfast` (#134) par=4800
   - idea: lifts that hold themselves up. Each lift has a plate hung at its own top stop, so whatever it carries up holds it there: nothing below can call a loaded lift back, and only taking the load off at the top sends it down. (Idea key `cargo-seals-its-own-lift`, new.)
   - ideas: cargo-seals-its-own-lift, head-stack, twist-backwards, twist-order
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:required:2 tile:one-way
@@ -1688,23 +1778,23 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: the loader and its load taking turns on a rope. The boulder has to end at the top, only Earth can push it, and Earth and the boulder together (5) outweigh anything that can be put in the other cage, so each has to be the counterweight that lifts the other.
   - ideas: loader-and-load-take-turns, twist-undo, belt-filter
   - features: ent:belt ent:boulder ent:box ent:door ent:fan ent:plate ent:pulley opt:belt:blocks-earth opt:belt:walkable opt:fan:lifts-all opt:heavy-plate opt:latch opt:required:2 opt:seesaw-range
-- **House of Cards** `house_of_cards` (4p: fire+water+earth+air) core=`deck-dealt-from-the-glider` challenge=motor par=5000
+- **House of Cards** `house_of_cards` (4p: fire+water+earth+air) core=`deck-dealt-from-the-glider` challenge=motor shipped in the campaign as `l160_house_of_cards` (#148) par=5000
   - idea: `flying-stack-dealt-from-the-top`. Air glides exactly the same whatever stands on its head, even all three partners stacked, so the party flies as one tower. In flight anybody can jump off, but they take everyone above them along. The stack is a deck dealt from the top: the first to get off must be the last to climb on.
   - ideas: flying-stack-dealt-from-the-top, glide-passenger, machine-strands-operator, twist-undo
   - features: ent:door ent:elevator ent:freezepad ent:ice ent:lever ent:plate ent:pool opt:elevator:loop opt:elevator:powered opt:heavy-plate opt:invert:elevator opt:pool-timed tile:one-way tile:water
-- **Homecoming** `homecoming` (4p: fire+water+earth+air) core=`every-doorstep-is-a-switch` challenge=mind par=6000
+- **Homecoming** `homecoming` (4p: fire+water+earth+air) core=`every-doorstep-is-a-switch` challenge=mind shipped in the campaign as `l157_homecoming` (#138) par=6000
   - idea: every exit stands on a plate that fills its bay, so being home is a switch. The doors into the four bays are wired to each other's home plates, and getting all four of you home at once means nearly everyone has to leave home first.
   - ideas: home-plate-circuit, twist-undo
   - features: ent:door ent:fan ent:plate opt:fan:lifts-air opt:heavy-plate opt:invert:door opt:required:2 tile:lava tile:mist tile:mud tile:one-way tile:water
-- **Upper Hand** `upper_hand` (4p: fire+water+earth+air) core=`the-lighter-side-holds-the-key-and-a-crate-replaces-the-weight` challenge=mind par=5400
+- **Upper Hand** `upper_hand` (4p: fire+water+earth+air) core=`the-lighter-side-holds-the-key-and-a-crate-replaces-the-weight` challenge=mind shipped in the campaign as `l164_upper_hand` (#159) par=5400
   - idea: the key is held by whoever is outweighed. Two plates hang over the *raised* positions of a rope's two platforms, a body's height above where anybody can stand, so a plate is pressed only by what rides up into it, and what rides up is always the lighter side. The weight never holds the key; it holds up whoever does. And because a rope with equal sides stays wherever it is, a tip set by a heavy body is kept by anything that weighs the same as what it is holding up: at the end two crates hold the vault door open between them with nobody aboard.
   - ideas: outweighed-holds-the-key, object-as-permanent-switch, twist-backwards
   - features: ent:box ent:door ent:plate ent:pulley opt:heavy-plate opt:seesaw-range tile:lava tile:one-way tile:water
-- **Changeover** `portcullis` (4p: fire+water+earth+air) core=`two-speed-doors-pass-only-in-the-changeover` challenge=motor par=6000
+- **Changeover** `portcullis` (4p: fire+water+earth+air) core=`two-speed-doors-pass-only-in-the-changeover` challenge=motor shipped in the campaign as `l165_changeover` (#161) par=6000
   - idea: a gate that opens only while one of its doors is still on its way. Every gate here is a fourteen-tile portcullis and a three-tile shutter in the same doorway, on the same key, one of them inverted. Whichever way the key is set, one of the two is shut, so the doorway looks impassable. But a door moves 4 px a tick: the shutter changes in under half a second, the portcullis takes nearly two. For about a second and a half after a key changes, both are up, and that is the only way through. Whoever turns a key is always too far away to use the window it makes.
   - ideas: slow-door-outlives-its-signal, timed-window, machine-strands-operator
   - features: ent:door ent:elevator ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:door tile:lava tile:mud tile:one-way tile:water
-- **Carried Across** `weighbridge` (4p: fire+water+earth+air) core=`the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls` challenge=mind par=4800
+- **Carried Across** `weighbridge` (4p: fire+water+earth+air) core=`the-heavy-crosses-only-as-a-rider-and-the-stone-only-falls` challenge=mind shipped in the campaign as `l163_carried_across` (#156) par=4800
   - idea: a floor that weighs only the feet on it. The bridge between the two halls is a trapdoor over a chute, and it opens under anything heavy that stands on it, but a heavy plate reads what overlaps it and a rider is a body higher up. So Earth on a partner's head crosses as if it weighed nothing, Earth on its own feet drops straight through, and the boulder, which nobody can carry, can never cross at all: its only way past is *down*. Behind the bridge stands a rope that weighs the other way, counting riders and stacks in full, so the very stack the bridge ignores is what tips the rope.
   - ideas: weighbridge-weighs-only-the-feet, twist-backwards, twist-order
   - features: ent:belt ent:boulder ent:door ent:lever ent:plate ent:pulley opt:belt:blocks-earth opt:belt:reverse opt:belt:walkable opt:heavy-plate opt:latch opt:seesaw-range opt:wide-door tile:one-way
@@ -1712,11 +1802,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a way down that is open only while one switch is on and another is off. Each well under the hall is a one-way shaft with two one-tile hatches stacked in it: the upper hatch opens on its key, the lower one is inverted and shuts on its lock. Every lever in the level is the key to one hatch and the lock on another, so whoever has just been let down is the only one who can let the next one down, and the help they give becomes, one step later, the lock on somebody else.
   - ideas: key-over-lock-hatches, twist-undo, twist-order
   - features: ent:door ent:lever ent:plate opt:invert:door tile:lava tile:mist tile:mud tile:water
-- **Under the Ice** `under_the_ice` (4p: fire+water+earth+air) core=`the-bridge-maker-is-stranded-under-her-own-bridge` challenge=motor par=5400
+- **Under the Ice** `under_the_ice` (4p: fire+water+earth+air) core=`the-bridge-maker-is-stranded-under-her-own-bridge` challenge=motor shipped in the campaign as `l159_under_the_ice` (#144, map edited there) par=5400
   - idea: a bridge whose maker is stranded under it. The lake can be frozen only from a pit that Water alone can reach, down a water-floored crawlway she cannot climb back out of. The ice the others walk on exists only while she is shut in beneath it, and the half of the level they reach by crossing is the half from which she can be let out.
   - ideas: bridge-maker-stranded-below, scale-under-the-landing, machine-strands-operator, timed-window
   - features: ent:door ent:elevator ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:heavy-plate opt:pool-timed opt:turbine-timed tile:water
-- **Doormat** `doormat` (4p: fire+water+earth+air) core=`the-doormat-shuts-its-own-door-and-opens-the-far-gate` challenge=mind par=7200
+- **Doormat** `doormat` (4p: fire+water+earth+air) core=`the-doormat-shuts-its-own-door-and-opens-the-far-gate` challenge=mind shipped in the campaign as `l169_doormat` (#165, map edited there) par=7200
   - idea: a door wired inverted to the mat in front of it, so whoever walks up to it shuts it, while from the far side it lets you walk straight out. The same mat opens the gate to the exits at the other end of the hall.
   - ideas: door-shut-by-its-own-doormat, fan-passenger, twist-backwards
   - features: ent:door ent:fan ent:plate ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:required:2 tile:water
@@ -1724,11 +1814,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a cascade of presses down a stack of storeys, where every stamp costs a player. The stone goes down only when a one-tile door shuts on it and pushes it through the grating it lies on; each press is held open by a keeper on its own storey, so the stamp is the keeper *letting go*, and the keeper can never follow it. Three storeys, three stamps, three keepers left behind, and one pusher: the whole party.
   - ideas: press-cascade-strands-a-keeper-per-floor, single-file-stone, one-way-press, machine-strands-operator
   - features: ent:boulder ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate tile:one-way
-- **Leapfrog Ford** `leapfrog_ford` (4p: fire+water+earth+air) core=`the-stack-turns-over-at-every-seam-of-the-ford` challenge=motor par=5400
+- **Leapfrog Ford** `leapfrog_ford` (4p: fire+water+earth+air) core=`the-stack-turns-over-at-every-seam-of-the-ford` challenge=motor shipped in the campaign as `l176_leapfrog_ford` (#172) par=5400
   - idea: a ford laid in stripes of two liquids, every stripe too wide for its owner to jump, so a pair crosses only as a stack whose bottom is always the owner of the stripe underneath, and the stack has to turn over in place at every seam: the rider steps down into its own liquid and the old carrier jumps onto its head. Two fords, two pairs of liquids, and the liquids deal out the partners.
   - ideas: striped-ford-turns-the-stack, liquid-lane, machine-strands-operator
   - features: ent:door ent:elevator ent:lever ent:plate opt:elevator:powered opt:heavy-plate opt:latch tile:lava tile:mist tile:mud tile:water
-- **Trapdoor Row** `trapdoor_row` (4p: fire+water+earth+air) core=`every-home-is-one-holder-fewer` challenge=mind par=6000
+- **Trapdoor Row** `trapdoor_row` (4p: fire+water+earth+air) core=`every-home-is-one-holder-fewer` challenge=mind shipped in the campaign as `l188_trapdoor_row` (#184) par=6000
   - idea: every exit is at the bottom of a pit under a trapdoor that opens only while partners stand on its plates, three for the first, two for the next, one for the next, so going home is the one move that never helps anyone again, and the homes have to go in falling order of holders.
   - ideas: every-home-costs-a-holder, no-overtaking, twist-order
   - features: ent:button ent:door ent:elevator ent:lever ent:plate opt:button-timed opt:button:timed opt:elevator:loop opt:heavy-plate opt:required:1 opt:required:2 opt:required:3
@@ -1736,15 +1826,15 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a rope cage against a fixed ballast that no rider can change, so it sinks only for more than the ballast, climbs only for less, and stays put on a tie; and a party in which everybody but the passenger can climb on their own, so the climbers' first job is to go up only to ride back down as weight.
   - ideas: tie-holds-the-cage, climb-up-to-ride-down, twist-backwards
   - features: ent:fan ent:pulley opt:fan:lifts-air opt:seesaw-range tile:mud tile:one-way tile:water
-- **Still Air** `still_air` (4p: fire+water+earth+air) core=`only-stone-falls-through-the-gale` challenge=motor par=5400
+- **Still Air** `still_air` (4p: fire+water+earth+air) core=`only-stone-falls-through-the-gale` challenge=motor shipped in the campaign as `l185_still_air` (#181) par=5400
   - idea: a gale that is a one-way street by weight. A 2.0 updraft fills the only shaft from the upper hall down to the lower one. It holds Fire, Water and Air at its top, so they can never go down it, and Earth falls straight through it as if it were not there (measured: ten tiles in about 40 ticks; at 2.7 he hangs instead). From the foot, the same gale carries the light three back up and never Earth.
   - ideas: gale-is-one-way-by-weight, one-plate-opens-the-room-and-takes-the-floor, wind-off-enables-descent, twist-two-clocks
   - features: ent:button ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan opt:pool-timed opt:required:2 opt:turbine-timed opt:wide-door tile:lava tile:one-way tile:sludge tile:water
-- **Last In First Out** `last_in_first_out` (4p: fire+water+earth+air) core=`stone-overtakes-the-party-through-a-stack-and-a-queue` challenge=mind par=6000
+- **Last In First Out** `last_in_first_out` (4p: fire+water+earth+air) core=`stone-overtakes-the-party-through-a-stack-and-a-queue` challenge=mind shipped in the campaign as `l195_last_in_first_out` (#191) par=6000
   - idea: sidings as a stack and a queue. In a one-tile tunnel nobody passes anybody, so the order of the party can only be changed by stepping off the line through a hatch, and a dead-end siding gives its occupants back in the opposite order while a gated one lets them out in the same order.
   - ideas: siding-is-a-stack, single-file-stone, lock-per-element, twist-order
   - features: ent:boulder ent:door ent:plate ent:turbine opt:heavy-plate opt:latch tile:lava tile:mud tile:one-way tile:water
-- **One Plank Each** `one_plank_each` (4p: fire+water+earth+air) core=`owners-are-the-planks-of-two-moats` challenge=mind par=6000
+- **One Plank Each** `one_plank_each` (4p: fire+water+earth+air) core=`owners-are-the-planks-of-two-moats` challenge=mind shipped in the campaign as `l172_one_plank_each` (#168) par=6000
   - idea: a moat built from one strip of each player's own liquid, where every owner standing in their strip is one plank of the bridge, and nobody can be a plank in two moats at once.
   - ideas: one-body-bridges-two-moats, twist-order
   - features: tile:lava tile:mist tile:mud tile:water
@@ -1752,7 +1842,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a middle car that can keep step with only one neighbour. Three loop cars on one beat carry riders through a sealed tunnel, handing them on only where two cars' ends meet at the same moment. The outer cars are fixed half a beat apart, so the middle car is always in step with exactly one of them, and stopping it for half a beat swaps which one.
   - ideas: middle-car-keeps-step-with-one-side, quorum, low-roof-no-jump, twist-order
   - features: ent:elevator ent:plate ent:turbine opt:elevator:loop opt:heavy-plate opt:invert:elevator opt:required:2 tile:lava tile:sludge tile:water
-- **Round Robin** `round_robin` (4p: fire+water+earth+air) core=`a-ring-of-cells-empties-only-from-the-key-that-outlasts-its-holder` challenge=mind par=6000
+- **Round Robin** `round_robin` (4p: fire+water+earth+air) core=`a-ring-of-cells-empties-only-from-the-key-that-outlasts-its-holder` challenge=mind shipped in the campaign as `l194_round_robin` (#190) par=6000
   - idea: a ring of seats in which every cell's door is held by the next seat, so sitting down frees the one behind you and standing up locks them in (`ring-of-seats-each-holds-the-last-ones-door`).
   - ideas: ring-of-seats-each-holds-the-last-ones-door, turbine-self-timer, twist-order, machine-strands-operator
   - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-all opt:heavy-plate opt:turbine-timed tile:lava tile:mist tile:one-way tile:water
@@ -1764,27 +1854,27 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a partner hanging at the top of a draught is a floor over a pit where nobody can stand, and a step up a wall nobody can climb. The step can never use its own head, so the last one up has to be brought by a stronger draught that the others work from above.
   - ideas: hanger-is-the-stepping-stone, quorum, invert-door
   - features: ent:boulder ent:fan ent:plate opt:fan:hang-time opt:fan:lifts-all opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan opt:required:4 tile:sludge
-- **Twin Scales** `twin_scales` (4p: fire+water+earth+air) core=`air-weighs-half-on-the-rope-and-whole-on-the-plank` challenge=mind par=7200
+- **Twin Scales** `twin_scales` (4p: fire+water+earth+air) core=`air-weighs-half-on-the-rope-and-whole-on-the-plank` challenge=mind shipped in the campaign as `l182_twin_scales` (#178) par=7200
   - idea: two balances that look alike, a rope (pulley) on the left and a plank (seesaw) on the right, that weigh Air differently. On the rope Air pulls with half a body, so Fire, Water or the crate can lift her. On the plank she weighs a whole body, so only Earth can lift her, and anybody light set against her only swings the plank level. Each balance has a key: a plate over its raised pan. The hatch over the crate and the gate in the landing floor both want **both keys at once**.
   - ideas: air-is-half-on-the-rope-whole-on-the-plank, quorum, machine-strands-operator, twist-undo
   - features: ent:box ent:door ent:lever ent:plate ent:pulley ent:seesaw opt:invert:door opt:required:2 opt:seesaw-range opt:wide-door
-- **Seat Warmer** `seat_warmer` (4p: fire+water+earth+air) core=`water-lends-her-seats-on-ice-and-crosses-last-then-first` challenge=mind par=3900
+- **Seat Warmer** `seat_warmer` (4p: fire+water+earth+air) core=`water-lends-her-seats-on-ice-and-crosses-last-then-first` challenge=mind shipped in the campaign as `l191_seat_warmer` (#187, map edited there) par=3900
   - idea: gates that count seats, where Water's seats are pools: frozen from her pad, they become seats anybody can sit on. Water cannot hold the pad and a seat at once, so where she crosses decides which of her seats she can lend. At the first gate she has to stay behind on the near pad and lend both of them, the one she leaves and the one waiting for her, then cross on the thaw. At the second she has to go through ahead of everyone who holds a seat, to a pad beyond the gate, and lend the two pools waiting there.
   - ideas: water-lends-her-seats-on-ice, quorum, twist-order
   - features: ent:door ent:freezepad ent:plate ent:pool opt:pool-timed opt:required:2 tile:lava tile:mud tile:water
-- **Drop Zone** `drop_zone` (4p: fire+water+earth+air) core=`every-passenger-steps-off-the-glide-into-their-own-liquid` challenge=motor par=3900
+- **Drop Zone** `drop_zone` (4p: fire+water+earth+air) core=`every-passenger-steps-off-the-glide-into-their-own-liquid` challenge=motor shipped in the campaign as `l179_drop_zone` (#175) par=3900
   - idea: a glide nobody can ride to the end. Air is the only flier and lands only on its own void mist, and the only places anybody else can get off are pockets of their own liquid on the pillars under the flight path. So every passenger hops off in mid-air, straight up, over their own pocket, and falls straight down into it while Air flies on; and each pocket is the top of that element's own road to the far bank.
   - ideas: every-rider-alights-in-its-own-liquid, glide-dismount, twist-order
   - features: ent:fan ent:freezepad ent:ice ent:pool ent:torch opt:fan:lifts-all opt:pool-timed tile:lava tile:mist tile:mud tile:one-way tile:water
-- **Both Banks** `both_banks` (4p: fire+water+earth+air) core=`each-gate-wants-a-key-held-on-both-of-its-banks` challenge=mind par=4800
+- **Both Banks** `both_banks` (4p: fire+water+earth+air) core=`each-gate-wants-a-key-held-on-both-of-its-banks` challenge=mind shipped in the campaign as `l201_both_banks` (#197, map edited there) par=4800
   - idea: a gate that needs a key held on **each** of its banks at once (`required: 2`, one key west of it, one east). Nobody can ever be first through one, and the two who hold a gate open are the two it can never let through. Every key belongs to one body: the west gate's are a plate over Fire's lava and a plate over Water's pool, the east gate's are Earth's heavy plate and Air's turbine. A holder only gets away by leaving a stand-in on their key, and each key has exactly one: the crate (floating in the lava), the stone (on the heavy plate), and the turbine's own countdown.
   - ideas: gate-held-from-both-banks, float-moves-only-for-its-wader, turbine-self-timer, twist-order
   - features: ent:boulder ent:box ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:latch opt:required:2 opt:rolling-boulder opt:turbine-timed tile:lava tile:slope tile:sludge tile:water
-- **Shift Change** `shift_change` (4p: fire+water+earth+air) core=`you-leave-a-post-only-over-whoever-takes-it` challenge=mind par=3900
+- **Shift Change** `shift_change` (4p: fire+water+earth+air) core=`you-leave-a-post-only-over-whoever-takes-it` challenge=mind shipped in the campaign as `l204_shift_change` (#200) par=3900
   - idea: a post you can only leave by climbing out over whoever takes it. Both gates are kept by plates at the bottom of pits three tiles deep, deeper than anyone but Air can jump, so a keeper gets out only by standing on the head of a partner (or a crate) who drops in beside them, and that relief inherits the post and the prison.
   - ideas: keeper-climbs-out-over-the-relief, twist-order
   - features: ent:boulder ent:box ent:door ent:fan ent:ice ent:plate ent:turbine opt:fan:lifts-air opt:heavy-plate opt:latch opt:required:2 tile:sludge tile:water
-- **Foot of the Gale** `foot_of_the_gale` (4p: fire+water+earth+air) core=`earth-keeps-the-wind-he-cannot-ride-and-goes-up-last` challenge=motor par=4200
+- **Foot of the Gale** `foot_of_the_gale` (4p: fire+water+earth+air) core=`earth-keeps-the-wind-he-cannot-ride-and-goes-up-last` challenge=motor shipped in the campaign as `l207_foot_of_the_gale` (#203) par=4200
   - idea: a gale whose foot plate sits in a little gust of its own, so the only player who can keep the wind on for the others is Earth, the one player no gale will ever carry.
   - ideas: foot-plate-in-its-own-gust, fan-passenger, gale-is-one-way-by-weight
   - features: ent:button ent:fan ent:plate opt:button-timed opt:button:timed opt:fan:lifts-all opt:fan:lifts-fire-water opt:invert:fan tile:lava tile:mist tile:water
@@ -1792,11 +1882,11 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: a lift two tiles wide with a rock lintel over its left half. The platform runs through rock but whatever rides on it does not, so anyone riding under the lintel stops the whole lift at the mezzanine, and the lift carries on to the top the moment they step off. The lift sorts its riders by which half they stand in.
   - ideas: low-column-sets-down-the-unloader, head-stack, machine-strands-operator, twist-order
   - features: ent:boulder ent:door ent:elevator ent:lever ent:plate opt:heavy-plate tile:lava tile:mist tile:one-way tile:sludge tile:water
-- **Floorboards** `floorboards` (4p: fire+water+earth+air) core=`the-pound-drops-the-key-from-behind-the-wall` challenge=mind par=4200
+- **Floorboards** `floorboards` (4p: fire+water+earth+air) core=`the-pound-drops-the-key-from-behind-the-wall` challenge=mind shipped in the campaign as `l210_floorboards` (#206) par=4200
   - idea: a cracked floor is one piece however long it is. Measured: Earth pounding one tile of a two-wide panel removed the whole entity. Here one slab runs from under a heavy plate at the end of a one-tile siding, under solid rock, to the floor of a room behind a door. Earth can only jump, and so pound, in that room, and the pound drops everything on the slab at once: the people in the room, and the stone on the plate on the far side of the wall, which nobody in the room can see or reach.
   - ideas: slab-breaks-whole, freeze-bridge, twist-order
   - features: ent:boulder ent:cracked ent:door ent:freezepad ent:lever ent:plate ent:pool ent:torch opt:heavy-plate opt:pool-timed opt:required:2 tile:one-way tile:water
-- **Halfpipe** `halfpipe` (4p: fire+water+earth+air) core=`catch-the-stone-on-its-way-back` challenge=motor par=4500
+- **Halfpipe** `halfpipe` (4p: fire+water+earth+air) core=`catch-the-stone-on-its-way-back` challenge=motor shipped in the campaign as `l209_halfpipe` (#205, map edited there) par=4500
   - idea: a rolling stone in a valley comes back. Sent down into the halfpipe it crosses the bottom, climbs about a tile up the far slope and rolls back down, so it stays on the far side only against somebody who followed it in and is *below* it when it turns (`halfpipe-catch-from-behind`).
   - ideas: halfpipe-catch-from-behind, belt-cargo, twist-stranding
   - features: ent:belt ent:boulder ent:box ent:door ent:elevator ent:freezepad ent:lever ent:plate ent:pool ent:turbine opt:belt:walkable opt:elevator:powered opt:heavy-plate opt:invert:door opt:pool-timed opt:rolling-boulder opt:turbine-timed opt:wide-door tile:one-way tile:slope tile:sludge tile:water
@@ -1804,39 +1894,39 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: two plates side by side in a pit under a grating, over two tiles of one element's liquid. Only the liquid's owner can go down there (Down through the grating; anyone else would die), and standing on the join between the two plates presses both. Every pit is two keys, and only to one player. A gate that counts keys then prices each player by the pit they can stand in.
   - ideas: pit-pair-is-the-owners-double-key, seam-is-two-keys, machine-strands-operator, twist-order
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:pool-timed opt:required:4 opt:required:5 tile:lava tile:mist tile:mud tile:one-way tile:sludge tile:water
-- **Casting Vote** `casting_vote` (4p: fire+water+earth+air) core=`air-casts-the-half-that-lifts-earth-and-the-ballast-becomes-waters-stand-in` challenge=mind par=3900
+- **Casting Vote** `casting_vote` (4p: fire+water+earth+air) core=`air-casts-the-half-that-lifts-earth-and-the-ballast-becomes-waters-stand-in` challenge=mind shipped in the campaign as `l214_casting_vote` (#210) par=3900
   - idea: a rope where Air's half-weight is the casting vote, and a crate that has to be spent as ballast before it can be anybody's stand-in.
   - ideas: air-casts-the-deciding-half, twist-undo, machine-strands-operator
   - features: ent:boulder ent:box ent:fan ent:plate ent:pulley opt:fan:lifts-fire-water opt:heavy-plate opt:required:2 opt:seesaw-range tile:water
-- **Head-On** `head_on` (4p: fire+water+earth+air) core=`every-crossing-takes-four-presses-and-two-runners-head-on` challenge=motor par=5100
+- **Head-On** `head_on` (4p: fire+water+earth+air) core=`every-crossing-takes-four-presses-and-two-runners-head-on` challenge=motor shipped in the campaign as `l218_head_on` (#214) par=5100
   - idea: a crawl one tile high whose two ends each open only from the far bank, on two clocks that nobody can press again while they run, so every crossing takes all four players, and the two who cross run at each other down a tunnel where nobody can pass anybody, except at one single-body loft.
   - ideas: far-bank-clocks-send-the-crossers-head-on, clock-sweeps-its-presser-out, quorum, timed-window
   - features: ent:belt ent:button ent:door ent:fan ent:firewall ent:plate ent:torch opt:belt:blocks-all opt:belt:walkable opt:button-timed opt:button:timed opt:heavy-plate opt:latch opt:required:2
-- **Hop to It** `hop_to_it` (4p: fire+water+earth+air) core=`earth-hops-air-up-the-breeze-and-sits-still-to-sink-her-down-the-well` challenge=mind par=4200
+- **Hop to It** `hop_to_it` (4p: fire+water+earth+air) core=`earth-hops-air-up-the-breeze-and-sits-still-to-sink-her-down-the-well` challenge=mind shipped in the campaign as `l228_hop_to_it` (#224) par=4200
   - idea: a breeze that Air can carry Earth up only while he keeps jumping on her head, and that only Earth, sitting still on her head, can take her down.
   - ideas: rider-hops-to-climb-and-sits-to-sink, quorum, twist-backwards, twist-order
   - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-air opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:required:3 opt:wide-door tile:lava tile:mist tile:mud tile:one-way tile:water
-- **Moorings** `moorings` (4p: fire+water+earth+air) core=`the-thaw-moors-the-stone-as-the-gates-key-and-water-is-the-last-ladder` challenge=mind par=3600
+- **Moorings** `moorings` (4p: fire+water+earth+air) core=`the-thaw-moors-the-stone-as-the-gates-key-and-water-is-the-last-ladder` challenge=mind shipped in the campaign as `l254_moorings` (#250) par=3600
   - idea: a stone that only moves on Water's ice and is moored by the thaw wherever it was left, so that, floating in her lake, it holds a plate through the thaw that no body can hold, and is a step in the water that only Water can wade out to. Here it is moored twice: first where it runs the lift to the loft, then where it holds the exit gate.
   - ideas: thaw-moors-the-stone, freeze-bridge, twist-order
   - features: ent:boulder ent:door ent:elevator ent:freezepad ent:ice ent:lever ent:plate ent:pool opt:elevator:loop opt:heavy-plate opt:invert:door opt:latch opt:pool-timed opt:wide-door tile:one-way tile:water
-- **Held Aloft** `held_aloft` (4p: fire+water+earth+air) core=`somebody-holds-water-up-to-the-pad` challenge=motor par=4500
+- **Held Aloft** `held_aloft` (4p: fire+water+earth+air) core=`somebody-holds-water-up-to-the-pad` challenge=motor shipped in the campaign as `l240_held_aloft` (#236) par=4500
   - idea: a freeze pad nobody can stand on. Both pads hang under the roof of a sealed one-wide shaft, and a freeze pad works in mid-air (measured: it holds its pool frozen for as long as Water is pinned against it). Water can never get up there by herself, so the ice is hers but somebody else has to hold her up: on the left the wind of Air's turbine, on the right Air herself, standing under her in an updraft that lifts only Air and whoever rides her. Whoever holds Water up is the one the ice is hardest for.
   - ideas: water-held-aloft-on-the-pad, fan-passenger, twist-order
   - features: ent:boulder ent:door ent:fan ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:fan:hang-time opt:fan:lifts-air opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:pool-timed opt:required:2 opt:turbine-timed tile:one-way tile:water
-- **Far Bank** `far_bank` (4p: fire+water+earth+air) core=`the-last-pit-is-crossed-by-going-down-into-it-two-at-a-time` challenge=mind par=3600
+- **Far Bank** `far_bank` (4p: fire+water+earth+air) core=`the-last-pit-is-crossed-by-going-down-into-it-two-at-a-time` challenge=mind shipped in the campaign as `l246_far_bank` (#242) par=3600
   - idea: a pit that only Air leaves on the far side, and only off a partner's head. No pit here has a step on its far wall, and four tiles is more than anyone jumps (Air 3.75, Fire or Water off a head 3.6). Air off a partner's head reaches 4.7. So the one crossing nobody can bridge is made by going *down* into the pit two at a time: the ladder stays behind, and Air arrives on the far bank alone.
   - ideas: far-bank-off-a-head-in-the-pit, lid-roofs-its-pier, twist-order
   - features: ent:door ent:lever ent:plate opt:heavy-plate opt:invert:door opt:wide-door tile:one-way
-- **Falsework** `falsework` (4p: fire+water+earth+air) core=`each-half-of-the-bridge-is-held-up-by-the-other-and-the-last-load-rides-it-down` challenge=mind par=3300
+- **Falsework** `falsework` (4p: fire+water+earth+air) core=`each-half-of-the-bridge-is-held-up-by-the-other-and-the-last-load-rides-it-down` challenge=mind shipped in the campaign as `l236_falsework` (#232) par=3300
   - idea: a bridge whose two halves hold each other up. Each half is a wide door, and the plates that keep it there lie on the *other* half. Nobody can step from one half onto the other alone, so the bridge is crossed only by leaving loads behind on it. It stands by itself only with a weight on each half, and whoever is the last load has to ride it down.
   - ideas: each-half-holds-up-the-other, last-load-rides-the-bridge-down, twist-backwards
   - features: ent:box ent:door ent:elevator ent:fan ent:plate opt:elevator:powered opt:fan:lifts-air opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:one-way
-- **Heavy Shadow** `heavy_shadow` (4p: fire+water+earth+air) core=`the-bridge-stands-only-under-a-heavy-load-in-flight` challenge=motor par=3000
+- **Heavy Shadow** `heavy_shadow` (4p: fire+water+earth+air) core=`the-bridge-stands-only-under-a-heavy-load-in-flight` challenge=motor shipped in the campaign as `l232_heavy_shadow` (#228) par=3000
   - idea: a bridge held up from the sky. Heavy plates hang along Air's glide line over the pit, out of everyone's reach, and they hold up the bridge's spans, so the bridge stands only while something heavy is flying over it. Air on her own is light and casts no shadow. With Earth on her head every span closes as she launches and each one falls away behind her as she passes it. Fire and Water cross on foot in her wake. (New idea key: `bridge-stands-under-a-heavy-flier`.)
   - ideas: bridge-stands-under-a-heavy-flier, two-weights-trade-posts, glide-passenger
   - features: ent:boulder ent:door ent:elevator ent:plate opt:elevator:loop opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:one-way
-- **Signal Box** `signal_box` (4p: fire+water+earth+air) core=`the-signalman-has-to-leave-the-box-to-be-the-ladder` challenge=mind par=3000
+- **Signal Box** `signal_box` (4p: fire+water+earth+air) core=`the-signalman-has-to-leave-the-box-to-be-the-ladder` challenge=mind shipped in the campaign as `l243_signal_box` (#239) par=3000
   - idea: a points switch whose signalman is also the only ladder. Water's freeze pad throws two crossings at once (one pool freezes while it is pressed, the other while it is not), and it hangs a body above the middle of Air's mist, so it is pressed only while Water rides on Air. Beyond the crossing it opens, Fire's torch hangs a body above the middle of Water's pond: only she can lift him to it. So she has to walk out of the box with Fire still across, and go back into it to bring him home.
   - ideas: signalman-is-the-only-ladder, pad-is-a-points-switch, key-hangs-over-the-other-lake, twist-stranding
   - features: ent:boulder ent:door ent:freezepad ent:plate ent:pool ent:torch opt:heavy-plate opt:invert:pool opt:latch opt:pool-timed opt:required:2 opt:wide-door tile:mist tile:one-way tile:water
@@ -1848,15 +1938,15 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: the plate that lets a stone go lies in that stone's own path. Fire opens the launch gate by standing at the foot of the chute, so he is also the stone's brake, and the stone only goes anywhere if he gets out of its way at the right moment: after it is through the gate, before it reaches him. He does it twice, for two opposite reasons.
   - ideas: opener-stands-in-the-path, first-run-through-second-stopped, twist-self-block
   - features: ent:boulder ent:door ent:elevator ent:plate ent:turbine opt:elevator:powered opt:heavy-plate opt:invert:door opt:required:2 opt:rolling-boulder tile:lava tile:one-way tile:slope tile:water
-- **Kite Bridge** `kite_bridge` (4p: fire+water+earth+air) core=`the-kite-can-never-cross-the-bridge-she-holds` challenge=mind par=4200
+- **Kite Bridge** `kite_bridge` (4p: fire+water+earth+air) core=`the-kite-can-never-cross-the-bridge-she-holds` challenge=mind shipped in the campaign as `l248_kite_bridge` (#244, map edited there) par=4200
   - idea: the keel, a heavy plate hung inside a sludge hole that no body can ever hold. Only a floating stone presses it, and then for good. Here it relieves a kite: Air holds the only bridge from the top of her wind and can never walk the bridge she holds. So the bridge stays for her only once Earth has floated the stone into the keel on the far bank.
   - ideas: keel-only-a-float-can-press, kite-holds-the-gate-while-the-wind-is-kept, seam-is-two-keys, twist-backwards, machine-strands-operator
   - features: ent:boulder ent:door ent:fan ent:freezepad ent:ice ent:plate ent:pool opt:fan:lifts-air opt:heavy-plate opt:invert:door opt:pool-timed opt:wide-door tile:lava tile:one-way tile:slope tile:sludge tile:water
-- **Rewind** `rewind` (4p: fire+water+earth+air) core=`air-winds-the-gales-clock-by-being-pumped-past-its-turbine` challenge=motor par=3600
+- **Rewind** `rewind` (4p: fire+water+earth+air) core=`air-winds-the-gales-clock-by-being-pumped-past-its-turbine` challenge=motor shipped in the campaign as `l250_rewind` (#246) par=3600
   - idea: a clock that is wound only in passing. The gale's turbine hangs halfway up a breeze shaft that only Air rides, so nobody can stand at it. Its 2-second run-down is shorter than any climb, so every ride has to be wound by pumping Air past it: the breeze is let go so she falls back through the turbine, then held again so she rises through it once more.
   - ideas: clock-wound-only-in-passing, one-touch-is-a-press-then-a-release, fan-passenger, twist-undo
   - features: ent:door ent:fan ent:plate ent:torch ent:turbine opt:fan:lifts-air opt:fan:lifts-all opt:heavy-plate opt:turbine-timed tile:lava tile:water
-- **Catch Basin** `catch_basin` (4p: fire+water+earth+air) core=`only-a-pools-own-element-can-stop-the-stone-and-the-first-must-be-thrown-away` challenge=motor par=5400
+- **Catch Basin** `catch_basin` (4p: fire+water+earth+air) core=`only-a-pools-own-element-can-stop-the-stone-and-the-first-must-be-thrown-away` challenge=motor shipped in the campaign as `l252_catch_basin` (#248, map edited there) par=5400
   - idea: a runaway that only the pool's owner can stop. A rolling stone skims across any liquid as if it were floor and stops only against a body. Over a pool of sludge, the only body that can stand in its way is the element whose own liquid fills the last tile of that pool, so that element alone decides where the stone stops. It floats there for good as a stepping stone, and a second stone stops against the first. A stone nobody waits for skims on and drops away.
   - ideas: owner-parks-the-runaway, key-sent-past-everyone-first, timed-window, twist-order
   - features: ent:belt ent:boulder ent:door ent:elevator ent:lever ent:plate ent:turbine opt:belt:walkable opt:heavy-plate opt:invert:door opt:rolling-boulder opt:turbine-timed tile:lava tile:one-way tile:slope tile:sludge tile:water
@@ -1864,7 +1954,7 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: an airlock inside somebody else's home. Every door stands behind an airlock whose doorstep is a partner's liquid, so you go home on that partner's head. Air's airlock is inside Earth's home, behind Earth's own lava airlock, so her carrier and Air herself both have to be carried into a home that is not hers first, one press each.
   - ideas: airlock-inside-a-home, airlock-with-no-room, doorstep-owner-is-the-only-wedge, carriers-in-a-circle, twist-order
   - features: ent:button ent:door ent:freezepad ent:pool opt:button-timed opt:button:timed opt:invert:door opt:pool-timed tile:lava tile:mist tile:mud tile:one-way tile:water
-- **Hourglass Well** `hourglass_well` (4p: fire+water+earth+air) core=`load-the-well-so-the-stack-sinks-onto-each-key-as-its-owner-waits-outside` challenge=mind par=5400
+- **Hourglass Well** `hourglass_well` (4p: fire+water+earth+air) core=`load-the-well-so-the-stack-sinks-onto-each-key-as-its-owner-waits-outside` challenge=mind shipped in the campaign as `l253_hourglass_well` (#249) par=5400
   - idea: a well that is a queue. It is one tile wide; you can get into it only at the top (drop through the hole in the hall floor onto whoever is already in it) and out only at the bottom (walk out through a crawl one tile high, which scrapes everyone above off the one leaving). So the first one in is the first one out, and every time the foot walks out the whole stack sinks exactly one storey, each body onto the plate one storey lower than the one it was holding. The plates in the well's wall are therefore read as a timetable: what stands at storey 3 after the first person has left was decided by the order the well was loaded, and the people who need that key are the ones already outside, waiting for the stack to sink onto it (`stack-sinks-a-storey-when-the-foot-leaves`, coined here).
   - ideas: stack-sinks-a-storey-when-the-foot-leaves, well-reads-the-stack-by-storey, fan-passenger, twist-order
   - features: ent:button ent:door ent:elevator ent:fan ent:firewall ent:plate ent:torch opt:button-timed opt:button:timed opt:fan:hang-time opt:heavy-plate opt:required:3
@@ -1872,83 +1962,83 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: the double throw needs Air under it. Three players stacked, each jumping off the one below partway up its jump, throw the top one far higher than any ladder: 9.6 tiles without Air in the stack, 10.6 or more with her anywhere in it. The gallery is exactly ten tiles up.
   - ideas: double-throw-needs-air-under-it, the-flier-is-thrown-second, throw-off-a-jumping-partner, twist-order
   - features: ent:door ent:fan ent:plate ent:turbine opt:fan:lifts-all opt:turbine-timed opt:wide-door tile:one-way
-- **Wading Home** `wading_home` (4p: fire+water+earth+air) core=`a-home-shelf-lifts-everyone-but-its-owner` challenge=mind par=4200
+- **Wading Home** `wading_home` (4p: fire+water+earth+air) core=`a-home-shelf-lifts-everyone-but-its-owner` challenge=mind shipped in the campaign as `l270_wading_home` (#266) par=4200
   - idea: every home stands on a shelf over its owner's own liquid, so whoever stands in that liquid can lift anyone into it except themself; and on the frozen pool, where anyone can be the ladder, only Air can jump back out, so the last one up is always lifted by Air, who has to come back down out of her own home to do it.
   - ideas: last-ladder-must-be-the-flier, wader-is-the-ladder, twist-undo
   - features: ent:door ent:freezepad ent:plate ent:pool ent:turbine opt:heavy-plate opt:latch opt:pool-timed tile:lava tile:mud tile:one-way tile:sludge tile:water
-- **Cloakroom** `cloakroom` (4p: fire+water+earth+air) core=`the-key-is-the-keyholders-only-way-down-so-she-needs-a-calm-that-strands-its-maker` challenge=mind par=6000
+- **Cloakroom** `cloakroom` (4p: fire+water+earth+air) core=`the-key-is-the-keyholders-only-way-down-so-she-needs-a-calm-that-strands-its-maker` challenge=mind shipped in the campaign as `l279_cloakroom` (#275) par=6000
   - idea: a key that is also its keeper's only way down. Water's door, downstairs, opens only while the crate lies on her rack upstairs, and worn, the same crate is the one thing that takes her down the wind. She has to hang it up and come down on a calm, which only Earth can make, standing at the foot of the wind, where the calm strands him.
   - ideas: key-is-the-keyholders-only-way-down, beam-hands-the-hat-on, hat-grounds-the-wearer, machine-strands-operator
   - features: ent:box ent:door ent:fan ent:plate opt:fan:lifts-fire-water opt:heavy-plate opt:invert:fan tile:lava tile:mist tile:one-way tile:water
-- **Overleap** `overleap` (4p: fire+water+earth+air) core=`the-deck-slips-under-the-wall-and-its-riders-fly-over-to-meet-it` challenge=motor par=6000
+- **Overleap** `overleap` (4p: fire+water+earth+air) core=`the-deck-slips-under-the-wall-and-its-riders-fly-over-to-meet-it` challenge=motor shipped in the campaign as `l278_overleap` (#274) par=6000
   - idea: a lift and its riders that must part at a wall and meet again beyond it. The shuttle slides through a slit at the wall's foot that only its deck fits, and the wall scrapes off anyone riding it; so every crossing is a jump off before the wall, a flight over the top, and a landing back on the same shuttle as it comes out of the slit over a pit.
   - ideas: deck-slips-under-riders-go-over, two-keys-two-travellers, partner-builds-your-landing, glide-passenger, rider-hops-to-climb-and-sits-to-sink, twist-order
   - features: ent:elevator ent:fan ent:plate ent:torch opt:fan:lifts-air opt:heavy-plate opt:required:2 tile:one-way tile:water
-- **Lamplighters** `lamplighters` (4p: fire+water+earth+air) core=`the-pair-the-bottom-needs-decides-who-holds-each-hatch-above` challenge=mind par=5400
+- **Lamplighters** `lamplighters` (4p: fire+water+earth+air) core=`the-pair-the-bottom-needs-decides-who-holds-each-hatch-above` challenge=mind shipped in the campaign as `l276_lamplighters` (#272) par=5400
   - idea: two floor hatches stacked one over the other, each held open from its own storey by either of two posts of different elements, and both torches that relieve them hanging at the bottom two bodies high. Only Fire and one partner can ever reach the bottom while two others hold hatches, so the second rung under Fire is the stone and the partner must be Earth. The roster is read upwards from that pair, and it is the opposite of the posts that look made for each player (`roster-read-from-the-bottom`, coined here; novelty: PASS, invented).
   - ideas: roster-read-from-the-bottom, torch-relieves-the-post, twist-order
   - features: ent:boulder ent:door ent:fan ent:plate ent:torch ent:turbine opt:fan:lifts-fire-water opt:heavy-plate opt:wide-door tile:water
-- **Both Ends** `both_ends` (4p: fire+water+earth+air) core=`earth-covers-whichever-end-of-the-lift-the-stone-has-left` challenge=mind par=4200
+- **Both Ends** `both_ends` (4p: fire+water+earth+air) core=`earth-covers-whichever-end-of-the-lift-the-stone-has-left` challenge=mind shipped in the campaign as `l271_both_ends` (#267) par=4200
   - idea: one stone and Earth, the only two heavy things, shared between two machines at opposite ends of a lift. The lift runs only while something heavy holds its key at the foot; the gate to the homes upstairs is open only while something heavy holds its key at the head. The stone starts at the head, so Earth covers the foot; then the stone is sent to the foot, the gate it was holding shuts, and Earth rides up to cover the head in its place (`earth-covers-the-end-the-stone-left`, coined here; novelty: PASS, invented).
   - ideas: earth-covers-the-end-the-stone-left, object-as-permanent-switch, machine-strands-operator
   - features: ent:boulder ent:door ent:elevator ent:freezepad ent:plate ent:pool ent:turbine opt:elevator:loop opt:elevator:powered opt:heavy-plate opt:latch opt:pool-timed tile:lava tile:sludge tile:water
-- **Change of Carrier** `change_of_carrier` (4p: fire+water+earth+air) core=`passenger-changes-carriers-between-winds` challenge=motor par=3900
+- **Change of Carrier** `change_of_carrier` (4p: fire+water+earth+air) core=`passenger-changes-carriers-between-winds` challenge=motor shipped in the campaign as `l268_change_of_carrier` (#264) par=3900
   - idea: a wind that only its own carrier can stand at the foot of, so Earth (who never flies) has to be handed from Water's head to Fire's halfway up, and the second carrier's clock is a floor below him, so every try at the far wind is a run.
   - ideas: wind-foot-picks-the-carrier, fan-passenger, timed-window, twist-order
   - features: ent:button ent:elevator ent:fan ent:plate ent:turbine opt:button-timed opt:button:timed opt:fan:lifts-all opt:heavy-plate opt:required:2 opt:turbine-timed tile:lava tile:one-way tile:water
-- **Wrong Floor** `wrong_floor` (4p: fire+water+earth+air) core=`earth-rides-the-counterweight-down-to-send-the-stone-up-and-is-flown-back-to-take-it-off` challenge=mind par=4500
+- **Wrong Floor** `wrong_floor` (4p: fire+water+earth+air) core=`earth-rides-the-counterweight-down-to-send-the-stone-up-and-is-flown-back-to-take-it-off` challenge=mind shipped in the campaign as `l274_wrong_floor` (#270) par=4500
   - idea: the lifter is the only unloader. The stone rises on the rope only while Earth rides the counterweight pan down, and only Earth can push it off at the top, so whenever it arrives he is on the wrong floor. A brake catches it up there, and Fire flies him back up to it.
   - ideas: lifter-is-the-only-unloader, fan-passenger, machine-strands-operator, twist-backwards
   - features: ent:boulder ent:door ent:fan ent:plate ent:pulley ent:turbine opt:fan:lifts-all opt:heavy-plate opt:seesaw-range opt:turbine-timed tile:lava tile:one-way
-- **Send and Fetch** `send_and_fetch` (4p: fire+water+earth+air) core=`the-pair-working-a-key-sends-the-rest-up-and-is-fetched-by-them` challenge=mind par=5400
+- **Send and Fetch** `send_and_fetch` (4p: fire+water+earth+air) core=`the-pair-working-a-key-sends-the-rest-up-and-is-fetched-by-them` challenge=mind shipped in the campaign as `l277_send_and_fetch` (#273) par=5400
   - idea: four keys, each hung a body high over a pocket of one element's liquid, so each is worked by exactly one pair: the pocket's owner carrying the key's owner. With four players those pairs fall into two complementary halves, so a key is only ever worked by half the party *for the other half*, and the half working it is the half left behind, to be fetched by the half it sent (idea `half-the-party-sends-the-other-up`, coined here; with `rider-becomes-the-next-carrier` and `twist-stranding`). Everybody carries once and rides once, and the heaviest rides on the lightest.
   - ideas: half-the-party-sends-the-other-up, rider-becomes-the-next-carrier, twist-stranding
   - features: ent:door ent:elevator ent:fan ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:elevator:powered opt:fan:lifts-all opt:heavy-plate opt:pool-timed tile:lava tile:mist tile:mud tile:one-way tile:sludge tile:water
-- **Sand Kite** `sand_kite` (4p: fire+water+earth+air) core=`kite-sinking-through-the-net-holds-up-the-landing-and-the-heavy-operator-crosses-last` challenge=motor par=3900
+- **Sand Kite** `sand_kite` (4p: fire+water+earth+air) core=`kite-sinking-through-the-net-holds-up-the-landing-and-the-heavy-operator-crosses-last` challenge=motor shipped in the campaign as `l269_sand_kite` (#265) par=3900
   - idea: a landing held up by a hovering kite. Air holding Jump with no direction stops dead and sinks at one steady 1.6 px a tick, whoever is on her head, so a column of plates hung down her drop is a sand-glass. The deck beside it stands exactly while she sinks through the net, and her passengers have to step off her head and get off the deck before she sinks out of it. (New idea key: `hover-is-the-sand-glass`.)
   - ideas: hover-is-the-sand-glass, machine-strands-operator, twist-order
   - features: ent:belt ent:door ent:elevator ent:plate opt:belt:blocks-all opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:lava tile:one-way tile:water
-- **Catchment** `catchment` (4p: fire+water+earth+air) core=`water-opens-the-flame-floor-from-below-so-she-always-catches-the-stone` challenge=mind par=4200
+- **Catchment** `catchment` (4p: fire+water+earth+air) core=`water-opens-the-flame-floor-from-below-so-she-always-catches-the-stone` challenge=mind shipped in the campaign as `l287_catchment` (#283) par=4200
   - idea: a flame floor that falls on whoever opens it. Water puts flames out by touch, and from the room underneath she can only touch them from below, so the stone standing on them always lands on her head, and she cannot let it fall for anybody else.
   - ideas: flame-floor-falls-on-its-opener, hatch-opens-only-under-a-catcher, boulder-carry, fan-passenger
   - features: ent:boulder ent:door ent:fan ent:firewall ent:plate ent:torch opt:fan:hang-time opt:fan:lifts-air opt:heavy-plate opt:latch opt:required:2 tile:mist tile:one-way tile:sludge tile:water
-- **Homeward** `homeward` (4p: fire+water+earth+air) core=`earth-carries-one-across-and-needs-a-lifter-across-and-a-keyholder-home-to-come-back` challenge=mind par=5400
+- **Homeward** `homeward` (4p: fire+water+earth+air) core=`earth-carries-one-across-and-needs-a-lifter-across-and-a-keyholder-home-to-come-back` challenge=mind shipped in the campaign as `l289_homeward` (#285) par=5400
   - idea: a crossing where the carrier's way home needs a hand on each bank: somebody already across to lift him, and somebody still waiting to hold the door, so who can be which decides the order everybody crosses in.
   - ideas: carrier-home-needs-a-hand-on-each-bank, kissing-gate-passes-only-what-earth-carries, gate-takes-the-carrier-alone-only-when-nobody-is-across, machine-strands-operator, twist-order
   - features: ent:door ent:fan ent:plate opt:fan:hang-time opt:heavy-plate opt:invert:door opt:required:2 opt:required:4 tile:lava tile:mud tile:water
-- **Cross Purposes** `cross_purposes` (4p: fire+water+earth+air) core=`the-only-ladder-for-the-ferry-clock-flies-last` challenge=motor par=3300
+- **Cross Purposes** `cross_purposes` (4p: fire+water+earth+air) core=`the-only-ladder-for-the-ferry-clock-flies-last` challenge=motor shipped in the campaign as `l284_cross_purposes` (#280) par=3300
   - idea: a one-seat ferry whose clock only the last passenger can start. Air glides one rider at a time across the chasm, but only through a door opened by a clock she can reach only from Fire's head, and only Fire can stand under it, so Fire has to fly last. Water's pad freezes the far landing for every arrival, and the same tile stills the breeze that is Air's only way home, so Water counts each flight in and each return out (`landing-ice-stills-the-ferrys-wind`, coined here).
   - ideas: landing-ice-stills-the-ferrys-wind, ladder-then-passenger, near-pad-freezes-the-far-pool, glide-passenger, twist-order
   - features: ent:door ent:fan ent:freezepad ent:plate ent:pool ent:turbine opt:fan:lifts-air opt:fan:lifts-all opt:heavy-plate opt:invert:fan opt:pool-timed opt:turbine-timed tile:lava tile:mist tile:one-way tile:sludge tile:water
-- **Snuffer** `snuffer` (4p: fire+water+earth+air) core=`water-puts-out-the-bridge-from-the-foot-of-its-flame-and-earth-rides-it-down` challenge=mind par=2700
+- **Snuffer** `snuffer` (4p: fire+water+earth+air) core=`water-puts-out-the-bridge-from-the-foot-of-its-flame-and-earth-rides-it-down` challenge=mind shipped in the campaign as `l292_snuffer` (#288) par=2700
   - idea: a block of flames is one thing however big, so Water puts out a bridge in the hall by touching the foot of its pillar from a cell far below, without ever standing on it or under it, and whatever is on the bridge goes down the shaft. Here the thing that must be on it is Earth.
   - ideas: flame-is-put-out-from-its-far-end, keeper-rides-the-bridge-he-holds, glide-passenger
   - features: ent:boulder ent:door ent:firewall ent:plate opt:heavy-plate opt:required:3 tile:lava tile:one-way tile:sludge tile:water
-- **Drag Shoe** `drag_shoe` (4p: fire+water+earth+air) core=`shoe-is-taken-from-below-by-the-next-brake` challenge=mind par=3000
+- **Drag Shoe** `drag_shoe` (4p: fire+water+earth+air) core=`shoe-is-taken-from-below-by-the-next-brake` challenge=mind shipped in the campaign as `l296_drag_shoe` (#292, map edited there) par=3000
   - idea: a crate as a brake that stays. A rolling stone stops dead against a crate and never pushes it, so a crate parked in front of the stone holds it after everybody has walked away, which no body can do. But once it is holding the stone nobody can take it back from above: it comes away only from underneath the grating it stands on, and whoever takes it comes up wearing it and is the brake now, with the stone leaning on them.
   - ideas: crate-is-a-brake-that-stays, chock-is-taken-from-below-by-the-next-brake, twist-backwards
   - features: ent:belt ent:boulder ent:box ent:door ent:lever ent:plate ent:turbine opt:belt:walkable opt:heavy-plate opt:latch opt:rolling-boulder opt:turbine-timed opt:wide-door tile:lava tile:one-way tile:slope tile:water
-- **Clockwork Ferry** `clockwork_ferry` (4p: fire+water+earth+air) core=`ferry-sails-on-two-keys-so-the-first-keeper-is-fetched-by-the-second` challenge=motor par=3300
+- **Clockwork Ferry** `clockwork_ferry` (4p: fire+water+earth+air) core=`ferry-sails-on-two-keys-so-the-first-keeper-is-fetched-by-the-second` challenge=motor shipped in the campaign as `l303_clockwork_ferry` (#299) par=3300
   - idea: a ferry that sails on any two of its keys at once, and one of those keys only ever travels with it. A plate on each bank pins its keeper ashore, a starter on the deck runs out halfway, and Air's turbine clock over mid-chasm can only be wound by jumping from the moving deck. So every crossing needs somebody left behind on a bank and Air aboard, and whoever stays behind on the home bank can only be fetched by somebody keeping the far bank.
   - ideas: ferry-sails-on-any-two-keys, home-keeper-fetched-by-the-far-keeper, machine-strands-operator
   - features: ent:button ent:elevator ent:firewall ent:plate ent:turbine opt:button-timed opt:button:timed opt:elevator:powered opt:heavy-plate opt:required:2 opt:turbine-timed tile:lava tile:mud tile:one-way
-- **Brake Line** `brake_line` (4p: fire+water+earth+air) core=`stone-rounds-back-onto-its-own-lock` challenge=mind par=4800
+- **Brake Line** `brake_line` (4p: fire+water+earth+air) core=`stone-rounds-back-onto-its-own-lock` challenge=mind shipped in the campaign as `l314_brake_line` (#310, map edited there) par=4800
   - idea: a stone that starts lying on the lock it has to end on. The lock holds the road to the brakes' posts open, so taking the key out of the lock is what shuts out the people it will need: both brakes have to be at their posts before Air lifts it, and its one roll down the hill, stopping on each brake in turn, carries it home onto that same lock.
   - ideas: stone-rounds-back-onto-its-own-lock, stone-held-from-below, crate-worn-as-a-hat, twist-order, twist-undo
   - features: ent:boulder ent:button ent:door ent:elevator ent:plate ent:turbine opt:button-timed opt:button:timed opt:elevator:powered opt:heavy-plate opt:required:2 opt:rolling-boulder opt:turbine-timed tile:lava tile:mist tile:one-way tile:slope tile:water
-- **Two by Two** `two_by_two` (4p: fire+water+earth+air) core=`a-bridge-that-bears-only-a-tower-so-nobody-crosses-alone` challenge=mind par=2700
+- **Two by Two** `two_by_two` (4p: fire+water+earth+air) core=`a-bridge-that-bears-only-a-tower-so-nobody-crosses-alone` challenge=mind shipped in the campaign as `l293_two_by_two` (#289) par=2700
   - idea: a bridge that stands only under a tower: one of you on another's head. A lone walker drops through it, and so do two walking one behind the other, so nobody ever crosses alone.
   - ideas: bridge-bears-a-tower-never-a-crowd, fan-passenger, twist-stranding
   - features: ent:boulder ent:button ent:door ent:fan ent:firewall ent:plate opt:button-timed opt:button:timed opt:fan:hang-time opt:heavy-plate opt:invert:door opt:required:2 opt:wide-door tile:lava
-- **Request Stop** `request_stop` (4p: fire+water+earth+air) core=`light-passengers-float-past-the-stop-unless-earth-rides-under-them` challenge=motor par=3600
+- **Request Stop** `request_stop` (4p: fire+water+earth+air) core=`light-passengers-float-past-the-stop-unless-earth-rides-under-them` challenge=motor shipped in the campaign as `l307_request_stop` (#303) par=3600
   - idea: the warm air stops a tower level with the door only while Earth is in it, so Earth is the ballast every light passenger needs, and the ballast has to come back for the second one.
   - ideas: ballast-stops-the-bus, ballast-walks-back-down, thermal-stop-serves-only-the-top, timed-window, twist-order
   - features: ent:boulder ent:button ent:door ent:fan ent:plate opt:button-timed opt:button:timed opt:fan:hang-time opt:heavy-plate opt:wide-door tile:lava tile:one-way tile:water
-- **Push Rod** `push_rod` (4p: fire+water+earth+air) core=`a-ram-parks-the-stone-against-whoever-stands-past-the-mark` challenge=mind par=5100
+- **Push Rod** `push_rod` (4p: fire+water+earth+air) core=`a-ram-parks-the-stone-against-whoever-stands-past-the-mark` challenge=mind shipped in the campaign as `l316_push_rod` (#312) par=5100
   - idea: a ram. It is a one-tile lift laid sideways along the floor, looping for ever, and it shoves the one thing in front of it. It stalls the moment that thing meets a second one and waits for as long as the second stays. So the stone runs on until it meets somebody, parks against them, and follows whoever walks away ahead of it. Nobody can outrun it. Only Earth can push it back, and only while the ram is away at the far end. (`ram-runs-the-stone-to-the-first-body` and `the-relief-is-whoever-goes-home-at-the-end-of-the-line`, both coined here. Novelty: PASS, invented.)
   - ideas: ram-runs-the-stone-to-the-first-body, the-relief-is-whoever-goes-home-at-the-end-of-the-line, twist-backwards
   - features: ent:boulder ent:door ent:elevator ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:elevator:loop opt:heavy-plate opt:latch opt:pool-timed opt:required:2 tile:one-way tile:sludge tile:water
-- **Heavy Return** `heavy_return` (4p: fire+water+earth+air) core=`earth-rides-up-to-ride-down-as-the-stones-counterweight` challenge=mind par=3000
+- **Heavy Return** `heavy_return` (4p: fire+water+earth+air) core=`earth-rides-up-to-ride-down-as-the-stones-counterweight` challenge=mind shipped in the campaign as `l297_heavy_return` (#293) par=3000
   - idea: the passenger turned counterweight. The three light players can pull Earth up a rope but can never pull the stone (it pulls 3, they pull 2 1/2 together), so the Earth they have just lifted is the only weight that can send the stone up: he rides up only to ride straight back down, and the stone he sends up is what brings him home.
   - ideas: passenger-turns-counterweight-for-the-stone, latch-reads-both-ends-of-the-rope, climb-up-to-ride-down, twist-undo
   - features: ent:boulder ent:door ent:fan ent:firewall ent:plate ent:pulley ent:torch opt:fan:lifts-fire-water opt:heavy-plate opt:latch opt:required:2 opt:seesaw-range opt:wide-door tile:one-way
@@ -1956,16 +2046,16 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - idea: one stone, one slope and three keys, each of which only one kind of throw can reach. Earth pushes the stone off the quarry. With Fire standing on the one-tile lava lip at the foot of the slope it stops against him and, when he steps off, drops *short* through the key hung in the slot. With nobody on the lip it flies *long* over the slot, onto the far slope, over the key there and on down the drop. And only Water, standing in the pool at the foot of the far slope, can stop a long throw on the last key. The key on the far slope is Water's own road to that pool, so the first long throw is the one nobody can catch: the stone has to go short, then long and be let go, then long again into Water's keeping. Air brings it back up the crags between throws.
   - ideas: each-throw-reaches-only-its-own-key, brake-sets-the-throw, owner-parks-the-runaway, crate-worn-as-a-hat, twist-order
   - features: ent:belt ent:boulder ent:door ent:elevator ent:fan ent:plate opt:belt:blocks-all opt:elevator:loop opt:fan:lifts-all opt:heavy-plate opt:latch opt:rolling-boulder tile:lava tile:one-way tile:slope tile:water
-- **Headcount** `headcount` (4p: fire+water+earth+air) core=`count-keys-per-element-through-exact-gates` challenge=mind par=3300
+- **Headcount** `headcount` (4p: fire+water+earth+air) core=`count-keys-per-element-through-exact-gates` challenge=mind shipped in the campaign as `l304_headcount` (#300) par=3300
   - idea: gates that count only the keys in the two rooms beside them, for a party that has to carry its own count from room to room, where every element holds a different kind of key and the last gate is kept by the one key nobody has to stand on.
   - ideas: exact-count-gate, middle-room-counts-for-both-gates, twist-undo
   - features: ent:door ent:plate ent:torch ent:turbine opt:heavy-plate opt:invert:door opt:required:2 opt:required:3 tile:one-way tile:water
-- **Short Escort** `short_escort` (4p: fire+water+earth+air) core=`one-tall-doorstop-for-two-gates-so-the-crate-holds-the-near-one` challenge=mind par=3300
+- **Short Escort** `short_escort` (4p: fire+water+earth+air) core=`one-tall-doorstop-for-two-gates-so-the-crate-holds-the-near-one` challenge=mind shipped in the campaign as `l305_short_escort` (#301) par=3300
   - idea: one plate holds two gates, and when it is let go each gate comes down onto whatever stands under it and stops at that height (Fire, Water, Earth and the stone 30 px; Air and the crate 28 px), so nothing taller than a gate's doorstop can follow it through. With only one tall body free, the crate has to be the near gate's doorstop, and Air, the only one who can follow a crate, has to be the last to let go.
   - ideas: crate-holds-the-near-gate-for-the-last-holder, door-sinks-to-the-shortest, twist-order
   - features: ent:boulder ent:box ent:door ent:freezepad ent:plate ent:pool opt:heavy-plate opt:pool-timed opt:required:2 tile:lava tile:sludge tile:water
 
-## 4 players — campaign (23)
+## 4 players — campaign (33)
 
 - **Hot & Cold** `t02_hot_and_cold` (2/3/4p: fire+water, fire+earth, fire+air, water+earth, water+air, earth+air, fire+water+earth, fire+water+air, fire+earth+air, water+earth+air, fire+water+earth+air) par=1800
   - idea: Each element wades through its own liquid to a lever that opens someone else's door.
@@ -2060,3 +2150,53 @@ Totals: 79 campaign levels, 419 in this repo, of which 11 now ship in the campai
   - ideas: lift-sorts-by-weight, lift-loop, object-as-permanent-switch
   - hints: The lift never stops at the middle floor on its own. With the lever up there on, it stops for anything heavy, and goes on again once that's off. / The boulder rides the lift. It belongs in the notch on the middle floor, on the heavy plate that opens the gate at the top: Earth rides up with it and pushes it off there. / Only Air can jump up to the lever. Light riders can step off the moving lift at the middle floor, and step back on as it goes by. Earth needs the lever off to get past the middle floor.
   - features: ent:boulder ent:door ent:elevator ent:firewall ent:ice ent:lever ent:plate opt:elevator:loop opt:heavy-plate opt:invert:elevator opt:required:2 tile:one-way
+- **Relay Lift** `l104_relay_lift` (4p: fire+water+earth+air) par=1800
+  - idea: A turbine, a rope, ice and a frozen pool: four keys, one for each of you.
+  - ideas: rope-counterweight, lock-per-element, turbine-self-timer, freeze-bridge
+  - hints: The turbine opens Earth's room, for a few seconds after Air leaves it. / Earth outweighs Fire and its platform. Fire stands on the shaft platform first; up top it melts the ice to the lever that opens the tunnel gate. / Earth can't cross the pool in the tunnel: Water jumps down the pit after Earth and stands on the freeze pad.
+  - features: ent:door ent:freezepad ent:ice ent:lever ent:pool ent:pulley ent:turbine opt:pool-timed opt:turbine-timed tile:water
+- **Two Ropes** `l99_two_ropes` (4p: fire+water+earth+air) par=1800
+  - idea: Two pulleys, one with a snatch block: who weighs whom up, at the same time?
+  - ideas: rope-counterweight, snatch-block-halves, quorum, air-wears-her-weight
+  - hints: The tunnel gate opens only while both plates up in the rooms are held: Fire's behind the ice, Water's behind the fire wall. / Each shaft platform weighs half a Fire, and on a rope Air weighs half as much as Fire. On the left, only Earth outweighs Fire and the platform. On the right the block halves Water: Air outweighs it with the crate from the shelf on its head. / Riders step onto their platforms first, then the weights step on. Earth and Air end up in the tunnel, right where their doors are.
+  - features: ent:box ent:door ent:firewall ent:ice ent:plate ent:pulley opt:required:2 tile:one-way
+- **Crane Yard** `l107_crane_yard` (4p: fire+water+earth+air) par=1500
+  - idea: Hoist the boulder with Earth alone: the snatch block's lever is up the fan shaft.
+  - ideas: rope-counterweight, snatch-block-halves, object-as-permanent-switch, machine-strands-operator
+  - hints: The boulder on the plate opens the hatch in the floor, while it stays up there. Earth has to stay on the platform to hold it, so Earth has to do it alone. / Alone, Earth (2) only outweighs the boulder (3) with the snatch block in. Its lever is up the fan shaft, behind a fire wall. The turbine drives the fan. / Fire melts the ice in front of Earth's platform. The others drop through the hatch to their doors; Earth's is down beside its platform.
+  - features: ent:boulder ent:door ent:fan ent:firewall ent:ice ent:lever ent:plate ent:pulley ent:turbine opt:fan:lifts-all opt:heavy-plate
+- **Hand Over Hand** `l110_hand_over_hand` (4p: fire+water+earth+air) par=2400
+  - idea: Fire climbs against Earth's weight, and opens the way for the fan, the frozen pool and the gate.
+  - ideas: rope-counterweight, ratchet-climb, freeze-bridge, hold-switch
+  - hints: Fire's tower platform weighs as much as a Fire: with Fire on it, it balances Earth on the platform in Earth's room. Fire steps off and back on to climb, as in Ratchet. / Up top, Fire lights the torch: it opens the door to the turbine. The turbine drives the fan that carries Water up to the freeze pad, which freezes the pool in Earth's room. / Air keeps the turbine turning until Water is on the pad. Earth crosses the frozen pool to the lever for the gate up top.
+  - features: ent:door ent:fan ent:freezepad ent:lever ent:pool ent:pulley ent:torch ent:turbine opt:fan:lifts-all opt:pool-timed opt:turbine-timed tile:one-way tile:water
+- **Grand Hoist** `l113_grand_hoist` (4p: fire+water+earth+air) par=2700
+  - idea: Clear the belt, lift Air to the turbine, and let the belt bring the boulder that lifts Earth.
+  - ideas: rope-counterweight, belt-cargo, object-as-counterweight, twist-order
+  - hints: The ice and the fire wall stand on the belt: Fire and Water clear them. Air and Earth each wait alone in their corners. / Fire and Water together outweigh Air and its platform: stand on the left hall platform. Up top, Air's turbine runs the belt. / Only the boulder outweighs Earth and its platform, and only the belt can bring it. Up top, Earth's heavy plate latches the gate to Fire's and Water's doors.
+  - features: ent:belt ent:boulder ent:door ent:firewall ent:ice ent:plate ent:pulley ent:turbine opt:belt:walkable opt:heavy-plate opt:latch tile:one-way
+- **Two Beams** `l132_two_beams` (4p: fire+water+earth+air) par=1800
+  - idea: Two lifts that each stop a body lower for a pair. Neither can be called by the ones riding it.
+  - ideas: roof-reads-the-load-height, low-door-takes-whoever-carries-two, hold-switch
+  - hints: As in Head Height, a lift stops a body lower when one of you rides on the other's head: that is the only way into the tunnels. / The lava tunnel needs Fire at the bottom of a pair, the mud tunnel Earth. The tops go on to their own ledges once the bottoms are off. / The left lift runs while Earth stands on the plate in the hall; the right one while someone stands on the plate in Fire's room.
+  - features: ent:elevator ent:plate opt:heavy-plate tile:lava tile:mist tile:mud tile:one-way tile:water
+- **Updraught** `l133_updraught` (4p: fire+water+earth+air) par=2700
+  - idea: A gale for Fire and Water, a breeze for Air, and Earth hopping on someone's head.
+  - ideas: rider-hops-to-climb-and-sits-to-sink, fan-band, turbine-self-timer, invert-door
+  - hints: The gale can't lift Fire with Earth on its head, unless Earth hops, as it did on Air in the breeze. / Air's turbine starts the gale, and it blows for five seconds after she lets go. When it dies, whoever is still in the shaft drops onto the wooden ledge: Air doesn't. / Fire's torch and Earth's plate together open Air's gate. Water's plate, in the room off the ledge, opens the gate to Fire's and Earth's doors.
+  - features: ent:door ent:fan ent:plate ent:torch ent:turbine opt:fan:lifts-fire-water opt:heavy-plate opt:invert:door opt:required:2 opt:turbine-timed tile:one-way tile:water
+- **Night Watch** `l221_night_watch` (4p: fire+water+earth+air) par=7200
+  - idea: Two posts hold every gate, and the torch behind it relieves them both. Nobody stays on watch for long.
+  - ideas: torch-relieves-the-post, head-stack, quorum
+  - hints: Each gate opens on two posts, or on its torch. A lit torch never goes out. / Fire can only reach a torch from somebody’s head. Who is not on a post this time? / Once a torch is lit, its two posts are free for the next gate.
+  - features: ent:door ent:plate ent:torch ent:turbine opt:heavy-plate opt:required:2 tile:sludge tile:water
+- **Turnstile** `l222_turnstile` (4p: fire+water+earth+air) par=7200
+  - idea: The gate turns only for Earth, one rider at a time, and Earth's way back needs all three of you.
+  - ideas: kissing-gate-passes-only-what-earth-carries, carrier-home-needs-a-hand-on-each-bank
+  - hints: The gate turns only for Earth, with one rider on its head, and only eastward. / Earth comes back by the low road. What on that road needs somebody on the near side? / Fire’s torch is on the far side, Air’s turbine on the near side. Water has a pad on both.
+  - features: ent:door ent:freezepad ent:plate ent:pool ent:torch ent:turbine opt:heavy-plate opt:invert:door opt:pool-timed tile:mud tile:one-way tile:water
+- **Sluice Keeper** `l224_sluice_keeper` (4p: fire+water+earth+air) par=9000
+  - idea: Four gates open for three, one, three and one held plates. One more shuts them. Somebody keeps the lock from below.
+  - ideas: exact-count-gate, quorum, twist-order
+  - hints: Each gate opens only on its own count of held plates: not one fewer, and not one more. / Three of you hold the three plates at the foot. Who can hold none of them? / The gates marked one want one plate: two of you have to step OFF to open them. / The first one up is not the first one home. Somebody keeps the lock from the pit.
+  - features: ent:door ent:plate ent:turbine opt:heavy-plate opt:invert:door opt:required:1 opt:required:2 opt:required:3 opt:required:4 tile:lava tile:one-way tile:sludge tile:water

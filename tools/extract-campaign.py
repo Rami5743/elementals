@@ -7,32 +7,44 @@ what players can already see. On 2026-12-05 the extraction below was checked aga
 for all 90 released levels -- names, groups, par, hint counts and every mechanism count agreed --
 so there is nothing to gain from switching, and something to leak.
 
-The game is at https://play.elementalsgame.workers.dev/ ; its index.html names one bundle under
-assets/, which carries every campaign level as a JS object literal. This reads that bundle with a
-scanner and regexes only — it never imports or executes it — and writes the fingerprint of each
-level: id, name, order, supports, par, description, hints, tile palette, entity counts and the
-notable options. Tile maps are deliberately not stored.
+The game is at https://play.elementalsgame.workers.dev/ ; its index.html names a few modules under
+assets/ (since December 2026: the entry script and two preloaded ones), and one of them -- today
+`hud-*.js` -- carries every campaign level as a JS object literal keyed "../../levels/<id>.json".
+The many small per-level chunks the entry script names (`l123_name-<hash>.js`) are only the
+computer partners' scripts, loaded on demand; they hold no level data and need not be fetched.
+This reads every file it is given with a scanner and regexes only -- it never imports or executes
+them -- and writes the fingerprint of each level: id, name, order, supports, par, description,
+hints, tile palette, entity counts and the notable options. Tile maps are deliberately not stored.
 
 A campaign level whose tile map is byte-identical to one of ours is tagged `"ours": "<our id>"`,
-because the author has shipped several of this repo's levels; tools/catalog.mjs then lists such a
-level once, under this repo, instead of twice. Levels of ours that were edited before shipping are
-tagged by hand with `"map_differs": true` as well.
+because the author has shipped many of this repo's levels; tools/catalog.mjs then lists such a
+level once, under this repo, instead of twice. A campaign level whose map differs but whose name is
+exactly the name of one of ours, for the same groups of players, is a level of ours the author
+edited before shipping: it is tagged
+`"ours"` too, with `"map_differs": true`, and printed so the match can be checked by eye (a name
+can collide by chance; drop the tag by hand if so).
+
+Hand-made tags already in the output file (`ideas`, `map_differs`, and an `ours` set by hand) are
+carried over to the refreshed entry of the same id, so a refresh never loses them.
 
     cd <repo> && mkdir -p /tmp/g && cd /tmp/g
     curl -sS -o index.html https://play.elementalsgame.workers.dev/
-    curl -sS -o app.js "https://play.elementalsgame.workers.dev/$(grep -o 'assets/[^"]*\.js' index.html)"
-    cd <repo> && python3 -I tools/extract-campaign.py /tmp/g/app.js catalog/campaign.json levels
+    for a in $(grep -o 'assets/[^"]*\.js' index.html); do
+      curl -sS -o "$(basename "$a")" "https://play.elementalsgame.workers.dev/$a"; done
+    cd <repo> && python3 -I tools/extract-campaign.py /tmp/g/*.js catalog/campaign.json levels
     node tools/catalog.mjs
 
-Then re-apply the hand-made tags (`map_differs`, the `ideas` on campaign levels) — the script does
-not invent them — and run `node tools/novelty.mjs` over the repo to see what the new levels collide
-with.
+Then tag the new campaign levels that are not ours with `ideas` (the vocabulary of tools/ideas.mjs)
+-- the script does not invent them -- and run `node tools/novelty.mjs` over the repo to see what
+the new levels collide with.
 """
 import hashlib, json, re, sys
 from pathlib import Path
 
-src = Path(sys.argv[1]).read_text(encoding="utf-8")
-out_path, levels_dir = Path(sys.argv[2]), Path(sys.argv[3])
+if len(sys.argv) < 4:
+    sys.exit("usage: extract-campaign.py BUNDLE.js [BUNDLE.js ...] OUT.json LEVELS_DIR")
+bundles = [Path(a) for a in sys.argv[1:-2]]
+out_path, levels_dir = Path(sys.argv[-2]), Path(sys.argv[-1])
 
 def slice_balanced(s, i):
     """s[i] is '{' or '['; return the slice through its match, respecting backtick strings."""
@@ -72,10 +84,18 @@ def ticks(obj, name):
         yield item.group(1).replace("\\`", "`")
 
 SPECIAL = set("=/\\LWMVS")
+def literals():
+    """(id, object source) of every level literal in the bundles, each id once."""
+    seen = set()
+    for b in bundles:
+        src = b.read_text(encoding="utf-8")
+        for m in re.finditer(r'"\.\./\.\./levels/([a-z0-9_]+)\.json":\{', src):
+            if m.group(1) not in seen:
+                seen.add(m.group(1))
+                yield m.group(1), slice_balanced(src, m.end() - 1)
+
 levels = []
-for m in re.finditer(r'"\.\./\.\./levels/([a-z0-9_]+)\.json":\{', src):
-    obj = slice_balanced(src, m.end() - 1)
-    lid = m.group(1)
+for lid, obj in literals():
 
     sup = array(obj, "supports") or "[]"
     supports = ["+".join(re.findall(r"`([a-z]+)`", g)) for g in re.findall(r"\[[^\[\]]*\]", sup)]
@@ -134,17 +154,31 @@ for m in re.finditer(r'"\.\./\.\./levels/([a-z0-9_]+)\.json":\{', src):
     levels.append(rec)
 
 # which of these are levels of ours that the game has since shipped?
-mine = {}
+mine, by_name = {}, {}
 for lv in sorted(levels_dir.glob("*/level.json")):
     d = json.loads(lv.read_text())
     mine[hashlib.sha256("\n".join(d["tiles"]).encode()).hexdigest()[:16]] = lv.parent.name
+    sups = tuple(sorted("+".join(g) for g in d.get("supports", [])))
+    by_name.setdefault((d.get("name", "").strip().lower(), sups), []).append(lv.parent.name)
+old = {r["id"]: r for r in json.loads(out_path.read_text())} if out_path.exists() else {}
 for rec in levels:
-    if (own := mine.get(rec.pop("_tiles_sha"))):
+    sha = rec.pop("_tiles_sha")
+    if (own := mine.get(sha)):
         rec["ours"] = own
+    elif len(cands := by_name.get(((rec["name"] or "").strip().lower(), tuple(sorted(rec["supports"]))), [])) == 1:
+        rec["ours"], rec["map_differs"] = cands[0], True
+    prev = old.get(rec["id"], {})
+    if "ours" not in rec and prev.get("ours"):          # set by hand earlier
+        rec["ours"] = prev["ours"]
+    if "ours" in rec and prev.get("map_differs") and prev.get("ours") == rec["ours"] and mine.get(sha) != rec["ours"]:
+        rec["map_differs"] = True
+    if prev.get("ideas") and "ideas" not in rec:
+        rec["ideas"] = prev["ideas"]
 
 levels.sort(key=lambda r: r["order"])
 out_path.write_text(json.dumps(levels, indent=1) + "\n")
 ours = [r for r in levels if "ours" in r]
-print(f"{len(levels)} campaign levels; {len(ours)} of them are ours:")
+print(f"{len(levels)} campaign levels; {len(ours)} of them are ours "
+      f"({sum(1 for r in ours if r.get('map_differs'))} with the map edited):")
 for r in ours:
-    print(f"  {r['id']:24} = levels/{r['ours']}")
+    print(f"  {r['id']:28} = levels/{r['ours']}{'   (map differs)' if r.get('map_differs') else ''}")
