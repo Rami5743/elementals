@@ -284,6 +284,44 @@ Measured while building levels that were later closed as unworkable (section 4½
   still flies** in a 1.54 fan and a 2.7 gale; only the 0.9 breeze holds her down (change_of_hats,
   2026-12-14). A level built on this rests on behaviour the docs deny: if a kit update ever makes
   the simulation match the docs, change_of_hats breaks, so the nightly kit check must re-run it.
+  The full table, measured with the kit of 2026-12-30 (a one-tile fan nineteen tiles tall, the
+  wearer standing still in it): Air in a **crate** is held down only by 0.9 and lifted from 1.54
+  up; Air in a **boulder** is held down by 0.9 and 1.54 and lifted by 2.7 and 4; Fire in a crate is
+  lifted only at 4; Fire in a boulder is not lifted even at 4.
+
+## Measured for the fork digest of 2026-12-31
+
+Each measured with probes against `kit.mjs` (kit of 2026-12-30), stepping the game directly.
+
+- **Strength 4 is the first fan that lifts Earth.** Earth stays on the floor at 2.7, 3 and 3.5 and
+  climbs the whole shaft at 4; Fire, Water and Air climb at all of them. The game now draws each
+  fan's icons from its strength, so a gale that lifts Earth shows it.
+- **Air carries Earth up a weak wind only while he hops.** In a 0.9 breeze (and at 1.2), Air with
+  Earth standing still on her head does not leave the floor; with Earth pressing Jump every 40
+  ticks or more often the pair climbs the shaft at full speed; every 50 ticks they barely rise,
+  every 60 not at all. At 1.54 she lifts him standing still. A level can use this as a gate on
+  *who rides and how*, but its rider must keep hopping, which is a light motor demand.
+- **A pool and an inverted pool on one pad can both be frozen.** A pool is recharged to
+  `duration + 1` every tick its (possibly inverted) signal is on and counts down otherwise, so
+  Water stepping on and off the pad faster than the duration keeps both frozen. Measured with
+  `duration` 60: on and off every 25 ticks, both pools were frozen on every tick; on and off every
+  80 ticks, on seven ticks in ten. A two-way switch made of one pad, a pool and an inverted pool is
+  not exclusive unless getting on and off the pad takes longer than the pool's duration, or the way to
+  the pad itself thaws the other pool. Write the dithering as a shortcut script whenever a level
+  depends on one of two pools being liquid. It is the pools' own countdowns that overlap: a door
+  and an inverted door on one switch share a single signal and overlap only while they move.
+- **Hats change heads.** A stone (crate or boulder) worn on a head can be left on another player:
+  the wearer jumps and comes down right beside a partner who stands higher than the wearer's
+  landing spot (lower down a slope, the wearer lands a step below him), and the edge of the stone
+  that hangs over the partner's head comes to rest on it before the wearer lands. The stone then
+  stays on the partner when the wearer walks away. Measured: Air wearing a boulder, and again a
+  crate, jumping over Earth from uphill and landing on his downhill side. With the stone centred on her head it hangs
+  over each side by only 5 px, and one landing spot in the sweep worked; with it resting a third
+  of a tile off centre toward him, two did. Anywhere a design says a stone "only ever" rides one
+  player, try this.
+- **The game shows a pool's thaw.** Not simulation, but players now see it: once Water leaves the
+  pad, a pool's ice draws thinner over its thaw time until it is water again. Timed ice is
+  readable on screen; a level no longer needs a sign to say how long it lasts.
 
 ## What `check` does and does not catch
 

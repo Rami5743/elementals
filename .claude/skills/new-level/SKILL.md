@@ -206,7 +206,9 @@ listed group that does not pass. The solo test hands the turn on after 30 idle t
 that cannot wait that long (someone mid-air, or about to sink) passes it at once with
 `c.flag('switch'); yield 0;` (kit of 2026-12-30). Solutions may now also be written as `companions` (each player's
 steps, which double as computer partners; "Computer partners" in `docs/SOLUTIONS.md`). Plain
-`scripts`, which every level here uses, remain valid.
+`scripts` remain valid, but write new solutions as `companions`: a level that comes with partners
+has them in the game's Solo mode, and the game's reviews count which levels do
+(`references/review-checklist.md`).
 
 **Do not reuse a campaign level's name.** The game's own levels sit in the same list as these, so
 a second "Thin Ice" is two levels a player cannot tell apart. `catalog/LEVELS.md` lists every

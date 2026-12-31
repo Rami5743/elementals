@@ -9,7 +9,9 @@ first group is a reason to change the level, not to argue for it in the notes.
 ## What gets a level left out
 
 1. **The idea is a campaign level's idea.** The most common reason by far, and not the same thing as
-   a novelty fail: `novelty.mjs` compares idea *tags*, the reader compares *what you do*. "Carry a
+   a novelty fail: `novelty.mjs` compares idea *tags*, the reader compares *what you do*, and
+   "the campaign" is everything in the game, this repository's own ported levels included
+   (item 17). "Carry a
    boulder on your head and let a low roof scrape it off", "a balance beam you ride by taking weight
    off your pan", "a button that drops whoever presses it" — if the action a player performs to
    solve the level is one a campaign level is built on, the level is that level again, whatever it
@@ -86,13 +88,59 @@ first group is a reason to change the level, not to argue for it in the notes.
     by one jump; on rock, never). Stand plates on rock. And a shortcut script that tries this must
     watch the plate on every tick, not look once after each jump: a press that brief is missed.
 
-15. **Too long, or too abstract.** A solution past about a minute is a reason to leave a level out
-    unless every phase is puzzle, and "mostly waiting" is the same complaint at any length.
-    Mechanisms a player has never met in the campaign — gearing ratios, lever sequences that are
-    a known logic puzzle — read as abstract, however clean the logic.
+15. **Too long, or too abstract.** Length is held against a level well before a minute: levels the
+    game takes are solved in about 20 to 45 seconds, and a solve near 40 seconds or more is listed
+    among a level's drawbacks whenever anything else about it is weak. Mostly waiting is the same
+    complaint at any length. Mechanisms a player has never
+    met in the campaign — gearing ratios, lever sequences that are a known logic puzzle — read as
+    abstract, however clean the logic.
 
 16. **Nothing to do but the solution.** A playtest's word for a level whose only plan is the right
     one: if a player cannot form a wrong idea first, there is nothing to discover.
+
+17. **Your own earlier level, or tonight's sibling.** The reader compares a new level with
+    everything already in the game, and that now includes well over a hundred levels ported from
+    this repository — and with levels of *every* player count, not just its own. The novelty gate
+    lets ideas cross player counts freely; the review does not: a three-player level whose action
+    is a two-player level's action, ported a week earlier, is left out as a repeat. And when one
+    review batch holds several new levels on the same idea, only the best of them is taken; the
+    others are left out however good. So before settling on an idea, read what was built here in
+    the last few weeks in all three counts (`catalog/LEVELS.md`, newest first), and if another
+    session is building tonight, do not pick its idea. Being only a modest extension of a level
+    already in the game is the commonest reason a level is left out.
+
+18. **A timing beat at its heart.** A race inside one clock's run-down, two clocks to keep in
+    order, a jump out of a stone's way at the right moment, done twice: each is counted against a
+    level, and an old level's idea turned into a test of timing is a standard reason to leave one
+    out. A motor beat that is taken has seconds of slack, is retryable, and is not the whole idea.
+
+19. **A number nobody can read off the map.** A wall climbable only by one particular stack with a
+    fraction of a tile to spare, a gap that one element clears by a few pixels: a solution that
+    turns on such a height or distance is as hidden as an invisible rule (item 4). Players cannot
+    see the margin, so they cannot plan for it. Build on margins of a tile or more.
+
+20. **A part that is only a second way.** A backup key beside the main one, a machine that does
+    what a head carry already does: try the level with each part removed, in your head and then in
+    a copy with a script. If it still plays, the part is either padding or, often, hiding the
+    better level — the route without it may ask for the real handover where the part asked only
+    for a walk to a plate. Levels have been taken into the game only once such a part was cut out.
+    If your own NOTES.md dismisses a route as a riskier variant of the intended one, build that one.
+
+21. **"It only ever gets there one way", unproved.** A sentence in NOTES.md that an object can
+    reach a place only by one carrier or one route is a claim, and the reader's playtest tests
+    it. Objects change hands in more ways than they seem to — a stone worn on one head can be left
+    on another (`references/engine-facts.md`, "Hats change heads"). Every such sentence gets a
+    shortcut script that tries the other carrier.
+
+22. **Many gates that can be held open.** Even when every `?` note is answered, a level with five
+    or more of them reads as fragile and is marked down for it. Fewer gates, each in a one-tile
+    tunnel or over sludge, beat many gates each with an argument in NOTES.md.
+
+23. **A mistake that quietly ruins the run.** An object that can come to rest somewhere nobody can
+    move it again (afloat out of everyone's reach, wedged in a shaft with no room behind it) and
+    leaves the level unwinnable with nothing on screen saying so. A short level (about 25 s) may end
+    in a dead end that follows visibly from the mistake that caused it, and that has been accepted
+    to get a better ending; a stranded object in the middle of a long level has not.
 
 ## What gets a level taken
 
@@ -105,7 +153,16 @@ first group is a reason to change the level, not to argue for it in the notes.
   your own road out from under yourself, give up the good spot to get the other one, undo a move.
 - **Mistakes are recoverable.** A way back, a lift that loops, a switch that can be thrown again.
 - **A thin pair.** Fire + Air and Water + Air are the groups the campaign has fewest levels for; a
-  good level for one of them is wanted more than an equally good one for Fire + Water.
+  good level for one of them is wanted more than an equally good one for Fire + Water. But two
+  players as a whole is now the crowded count: the game has more two-player levels than three- or
+  four-player ones, and that is where new levels most often turn out to be repeats. A two-player
+  idea has to be plainly new.
+- **Short and easy to read.** Brevity and a layout whose order a player sees at a glance are
+  praised again and again in levels that were taken; intricacy is held against levels that were
+  not, however clever.
+- **Computer partners.** A solution written as `companions` (each player's steps) gives the level
+  partners in the game's Solo mode, and every review counts which levels came with them. Most
+  levels from here arrive with plain `scripts`, and their partners have to be written at the port.
 - **Very element-specific**: a float that moves only for whoever stands in their own liquid beside
   it, a gate only one element's weight passes. The opposite of item 6.
 - **A new kind of teamwork**, not a new switch: a fence whose only gap walks with the partner, a
@@ -113,8 +170,26 @@ first group is a reason to change the level, not to argue for it in the notes.
 
 ## What gets changed when a level is ported
 
-Twenty-eight levels from here are in the game, and comparing each with the version that shipped
-shows what the author fixes on the way in. Do these yourself and the port has nothing to fix.
+Around a hundred and fifty levels from here are in the game, and comparing each with the version
+that shipped shows what the author fixes on the way in. Do these yourself and the port has nothing
+to fix. Ports now keep a level's own map, par and hints whenever they are sound, so what still gets
+changed is what was missing or wrong:
+
+- **Missing hints and roles are written.** A level with no hints, or a solution with no `roles`,
+  gets them written at the port. Give every player a role, each **under 200 characters** (the
+  game's limit for a step's text; longer ones are cut down).
+- **The solution is translated as it is, so it must be clean.** No `process.env` switches, no
+  measuring modes, no leftovers from probing: the game's step files may not read the environment,
+  and such code is stripped. Read only state fields that exist — a misspelt field is `undefined`,
+  and a wait on it ends at once or never, silently; one port found a wait that had never run.
+- **Leftover replays are noticed.** A replay for a group the level no longer supports, from an
+  earlier draft, stays in `replays/` until someone deletes it. Delete it when `supports` changes.
+- **A part made pointless by a simpler route is cut, and the route becomes the solution** (item 20
+  above). Where the part stood, rock fills every pocket an object could be pushed into and never
+  pushed out of again: a shaft with no room behind the stone, a ledge's end against a wall.
+- **A fix made here after a port is taken.** When a hole in an already-ported level was closed in
+  this repository, with shortcut scripts that try the old trick and fail, the game took the new
+  map, hints and solution at the next review. Fix holes here, and prove the fix.
 
 - **Par is shortened to twice the solution.** Every one of them, 2.0× to 2.2× of the recorded
   solution, rounded up to whole seconds; levels here had shipped at 2.5× to 4×. Set
